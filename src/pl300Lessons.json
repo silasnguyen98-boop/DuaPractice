@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "exam-overview",
+    "title": "PL-300 thi gì và bắt đầu từ đâu?",
+    "category": "Bắt đầu",
+    "objective": "Phân biệt kỳ thi PL-300 với chứng chỉ nhận được và chọn đúng tài liệu ôn tập.",
+    "concepts": [
+      "PL-300 là kỳ thi để đạt Microsoft Certified: Power BI Data Analyst Associate. Hướng dẫn này đối chiếu phạm vi tiếng Anh áp dụng từ 20/04/2026; ngày kiểm tra nguồn: 13/10/2026.",
+      "Trang chứng chỉ ghi thời gian làm bài 100 phút. Điểm đạt là 700 trên thang điểm chuẩn hóa 1–1.000, không tương đương chắc chắn với đúng 70% câu hỏi. Phí phụ thuộc quốc gia/khu vực đăng ký; xem trực tiếp khi đặt lịch."
+    ],
+    "steps": [
+      "Mở study guide chính thức, ghi ngày phiên bản và ngôn ngữ bạn định thi.",
+      "Đọc bảng bốn nhóm kỹ năng dưới đây, tự đánh dấu phần đã từng làm trong Power BI.",
+      "Mở Practice Assessment từ trang chứng chỉ để xác định điểm yếu; ghi lại lý do sai, thay vì học thuộc lựa chọn.",
+      "Học theo thứ tự trong sidebar, làm bài trong Power BI và đối chiếu kết quả trước khi chuyển tiếp."
+    ],
+    "expected": "Có danh sách kỹ năng cần ôn và một file ghi lỗi sai cá nhân để theo dõi những phần cần củng cố.",
+    "mistakes": [
+      "Làm quen các dạng thao tác trong exam sandbox và đọc chỉ dẫn của từng phần khi thi.",
+      "Chọn đúng phiên bản đề theo ngôn ngữ; bản dịch có thể cập nhật sau bản tiếng Anh."
+    ],
+    "checks": [
+      "Giải thích được vai trò của Power Query, semantic model, DAX và Power BI service."
+    ],
+    "sources": [
+      {
+        "title": "Phạm vi thi PL-300",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+      },
+      {
+        "title": "Thông tin chứng chỉ & Practice Assessment",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+      },
+      {
+        "title": "Cách tính điểm thi",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
+      },
+      {
+        "title": "Trải nghiệm thi & truy cập Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      }
+    ],
+    "code": null,
+    "table": {
+      "columns": [
+        "Nhóm kỹ năng",
+        "Tỷ trọng"
+      ],
+      "rows": [
+        [
+          "Prepare the data",
+          "25–30%"
+        ],
+        [
+          "Model the data",
+          "25–30%"
+        ],
+        [
+          "Visualize and analyze the data",
+          "25–30%"
+        ],
+        [
+          "Manage and secure Power BI",
+          "15–20%"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Điểm PL-300 bằng 700 có nghĩa gì?",
+        "options": [
+          "Đạt ngưỡng điểm chuẩn hóa; không suy ra chính xác tỷ lệ câu đúng.",
+          "Luôn đúng đúng 70% số câu.",
+          "Chỉ cần học 70% nội dung."
+        ],
+        "answer": 0,
+        "explanation": "700 là ngưỡng đạt trên thang điểm chuẩn hóa. Độ khó và cách chấm không cho phép đổi trực tiếp sang phần trăm câu đúng."
+      }
+    ]
+  },
+  {
+    "id": "lab-setup",
+    "title": "Chuẩn bị Power BI và bộ dữ liệu thực hành",
+    "category": "Bắt đầu",
+    "objective": "Tạo file DUA-PL300.pbix và nhập bộ dữ liệu nhỏ để kiểm tra được từng con số.",
+    "concepts": [
+      "Phần thực hành mô hình và báo cáo sử dụng Power BI Desktop trên Windows. Các bài service cần tài khoản tổ chức và quyền/license phù hợp. Nếu thiếu quyền service hoặc capacity, vẫn thực hiện được các bài Desktop và đọc tình huống kèm đáp án.",
+      "Bộ CSV do DUA DataLab tự tạo gồm 6 dòng bán hàng trong quý I/2025, 3 sản phẩm, 2 vùng và 3 snapshot tồn kho. UnitPrice và UnitCost có đơn vị nghìn đồng; DiscountRate là số thập phân, ví dụ 0.1 là 10%."
+    ],
+    "steps": [
+      "Tải CSV trong khung Dữ liệu thực hành. Cài Power BI Desktop từ nguồn Microsoft.",
+      "Home → Get data → Text/CSV → chọn Sales.csv → Transform Data. Làm tương tự với Products.csv và Regions.csv.",
+      "Đặt tên query đúng Sales, Products, Regions. Dùng dấu phẩy làm delimiter; kiểm tra mã sản phẩm và tên vùng.",
+      "Trong Power Query đặt OrderID/Quantity thành Whole number, OrderDate/ShipDate thành Date; UnitPrice/DiscountRate/UnitCost thành Decimal number, mã và vùng thành Text.",
+      "Close & Apply, lưu DUA-PL300.pbix. Chưa tạo quan hệ tự động nếu chưa kiểm tra khóa. Inventory.csv và TargetsWide.csv chỉ dùng ở các bài tương ứng."
+    ],
+    "expected": "Sales có 6 dòng; tổng Quantity bằng 11. Bộ dữ liệu sạch này không có null hoặc mã sản phẩm mồ côi. Dùng các giá trị trên để xác minh import trước khi viết DAX.",
+    "mistakes": [
+      "Đừng nhập 0.1 thành 10 hoặc hiểu 100 là 100 đồng; đơn vị trong CSV là nghìn đồng.",
+      "Nếu máy dùng locale có dấu phẩy thập phân, dùng Change Type → Using Locale, chọn English (United States) cho cột số và ngày ISO khi cần."
+    ],
+    "checks": [
+      "Mở lại file PBIX và kiểm tra số dòng, kiểu dữ liệu, đơn vị."
+    ],
+    "sources": [
+      {
+        "title": "Cài Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop"
+      },
+      {
+        "title": "Data profiling",
+        "url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "DiscountRate bằng 0.25 trong CSV biểu thị gì?",
+        "options": [
+          "0,25%",
+          "25%",
+          "25 nghìn đồng"
+        ],
+        "answer": 1,
+        "explanation": "DiscountRate lưu theo tỷ lệ: 0.25 × 100 = 25%."
+      }
+    ]
+  },
+  {
+    "id": "connections",
+    "title": "Chọn Import, DirectQuery, Direct Lake và nguồn dùng chung",
+    "category": "1 · Chuẩn bị dữ liệu",
+    "objective": "Chọn cách kết nối dựa trên độ trễ, nguồn dữ liệu, quyền và khả năng vận hành.",
+    "concepts": [
+      "Import lưu bản sao dữ liệu trong semantic model; thay đổi ở nguồn cần refresh để phản ánh vào dữ liệu nhập. DirectQuery gửi truy vấn về nguồn khi báo cáo truy vấn, nên chịu ảnh hưởng hiệu năng, mạng và khả năng của nguồn. Nó không bảo đảm tức thời hoặc luôn nhanh hơn Import.",
+      "Direct Lake dùng dữ liệu Delta trong OneLake với điều kiện Fabric phù hợp. Live connection tới semantic model dùng chung tái sử dụng mô hình đã có. Privacy levels và credentials là thiết lập nguồn; parameter giúp thay đường dẫn hoặc giá trị mà không viết lại mọi bước."
+    ],
+    "steps": [
+      "Dùng Import cho bộ CSV của khóa này. Không thử chuyển file CSV thành DirectQuery: không phải connector nào cũng hỗ trợ.",
+      "Power Query → Manage Parameters → tạo DataFolder kiểu Text. Thay đường dẫn file ở bước Source bằng DataFolder & \"Sales.csv\"; thư mục phải kết thúc bằng dấu phân cách phù hợp.",
+      "Mở Data source settings, xác định nơi sửa credentials và privacy level. Không tắt kiểm tra privacy chỉ để bỏ qua lỗi ghép nguồn.",
+      "Giải tình huống: dữ liệu SQL lớn, yêu cầu thay đổi trong vài phút → đánh giá DirectQuery; dữ liệu Delta trong OneLake, có Fabric → đánh giá Direct Lake; doanh nghiệp đã có model chuẩn → xem xét dùng model chung."
+    ],
+    "expected": "Một bảng quyết định giải thích được vì sao bộ CSV dùng Import và nguồn nào cần cấu hình khác. Parameter thay nguồn thành công trên Desktop.",
+    "mistakes": [
+      "Direct Lake không phải chế độ đọc mọi file Excel/CSV từ ổ đĩa.",
+      "Đường dẫn file ở máy cá nhân không tự trở thành đường dẫn mà service truy cập được."
+    ],
+    "checks": [
+      "Phân biệt refresh dữ liệu nhập với truy vấn nguồn lúc đọc báo cáo."
+    ],
+    "sources": [
+      {
+        "title": "Import & DirectQuery",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about"
+      },
+      {
+        "title": "Direct Lake",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+      },
+      {
+        "title": "Query folding",
+        "url": "https://learn.microsoft.com/en-us/power-query/query-folding-basics"
+      },
+      {
+        "title": "Query parameters",
+        "url": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Đội phân tích đã có semantic model chuẩn, bạn chỉ cần tạo báo cáo dùng cùng định nghĩa KPI. Ưu tiên gì?",
+        "options": [
+          "Tạo lại toàn bộ dữ liệu trong một CSV.",
+          "Kết nối semantic model dùng chung.",
+          "Chuyển tất cả cột sang text."
+        ],
+        "answer": 1,
+        "explanation": "Dùng mô hình chung giúp tái sử dụng định nghĩa và quyền truy cập; vẫn cần được cấp quyền phù hợp."
+      }
+    ]
+  },
+  {
+    "id": "data-quality",
+    "title": "Profile dữ liệu, xử lý null và lỗi kiểu dữ liệu",
+    "category": "1 · Chuẩn bị dữ liệu",
+    "objective": "Phát hiện lỗi trước khi xóa hoặc thay giá trị, và kiểm tra cả tập dữ liệu.",
+    "concepts": [
+      "Power Query có Column quality, Column distribution và Column profile. Profiling mặc định dựa trên 1.000 dòng đầu; có thể chuyển sang toàn bộ tập dữ liệu. Null, chuỗi rỗng và error không có cùng ý nghĩa.",
+      "Khóa dimension cần duy nhất và khớp kiểu với khóa fact. Quyết định giữ, sửa, tách riêng hay loại dòng lỗi phải dựa trên nghiệp vụ và được kiểm tra số dòng trước/sau."
+    ],
+    "steps": [
+      "Power Query → View → bật các công cụ profiling. Ở thanh dưới chọn profiling dựa trên toàn bộ dataset.",
+      "Tạo bản Duplicate của Sales để thử lỗi, đặt tên Sales_QualityLab và tắt Enable load cho bản thử nghiệm.",
+      "Trong bản thử, thêm một dòng Quantity là text \"unknown\" hoặc sửa CSV bản sao. Đổi Quantity sang Whole number rồi giữ riêng các dòng error để xem nguyên nhân.",
+      "Tạo bản thử Products có ProductID bị trùng, Group By ProductID và đếm dòng để phát hiện; không remove duplicates mà chưa biết bản nào đúng.",
+      "Chuẩn hóa khóa text bằng Trim/Clean; kiểm tra mã P01, P02, P03 đều có trong Products. Giữ nguyên Sales/Products sạch cho các bài sau."
+    ],
+    "expected": "Queries chính vẫn có Sales = 6 dòng, Products = 3 dòng, Regions = 2 dòng. Query kiểm tra lỗi chỉ chứa dòng lỗi do bạn chủ động tạo.",
+    "mistakes": [
+      "Thay null doanh thu bằng 0 có thể biến “chưa biết” thành “không có doanh thu”.",
+      "Chỉ nhìn 1.000 dòng đầu có thể bỏ qua lỗi ở phần còn lại."
+    ],
+    "checks": [
+      "Nói được mỗi thao tác làm thay đổi bao nhiêu dòng và vì sao."
+    ],
+    "sources": [
+      {
+        "title": "Data profiling",
+        "url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools"
+      },
+      {
+        "title": "Quan hệ mô hình",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "File có 50.000 dòng; profiling đang báo không có lỗi trên 1.000 dòng đầu. Kết luận nào đúng?",
+        "options": [
+          "Toàn bộ 50.000 dòng chắc chắn sạch.",
+          "Cần profile toàn bộ dataset hoặc kiểm tra bổ sung.",
+          "Chỉ cần đổi mọi cột thành text."
+        ],
+        "answer": 1,
+        "explanation": "Mẫu 1.000 dòng đầu không đủ chứng minh dữ liệu còn lại không có lỗi."
+      }
+    ]
+  },
+  {
+    "id": "power-query-transforms",
+    "title": "Merge, Append, Unpivot và query trung gian",
+    "category": "1 · Chuẩn bị dữ liệu",
+    "objective": "Tạo bảng phân tích mà không nhân đôi doanh thu hoặc giữ cấu trúc cột tháng khó dùng.",
+    "concepts": [
+      "Merge nối theo khóa và loại join; khi expand một bảng phải nhiều dòng trên một khóa, số dòng bên trái có thể tăng. Append xếp thêm dòng và khớp cột theo tên, không theo vị trí. Reference dựa trên query có sẵn; Duplicate sao chép các bước để phát triển riêng.",
+      "Unpivot chuyển các cột tháng thành hai cột thuộc tính/giá trị. Group By tổng hợp làm thay đổi grain. Các nguồn JSON hoặc cấu trúc record/list cần được chuyển thành bảng và expand đúng cấp."
+    ],
+    "steps": [
+      "Tạo Reference từ Sales, đặt tên Sales_WithCost. Merge với Products theo ProductID, dùng Left outer, expand UnitCost. Kết quả vẫn phải có 6 dòng.",
+      "Thử Append hai query lọc tháng 1 và tháng 2 → có 4 dòng. Đổi tên một cột ở bản thử để quan sát null xuất hiện khi tên cột không khớp.",
+      "Nhập TargetsWide.csv; giữ Region, chọn các cột còn lại → Unpivot Columns. Đổi Attribute thành Month, Value thành Target.",
+      "Group By Region trong một query thử, tính tổng Target; so lại trước/sau khi unpivot.",
+      "Trên bản sao Targets đã unpivot, Pivot Column Month với Value = Target để khôi phục cột tháng; chọn cách aggregate phù hợp. Thử Transpose trên một bảng thử riêng và kiểm tra tiêu đề vì transpose chỉ chuyển nội dung, không giữ header gốc.",
+      "Tạo Blank query → Advanced Editor, chạy M bên dưới để đọc RegionsNested.json thành bảng. DataFolder là parameter Text đã tạo ở bài kết nối, có dấu phân cách cuối thư mục. Đặt tên RegionsFromJSON và tắt Enable load nếu chỉ dùng để luyện.",
+      "Tắt Enable load cho query staging không cần có trong model. Không tắt load của Sales/Products/Regions được dùng trong mô hình chính."
+    ],
+    "expected": "Sales_WithCost có 6 dòng; bảng Targets sau unpivot có 6 dòng. North có tổng mục tiêu 1.050, South có 900 (nghìn đồng). RegionsFromJSON có 2 dòng, 2 cột Region/Target, lần lượt North/300 và South/250.",
+    "mistakes": [
+      "Nếu Products có ProductID trùng, merge rồi expand có thể nhân doanh thu.",
+      "Reference không bảo đảm nguồn chỉ được đọc một lần; không coi nó là cache tự động."
+    ],
+    "checks": [
+      "Phân biệt thêm cột theo khóa, thêm dòng và chuyển cột thành dòng."
+    ],
+    "sources": [
+      {
+        "title": "Merge queries",
+        "url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview"
+      },
+      {
+        "title": "Append queries",
+        "url": "https://learn.microsoft.com/en-us/power-query/append-queries"
+      },
+      {
+        "title": "Unpivot",
+        "url": "https://learn.microsoft.com/en-us/power-query/unpivot-column"
+      },
+      {
+        "title": "Query folding",
+        "url": "https://learn.microsoft.com/en-us/power-query/query-folding-basics"
+      },
+      {
+        "title": "Pivot columns",
+        "url": "https://learn.microsoft.com/en-us/power-query/pivot-columns"
+      },
+      {
+        "title": "Transpose",
+        "url": "https://learn.microsoft.com/en-us/power-query/transpose-table"
+      },
+      {
+        "title": "Table.FromRecords",
+        "url": "https://learn.microsoft.com/en-us/powerquery-m/table-fromrecords"
+      },
+      {
+        "title": "Json.Document",
+        "url": "https://learn.microsoft.com/en-us/powerquery-m/json-document"
+      }
+    ],
+    "code": {
+      "language": "Power Query M · Advanced Editor",
+      "text": "let\n    Source = Json.Document(File.Contents(DataFolder & \"RegionsNested.json\")),\n    AsTable = Table.FromRecords(Source),\n    Typed = Table.TransformColumnTypes(AsTable, {{\"Region\", type text}, {\"Target\", type number}})\nin\n    Typed"
+    },
+    "table": {
+      "columns": [
+        "Region",
+        "Month",
+        "Target"
+      ],
+      "rows": [
+        [
+          "North",
+          "2025-01",
+          "300"
+        ],
+        [
+          "North",
+          "2025-02",
+          "400"
+        ],
+        [
+          "North",
+          "2025-03",
+          "350"
+        ],
+        [
+          "South",
+          "2025-01",
+          "250"
+        ],
+        [
+          "South",
+          "2025-02",
+          "350"
+        ],
+        [
+          "South",
+          "2025-03",
+          "300"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Hai file bán hàng có cùng cấu trúc, một file tháng 1 và một file tháng 2. Muốn gom tất cả giao dịch thì dùng gì?",
+        "options": [
+          "Append",
+          "Merge để nhân mỗi dòng với mọi dòng khác",
+          "Pivot"
+        ],
+        "answer": 0,
+        "explanation": "Append thêm các dòng vào một bảng, với cột khớp theo tên."
+      }
+    ]
+  },
+  {
+    "id": "star-schema",
+    "title": "Star schema, khóa và chiều lọc",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Xây mô hình để slicer lọc đúng fact mà không tạo đường lọc mơ hồ.",
+    "concepts": [
+      "Sales là fact ở grain một dòng bán hàng trong bộ mẫu; Products và Regions là dimension. Khóa phía “1” phải duy nhất. Quan hệ xác định cách bộ lọc đi từ dimension tới fact, không phải thao tác merge vật lý hai bảng.",
+      "Mặc định phù hợp cho lab là quan hệ 1:* và Single từ dimension sang Sales. Many-to-many và Both chỉ nên chọn khi mô hình nghiệp vụ thật sự cần, sau khi kiểm tra đường lọc. Thiết lập format, sort và summarization là một phần của model."
+    ],
+    "steps": [
+      "Model view → tạo Products[ProductID] 1 → * Sales[ProductID], Active, Single.",
+      "Tạo Regions[Region] 1 → * Sales[Region], Active, Single. Không nối Products trực tiếp Regions.",
+      "Đặt Sales[OrderID] không tự tổng hợp; ẩn các khóa kỹ thuật khỏi giao diện người đọc nhưng giữ trong model.",
+      "Tạo measure Quantity = SUM(Sales[Quantity]). Đặt Products[ProductName] và [Quantity] vào table.",
+      "Chọn North từ slicer Regions[Region]; kiểm tra chỉ còn đơn 1, 3, 5."
+    ],
+    "expected": "Quantity tổng = 11; lọc North = 7; lọc South = 4. Theo ProductID: P01 = 5, P02 = 3, P03 = 3.",
+    "mistakes": [
+      "Dùng cột vùng không liên kết làm slicer sẽ không lọc Sales như mong muốn.",
+      "Ẩn cột khỏi Data pane là thao tác trình bày, không phải bảo mật."
+    ],
+    "checks": [
+      "Giải thích được phía 1, phía * và hướng bộ lọc trên sơ đồ."
+    ],
+    "sources": [
+      {
+        "title": "Star schema",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+      },
+      {
+        "title": "Quan hệ mô hình",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand"
+      }
+    ],
+    "code": null,
+    "table": {
+      "columns": [
+        "Dimension",
+        "Quan hệ",
+        "Fact"
+      ],
+      "rows": [
+        [
+          "Products[ProductID]",
+          "1 → * · Single",
+          "Sales[ProductID]"
+        ],
+        [
+          "Regions[Region]",
+          "1 → * · Single",
+          "Sales[Region]"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Slicer Products không làm đổi số bán hàng. Việc nên kiểm tra trước là gì?",
+        "options": [
+          "Màu nền biểu đồ.",
+          "Quan hệ, khóa và chiều lọc từ Products sang Sales.",
+          "Đổi SUM thành COUNT không cần kiểm tra."
+        ],
+        "answer": 1,
+        "explanation": "Slicer cần một đường quan hệ hợp lệ để filter context tới được fact."
+      }
+    ]
+  },
+  {
+    "id": "dates-relationships",
+    "title": "Bảng ngày, sort tháng và ngày đặt/giao hàng",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Tạo date dimension liên tục và phân biệt các vai trò của ngày.",
+    "concepts": [
+      "Với các công thức classic time intelligence trong lab, dùng bảng ngày riêng: ngày duy nhất, không null, liên tục và phủ trọn năm. Mark as date table bằng cột Date. Dữ liệu mẫu có hai ngày nghiệp vụ: OrderDate và ShipDate.",
+      "Một quan hệ active chọn ngày mặc định; quan hệ inactive có thể được sử dụng trong measure bằng USERELATIONSHIP. Nếu cần lọc độc lập ngày đặt và ngày giao cùng lúc, dùng hai date dimension đóng vai trò riêng."
+    ],
+    "steps": [
+      "Modeling → New table, dán công thức Date bên dưới. Tạo quan hệ active Date[Date] → Sales[OrderDate].",
+      "Mark as date table, chọn Date[Date]. Sort Date[Month] by Date[MonthNo]; Sort Date[YearMonth] by Date[YearMonthSort].",
+      "Tạo quan hệ Date[Date] → Sales[ShipDate] nhưng để inactive. Mỗi quan hệ đều 1:* và Single.",
+      "Trong visual, dùng YearMonth của Date thay vì text tháng trong Sales. Đối chiếu sáu ngày đặt hàng.",
+      "Ở bài time intelligence sẽ viết measure theo ngày giao để thấy đơn tháng 1 được giao sang tháng 2."
+    ],
+    "expected": "Date phủ 01/01/2024–31/12/2025, có 731 ngày. Thứ tự tháng đúng theo thời gian; số ngày trong Date lớn hơn số ngày có giao dịch là bình thường.",
+    "mistakes": [
+      "Cột Date có phần giờ khác nhau sẽ khó khớp khóa ngày; đặt đúng kiểu Date.",
+      "Sort tên tháng alphabet không bảo đảm thứ tự Jan, Feb, Mar."
+    ],
+    "checks": [
+      "Nêu được khi nào dùng quan hệ inactive và khi nào tách hai date dimension."
+    ],
+    "sources": [
+      {
+        "title": "Bảng ngày",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables"
+      },
+      {
+        "title": "USERELATIONSHIP",
+        "url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax"
+      },
+      {
+        "title": "Quan hệ mô hình",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand"
+      }
+    ],
+    "code": {
+      "language": "DAX · New table",
+      "text": "Date =\nADDCOLUMNS (\n    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2025, 12, 31 ) ),\n    \"Year\", YEAR ( [Date] ),\n    \"Month\", FORMAT ( [Date], \"MMM\" ),\n    \"MonthNo\", MONTH ( [Date] ),\n    \"YearMonth\", FORMAT ( [Date], \"yyyy-MM\" ),\n    \"YearMonthSort\", YEAR ( [Date] ) * 100 + MONTH ( [Date] )\n)"
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Muốn một slicer lọc ngày đặt và slicer khác lọc ngày giao độc lập, thiết kế nào phù hợp?",
+        "options": [
+          "Một bảng ngày với hai quan hệ đều active giữa cùng hai bảng.",
+          "Hai date dimension theo hai vai trò, mỗi bảng có quan hệ active phù hợp.",
+          "Xóa tất cả quan hệ ngày."
+        ],
+        "answer": 1,
+        "explanation": "Các date dimension theo vai trò cho phép hai bộ lọc ngày độc lập."
+      }
+    ]
+  },
+  {
+    "id": "dax-fundamentals",
+    "title": "Measure, row context và CALCULATE",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Tính doanh thu sau giảm giá và tỷ trọng có mẫu số đúng.",
+    "concepts": [
+      "Calculated column tạo giá trị theo từng dòng khi tính model; measure được đánh giá theo filter context khi truy vấn. SUMX lặp từng dòng của một bảng để tính biểu thức, rồi cộng kết quả. CALCULATE đánh giá biểu thức trong filter context đã thay đổi.",
+      "DIVIDE xử lý mẫu số 0 bằng BLANK mặc định. Khi tính tỷ trọng, quyết định rõ bộ lọc nào phải bỏ và bộ lọc nào phải giữ; bỏ mọi filter có thể làm mẫu số sai phạm vi nghiệp vụ."
+    ],
+    "steps": [
+      "Tạo từng measure bên dưới bằng New measure; không dán tất cả vào một measure. Các tên bảng phải khớp Sales và Regions.",
+      "Hiển thị [Revenue] trong card không có filter, format đơn vị nghìn đồng, display units None để đọc đúng số.",
+      "Tạo table gồm Regions[Region], [Revenue], [Region Share]; format Region Share thành Percentage.",
+      "Lọc tháng 1/2025 bằng Date[YearMonth]. Mẫu số của Region Share phải còn giữ filter tháng.",
+      "Thử thay North thành South trong slicer và giải thích vì sao measure thay đổi, còn cột đã tính theo dòng không tính lại từng giá trị.",
+      "Thử New column: LineRevenue = Sales[Quantity] * Sales[UnitPrice] * (1 - Sales[DiscountRate]); rồi New measure: Revenue from column = SUM(Sales[LineRevenue]). So với [Revenue] để phân biệt giá trị trên dòng và tổng theo filter context."
+    ],
+    "expected": "Revenue tổng = 1.430; North = 800, South = 630. Tỷ trọng toàn kỳ lần lượt khoảng 55,94% và 44,06%. Tháng 1: North = 200/380, South = 180/380.",
+    "mistakes": [
+      "SUM(UnitPrice) × SUM(Quantity) không tính đúng doanh thu từng dòng.",
+      "REMOVEFILTERS(Regions) loại filter vùng, không loại filter Date."
+    ],
+    "checks": [
+      "Tự tính đơn 2: 1 × 200 × (1 − 0.1) = 180."
+    ],
+    "sources": [
+      {
+        "title": "SUMX",
+        "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+      },
+      {
+        "title": "CALCULATE",
+        "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+      },
+      {
+        "title": "DIVIDE",
+        "url": "https://learn.microsoft.com/en-us/dax/divide-function-dax"
+      },
+      {
+        "title": "Calculated columns",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns"
+      },
+      {
+        "title": "REMOVEFILTERS",
+        "url": "https://learn.microsoft.com/en-us/dax/removefilters-function-dax"
+      }
+    ],
+    "code": {
+      "language": "DAX · Tạo riêng từng measure",
+      "text": "Revenue =\nSUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] * ( 1 - Sales[DiscountRate] ) )\n\nOrders = DISTINCTCOUNT ( Sales[OrderID] )\n\nRegion Share =\nDIVIDE ( [Revenue], CALCULATE ( [Revenue], REMOVEFILTERS ( Regions ) ) )"
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Muốn tính Revenue cho từng dòng rồi cộng, công thức nào đúng với lab?",
+        "options": [
+          "SUMX(Sales, Sales[Quantity] * Sales[UnitPrice] * (1 - Sales[DiscountRate]))",
+          "SUM(Sales[Quantity]) * SUM(Sales[UnitPrice])",
+          "COUNTROWS(Products)"
+        ],
+        "answer": 0,
+        "explanation": "SUMX nhân số lượng, giá và tỷ lệ còn lại trên cùng dòng trước khi cộng."
+      }
+    ]
+  },
+  {
+    "id": "dax-time-intelligence",
+    "title": "YTD, năm trước và doanh thu theo ngày giao",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Áp dụng time intelligence có điều kiện ngày rõ ràng và đọc BLANK đúng.",
+    "concepts": [
+      "TOTALYTD với cột ngày trong lab tính lũy kế từ đầu năm tới thời điểm trong filter context. Công thức này dùng bảng Date đã thiết lập ở bài trước, cùng quan hệ active tới OrderDate.",
+      "USERELATIONSHIP chỉ định dùng quan hệ ngày giao trong phép tính. Nếu năm trước không có giao dịch, Revenue PY có thể là BLANK; không tự diễn giải thành mức tăng trưởng 100%."
+    ],
+    "steps": [
+      "Tạo các measure bên dưới. Lập table với Date[YearMonth], Revenue, Revenue YTD.",
+      "Chỉ lọc quý I/2025 và đối chiếu các giá trị trong bảng kết quả. Gỡ các slicer sản phẩm/vùng khi kiểm tra tổng.",
+      "Thêm Revenue by Ship Date; đơn 2 đặt 10/01 nhưng giao 01/02 nên chuyển 180 sang tháng 2.",
+      "Thử Revenue PY ở năm 2025. Bộ mẫu không có doanh thu năm 2024; ghi nhận đây là thiếu dữ liệu đối chiếu chứ không phải lỗi công thức."
+    ],
+    "expected": "Theo ngày đặt: tháng 1 = 380, tháng 2 = 600, tháng 3 = 450; YTD = 380, 980, 1.430. Theo ngày giao: tháng 1 = 200, tháng 2 = 780, tháng 3 = 450.",
+    "mistakes": [
+      "Bảng ngày chỉ chứa ngày có đơn hàng không đáp ứng yêu cầu liên tục của cách time intelligence dùng ở đây.",
+      "Đừng dùng RUNNINGSUM theo thứ tự visual để thay mọi trường hợp lũy kế lịch."
+    ],
+    "checks": [
+      "So sánh được OrderDate và ShipDate mà không sửa dữ liệu gốc."
+    ],
+    "sources": [
+      {
+        "title": "TOTALYTD",
+        "url": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax"
+      },
+      {
+        "title": "Bảng ngày",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables"
+      },
+      {
+        "title": "USERELATIONSHIP",
+        "url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax"
+      },
+      {
+        "title": "SAMEPERIODLASTYEAR",
+        "url": "https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax"
+      }
+    ],
+    "code": {
+      "language": "DAX · Tạo riêng từng measure",
+      "text": "Revenue YTD = TOTALYTD ( [Revenue], 'Date'[Date] )\n\nRevenue PY =\nCALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )\n\nRevenue by Ship Date =\nCALCULATE ( [Revenue], USERELATIONSHIP ( 'Date'[Date], Sales[ShipDate] ) )"
+    },
+    "table": {
+      "columns": [
+        "Tháng 2025",
+        "Revenue",
+        "Revenue YTD",
+        "Theo ngày giao"
+      ],
+      "rows": [
+        [
+          "01",
+          "380",
+          "380",
+          "200"
+        ],
+        [
+          "02",
+          "600",
+          "980",
+          "780"
+        ],
+        [
+          "03",
+          "450",
+          "1.430",
+          "450"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Revenue PY là BLANK vì dữ liệu mẫu không có bán hàng năm 2024. Nên làm gì?",
+        "options": [
+          "Kết luận tăng trưởng luôn là 100%.",
+          "Bổ sung dữ liệu đối chiếu hoặc thể hiện chưa có dữ liệu năm trước.",
+          "Xóa bảng ngày."
+        ],
+        "answer": 1,
+        "explanation": "BLANK không phải bằng chứng về một tỷ lệ tăng trưởng cụ thể."
+      }
+    ]
+  },
+  {
+    "id": "advanced-model",
+    "title": "Semi-additive measures, quick measures và calculation groups",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Phân biệt số dư tại thời điểm với dòng phát sinh và tái sử dụng phép tính.",
+    "concepts": [
+      "Doanh thu có thể cộng qua thời gian; tồn kho snapshot không được cộng qua các ngày để suy ra tồn cuối kỳ. Với lab, lấy snapshot không trống cuối cùng trong phạm vi ngày. Khi snapshot các sản phẩm không đồng bộ, cần thiết kế riêng cách chọn thời điểm cho từng sản phẩm.",
+      "Quick measures sinh DAX để đọc và chỉnh; calculation groups áp dụng phép tính chung cho explicit measures thông qua calculation items. SELECTEDMEASURE dùng trong calculation item, không phải measure thường. Các phép thống kê như AVERAGE, MIN, MAX phải có đơn vị quan sát rõ."
+    ],
+    "steps": [
+      "Nhập Inventory.csv thành Inventory; đặt SnapshotDate kiểu Date, Stock kiểu Whole number. Nối Date[Date] → Inventory[SnapshotDate], Products[ProductID] → Inventory[ProductID], đều 1:* Single.",
+      "Tạo Closing Stock dưới đây; lọc P01 và quý I/2025. So với SUM(Inventory[Stock]) để thấy vì sao cộng tất cả snapshot không phù hợp.",
+      "Dùng Quick measure để tạo một tỷ lệ hoặc tổng; đọc DAX được sinh ra và so với measure tự viết.",
+      "Model view → Calculation group; tạo item Current = SELECTEDMEASURE() và item YTD theo công thức bên dưới. Dùng cột của group trong slicer cùng [Revenue].",
+      "Thử MIN/MAX của UnitPrice, xác định đây là giá trên dòng bán hàng, không phải giá trung bình theo sản phẩm chưa bán."
+    ],
+    "expected": "Closing Stock P01 tại cuối quý I = 25, trong khi cộng ba snapshot = 75. Chọn item YTD và tháng 2/2025 cho [Revenue] → 980.",
+    "mistakes": [
+      "Calculation groups không áp dụng cho implicit measures.",
+      "Snapshot không có dữ liệu mới nhất cho mọi sản phẩm cần logic khác; không khái quát ví dụ một sản phẩm thành mọi mô hình tồn kho."
+    ],
+    "checks": [
+      "Giải thích được phép đo additive, semi-additive và giá trị trung bình."
+    ],
+    "sources": [
+      {
+        "title": "LASTNONBLANKVALUE",
+        "url": "https://learn.microsoft.com/en-us/dax/lastnonblankvalue-function-dax"
+      },
+      {
+        "title": "Calculation groups",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+      },
+      {
+        "title": "Quick measures",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quick-measures"
+      },
+      {
+        "title": "SUMX",
+        "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+      }
+    ],
+    "code": {
+      "language": "DAX · Measure và calculation item riêng",
+      "text": "Closing Stock =\nLASTNONBLANKVALUE ( 'Date'[Date], SUM ( Inventory[Stock] ) )\n\n// Trong calculation item YTD, không phải New measure:\nCALCULATE ( SELECTEDMEASURE(), DATESYTD ( 'Date'[Date] ) )"
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Tồn kho cuối tháng P01 lần lượt 20, 30, 25. Tồn kho cuối quý từ các snapshot này là?",
+        "options": [
+          "75",
+          "25",
+          "Trung bình 25"
+        ],
+        "answer": 1,
+        "explanation": "Cuối quý dùng snapshot cuối kỳ: 25. Tổng 75 cộng ba thời điểm khác nhau."
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "Tối ưu model, Performance Analyzer và DAX query view",
+    "category": "2 · Mô hình & DAX",
+    "objective": "Đo phần chậm trước khi tối ưu và giữ đúng kết quả nghiệp vụ.",
+    "concepts": [
+      "Performance Analyzer tách thời gian xử lý DAX query, hiển thị visual và tác vụ khác; không dùng một con số tải trang để kết luận nguyên nhân. DAX query view chạy truy vấn trả bảng, khác với công thức tạo measure.",
+      "Giảm cột/dòng không cần, giảm cardinality và chọn grain phù hợp có thể giúp model gọn hơn. Query folding đẩy bước biến đổi được hỗ trợ về nguồn; với CSV không nên kỳ vọng folding như nguồn SQL."
+    ],
+    "steps": [
+      "Lưu bản sao PBIX. Mở Performance Analyzer, Start recording rồi Refresh visuals hoặc đổi slicer.",
+      "Mở một mục chậm và xem thành phần thời gian; copy DAX query để quan sát trong DAX query view.",
+      "Chạy truy vấn mẫu dưới đây để kiểm tra tổng; không nhập EVALUATE vào New measure.",
+      "Thử bỏ một cột mô tả không dùng trong bản sao, hoặc gom dữ liệu theo tháng nếu nghiệp vụ chỉ cần tháng; kiểm tra khả năng drill xuống ngày có bị mất không.",
+      "Đo lại cùng filter và cùng thao tác; đối chiếu [Revenue] trước/sau tối ưu."
+    ],
+    "expected": "Truy vấn kiểm tra trả Revenue = 1.430 và Orders = 6. Dataset nhỏ chủ yếu để luyện quy trình, không dùng để công bố mức cải thiện hiệu năng tổng quát.",
+    "mistakes": [
+      "Query folding không có nghĩa mọi bước trên mọi connector đều được chạy ở nguồn.",
+      "Giảm grain làm mất chi tiết; nhanh hơn nhưng sai nhu cầu thì không phải tối ưu tốt."
+    ],
+    "checks": [
+      "Phân biệt DAX query, measure expression và thời gian render visual."
+    ],
+    "sources": [
+      {
+        "title": "Performance Analyzer",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer"
+      },
+      {
+        "title": "DAX query view",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view"
+      },
+      {
+        "title": "Query folding",
+        "url": "https://learn.microsoft.com/en-us/power-query/query-folding-basics"
+      }
+    ],
+    "code": {
+      "language": "DAX · Chạy trong DAX query view",
+      "text": "EVALUATE\nROW ( \"Revenue\", [Revenue], \"Orders\", [Orders] )"
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Performance Analyzer cho thấy phần visual display chậm, DAX query nhanh. Bước nào phù hợp?",
+        "options": [
+          "Chỉ viết lại toàn bộ DAX ngay.",
+          "Kiểm tra số lượng, loại và cách render visual trước.",
+          "Thêm tất cả cột text vào model."
+        ],
+        "answer": 1,
+        "explanation": "Tối ưu theo thành phần đo được; thời gian render không đồng nghĩa truy vấn DAX là nguyên nhân."
+      }
+    ]
+  },
+  {
+    "id": "report-design",
+    "title": "Chọn visual, filter, format và accessibility",
+    "category": "3 · Trực quan hóa & phân tích",
+    "objective": "Tạo trang tổng quan đọc được, dùng đúng đơn vị và phạm vi lọc.",
+    "concepts": [
+      "Card tóm tắt KPI, cột/thanh so nhóm, đường theo thời gian, matrix cho số liệu chi tiết. Visual-level, page-level và report-level filters có phạm vi khác nhau. Theme và conditional formatting cần truyền tải thông tin nhất quán.",
+      "Paginated report phù hợp đầu ra nhiều trang cần bố cục in chính xác. Báo cáo tương tác thường phục vụ khám phá. Accessibility cần nhãn/alt text, thứ tự tab và tương phản; không truyền thông tin chỉ bằng màu."
+    ],
+    "steps": [
+      "Tạo trang Overview: card Revenue và Orders; biểu đồ cột doanh thu theo Products[ProductName]; biểu đồ đường theo Date[YearMonth].",
+      "Thêm slicer Regions[Region] và Date[YearMonth]. Ghi rõ đơn vị “nghìn đồng” trong tiêu đề/nhãn.",
+      "Đặt visual-level filter North lên một card thử; so với page-level filter North tác động các visual trên trang.",
+      "Áp dụng theme, dùng conditional formatting cho table doanh thu theo ngưỡng tự chọn và thêm nhãn mô tả ý nghĩa.",
+      "Thiết kế mobile layout bằng các công cụ layout trong phiên bản đang dùng; giữ KPI quan trọng trước. Kiểm tra alt text và thứ tự tab.",
+      "Tình huống cần in danh sách hàng nghìn đơn với header lặp trên mọi trang: đánh giá paginated report."
+    ],
+    "expected": "Không filter: Revenue = 1.430, Orders = 6. Theo sản phẩm P01/P02/P03 có doanh thu 500/480/450. Lọc North: Revenue = 800, Orders = 3.",
+    "mistakes": [
+      "Một card hiển thị 1.43K nhưng không ghi đơn vị có thể bị hiểu sai.",
+      "Filter trong báo cáo không thay thế row-level security."
+    ],
+    "checks": [
+      "Người khác hiểu câu hỏi báo cáo, kỳ đo, đơn vị và cách dùng slicer."
+    ],
+    "sources": [
+      {
+        "title": "Chọn visual",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview"
+      },
+      {
+        "title": "Phạm vi filter",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-add-filter"
+      },
+      {
+        "title": "Accessibility",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+      },
+      {
+        "title": "Paginated reports",
+        "url": "https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-report-builder-power-bi"
+      },
+      {
+        "title": "Mobile-optimized reports",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-about"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Bạn cần lọc North cho mọi visual trên một trang nhưng không cho trang khác. Dùng gì?",
+        "options": [
+          "Visual-level filter cho một visual bất kỳ.",
+          "Page-level filter.",
+          "Report-level filter."
+        ],
+        "answer": 1,
+        "explanation": "Page-level filter áp dụng cho trang hiện tại; report-level ảnh hưởng toàn báo cáo."
+      }
+    ]
+  },
+  {
+    "id": "report-navigation",
+    "title": "Bookmarks, tooltips, drillthrough và sync slicers",
+    "category": "3 · Trực quan hóa & phân tích",
+    "objective": "Thiết kế hành trình từ tổng quan tới chi tiết mà vẫn kiểm soát filter.",
+    "concepts": [
+      "Bookmark có thể lưu trạng thái dữ liệu, hiển thị và trang; nếu chỉ dùng để mở/đóng một panel, kiểm tra tùy chọn Data để tránh vô tình khôi phục slicer. Drillthrough chuyển sang trang chi tiết theo ngữ cảnh được truyền.",
+      "Tooltip bổ sung thông tin khi trỏ vào điểm dữ liệu. Sync slicers giúp các trang dùng cùng lựa chọn. Selection pane quản lý lớp và trạng thái ẩn/hiện, không cung cấp quyền bảo mật."
+    ],
+    "steps": [
+      "Tạo trang Product Detail, đặt Products[ProductID] vào Drillthrough filters; thêm card Revenue và nút Back.",
+      "Từ một table có ProductID trên Overview, drillthrough P02. Kiểm tra chi tiết chỉ còn P02 và Revenue = 480 khi không có filter khác.",
+      "Tạo report-page tooltip hoặc tooltip cho visual để hiện Quantity và Revenue; kiểm tra ngữ cảnh tooltip theo điểm dữ liệu.",
+      "Tạo hai bookmark mở/đóng phần trợ giúp bằng Selection pane. Nếu muốn giữ lựa chọn vùng, bỏ Data cho các bookmark này và kiểm tra lại.",
+      "Sync slicer Region giữa Overview/Product Detail. Thử đổi North, điều hướng bằng page navigator và kiểm tra phạm vi.",
+      "Kiểm tra các tùy chọn export/personalize visuals trước khi phát hành; nội dung người dùng được xuất phải vẫn phù hợp quyền của họ."
+    ],
+    "expected": "Drillthrough P02 trả Revenue = 480; nếu giữ filter North thì = 300. Bookmark trợ giúp không reset North khi cấu hình chỉ lưu hiển thị.",
+    "mistakes": [
+      "Drill down thay đổi cấp trong hierarchy; drillthrough điều hướng sang trang chi tiết.",
+      "Ẩn slicer không nhất thiết gỡ filter đang tồn tại."
+    ],
+    "checks": [
+      "Dùng được nút Back và mô tả các filter được giữ khi chuyển trang."
+    ],
+    "sources": [
+      {
+        "title": "Bookmarks",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks"
+      },
+      {
+        "title": "Drillthrough",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      },
+      {
+        "title": "Tooltips",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-visual-tooltips"
+      },
+      {
+        "title": "Slicers",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers"
+      },
+      {
+        "title": "Personalize visuals",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-personalize-visuals"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Bấm bookmark trợ giúp khiến slicer vùng bị reset. Nên kiểm tra gì?",
+        "options": [
+          "Tùy chọn Data được lưu trong bookmark.",
+          "Độ dày đường viền.",
+          "Tên file PBIX."
+        ],
+        "answer": 0,
+        "explanation": "Bookmark lưu Data có thể khôi phục filter/slicer; khi chỉ đổi hiển thị, kiểm tra và tắt tùy chọn này nếu phù hợp."
+      }
+    ]
+  },
+  {
+    "id": "analytics",
+    "title": "Xu hướng, nhóm, AI visuals và giới hạn kết luận",
+    "category": "3 · Trực quan hóa & phân tích",
+    "objective": "Chọn công cụ phân tích phù hợp mà không suy diễn từ sáu dòng mẫu.",
+    "concepts": [
+      "Grouping gom các danh mục; binning chia giá trị số thành khoảng. Decomposition tree phân rã measure theo dimension, còn Key influencers tìm yếu tố liên quan tới chỉ tiêu trong dữ liệu. Các kết quả gợi ý không tự chứng minh quan hệ nhân quả.",
+      "Reference lines/error bars/forecasting giúp bổ sung bối cảnh khi visual và dữ liệu hỗ trợ. Anomaly detection có điều kiện của visual chuỗi thời gian; bộ mẫu quý I chỉ có ba điểm tháng, không đủ để tự diễn giải mô hình dự báo hay bất thường đáng tin."
+    ],
+    "steps": [
+      "Tạo decomposition tree: Analyze = [Revenue], Explain by = Region và ProductName. Kiểm tra phân rã North = 800, South = 630.",
+      "Tạo nhóm hai sản phẩm P01/P02 vào một nhóm thử; doanh thu nhóm đó = 980, nhóm P03 = 450.",
+      "Thử bin Quantity thành khoảng và kiểm tra cách phân ranh; giải thích vì sao bin không giống gộp danh mục.",
+      "Mở tùy chọn Analyze/Analytics của visual phù hợp. Xác định reference line, error bars hoặc forecast hỗ trợ ở loại visual nào trong phiên bản đang dùng.",
+      "Đọc ví dụ chính thức về Key influencers và anomaly detection; luyện bằng dữ liệu đủ dài trong tutorial Microsoft thay vì khẳng định phát hiện trên bộ sáu dòng."
+    ],
+    "expected": "Các nhánh decomposition cộng lại đúng 1.430. Bạn nêu được giới hạn của mẫu nhỏ và phân biệt mô tả, quan hệ thống kê, nguyên nhân.",
+    "mistakes": [
+      "Doanh thu cao hơn ở một nhóm không chứng minh nhóm đó gây ra tăng trưởng.",
+      "Không bật forecasting rồi coi ba điểm tháng là đủ để dự báo kinh doanh."
+    ],
+    "checks": [
+      "Phân biệt grouping, binning, decomposition và phân tích yếu tố ảnh hưởng."
+    ],
+    "sources": [
+      {
+        "title": "Grouping & binning",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-grouping-and-binning"
+      },
+      {
+        "title": "Key influencers",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers"
+      },
+      {
+        "title": "Decomposition tree",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree"
+      },
+      {
+        "title": "Anomaly detection",
+        "url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-anomaly-detection"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Key influencers cho thấy một thuộc tính liên quan tới tỷ lệ mua cao hơn. Có thể kết luận thuộc tính đó gây ra mua hàng không?",
+        "options": [
+          "Có, vì visual dùng AI.",
+          "Không; cần xem dữ liệu, yếu tố nhiễu và thiết kế kiểm chứng.",
+          "Chỉ khi đổi màu visual."
+        ],
+        "answer": 1,
+        "explanation": "Mối liên hệ trong dữ liệu không đủ chứng minh nhân quả."
+      }
+    ]
+  },
+  {
+    "id": "copilot-visual-calculations",
+    "title": "Copilot và visual calculations trong phạm vi mới",
+    "category": "3 · Trực quan hóa & phân tích",
+    "objective": "Phân biệt phép tính trên visual với measure của model và kiểm tra đầu ra AI.",
+    "concepts": [
+      "Visual calculation được định nghĩa trên visual, làm việc với dữ liệu đã đưa vào visual. RUNNINGSUM cộng theo trục/thứ tự visual; khác với YTD dựa trên calendar của model và không phải công thức measure dùng lại ở mọi visual.",
+      "Copilot có thể hỗ trợ tạo/gợi ý trang, narrative và tóm tắt semantic model. Power BI Pro hoặc PPU riêng lẻ không đủ để bảo đảm có Copilot; còn phụ thuộc capacity, quyền và thiết lập tenant. Kiểm tra yêu cầu hiện hành trước khi thực hành."
+    ],
+    "steps": [
+      "Dùng table với Date[YearMonth] và [Revenue], lọc chỉ quý I/2025 và sort tăng dần theo thời gian.",
+      "Chọn tạo visual calculation trong giao diện visual; dán công thức Running Revenue bên dưới, không dùng New measure.",
+      "Đối chiếu kết quả 380, 980, 1.430. Thử đổi thứ tự visual để hiểu tác động lên running sum.",
+      "Nếu có Copilot: yêu cầu tạo trang doanh thu theo tháng và vùng, nêu tên các measure chuẩn; sau đó kiểm tra fields, filters và đơn vị.",
+      "Yêu cầu narrative/tóm tắt, đối chiếu mọi số liệu với card hoặc table. Nếu chưa đủ quyền Copilot, thực hiện bước kiểm chứng với một bản mô tả tự viết và đọc docs chính thức."
+    ],
+    "expected": "Running Revenue theo tháng tăng dần = 380, 980, 1.430. Narrative phải nhất quán với Revenue = 1.430; không khẳng định nguyên nhân hoặc so năm trước khi không có dữ liệu.",
+    "mistakes": [
+      "DAX của visual calculation không tự trở thành measure của semantic model.",
+      "Không coi kết quả Copilot là nguồn kiểm chứng; dùng model và dữ liệu gốc để đối chiếu."
+    ],
+    "checks": [
+      "Nêu được yếu tố cấp quyền Copilot và phạm vi của visual calculation."
+    ],
+    "sources": [
+      {
+        "title": "Visual calculations",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview"
+      },
+      {
+        "title": "Copilot cho Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction"
+      },
+      {
+        "title": "Điều kiện dùng Copilot",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-enable-power-bi"
+      }
+    ],
+    "code": {
+      "language": "DAX · Visual calculation",
+      "text": "Running Revenue = RUNNINGSUM ( [Revenue] )"
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Muốn measure lũy kế theo lịch dùng lại trên nhiều báo cáo, nên ưu tiên gì?",
+        "options": [
+          "Chỉ đặt RUNNINGSUM trên một visual rồi giả định mọi visual dùng được.",
+          "Tạo measure time intelligence trong semantic model với bảng ngày phù hợp.",
+          "Đổi giấy phép sang Pro là tự có công thức."
+        ],
+        "answer": 1,
+        "explanation": "Measure của model được tái sử dụng; visual calculation thuộc visual và chịu ngữ cảnh bố trí của nó."
+      }
+    ]
+  },
+  {
+    "id": "workspaces-apps",
+    "title": "Workspace, app, dashboard và phân phối nội dung",
+    "category": "4 · Quản lý & bảo mật",
+    "objective": "Chọn cách chia sẻ và quyền phù hợp cho người xây dựng và người xem.",
+    "concepts": [
+      "Workspace roles gồm Admin, Member, Contributor và Viewer. Quyền chỉnh sửa nội dung khác quyền đọc; người xem thường không cần Contributor. Power BI app phân phối tập nội dung theo audience; dashboard là trang tile trong service, khác report có nhiều trang.",
+      "License và capacity ảnh hưởng khả năng phát hành/xem. Sharing/app audiences không tự thay thế bảo vệ dữ liệu. Endorsement “Promoted” và “Certified” giúp nhận diện nội dung; Certified phụ thuộc người có quyền chứng nhận trong tổ chức."
+    ],
+    "steps": [
+      "Với tài khoản có quyền, tạo workspace luyện tập riêng. Publish PBIX vào workspace đó; không ghi đè report production của tổ chức.",
+      "Lập bảng vai trò: người sửa model, người cập nhật report, người chỉ xem; chọn quyền tối thiểu theo nhu cầu.",
+      "Nếu được phép phát hành app, tạo audience người xem và kiểm tra bằng tài khoản người nhận. Không mặc định mọi tài khoản miễn phí đều mở được.",
+      "Pin một visual lên dashboard. Phân biệt dashboard tile với trang báo cáo trước khi tạo alert.",
+      "Thiết lập subscription và xem tùy chọn data alert cho tile hỗ trợ, như KPI/gauge/card phù hợp; không giả định mọi visual đều có alert.",
+      "Đọc quy trình promotion/certification; yêu cầu người có quyền chứng nhận nếu muốn Certified."
+    ],
+    "expected": "Người xem chỉ truy cập nội dung đã phân phối, không có quyền sửa model. Có bảng giải thích workspace/report/app/dashboard và điều kiện license cần kiểm tra.",
+    "mistakes": [
+      "Publish to web là công khai; không dùng cho dữ liệu nội bộ cần kiểm soát quyền.",
+      "Subscription gửi nội dung theo lịch; data alert dựa trên điều kiện dữ liệu, không phải cùng một tính năng."
+    ],
+    "checks": [
+      "Biết cần kiểm tra cả vai trò, quyền item và điều kiện license/capacity."
+    ],
+    "sources": [
+      {
+        "title": "Workspace roles",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces"
+      },
+      {
+        "title": "Phân phối app",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps"
+      },
+      {
+        "title": "Chia sẻ nội dung",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards"
+      },
+      {
+        "title": "Endorsement",
+        "url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+      },
+      {
+        "title": "Data alerts",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts"
+      },
+      {
+        "title": "Subscriptions",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe"
+      }
+    ],
+    "code": null,
+    "table": {
+      "columns": [
+        "Vai trò",
+        "Cách dùng trong tình huống lab"
+      ],
+      "rows": [
+        [
+          "Admin",
+          "Quản trị workspace"
+        ],
+        [
+          "Member",
+          "Quản lý/phát hành nội dung theo quyền"
+        ],
+        [
+          "Contributor",
+          "Tạo và sửa nội dung"
+        ],
+        [
+          "Viewer",
+          "Đọc nội dung, kiểm tra RLS với quyền phù hợp"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Nhân viên chỉ cần xem report theo vùng và chịu RLS. Vai trò workspace phù hợp là?",
+        "options": [
+          "Admin",
+          "Contributor",
+          "Viewer"
+        ],
+        "answer": 2,
+        "explanation": "Viewer phù hợp quyền đọc; Admin/Member/Contributor có quyền chỉnh sửa nên không bị RLS giới hạn theo cách của Viewer."
+      }
+    ]
+  },
+  {
+    "id": "refresh",
+    "title": "Gateway, scheduled refresh và automatic page refresh",
+    "category": "4 · Quản lý & bảo mật",
+    "objective": "Phân biệt cập nhật semantic model với làm mới truy vấn của trang báo cáo.",
+    "concepts": [
+      "Import cần refresh để nạp thay đổi từ nguồn. Khi service không truy cập trực tiếp được nguồn nội bộ, on-premises data gateway tạo đường kết nối; cần máy gateway chạy, nguồn/credentials khớp và quyền sử dụng gateway.",
+      "Automatic page refresh hỗ trợ các tình huống DirectQuery, theo giới hạn loại kết nối và capacity; không thay scheduled refresh của Import. DirectQuery vẫn có những nhu cầu xử lý metadata hoặc cấu hình riêng, nên không hiểu là “không bao giờ cần quản lý refresh”."
+    ],
+    "steps": [
+      "Publish bản lab Import; mở settings của semantic model và xác định connections/credentials, gateway nếu cần, scheduled refresh và refresh history.",
+      "Với CSV nằm trên máy Windows, muốn service lấy file cập nhật phải có đường truy cập phù hợp và gateway được cấu hình. Nếu không có, ghi nhận bài service là bài đọc/tình huống.",
+      "Sửa bản CSV nguồn bằng một giao dịch thử trong bản sao; refresh trong Desktop để thấy sự khác biệt giữa lưu file và refresh.",
+      "Nếu gateway có sẵn, kiểm tra mapping nguồn, credentials và quyền, chạy refresh thủ công rồi đọc history; chỉ đặt lịch sau khi lần chạy thủ công thành công.",
+      "Đọc automatic page refresh cho report DirectQuery. Giải thích vì sao bật nó không nạp lại một model Import từ file trên máy cá nhân."
+    ],
+    "expected": "Bạn mô tả được nguồn → gateway khi cần → semantic model → report. Khi lỗi refresh, xác định được lỗi ở credentials, đường dẫn, gateway hoặc nguồn thay vì chỉ bấm refresh nhiều lần.",
+    "mistakes": [
+      "Máy gateway tắt thì lịch refresh phụ thuộc gateway có thể thất bại.",
+      "Refresh visual không đồng nghĩa cập nhật toàn bộ dữ liệu Import từ nguồn."
+    ],
+    "checks": [
+      "Giải thích được refresh history và khi nào cần gateway."
+    ],
+    "sources": [
+      {
+        "title": "Data refresh",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
+      },
+      {
+        "title": "On-premises gateway",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem"
+      },
+      {
+        "title": "Automatic page refresh",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-automatic-page-refresh"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Model Import lấy CSV nội bộ; người dùng bật automatic page refresh. CSV sẽ được nạp lại theo tùy chọn đó không?",
+        "options": [
+          "Có, không cần bất kỳ cấu hình nào.",
+          "Không; cần cơ chế refresh model và khả năng truy cập nguồn phù hợp.",
+          "Chỉ cần ẩn bảng Sales."
+        ],
+        "answer": 1,
+        "explanation": "Automatic page refresh không thay cơ chế nạp dữ liệu vào model Import."
+      }
+    ]
+  },
+  {
+    "id": "rls-governance",
+    "title": "RLS, quyền Build và sensitivity labels",
+    "category": "4 · Quản lý & bảo mật",
+    "objective": "Giới hạn dữ liệu theo vùng và kiểm tra bằng đúng vai trò người đọc.",
+    "concepts": [
+      "RLS lọc các dòng được phép xem trong semantic model. Workspace Viewer chịu RLS; Admin, Member, Contributor có quyền sửa nên không bị giới hạn này. Build cho phép dùng model để xây nội dung, không tự vô hiệu hóa RLS với Viewer.",
+      "Sensitivity labels phân loại nội dung và có thể bảo vệ đầu ra được hỗ trợ theo cấu hình; chúng không thay quyền truy cập item hoặc RLS. Dynamic RLS có thể dùng USERPRINCIPALNAME và bảng ánh xạ người-vùng, nhưng phải test bằng danh tính thực tế."
+    ],
+    "steps": [
+      "Trong Desktop, Manage roles → tạo NorthOnly; đặt biểu thức [Region] = \"North\" trên bảng Regions.",
+      "View as → NorthOnly, kiểm tra Revenue = 800 và chỉ có 3 OrderID. Tạo thêm SouthOnly trên bản luyện tập nếu muốn so sánh.",
+      "Publish tới workspace lab; vào Security của semantic model, gán tài khoản/nhóm người đọc vào role. Kiểm tra tài khoản đó là Viewer, không phải Contributor.",
+      "Test as role và kiểm tra người dùng thực tế theo điều kiện được hỗ trợ. Không cấp đồng thời NorthOnly/SouthOnly nếu muốn người đó chỉ xem một vùng: nhiều role có thể mở rộng tập dữ liệu được xem.",
+      "Đọc dynamic RLS với USERPRINCIPALNAME; dùng bảng ánh xạ chỉ khi quy mô cần và có test từng người.",
+      "Nếu tenant cho phép, áp dụng sensitivity label phù hợp; kiểm tra quyền item, Build và cách export riêng."
+    ],
+    "expected": "NorthOnly → Revenue 800; SouthOnly → 630. Người có quyền chỉnh sửa không phải đối tượng hợp lệ để chứng minh RLS đã khóa như Viewer.",
+    "mistakes": [
+      "Slicer North hoặc hide Region không bảo vệ dữ liệu.",
+      "Gán role trong Desktop chưa tự gán membership cho người dùng trên service."
+    ],
+    "checks": [
+      "Kiểm tra được dữ liệu, role membership và workspace role của một người xem."
+    ],
+    "sources": [
+      {
+        "title": "Row-level security",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      },
+      {
+        "title": "Workspace roles",
+        "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces"
+      },
+      {
+        "title": "Sensitivity labels",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-apply-data-sensitivity-labels"
+      }
+    ],
+    "code": {
+      "language": "DAX · Filter role trên Regions",
+      "text": "[Region] = \"North\""
+    },
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Một Contributor vẫn thấy toàn bộ dữ liệu dù bạn thêm họ vào NorthOnly. Vì sao?",
+        "options": [
+          "RLS không áp dụng cho workspace role có quyền sửa như Contributor.",
+          "DAX luôn bị lỗi khi tên vùng là North.",
+          "Viewer cũng luôn bỏ qua RLS."
+        ],
+        "answer": 0,
+        "explanation": "Trong workspace, RLS áp dụng cho Viewer; các vai trò chỉnh sửa không bị giới hạn tương tự."
+      }
+    ]
+  },
+  {
+    "id": "case-study",
+    "title": "Case tổng hợp: từ CSV tới báo cáo có kiểm soát",
+    "category": "Tổng ôn & đi thi",
+    "objective": "Tự dựng lại quy trình và chứng minh kết quả bằng số liệu đối chiếu.",
+    "concepts": [
+      "Case này tổng hợp các kỹ năng trong phạm vi PL-300: chuẩn bị dữ liệu, mô hình hóa, DAX, trực quan hóa và bảo mật. Một cửa hàng muốn xem doanh thu sau giảm giá theo tháng, sản phẩm và vùng; quản lý North chỉ được đọc vùng North.",
+      "Kết quả tốt cần đúng grain, khóa, phép tính, trải nghiệm báo cáo và quyền xem. Hãy làm trên PBIX mới để kiểm tra khả năng tự thực hiện thay vì sửa file đã có sẵn đáp án."
+    ],
+    "steps": [
+      "Tạo file mới, import Sales/Products/Regions đúng kiểu. Tự tạo bảng Date và star schema như các bài trước.",
+      "Tự viết Revenue, Orders, Revenue YTD và Revenue by Ship Date, rồi tạo visual theo tháng/sản phẩm/vùng.",
+      "Tạo Overview và Product Detail có drillthrough; kiểm tra slicers và bookmark trợ giúp.",
+      "Tạo NorthOnly, kiểm tra bằng View as; nếu có service, publish workspace lab và gán Viewer với role membership đúng.",
+      "Mở Performance Analyzer, ghi một lần đo có filter rõ ràng; xác định một thao tác cải thiện mà không làm sai tổng.",
+      "Nộp PBIX, ảnh trang tổng quan và một bảng kiểm chứng; ghi rõ phần service nào đã thử thực tế, phần nào mới giải tình huống."
+    ],
+    "expected": "Đạt các tiêu chí trong bảng dưới; mỗi chênh lệch phải truy ngược được tới dòng dữ liệu, filter hoặc quan hệ. Dùng bảng kiểm chứng để xác định những kỹ năng cần luyện thêm trước khi thi.",
+    "mistakes": [
+      "Không cộng tỷ trọng hoặc tồn kho snapshot như doanh thu phát sinh.",
+      "Giải thích từng bước thực hiện và đối chiếu kỹ năng liên quan trong phạm vi PL-300."
+    ],
+    "checks": [
+      "Tự giải thích được mọi số trên report và quyền của người xem."
+    ],
+    "sources": [
+      {
+        "title": "SUMX",
+        "url": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+      },
+      {
+        "title": "USERELATIONSHIP",
+        "url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax"
+      },
+      {
+        "title": "Row-level security",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      },
+      {
+        "title": "Performance Analyzer",
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer"
+      }
+    ],
+    "code": null,
+    "table": {
+      "columns": [
+        "Kiểm tra",
+        "Kết quả khi không có filter phụ"
+      ],
+      "rows": [
+        [
+          "Revenue toàn kỳ",
+          "1.430 nghìn đồng"
+        ],
+        [
+          "Orders / Quantity",
+          "6 / 11"
+        ],
+        [
+          "Revenue North / South",
+          "800 / 630"
+        ],
+        [
+          "Revenue P01 / P02 / P03",
+          "500 / 480 / 450"
+        ],
+        [
+          "Revenue tháng 1 / 2 / 3",
+          "380 / 600 / 450"
+        ],
+        [
+          "Revenue YTD tháng 3",
+          "1.430"
+        ],
+        [
+          "Revenue theo ngày giao tháng 2",
+          "780"
+        ],
+        [
+          "RLS NorthOnly",
+          "3 đơn · 800 nghìn đồng"
+        ]
+      ]
+    },
+    "quiz": [
+      {
+        "prompt": "Tổng Revenue tự tính của bạn là 1.550 thay vì 1.430. Nguyên nhân nào hợp lý nhất cần kiểm tra đầu tiên?",
+        "options": [
+          "Bạn chưa áp dụng DiscountRate trong phép tính.",
+          "Các màu visual bị khác.",
+          "Bạn chọn Viewer."
+        ],
+        "answer": 0,
+        "explanation": "1.550 là tổng Quantity × UnitPrice trước giảm giá của bộ mẫu; cần tính giảm giá theo từng dòng."
+      }
+    ]
+  },
+  {
+    "id": "exam-day",
+    "title": "Đăng ký thi, ngày thi, kết quả và gia hạn",
+    "category": "Tổng ôn & đi thi",
+    "objective": "Thực hiện các bước chính thức và tách quy định thi khỏi kế hoạch ôn cá nhân.",
+    "concepts": [
+      "Đặt lịch từ trang chứng chỉ bằng tài khoản Microsoft cá nhân được liên kết với Learn; kiểm tra tên pháp lý khớp giấy tờ và hướng dẫn của đơn vị khảo thí. Giá, ngôn ngữ, hình thức và tổng thời gian phiên thi phải xác nhận khi đăng ký.",
+      "Trong kỳ thi associate có thể truy cập Microsoft Learn qua giao diện thi, với giới hạn nội dung và thời gian vẫn chạy; không có nghĩa được dùng mọi website hoặc tài liệu cá nhân. Practice Assessment và exam sandbox là tài nguyên luyện trước khi thi."
+    ],
+    "steps": [
+      "Mở trang chứng chỉ → Schedule exam → chọn lựa chọn Pearson VUE phù hợp; kiểm tra địa điểm/ngôn ngữ/múi giờ. Không đặt lịch từ link không rõ nguồn.",
+      "Kiểm tra tên pháp lý và giấy tờ, đọc email xác nhận. Nếu thi online, làm system test và chuẩn bị môi trường theo yêu cầu nhà khảo thí; nếu thi tại trung tâm, kiểm tra hướng dẫn đến địa điểm.",
+      "Trước khi đặt lịch, tự làm lại case và Practice Assessment; xem lại nhóm yếu. Dùng kết quả để điều chỉnh kế hoạch ôn theo nhóm kỹ năng.",
+      "Làm quen exam sandbox, gồm các kiểu thao tác và quy tắc điều hướng. Trong thi thật, đọc kỹ từng chỉ dẫn vì không phải phần nào cũng cho quay lại.",
+      "Sau thi đọc score report theo nhóm kỹ năng. Nếu trượt lần đầu: chờ 24 giờ; các lần sau: 14 ngày, tối đa 5 lần trong 12 tháng theo chính sách hiện hành.",
+      "Chứng chỉ có chu kỳ gia hạn 12 tháng; xem cửa sổ đủ điều kiện trên Learn và thực hiện renewal assessment miễn phí trước khi hết hạn."
+    ],
+    "expected": "Có checklist lịch thi, tài khoản, tên trên giấy tờ, nguồn ôn và kế hoạch xử lý kết quả. Dùng kết quả tự luyện để xác định phần cần ôn; xem cách tính điểm chính thức trước khi thi.",
+    "mistakes": [
+      "Theo dõi lỗi sai theo nhóm kỹ năng và luyện lại các tình huống bạn chưa giải thích được.",
+      "Không mặc định phiên bản ngôn ngữ, phí và quy định thi còn giữ nguyên; mở trang Microsoft khi đặt lịch."
+    ],
+    "checks": [
+      "Mở được chứng chỉ, lịch thi, Practice Assessment và chính sách thi lại từ nguồn chính thức."
+    ],
+    "sources": [
+      {
+        "title": "Đăng ký lịch thi",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/register-schedule-exam"
+      },
+      {
+        "title": "Trải nghiệm thi & truy cập Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience"
+      },
+      {
+        "title": "Quy định thi lại",
+        "url": "https://learn.microsoft.com/en-us/credentials/support/retake-policy"
+      },
+      {
+        "title": "Thông tin chứng chỉ & Practice Assessment",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+      },
+      {
+        "title": "Cách tính điểm thi",
+        "url": "https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports"
+      }
+    ],
+    "code": null,
+    "table": null,
+    "quiz": [
+      {
+        "prompt": "Trong phần truy cập Microsoft Learn của kỳ thi associate, đồng hồ làm bài có dừng không?",
+        "options": [
+          "Có, có thể tra cứu không giới hạn thời gian.",
+          "Không; thời gian làm bài vẫn chạy.",
+          "Chỉ dừng nếu mở nhiều tab."
+        ],
+        "answer": 1,
+        "explanation": "Microsoft Learn không thêm thời gian cho kỳ thi; tra cứu cần có chọn lọc."
+      }
+    ]
+  }
+]

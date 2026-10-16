@@ -1,3 +1,4 @@
+import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import AppNavigation from './AppNavigation'
@@ -25,24 +26,24 @@ function RevenueExplorer() {
   </section>
 }
 export default function Da101Lab({ onLanguage, onSection }: { onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
-  const [activeId, setActiveId] = useState(da101Lessons[0].id)
+  const { entries } = useLearningProgress()
+  const [activeId, setActiveId] = useState(() => initialLesson('theory/da101', da101Lessons, entries))
   const index = da101Lessons.findIndex(item => item.id === activeId)
   const lesson = da101Lessons[index]
   function select(id: string) { setActiveId(id); window.scrollTo({ top: 0, behavior: 'auto' }) }
   return <div className="app-shell ai-shell ai-docs-shell ai-sharing-shell da101-shell">
-    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>DA101 · NỀN TẢNG DATA</span><span>{index + 1}/16</span></div><KnowledgeTopicNav topics={topics} selected={topics[index]} onSelect={select} /></aside>
+    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>DA101 – Nhập môn Data</span><span>{index + 1}/16</span></div><KnowledgeTopicNav topics={topics} selected={topics[index]} onSelect={select} /></aside>
     <main className="main-area"><AppNavigation language="da101" section="knowledge" onLanguage={onLanguage} onSection={onSection} trail={lesson.category} />
       <div className="ai-mobile-lesson-picker"><label htmlFor="da101-lesson">DA101 · Chọn bài</label><select id="da101-lesson" value={activeId} onChange={event => select(event.target.value)}>{groups.map(group => <optgroup key={group} label={group}>{da101Lessons.filter(item => item.category === group).map(item => <option key={item.id} value={item.id}>{item.id.slice(-2)} · {item.title}</option>)}</optgroup>)}</select></div>
       <div className="ai-docs-layout"><article className="ai-doc-article" key={activeId}>
-        <header className="ai-doc-header"><p className="ai-doc-breadcrumb">DA101 – Data Analytics Fundamentals <span>/</span> {lesson.category}</p><p className="ai-doc-kicker">BÀI {String(index + 1).padStart(2, '0')} · 16 BÀI VIẾT · 5 CHUYÊN MỤC</p><h1>{lesson.title}</h1><p className="ai-doc-lead">{lesson.intro}</p></header>
-        <nav className="sheets-toc" aria-label="Mục lục bài viết">{lesson.sections.map((section, i) => <a key={section.title} href={`#da101-section-${i}`}>{section.title}</a>)}{lesson.table && <a href="#da101-table">Bảng minh họa</a>}{lesson.visual && <a href="#da101-visual">Khám phá doanh thu</a>}<a href="#da101-exercise">Tự kiểm tra</a></nav>
+        <header className="ai-doc-header"><p className="ai-doc-breadcrumb">DA101 – Nhập môn Data <span>/</span> {lesson.category}</p><p className="ai-doc-kicker">BÀI {String(index + 1).padStart(2, '0')} · 16 BÀI VIẾT · 5 CHUYÊN MỤC</p><h1>{lesson.title}</h1><p className="ai-doc-lead">{lesson.intro}</p></header>
+        <nav className="sheets-toc" aria-label="Mục lục bài viết">{lesson.sections.map((section, i) => <a key={section.title} href={`#da101-section-${i}`}>{section.title}</a>)}{lesson.table && <a href="#da101-table">Bảng minh họa</a>}{lesson.visual && <a href="#da101-visual">Khám phá doanh thu</a>}</nav>
         {lesson.sections.map((section, i) => <section className="ai-doc-section" id={`da101-section-${i}`} key={section.title}><h2>{section.title}</h2><p>{section.text}</p>{section.example && <aside className="ai-doc-note"><strong>Ví dụ để đối chiếu</strong><p>{section.example}</p></aside>}</section>)}
         {lesson.table && <section className="ai-doc-section" id="da101-table"><h2>Bảng minh họa</h2><DataTable table={lesson.table} /></section>}
         {lesson.visual && <RevenueExplorer />}
-        <section className="ai-doc-section" id="da101-exercise"><h2>Tự kiểm tra</h2><p>{lesson.exercise}</p><details className="sheets-data-details"><summary>Xem gợi ý và lời giải</summary><p>{lesson.answer}</p></details><aside className="ai-doc-note"><strong>Điều cần nhớ</strong><p>{lesson.takeaway}</p></aside></section>
         {lesson.sources && <section className="ai-doc-section sheets-sources"><h2>Tài liệu đọc thêm</h2><ul>{lesson.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></li>)}</ul></section>}
         <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index === 0} onClick={() => select(da101Lessons[index - 1].id)}><ArrowLeft size={16} /><span><small>Bài trước</small>{da101Lessons[index - 1]?.title ?? 'Bắt đầu DA101'}</span></button><button disabled={index === da101Lessons.length - 1} onClick={() => select(da101Lessons[index + 1].id)}><span><small>Bài tiếp</small>{da101Lessons[index + 1]?.title ?? 'Hoàn thành DA101'}</span><ArrowRight size={16} /></button></nav>
-      </article></div>
+      <TheoryProgress course="theory/da101" lesson={activeId} /></article></div>
     </main>
   </div>
 }

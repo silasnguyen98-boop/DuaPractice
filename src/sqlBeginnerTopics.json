@@ -1,0 +1,1199 @@
+[
+  {
+    "id": "sql-intro",
+    "language": "sql",
+    "category": "1. Chọn dữ liệu cần xem",
+    "title": "SQL giúp bạn làm gì?",
+    "intro": "Bạn muốn biết đã thu được bao nhiêu tiền từ bảng đơn hàng.",
+    "sections": [
+      {
+        "title": "SQL giúp bạn làm gì?",
+        "text": "SQL giúp bạn lấy và tính toán dữ liệu trong các bảng. Mỗi câu lệnh còn được gọi là một truy vấn.\n\nBảng dưới có hai đơn đã thanh toán: `300` và `200`. Đơn đang chờ có giá trị `100` chưa được tính vào tiền đã thu. Câu trả lời cần tìm là `500`. Ở bài này, bạn chỉ cần hiểu luồng: xem bảng → chọn đúng đơn → cộng tiền."
+      }
+    ],
+    "example": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = 'đã thanh toán';",
+    "notes": [
+      "Hãy xác định câu hỏi cần trả lời trước khi viết SQL."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-intro",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Chọn đơn đã thanh toán",
+        "Giữ hai đơn có status là 'đã thanh toán'; bỏ đơn đang chờ.",
+        "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';"
+      ]
+    ]
+  },
+  {
+    "id": "select",
+    "language": "sql",
+    "category": "1. Chọn dữ liệu cần xem",
+    "title": "SELECT: chọn cột từ một bảng",
+    "intro": "Bạn chỉ cần xem mã đơn và số tiền, không cần mọi thông tin của đơn.",
+    "sections": [
+      {
+        "title": "SELECT: chọn cột từ một bảng",
+        "text": "`FROM orders` cho biết lấy dữ liệu từ bảng `orders`. `SELECT id, amount` chọn hai cột cần xem: mã đơn và số tiền.\n\nViết tên các cột, ngăn cách bằng dấu phẩy. Câu lệnh này giữ nguyên các dòng; nó chỉ chọn cột."
+      }
+    ],
+    "example": "SELECT id, amount\nFROM orders;",
+    "notes": [
+      "`SELECT` chọn cột; `FROM` chọn bảng."
+    ],
+    "stages": [],
+    "dataTopicId": "select",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Chọn mã đơn trước",
+        "SELECT id chỉ lấy cột mã đơn. Bước cuối sẽ chọn thêm cột amount.",
+        "SELECT id\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "select-as",
+    "language": "sql",
+    "category": "1. Chọn dữ liệu cần xem",
+    "title": "AS: đặt tên cột trong kết quả",
+    "intro": "Cột amount là số tiền của đơn. Bạn muốn kết quả hiển thị tên dễ hiểu hơn.",
+    "sections": [
+      {
+        "title": "AS: đặt tên cột trong kết quả",
+        "text": "Thêm `AS doanh_thu` sau `amount` để đặt tên cột kết quả là `doanh_thu`. Các giá trị như `300` hay `250` vẫn giữ nguyên.\n\n`AS` chỉ đổi tên trong kết quả truy vấn, không đổi tên cột gốc trong bảng."
+      }
+    ],
+    "example": "SELECT id, amount AS doanh_thu\nFROM orders;",
+    "notes": [
+      "Tên cột gốc vẫn là `amount`."
+    ],
+    "stages": [],
+    "dataTopicId": "select",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "select-expression",
+    "language": "sql",
+    "category": "1. Chọn dữ liệu cần xem",
+    "title": "Tính toán trên từng dòng",
+    "intro": "Giả sử mỗi đơn được giảm 10%. Bạn muốn xem số tiền còn lại.",
+    "sections": [
+      {
+        "title": "Tính toán trên từng dòng",
+        "text": "Lấy `amount * 0.9` để tính 90% số tiền của mỗi đơn. Ví dụ `300 * 0.9` cho kết quả `270`.\n\nĐặt tên kết quả bằng `AS after_discount` để người đọc biết cột mới có ý nghĩa gì."
+      }
+    ],
+    "example": "SELECT id, amount,\n       amount * 0.9 AS after_discount\nFROM orders;",
+    "notes": [
+      "Phép tính chạy riêng trên mỗi dòng, chưa cộng các đơn với nhau."
+    ],
+    "stages": [],
+    "dataTopicId": "select",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "select-distinct",
+    "language": "sql",
+    "category": "1. Chọn dữ liệu cần xem",
+    "title": "DISTINCT: bỏ giá trị trùng",
+    "intro": "Bạn muốn biết có những kênh bán hàng nào, mỗi kênh chỉ xuất hiện một lần.",
+    "sections": [
+      {
+        "title": "DISTINCT: bỏ giá trị trùng",
+        "text": "`SELECT channel` trả về kênh của từng đơn, nên `'Website'` có thể xuất hiện nhiều lần.\n\nThêm `DISTINCT` để mỗi giá trị chỉ xuất hiện một lần. Nếu chọn nhiều cột, SQL xét trùng trên cả tổ hợp các cột đó."
+      }
+    ],
+    "example": "SELECT DISTINCT channel\nFROM orders;",
+    "notes": [
+      "`DISTINCT` không xóa dòng nào trong bảng gốc."
+    ],
+    "stages": [],
+    "dataTopicId": "select",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Trước khi bỏ trùng",
+        "Website xuất hiện ở nhiều đơn, nên kết quả vẫn có các dòng giống nhau.",
+        "SELECT channel\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-filter",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "WHERE: lọc dòng theo điều kiện",
+    "intro": "Bạn chỉ muốn xem các đơn đã thanh toán.",
+    "sections": [
+      {
+        "title": "WHERE: lọc dòng theo điều kiện",
+        "text": "Viết điều kiện sau `WHERE`. SQL giữ dòng có `status = 'đã thanh toán'` và bỏ các dòng khác khỏi kết quả.\n\nDùng dấu `=` để so sánh. Giá trị chữ như `'đã thanh toán'` cần đặt trong dấu nháy đơn."
+      }
+    ],
+    "example": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';",
+    "notes": [
+      "`WHERE` lọc dòng, không xóa dữ liệu gốc."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-filter",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount, status\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-filter-and",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "AND: cần đúng cả hai điều kiện",
+    "intro": "Bạn cần đơn đã thanh toán có số tiền từ 250 trở lên.",
+    "sections": [
+      {
+        "title": "AND: cần đúng cả hai điều kiện",
+        "text": "Nối hai điều kiện bằng `AND`: đơn phải vừa đã thanh toán, vừa có `amount >= 250`.\n\nĐơn `200` đã thanh toán vẫn bị loại vì chưa đạt ngưỡng. Đơn `800` đang chờ cũng bị loại dù số tiền lớn."
+      }
+    ],
+    "example": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán'\n  AND amount >= 250;",
+    "notes": [
+      "`>= 250` bao gồm cả giá trị `250`."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-filter",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Lọc trạng thái trước",
+        "Các đơn đã thanh toán còn lại; bước tiếp theo sẽ kiểm tra số tiền.",
+        "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';"
+      ]
+    ]
+  },
+  {
+    "id": "sql-filter-or",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "OR: chỉ cần đúng một điều kiện",
+    "intro": "Bạn cần các đơn từ Website hoặc có số tiền ít nhất 500.",
+    "sections": [
+      {
+        "title": "OR: chỉ cần đúng một điều kiện",
+        "text": "Nối điều kiện bằng `OR`. Một dòng được giữ nếu đến từ `'Website'` hoặc có `amount >= 500`.\n\nĐơn `800` ở kênh Ứng dụng vẫn được lấy vì đạt điều kiện số tiền. Khi kết hợp thêm `AND`, dùng ngoặc để thể hiện rõ nhóm điều kiện."
+      }
+    ],
+    "example": "SELECT id, channel, amount\nFROM orders\nWHERE channel = 'Website'\n   OR amount >= 500;",
+    "notes": [
+      "`OR` chỉ cần một điều kiện đúng, không yêu cầu cả hai."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-filter",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, channel, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-filter-not",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "NOT: loại điều kiện không muốn lấy",
+    "intro": "Bạn muốn xem đơn không ở trạng thái đã thanh toán.",
+    "sections": [
+      {
+        "title": "NOT: loại điều kiện không muốn lấy",
+        "text": "`NOT` đảo điều kiện: `NOT (status = 'đã thanh toán')` giữ các dòng không thỏa điều kiện trong ngoặc.\n\nỞ bảng mẫu, chỉ đơn `800` đang chờ được giữ lại. Nếu trạng thái là `NULL`, phép so sánh không cho kết quả đúng; cách tìm dữ liệu thiếu nằm ở bài riêng."
+      }
+    ],
+    "example": "SELECT id, amount, status\nFROM orders\nWHERE NOT (status = 'đã thanh toán');",
+    "notes": [
+      "`NOT` không tự giữ các dòng có giá trị `NULL`."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-filter",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount, status\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-pattern",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "IN: lọc theo một danh sách",
+    "intro": "Bạn cần các đơn đến từ Website hoặc Ứng dụng.",
+    "sections": [
+      {
+        "title": "IN: lọc theo một danh sách",
+        "text": "Đặt các giá trị cần lấy trong `IN (...)`. Ví dụ `channel IN ('Website', 'Ứng dụng')` giữ các đơn thuộc một trong hai kênh.\n\nCách viết này ngắn hơn việc lặp nhiều điều kiện `OR` trên cùng một cột."
+      }
+    ],
+    "example": "SELECT id, channel, amount\nFROM orders\nWHERE channel IN ('Website', 'Ứng dụng');",
+    "notes": [
+      "Các giá trị trong danh sách được ngăn cách bằng dấu phẩy."
+    ],
+    "stages": [],
+    "dataTopicId": "sorting",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Bắt đầu với một kênh",
+        "Chỉ chọn Website trước; IN ở bước cuối sẽ lấy thêm các đơn từ Ứng dụng.",
+        "SELECT id, channel, amount\nFROM orders\nWHERE channel = 'Website';"
+      ]
+    ]
+  },
+  {
+    "id": "sql-between",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "BETWEEN: lọc trong một khoảng",
+    "intro": "Bạn cần đơn có số tiền từ 200 đến 300.",
+    "sections": [
+      {
+        "title": "BETWEEN: lọc trong một khoảng",
+        "text": "`amount BETWEEN 200 AND 300` giữ cả hai đầu mút `200` và `300`.\n\nTrong bảng mẫu, các giá trị `300`, `250` và `200` đều được lấy; `800` nằm ngoài khoảng."
+      }
+    ],
+    "example": "SELECT id, amount\nFROM orders\nWHERE amount BETWEEN 200 AND 300;",
+    "notes": [
+      "`BETWEEN` bao gồm cả mốc đầu và mốc cuối."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-pattern",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-like",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "LIKE: tìm theo một phần của chữ",
+    "intro": "Bạn muốn tìm khách có tên bắt đầu bằng An.",
+    "sections": [
+      {
+        "title": "LIKE: tìm theo một phần của chữ",
+        "text": "Dùng `LIKE 'An%'`: ký hiệu `%` đại diện cho không, một hoặc nhiều ký tự phía sau `An`.\n\nTên `'An'` khớp mẫu này. Còn `LIKE '%An%'` tìm chữ An ở bất kỳ vị trí nào trong tên."
+      }
+    ],
+    "example": "SELECT id, name\nFROM customers\nWHERE name LIKE 'An%';",
+    "notes": [
+      "Giá trị mẫu tìm kiếm phải nằm trong dấu nháy đơn."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-pattern",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "name"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, name\nFROM customers;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-null",
+    "language": "sql",
+    "category": "2. Lọc các dòng cần lấy",
+    "title": "IS NULL: tìm dữ liệu còn thiếu",
+    "intro": "Bạn muốn tìm khách chưa có email.",
+    "sections": [
+      {
+        "title": "IS NULL: tìm dữ liệu còn thiếu",
+        "text": "`NULL` nghĩa là chưa có giá trị. Dùng `email IS NULL` để tìm các dòng thiếu email.\n\nTrong bảng mẫu, Bình có email là `NULL`. Giá trị này khác chuỗi rỗng `''` và khác số `0`."
+      }
+    ],
+    "example": "SELECT id, name, email\nFROM customers\nWHERE email IS NULL;",
+    "notes": [
+      "Dùng `IS NULL`, không dùng `= NULL`."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-null",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, name, email\nFROM customers;"
+      ]
+    ]
+  },
+  {
+    "id": "sorting",
+    "language": "sql",
+    "category": "3. Sắp xếp và giới hạn kết quả",
+    "title": "ORDER BY: xếp các dòng",
+    "intro": "Bạn muốn xem đơn có số tiền lớn trước.",
+    "sections": [
+      {
+        "title": "ORDER BY: xếp các dòng",
+        "text": "Thêm `ORDER BY amount DESC` ở cuối truy vấn. `DESC` xếp từ lớn xuống nhỏ; `ASC` xếp từ nhỏ lên lớn.\n\nHai đơn cùng số tiền `80` chưa có thứ tự riêng được đảm bảo. Bài tiếp theo sẽ thêm cách phân thứ tự cho chúng."
+      }
+    ],
+    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC;",
+    "notes": [
+      "Không có `ORDER BY` thì không nên dựa vào thứ tự dòng trả về."
+    ],
+    "stages": [],
+    "dataTopicId": "sorting",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sorting-ties",
+    "language": "sql",
+    "category": "3. Sắp xếp và giới hạn kết quả",
+    "title": "Sắp xếp khi hai dòng bằng nhau",
+    "intro": "Có hai đơn cùng số tiền 80. Bạn muốn mã đơn nhỏ đứng trước.",
+    "sections": [
+      {
+        "title": "Sắp xếp khi hai dòng bằng nhau",
+        "text": "Viết `ORDER BY amount DESC, id ASC`. SQL xếp theo số tiền trước; chỉ khi bằng nhau mới so tiếp mã đơn.\n\nVì vậy, đơn `id = 1` đứng trước đơn `id = 2`, dù cả hai đều có `amount = 80`."
+      }
+    ],
+    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC;",
+    "notes": [
+      "Thứ tự các cột trong `ORDER BY` quyết định cột nào được xét trước."
+    ],
+    "stages": [],
+    "dataTopicId": "sorting",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sorting-limit",
+    "language": "sql",
+    "category": "3. Sắp xếp và giới hạn kết quả",
+    "title": "LIMIT: chỉ lấy vài dòng đầu",
+    "intro": "Bạn cần danh sách 3 đơn có số tiền cao nhất.",
+    "sections": [
+      {
+        "title": "LIMIT: chỉ lấy vài dòng đầu",
+        "text": "Xếp đơn bằng `ORDER BY amount DESC, id ASC`, sau đó thêm `LIMIT 3` để giữ ba dòng đầu.\n\nTrong bảng mẫu, hai đơn `80` và đơn `50` được lấy; đơn `30` nằm ngoài danh sách."
+      }
+    ],
+    "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
+    "notes": [
+      "Muốn lấy top lớn nhất, hãy sắp xếp trước khi giới hạn dòng."
+    ],
+    "stages": [],
+    "dataTopicId": "sorting",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Xếp trước khi lấy top",
+        "Xem đủ bốn dòng đã sắp xếp; LIMIT sẽ chỉ giữ ba dòng đầu.",
+        "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-coalesce",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "COALESCE: thay giá trị thiếu",
+    "intro": "Discount bị thiếu có thể được hiểu là chưa áp dụng giảm giá, tức 0.",
+    "sections": [
+      {
+        "title": "COALESCE: thay giá trị thiếu",
+        "text": "`COALESCE(discount, 0)` lấy giá trị `discount` nếu có; chỉ dùng `0` khi cột đang là `NULL`.\n\nĐơn đầu đổi từ `NULL` thành `0` trong kết quả. Discount `10` ở đơn thứ hai vẫn được giữ nguyên."
+      }
+    ],
+    "example": "SELECT id, discount,\n       COALESCE(discount, 0) AS discount_filled\nFROM orders;",
+    "notes": [
+      "Chỉ thay dữ liệu thiếu khi quy tắc nghiệp vụ cho phép."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-null",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "discount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, discount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-nullif",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "NULLIF: tránh chia cho 0",
+    "intro": "Bạn tính số tiền mỗi sản phẩm nhưng có đơn có quantity bằng 0.",
+    "sections": [
+      {
+        "title": "NULLIF: tránh chia cho 0",
+        "text": "`NULLIF(quantity, 0)` trả về `NULL` khi số lượng là `0`; các số lượng khác được giữ nguyên.\n\nChia `amount` cho giá trị này sẽ cho `NULL` ở đơn không có số lượng hợp lệ. Nhân với `1.0` để giữ phần thập phân khi chia."
+      }
+    ],
+    "example": "SELECT id, amount, quantity,\n       amount * 1.0 / NULLIF(quantity, 0) AS unit_price\nFROM orders;",
+    "notes": [
+      "Kết quả `NULL` cho biết chưa tính được, không có nghĩa là giá bằng `0`."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-null",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "quantity"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount, quantity\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-cleaning",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "TRIM và LOWER: làm sạch email",
+    "intro": "Một email có khoảng trắng ở hai đầu và chữ hoa lẫn chữ thường.",
+    "sections": [
+      {
+        "title": "TRIM và LOWER: làm sạch email",
+        "text": "`TRIM(email)` bỏ khoảng trắng ở hai đầu. `LOWER(...)` đổi chữ thành chữ thường.\n\nVí dụ `' An@EXAMPLE.COM '` trở thành `'an@example.com'`. Hai hàm này không sửa địa chỉ email sai và không thay `NULL` thành email."
+      }
+    ],
+    "example": "SELECT id, email,\n       LOWER(TRIM(email)) AS email_normalized\nFROM customers;",
+    "notes": [
+      "Dữ liệu trong bảng gốc vẫn giữ nguyên."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-cleaning",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "email"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, email\nFROM customers;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-substr",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "SUBSTR: lấy một phần chuỗi",
+    "intro": "Bạn muốn lấy 3 ký tự đầu của số điện thoại.",
+    "sections": [
+      {
+        "title": "SUBSTR: lấy một phần chuỗi",
+        "text": "`SUBSTR(phone, 1, 3)` bắt đầu từ ký tự thứ `1` và lấy `3` ký tự.\n\nSố `'0123456789'` trả về `'012'`. Giữ số điện thoại dưới dạng chữ để không mất số `0` ở đầu."
+      }
+    ],
+    "example": "SELECT id, phone,\n       SUBSTR(phone, 1, 3) AS phone_prefix\nFROM customers;",
+    "notes": [
+      "Trong SQLite, vị trí ký tự bắt đầu từ `1`."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-cleaning",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "phone"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, phone\nFROM customers;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-cast",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "CAST: đổi chữ số thành kiểu số",
+    "intro": "Cột amount của bảng khách đang lưu số tiền dưới dạng chữ.",
+    "sections": [
+      {
+        "title": "CAST: đổi chữ số thành kiểu số",
+        "text": "`CAST(amount AS REAL)` chuyển chữ như `'300'` thành số để tính toán. `REAL` là kiểu số có thể có phần thập phân trong SQLite.\n\nVí dụ này dùng các chuỗi đã hợp lệ. Dữ liệu bẩn cần được kiểm tra trước vì mỗi hệ quản trị xử lý chuyển kiểu thất bại khác nhau."
+      }
+    ],
+    "example": "SELECT id, amount,\n       CAST(amount AS REAL) AS amount_numeric\nFROM customers;",
+    "notes": [
+      "Chuyển kiểu không thay thế bước kiểm tra dữ liệu đầu vào."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-cleaning",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM customers;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-dates",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "Lọc dữ liệu theo ngày",
+    "intro": "Bạn chỉ cần các đơn trong tháng 1 năm 2026.",
+    "sections": [
+      {
+        "title": "Lọc dữ liệu theo ngày",
+        "text": "Chọn `created_at >= '2026-01-01'` và `created_at < '2026-02-01'`. Mốc cuối mở giúp lấy cả ngày cuối tháng, kể cả giờ `23:59:59`.\n\nĐơn ở `'2026-02-01 00:00:00'` không thuộc tháng 1 nên bị loại."
+      }
+    ],
+    "example": "SELECT id, amount, created_at\nFROM orders\nWHERE created_at >= '2026-01-01'\n  AND created_at < '2026-02-01';",
+    "notes": [
+      "Ví dụ dùng thời gian dạng năm-tháng-ngày trong SQLite."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-dates",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "created_at"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount, created_at\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-case",
+    "language": "sql",
+    "category": "4. Xử lý giá trị trong từng dòng",
+    "title": "CASE: gắn nhãn theo điều kiện",
+    "intro": "Bạn muốn chia đơn thành hai nhóm: từ 500 trở lên và dưới 500.",
+    "sections": [
+      {
+        "title": "CASE: gắn nhãn theo điều kiện",
+        "text": "`CASE WHEN amount >= 500 THEN 'cao' ELSE 'thường' END` kiểm tra số tiền của từng đơn.\n\nĐơn `800` nhận nhãn `'cao'`; các đơn còn lại nhận nhãn `'thường'`. `AS order_segment` đặt tên cho cột nhãn mới."
+      }
+    ],
+    "example": "SELECT id, amount,\n       CASE\n           WHEN amount >= 500 THEN 'cao'\n           ELSE 'thường'\n       END AS order_segment\nFROM orders;",
+    "notes": [
+      "Nếu thêm nhiều nhánh WHEN, CASE lấy nhánh đúng đầu tiên."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-case",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, amount\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "aggregation",
+    "language": "sql",
+    "category": "5. Tính tổng và chỉ số",
+    "title": "GROUP BY và SUM: cộng tiền theo nhóm",
+    "intro": "Bạn muốn biết mỗi kênh bán đã thu được bao nhiêu tiền.",
+    "sections": [
+      {
+        "title": "GROUP BY và SUM: cộng tiền theo nhóm",
+        "text": "Trước hết, `WHERE` chỉ giữ đơn đã thanh toán. Sau đó `GROUP BY channel` gom các dòng cùng kênh; `SUM(amount)` cộng tiền trong từng nhóm.\n\nWebsite có `300 + 250 = 550`; Ứng dụng có `200`. Đơn đang chờ `800` không được cộng vào."
+      }
+    ],
+    "example": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel;",
+    "notes": [
+      "Lọc đúng đơn trước khi cộng tiền."
+    ],
+    "stages": [],
+    "dataTopicId": "aggregation",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Lọc đơn đã thanh toán",
+        "Đơn 800 đang chờ bị loại trước khi chia nhóm.",
+        "SELECT id, channel, amount\nFROM orders\nWHERE status = 'đã thanh toán';"
+      ]
+    ]
+  },
+  {
+    "id": "sql-count",
+    "language": "sql",
+    "category": "5. Tính tổng và chỉ số",
+    "title": "COUNT: đếm số dòng",
+    "intro": "Bạn cần biết có bao nhiêu đơn ở mỗi kênh.",
+    "sections": [
+      {
+        "title": "COUNT: đếm số dòng",
+        "text": "`COUNT(*)` đếm số dòng trong mỗi nhóm do `GROUP BY channel` tạo ra. Mỗi dòng trong bảng mẫu là một đơn.\n\nĐừng nhầm `COUNT(*)` với `COUNT(discount)`: cách thứ hai chỉ đếm các dòng có discount khác `NULL`."
+      }
+    ],
+    "example": "SELECT channel, COUNT(*) AS order_count\nFROM orders\nGROUP BY channel;",
+    "notes": [
+      "Muốn đếm đơn, cần chắc rằng mỗi dòng thực sự là một đơn."
+    ],
+    "stages": [],
+    "dataTopicId": "aggregation",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc dữ liệu cần dùng",
+        "Xem các cột trước khi thực hiện câu lệnh.",
+        "SELECT id, channel\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-having",
+    "language": "sql",
+    "category": "5. Tính tổng và chỉ số",
+    "title": "HAVING: lọc sau khi tính tổng",
+    "intro": "Bạn chỉ muốn xem kênh có doanh thu đã thanh toán từ 500 trở lên.",
+    "sections": [
+      {
+        "title": "HAVING: lọc sau khi tính tổng",
+        "text": "Sau khi nhóm và cộng tiền, dùng `HAVING SUM(amount) >= 500`. Website có `550` nên được giữ; Ứng dụng có `200` nên bị loại.\n\n`WHERE` lọc từng dòng trước khi nhóm. `HAVING` lọc các nhóm sau khi tính tổng."
+      }
+    ],
+    "example": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel\nHAVING SUM(amount) >= 500;",
+    "notes": [
+      "Không dùng WHERE để lọc kết quả SUM ở cùng cấp truy vấn."
+    ],
+    "stages": [],
+    "dataTopicId": "aggregation",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "channel",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Cộng tiền trước khi lọc nhóm",
+        "Xem doanh thu của cả hai kênh trước khi áp dụng ngưỡng 500.",
+        "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-monthly",
+    "language": "sql",
+    "category": "5. Tính tổng và chỉ số",
+    "title": "Tổng doanh thu theo tháng",
+    "intro": "Bạn cần một dòng doanh thu cho mỗi tháng.",
+    "sections": [
+      {
+        "title": "Tổng doanh thu theo tháng",
+        "text": "Trong SQLite, `STRFTIME('%Y-%m', created_at)` lấy tháng dạng `'2026-01'`. Nhóm theo giá trị này rồi cộng `amount`.\n\nChỉ tính đơn đã thanh toán: tháng 1 có `550`, tháng 2 có `200`."
+      }
+    ],
+    "example": "SELECT STRFTIME('%Y-%m', created_at) AS month,\n       SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY STRFTIME('%Y-%m', created_at)\nORDER BY month;",
+    "notes": [
+      "Cách lấy tháng có thể khác giữa SQLite và SQL Server."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-dates",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status",
+        "created_at"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Xác định tháng của từng đơn",
+        "Mỗi đơn đã thanh toán được gắn tháng trước khi cộng.",
+        "SELECT id, amount,\n       STRFTIME('%Y-%m', created_at) AS month\nFROM orders\nWHERE status = 'đã thanh toán';"
+      ]
+    ]
+  },
+  {
+    "id": "sql-kpi",
+    "language": "sql",
+    "category": "5. Tính tổng và chỉ số",
+    "title": "Tính tỷ lệ đơn đã thanh toán",
+    "intro": "Có 3 đơn, trong đó 2 đơn đã thanh toán. Tỷ lệ là bao nhiêu?",
+    "sections": [
+      {
+        "title": "Tính tỷ lệ đơn đã thanh toán",
+        "text": "`COUNT(*)` đếm cả `3` đơn. Biểu thức `CASE` cho mỗi đơn đã thanh toán giá trị `1`, đơn khác là `0`; cộng lại được `2`.\n\nLấy `2 / 3`, kết quả xấp xỉ `0.667`, tức `66.7%`. Giữ cả đơn chưa thanh toán trong mẫu số để tỷ lệ có ý nghĩa."
+      }
+    ],
+    "example": "SELECT COUNT(*) AS total_orders,\n       SUM(CASE\n           WHEN status = 'đã thanh toán' THEN 1\n           ELSE 0\n       END) AS paid_orders,\n       1.0 * SUM(CASE\n           WHEN status = 'đã thanh toán' THEN 1\n           ELSE 0\n       END) / NULLIF(COUNT(*), 0) AS paid_order_rate\nFROM orders;",
+    "notes": [
+      "Không lọc chỉ còn đơn đã thanh toán trước khi tính tỷ lệ này."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-kpi",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "amount",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đếm phần đóng góp của từng đơn",
+        "Mỗi đơn góp 1 vào tổng; chỉ đơn đã thanh toán góp 1 vào số đơn thành công.",
+        "SELECT id, status,\n       CASE WHEN status = 'đã thanh toán' THEN 1 ELSE 0 END AS is_paid\nFROM orders;"
+      ]
+    ]
+  },
+  {
+    "id": "join",
+    "language": "sql",
+    "category": "6. Kết hợp dữ liệu từ nhiều bảng",
+    "title": "LEFT JOIN: thêm giá vào danh sách sản phẩm",
+    "intro": "Tên sản phẩm nằm ở một bảng, giá nằm ở bảng khác. Bạn muốn xem chúng cùng nhau.",
+    "sections": [
+      {
+        "title": "LEFT JOIN: thêm giá vào danh sách sản phẩm",
+        "text": "`LEFT JOIN` ghép dòng có cùng `ID` ở hai bảng theo điều kiện sau `ON`. Viết `a.Product` để chỉ rõ cột Product thuộc bảng mang tên ngắn `a`.\n\nSQL giữ mọi sản phẩm bên trái. Sản phẩm không tìm được giá sẽ có `Price = NULL`; chúng vẫn còn trong kết quả."
+      }
+    ],
+    "example": "SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\nLEFT JOIN Prices AS b\n    ON a.ID = b.ID;",
+    "notes": [
+      "Điều kiện ON quyết định các dòng nào được ghép với nhau."
+    ],
+    "stages": [],
+    "dataTopicId": "join",
+    "dataColumns": {
+      "Products": [
+        "ID",
+        "Product"
+      ],
+      "Prices": [
+        "ID",
+        "Price"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Xem các ID có giá",
+        "Bảng Prices có giá cho ID 1, 2, 4 và 6. ID 6 chưa có sản phẩm tương ứng.",
+        "SELECT ID, Price\nFROM Prices;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-inner-join",
+    "language": "sql",
+    "category": "6. Kết hợp dữ liệu từ nhiều bảng",
+    "title": "INNER JOIN: chỉ giữ dòng ghép được",
+    "intro": "Bạn chỉ cần các sản phẩm đã có giá.",
+    "sections": [
+      {
+        "title": "INNER JOIN: chỉ giữ dòng ghép được",
+        "text": "`INNER JOIN` chỉ trả về các cặp có `ID` khớp ở cả hai bảng. Sản phẩm `3` và `5` chưa có giá nên không xuất hiện.\n\nKhác với LEFT JOIN, INNER JOIN không giữ lại các sản phẩm thiếu dòng tương ứng bên phải."
+      }
+    ],
+    "example": "SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\nINNER JOIN Prices AS b\n    ON a.ID = b.ID;",
+    "notes": [
+      "Chọn kiểu JOIN theo việc bạn có cần giữ dòng chưa khớp hay không."
+    ],
+    "stages": [],
+    "dataTopicId": "join",
+    "dataColumns": {
+      "Products": [
+        "ID",
+        "Product"
+      ],
+      "Prices": [
+        "ID",
+        "Price"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Bắt đầu từ toàn bộ sản phẩm",
+        "Có năm sản phẩm trước khi chỉ giữ những dòng tìm được giá.",
+        "SELECT ID, Product\nFROM Products;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-union",
+    "language": "sql",
+    "category": "6. Kết hợp dữ liệu từ nhiều bảng",
+    "title": "UNION ALL: nối các bảng theo chiều dọc",
+    "intro": "Bạn có đơn từ Website và Ứng dụng, muốn đưa về một danh sách.",
+    "sections": [
+      {
+        "title": "UNION ALL: nối các bảng theo chiều dọc",
+        "text": "`UNION ALL` đặt các dòng của truy vấn thứ hai xuống dưới truy vấn thứ nhất. Hai bên cần có cùng số cột, cùng thứ tự và kiểu dữ liệu phù hợp.\n\nThêm cột `source` chứa `'Website'` hoặc `'Ứng dụng'` để biết mỗi đơn đến từ đâu. ID có thể trùng giữa hai hệ thống."
+      }
+    ],
+    "example": "SELECT id, amount, 'Website' AS source\nFROM web_orders\nUNION ALL\nSELECT id, amount, 'Ứng dụng' AS source\nFROM app_orders\nORDER BY source, id;",
+    "notes": [
+      "UNION ALL giữ nguyên các dòng, kể cả dòng trùng."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-union",
+    "dataColumns": {
+      "web_orders": [
+        "id",
+        "amount"
+      ],
+      "app_orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Lấy đơn Website trước",
+        "Sau đó nối thêm đơn từ Ứng dụng với cùng ba cột.",
+        "SELECT id, amount, 'Website' AS source\nFROM web_orders;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-union-unique",
+    "language": "sql",
+    "category": "6. Kết hợp dữ liệu từ nhiều bảng",
+    "title": "UNION: nối rồi bỏ dòng trùng",
+    "intro": "Bạn muốn biết các mức tiền từng xuất hiện ở cả hai hệ thống.",
+    "sections": [
+      {
+        "title": "UNION: nối rồi bỏ dòng trùng",
+        "text": "Chọn riêng `amount` từ mỗi bảng rồi dùng `UNION`. Mức tiền `200` xuất hiện ở cả hai nguồn nhưng chỉ còn một dòng trong kết quả.\n\nUNION xét trùng trên tất cả cột được chọn. Nếu chọn thêm cột nguồn khác nhau thì các dòng đó không còn giống hệt nhau."
+      }
+    ],
+    "example": "SELECT amount\nFROM web_orders\nUNION\nSELECT amount\nFROM app_orders\nORDER BY amount;",
+    "notes": [
+      "Dùng UNION ALL khi cần giữ đầy đủ giao dịch; bỏ trùng có thể làm mất giao dịch thật."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-union",
+    "dataColumns": {
+      "web_orders": [
+        "id",
+        "amount"
+      ],
+      "app_orders": [
+        "id",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Nếu giữ nguyên dòng trùng",
+        "UNION ALL trả về bốn dòng, trong đó 200 xuất hiện hai lần.",
+        "SELECT amount\nFROM web_orders\nUNION ALL\nSELECT amount\nFROM app_orders;"
+      ]
+    ]
+  },
+  {
+    "id": "cte",
+    "language": "sql",
+    "category": "7. Chia truy vấn thành các bước",
+    "title": "CTE: đặt tên cho một bước xử lý",
+    "intro": "Bạn muốn tìm khách có tổng tiền mua từ 500 trở lên.",
+    "sections": [
+      {
+        "title": "CTE: đặt tên cho một bước xử lý",
+        "text": "Dùng `WITH totals AS (...)` để đặt tên cho bước cộng tiền theo khách. Truy vấn phía sau đọc `totals` như một bảng kết quả trung gian.\n\nỞ đây, An có `550`, Bình có `350`, Chi có `700`. Lọc `revenue >= 500` giữ An và Chi."
+      }
+    ],
+    "example": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
+    "notes": [
+      "CTE chỉ có hiệu lực trong câu lệnh đang chạy, không tạo bảng lưu lâu dài."
+    ],
+    "stages": [],
+    "dataTopicId": "cte",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "customer",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Bước 1: tính totals",
+        "Cộng số tiền của từng khách trước khi lọc theo ngưỡng.",
+        "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-subquery",
+    "language": "sql",
+    "category": "7. Chia truy vấn thành các bước",
+    "title": "Subquery: dùng kết quả của truy vấn bên trong",
+    "intro": "Bạn muốn làm lại bài tìm khách từ 500 bằng một cách viết khác.",
+    "sections": [
+      {
+        "title": "Subquery: dùng kết quả của truy vấn bên trong",
+        "text": "Đặt truy vấn cộng tiền trong ngoặc ở phần `FROM`, đặt tên là `totals`. Truy vấn bên ngoài lấy kết quả đó và lọc `revenue >= 500`.\n\nBài này cho cùng kết quả với CTE ở bài trước. Chọn cách trình bày mà bạn thấy dễ đọc khi có nhiều bước."
+      }
+    ],
+    "example": "SELECT customer, revenue\nFROM (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n) AS totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
+    "notes": [
+      "Đọc và kiểm tra truy vấn bên trong trước, rồi mới xét truy vấn bên ngoài."
+    ],
+    "stages": [],
+    "dataTopicId": "cte",
+    "dataColumns": {
+      "orders": [
+        "id",
+        "customer",
+        "amount"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đọc truy vấn trong ngoặc",
+        "Đây là bảng trung gian mà truy vấn ngoài sẽ sử dụng.",
+        "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;"
+      ]
+    ]
+  },
+  {
+    "id": "sql-exists-positive",
+    "language": "sql",
+    "category": "7. Chia truy vấn thành các bước",
+    "title": "EXISTS: kiểm tra có dòng liên quan",
+    "intro": "Bạn muốn tìm khách đã từng có ít nhất một đơn thanh toán.",
+    "sections": [
+      {
+        "title": "EXISTS: kiểm tra có dòng liên quan",
+        "text": "Với mỗi khách `c`, truy vấn trong `EXISTS` tìm đơn có `o.customer_id = c.id` và trạng thái đã thanh toán. Chỉ cần tìm được một đơn là khách được giữ.\n\nAn có hai đơn thanh toán nhưng chỉ xuất hiện một lần. Bình chỉ có đơn đang chờ, còn Chi chưa có đơn, nên cả hai bị loại."
+      }
+    ],
+    "example": "SELECT c.id, c.name\nFROM customers AS c\nWHERE EXISTS (\n    SELECT 1\n    FROM orders AS o\n    WHERE o.customer_id = c.id\n      AND o.status = 'đã thanh toán'\n);",
+    "notes": [
+      "EXISTS kiểm tra có hay không, không đếm số đơn."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-exists",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "name"
+      ],
+      "orders": [
+        "id",
+        "customer_id",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Xem các đơn đủ điều kiện",
+        "Hai đơn đã thanh toán đều thuộc customer_id = 1.",
+        "SELECT customer_id, status\nFROM orders\nWHERE status = 'đã thanh toán';"
+      ]
+    ]
+  },
+  {
+    "id": "sql-exists",
+    "language": "sql",
+    "category": "7. Chia truy vấn thành các bước",
+    "title": "NOT EXISTS: tìm khách chưa có đơn thanh toán",
+    "intro": "Bạn muốn tìm khách chưa từng có đơn thanh toán để chăm sóc lại.",
+    "sections": [
+      {
+        "title": "NOT EXISTS: tìm khách chưa có đơn thanh toán",
+        "text": "`NOT EXISTS` giữ khách khi không tìm thấy đơn đã thanh toán nào của họ.\n\nBình có đơn nhưng chưa thanh toán, nên vẫn được lấy. Chi chưa có đơn nào cũng được lấy. An bị loại vì đã có đơn thanh toán."
+      }
+    ],
+    "example": "SELECT c.id, c.name\nFROM customers AS c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders AS o\n    WHERE o.customer_id = c.id\n      AND o.status = 'đã thanh toán'\n);",
+    "notes": [
+      "“Chưa có đơn thanh toán” khác với “chưa có bất kỳ đơn nào”."
+    ],
+    "stages": [],
+    "dataTopicId": "sql-exists",
+    "dataColumns": {
+      "customers": [
+        "id",
+        "name"
+      ],
+      "orders": [
+        "id",
+        "customer_id",
+        "status"
+      ]
+    },
+    "visualSteps": [
+      [
+        "Đánh dấu khách đã có đơn thanh toán",
+        "Giá trị 1 nghĩa là có ít nhất một đơn thanh toán; bước cuối giữ khách có giá trị 0.",
+        "SELECT c.id, c.name,\n       EXISTS (\n           SELECT 1 FROM orders AS o\n           WHERE o.customer_id = c.id\n             AND o.status = 'đã thanh toán'\n       ) AS has_paid_order\nFROM customers AS c;"
+      ]
+    ]
+  }
+]

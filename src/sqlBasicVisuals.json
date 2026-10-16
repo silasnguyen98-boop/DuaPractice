@@ -1,0 +1,3679 @@
+{
+  "sql-intro": {
+    "title": "SQL giúp bạn làm gì?",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn biết đã thu được bao nhiêu tiền từ bảng đơn hàng.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                100,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Chọn đơn đã thanh toán",
+        "description": "Giữ hai đơn có status là 'đã thanh toán'; bỏ đơn đang chờ.",
+        "code": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                200,
+                "đã thanh toán"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "paid_revenue"
+            ],
+            "rows": [
+              [
+                500
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "select": {
+    "title": "SELECT: chọn cột từ một bảng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn chỉ cần xem mã đơn và số tiền, không cần mọi thông tin của đơn.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Chọn mã đơn trước",
+        "description": "SELECT id chỉ lấy cột mã đơn. Bước cuối sẽ chọn thêm cột amount.",
+        "code": "SELECT id\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "select-as": {
+    "title": "AS: đặt tên cột trong kết quả",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Cột amount là số tiền của đơn. Bạn muốn kết quả hiển thị tên dễ hiểu hơn.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount AS doanh_thu\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "doanh_thu"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "select-expression": {
+    "title": "Tính toán trên từng dòng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Giả sử mỗi đơn được giảm 10%. Bạn muốn xem số tiền còn lại.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount,\n       amount * 0.9 AS after_discount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "after_discount"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                270
+              ],
+              [
+                2,
+                250,
+                225
+              ],
+              [
+                3,
+                200,
+                180
+              ],
+              [
+                4,
+                800,
+                720
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "select-distinct": {
+    "title": "DISTINCT: bỏ giá trị trùng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn biết có những kênh bán hàng nào, mỗi kênh chỉ xuất hiện một lần.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel"
+            ],
+            "rows": [
+              [
+                1,
+                "Website"
+              ],
+              [
+                2,
+                "Website"
+              ],
+              [
+                3,
+                "Ứng dụng"
+              ],
+              [
+                4,
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Trước khi bỏ trùng",
+        "description": "Website xuất hiện ở nhiều đơn, nên kết quả vẫn có các dòng giống nhau.",
+        "code": "SELECT channel\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "channel"
+            ],
+            "rows": [
+              [
+                "Website"
+              ],
+              [
+                "Website"
+              ],
+              [
+                "Ứng dụng"
+              ],
+              [
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT DISTINCT channel\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "channel"
+            ],
+            "rows": [
+              [
+                "Website"
+              ],
+              [
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-filter": {
+    "title": "WHERE: lọc dòng theo điều kiện",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn chỉ muốn xem các đơn đã thanh toán.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount, status\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-filter-and": {
+    "title": "AND: cần đúng cả hai điều kiện",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần đơn đã thanh toán có số tiền từ 250 trở lên.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Lọc trạng thái trước",
+        "description": "Các đơn đã thanh toán còn lại; bước tiếp theo sẽ kiểm tra số tiền.",
+        "code": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, status\nFROM orders\nWHERE status = 'đã thanh toán'\n  AND amount >= 250;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-filter-or": {
+    "title": "OR: chỉ cần đúng một điều kiện",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần các đơn từ Website hoặc có số tiền ít nhất 500.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300
+              ],
+              [
+                2,
+                "Website",
+                250
+              ],
+              [
+                3,
+                "Ứng dụng",
+                200
+              ],
+              [
+                4,
+                "Ứng dụng",
+                800
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, channel, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300
+              ],
+              [
+                2,
+                "Website",
+                250
+              ],
+              [
+                3,
+                "Ứng dụng",
+                200
+              ],
+              [
+                4,
+                "Ứng dụng",
+                800
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, channel, amount\nFROM orders\nWHERE channel = 'Website'\n   OR amount >= 500;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300
+              ],
+              [
+                2,
+                "Website",
+                250
+              ],
+              [
+                4,
+                "Ứng dụng",
+                800
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-filter-not": {
+    "title": "NOT: loại điều kiện không muốn lấy",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn xem đơn không ở trạng thái đã thanh toán.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount, status\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, status\nFROM orders\nWHERE NOT (status = 'đã thanh toán');",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                4,
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-pattern": {
+    "title": "IN: lọc theo một danh sách",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần các đơn đến từ Website hoặc Ứng dụng.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                "Website",
+                50
+              ],
+              [
+                2,
+                "Ứng dụng",
+                80
+              ],
+              [
+                1,
+                "Website",
+                80
+              ],
+              [
+                4,
+                "Cửa hàng",
+                30
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Bắt đầu với một kênh",
+        "description": "Chỉ chọn Website trước; IN ở bước cuối sẽ lấy thêm các đơn từ Ứng dụng.",
+        "code": "SELECT id, channel, amount\nFROM orders\nWHERE channel = 'Website';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                "Website",
+                50
+              ],
+              [
+                1,
+                "Website",
+                80
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, channel, amount\nFROM orders\nWHERE channel IN ('Website', 'Ứng dụng');",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                "Website",
+                50
+              ],
+              [
+                2,
+                "Ứng dụng",
+                80
+              ],
+              [
+                1,
+                "Website",
+                80
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-between": {
+    "title": "BETWEEN: lọc trong một khoảng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần đơn có số tiền từ 200 đến 300.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount\nFROM orders\nWHERE amount BETWEEN 200 AND 300;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-like": {
+    "title": "LIKE: tìm theo một phần của chữ",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn tìm khách có tên bắt đầu bằng An.",
+        "tables": [
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ],
+              [
+                2,
+                "Bình"
+              ],
+              [
+                3,
+                "Chi"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, name\nFROM customers;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ],
+              [
+                2,
+                "Bình"
+              ],
+              [
+                3,
+                "Chi"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, name\nFROM customers\nWHERE name LIKE 'An%';",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-null": {
+    "title": "IS NULL: tìm dữ liệu còn thiếu",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn tìm khách chưa có email.",
+        "tables": [
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "name",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "An",
+                " An@EXAMPLE.COM "
+              ],
+              [
+                2,
+                "Bình",
+                null
+              ],
+              [
+                3,
+                "Chi",
+                "chi@example.com"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, name, email\nFROM customers;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "name",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                "An",
+                " An@EXAMPLE.COM "
+              ],
+              [
+                2,
+                "Bình",
+                null
+              ],
+              [
+                3,
+                "Chi",
+                "chi@example.com"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, name, email\nFROM customers\nWHERE email IS NULL;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "name",
+              "email"
+            ],
+            "rows": [
+              [
+                2,
+                "Bình",
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sorting": {
+    "title": "ORDER BY: xếp các dòng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn xem đơn có số tiền lớn trước.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                50
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                50
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount\nFROM orders\nORDER BY amount DESC;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                3,
+                50
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sorting-ties": {
+    "title": "Sắp xếp khi hai dòng bằng nhau",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Có hai đơn cùng số tiền 80. Bạn muốn mã đơn nhỏ đứng trước.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                50
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                50
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                3,
+                50
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sorting-limit": {
+    "title": "LIMIT: chỉ lấy vài dòng đầu",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần danh sách 3 đơn có số tiền cao nhất.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                3,
+                50
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                1,
+                80
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Xếp trước khi lấy top",
+        "description": "Xem đủ bốn dòng đã sắp xếp; LIMIT sẽ chỉ giữ ba dòng đầu.",
+        "code": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                3,
+                50
+              ],
+              [
+                4,
+                30
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                80
+              ],
+              [
+                3,
+                50
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-coalesce": {
+    "title": "COALESCE: thay giá trị thiếu",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Discount bị thiếu có thể được hiểu là chưa áp dụng giảm giá, tức 0.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "discount"
+            ],
+            "rows": [
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, discount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "discount"
+            ],
+            "rows": [
+              [
+                1,
+                null
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, discount,\n       COALESCE(discount, 0) AS discount_filled\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "discount",
+              "discount_filled"
+            ],
+            "rows": [
+              [
+                1,
+                null,
+                0
+              ],
+              [
+                2,
+                10,
+                10
+              ],
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-nullif": {
+    "title": "NULLIF: tránh chia cho 0",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn tính số tiền mỗi sản phẩm nhưng có đơn có quantity bằng 0.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "quantity"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                2
+              ],
+              [
+                2,
+                250,
+                1
+              ],
+              [
+                3,
+                200,
+                0
+              ],
+              [
+                4,
+                800,
+                2
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount, quantity\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "quantity"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                2
+              ],
+              [
+                2,
+                250,
+                1
+              ],
+              [
+                3,
+                200,
+                0
+              ],
+              [
+                4,
+                800,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, quantity,\n       amount * 1.0 / NULLIF(quantity, 0) AS unit_price\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "quantity",
+              "unit_price"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                2,
+                150
+              ],
+              [
+                2,
+                250,
+                1,
+                250
+              ],
+              [
+                3,
+                200,
+                0,
+                null
+              ],
+              [
+                4,
+                800,
+                2,
+                400
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-cleaning": {
+    "title": "TRIM và LOWER: làm sạch email",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Một email có khoảng trắng ở hai đầu và chữ hoa lẫn chữ thường.",
+        "tables": [
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                " An@EXAMPLE.COM "
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                "chi@example.com"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, email\nFROM customers;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "email"
+            ],
+            "rows": [
+              [
+                1,
+                " An@EXAMPLE.COM "
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                "chi@example.com"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, email,\n       LOWER(TRIM(email)) AS email_normalized\nFROM customers;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "email",
+              "email_normalized"
+            ],
+            "rows": [
+              [
+                1,
+                " An@EXAMPLE.COM ",
+                "an@example.com"
+              ],
+              [
+                2,
+                null,
+                null
+              ],
+              [
+                3,
+                "chi@example.com",
+                "chi@example.com"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-substr": {
+    "title": "SUBSTR: lấy một phần chuỗi",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn lấy 3 ký tự đầu của số điện thoại.",
+        "tables": [
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "phone"
+            ],
+            "rows": [
+              [
+                1,
+                "0123456789"
+              ],
+              [
+                2,
+                "0987654321"
+              ],
+              [
+                3,
+                "0912345678"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, phone\nFROM customers;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "phone"
+            ],
+            "rows": [
+              [
+                1,
+                "0123456789"
+              ],
+              [
+                2,
+                "0987654321"
+              ],
+              [
+                3,
+                "0912345678"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, phone,\n       SUBSTR(phone, 1, 3) AS phone_prefix\nFROM customers;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "phone",
+              "phone_prefix"
+            ],
+            "rows": [
+              [
+                1,
+                "0123456789",
+                "012"
+              ],
+              [
+                2,
+                "0987654321",
+                "098"
+              ],
+              [
+                3,
+                "0912345678",
+                "091"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-cast": {
+    "title": "CAST: đổi chữ số thành kiểu số",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Cột amount của bảng khách đang lưu số tiền dưới dạng chữ.",
+        "tables": [
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "300"
+              ],
+              [
+                2,
+                "200"
+              ],
+              [
+                3,
+                "100"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM customers;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "300"
+              ],
+              [
+                2,
+                "200"
+              ],
+              [
+                3,
+                "100"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount,\n       CAST(amount AS REAL) AS amount_numeric\nFROM customers;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "amount_numeric"
+            ],
+            "rows": [
+              [
+                1,
+                "300",
+                300
+              ],
+              [
+                2,
+                "200",
+                200
+              ],
+              [
+                3,
+                "100",
+                100
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-dates": {
+    "title": "Lọc dữ liệu theo ngày",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn chỉ cần các đơn trong tháng 1 năm 2026.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "created_at"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "2026-01-01 00:00:00"
+              ],
+              [
+                2,
+                250,
+                "2026-01-31 23:59:59"
+              ],
+              [
+                3,
+                200,
+                "2026-02-01 00:00:00"
+              ],
+              [
+                4,
+                800,
+                "2026-01-15 10:00:00"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount, created_at\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "created_at"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "2026-01-01 00:00:00"
+              ],
+              [
+                2,
+                250,
+                "2026-01-31 23:59:59"
+              ],
+              [
+                3,
+                200,
+                "2026-02-01 00:00:00"
+              ],
+              [
+                4,
+                800,
+                "2026-01-15 10:00:00"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, created_at\nFROM orders\nWHERE created_at >= '2026-01-01'\n  AND created_at < '2026-02-01';",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "created_at"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "2026-01-01 00:00:00"
+              ],
+              [
+                2,
+                250,
+                "2026-01-31 23:59:59"
+              ],
+              [
+                4,
+                800,
+                "2026-01-15 10:00:00"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-case": {
+    "title": "CASE: gắn nhãn theo điều kiện",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn chia đơn thành hai nhóm: từ 500 trở lên và dưới 500.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, amount\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                250
+              ],
+              [
+                3,
+                200
+              ],
+              [
+                4,
+                800
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount,\n       CASE\n           WHEN amount >= 500 THEN 'cao'\n           ELSE 'thường'\n       END AS order_segment\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "order_segment"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "thường"
+              ],
+              [
+                2,
+                250,
+                "thường"
+              ],
+              [
+                3,
+                200,
+                "thường"
+              ],
+              [
+                4,
+                800,
+                "cao"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "aggregation": {
+    "title": "GROUP BY và SUM: cộng tiền theo nhóm",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn biết mỗi kênh bán đã thu được bao nhiêu tiền.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                "Website",
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                "Ứng dụng",
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                "Ứng dụng",
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Lọc đơn đã thanh toán",
+        "description": "Đơn 800 đang chờ bị loại trước khi chia nhóm.",
+        "code": "SELECT id, channel, amount\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "channel",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300
+              ],
+              [
+                2,
+                "Website",
+                250
+              ],
+              [
+                3,
+                "Ứng dụng",
+                200
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "channel",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Website",
+                550
+              ],
+              [
+                "Ứng dụng",
+                200
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-count": {
+    "title": "COUNT: đếm số dòng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần biết có bao nhiêu đơn ở mỗi kênh.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel"
+            ],
+            "rows": [
+              [
+                1,
+                "Website"
+              ],
+              [
+                2,
+                "Website"
+              ],
+              [
+                3,
+                "Ứng dụng"
+              ],
+              [
+                4,
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc dữ liệu cần dùng",
+        "description": "Xem các cột trước khi thực hiện câu lệnh.",
+        "code": "SELECT id, channel\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "channel"
+            ],
+            "rows": [
+              [
+                1,
+                "Website"
+              ],
+              [
+                2,
+                "Website"
+              ],
+              [
+                3,
+                "Ứng dụng"
+              ],
+              [
+                4,
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT channel, COUNT(*) AS order_count\nFROM orders\nGROUP BY channel;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "channel",
+              "order_count"
+            ],
+            "rows": [
+              [
+                "Website",
+                2
+              ],
+              [
+                "Ứng dụng",
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-having": {
+    "title": "HAVING: lọc sau khi tính tổng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn chỉ muốn xem kênh có doanh thu đã thanh toán từ 500 trở lên.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "channel",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                "Website",
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                "Website",
+                250,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                "Ứng dụng",
+                200,
+                "đã thanh toán"
+              ],
+              [
+                4,
+                "Ứng dụng",
+                800,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Cộng tiền trước khi lọc nhóm",
+        "description": "Xem doanh thu của cả hai kênh trước khi áp dụng ngưỡng 500.",
+        "code": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "channel",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Website",
+                550
+              ],
+              [
+                "Ứng dụng",
+                200
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT channel, SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY channel\nHAVING SUM(amount) >= 500;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "channel",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Website",
+                550
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-monthly": {
+    "title": "Tổng doanh thu theo tháng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn cần một dòng doanh thu cho mỗi tháng.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status",
+              "created_at"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán",
+                "2026-01-01 00:00:00"
+              ],
+              [
+                2,
+                250,
+                "đã thanh toán",
+                "2026-01-31 23:59:59"
+              ],
+              [
+                3,
+                200,
+                "đã thanh toán",
+                "2026-02-01 00:00:00"
+              ],
+              [
+                4,
+                800,
+                "chờ thanh toán",
+                "2026-01-15 10:00:00"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Xác định tháng của từng đơn",
+        "description": "Mỗi đơn đã thanh toán được gắn tháng trước khi cộng.",
+        "code": "SELECT id, amount,\n       STRFTIME('%Y-%m', created_at) AS month\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "month"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "2026-01"
+              ],
+              [
+                2,
+                250,
+                "2026-01"
+              ],
+              [
+                3,
+                200,
+                "2026-02"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT STRFTIME('%Y-%m', created_at) AS month,\n       SUM(amount) AS revenue\nFROM orders\nWHERE status = 'đã thanh toán'\nGROUP BY STRFTIME('%Y-%m', created_at)\nORDER BY month;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "month",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "2026-01",
+                550
+              ],
+              [
+                "2026-02",
+                200
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-kpi": {
+    "title": "Tính tỷ lệ đơn đã thanh toán",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Có 3 đơn, trong đó 2 đơn đã thanh toán. Tỷ lệ là bao nhiêu?",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "amount",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                300,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                200,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                100,
+                "chờ thanh toán"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đếm phần đóng góp của từng đơn",
+        "description": "Mỗi đơn góp 1 vào tổng; chỉ đơn đã thanh toán góp 1 vào số đơn thành công.",
+        "code": "SELECT id, status,\n       CASE WHEN status = 'đã thanh toán' THEN 1 ELSE 0 END AS is_paid\nFROM orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "status",
+              "is_paid"
+            ],
+            "rows": [
+              [
+                1,
+                "đã thanh toán",
+                1
+              ],
+              [
+                2,
+                "đã thanh toán",
+                1
+              ],
+              [
+                3,
+                "chờ thanh toán",
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT COUNT(*) AS total_orders,\n       SUM(CASE\n           WHEN status = 'đã thanh toán' THEN 1\n           ELSE 0\n       END) AS paid_orders,\n       1.0 * SUM(CASE\n           WHEN status = 'đã thanh toán' THEN 1\n           ELSE 0\n       END) / NULLIF(COUNT(*), 0) AS paid_order_rate\nFROM orders;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "total_orders",
+              "paid_orders",
+              "paid_order_rate"
+            ],
+            "rows": [
+              [
+                3,
+                2,
+                0.6666666666666666
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "join": {
+    "title": "LEFT JOIN: thêm giá vào danh sách sản phẩm",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Tên sản phẩm nằm ở một bảng, giá nằm ở bảng khác. Bạn muốn xem chúng cùng nhau.",
+        "tables": [
+          {
+            "name": "Products",
+            "columns": [
+              "ID",
+              "Product"
+            ],
+            "rows": [
+              [
+                1,
+                "Ghế"
+              ],
+              [
+                2,
+                "Bàn"
+              ],
+              [
+                3,
+                "Máy tính xách tay"
+              ],
+              [
+                4,
+                "Điện thoại"
+              ],
+              [
+                5,
+                "USB"
+              ]
+            ]
+          },
+          {
+            "name": "Prices",
+            "columns": [
+              "ID",
+              "Price"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                120
+              ],
+              [
+                4,
+                799
+              ],
+              [
+                6,
+                99
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Xem các ID có giá",
+        "description": "Bảng Prices có giá cho ID 1, 2, 4 và 6. ID 6 chưa có sản phẩm tương ứng.",
+        "code": "SELECT ID, Price\nFROM Prices;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "ID",
+              "Price"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                120
+              ],
+              [
+                4,
+                799
+              ],
+              [
+                6,
+                99
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\nLEFT JOIN Prices AS b\n    ON a.ID = b.ID;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "ID",
+              "Product",
+              "ID",
+              "Price"
+            ],
+            "rows": [
+              [
+                1,
+                "Ghế",
+                1,
+                80
+              ],
+              [
+                2,
+                "Bàn",
+                2,
+                120
+              ],
+              [
+                3,
+                "Máy tính xách tay",
+                null,
+                null
+              ],
+              [
+                4,
+                "Điện thoại",
+                4,
+                799
+              ],
+              [
+                5,
+                "USB",
+                null,
+                null
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-inner-join": {
+    "title": "INNER JOIN: chỉ giữ dòng ghép được",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn chỉ cần các sản phẩm đã có giá.",
+        "tables": [
+          {
+            "name": "Products",
+            "columns": [
+              "ID",
+              "Product"
+            ],
+            "rows": [
+              [
+                1,
+                "Ghế"
+              ],
+              [
+                2,
+                "Bàn"
+              ],
+              [
+                3,
+                "Máy tính xách tay"
+              ],
+              [
+                4,
+                "Điện thoại"
+              ],
+              [
+                5,
+                "USB"
+              ]
+            ]
+          },
+          {
+            "name": "Prices",
+            "columns": [
+              "ID",
+              "Price"
+            ],
+            "rows": [
+              [
+                1,
+                80
+              ],
+              [
+                2,
+                120
+              ],
+              [
+                4,
+                799
+              ],
+              [
+                6,
+                99
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Bắt đầu từ toàn bộ sản phẩm",
+        "description": "Có năm sản phẩm trước khi chỉ giữ những dòng tìm được giá.",
+        "code": "SELECT ID, Product\nFROM Products;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "ID",
+              "Product"
+            ],
+            "rows": [
+              [
+                1,
+                "Ghế"
+              ],
+              [
+                2,
+                "Bàn"
+              ],
+              [
+                3,
+                "Máy tính xách tay"
+              ],
+              [
+                4,
+                "Điện thoại"
+              ],
+              [
+                5,
+                "USB"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\nINNER JOIN Prices AS b\n    ON a.ID = b.ID;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "ID",
+              "Product",
+              "ID",
+              "Price"
+            ],
+            "rows": [
+              [
+                1,
+                "Ghế",
+                1,
+                80
+              ],
+              [
+                2,
+                "Bàn",
+                2,
+                120
+              ],
+              [
+                4,
+                "Điện thoại",
+                4,
+                799
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-union": {
+    "title": "UNION ALL: nối các bảng theo chiều dọc",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn có đơn từ Website và Ứng dụng, muốn đưa về một danh sách.",
+        "tables": [
+          {
+            "name": "web_orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                100
+              ],
+              [
+                2,
+                200
+              ]
+            ]
+          },
+          {
+            "name": "app_orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                200
+              ],
+              [
+                2,
+                300
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Lấy đơn Website trước",
+        "description": "Sau đó nối thêm đơn từ Ứng dụng với cùng ba cột.",
+        "code": "SELECT id, amount, 'Website' AS source\nFROM web_orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "amount",
+              "source"
+            ],
+            "rows": [
+              [
+                1,
+                100,
+                "Website"
+              ],
+              [
+                2,
+                200,
+                "Website"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT id, amount, 'Website' AS source\nFROM web_orders\nUNION ALL\nSELECT id, amount, 'Ứng dụng' AS source\nFROM app_orders\nORDER BY source, id;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "amount",
+              "source"
+            ],
+            "rows": [
+              [
+                1,
+                100,
+                "Website"
+              ],
+              [
+                2,
+                200,
+                "Website"
+              ],
+              [
+                1,
+                200,
+                "Ứng dụng"
+              ],
+              [
+                2,
+                300,
+                "Ứng dụng"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-union-unique": {
+    "title": "UNION: nối rồi bỏ dòng trùng",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn biết các mức tiền từng xuất hiện ở cả hai hệ thống.",
+        "tables": [
+          {
+            "name": "web_orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                100
+              ],
+              [
+                2,
+                200
+              ]
+            ]
+          },
+          {
+            "name": "app_orders",
+            "columns": [
+              "id",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                200
+              ],
+              [
+                2,
+                300
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Nếu giữ nguyên dòng trùng",
+        "description": "UNION ALL trả về bốn dòng, trong đó 200 xuất hiện hai lần.",
+        "code": "SELECT amount\nFROM web_orders\nUNION ALL\nSELECT amount\nFROM app_orders;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "amount"
+            ],
+            "rows": [
+              [
+                100
+              ],
+              [
+                200
+              ],
+              [
+                200
+              ],
+              [
+                300
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT amount\nFROM web_orders\nUNION\nSELECT amount\nFROM app_orders\nORDER BY amount;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "amount"
+            ],
+            "rows": [
+              [
+                100
+              ],
+              [
+                200
+              ],
+              [
+                300
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cte": {
+    "title": "CTE: đặt tên cho một bước xử lý",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn tìm khách có tổng tiền mua từ 500 trở lên.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "customer",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "An",
+                300
+              ],
+              [
+                2,
+                "Bình",
+                200
+              ],
+              [
+                3,
+                "An",
+                250
+              ],
+              [
+                4,
+                "Chi",
+                700
+              ],
+              [
+                5,
+                "Bình",
+                150
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Bước 1: tính totals",
+        "description": "Cộng số tiền của từng khách trước khi lọc theo ngưỡng.",
+        "code": "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "An",
+                550
+              ],
+              [
+                "Bình",
+                350
+              ],
+              [
+                "Chi",
+                700
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Chi",
+                700
+              ],
+              [
+                "An",
+                550
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-subquery": {
+    "title": "Subquery: dùng kết quả của truy vấn bên trong",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn làm lại bài tìm khách từ 500 bằng một cách viết khác.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "customer",
+              "amount"
+            ],
+            "rows": [
+              [
+                1,
+                "An",
+                300
+              ],
+              [
+                2,
+                "Bình",
+                200
+              ],
+              [
+                3,
+                "An",
+                250
+              ],
+              [
+                4,
+                "Chi",
+                700
+              ],
+              [
+                5,
+                "Bình",
+                150
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đọc truy vấn trong ngoặc",
+        "description": "Đây là bảng trung gian mà truy vấn ngoài sẽ sử dụng.",
+        "code": "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "An",
+                550
+              ],
+              [
+                "Bình",
+                350
+              ],
+              [
+                "Chi",
+                700
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT customer, revenue\nFROM (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n) AS totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "Chi",
+                700
+              ],
+              [
+                "An",
+                550
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-exists-positive": {
+    "title": "EXISTS: kiểm tra có dòng liên quan",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn tìm khách đã từng có ít nhất một đơn thanh toán.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "customer_id",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                1,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                2,
+                "chờ thanh toán"
+              ]
+            ]
+          },
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ],
+              [
+                2,
+                "Bình"
+              ],
+              [
+                3,
+                "Chi"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Xem các đơn đủ điều kiện",
+        "description": "Hai đơn đã thanh toán đều thuộc customer_id = 1.",
+        "code": "SELECT customer_id, status\nFROM orders\nWHERE status = 'đã thanh toán';",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "customer_id",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                "đã thanh toán"
+              ],
+              [
+                1,
+                "đã thanh toán"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT c.id, c.name\nFROM customers AS c\nWHERE EXISTS (\n    SELECT 1\n    FROM orders AS o\n    WHERE o.customer_id = c.id\n      AND o.status = 'đã thanh toán'\n);",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sql-exists": {
+    "title": "NOT EXISTS: tìm khách chưa có đơn thanh toán",
+    "steps": [
+      {
+        "title": "Bắt đầu từ dữ liệu",
+        "description": "Bạn muốn tìm khách chưa từng có đơn thanh toán để chăm sóc lại.",
+        "tables": [
+          {
+            "name": "orders",
+            "columns": [
+              "id",
+              "customer_id",
+              "status"
+            ],
+            "rows": [
+              [
+                1,
+                1,
+                "đã thanh toán"
+              ],
+              [
+                2,
+                1,
+                "đã thanh toán"
+              ],
+              [
+                3,
+                2,
+                "chờ thanh toán"
+              ]
+            ]
+          },
+          {
+            "name": "customers",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "An"
+              ],
+              [
+                2,
+                "Bình"
+              ],
+              [
+                3,
+                "Chi"
+              ]
+            ]
+          }
+        ],
+        "code": ""
+      },
+      {
+        "title": "Đánh dấu khách đã có đơn thanh toán",
+        "description": "Giá trị 1 nghĩa là có ít nhất một đơn thanh toán; bước cuối giữ khách có giá trị 0.",
+        "code": "SELECT c.id, c.name,\n       EXISTS (\n           SELECT 1\nFROM orders AS o\n          \nWHERE o.customer_id = c.id\n            \nAND o.status = 'đã thanh toán'\n       ) AS has_paid_order\nFROM customers AS c;",
+        "tables": [
+          {
+            "name": "Bước xử lý",
+            "columns": [
+              "id",
+              "name",
+              "has_paid_order"
+            ],
+            "rows": [
+              [
+                1,
+                "An",
+                1
+              ],
+              [
+                2,
+                "Bình",
+                0
+              ],
+              [
+                3,
+                "Chi",
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Đối chiếu kết quả",
+        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "code": "SELECT c.id, c.name\nFROM customers AS c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders AS o\n    WHERE o.customer_id = c.id\n      AND o.status = 'đã thanh toán'\n);",
+        "tables": [
+          {
+            "name": "Kết quả",
+            "columns": [
+              "id",
+              "name"
+            ],
+            "rows": [
+              [
+                2,
+                "Bình"
+              ],
+              [
+                3,
+                "Chi"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

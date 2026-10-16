@@ -1,0 +1,18 @@
+import { test, expect } from '@playwright/test'
+for (const width of [1440, 390]) test(`available certificate guides stand out at ${width}px`, async ({ page }) => {
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: null } }))
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto('/certification/python')
+  const ready = page.getByRole('region', { name: 'Đã có hướng dẫn', exact: true })
+  const upcoming = page.getByRole('region', { name: 'Hướng dẫn đang cập nhật', exact: true })
+  await expect(ready.locator('.cert-row')).toHaveCount(2)
+  await expect(ready.locator('.cert-card-cover')).toHaveCount(2)
+  await expect(ready.getByRole('button', { name: /^Hướng dẫn:/ })).toHaveCount(2)
+  await expect(upcoming.locator('.cert-row')).toHaveCount(5)
+  await expect(upcoming.locator('.cert-card-cover')).toHaveCount(0)
+  await expect(upcoming.locator('.cert-guide-link')).toHaveCount(0)
+  await expect(upcoming.locator('.cert-upcoming-status')).toHaveCount(5)
+  await expect(upcoming.locator('h3 a')).toHaveCount(5)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: `/tmp/dua-cert-directory-${width}.png`, fullPage: true })
+})

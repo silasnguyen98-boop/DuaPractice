@@ -1,0 +1,3584 @@
+{
+  "lessons": [
+    {
+      "id": "sql-adv-join-01",
+      "number": "01",
+      "track": "join",
+      "title": "Nhân viên cùng người quản lý",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Self join Employees; giữ mọi nhân viên, trả EmployeeID, EmployeeName, ManagerName (NULL nếu không có quản lý). Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nối Employees hai lần với alias e và m.",
+      "answer": "SELECT e.EmployeeID,e.EmployeeName,m.EmployeeName AS ManagerName \nFROM Employees e LEFT JOIN Employees m ON m.EmployeeID=e.ManagerID;",
+      "starter": "-- Nhân viên cùng người quản lý\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-02",
+      "number": "02",
+      "track": "join",
+      "title": "Các cặp đồng nghiệp",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Trả Employee1, Employee2 là cặp EmployeeID chung Department, chỉ lấy e1.EmployeeID<e2.EmployeeID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Điều kiện < tránh cặp tự nối và cặp đảo.",
+      "answer": "SELECT a.EmployeeID AS Employee1,b.EmployeeID AS Employee2 \nFROM Employees a JOIN Employees b ON a.Department=b.Department AND a.EmployeeID<b.EmployeeID;",
+      "starter": "-- Các cặp đồng nghiệp\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-03",
+      "number": "03",
+      "track": "join",
+      "title": "Ma trận khu vực và sản phẩm",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "CROSS JOIN Regions, Products; trả RegionID, ProductID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tích Descartes có số dòng bằng tích số dòng hai bảng.",
+      "answer": "SELECT r.RegionID,p.ProductID \nFROM Regions r CROSS JOIN Products p;",
+      "starter": "-- Ma trận khu vực và sản phẩm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Regions",
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-04",
+      "number": "04",
+      "track": "join",
+      "title": "Đơn mới nhất mỗi khách bằng APPLY",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Chỉ khách có đơn; trả CustomerID, OrderID, Revenue của đơn mới nhất theo OrderDate giảm rồi OrderID giảm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "CROSS APPLY loại khách không có dòng bên phải.",
+      "answer": "SELECT c.CustomerID,a.OrderID,a.Revenue \nFROM Customers c CROSS APPLY (SELECT TOP 1 OrderID,Revenue \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID \nORDER BY OrderDate DESC,OrderID DESC) a;",
+      "starter": "-- Đơn mới nhất mỗi khách bằng APPLY\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-05",
+      "number": "05",
+      "track": "join",
+      "title": "Giữ khách chưa có đơn bằng OUTER APPLY",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Như bài đơn mới nhất nhưng giữ mọi khách; trả CustomerID, OrderID, Revenue. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "OUTER APPLY giữ khách không có kết quả, cột phải là NULL.",
+      "answer": "SELECT c.CustomerID,a.OrderID,a.Revenue \nFROM Customers c OUTER APPLY (SELECT TOP 1 OrderID,Revenue \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID \nORDER BY OrderDate DESC,OrderID DESC) a;",
+      "starter": "-- Giữ khách chưa có đơn bằng OUTER APPLY\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-06",
+      "number": "06",
+      "track": "join",
+      "title": "Hai đơn lớn nhất từng khách",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "CROSS APPLY TOP 2 mọi trạng thái; trả CustomerID, OrderID, Revenue; Revenue giảm rồi OrderID tăng trong từng khách, xếp CustomerID tăng trước. Trả đúng tên/thứ tự cột. Giữ thứ tự dòng đã nêu.",
+      "hint": "TOP trong APPLY được áp dụng riêng cho mỗi khách.",
+      "answer": "SELECT c.CustomerID,a.OrderID,a.Revenue \nFROM Customers c CROSS APPLY (SELECT TOP 2 OrderID,Revenue \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID \nORDER BY Revenue DESC,OrderID) a \nORDER BY c.CustomerID,a.Revenue DESC,a.OrderID;",
+      "starter": "-- Hai đơn lớn nhất từng khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": true,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-07",
+      "number": "07",
+      "track": "join",
+      "title": "Lương cao hơn quản lý",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Trả EmployeeID, EmployeeName, Salary, ManagerSalary khi lương nhân viên cao hơn quản lý. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nối theo ManagerID, so sánh hai lương.",
+      "answer": "SELECT e.EmployeeID,e.EmployeeName,e.Salary,m.Salary AS ManagerSalary \nFROM Employees e JOIN Employees m ON m.EmployeeID=e.ManagerID \nWHERE e.Salary>m.Salary;",
+      "starter": "-- Lương cao hơn quản lý\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-08",
+      "number": "08",
+      "track": "join",
+      "title": "Tách KPI bằng CROSS APPLY VALUES",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Mỗi sản phẩm trả hai dòng ProductID, Metric, Value: Price và Cost. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "VALUES tạo hai dòng tương quan từ một sản phẩm.",
+      "answer": "SELECT p.ProductID,v.Metric,v.Value \nFROM Products p CROSS APPLY (VALUES ('Price',p.Price),('Cost',p.Cost)) v(Metric,Value);",
+      "starter": "-- Tách KPI bằng CROSS APPLY VALUES\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-09",
+      "number": "09",
+      "track": "join",
+      "title": "Tổng doanh thu từng khách bằng APPLY",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Giữ mọi khách; trả CustomerID, PaidRevenue tổng Paid mặc định 0. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Scalar aggregate vẫn trả một dòng khi không có đơn.",
+      "answer": "SELECT c.CustomerID,COALESCE(a.PaidRevenue,0) AS PaidRevenue \nFROM Customers c OUTER APPLY (SELECT SUM(o.Revenue) AS PaidRevenue \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID AND o.Status='Paid') a;",
+      "starter": "-- Tổng doanh thu từng khách bằng APPLY\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-join-10",
+      "number": "10",
+      "track": "join",
+      "title": "Chuỗi hai cấp quản lý",
+      "concept": "Self Join, Cross Join, CROSS APPLY và OUTER APPLY trên SQL Server. APPLY có thể dùng truy vấn tương quan và TOP theo từng dòng trái.",
+      "instruction": "Giữ mọi nhân viên; trả EmployeeID, ManagerID và GrandManagerID (quản lý của quản lý). Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không nhầm ManagerID của e và của m.",
+      "answer": "SELECT e.EmployeeID,e.ManagerID,m.ManagerID AS GrandManagerID \nFROM Employees e LEFT JOIN Employees m ON m.EmployeeID=e.ManagerID;",
+      "starter": "-- Chuỗi hai cấp quản lý\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-01",
+      "number": "11",
+      "track": "subquery",
+      "title": "Đơn cao hơn trung bình của khách",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả OrderID,CustomerID,Revenue khi Revenue lớn hơn AVG các đơn có cùng CustomerID; NULL CustomerID không được khớp nhau. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Subquery tham chiếu CustomerID của dòng ngoài.",
+      "answer": "SELECT o.OrderID,o.CustomerID,o.Revenue \nFROM Orders o \nWHERE o.Revenue>(SELECT AVG(x.Revenue) \nFROM Orders x \nWHERE x.CustomerID=o.CustomerID);",
+      "starter": "-- Đơn cao hơn trung bình của khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-02",
+      "number": "12",
+      "track": "subquery",
+      "title": "Sản phẩm đắt nhất danh mục",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả ProductID,Category,Price khi Price bằng MAX trong cùng Category; coi hai Category NULL cùng nhóm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Dùng nhánh IS NULL để so sánh nhóm thiếu.",
+      "answer": "SELECT p.ProductID,p.Category,p.Price \nFROM Products p \nWHERE p.Price=(SELECT MAX(x.Price) \nFROM Products x \nWHERE x.Category=p.Category OR (x.Category IS NULL AND p.Category IS NULL));",
+      "starter": "-- Sản phẩm đắt nhất danh mục\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-03",
+      "number": "13",
+      "track": "subquery",
+      "title": "Khách có Paid nhưng không có Cancelled",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả CustomerID,CustomerName nếu có đơn Paid và không tồn tại đơn Cancelled. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kết hợp EXISTS và NOT EXISTS.",
+      "answer": "SELECT c.CustomerID,c.CustomerName \nFROM Customers c \nWHERE EXISTS(SELECT 1 \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID AND o.Status='Paid') AND NOT EXISTS(SELECT 1 \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID AND o.Status='Cancelled');",
+      "starter": "-- Khách có Paid nhưng không có Cancelled\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-04",
+      "number": "14",
+      "track": "subquery",
+      "title": "Khách mua tất cả sản phẩm Accessories",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả CustomerID của khách có đơn Paid chứa mọi sản phẩm Category=Accessories; nếu danh mục rỗng, mọi khách đạt. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Phép chia quan hệ: không tồn tại sản phẩm nào chưa mua.",
+      "answer": "SELECT c.CustomerID \nFROM Customers c \nWHERE NOT EXISTS(SELECT 1 \nFROM Products p \nWHERE p.Category='Accessories' AND NOT EXISTS(SELECT 1 \nFROM Orders o JOIN OrderItems i ON i.OrderID=o.OrderID \nWHERE o.CustomerID=c.CustomerID AND o.Status='Paid' AND i.ProductID=p.ProductID));",
+      "starter": "-- Khách mua tất cả sản phẩm Accessories\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders",
+        "Products",
+        "OrderItems"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-05",
+      "number": "15",
+      "track": "subquery",
+      "title": "Đơn Paid gần nhất bằng NOT EXISTS",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả OrderID,CustomerID của đơn Paid không có đơn Paid mới hơn cùng khách; bỏ CustomerID NULL; hòa ngày lấy OrderID lớn nhất. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "So sánh ngày và khóa phụ trong subquery.",
+      "answer": "SELECT o.OrderID,o.CustomerID \nFROM Orders o \nWHERE o.Status='Paid' AND o.CustomerID IS NOT NULL AND NOT EXISTS(SELECT 1 \nFROM Orders x \nWHERE x.CustomerID=o.CustomerID AND x.Status='Paid' AND (x.OrderDate>o.OrderDate OR (x.OrderDate=o.OrderDate AND x.OrderID>o.OrderID)));",
+      "starter": "-- Đơn Paid gần nhất bằng NOT EXISTS\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-06",
+      "number": "16",
+      "track": "subquery",
+      "title": "Phòng ban có nhân viên lương cao",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả Department phân biệt khi EXISTS nhân viên cùng Department có Salary>=30000000. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "EXISTS chỉ kiểm tra có dòng, không đếm số dòng.",
+      "answer": "SELECT DISTINCT e.Department \nFROM Employees e \nWHERE EXISTS(SELECT 1 \nFROM Employees x \nWHERE x.Department=e.Department AND x.Salary>=30000000);",
+      "starter": "-- Phòng ban có nhân viên lương cao\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-07",
+      "number": "17",
+      "track": "subquery",
+      "title": "Tỷ trọng doanh thu toàn bộ",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Mỗi đơn trả OrderID, SharePct=Revenue/tổng Revenue Paid*100 làm tròn 2 số; chỉ đơn Paid, tổng=0 thì NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Subquery scalar làm mẫu số chung.",
+      "answer": "SELECT OrderID,ROUND(100.0*Revenue/NULLIF((SELECT SUM(Revenue) \nFROM Orders \nWHERE Status='Paid'),0),2) AS SharePct \nFROM Orders \nWHERE Status='Paid';",
+      "starter": "-- Tỷ trọng doanh thu toàn bộ\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-08",
+      "number": "18",
+      "track": "subquery",
+      "title": "Khách không mua danh mục Electronics",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả CustomerID nếu không có chi tiết Paid nào thuộc Electronics. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "NOT EXISTS bao gồm cả khách chưa có đơn.",
+      "answer": "SELECT c.CustomerID \nFROM Customers c \nWHERE NOT EXISTS(SELECT 1 \nFROM Orders o JOIN OrderItems i ON i.OrderID=o.OrderID JOIN Products p ON p.ProductID=i.ProductID \nWHERE o.CustomerID=c.CustomerID AND o.Status='Paid' AND p.Category='Electronics');",
+      "starter": "-- Khách không mua danh mục Electronics\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders",
+        "OrderItems",
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-09",
+      "number": "19",
+      "track": "subquery",
+      "title": "Lương cao hơn trung bình phòng ban",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả EmployeeID,Department,Salary khi Salary lớn hơn trung bình cùng phòng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "AVG được tính lại theo Department của từng dòng.",
+      "answer": "SELECT e.EmployeeID,e.Department,e.Salary \nFROM Employees e \nWHERE e.Salary>(SELECT AVG(x.Salary) \nFROM Employees x \nWHERE x.Department=e.Department);",
+      "starter": "-- Lương cao hơn trung bình phòng ban\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-subquery-10",
+      "number": "20",
+      "track": "subquery",
+      "title": "Đơn đầu tiên từng khách",
+      "concept": "Correlated subquery, EXISTS, NOT EXISTS và phép chia quan hệ. Chú ý NULL khi dùng NOT IN.",
+      "instruction": "Trả OrderID,CustomerID nếu không có đơn sớm hơn cùng khách; bỏ CustomerID NULL, hòa ngày lấy OrderID nhỏ nhất. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Đảo hướng so sánh của bài đơn mới nhất.",
+      "answer": "SELECT o.OrderID,o.CustomerID \nFROM Orders o \nWHERE o.CustomerID IS NOT NULL AND NOT EXISTS(SELECT 1 \nFROM Orders x \nWHERE x.CustomerID=o.CustomerID AND (x.OrderDate<o.OrderDate OR (x.OrderDate=o.OrderDate AND x.OrderID<o.OrderID)));",
+      "starter": "-- Đơn đầu tiên từng khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-01",
+      "number": "21",
+      "track": "cte",
+      "title": "CTE tổng Paid theo khách",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả CustomerID,Revenue cho khách có tổng Paid>2000000, giữ nhóm ID không khớp Customers. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "CTE đặt tên cho kết quả trung gian.",
+      "answer": "WITH totals AS (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID) SELECT CustomerID,Revenue \nFROM totals \nWHERE Revenue>2000000;",
+      "starter": "-- CTE tổng Paid theo khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-02",
+      "number": "22",
+      "track": "cte",
+      "title": "Hai CTE doanh thu và số đơn",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Giữ mọi Customers; trả CustomerID,PaidRevenue,OrderCount; doanh thu Paid mặc định 0, số đơn đếm mọi trạng thái. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Mỗi CTE xử lý một mục tiêu.",
+      "answer": "WITH rev AS (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID), cnt AS (SELECT CustomerID,COUNT(*) AS N \nFROM Orders \nGROUP BY CustomerID) SELECT c.CustomerID,COALESCE(r.Revenue,0) AS PaidRevenue,COALESCE(n.N,0) AS OrderCount \nFROM Customers c LEFT JOIN rev r ON r.CustomerID=c.CustomerID LEFT JOIN cnt n ON n.CustomerID=c.CustomerID;",
+      "starter": "-- Hai CTE doanh thu và số đơn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-03",
+      "number": "23",
+      "track": "cte",
+      "title": "CTE doanh thu sản phẩm",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Chỉ Paid; trả ProductID,Revenue tổng Quantity*UnitPrice, bỏ sản phẩm không có chi tiết Paid. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tổng hợp chi tiết trước khi phân tích.",
+      "answer": "WITH sales AS (SELECT i.ProductID,SUM(i.Quantity*i.UnitPrice) AS Revenue \nFROM OrderItems i JOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY i.ProductID) SELECT ProductID,Revenue \nFROM sales;",
+      "starter": "-- CTE doanh thu sản phẩm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "OrderItems",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-04",
+      "number": "24",
+      "track": "cte",
+      "title": "CTE lãi theo danh mục",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả Category,Profit tổng chi tiết Paid bằng Quantity*(UnitPrice-Cost). Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không dùng giá niêm yết thay UnitPrice.",
+      "answer": "WITH paid AS (SELECT i.* \nFROM OrderItems i JOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid') SELECT p.Category,SUM(i.Quantity*(i.UnitPrice-p.Cost)) AS Profit \nFROM paid i JOIN Products p ON p.ProductID=i.ProductID \nGROUP BY p.Category;",
+      "starter": "-- CTE lãi theo danh mục\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders",
+        "OrderItems",
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-05",
+      "number": "25",
+      "track": "cte",
+      "title": "Đệ quy sinh 1 đến 12",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả cột n gồm 1..12 tăng dần bằng recursive CTE. Trả đúng tên/thứ tự cột. Giữ thứ tự dòng đã nêu.",
+      "hint": "Anchor bắt đầu 1; phần đệ quy dừng tại 12.",
+      "answer": "WITH seq AS (SELECT 1 AS n UNION ALL SELECT n+1 \nFROM seq \nWHERE n<12) SELECT n \nFROM seq \nORDER BY n OPTION(MAXRECURSION 20);",
+      "starter": "-- Đệ quy sinh 1 đến 12\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": true,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-06",
+      "number": "26",
+      "track": "cte",
+      "title": "Cây quản lý nhân viên",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả EmployeeID,EmployeeName,LevelNo; root ManagerID NULL ở mức 0, đi theo quan hệ quản lý. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Anchor là root, đệ quy nối nhân viên vào quản lý.",
+      "answer": "WITH tree AS (SELECT EmployeeID,EmployeeName,ManagerID,0 AS LevelNo \nFROM Employees \nWHERE ManagerID IS NULL UNION ALL SELECT e.EmployeeID,e.EmployeeName,e.ManagerID,t.LevelNo+1 \nFROM Employees e JOIN tree t ON e.ManagerID=t.EmployeeID) SELECT EmployeeID,EmployeeName,LevelNo \nFROM tree OPTION(MAXRECURSION 20);",
+      "starter": "-- Cây quản lý nhân viên\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-07",
+      "number": "27",
+      "track": "cte",
+      "title": "Đường dẫn cây nhân viên",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả EmployeeID,Path theo chuỗi ID từ root tới nhân viên, ngăn bằng /; không thêm / đầu cuối. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểu Path của anchor và đệ quy phải cùng kích thước.",
+      "answer": "WITH tree AS (SELECT EmployeeID,ManagerID,CAST(EmployeeID AS VARCHAR(500)) AS Path \nFROM Employees \nWHERE ManagerID IS NULL UNION ALL SELECT e.EmployeeID,e.ManagerID,CAST(t.Path+'/'+CAST(e.EmployeeID AS VARCHAR(20)) AS VARCHAR(500)) \nFROM Employees e JOIN tree t ON e.ManagerID=t.EmployeeID) SELECT EmployeeID,Path \nFROM tree OPTION(MAXRECURSION 20);",
+      "starter": "-- Đường dẫn cây nhân viên\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-08",
+      "number": "28",
+      "track": "cte",
+      "title": "Lịch tháng quý một",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả MonthStart của 2026-01-01,02-01,03-01 bằng recursive CTE, tăng dần. Trả đúng tên/thứ tự cột. Giữ thứ tự dòng đã nêu.",
+      "hint": "Dùng DATE cho cả anchor và nhánh đệ quy.",
+      "answer": "WITH months AS (SELECT CAST('2026-01-01' AS DATE) AS MonthStart UNION ALL SELECT DATEADD(month,1,MonthStart) \nFROM months \nWHERE MonthStart<'2026-03-01') SELECT MonthStart \nFROM months \nORDER BY MonthStart OPTION(MAXRECURSION 10);",
+      "starter": "-- Lịch tháng quý một\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": true,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-09",
+      "number": "29",
+      "track": "cte",
+      "title": "CTE lọc khách trên trung bình",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả CustomerID,Revenue tổng Paid nếu lớn hơn trung bình các tổng Paid theo CustomerID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "CTE có thể được tham chiếu nhiều lần.",
+      "answer": "WITH totals AS (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID) SELECT CustomerID,Revenue \nFROM totals \nWHERE Revenue>(SELECT AVG(Revenue) \nFROM totals);",
+      "starter": "-- CTE lọc khách trên trung bình\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-cte-10",
+      "number": "30",
+      "track": "cte",
+      "title": "Tổng hợp rồi phân loại bằng CTE",
+      "concept": "CTE, nhiều CTE và Recursive CTE; tách bước tổng hợp khỏi bước phân tích. Đệ quy phải có điều kiện dừng.",
+      "instruction": "Trả CustomerID,Revenue,Tier từ tổng Paid; Revenue>=3000000 là VIP, còn lại Regular. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tổng hợp xong mới CASE theo tổng.",
+      "answer": "WITH totals AS (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID) SELECT CustomerID,Revenue,CASE WHEN Revenue>=3000000 THEN 'VIP' ELSE 'Regular' END AS Tier \nFROM totals;",
+      "starter": "-- Tổng hợp rồi phân loại bằng CTE\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-01",
+      "number": "31",
+      "track": "window",
+      "title": "Đánh số thứ tự đơn",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả OrderID,RowNo bằng ROW_NUMBER theo OrderDate tăng rồi OrderID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Thêm OrderID để có thứ tự xác định.",
+      "answer": "SELECT OrderID,ROW_NUMBER() OVER(\nORDER BY OrderDate,OrderID) AS RowNo \nFROM Orders;",
+      "starter": "-- Đánh số thứ tự đơn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-02",
+      "number": "32",
+      "track": "window",
+      "title": "Đánh số đơn từng khách",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả OrderID,CustomerID,RowNo trong mỗi CustomerID theo ngày tăng rồi OrderID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "PARTITION BY bắt đầu lại số thứ tự cho mỗi khách.",
+      "answer": "SELECT OrderID,CustomerID,ROW_NUMBER() OVER(PARTITION BY CustomerID \nORDER BY OrderDate,OrderID) AS RowNo \nFROM Orders;",
+      "starter": "-- Đánh số đơn từng khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-03",
+      "number": "33",
+      "track": "window",
+      "title": "RANK theo doanh thu đơn",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả OrderID,Revenue,RevenueRank=RANK Revenue giảm, các giá trị bằng nhau cùng hạng; không thêm ID vào khóa xếp hạng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "RANK bỏ số hạng sau nhóm đồng hạng.",
+      "answer": "SELECT OrderID,Revenue,RANK() OVER(\nORDER BY Revenue DESC) AS RevenueRank \nFROM Orders;",
+      "starter": "-- RANK theo doanh thu đơn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-04",
+      "number": "34",
+      "track": "window",
+      "title": "DENSE_RANK theo giá sản phẩm",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả ProductID,Price,PriceRank=DENSE_RANK Price giảm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "DENSE_RANK không bỏ số sau đồng hạng.",
+      "answer": "SELECT ProductID,Price,DENSE_RANK() OVER(\nORDER BY Price DESC) AS PriceRank \nFROM Products;",
+      "starter": "-- DENSE_RANK theo giá sản phẩm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-05",
+      "number": "35",
+      "track": "window",
+      "title": "Xếp hạng sản phẩm theo doanh thu",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Chỉ chi tiết Paid; trả ProductID,Revenue và RevenueRank=DENSE_RANK doanh thu giảm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Gom doanh thu trước khi dùng window.",
+      "answer": "WITH sales AS (SELECT i.ProductID,SUM(i.Quantity*i.UnitPrice) AS Revenue \nFROM OrderItems i JOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY i.ProductID) SELECT ProductID,Revenue,DENSE_RANK() OVER(\nORDER BY Revenue DESC) AS RevenueRank \nFROM sales;",
+      "starter": "-- Xếp hạng sản phẩm theo doanh thu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "OrderItems",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-06",
+      "number": "36",
+      "track": "window",
+      "title": "Bốn nhóm giá sản phẩm",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả ProductID,Price,Quartile=NTILE(4) theo Price giảm rồi ProductID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "NTILE chia dòng, không bảo đảm giữ các mức giá bằng nhau trong cùng nhóm.",
+      "answer": "SELECT ProductID,Price,NTILE(4) OVER(\nORDER BY Price DESC,ProductID) AS Quartile \nFROM Products;",
+      "starter": "-- Bốn nhóm giá sản phẩm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-07",
+      "number": "37",
+      "track": "window",
+      "title": "Hai đơn đầu của mỗi khách",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả OrderID,CustomerID,RowNo khi ROW_NUMBER ngày tăng, ID tăng <=2. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Lọc kết quả window ở truy vấn ngoài.",
+      "answer": "WITH ranked AS (SELECT OrderID,CustomerID,ROW_NUMBER() OVER(PARTITION BY CustomerID \nORDER BY OrderDate,OrderID) AS RowNo \nFROM Orders) SELECT OrderID,CustomerID,RowNo \nFROM ranked \nWHERE RowNo<=2;",
+      "starter": "-- Hai đơn đầu của mỗi khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-08",
+      "number": "38",
+      "track": "window",
+      "title": "Top hai mức giá mỗi danh mục",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả ProductID,Category,Price,PriceRank dùng DENSE_RANK trong Category và chỉ hạng<=2. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Hạng theo mức giá có thể trả hơn hai sản phẩm.",
+      "answer": "WITH ranked AS (SELECT ProductID,Category,Price,DENSE_RANK() OVER(PARTITION BY Category \nORDER BY Price DESC) AS PriceRank \nFROM Products) SELECT ProductID,Category,Price,PriceRank \nFROM ranked \nWHERE PriceRank<=2;",
+      "starter": "-- Top hai mức giá mỗi danh mục\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-09",
+      "number": "39",
+      "track": "window",
+      "title": "Tổng đơn trong từng nhóm khách",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Mỗi đơn trả OrderID,CustomerID,OrderCount=COUNT(*) OVER theo CustomerID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Window giữ mỗi đơn, GROUP BY sẽ giảm còn một dòng mỗi nhóm.",
+      "answer": "SELECT OrderID,CustomerID,COUNT(*) OVER(PARTITION BY CustomerID) AS OrderCount \nFROM Orders;",
+      "starter": "-- Tổng đơn trong từng nhóm khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-10",
+      "number": "40",
+      "track": "window",
+      "title": "Doanh thu khách trên từng dòng",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Mỗi đơn Paid trả OrderID,CustomerID,CustomerRevenue=SUM Revenue OVER theo CustomerID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "WHERE lọc đầu vào của window.",
+      "answer": "SELECT OrderID,CustomerID,SUM(Revenue) OVER(PARTITION BY CustomerID) AS CustomerRevenue \nFROM Orders \nWHERE Status='Paid';",
+      "starter": "-- Doanh thu khách trên từng dòng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-11",
+      "number": "41",
+      "track": "window",
+      "title": "Xếp hạng lương trong phòng",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Trả EmployeeID,Department,Salary,SalaryRank=DENSE_RANK Salary giảm trong Department. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không thêm EmployeeID vào DENSE_RANK khi muốn giữ đồng hạng lương.",
+      "answer": "SELECT EmployeeID,Department,Salary,DENSE_RANK() OVER(PARTITION BY Department \nORDER BY Salary DESC) AS SalaryRank \nFROM Employees;",
+      "starter": "-- Xếp hạng lương trong phòng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-12",
+      "number": "42",
+      "track": "window",
+      "title": "Hai nửa danh sách khách chi tiêu",
+      "concept": "ROW_NUMBER, RANK, DENSE_RANK và NTILE; quy tắc hòa và khóa phụ. Window không làm mất các dòng đầu vào.",
+      "instruction": "Tổng Paid theo CustomerID không NULL; trả CustomerID,Revenue,HalfNo=NTILE(2) Revenue giảm rồi CustomerID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Phân nhóm sau khi tổng hợp.",
+      "answer": "WITH totals AS (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' AND CustomerID IS NOT NULL \nGROUP BY CustomerID) SELECT CustomerID,Revenue,NTILE(2) OVER(\nORDER BY Revenue DESC,CustomerID) AS HalfNo \nFROM totals;",
+      "starter": "-- Hai nửa danh sách khách chi tiêu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-01",
+      "number": "43",
+      "track": "window-plus",
+      "title": "Doanh thu tháng trước",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Từ MonthlySales trả CustomerID,MonthStart,Revenue,PreviousRevenue=LAG Revenue theo tháng trong từng khách. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tháng đầu của mỗi khách có LAG NULL.",
+      "answer": "SELECT CustomerID,MonthStart,Revenue,LAG(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS PreviousRevenue \nFROM MonthlySales;",
+      "starter": "-- Doanh thu tháng trước\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-02",
+      "number": "44",
+      "track": "window-plus",
+      "title": "Doanh thu tháng sau",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,NextRevenue=LEAD Revenue theo tháng trong từng khách. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "LEAD xem dòng tiếp theo.",
+      "answer": "SELECT CustomerID,MonthStart,LEAD(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS NextRevenue \nFROM MonthlySales;",
+      "starter": "-- Doanh thu tháng sau\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-03",
+      "number": "45",
+      "track": "window-plus",
+      "title": "Chênh lệch doanh thu tháng",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,Change=Revenue-LAG Revenue theo khách; dòng đầu NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không thay LAG NULL bằng 0 khi chưa có tháng so sánh.",
+      "answer": "SELECT CustomerID,MonthStart,Revenue-LAG(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS Change \nFROM MonthlySales;",
+      "starter": "-- Chênh lệch doanh thu tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-04",
+      "number": "46",
+      "track": "window-plus",
+      "title": "Phần trăm tăng trưởng tháng",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,GrowthPct=100*(Revenue-PreviousRevenue)/PreviousRevenue làm tròn 2 số; thiếu tháng trước hoặc mẫu 0 trả NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Dùng NULLIF ở mẫu số.",
+      "answer": "WITH x AS (SELECT *,LAG(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS Prev \nFROM MonthlySales) SELECT CustomerID,MonthStart,ROUND(100.0*(Revenue-Prev)/NULLIF(Prev,0),2) AS GrowthPct \nFROM x;",
+      "starter": "-- Phần trăm tăng trưởng tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-05",
+      "number": "47",
+      "track": "window-plus",
+      "title": "Doanh thu tích lũy theo tháng",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,RunningRevenue=SUM Revenue từ đầu tới dòng hiện tại theo tháng từng khách. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "ROWS frame thể hiện rõ tích lũy theo dòng.",
+      "answer": "SELECT CustomerID,MonthStart,SUM(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningRevenue \nFROM MonthlySales;",
+      "starter": "-- Doanh thu tích lũy theo tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-06",
+      "number": "48",
+      "track": "window-plus",
+      "title": "Trung bình trượt ba dòng tháng",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,MovingAverage=AVG Revenue của tối đa 3 dòng gần nhất gồm dòng hiện tại, làm tròn 2 số. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Đầu chuỗi có thể chưa đủ ba dòng.",
+      "answer": "SELECT CustomerID,MonthStart,ROUND(AVG(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart ROWS BETWEEN 2 PRECEDING AND CURRENT ROW),2) AS MovingAverage \nFROM MonthlySales;",
+      "starter": "-- Trung bình trượt ba dòng tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-07",
+      "number": "49",
+      "track": "window-plus",
+      "title": "Doanh thu tháng đầu tiên",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,FirstRevenue=FIRST_VALUE Revenue theo tháng tăng từng khách. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "FIRST_VALUE không phải MIN Revenue.",
+      "answer": "SELECT CustomerID,MonthStart,FIRST_VALUE(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS FirstRevenue \nFROM MonthlySales;",
+      "starter": "-- Doanh thu tháng đầu tiên\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-08",
+      "number": "50",
+      "track": "window-plus",
+      "title": "Doanh thu tháng cuối cùng",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,LastRevenue=LAST_VALUE Revenue của tháng cuối mỗi khách, dùng full partition frame. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Frame mặc định của LAST_VALUE thường chỉ đến dòng hiện tại.",
+      "answer": "SELECT CustomerID,MonthStart,LAST_VALUE(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS LastRevenue \nFROM MonthlySales;",
+      "starter": "-- Doanh thu tháng cuối cùng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-09",
+      "number": "51",
+      "track": "window-plus",
+      "title": "Khoảng cách ngày giữa hai đơn",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả OrderID,CustomerID,GapDays từ ngày đơn trước đến hiện tại theo khách, ngày tăng rồi OrderID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kết hợp LAG và DATEDIFF.",
+      "answer": "SELECT OrderID,CustomerID,DATEDIFF(day,LAG(OrderDate) OVER(PARTITION BY CustomerID \nORDER BY OrderDate,OrderID),OrderDate) AS GapDays \nFROM Orders;",
+      "starter": "-- Khoảng cách ngày giữa hai đơn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-10",
+      "number": "52",
+      "track": "window-plus",
+      "title": "Tỷ trọng đơn trong doanh thu khách",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Mỗi đơn Paid trả OrderID,SharePct=Revenue/tổng Paid của CustomerID*100, làm tròn 2 số, mẫu0 NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Window SUM tránh tự JOIN lại bảng tổng hợp.",
+      "answer": "SELECT OrderID,ROUND(100.0*Revenue/NULLIF(SUM(Revenue) OVER(PARTITION BY CustomerID),0),2) AS SharePct \nFROM Orders \nWHERE Status='Paid';",
+      "starter": "-- Tỷ trọng đơn trong doanh thu khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-11",
+      "number": "53",
+      "track": "window-plus",
+      "title": "So sánh đúng tháng liền trước",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "MonthlySales: trả CustomerID,MonthStart,Change chỉ khi tháng của LAG đúng DATEADD(month,-1,MonthStart), còn lại NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểm tra khoảng cách lịch, không chỉ vị trí dòng.",
+      "answer": "WITH x AS (SELECT *,LAG(MonthStart) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS PrevMonth,LAG(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS PrevRevenue \nFROM MonthlySales) SELECT CustomerID,MonthStart,CASE WHEN PrevMonth=DATEADD(month,-1,MonthStart) THEN Revenue-PrevRevenue END AS Change \nFROM x;",
+      "starter": "-- So sánh đúng tháng liền trước\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-window-plus-12",
+      "number": "54",
+      "track": "window-plus",
+      "title": "Tổng còn lại sau tháng hiện tại",
+      "concept": "LAG, LEAD, FIRST_VALUE, LAST_VALUE và Running Total. Chỉ rõ ROWS frame; LAG là dòng trước, không tự lấp tháng thiếu.",
+      "instruction": "Trả CustomerID,MonthStart,FutureRevenue=SUM Revenue của các dòng sau, không tính hiện tại; dòng cuối trả NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Frame rỗng làm SUM trả NULL.",
+      "answer": "SELECT CustomerID,MonthStart,SUM(Revenue) OVER(PARTITION BY CustomerID \nORDER BY MonthStart ROWS BETWEEN 1 FOLLOWING AND UNBOUNDED FOLLOWING) AS FutureRevenue \nFROM MonthlySales;",
+      "starter": "-- Tổng còn lại sau tháng hiện tại\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-01",
+      "number": "55",
+      "track": "aggregation",
+      "title": "Nhiều KPI trong một dòng",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả TotalOrders, PaidRevenue mặc định0 và CancelledOrders đếm Cancelled. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "SUM CASE tính nhiều KPI ở cùng mức chi tiết.",
+      "answer": "SELECT COUNT(*) AS TotalOrders,COALESCE(SUM(CASE WHEN Status='Paid' THEN Revenue ELSE 0 END),0) AS PaidRevenue,COALESCE(SUM(CASE WHEN Status='Cancelled' THEN 1 ELSE 0 END),0) AS CancelledOrders \nFROM Orders;",
+      "starter": "-- Nhiều KPI trong một dòng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-02",
+      "number": "56",
+      "track": "aggregation",
+      "title": "Doanh thu Paid và Cancelled theo khách",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả CustomerID,PaidRevenue,CancelledRevenue đều SUM CASE mặc định0 theo CustomerID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Một dòng cho mỗi CustomerID.",
+      "answer": "SELECT CustomerID,COALESCE(SUM(CASE WHEN Status='Paid' THEN Revenue ELSE 0 END),0) AS PaidRevenue,COALESCE(SUM(CASE WHEN Status='Cancelled' THEN Revenue ELSE 0 END),0) AS CancelledRevenue \nFROM Orders \nGROUP BY CustomerID;",
+      "starter": "-- Doanh thu Paid và Cancelled theo khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-03",
+      "number": "57",
+      "track": "aggregation",
+      "title": "ROLLUP trạng thái",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả Status,Revenue=SUM Revenue,IsTotal=GROUPING(Status) gồm từng trạng thái và tổng toàn bộ. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "GROUPING phân biệt dòng tổng với Status NULL.",
+      "answer": "SELECT Status,SUM(Revenue) AS Revenue,GROUPING(Status) AS IsTotal \nFROM Orders \nGROUP BY ROLLUP(Status);",
+      "starter": "-- ROLLUP trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-04",
+      "number": "58",
+      "track": "aggregation",
+      "title": "ROLLUP năm và tháng",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả OrderYear,OrderMonth,Revenue,GroupingId cho tổng theo năm-tháng, tổng năm và tổng chung, mọi trạng thái. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Thứ tự cột trong ROLLUP quyết định cấp tổng.",
+      "answer": "SELECT YEAR(OrderDate) AS OrderYear,MONTH(OrderDate) AS OrderMonth,SUM(Revenue) AS Revenue,GROUPING_ID(YEAR(OrderDate),MONTH(OrderDate)) AS GroupingId \nFROM Orders \nGROUP BY ROLLUP(YEAR(OrderDate),MONTH(OrderDate));",
+      "starter": "-- ROLLUP năm và tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-05",
+      "number": "59",
+      "track": "aggregation",
+      "title": "CUBE khu vực và trạng thái",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Nối được khách: trả Region,Status,Revenue,GroupingId với CUBE hai cột, mọi trạng thái. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "CUBE tạo mọi tổ hợp nhóm.",
+      "answer": "SELECT c.Region,o.Status,SUM(o.Revenue) AS Revenue,GROUPING_ID(c.Region,o.Status) AS GroupingId \nFROM Orders o JOIN Customers c ON c.CustomerID=o.CustomerID \nGROUP BY CUBE(c.Region,o.Status);",
+      "starter": "-- CUBE khu vực và trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-06",
+      "number": "60",
+      "track": "aggregation",
+      "title": "GROUPING SETS chọn cấp",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả Status,CustomerID,Revenue,GroupingId; nhóm chỉ theo Status, chỉ CustomerID và tổng chung. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không tạo cấp Status+CustomerID khi không được yêu cầu.",
+      "answer": "SELECT Status,CustomerID,SUM(Revenue) AS Revenue,GROUPING_ID(Status,CustomerID) AS GroupingId \nFROM Orders \nGROUP BY GROUPING SETS((Status),(CustomerID),());",
+      "starter": "-- GROUPING SETS chọn cấp\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-07",
+      "number": "61",
+      "track": "aggregation",
+      "title": "Đếm khách khác biệt theo trạng thái",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả Status,UniqueCustomers=COUNT DISTINCT CustomerID bỏ NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "COUNT DISTINCT khác COUNT dòng.",
+      "answer": "SELECT Status,COUNT(DISTINCT CustomerID) AS UniqueCustomers \nFROM Orders \nGROUP BY Status;",
+      "starter": "-- Đếm khách khác biệt theo trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-08",
+      "number": "62",
+      "track": "aggregation",
+      "title": "Tỷ lệ hủy từng khách",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả CustomerID,CancelPct=100*số Cancelled/tổng đơn, làm tròn 2 số. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Mẫu số là số đơn của chính khách đó.",
+      "answer": "SELECT CustomerID,ROUND(100.0*SUM(CASE WHEN Status='Cancelled' THEN 1 ELSE 0 END)/COUNT(*),2) AS CancelPct \nFROM Orders \nGROUP BY CustomerID;",
+      "starter": "-- Tỷ lệ hủy từng khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-09",
+      "number": "63",
+      "track": "aggregation",
+      "title": "Tổng lương theo phòng và chung",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "Trả Department,Payroll=SUM Salary,IsTotal bằng ROLLUP. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Lương đang có theo nhân viên, không phải lịch sử lương.",
+      "answer": "SELECT Department,SUM(Salary) AS Payroll,GROUPING(Department) AS IsTotal \nFROM Employees \nGROUP BY ROLLUP(Department);",
+      "starter": "-- Tổng lương theo phòng và chung\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-aggregation-10",
+      "number": "64",
+      "track": "aggregation",
+      "title": "Nhãn tổng và NULL dữ liệu",
+      "concept": "Conditional aggregation, ROLLUP, CUBE, GROUPING SETS và GROUPING. Phân biệt NULL dữ liệu với NULL của dòng tổng.",
+      "instruction": "ROLLUP Region của Customers; trả RegionLabel: dòng tổng All, Region NULL thật Unknown, còn lại Region; CustomerCount. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểm tra GROUPING trước COALESCE.",
+      "answer": "SELECT CASE WHEN GROUPING(Region)=1 THEN 'All' ELSE COALESCE(Region,'Unknown') END AS RegionLabel,COUNT(*) AS CustomerCount \nFROM Customers \nGROUP BY ROLLUP(Region);",
+      "starter": "-- Nhãn tổng và NULL dữ liệu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-01",
+      "number": "65",
+      "track": "pivot",
+      "title": "PIVOT doanh thu trạng thái",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "Từ Orders trả CustomerID,[Paid],[Cancelled],[Pending] là tổng Revenue từng trạng thái; ô không có giữ NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nguồn pivot chỉ giữ đúng ba cột cần dùng.",
+      "answer": "SELECT CustomerID,[Paid],[Cancelled],[Pending] \nFROM (SELECT CustomerID,Status,Revenue \nFROM Orders) s PIVOT(SUM(Revenue) FOR Status IN([Paid],[Cancelled],[Pending])) p;",
+      "starter": "-- PIVOT doanh thu trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-02",
+      "number": "66",
+      "track": "pivot",
+      "title": "PIVOT số đơn theo trạng thái",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "Trả CustomerID,[Paid],[Cancelled],[Pending] là COUNT OrderID cho từng trạng thái, ô không có là0. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "COUNT và SUM có kết quả khác khi không có dòng.",
+      "answer": "SELECT CustomerID,[Paid],[Cancelled],[Pending] \nFROM (SELECT CustomerID,Status,OrderID \nFROM Orders) s PIVOT(COUNT(OrderID) FOR Status IN([Paid],[Cancelled],[Pending])) p;",
+      "starter": "-- PIVOT số đơn theo trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-03",
+      "number": "67",
+      "track": "pivot",
+      "title": "PIVOT doanh thu ba tháng",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "MonthlySales trả CustomerID,[1],[2],[3] là SUM Revenue theo MONTH(MonthStart), chỉ năm2026. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Không để MonthStart nguyên vào nguồn vì sẽ vô tình tăng mức nhóm.",
+      "answer": "SELECT CustomerID,[1],[2],[3] \nFROM (SELECT CustomerID,MONTH(MonthStart) AS MonthNo,Revenue \nFROM MonthlySales \nWHERE YEAR(MonthStart)=2026) s PIVOT(SUM(Revenue) FOR MonthNo IN([1],[2],[3])) p;",
+      "starter": "-- PIVOT doanh thu ba tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-04",
+      "number": "68",
+      "track": "pivot",
+      "title": "PIVOT và điền 0",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "Trả CustomerID,PaidRevenue,CancelledRevenue,PendingRevenue từ pivot SUM Revenue, ô NULL đổi0. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Điền NULL sau khi pivot.",
+      "answer": "SELECT CustomerID,COALESCE([Paid],0) AS PaidRevenue,COALESCE([Cancelled],0) AS CancelledRevenue,COALESCE([Pending],0) AS PendingRevenue \nFROM (SELECT CustomerID,Status,Revenue \nFROM Orders) s PIVOT(SUM(Revenue) FOR Status IN([Paid],[Cancelled],[Pending])) p;",
+      "starter": "-- PIVOT và điền 0\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-05",
+      "number": "69",
+      "track": "pivot",
+      "title": "UNPIVOT doanh thu quý",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "ProductQuarter: trả ProductID,QuarterName,Revenue từ các cột Q1,Q2,Q3,Q4; UNPIVOT bỏ ô NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "UNPIVOT mặc định không giữ NULL.",
+      "answer": "SELECT ProductID,QuarterName,Revenue \nFROM ProductQuarter UNPIVOT(Revenue FOR QuarterName IN(Q1,Q2,Q3,Q4)) u;",
+      "starter": "-- UNPIVOT doanh thu quý\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "ProductQuarter"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-06",
+      "number": "70",
+      "track": "pivot",
+      "title": "Giữ NULL khi chuyển cột thành hàng",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "Dùng CROSS APPLY VALUES để trả ProductID,QuarterName,Revenue cho cả bốn quý, kể cả NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "APPLY VALUES giữ các giá trị NULL khác với UNPIVOT.",
+      "answer": "SELECT p.ProductID,v.QuarterName,v.Revenue \nFROM ProductQuarter p CROSS APPLY(VALUES ('Q1',p.Q1),('Q2',p.Q2),('Q3',p.Q3),('Q4',p.Q4)) v(QuarterName,Revenue);",
+      "starter": "-- Giữ NULL khi chuyển cột thành hàng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "ProductQuarter"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-07",
+      "number": "71",
+      "track": "pivot",
+      "title": "Tổng doanh thu từ dữ liệu quý rộng",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "UNPIVOT rồi trả ProductID,TotalRevenue=SUM các quý không NULL; sản phẩm tất cả quý NULL không xuất hiện. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nhóm sau khi UNPIVOT.",
+      "answer": "SELECT ProductID,SUM(Revenue) AS TotalRevenue \nFROM ProductQuarter UNPIVOT(Revenue FOR QuarterName IN(Q1,Q2,Q3,Q4)) u \nGROUP BY ProductID;",
+      "starter": "-- Tổng doanh thu từ dữ liệu quý rộng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "ProductQuarter"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-pivot-08",
+      "number": "72",
+      "track": "pivot",
+      "title": "PIVOT tổng lương theo phòng",
+      "concept": "Chuyển hàng/cột bằng PIVOT và UNPIVOT native SQL Server; xác định rõ mức nhóm, cột tổng hợp và xử lý NULL.",
+      "instruction": "Trả một dòng [Sales],[Data],[HR] là SUM Salary; giữ NULL khi không có người. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nguồn không đưa EmployeeID vào nếu muốn một dòng chung.",
+      "answer": "SELECT [Sales],[Data],[HR] \nFROM (SELECT Department,Salary \nFROM Employees) s PIVOT(SUM(Salary) FOR Department IN([Sales],[Data],[HR])) p;",
+      "starter": "-- PIVOT tổng lương theo phòng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Employees"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-01",
+      "number": "73",
+      "track": "temporary",
+      "title": "Tạo bảng tạm đơn Paid",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "SELECT INTO #Paid các OrderID,Revenue Paid; trả hai cột từ bảng tạm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Bảng #temp sống trong phiên SQL hiện tại.",
+      "answer": "SELECT OrderID,Revenue INTO #Paid \nFROM Orders \nWHERE Status='Paid'; SELECT OrderID,Revenue \nFROM #Paid;",
+      "starter": "-- Tạo bảng tạm đơn Paid\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-02",
+      "number": "74",
+      "track": "temporary",
+      "title": "Biến ngưỡng doanh thu",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "DECLARE @MinRevenue DECIMAL(18,2)=1000000; trả OrderID,Revenue của đơn Revenue>@MinRevenue. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Biến bắt đầu bằng @ và có kiểu dữ liệu.",
+      "answer": "DECLARE @MinRevenue DECIMAL(18,2)=1000000; SELECT OrderID,Revenue \nFROM Orders \nWHERE Revenue>@MinRevenue;",
+      "starter": "-- Biến ngưỡng doanh thu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-03",
+      "number": "75",
+      "track": "temporary",
+      "title": "Gán biến bằng SET",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "DECLARE @MinRevenue rồi SET=2000000; trả OrderID,Revenue >=ngưỡng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "SET gán một giá trị cho biến.",
+      "answer": "DECLARE @MinRevenue DECIMAL(18,2); SET @MinRevenue=2000000; SELECT OrderID,Revenue \nFROM Orders \nWHERE Revenue>=@MinRevenue;",
+      "starter": "-- Gán biến bằng SET\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-04",
+      "number": "76",
+      "track": "temporary",
+      "title": "Bảng biến chứa ID khách",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "DECLARE @Ids TABLE(CustomerID INT); chèn ID của khách Region=North rồi trả CustomerID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Table variable dùng như một bảng trong cùng batch.",
+      "answer": "DECLARE @Ids TABLE(CustomerID INT); INSERT INTO @Ids SELECT CustomerID \nFROM Customers \nWHERE Region='North'; SELECT CustomerID \nFROM @Ids;",
+      "starter": "-- Bảng biến chứa ID khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-05",
+      "number": "77",
+      "track": "temporary",
+      "title": "Tổng doanh thu vào bảng tạm",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "Tạo #Totals CustomerID,Revenue tổng Paid; trả nhóm Revenue>2000000. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Có thể tái sử dụng bảng tạm sau bước tổng hợp.",
+      "answer": "SELECT CustomerID,SUM(Revenue) AS Revenue INTO #Totals \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID; SELECT CustomerID,Revenue \nFROM #Totals \nWHERE Revenue>2000000;",
+      "starter": "-- Tổng doanh thu vào bảng tạm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-06",
+      "number": "78",
+      "track": "temporary",
+      "title": "INSERT bảng tạm tự khai báo",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "CREATE TABLE #Ids(OrderID INT); INSERT các đơn Cancelled rồi trả OrderID. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Khai báo schema trước khi chèn.",
+      "answer": "CREATE TABLE #Ids(OrderID INT); INSERT INTO #Ids SELECT OrderID \nFROM Orders \nWHERE Status='Cancelled'; SELECT OrderID \nFROM #Ids;",
+      "starter": "-- INSERT bảng tạm tự khai báo\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-07",
+      "number": "79",
+      "track": "temporary",
+      "title": "UPDATE bảng tạm không sửa nguồn",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "Sao chép ProductID,Price vào #Prices rồi tăng Price 10%; trả ProductID,NewPrice. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Chỉ thay bảng tạm.",
+      "answer": "SELECT ProductID,Price INTO #Prices \nFROM Products; UPDATE #Prices SET Price=Price*1.1; SELECT ProductID,Price AS NewPrice \nFROM #Prices;",
+      "starter": "-- UPDATE bảng tạm không sửa nguồn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-08",
+      "number": "80",
+      "track": "temporary",
+      "title": "DELETE trên bảng tạm",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "Sao chép OrderID,Status,Revenue vào #Work; xóa Cancelled rồi trả OrderID,Revenue còn lại. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Mỗi lần chạy có dữ liệu mới, không ảnh hưởng học viên khác.",
+      "answer": "SELECT OrderID,Status,Revenue INTO #Work \nFROM Orders; DELETE \nFROM #Work \nWHERE Status='Cancelled'; SELECT OrderID,Revenue \nFROM #Work;",
+      "starter": "-- DELETE trên bảng tạm\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-09",
+      "number": "81",
+      "track": "temporary",
+      "title": "Biến ngày bắt đầu và kết thúc",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "DECLARE @StartDate=2026-01-01,@EndDate=2026-03-01 kiểu DATE; trả OrderID,OrderDate trong khoảng nửa mở. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Đầu cuối không bao gồm giúp dùng cho datetime.",
+      "answer": "DECLARE @StartDate DATE='2026-01-01',@EndDate DATE='2026-03-01'; SELECT OrderID,OrderDate \nFROM Orders \nWHERE OrderDate>=@StartDate AND OrderDate<@EndDate;",
+      "starter": "-- Biến ngày bắt đầu và kết thúc\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-temporary-10",
+      "number": "82",
+      "track": "temporary",
+      "title": "Bảng tạm qua hai batch",
+      "concept": "#temp, table variable, DECLARE, SET, SELECT INTO và thay đổi dữ liệu tạm trong từng lượt chạy độc lập.",
+      "instruction": "Tạo #Paid chứa OrderID,Revenue Paid ở batch đầu; GO; batch sau trả OrderID,Revenue từ #Paid. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "#temp giữ trong cùng connection; biến @ thông thường không qua GO.",
+      "answer": "SELECT OrderID,Revenue INTO #Paid \nFROM Orders \nWHERE Status='Paid';\nGO\nSELECT OrderID,Revenue \nFROM #Paid;",
+      "starter": "-- Bảng tạm qua hai batch\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-procedures-01",
+      "number": "83",
+      "track": "procedures",
+      "title": "Procedure lọc đơn theo ngày",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.GetOrdersByDate(@StartDate DATE,@EndDate DATE), trả OrderID,OrderDate,Revenue khoảng nửa mở; EXEC mốc 2026-01-01 đến 2026-03-01. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "CREATE PROCEDURE phải bắt đầu batch.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.GetOrdersByDate @StartDate DATE,@EndDate DATE\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT OrderID,OrderDate,Revenue \nFROM Orders \nWHERE OrderDate>=@StartDate AND OrderDate<@EndDate;\nEND;\nGO\nEXEC dbo.GetOrdersByDate @StartDate='2026-01-01',@EndDate='2026-03-01';",
+      "starter": "-- Procedure lọc đơn theo ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "GetOrdersByDate",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.GetOrdersByDate @StartDate='2026-02-01',@EndDate='2026-04-01';"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-02",
+      "number": "84",
+      "track": "procedures",
+      "title": "Procedure đơn theo trạng thái",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.GetOrdersByStatus(@Status NVARCHAR(20)); trả OrderID,Revenue; EXEC Paid. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tham số giúp tái sử dụng logic.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.GetOrdersByStatus @Status NVARCHAR(20)\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT OrderID,Revenue \nFROM Orders \nWHERE Status=@Status;\nEND;\nGO\nEXEC dbo.GetOrdersByStatus @Status=N'Paid';",
+      "starter": "-- Procedure đơn theo trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "GetOrdersByStatus",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.GetOrdersByStatus @Status=N'Cancelled';"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-03",
+      "number": "85",
+      "track": "procedures",
+      "title": "Procedure tổng doanh thu Paid",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.GetPaidTotal không tham số, trả Revenue tổng Paid mặc định0; EXEC. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "SET NOCOUNT ON giảm thông báo số dòng.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.GetPaidTotal \nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT COALESCE(SUM(Revenue),0) AS Revenue \nFROM Orders \nWHERE Status='Paid';\nEND;\nGO\nEXEC dbo.GetPaidTotal;",
+      "starter": "-- Procedure tổng doanh thu Paid\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "GetPaidTotal",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.GetPaidTotal;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-04",
+      "number": "86",
+      "track": "procedures",
+      "title": "Procedure ngưỡng mặc định",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.GetHighOrders(@MinRevenue DECIMAL(18,2)=1000000); trả OrderID,Revenue >ngưỡng; gọi không truyền tham số. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tham số có thể có giá trị mặc định.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.GetHighOrders @MinRevenue DECIMAL(18,2)=1000000\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT OrderID,Revenue \nFROM Orders \nWHERE Revenue>@MinRevenue;\nEND;\nGO\nEXEC dbo.GetHighOrders;",
+      "starter": "-- Procedure ngưỡng mặc định\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "GetHighOrders",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.GetHighOrders @MinRevenue=2000000;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-05",
+      "number": "87",
+      "track": "procedures",
+      "title": "Output parameter đếm đơn",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.CountOrders(@Total INT OUTPUT) gán COUNT Orders; EXEC rồi trả TotalOrders. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "OUTPUT phải ghi cả lúc định nghĩa lẫn lúc gọi.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.CountOrders @Total INT OUTPUT\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT @Total=COUNT(*) \nFROM Orders;\nEND;\nGO\nDECLARE @n INT; EXEC dbo.CountOrders @Total=@n OUTPUT; SELECT @n AS TotalOrders;",
+      "starter": "-- Output parameter đếm đơn\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "CountOrders",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "DECLARE @n INT; EXEC dbo.CountOrders @Total=@n OUTPUT; SELECT @n AS TotalOrders;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-06",
+      "number": "88",
+      "track": "procedures",
+      "title": "Scalar UDF lợi nhuận đơn vị",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.UnitProfit(@Price DECIMAL(18,2),@Cost DECIMAL(18,2)) RETURNS DECIMAL(18,2); trả ProductID,Profit từ Products bằng hàm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Scalar UDF trả một giá trị.",
+      "answer": "CREATE OR ALTER FUNCTION dbo.UnitProfit(@Price DECIMAL(18,2),@Cost DECIMAL(18,2)) RETURNS DECIMAL(18,2) AS BEGIN RETURN @Price-@Cost; END;\nGO\nSELECT ProductID,dbo.UnitProfit(Price,Cost) AS Profit \nFROM Products;",
+      "starter": "-- Scalar UDF lợi nhuận đơn vị\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "UnitProfit",
+          "type": "FN"
+        },
+        {
+          "kind": "call",
+          "query": "SELECT dbo.UnitProfit(300,200) AS Profit;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-07",
+      "number": "89",
+      "track": "procedures",
+      "title": "Scalar UDF nhãn doanh thu",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.RevenueTier(@Revenue DECIMAL(18,2)) RETURNS VARCHAR(10): >=2000000 High, còn lại Regular. Trả OrderID,Tier bằng hàm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểu dữ liệu trả về cần đủ dài cho nhãn.",
+      "answer": "CREATE OR ALTER FUNCTION dbo.RevenueTier(@Revenue DECIMAL(18,2)) RETURNS VARCHAR(10) AS BEGIN RETURN CASE WHEN @Revenue>=2000000 THEN 'High' ELSE 'Regular' END; END;\nGO\nSELECT OrderID,dbo.RevenueTier(Revenue) AS Tier \nFROM Orders;",
+      "starter": "-- Scalar UDF nhãn doanh thu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "RevenueTier",
+          "type": "FN"
+        },
+        {
+          "kind": "call",
+          "query": "SELECT dbo.RevenueTier(1500000) AS MediumTier,dbo.RevenueTier(3000000) AS HighTier;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-08",
+      "number": "90",
+      "track": "procedures",
+      "title": "Inline TVF đơn Paid",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.PaidOrders() RETURNS TABLE chứa OrderID,CustomerID,Revenue của đơn Paid; SELECT ba cột từ hàm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Inline TVF dùng RETURN một SELECT.",
+      "answer": "CREATE OR ALTER FUNCTION dbo.PaidOrders() RETURNS TABLE AS RETURN(SELECT OrderID,CustomerID,Revenue \nFROM Orders \nWHERE Status='Paid');\nGO\nSELECT OrderID,CustomerID,Revenue \nFROM dbo.PaidOrders();",
+      "starter": "-- Inline TVF đơn Paid\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "PaidOrders",
+          "type": "IF"
+        },
+        {
+          "kind": "call",
+          "query": "SELECT OrderID,CustomerID,Revenue FROM dbo.PaidOrders();"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-09",
+      "number": "91",
+      "track": "procedures",
+      "title": "TVF tham số ngày",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.OrdersSince(@StartDate DATE) RETURNS TABLE gồm OrderID,OrderDate,Revenue từ ngày đó; gọi 2026-02-01. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Truyền tham số cho TVF trong FROM.",
+      "answer": "CREATE OR ALTER FUNCTION dbo.OrdersSince(@StartDate DATE) RETURNS TABLE AS RETURN(SELECT OrderID,OrderDate,Revenue \nFROM Orders \nWHERE OrderDate>=@StartDate);\nGO\nSELECT OrderID,OrderDate,Revenue \nFROM dbo.OrdersSince('2026-02-01');",
+      "starter": "-- TVF tham số ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "OrdersSince",
+          "type": "IF"
+        },
+        {
+          "kind": "call",
+          "query": "SELECT OrderID,OrderDate,Revenue FROM dbo.OrdersSince('2026-03-01');"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-10",
+      "number": "92",
+      "track": "procedures",
+      "title": "Procedure top sản phẩm theo giá",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.TopProducts(@N INT) trả ProductID,Price topN theo Price giảm, ID tăng; EXEC N=3. Trả đúng tên/thứ tự cột. Giữ thứ tự dòng đã nêu.",
+      "hint": "TOP nhận biến trên SQL Server thật.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.TopProducts @N INT\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT TOP(@N) ProductID,Price \nFROM Products \nORDER BY Price DESC,ProductID;\nEND;\nGO\nEXEC dbo.TopProducts @N=3;",
+      "starter": "-- Procedure top sản phẩm theo giá\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Products"
+      ],
+      "engine": "sqlserver",
+      "ordered": true,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "TopProducts",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.TopProducts @N=1;"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-11",
+      "number": "93",
+      "track": "procedures",
+      "title": "Procedure tìm khách theo vùng",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.CustomersByRegion(@Region NVARCHAR(30)); trả CustomerID,CustomerName khớp Region; EXEC North. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Dùng tham số thay vì ghép chuỗi.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.CustomersByRegion @Region NVARCHAR(30)\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT CustomerID,CustomerName \nFROM Customers \nWHERE Region=@Region;\nEND;\nGO\nEXEC dbo.CustomersByRegion @Region=N'North';",
+      "starter": "-- Procedure tìm khách theo vùng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "CustomersByRegion",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.CustomersByRegion @Region=N'South';"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-procedures-12",
+      "number": "94",
+      "track": "procedures",
+      "title": "TVF tổng Paid theo khách",
+      "concept": "Stored Procedure, tham số, output parameter, scalar UDF và table-valued function. GO tách batch khi định nghĩa đối tượng.",
+      "instruction": "Tạo dbo.CustomerTotals() RETURNS TABLE gồm CustomerID,Revenue tổng Paid theo CustomerID; truy vấn hai cột. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "TVF có thể đóng gói tổng hợp.",
+      "answer": "CREATE OR ALTER FUNCTION dbo.CustomerTotals() RETURNS TABLE AS RETURN(SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID);\nGO\nSELECT CustomerID,Revenue \nFROM dbo.CustomerTotals();",
+      "starter": "-- TVF tổng Paid theo khách\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "CustomerTotals",
+          "type": "IF"
+        },
+        {
+          "kind": "call",
+          "query": "SELECT CustomerID,Revenue FROM dbo.CustomerTotals();"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-01",
+      "number": "95",
+      "track": "control",
+      "title": "IF ELSE có đơn Paid",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Trả một dòng Message: Has paid nếu EXISTS Paid, còn lại No paid. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "IF điều khiển luồng; CASE là biểu thức trong SELECT.",
+      "answer": "IF EXISTS(SELECT 1 \nFROM Orders \nWHERE Status='Paid') SELECT 'Has paid' AS Message; ELSE SELECT 'No paid' AS Message;",
+      "starter": "-- IF ELSE có đơn Paid\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-control-02",
+      "number": "96",
+      "track": "control",
+      "title": "WHILE sinh năm số",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Dùng WHILE chèn 1..5 vào @Numbers rồi trả n tăng. Trả đúng tên/thứ tự cột. Giữ thứ tự dòng đã nêu.",
+      "hint": "Cập nhật biến để vòng lặp dừng.",
+      "answer": "DECLARE @i INT=1; DECLARE @Numbers TABLE(n INT); WHILE @i<=5 BEGIN INSERT INTO @Numbers VALUES(@i); SET @i=@i+1; END; SELECT n \nFROM @Numbers \nORDER BY n;",
+      "starter": "-- WHILE sinh năm số\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": true,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-control-03",
+      "number": "97",
+      "track": "control",
+      "title": "TRY CATCH chia cho 0",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Bắt lỗi chia cho 0; trả một dòng ErrorCode=ERROR_NUMBER(), giá trị mong đợi8134. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Chỉ lấy mã lỗi, không phụ thuộc ngôn ngữ thông báo.",
+      "answer": "BEGIN TRY DECLARE @zero INT=0; SELECT 1/@zero AS Value; END TRY BEGIN CATCH SELECT ERROR_NUMBER() AS ErrorCode; END CATCH;",
+      "starter": "-- TRY CATCH chia cho 0\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-control-04",
+      "number": "98",
+      "track": "control",
+      "title": "ROLLBACK cập nhật tài khoản",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "BEGIN TRAN, trừ100 AccountID=1, ROLLBACK; trả AccountID,Balance của mọi Accounts không đổi. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "ROLLBACK khôi phục dữ liệu.",
+      "answer": "BEGIN TRANSACTION; UPDATE Accounts SET Balance=Balance-100 \nWHERE AccountID=1; ROLLBACK TRANSACTION; SELECT AccountID,Balance \nFROM Accounts;",
+      "starter": "-- ROLLBACK cập nhật tài khoản\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Accounts"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT AccountID,Balance FROM Accounts ORDER BY AccountID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-05",
+      "number": "99",
+      "track": "control",
+      "title": "COMMIT chuyển tiền",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Trong transaction chuyển100 từ Account1 sang2 rồi COMMIT; trả AccountID,Balance. Dataset luôn có hai tài khoản và đủ số dư. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Hai UPDATE thuộc cùng giao dịch.",
+      "answer": "BEGIN TRANSACTION; UPDATE Accounts SET Balance=Balance-100 \nWHERE AccountID=1; UPDATE Accounts SET Balance=Balance+100 \nWHERE AccountID=2; COMMIT TRANSACTION; SELECT AccountID,Balance \nFROM Accounts;",
+      "starter": "-- COMMIT chuyển tiền\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Accounts"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT AccountID,Balance FROM Accounts ORDER BY AccountID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-06",
+      "number": "100",
+      "track": "control",
+      "title": "TRY CATCH rollback lỗi nghiệp vụ",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "BEGIN TRY mở transaction, trừ100 Account1 rồi THROW 50001; CATCH rollback nếu XACT_STATE khác0; cuối trả AccountID,Balance không đổi. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Luôn kết thúc transaction khi vào CATCH.",
+      "answer": "BEGIN TRY BEGIN TRANSACTION; UPDATE Accounts SET Balance=Balance-100 \nWHERE AccountID=1; THROW 50001,'Demo business error',1; COMMIT TRANSACTION; END TRY BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK TRANSACTION; END CATCH; SELECT AccountID,Balance \nFROM Accounts;",
+      "starter": "-- TRY CATCH rollback lỗi nghiệp vụ\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Accounts"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT AccountID,Balance FROM Accounts ORDER BY AccountID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-07",
+      "number": "101",
+      "track": "control",
+      "title": "Savepoint khôi phục một phần",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Mở transaction, cộng10 Account1; SAVE TRAN checkpoint1; cộng20 Account2; rollback về checkpoint1, COMMIT. Trả AccountID,Balance. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Rollback savepoint không hoàn tác thay đổi trước checkpoint.",
+      "answer": "BEGIN TRANSACTION; UPDATE Accounts SET Balance=Balance+10 \nWHERE AccountID=1; SAVE TRANSACTION checkpoint1; UPDATE Accounts SET Balance=Balance+20 \nWHERE AccountID=2; ROLLBACK TRANSACTION checkpoint1; COMMIT TRANSACTION; SELECT AccountID,Balance \nFROM Accounts;",
+      "starter": "-- Savepoint khôi phục một phần\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Accounts"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT AccountID,Balance FROM Accounts ORDER BY AccountID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-08",
+      "number": "102",
+      "track": "control",
+      "title": "IF kiểm tra tồn kho",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "DECLARE @Need=5; nếu Inventory ProductID=1 có Stock>=5 thì giảm5, còn lại giữ. Trả ProductID,Stock mọi dòng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "IF chỉ UPDATE khi đủ tồn.",
+      "answer": "DECLARE @Need INT=5; IF EXISTS(SELECT 1 \nFROM Inventory \nWHERE ProductID=1 AND Stock>=@Need) UPDATE Inventory SET Stock=Stock-@Need \nWHERE ProductID=1; SELECT ProductID,Stock \nFROM Inventory;",
+      "starter": "-- IF kiểm tra tồn kho\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Inventory"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT ProductID,Stock FROM Inventory ORDER BY ProductID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-control-09",
+      "number": "103",
+      "track": "control",
+      "title": "WHILE tính giai thừa",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Dùng WHILE tính 6!, trả một dòng Factorial=720. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Khởi tạo tích bằng1.",
+      "answer": "DECLARE @i INT=1,@f INT=1; WHILE @i<=6 BEGIN SET @f=@f*@i; SET @i=@i+1; END; SELECT @f AS Factorial;",
+      "starter": "-- WHILE tính giai thừa\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-control-10",
+      "number": "104",
+      "track": "control",
+      "title": "Transaction được đóng sạch",
+      "concept": "IF ELSE, WHILE, TRY CATCH, BEGIN/COMMIT/ROLLBACK TRANSACTION. Chạy trong database tạm riêng; các kiểm tra xác nhận trạng thái dữ liệu và transaction sau script.",
+      "instruction": "Mở transaction cập nhật Stock+1 cho mọi dòng, COMMIT; trả ProductID,Stock. Script phải kết thúc với @@TRANCOUNT=0. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểm tra dữ liệu và không để transaction mở.",
+      "answer": "BEGIN TRANSACTION; UPDATE Inventory SET Stock=Stock+1; COMMIT TRANSACTION; SELECT ProductID,Stock \nFROM Inventory;",
+      "starter": "-- Transaction được đóng sạch\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Inventory"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "state",
+          "query": "SELECT ProductID,Stock FROM Inventory ORDER BY ProductID"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-dynamic-01",
+      "number": "105",
+      "track": "dynamic",
+      "title": "Dynamic SQL có tham số",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Dùng sp_executesql với @Min=1000000, trả OrderID,Revenue có Revenue>@Min. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Truyền giá trị bằng tham số, không nối trực tiếp vào query.",
+      "answer": "DECLARE @sql NVARCHAR(MAX)=N'SELECT OrderID,Revenue FROM Orders WHERE Revenue>@Min;'; EXEC sp_executesql @sql,N'@Min DECIMAL(18,2)',@Min=1000000;",
+      "starter": "-- Dynamic SQL có tham số\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-dynamic-02",
+      "number": "106",
+      "track": "dynamic",
+      "title": "Dynamic lọc trạng thái",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Dùng sp_executesql tham số @Status=Paid; trả OrderID,Revenue. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Kiểu khai báo tham số phải phù hợp cột dữ liệu.",
+      "answer": "DECLARE @sql NVARCHAR(MAX)=N'SELECT OrderID,Revenue FROM Orders WHERE Status=@Status;'; EXEC sp_executesql @sql,N'@Status NVARCHAR(20)',@Status=N'Paid';",
+      "starter": "-- Dynamic lọc trạng thái\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-dynamic-03",
+      "number": "107",
+      "track": "dynamic",
+      "title": "Tên cột động bằng QUOTENAME",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "DECLARE @Column=Revenue; dùng QUOTENAME tạo query SELECT OrderID, Revenue AS MetricValue từ Orders. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "QUOTENAME dùng cho identifier, không thay tham số giá trị.",
+      "answer": "DECLARE @Column SYSNAME=N'Revenue'; DECLARE @sql NVARCHAR(MAX)=N'SELECT OrderID,'+QUOTENAME(@Column)+N' AS MetricValue FROM dbo.Orders;'; EXEC sp_executesql @sql;",
+      "starter": "-- Tên cột động bằng QUOTENAME\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-dynamic-04",
+      "number": "108",
+      "track": "dynamic",
+      "title": "Dynamic SQL tham số khoảng ngày",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Dùng sp_executesql với @Start=2026-01-01,@End=2026-03-01; trả OrderID,OrderDate,Revenue khoảng nửa mở. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tham số ngày tránh lỗi ghép chuỗi và phụ thuộc định dạng.",
+      "answer": "DECLARE @sql NVARCHAR(MAX)=N'SELECT OrderID,OrderDate,Revenue FROM Orders WHERE OrderDate>=@Start AND OrderDate<@End;'; EXEC sp_executesql @sql,N'@Start DATE,@End DATE',@Start='2026-01-01',@End='2026-03-01';",
+      "starter": "-- Dynamic SQL tham số khoảng ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-dynamic-05",
+      "number": "109",
+      "track": "dynamic",
+      "title": "Index cho truy vấn ngày",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Tạo nonclustered index IX_Orders_OrderDate trên Orders(OrderDate); trả OrderID,Revenue cho khoảng 2026-01-01 đến trước2026-03-01. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Bài chấm index thật cùng kết quả; dataset nhỏ có thể vẫn chọn scan.",
+      "answer": "CREATE INDEX IX_Orders_OrderDate ON Orders(OrderDate); SELECT OrderID,Revenue \nFROM Orders \nWHERE OrderDate>='2026-01-01' AND OrderDate<'2026-03-01';",
+      "starter": "-- Index cho truy vấn ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "index",
+          "table": "Orders",
+          "name": "IX_Orders_OrderDate",
+          "keys": [
+            "OrderDate"
+          ],
+          "include": []
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-dynamic-06",
+      "number": "110",
+      "track": "dynamic",
+      "title": "Covering index lọc trạng thái ngày",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Tạo IX_Orders_StatusDate trên (Status,OrderDate) INCLUDE(Revenue); trả OrderID,Revenue của Paid trong quý1/2026. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Xác nhận thứ tự key và included column, không đo milliseconds.",
+      "answer": "CREATE INDEX IX_Orders_StatusDate ON Orders(Status,OrderDate) INCLUDE(Revenue); SELECT OrderID,Revenue \nFROM Orders \nWHERE Status='Paid' AND OrderDate>='2026-01-01' AND OrderDate<'2026-04-01';",
+      "starter": "-- Covering index lọc trạng thái ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "index",
+          "table": "Orders",
+          "name": "IX_Orders_StatusDate",
+          "keys": [
+            "Status",
+            "OrderDate"
+          ],
+          "include": [
+            "Revenue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-dynamic-07",
+      "number": "111",
+      "track": "dynamic",
+      "title": "Truy vấn có thể dùng index ngày",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Tạo IX_Orders_DateRange trên OrderDate, trả OrderID của tháng1/2026 bằng điều kiện khoảng ngày. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tránh YEAR/MONTH bao cột trong WHERE nếu muốn điều kiện sargable.",
+      "answer": "CREATE INDEX IX_Orders_DateRange ON Orders(OrderDate); SELECT OrderID \nFROM Orders \nWHERE OrderDate>='2026-01-01' AND OrderDate<'2026-02-01';",
+      "starter": "-- Truy vấn có thể dùng index ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "index",
+          "table": "Orders",
+          "name": "IX_Orders_DateRange",
+          "keys": [
+            "OrderDate"
+          ],
+          "include": []
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-dynamic-08",
+      "number": "112",
+      "track": "dynamic",
+      "title": "Đọc execution plan thực tế của engine",
+      "concept": "sp_executesql, tham số, QUOTENAME, index và execution plan thực tế. Bộ chấm không kết luận nhanh/chậm từ thời gian chạy trên dataset nhỏ.",
+      "instruction": "Tạo IX_Orders_Plan trên OrderDate; chạy SELECT OrderID,Revenue Paid với SET STATISTICS XML ON rồi OFF. Kết quả bảng là OrderID,Revenue; tab plan phải có XML do SQL Server tạo. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "STATISTICS XML trả execution plan cùng dữ liệu; không khẳng định index seek khi dữ liệu ít.",
+      "answer": "CREATE INDEX IX_Orders_Plan ON Orders(OrderDate); SET STATISTICS XML ON; SELECT OrderID,Revenue \nFROM Orders \nWHERE Status='Paid'; SET STATISTICS XML OFF;",
+      "starter": "-- Đọc execution plan thực tế của engine\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "plan"
+        },
+        {
+          "kind": "index",
+          "table": "Orders",
+          "name": "IX_Orders_Plan",
+          "keys": [
+            "OrderDate"
+          ],
+          "include": []
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-mixed-01",
+      "number": "113",
+      "track": "mixed",
+      "title": "Khách mua liên tiếp ba tháng",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Từ Orders Paid, bỏ CustomerID NULL, gom tháng khác biệt; trả CustomerID có ít nhất một chuỗi ba tháng liên tiếp. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Gaps-and-islands: tháng trừ thứ tự liên tiếp tạo khóa nhóm.",
+      "answer": "WITH months AS (SELECT DISTINCT CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS MonthStart \nFROM Orders \nWHERE Status='Paid' AND CustomerID IS NOT NULL), gaps AS (SELECT CustomerID,MonthStart,DATEADD(month,-CAST(ROW_NUMBER() OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS INT),MonthStart) AS Island \nFROM months) SELECT DISTINCT CustomerID \nFROM (SELECT CustomerID,Island \nFROM gaps \nGROUP BY CustomerID,Island \nHAVING COUNT(*)>=3) x;",
+      "starter": "-- Khách mua liên tiếp ba tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-02",
+      "number": "114",
+      "track": "mixed",
+      "title": "MoM doanh thu toàn hệ thống",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Gom Paid theo tháng; trả MonthStart,Revenue,PreviousRevenue,Change; dòng đầu PreviousRevenue/Change NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Bài này so với dòng tháng hiện hữu trước, không lấp tháng trống.",
+      "answer": "WITH m AS (SELECT DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS MonthStart,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1)), p AS (SELECT *,LAG(Revenue) OVER(\nORDER BY MonthStart) AS PreviousRevenue \nFROM m) SELECT MonthStart,Revenue,PreviousRevenue,Revenue-PreviousRevenue AS Change \nFROM p;",
+      "starter": "-- MoM doanh thu toàn hệ thống\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-03",
+      "number": "115",
+      "track": "mixed",
+      "title": "Top sản phẩm và doanh thu tích lũy",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Chỉ chi tiết Paid; trả ProductID,Revenue,RevenueRank=DENSE_RANK Revenue giảm,RunningRevenue theo Revenue giảm rồi ProductID tăng. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Khóa phụ chỉ dùng cho running total, không làm mất đồng hạng DENSE_RANK.",
+      "answer": "WITH s AS (SELECT i.ProductID,SUM(i.Quantity*i.UnitPrice) AS Revenue \nFROM OrderItems i JOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY i.ProductID) SELECT ProductID,Revenue,DENSE_RANK() OVER(\nORDER BY Revenue DESC) AS RevenueRank,SUM(Revenue) OVER(\nORDER BY Revenue DESC,ProductID ROWS UNBOUNDED PRECEDING) AS RunningRevenue \nFROM s;",
+      "starter": "-- Top sản phẩm và doanh thu tích lũy\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders",
+        "OrderItems"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-04",
+      "number": "116",
+      "track": "mixed",
+      "title": "Đơn mới nhất và tổng chi tiêu",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Giữ mọi khách; trả CustomerID,LatestOrderID và PaidRevenue mặc định0 bằng hai OUTER APPLY. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Tách mục tiêu lấy dòng mới nhất và tổng hợp.",
+      "answer": "SELECT c.CustomerID,l.OrderID AS LatestOrderID,COALESCE(s.PaidRevenue,0) AS PaidRevenue \nFROM Customers c OUTER APPLY(SELECT TOP 1 OrderID \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID \nORDER BY OrderDate DESC,OrderID DESC) l OUTER APPLY(SELECT SUM(Revenue) AS PaidRevenue \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID AND o.Status='Paid') s;",
+      "starter": "-- Đơn mới nhất và tổng chi tiêu\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-05",
+      "number": "117",
+      "track": "mixed",
+      "title": "PIVOT doanh thu khu vực ba tháng",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Chỉ Paid khớp khách, năm2026; trả Region,[1],[2],[3] SUM Revenue, ô thiếu NULL. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Nguồn pivot phải đúng mức Region-tháng.",
+      "answer": "SELECT Region,[1],[2],[3] \nFROM(SELECT c.Region,MONTH(o.OrderDate) AS MonthNo,o.Revenue \nFROM Orders o JOIN Customers c ON c.CustomerID=o.CustomerID \nWHERE o.Status='Paid' AND YEAR(o.OrderDate)=2026) s PIVOT(SUM(Revenue) FOR MonthNo IN([1],[2],[3])) p;",
+      "starter": "-- PIVOT doanh thu khu vực ba tháng\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Orders",
+        "Customers"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-06",
+      "number": "118",
+      "track": "mixed",
+      "title": "Procedure báo cáo khách theo khoảng ngày",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Tạo dbo.CustomerReport(@StartDate DATE,@EndDate DATE), giữ mọi khách; trả CustomerID,PaidRevenue trong khoảng nửa mở, mặc định0. EXEC 2026-01-01 đến2026-04-01. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Giữ các điều kiện lọc ở ON của LEFT JOIN.",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.CustomerReport @StartDate DATE,@EndDate DATE\nAS\nBEGIN\nSET NOCOUNT ON;\nSELECT c.CustomerID,COALESCE(SUM(o.Revenue),0) AS PaidRevenue \nFROM Customers c LEFT JOIN Orders o ON o.CustomerID=c.CustomerID AND o.Status='Paid' AND o.OrderDate>=@StartDate AND o.OrderDate<@EndDate \nGROUP BY c.CustomerID;\nEND;\nGO\nEXEC dbo.CustomerReport @StartDate='2026-01-01',@EndDate='2026-04-01';",
+      "starter": "-- Procedure báo cáo khách theo khoảng ngày\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": [
+        {
+          "kind": "object",
+          "name": "CustomerReport",
+          "type": "P"
+        },
+        {
+          "kind": "call",
+          "query": "EXEC dbo.CustomerReport @StartDate='2026-02-01',@EndDate='2026-03-01';"
+        }
+      ]
+    },
+    {
+      "id": "sql-adv-mixed-07",
+      "number": "119",
+      "track": "mixed",
+      "title": "Phát hiện giảm doanh thu hai lần",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "MonthlySales: trả CustomerID,MonthStart,Revenue nếu Revenue<dòng trước và dòng trước<dòng trước nữa trong cùng khách. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "Cần hai giá trị LAG khác offset.",
+      "answer": "WITH x AS(SELECT *,LAG(Revenue,1) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS P1,LAG(Revenue,2) OVER(PARTITION BY CustomerID \nORDER BY MonthStart) AS P2 \nFROM MonthlySales) SELECT CustomerID,MonthStart,Revenue \nFROM x \nWHERE Revenue<P1 AND P1<P2;",
+      "starter": "-- Phát hiện giảm doanh thu hai lần\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "MonthlySales"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    },
+    {
+      "id": "sql-adv-mixed-08",
+      "number": "120",
+      "track": "mixed",
+      "title": "Báo cáo tổng hợp khu vực",
+      "concept": "Kết hợp window, CTE, subquery, APPLY, PIVOT và thủ tục vào bài toán phân tích. Phải làm rõ mức dữ liệu và tháng bị thiếu.",
+      "instruction": "Giữ mọi Regions; trả RegionID,CustomerCount,Revenue tổng Paid mặc định0,RevenueRank=DENSE_RANK theo tổng giảm. Trả đúng tên/thứ tự cột. Không yêu cầu thứ tự dòng.",
+      "hint": "COUNT DISTINCT tránh nhân số khách khi JOIN Orders.",
+      "answer": "WITH s AS(SELECT r.RegionID,COUNT(DISTINCT c.CustomerID) AS CustomerCount,COALESCE(SUM(o.Revenue),0) AS Revenue \nFROM Regions r LEFT JOIN Customers c ON c.Region=r.RegionID LEFT JOIN Orders o ON o.CustomerID=c.CustomerID AND o.Status='Paid' \nGROUP BY r.RegionID) SELECT RegionID,CustomerCount,Revenue,DENSE_RANK() OVER(\nORDER BY Revenue DESC) AS RevenueRank \nFROM s;",
+      "starter": "-- Báo cáo tổng hợp khu vực\n-- Viết T-SQL tại đây; dùng GO để tách batch khi tạo procedure/function.\nSELECT 1 AS ChuaHoanThanh;",
+      "tables": [
+        "Regions",
+        "Customers",
+        "Orders"
+      ],
+      "engine": "sqlserver",
+      "ordered": false,
+      "checks": []
+    }
+  ],
+  "fixtures": [
+    {
+      "label": "Dữ liệu mẫu",
+      "tables": [
+        {
+          "name": "Customers",
+          "columns": [
+            "CustomerID",
+            "CustomerName",
+            "City",
+            "Region",
+            "Email",
+            "Phone",
+            "SignupDate"
+          ],
+          "rows": [
+            [
+              1,
+              "An",
+              "Ha Noi",
+              "North",
+              "An@example.com",
+              "0901234567",
+              "2025-01-10"
+            ],
+            [
+              2,
+              "Binh",
+              "Ho Chi Minh",
+              "South",
+              "binh@example.com",
+              "0912345678",
+              "2025-02-20"
+            ],
+            [
+              3,
+              "Chi",
+              "Da Nang",
+              "Central",
+              null,
+              "",
+              "2025-03-15"
+            ],
+            [
+              4,
+              " Dung ",
+              "Hue",
+              "Central",
+              "dung@work.vn",
+              "0934567890",
+              "2025-06-01"
+            ],
+            [
+              5,
+              "Ha",
+              "Ha Noi",
+              "North",
+              "",
+              null,
+              "2024-02-29"
+            ],
+            [
+              6,
+              "Linh-Ngoc",
+              "Can Tho",
+              null,
+              " LINH@EXAMPLE.COM ",
+              null,
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              1,
+              "Laptop Pro",
+              "Electronics",
+              1500000,
+              1100000
+            ],
+            [
+              2,
+              "Mouse",
+              "Accessories",
+              500000,
+              300000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              "Electronics",
+              800000,
+              600000
+            ],
+            [
+              4,
+              "Tablet",
+              "Electronics",
+              3000000,
+              2200000
+            ],
+            [
+              5,
+              "Keyboard",
+              "Accessories",
+              750000,
+              450000
+            ],
+            [
+              6,
+              "Phone",
+              "Electronics",
+              2000000,
+              1400000
+            ],
+            [
+              7,
+              "Cable",
+              null,
+              200000,
+              250000
+            ],
+            [
+              8,
+              "Stand",
+              "Accessories",
+              500000,
+              200000
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "2026-01-15",
+              1500000,
+              "Paid",
+              0.1,
+              "2026-01-17"
+            ],
+            [
+              102,
+              2,
+              "2026-01-31",
+              1000000,
+              "Paid",
+              null,
+              "2026-02-02"
+            ],
+            [
+              103,
+              1,
+              "2026-02-01",
+              2400000,
+              "Paid",
+              0,
+              "2026-02-03"
+            ],
+            [
+              104,
+              3,
+              "2026-02-20",
+              500000,
+              "Cancelled",
+              0,
+              null
+            ],
+            [
+              105,
+              4,
+              "2026-03-01",
+              0,
+              "Pending",
+              null,
+              null
+            ],
+            [
+              106,
+              2,
+              "2026-03-05",
+              3000000,
+              "Paid",
+              0.2,
+              "2026-03-10"
+            ],
+            [
+              107,
+              null,
+              "2025-12-31",
+              750000,
+              "Paid",
+              0,
+              null
+            ],
+            [
+              108,
+              999,
+              "2026-03-31",
+              2000000,
+              "Paid",
+              0.05,
+              "2026-04-02"
+            ],
+            [
+              109,
+              1,
+              "2026-03-15",
+              1500000,
+              "Paid",
+              0,
+              "2026-03-17"
+            ],
+            [
+              110,
+              2,
+              "2026-02-15",
+              1000000,
+              "Paid",
+              0,
+              "2026-02-16"
+            ]
+          ]
+        },
+        {
+          "name": "OrderItems",
+          "columns": [
+            "OrderID",
+            "ProductID",
+            "Quantity",
+            "UnitPrice"
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              1,
+              1500000
+            ],
+            [
+              102,
+              2,
+              2,
+              500000
+            ],
+            [
+              103,
+              3,
+              3,
+              800000
+            ],
+            [
+              104,
+              2,
+              1,
+              500000
+            ],
+            [
+              106,
+              4,
+              1,
+              3000000
+            ],
+            [
+              107,
+              5,
+              1,
+              750000
+            ],
+            [
+              108,
+              6,
+              1,
+              2000000
+            ],
+            [
+              109,
+              1,
+              1,
+              1500000
+            ],
+            [
+              110,
+              2,
+              2,
+              500000
+            ]
+          ]
+        },
+        {
+          "name": "Regions",
+          "columns": [
+            "RegionID",
+            "RegionName"
+          ],
+          "rows": [
+            [
+              "North",
+              "Mien Bac"
+            ],
+            [
+              "Central",
+              "Mien Trung"
+            ],
+            [
+              "South",
+              "Mien Nam"
+            ],
+            [
+              "West",
+              "Mien Tay"
+            ]
+          ]
+        },
+        {
+          "name": "Employees",
+          "columns": [
+            "EmployeeID",
+            "EmployeeName",
+            "ManagerID",
+            "Department",
+            "Salary"
+          ],
+          "rows": [
+            [
+              1,
+              "Mai",
+              null,
+              "Data",
+              40000000
+            ],
+            [
+              2,
+              "Nam",
+              1,
+              "Data",
+              30000000
+            ],
+            [
+              3,
+              "Linh",
+              1,
+              "Data",
+              45000000
+            ],
+            [
+              4,
+              "Hoa",
+              2,
+              "Data",
+              25000000
+            ],
+            [
+              5,
+              "Bao",
+              null,
+              "Sales",
+              35000000
+            ],
+            [
+              6,
+              "Lan",
+              5,
+              "Sales",
+              35000000
+            ]
+          ]
+        },
+        {
+          "name": "MonthlySales",
+          "columns": [
+            "CustomerID",
+            "MonthStart",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              1,
+              "2026-01-01",
+              1000000
+            ],
+            [
+              1,
+              "2026-02-01",
+              1500000
+            ],
+            [
+              1,
+              "2026-03-01",
+              1200000
+            ],
+            [
+              1,
+              "2026-04-01",
+              800000
+            ],
+            [
+              2,
+              "2026-01-01",
+              0
+            ],
+            [
+              2,
+              "2026-03-01",
+              2000000
+            ],
+            [
+              2,
+              "2026-04-01",
+              2000000
+            ]
+          ]
+        },
+        {
+          "name": "ProductQuarter",
+          "columns": [
+            "ProductID",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "rows": [
+            [
+              1,
+              1000000,
+              2000000,
+              null,
+              500000
+            ],
+            [
+              2,
+              500000,
+              0,
+              750000,
+              1000000
+            ],
+            [
+              3,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "name": "Accounts",
+          "columns": [
+            "AccountID",
+            "Balance"
+          ],
+          "rows": [
+            [
+              1,
+              1000
+            ],
+            [
+              2,
+              500
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "Inventory",
+          "columns": [
+            "ProductID",
+            "Stock"
+          ],
+          "rows": [
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Đồng hạng, NULL, giá trị và thứ tự khác",
+      "tables": [
+        {
+          "name": "Customers",
+          "columns": [
+            "CustomerID",
+            "CustomerName",
+            "City",
+            "Region",
+            "Email",
+            "Phone",
+            "SignupDate"
+          ],
+          "rows": [
+            [
+              1,
+              "An",
+              "Ha Noi",
+              "North",
+              "An@example.com",
+              "0901234567",
+              "2025-01-10"
+            ],
+            [
+              2,
+              "Binh",
+              "Ho Chi Minh",
+              "South",
+              "binh@example.com",
+              "0912345678",
+              "2025-02-20"
+            ],
+            [
+              3,
+              "Chi",
+              "Da Nang",
+              "Central",
+              null,
+              "",
+              "2025-03-15"
+            ],
+            [
+              4,
+              " Dung ",
+              "Hue",
+              "Central",
+              "dung@work.vn",
+              "0934567890",
+              "2025-06-01"
+            ],
+            [
+              5,
+              "Ha",
+              "Ha Noi",
+              "North",
+              "",
+              null,
+              "2024-02-29"
+            ],
+            [
+              6,
+              "Linh-Ngoc",
+              "Can Tho",
+              null,
+              " LINH@EXAMPLE.COM ",
+              null,
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              20,
+              "Tie price",
+              "Electronics",
+              2500000,
+              1500000
+            ],
+            [
+              8,
+              "Stand",
+              "Accessories",
+              500000.0,
+              260000.0
+            ],
+            [
+              7,
+              "Cable",
+              null,
+              260000.0,
+              300000.0
+            ],
+            [
+              6,
+              "Phone",
+              "Electronics",
+              1700000.0,
+              1220000.0
+            ],
+            [
+              5,
+              "Keyboard",
+              "Accessories",
+              700000.0,
+              460000.0
+            ],
+            [
+              4,
+              "Tablet",
+              "Electronics",
+              2500000.0,
+              1860000.0
+            ],
+            [
+              3,
+              "Monitor Pro",
+              "Electronics",
+              740000.0,
+              580000.0
+            ],
+            [
+              2,
+              "Mouse",
+              "Accessories",
+              500000.0,
+              340000.0
+            ],
+            [
+              1,
+              "Laptop Pro",
+              "Electronics",
+              1300000.0,
+              980000.0
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": [
+            [
+              120,
+              1,
+              "2026-01-15",
+              1500000,
+              "Paid",
+              null,
+              null
+            ],
+            [
+              110,
+              2,
+              "2026-02-15",
+              900000.0,
+              "Paid",
+              0,
+              "2026-02-16"
+            ],
+            [
+              109,
+              1,
+              "2026-03-15",
+              1300000.0,
+              "Paid",
+              0,
+              "2026-03-17"
+            ],
+            [
+              108,
+              999,
+              "2026-03-31",
+              1700000.0,
+              "Paid",
+              0.05,
+              "2026-04-02"
+            ],
+            [
+              107,
+              null,
+              "2025-12-31",
+              700000.0,
+              "Paid",
+              0,
+              null
+            ],
+            [
+              106,
+              2,
+              "2026-03-05",
+              2500000.0,
+              "Paid",
+              0.2,
+              "2026-03-10"
+            ],
+            [
+              105,
+              4,
+              "2026-03-01",
+              0,
+              "Pending",
+              null,
+              null
+            ],
+            [
+              104,
+              3,
+              "2026-02-20",
+              500000.0,
+              "Cancelled",
+              0,
+              null
+            ],
+            [
+              103,
+              1,
+              "2026-02-01",
+              2020000.0,
+              "Paid",
+              0,
+              "2026-02-03"
+            ],
+            [
+              102,
+              2,
+              "2026-01-31",
+              900000.0,
+              "Paid",
+              null,
+              "2026-02-02"
+            ],
+            [
+              101,
+              1,
+              "2026-01-15",
+              1300000.0,
+              "Paid",
+              0.1,
+              "2026-01-17"
+            ]
+          ]
+        },
+        {
+          "name": "OrderItems",
+          "columns": [
+            "OrderID",
+            "ProductID",
+            "Quantity",
+            "UnitPrice"
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              1,
+              1300000.0
+            ],
+            [
+              102,
+              2,
+              2,
+              500000.0
+            ],
+            [
+              103,
+              3,
+              3,
+              740000.0
+            ],
+            [
+              104,
+              2,
+              1,
+              500000.0
+            ],
+            [
+              106,
+              4,
+              1,
+              2500000.0
+            ],
+            [
+              107,
+              5,
+              1,
+              700000.0
+            ],
+            [
+              108,
+              6,
+              1,
+              1700000.0
+            ],
+            [
+              109,
+              1,
+              1,
+              1300000.0
+            ],
+            [
+              110,
+              2,
+              2,
+              500000.0
+            ]
+          ]
+        },
+        {
+          "name": "Regions",
+          "columns": [
+            "RegionID",
+            "RegionName"
+          ],
+          "rows": [
+            [
+              "North",
+              "Mien Bac"
+            ],
+            [
+              "Central",
+              "Mien Trung"
+            ],
+            [
+              "South",
+              "Mien Nam"
+            ],
+            [
+              "West",
+              "Mien Tay"
+            ]
+          ]
+        },
+        {
+          "name": "Employees",
+          "columns": [
+            "EmployeeID",
+            "EmployeeName",
+            "ManagerID",
+            "Department",
+            "Salary"
+          ],
+          "rows": [
+            [
+              1,
+              "Mai",
+              null,
+              "Data",
+              32100000.0
+            ],
+            [
+              2,
+              "Nam",
+              1,
+              "Data",
+              24100000.0
+            ],
+            [
+              3,
+              "Linh",
+              1,
+              "Data",
+              36100000.0
+            ],
+            [
+              4,
+              "Hoa",
+              2,
+              "Data",
+              20100000.0
+            ],
+            [
+              5,
+              "Bao",
+              null,
+              "Sales",
+              28100000.0
+            ],
+            [
+              6,
+              "Lan",
+              5,
+              "Sales",
+              28100000.0
+            ],
+            [
+              7,
+              "Quynh",
+              2,
+              "Data",
+              30000000
+            ]
+          ]
+        },
+        {
+          "name": "MonthlySales",
+          "columns": [
+            "CustomerID",
+            "MonthStart",
+            "Revenue"
+          ],
+          "rows": [
+            [
+              1,
+              "2026-01-01",
+              900000.0
+            ],
+            [
+              1,
+              "2026-02-01",
+              1300000.0
+            ],
+            [
+              1,
+              "2026-03-01",
+              1060000.0
+            ],
+            [
+              1,
+              "2026-04-01",
+              740000.0
+            ],
+            [
+              2,
+              "2026-01-01",
+              0
+            ],
+            [
+              2,
+              "2026-03-01",
+              1700000.0
+            ],
+            [
+              2,
+              "2026-04-01",
+              1700000.0
+            ],
+            [
+              3,
+              "2026-03-01",
+              0
+            ]
+          ]
+        },
+        {
+          "name": "ProductQuarter",
+          "columns": [
+            "ProductID",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "rows": [
+            [
+              1,
+              900000.0,
+              1700000.0,
+              null,
+              500000.0
+            ],
+            [
+              2,
+              500000.0,
+              0,
+              700000.0,
+              900000.0
+            ],
+            [
+              3,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        {
+          "name": "Accounts",
+          "columns": [
+            "AccountID",
+            "Balance"
+          ],
+          "rows": [
+            [
+              1,
+              1300
+            ],
+            [
+              2,
+              800
+            ],
+            [
+              3,
+              300
+            ]
+          ]
+        },
+        {
+          "name": "Inventory",
+          "columns": [
+            "ProductID",
+            "Stock"
+          ],
+          "rows": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Không có phát sinh; giữ tài khoản/tồn kho",
+      "tables": [
+        {
+          "name": "Customers",
+          "columns": [
+            "CustomerID",
+            "CustomerName",
+            "City",
+            "Region",
+            "Email",
+            "Phone",
+            "SignupDate"
+          ],
+          "rows": [
+            [
+              1,
+              "An",
+              "Ha Noi",
+              "North",
+              "An@example.com",
+              "0901234567",
+              "2025-01-10"
+            ],
+            [
+              2,
+              "Binh",
+              "Ho Chi Minh",
+              "South",
+              "binh@example.com",
+              "0912345678",
+              "2025-02-20"
+            ],
+            [
+              3,
+              "Chi",
+              "Da Nang",
+              "Central",
+              null,
+              "",
+              "2025-03-15"
+            ],
+            [
+              4,
+              " Dung ",
+              "Hue",
+              "Central",
+              "dung@work.vn",
+              "0934567890",
+              "2025-06-01"
+            ],
+            [
+              5,
+              "Ha",
+              "Ha Noi",
+              "North",
+              "",
+              null,
+              "2024-02-29"
+            ],
+            [
+              6,
+              "Linh-Ngoc",
+              "Can Tho",
+              null,
+              " LINH@EXAMPLE.COM ",
+              null,
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              1,
+              "Laptop Pro",
+              "Electronics",
+              1500000,
+              1100000
+            ],
+            [
+              2,
+              "Mouse",
+              "Accessories",
+              500000,
+              300000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              "Electronics",
+              800000,
+              600000
+            ],
+            [
+              4,
+              "Tablet",
+              "Electronics",
+              3000000,
+              2200000
+            ],
+            [
+              5,
+              "Keyboard",
+              "Accessories",
+              750000,
+              450000
+            ],
+            [
+              6,
+              "Phone",
+              "Electronics",
+              2000000,
+              1400000
+            ],
+            [
+              7,
+              "Cable",
+              null,
+              200000,
+              250000
+            ],
+            [
+              8,
+              "Stand",
+              "Accessories",
+              500000,
+              200000
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": []
+        },
+        {
+          "name": "OrderItems",
+          "columns": [
+            "OrderID",
+            "ProductID",
+            "Quantity",
+            "UnitPrice"
+          ],
+          "rows": []
+        },
+        {
+          "name": "Regions",
+          "columns": [
+            "RegionID",
+            "RegionName"
+          ],
+          "rows": [
+            [
+              "North",
+              "Mien Bac"
+            ],
+            [
+              "Central",
+              "Mien Trung"
+            ],
+            [
+              "South",
+              "Mien Nam"
+            ],
+            [
+              "West",
+              "Mien Tay"
+            ]
+          ]
+        },
+        {
+          "name": "Employees",
+          "columns": [
+            "EmployeeID",
+            "EmployeeName",
+            "ManagerID",
+            "Department",
+            "Salary"
+          ],
+          "rows": []
+        },
+        {
+          "name": "MonthlySales",
+          "columns": [
+            "CustomerID",
+            "MonthStart",
+            "Revenue"
+          ],
+          "rows": []
+        },
+        {
+          "name": "ProductQuarter",
+          "columns": [
+            "ProductID",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "rows": []
+        },
+        {
+          "name": "Accounts",
+          "columns": [
+            "AccountID",
+            "Balance"
+          ],
+          "rows": [
+            [
+              1,
+              1000
+            ],
+            [
+              2,
+              500
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "Inventory",
+          "columns": [
+            "ProductID",
+            "Stock"
+          ],
+          "rows": [
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

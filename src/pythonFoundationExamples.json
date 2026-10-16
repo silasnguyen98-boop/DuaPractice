@@ -1,0 +1,662 @@
+{
+  "py-zero-01-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "1.1. Python và chương trình đầu tiên"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Xin chào Python!"
+      ]
+    ],
+    "explanation": "Nội dung bên trong dấu nháy là văn bản được đưa ra màn hình."
+  },
+  "py-zero-01-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "1.2. In kết quả bằng print"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Kết quả: 5\n2 + 3"
+      ]
+    ],
+    "explanation": "Có dấu nháy thì Python giữ nguyên văn bản; không có dấu nháy thì biểu thức được tính."
+  },
+  "py-zero-01-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "1.3. Comment và thứ tự chạy"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Bắt đầu\nHoàn thành"
+      ]
+    ],
+    "explanation": "Dòng comment không tạo đầu ra; đổi vị trí câu lệnh sẽ đổi thứ tự kết quả."
+  },
+  "py-zero-01-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "1.4. Đọc lỗi và sửa cú pháp"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Đã đóng đủ dấu nháy và ngoặc"
+      ]
+    ],
+    "explanation": "print và Print là hai tên khác nhau. Số dòng trong thông báo giúp tìm vị trí lỗi."
+  },
+  "py-zero-02-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "2.1. Biến và phép gán"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "18\n19"
+      ]
+    ],
+    "explanation": "age + 1 dùng giá trị cũ; phép gán lưu kết quả mới để sử dụng ở dòng sau."
+  },
+  "py-zero-02-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "2.2. Số nguyên và số thực"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "int\nfloat\n4.65"
+      ]
+    ],
+    "explanation": "Dấu chấm dùng cho phần thập phân trong Python; 1,65 không phải cách viết một float."
+  },
+  "py-zero-02-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "2.3. Chuỗi và boolean"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "An str\nTrue bool\nstr"
+      ]
+    ],
+    "explanation": "Dấu nháy quyết định một giá trị là văn bản; True không có dấu nháy là boolean."
+  },
+  "py-zero-02-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "2.4. Ép kiểu dữ liệu"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "20\n3.5\n12 tuổi"
+      ]
+    ],
+    "explanation": "Phép + giữa hai chuỗi là nối văn bản, không phải phép cộng số."
+  },
+  "py-zero-03-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "3.1. Cộng, trừ, nhân và chia"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "13\n7\n30\n5.0\n26"
+      ]
+    ],
+    "explanation": "Không chia cho 0. Dấu ngoặc làm rõ ý nghĩa của phép tính."
+  },
+  "py-zero-03-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "3.2. Chia nguyên, lấy dư và lũy thừa"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "3 1\n8\n-4\n0"
+      ]
+    ],
+    "explanation": "Nếu n % 2 bằng 0 thì n là số chẵn."
+  },
+  "py-zero-03-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "3.3. So sánh giá trị"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "True\nFalse\nTrue\nTrue"
+      ]
+    ],
+    "explanation": "Đúng tại ranh giới: >= bao gồm giá trị bằng, > thì không."
+  },
+  "py-zero-03-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "3.4. Kết hợp điều kiện bằng logic"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "True\nTrue\nFalse"
+      ]
+    ],
+    "explanation": "Bài này dùng toán hạng boolean; and/or còn có thể trả về giá trị toán hạng trong trường hợp khác."
+  },
+  "py-zero-04-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "4.1. Ký tự và index"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "P\nn\n6"
+      ]
+    ],
+    "explanation": "Ký tự thứ hai dùng index 1, không phải 2."
+  },
+  "py-zero-04-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "4.2. Cắt chuỗi với slicing"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Pyt\nhon\nPto\nnohtyP"
+      ]
+    ],
+    "explanation": "stop không nằm trong kết quả; slicing khác truy cập một index."
+  },
+  "py-zero-04-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "4.3. Chuẩn hóa chuỗi"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "an@example.com\nan@datalab.com\nFalse"
+      ]
+    ],
+    "explanation": "Gọi phương thức không tự sửa chuỗi gốc vì chuỗi là bất biến."
+  },
+  "py-zero-04-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "4.4. Tách, nối và định dạng"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "['hoc', 'python', 'co', 'ban']\nhoc-python-co-ban\nXin chào An!\nTrue"
+      ]
+    ],
+    "explanation": "join() nhận các phần tử chuỗi; dấu phân cách được gọi như một phương thức của chuỗi."
+  },
+  "py-zero-05-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "5.1. Một điều kiện với if"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Đủ tuổi\nKiểm tra xong"
+      ]
+    ],
+    "explanation": "Dòng cuối không thụt lề nên nằm ngoài if và luôn chạy."
+  },
+  "py-zero-05-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "5.2. Hai nhánh với if và else"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Số lẻ"
+      ]
+    ],
+    "explanation": "Mỗi lần chạy chỉ một nhánh được chọn, kể cả khi số bằng 0."
+  },
+  "py-zero-05-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "5.3. Nhiều nhánh với elif"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Tốt"
+      ]
+    ],
+    "explanation": "Đạt điều kiện đầu thì elif không được kiểm tra nữa."
+  },
+  "py-zero-05-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "5.4. Giá trị biên và if độc lập"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Đạt\nTốt"
+      ]
+    ],
+    "explanation": "Hai if bên trong else độc lập nên cả hai có thể chạy; thụt lề thể hiện khối lồng."
+  },
+  "py-zero-06-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "6.1. Duyệt danh sách bằng for"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Xin chào An\nXin chào Binh\nXin chào Chi"
+      ]
+    ],
+    "explanation": "Dòng print thuộc vòng lặp nên chạy một lần cho mỗi phần tử."
+  },
+  "py-zero-06-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "6.2. Dãy số với range"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "[0, 1, 2, 3]\n[1, 2, 3, 4, 5]\n[2, 4, 6, 8, 10]\n[3, 2, 1]"
+      ]
+    ],
+    "explanation": "stop luôn bị loại, kể cả khi đếm ngược."
+  },
+  "py-zero-06-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "6.3. Lặp có điều kiện với while"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "3\n2\n1\nKết thúc"
+      ]
+    ],
+    "explanation": "count -= 1 thay đổi giá trị sau mỗi lượt để điều kiện cuối cùng trở thành sai."
+  },
+  "py-zero-06-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "6.4. Dừng và bỏ lượt bằng break, continue"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "1\n2\n4"
+      ]
+    ],
+    "explanation": "Số 3 không được in, số 5 làm dừng vòng lặp; kết quả là 1, 2, 4."
+  },
+  "py-zero-06-05": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "6.5. Tích lũy kết quả"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "12"
+      ]
+    ],
+    "explanation": "total được tạo một lần trước for và giữ giá trị giữa các lượt."
+  },
+  "py-zero-07-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "7.1. List: danh sách có thứ tự"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "['Python', 'SQL', 'Python']\nPython\nPython\n['Python', 'SQL']"
+      ]
+    ],
+    "explanation": "append sửa list tại chỗ và trả None; đừng gán items = items.append(...)."
+  },
+  "py-zero-07-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "7.2. Tuple và unpacking"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "3 4\ntuple\nint"
+      ]
+    ],
+    "explanation": "(5,) là tuple một phần tử, còn (5) chỉ là số 5 trong dấu ngoặc."
+  },
+  "py-zero-07-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "7.3. Dictionary: tra cứu theo khóa"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "An\nChưa có\nname An\nage 19"
+      ]
+    ],
+    "explanation": "get trả giá trị mặc định khi thiếu khóa; dùng [] với khóa thiếu gây KeyError."
+  },
+  "py-zero-07-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "7.4. Set: loại trùng và kiểm tra thành viên"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "[1, 2, 3]\nTrue\n[2]\n[1, 2, 3]"
+      ]
+    ],
+    "explanation": "Set không hỗ trợ values[0]; thứ tự hiển thị không phải thứ tự đảm bảo."
+  },
+  "py-zero-08-01": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "8.1. Định nghĩa và gọi hàm"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Xin chào!\nXin chào!"
+      ]
+    ],
+    "explanation": "Hai lần gọi thực hiện cùng phần thân mà không cần chép lại câu lệnh."
+  },
+  "py-zero-08-02": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "8.2. Parameter và argument"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "Xin chào An\nChào Binh"
+      ]
+    ],
+    "explanation": "Argument có tên giúp rõ ý nghĩa và không cần giữ cùng thứ tự như định nghĩa."
+  },
+  "py-zero-08-03": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "8.3. Trả kết quả bằng return"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "12\n22"
+      ]
+    ],
+    "explanation": "return trả 12 để phép tính result + 10 dùng được; chỉ print bên trong thì không đủ."
+  },
+  "py-zero-08-04": {
+    "question": "Dự đoán kết quả của ví dụ",
+    "columns": [
+      "Bài học"
+    ],
+    "input": [
+      [
+        "8.4. Scope và kiểm tra hàm"
+      ]
+    ],
+    "outputColumns": [
+      "Kết quả"
+    ],
+    "output": [
+      [
+        "6\n0\n100"
+      ]
+    ],
+    "explanation": "Hai biến total ở scope khác nhau; list rỗng trả giá trị khởi tạo 0."
+  }
+}

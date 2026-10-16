@@ -1,0 +1,1408 @@
+{
+  "py-da-basic-01-01": {
+    "title": "Chỉ cộng đơn đã thanh toán",
+    "input": {
+      "columns": [
+        "revenue",
+        "status"
+      ],
+      "rows": [
+        [
+          "120",
+          "paid"
+        ],
+        [
+          "80",
+          "cancelled"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "paid_revenue"
+      ],
+      "rows": [
+        [
+          "120"
+        ]
+      ]
+    },
+    "code": "sum(x[\"revenue\"] for x in orders if x[\"status\"] == \"paid\")",
+    "reason": "Đơn hủy không tạo doanh thu đã thanh toán. Đừng cộng cả 200 chỉ vì có hai dòng.",
+    "challenge": "Nếu đổi đơn 80 thành paid, doanh thu sẽ tăng lên bao nhiêu?"
+  },
+  "py-da-basic-01-02": {
+    "title": "Giữ raw, tạo bảng clean",
+    "input": {
+      "columns": [
+        "value"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "∅"
+        ],
+        [
+          "20"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "value sau dropna"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "20"
+        ]
+      ]
+    },
+    "code": "clean = raw.dropna(subset=[\"value\"]).copy()",
+    "reason": "Bỏ 1 dòng thiếu, giữ 2 dòng và tổng 30. raw vẫn có 3 dòng để đối chiếu.",
+    "challenge": "Nếu điền 0 thay vì bỏ dòng, số dòng và tổng có thay đổi giống nhau không?"
+  },
+  "py-da-basic-01-03": {
+    "title": "Chọn đúng bộ dụng cụ",
+    "input": {
+      "columns": [
+        "value"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "20"
+        ],
+        [
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "sum"
+      ],
+      "rows": [
+        [
+          "60"
+        ]
+      ]
+    },
+    "code": "import numpy as np\nimport pandas as pd",
+    "reason": "np.array tạo dãy số; pd.DataFrame đưa dãy vào một cột; sum cộng cột đó.",
+    "challenge": "Thêm số 40 vào array. Tổng mới là bao nhiêu?"
+  },
+  "py-da-basic-02-01": {
+    "title": "Đếm hàng trước, cột sau",
+    "input": {
+      "columns": [
+        "cột 0",
+        "cột 1"
+      ],
+      "rows": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "thuộc tính",
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "shape",
+          "(2 · 2)"
+        ],
+        [
+          "ndim",
+          "2"
+        ]
+      ]
+    },
+    "code": "a.shape\na.ndim",
+    "reason": "shape (2, 2) nghĩa là 2 hàng và 2 cột. ndim = 2 nghĩa là array có hai chiều.",
+    "challenge": "Thêm hàng [5, 6]. shape mới sẽ là gì?"
+  },
+  "py-da-basic-02-02": {
+    "title": "Cắt từ vị trí 1 đến trước 3 rồi sao chép",
+    "input": {
+      "columns": [
+        "vị trí",
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "0",
+          "10"
+        ],
+        [
+          "1",
+          "20"
+        ],
+        [
+          "2",
+          "30"
+        ],
+        [
+          "3",
+          "40"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "part sau sửa"
+      ],
+      "rows": [
+        [
+          "99"
+        ],
+        [
+          "30"
+        ]
+      ]
+    },
+    "code": "part = a[1:3].copy()\npart[0] = 99",
+    "reason": "Lấy 20 và 30. copy tách vùng dữ liệu; sửa part không làm a thay đổi.",
+    "challenge": "Nếu bỏ copy, việc sửa part có thể ảnh hưởng đến a thế nào?"
+  },
+  "py-da-basic-02-03": {
+    "title": "Một phép toán cho từng phần tử",
+    "input": {
+      "columns": [
+        "a"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "20"
+        ],
+        [
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "a * 2",
+        "a + 5",
+        "a / 10"
+      ],
+      "rows": [
+        [
+          "20",
+          "15",
+          "1"
+        ],
+        [
+          "40",
+          "25",
+          "2"
+        ],
+        [
+          "60",
+          "35",
+          "3"
+        ]
+      ]
+    },
+    "code": "a * 2\na + 5\na / 10",
+    "reason": "Số 2 được nhân với từng ô. Bạn không cần tự viết một vòng for để nhân từng số.",
+    "challenge": "Thay * 2 bằng * 3. Ba giá trị mới là gì?"
+  },
+  "py-da-basic-02-04": {
+    "title": "Mặt nạ đúng/sai chọn phần tử",
+    "input": {
+      "columns": [
+        "a",
+        "mask >= 25"
+      ],
+      "rows": [
+        [
+          "10",
+          "False"
+        ],
+        [
+          "20",
+          "False"
+        ],
+        [
+          "30",
+          "True"
+        ],
+        [
+          "40",
+          "True"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "giữ lại"
+      ],
+      "rows": [
+        [
+          "30"
+        ],
+        [
+          "40"
+        ]
+      ]
+    },
+    "code": "a[a >= 25]\nm.sum(axis=0)\nm.sum(axis=1)",
+    "reason": "Chỉ vị trí có True được giữ. Với [[1,2],[3,4]], axis=0 cộng xuống hàng ra [4,6]; axis=1 cộng ngang cột ra [3,7].",
+    "challenge": "Đổi ngưỡng từ 25 sang 20. Có thêm giá trị nào được giữ?"
+  },
+  "py-da-basic-03-01": {
+    "title": "Một cột có thể là Series hoặc bảng",
+    "input": {
+      "columns": [
+        "name",
+        "score"
+      ],
+      "rows": [
+        [
+          "An",
+          "8"
+        ],
+        [
+          "Binh",
+          "9"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "cách chọn",
+        "kiểu kết quả"
+      ],
+      "rows": [
+        [
+          "df[\"score\"]",
+          "Series"
+        ],
+        [
+          "df[[\"score\"]]",
+          "DataFrame"
+        ]
+      ]
+    },
+    "code": "df[\"score\"]\ndf[[\"score\"]]",
+    "reason": "Một cặp ngoặc vuông lấy Series. Hai cặp ngoặc giữ bảng hai chiều dù chỉ có một cột.",
+    "challenge": "Nếu cần ghép với một DataFrame khác, bạn muốn giữ kiểu nào?"
+  },
+  "py-da-basic-03-02": {
+    "title": "Giữ số 0 ở đầu mã định danh",
+    "input": {
+      "columns": [
+        "id",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "001",
+          "120"
+        ],
+        [
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "id (string)",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "001",
+          "120"
+        ],
+        [
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "code": "pd.read_csv(source, dtype={\"id\": \"string\"})",
+    "reason": "001 là mã, không phải số để cộng. Chỉ định kiểu string khi đọc giúp giữ số 0 ở đầu. Tổng revenue là 200.",
+    "challenge": "Nếu id bị đọc thành số 1, bạn còn phân biệt được mã 001 với 1 không?"
+  },
+  "py-da-basic-03-03": {
+    "title": "Chọn đúng sheet trước khi phân tích",
+    "input": {
+      "columns": [
+        "sheet",
+        "id",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Sales",
+          "001",
+          "120"
+        ],
+        [
+          "Sales",
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "id (string)",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "001",
+          "120"
+        ],
+        [
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "code": "pd.read_excel(source, sheet_name=\"Sales\", dtype={\"id\": \"string\"})",
+    "reason": "Tên sheet xác định bảng cần đọc. Với dữ liệu này, hai mã được giữ nguyên và tổng doanh thu là 200.",
+    "challenge": "Nếu file có cả Sales và Customers, vì sao không nên dựa vào sheet đầu tiên?"
+  },
+  "py-da-basic-03-04": {
+    "title": "Kiểm tra kích thước và ô trống",
+    "input": {
+      "columns": [
+        "name",
+        "score"
+      ],
+      "rows": [
+        [
+          "An",
+          "8"
+        ],
+        [
+          "Binh",
+          "9"
+        ],
+        [
+          "Chi",
+          "∅"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "kiểm tra",
+        "kết quả"
+      ],
+      "rows": [
+        [
+          "shape",
+          "(3 · 2)"
+        ],
+        [
+          "score thiếu",
+          "1"
+        ],
+        [
+          "name thiếu",
+          "0"
+        ]
+      ]
+    },
+    "code": "df.shape\ndf.head(2)\ndf.isna().sum()",
+    "reason": "Bảng có 3 hàng, 2 cột. head(2) chỉ xem hai hàng đầu; ô trống ở hàng thứ ba cần isna để phát hiện.",
+    "challenge": "Chỉ xem head(2) có đủ để kết luận bảng không có ô thiếu không?"
+  },
+  "py-da-basic-04-01": {
+    "title": "loc tra bằng nhãn dòng và tên cột",
+    "input": {
+      "columns": [
+        "nhãn",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "a",
+          "120"
+        ],
+        [
+          "b",
+          "80"
+        ],
+        [
+          "c",
+          "200"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "nhãn được chọn",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "b",
+          "80"
+        ]
+      ]
+    },
+    "code": "df.loc[\"b\", \"revenue\"]",
+    "reason": "loc tìm nhãn b, không phải vị trí thứ b. df.loc[[\"a\", \"c\"], \"revenue\"] lấy [120, 200].",
+    "challenge": "Nếu đổi nhãn b thành x, bạn cần đổi phần nào trong câu lệnh?"
+  },
+  "py-da-basic-04-02": {
+    "title": "iloc tra bằng vị trí bắt đầu từ 0",
+    "input": {
+      "columns": [
+        "nhãn",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "10",
+          "120"
+        ],
+        [
+          "20",
+          "80"
+        ],
+        [
+          "30",
+          "200"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "vị trí",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "0",
+          "120"
+        ],
+        [
+          "1",
+          "80"
+        ]
+      ]
+    },
+    "code": "df.iloc[:2, 0]",
+    "reason": "Dù nhãn là 10, 20, 30, vị trí vẫn là 0, 1, 2. :2 lấy hai dòng đầu và dừng trước vị trí 2.",
+    "challenge": "df.iloc[1, 0] lấy 20 hay 80? Vì sao?"
+  },
+  "py-da-basic-04-03": {
+    "title": "Hai điều kiện cùng đúng mới giữ dòng",
+    "input": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "120"
+        ],
+        [
+          "Store",
+          "80"
+        ],
+        [
+          "Online",
+          "200"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "200"
+        ]
+      ]
+    },
+    "code": "mask = (df[\"channel\"] == \"Online\") & (df[\"revenue\"] >= 150)",
+    "reason": "Dòng 120 đúng kênh nhưng chưa đủ ngưỡng. Dòng 200 thỏa cả hai. Dùng & giữa các Series và đặt ngoặc cho từng điều kiện.",
+    "challenge": "Giảm ngưỡng xuống 100 thì có bao nhiêu dòng được giữ?"
+  },
+  "py-da-basic-04-04": {
+    "title": "Sắp xếp trước, lấy top sau",
+    "input": {
+      "columns": [
+        "name",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "A",
+          "120"
+        ],
+        [
+          "B",
+          "80"
+        ],
+        [
+          "C",
+          "200"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "name",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "C",
+          "200"
+        ],
+        [
+          "A",
+          "120"
+        ]
+      ]
+    },
+    "code": "df.sort_values(\"revenue\", ascending=False).head(2)",
+    "reason": "False cho thứ tự giảm dần: 200, 120, 80. Sau đó head(2) lấy hai dòng lớn nhất.",
+    "challenge": "Nếu head(2) trước khi sắp xếp, bạn có còn lấy được C không?"
+  },
+  "py-da-basic-05-01": {
+    "title": "Phân biệt thiếu dữ liệu với số 0",
+    "input": {
+      "columns": [
+        "revenue",
+        "channel"
+      ],
+      "rows": [
+        [
+          "100",
+          "Online"
+        ],
+        [
+          "∅",
+          "∅"
+        ],
+        [
+          "0",
+          "Store"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "cột",
+        "số ô thiếu"
+      ],
+      "rows": [
+        [
+          "revenue",
+          "1"
+        ],
+        [
+          "channel",
+          "1"
+        ]
+      ]
+    },
+    "code": "df.isna().sum()",
+    "reason": "Số 0 là một giá trị đã biết, còn ô thiếu là chưa biết. revenue có 1 ô thiếu, không phải 2.",
+    "challenge": "Vì sao thay toàn bộ ô thiếu bằng 0 có thể làm sai ý nghĩa dữ liệu?"
+  },
+  "py-da-basic-05-02": {
+    "title": "Hai cách xử lý tạo hai kết quả khác nhau",
+    "input": {
+      "columns": [
+        "s"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "∅"
+        ],
+        [
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "dropna",
+        "fillna(median)"
+      ],
+      "rows": [
+        [
+          "10",
+          "10"
+        ],
+        [
+          "30",
+          "20"
+        ],
+        [
+          "—",
+          "30"
+        ]
+      ]
+    },
+    "code": "s.dropna()\ns.fillna(s.median())",
+    "reason": "Trung vị của 10 và 30 là 20. dropna còn 2 giá trị; fillna giữ 3 giá trị. Dấu — trong bảng so sánh chỉ chỗ không có dòng tương ứng.",
+    "challenge": "Trường hợp nào nên giữ dòng và đánh dấu đã điền thay vì xóa?"
+  },
+  "py-da-basic-05-03": {
+    "title": "Chọn khóa trước khi bỏ trùng",
+    "input": {
+      "columns": [
+        "id",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "001",
+          "120"
+        ],
+        [
+          "002",
+          "80"
+        ],
+        [
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "id",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "001",
+          "120"
+        ],
+        [
+          "002",
+          "80"
+        ]
+      ]
+    },
+    "code": "df.drop_duplicates(subset=[\"id\"])",
+    "reason": "duplicated đánh dấu [False, False, True]. Với mặc định keep=\"first\", giữ bản đầu của 002. Trong dữ liệu thật cần kiểm tra bản nào đúng.",
+    "challenge": "Nếu hai dòng 002 có revenue khác nhau, có nên xóa ngay không?"
+  },
+  "py-da-basic-05-04": {
+    "title": "Không chuyển được thì đánh dấu thiếu",
+    "input": {
+      "columns": [
+        "giá trị thô"
+      ],
+      "rows": [
+        [
+          "120"
+        ],
+        [
+          "80"
+        ],
+        [
+          "invalid"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "số sau chuyển"
+      ],
+      "rows": [
+        [
+          "120"
+        ],
+        [
+          "80"
+        ],
+        [
+          "∅"
+        ]
+      ]
+    },
+    "code": "pd.to_numeric(s, errors=\"coerce\")\nlabels.str.strip().str.lower()",
+    "reason": "invalid trở thành ô thiếu để kiểm tra. Nhãn \" Online \" thành \"online\", \"STORE\" thành \"store\". coerce không tự sửa số sai.",
+    "challenge": "Sau khi chuyển kiểu, dùng lệnh nào đếm số ô vừa bị chuyển thành thiếu?"
+  },
+  "py-da-basic-06-01": {
+    "title": "Nhân hai cột theo từng hàng",
+    "input": {
+      "columns": [
+        "price",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "10",
+          "2"
+        ],
+        [
+          "20",
+          "1"
+        ],
+        [
+          "15",
+          "2"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "price",
+        "quantity",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "10",
+          "2",
+          "20"
+        ],
+        [
+          "20",
+          "1",
+          "20"
+        ],
+        [
+          "15",
+          "2",
+          "30"
+        ]
+      ]
+    },
+    "code": "df[\"revenue\"] = df[\"price\"] * df[\"quantity\"]",
+    "reason": "Mỗi đơn lấy giá của chính nó nhân số lượng của chính nó. Ba doanh thu là 20, 20 và 30.",
+    "challenge": "Nếu hàng đầu quantity đổi thành 3, chỉ số doanh thu nào đổi?"
+  },
+  "py-da-basic-06-02": {
+    "title": "Tra bảng mã, đánh dấu mã chưa có",
+    "input": {
+      "columns": [
+        "mã"
+      ],
+      "rows": [
+        [
+          "ON"
+        ],
+        [
+          "ST"
+        ],
+        [
+          "XX"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "nhãn sau map và fillna"
+      ],
+      "rows": [
+        [
+          "Online"
+        ],
+        [
+          "Store"
+        ],
+        [
+          "Unknown"
+        ]
+      ]
+    },
+    "code": "s.map({\"ON\": \"Online\", \"ST\": \"Store\"}).fillna(\"Unknown\")",
+    "reason": "XX không có trong từ điển nên map tạo ô thiếu. fillna thay chỗ đó bằng Unknown. Trước khi điền, có 1 ô thiếu.",
+    "challenge": "Thêm \"XX\": \"Other\" vào bảng mã. Số ô thiếu còn lại là bao nhiêu?"
+  },
+  "py-da-basic-06-03": {
+    "title": "Gọi cùng một hàm cho từng giá trị",
+    "input": {
+      "columns": [
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "20"
+        ],
+        [
+          "30"
+        ],
+        [
+          "50"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "band"
+      ],
+      "rows": [
+        [
+          "low"
+        ],
+        [
+          "high"
+        ],
+        [
+          "high"
+        ]
+      ]
+    },
+    "code": "s.apply(band)",
+    "reason": "Hàm band kiểm tra >= 30 cho từng số. Đúng ngưỡng 30 đã được xếp high. Với phép tính đơn giản, cân nhắc phép toán vector trước apply.",
+    "challenge": "Nếu đổi >= thành >, phần tử nào đổi nhóm?"
+  },
+  "py-da-basic-06-04": {
+    "title": "Tách nhóm, cộng trong nhóm, ghép kết quả",
+    "input": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "20"
+        ],
+        [
+          "Store",
+          "20"
+        ],
+        [
+          "Online",
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "sum",
+        "size"
+      ],
+      "rows": [
+        [
+          "Online",
+          "50",
+          "2"
+        ],
+        [
+          "Store",
+          "20",
+          "1"
+        ]
+      ]
+    },
+    "code": "df.groupby(\"channel\")[\"revenue\"].sum()",
+    "reason": "Online gom hai dòng 20 và 30 nên tổng 50. size đếm dòng, không cộng doanh thu: Online có 2 dòng.",
+    "challenge": "Nếu hỏi số đơn theo kênh, chọn sum hay size?"
+  },
+  "py-da-basic-06-05": {
+    "title": "Tra khóa để gắn thêm thông tin",
+    "input": {
+      "columns": [
+        "bảng",
+        "channel",
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "orders",
+          "Online",
+          "20"
+        ],
+        [
+          "orders",
+          "Store",
+          "30"
+        ],
+        [
+          "orders",
+          "Other",
+          "10"
+        ],
+        [
+          "lookup",
+          "Online",
+          "North"
+        ],
+        [
+          "lookup",
+          "Store",
+          "South"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "revenue",
+        "region"
+      ],
+      "rows": [
+        [
+          "Online",
+          "20",
+          "North"
+        ],
+        [
+          "Store",
+          "30",
+          "South"
+        ],
+        [
+          "Other",
+          "10",
+          "Unmatched"
+        ]
+      ]
+    },
+    "code": "orders.merge(lookup, on=\"channel\", how=\"left\", validate=\"many_to_one\")",
+    "reason": "left giữ đủ 3 đơn. Other không có khóa khớp nên region thiếu, rồi được hiện là Unmatched. validate ngăn bảng tra có khóa trùng gây nhân dòng.",
+    "challenge": "Nếu lookup có hai dòng Online, vì sao tổng doanh thu sau ghép có thể tăng sai?"
+  },
+  "py-da-basic-06-06": {
+    "title": "Đưa nhóm thành hàng và cột",
+    "input": {
+      "columns": [
+        "region",
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "North",
+          "Online",
+          "20"
+        ],
+        [
+          "North",
+          "Online",
+          "30"
+        ],
+        [
+          "South",
+          "Store",
+          "20"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "region",
+        "Online",
+        "Store"
+      ],
+      "rows": [
+        [
+          "North",
+          "50",
+          "0"
+        ],
+        [
+          "South",
+          "0",
+          "20"
+        ]
+      ]
+    },
+    "code": "df.pivot_table(index=\"region\", columns=\"channel\", values=\"revenue\", aggfunc=\"sum\", fill_value=0)",
+    "reason": "North/Online cộng 20 + 30 = 50. Ô không có giao dịch được điền 0 theo quy ước của ví dụ.",
+    "challenge": "Vì sao cần chỉ rõ aggfunc=\"sum\" nếu muốn tổng doanh thu?"
+  },
+  "py-da-basic-07-01": {
+    "title": "Một số lớn có thể kéo trung bình lên",
+    "input": {
+      "columns": [
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "20"
+        ],
+        [
+          "30"
+        ],
+        [
+          "100"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "chỉ số",
+        "kết quả"
+      ],
+      "rows": [
+        [
+          "mean",
+          "40"
+        ],
+        [
+          "median",
+          "25"
+        ],
+        [
+          "min",
+          "10"
+        ],
+        [
+          "max",
+          "100"
+        ]
+      ]
+    },
+    "code": "s.mean()\ns.median()",
+    "reason": "Tổng 160 chia 4 bằng 40. Trung vị là (20 + 30) / 2 = 25. Hai chỉ số trả lời các góc nhìn khác nhau.",
+    "challenge": "Nếu 100 thành 1000, mean hay median đổi nhiều hơn?"
+  },
+  "py-da-basic-07-02": {
+    "title": "Tần suất khác với trung bình",
+    "input": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "10"
+        ],
+        [
+          "Online",
+          "30"
+        ],
+        [
+          "Store",
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "số dòng",
+        "mean"
+      ],
+      "rows": [
+        [
+          "Online",
+          "2",
+          "20"
+        ],
+        [
+          "Store",
+          "1",
+          "30"
+        ]
+      ]
+    },
+    "code": "df[\"channel\"].value_counts()\ndf.groupby(\"channel\")[\"revenue\"].mean()",
+    "reason": "Online xuất hiện nhiều hơn nhưng doanh thu trung bình mỗi dòng thấp hơn Store. Nhiều đơn không đồng nghĩa đơn trung bình lớn hơn.",
+    "challenge": "Kênh nào có tổng doanh thu cao hơn? Có giống thứ hạng trung bình không?"
+  },
+  "py-da-basic-07-03": {
+    "title": "Đo ảnh hưởng trước khi quyết định loại",
+    "input": {
+      "columns": [
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "12"
+        ],
+        [
+          "11"
+        ],
+        [
+          "200"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "phạm vi",
+        "mean"
+      ],
+      "rows": [
+        [
+          "Tất cả",
+          "58.25"
+        ],
+        [
+          "Bỏ 200 để so sánh",
+          "11"
+        ]
+      ]
+    },
+    "code": "s.mean()\ns[s < 200].mean()",
+    "reason": "Bỏ 200 giúp kiểm tra độ nhạy của trung bình, không chứng minh 200 là dữ liệu sai. Cần hỏi đó là đơn lớn thật hay lỗi nhập.",
+    "challenge": "Nếu 200 là giao dịch thật, nên giải thích nó trong báo cáo thế nào?"
+  },
+  "py-da-basic-07-04": {
+    "title": "Đổi kiểu ngày và xếp thời gian trước",
+    "input": {
+      "columns": [
+        "date",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "2026-01-02",
+          "120"
+        ],
+        [
+          "2026-01-01",
+          "100"
+        ],
+        [
+          "2026-01-03",
+          "90"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "date",
+        "revenue",
+        "% đổi",
+        "rolling 2"
+      ],
+      "rows": [
+        [
+          "2026-01-01",
+          "100",
+          "—",
+          "—"
+        ],
+        [
+          "2026-01-02",
+          "120",
+          "20",
+          "110"
+        ],
+        [
+          "2026-01-03",
+          "90",
+          "-25",
+          "105"
+        ]
+      ]
+    },
+    "code": "df.sort_values(\"date\")\ndf[\"revenue\"].pct_change(fill_method=None).mul(100)",
+    "reason": "Sau khi sắp xếp: 100 → 120 → 90. Tăng 20%, rồi giảm 25%. rolling(2) lần lượt tính (100+120)/2 và (120+90)/2.",
+    "challenge": "Vì sao phần trăm ngày đầu không có giá trị?"
+  },
+  "py-da-basic-08-01": {
+    "title": "Chiều cao cột biểu diễn giá trị",
+    "input": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "220"
+        ],
+        [
+          "Store",
+          "170"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "220"
+        ],
+        [
+          "Store",
+          "170"
+        ]
+      ]
+    },
+    "code": "ax.bar([\"Online\", \"Store\"], [220, 170])",
+    "reason": "Mỗi kênh là một nhóm riêng. Cột Online cao hơn vì 220 > 170; chênh lệch là 50 triệu đồng. Trục số bắt đầu từ 0.",
+    "challenge": "Đổi đơn vị từ triệu sang nghìn đồng thì cần đổi cả số hay chỉ đổi nhãn?"
+  },
+  "py-da-basic-08-02": {
+    "title": "Nối điểm theo đúng thứ tự thời gian",
+    "input": {
+      "columns": [
+        "date",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Jan 01",
+          "200"
+        ],
+        [
+          "Jan 02",
+          "190"
+        ],
+        [
+          "Jan 03",
+          "230"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "date",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Jan 01",
+          "200"
+        ],
+        [
+          "Jan 02",
+          "190"
+        ],
+        [
+          "Jan 03",
+          "230"
+        ]
+      ]
+    },
+    "code": "ax.plot(dates, revenue, marker=\"o\")",
+    "reason": "Đường đi xuống từ 200 đến 190 rồi lên 230. Nhìn hai đầu sẽ bỏ lỡ lần giảm ở giữa.",
+    "challenge": "Nếu đảo thứ tự ngày trước khi vẽ, câu chuyện của đường biểu diễn có còn đúng không?"
+  },
+  "py-da-basic-08-03": {
+    "title": "Histogram đếm số điểm trong mỗi khoảng",
+    "input": {
+      "columns": [
+        "giá trị"
+      ],
+      "rows": [
+        [
+          "10"
+        ],
+        [
+          "12"
+        ],
+        [
+          "15"
+        ],
+        [
+          "18"
+        ],
+        [
+          "20"
+        ],
+        [
+          "30"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "khoảng",
+        "số quan sát"
+      ],
+      "rows": [
+        [
+          "[10 đến 16.67)",
+          "3"
+        ],
+        [
+          "[16.67 đến 23.33)",
+          "2"
+        ],
+        [
+          "[23.33 đến 30]",
+          "1"
+        ]
+      ]
+    },
+    "code": "ax.hist(values, bins=3)\nax.scatter(quantity, revenue)",
+    "reason": "Histogram gom 6 giá trị vào 3 khoảng: 3, 2, 1 quan sát. Scatter dùng các cặp (1,10), (2,20), (3,18), (4,35); quan hệ trên hình không tự chứng minh nguyên nhân.",
+    "challenge": "Đổi số khoảng có làm tổng số quan sát thay đổi không?"
+  },
+  "py-da-basic-08-04": {
+    "title": "Tổng hợp đúng chỉ số trước khi vẽ",
+    "input": {
+      "columns": [
+        "channel",
+        "revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "120"
+        ],
+        [
+          "Online",
+          "100"
+        ],
+        [
+          "Store",
+          "170"
+        ]
+      ]
+    },
+    "output": {
+      "columns": [
+        "channel",
+        "total revenue"
+      ],
+      "rows": [
+        [
+          "Online",
+          "220"
+        ],
+        [
+          "Store",
+          "170"
+        ]
+      ]
+    },
+    "code": "summary = df.groupby(\"channel\", as_index=False)[\"revenue\"].sum()\nsns.barplot(data=summary, x=\"channel\", y=\"revenue\", errorbar=None)",
+    "reason": "Online phải là tổng 220. Nếu đưa dữ liệu gốc vào barplot mà dùng mặc định trung bình, Online sẽ là 110; đó là một chỉ số khác.",
+    "challenge": "Trong báo cáo tổng doanh thu, vì sao cột Online = 110 là sai yêu cầu?"
+  }
+}

@@ -1,0 +1,20 @@
+import { test, expect } from '@playwright/test'
+
+for (const width of [1440, 390]) test(`beginner lesson keeps one optional illustration at ${width}px`, async ({ page }) => {
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: null } }))
+  await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto('/theory/python?lesson=py-zero-02-01')
+  const visual = page.getByRole('region', { name: 'Minh họa Python từng bước' })
+  await expect(visual).toBeHidden()
+  await page.locator('#knowledge-demo > summary').click()
+  await expect(visual).toBeVisible()
+  await expect(visual.getByRole('listitem')).toHaveText(['age → 18', 'Đọc age + 1 → 19', 'Gán lại: age → 19'])
+  await expect(visual.getByRole('button')).toHaveCount(0)
+  await expect(visual.locator('details')).toHaveCount(0)
+  await page.getByRole('button', { name: /Bài tiếp theo/ }).click()
+  await expect(visual).toBeHidden()
+  await page.locator('#knowledge-demo > summary').click()
+  await expect(visual.getByRole('listitem').first()).toHaveText('count = 3 → int')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+})

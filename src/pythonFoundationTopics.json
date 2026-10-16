@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "py-zero-01-01",
+    "language": "python",
+    "title": "1.1. Python và chương trình đầu tiên",
+    "category": "Chương 1. Làm quen với Python",
+    "intro": "Bạn viết câu lệnh, Python làm theo.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Hãy nghĩ về một chương trình như một tờ hướng dẫn từng bước. Python là ngôn ngữ để viết những hướng dẫn đó cho máy tính. Ở bài đầu tiên, ta chỉ nhờ máy hiện một lời chào.\n\nDòng print(\"Xin chào Python!\") có thể đọc là: “hãy in dòng chữ này ra màn hình”. Chữ nằm trong dấu nháy là nội dung bạn muốn hiện. Bạn chưa cần nhớ thêm thư viện hay thuật ngữ nào khác."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "print là tên lệnh; cặp ngoặc chứa thứ cần hiển thị. Dấu nháy đánh dấu điểm bắt đầu và kết thúc của văn bản."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Python đọc câu lệnh print. Nội dung trong dấu nháy được đưa ra màn hình; dấu nháy không xuất hiện trong kết quả."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Xin chào Python!"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Viết Print thay vì print sẽ báo lỗi vì Python phân biệt chữ hoa và chữ thường."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi lời chào thành tên bạn, giữ nguyên dấu nháy và ngoặc. Kết quả sẽ thay đổi thế nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(\"Xin chào Python!\")",
+    "notes": [
+      "Để bắt đầu, chỉ cần đọc một dòng lệnh và xem dòng kết quả tương ứng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-01-02",
+    "language": "python",
+    "title": "1.2. In kết quả bằng print",
+    "category": "Chương 1. Làm quen với Python",
+    "intro": "In chữ và in phép tính khác nhau thế nào?",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "print là cách yêu cầu Python hiện kết quả. Bạn viết giá trị muốn xem bên trong cặp ngoặc tròn.\n\nNếu viết 2 + 3 không có dấu nháy, Python tính phép cộng và hiện 5. Nếu viết \"2 + 3\", Python hiểu đây là dòng chữ và giữ nguyên. Dấu phẩy trong print giúp hiện nhiều giá trị trên cùng dòng."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Nhìn dấu nháy trước khi đoán kết quả. Không có dấu nháy, dấu + là phép cộng. Có dấu nháy, cả cụm chỉ là văn bản."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Dòng đầu tính 2 + 3 rồi in cùng chữ “Kết quả:”. Dòng thứ hai chỉ in chữ “2 + 3”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Kết quả: 5\n2 + 3"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "print(\"2 + 3\") không tính ra 5. Muốn tính, hãy bỏ dấu nháy quanh phép tính."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thay hai số bằng 4 và 6 ở cả hai dòng. Dòng nào hiện 10?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(\"Kết quả:\", 2 + 3)\nprint(\"2 + 3\")",
+    "notes": [
+      "Dấu nháy giúp phân biệt văn bản với phép tính."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-01-03",
+    "language": "python",
+    "title": "1.3. Comment và thứ tự chạy",
+    "category": "Chương 1. Làm quen với Python",
+    "intro": "Ghi chú cho người đọc.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Máy chạy các câu lệnh từ trên xuống dưới. Muốn ghi một lời nhắc mà máy không chạy, bạn dùng dấu #. Phần sau # trên dòng đó là ghi chú, còn gọi là comment.\n\nGhi chú giúp bạn hoặc người khác hiểu ý định của đoạn code. Một dòng trống cũng không tạo kết quả; nó chỉ giúp chia đoạn dễ nhìn."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Hãy lần ngón tay từ dòng trên xuống dòng dưới. Chỉ câu lệnh được chạy mới tạo kết quả; ghi chú sau # dành cho người đọc."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Python bỏ qua ghi chú ở dòng đầu, hiện “Bắt đầu”, rồi hiện “Hoàn thành”. Ghi chú sau câu print cuối cũng không được in."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Bắt đầu\nHoàn thành"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Đặt # trước một câu lệnh sẽ biến phần còn lại của dòng thành ghi chú."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi chỗ hai dòng print. Thứ tự kết quả có đổi theo không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "# Lời chào đầu tiên\nprint(\"Bắt đầu\")\nprint(\"Hoàn thành\") # Kết thúc chương trình",
+    "notes": [
+      "Thứ tự câu lệnh quyết định thứ tự các dòng kết quả."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-01-04",
+    "language": "python",
+    "title": "1.4. Đọc lỗi và sửa cú pháp",
+    "category": "Chương 1. Làm quen với Python",
+    "intro": "Lỗi là lời nhắc để sửa.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Khi câu lệnh chưa đúng, Python dừng và đưa ra thông báo. Đừng vội nghĩ mình không biết lập trình: thông báo chỉ giúp tìm chỗ cần sửa.\n\nSyntaxError thường nghĩa là câu lệnh chưa viết đúng dạng, chẳng hạn thiếu ngoặc đóng. NameError thường nghĩa là Python chưa biết tên bạn vừa dùng. Tìm dòng bị báo, sửa một chỗ, rồi chạy lại."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Khi gặp SyntaxError, hãy tìm dòng được chỉ ra và kiểm tra cặp ngoặc, dấu nháy. Đôi khi dấu bị thiếu nằm ở dòng ngay trước đó. Sửa một lỗi rồi chạy lại."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Ví dụ đã có đủ dấu nháy và ngoặc nên chạy được. Tên print cần viết thường; Print là một tên khác mà ta chưa tạo."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Đã đóng đủ dấu nháy và ngoặc"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Dấu nháy cong “ ” trong văn bản không thay thế được dấu nháy thẳng trong code."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Bỏ dấu ngoặc cuối, chạy để đọc lỗi, rồi thêm lại. Chương trình có chạy được chưa?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(\"Đã đóng đủ dấu nháy và ngoặc\")",
+    "notes": [
+      "Hãy kiểm tra tên, dấu nháy và cặp ngoặc trước khi sửa nhiều dòng cùng lúc."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-02-01",
+    "language": "python",
+    "title": "2.1. Biến và phép gán",
+    "category": "Chương 2. Biến và kiểu dữ liệu",
+    "intro": "Đặt một cái tên cho giá trị.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Biến giúp bạn đặt tên cho một giá trị để dùng lại. Ví dụ age = 18 có thể đọc là: “từ giờ tên age đang chỉ đến số 18”.\n\nDấu = dùng để gán giá trị, tức là gắn tên với giá trị bên phải. Ở dòng age = age + 1, Python lấy tuổi hiện tại cộng 1 trước, rồi cập nhật age bằng kết quả mới."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Dấu = yêu cầu Python tính bên phải trước, sau đó gắn tên bên trái với kết quả. Vì vậy age = age + 1 dùng giá trị cũ để tạo giá trị mới."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Lần in đầu là 18. Sau khi cộng thêm 1 và gán lại, lần in thứ hai là 19."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "18\n19"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Dấu = dùng để gán, còn == dùng để hỏi hai giá trị có bằng nhau không."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi tuổi ban đầu thành 25. Hai dòng in ra sẽ là gì?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "age = 18\nprint(age)\nage = age + 1\nprint(age)",
+    "notes": [
+      "Biến không tự tăng; chỉ thay đổi khi chương trình có câu lệnh cập nhật nó."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-02-02",
+    "language": "python",
+    "title": "2.2. Số nguyên và số thực",
+    "category": "Chương 2. Biến và kiểu dữ liệu",
+    "intro": "Số đếm và số có phần thập phân.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Số nguyên là số không có phần thập phân, như 3 hoặc -2. Python gọi kiểu này là int. Số có phần thập phân, như 1.65, thường dùng kiểu float.\n\nKiểu dữ liệu là cách Python hiểu và xử lý một giá trị. Trong code mẫu, type(...).__name__ chỉ dùng để hiện tên kiểu; bạn chưa cần học sâu cách viết này."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "int là số nguyên, phù hợp để đếm người hoặc sản phẩm. float biểu diễn số có phần thập phân, như chiều cao. type giúp hỏi Python một giá trị thuộc kiểu nào."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "count giữ số nguyên 3, height giữ số 1.65. Khi cộng chúng, Python cho kết quả 4.65."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "int\nfloat\n4.65"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Trong code, viết 1.65 bằng dấu chấm. Dấu phẩy không phải dấu thập phân của Python."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi count thành 3.0. type(count) còn là int không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "count = 3\nheight = 1.65\nprint(type(count).__name__)\nprint(type(height).__name__)\nprint(count + height)",
+    "notes": [
+      "Trong code Python, phần thập phân dùng dấu chấm: 1.65, không viết 1,65."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-02-03",
+    "language": "python",
+    "title": "2.3. Văn bản và giá trị đúng/sai",
+    "category": "Chương 2. Biến và kiểu dữ liệu",
+    "intro": "Văn bản và giá trị đúng/sai.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Một tên người hay câu chào là văn bản. Trong Python, văn bản nằm trong dấu nháy và được gọi là chuỗi, tên kiểu là str.\n\nCó những thông tin chỉ cần hai lựa chọn: đúng hoặc sai, có hoặc không. Python dùng True và False, gọi là kiểu bool. True không có dấu nháy khác với \"True\" là một dòng chữ."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "str là kiểu văn bản; bool chỉ có hai giá trị True và False. Bool thường trả lời câu hỏi như “đã đăng ký chưa?”, còn str lưu nội dung như tên người học."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "name chứa chữ “An”. is_learning chứa True để mô tả trạng thái đang học. Cuối ví dụ, \"True\" có dấu nháy nên là văn bản."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "An str\nTrue bool\nstr"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "True không có dấu nháy khác với \"True\". Chữ true viết thường cũng không phải giá trị bool hợp lệ."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi is_learning thành False. Giá trị thay đổi nhưng kiểu dữ liệu có đổi không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "name = \"An\"\nis_learning = True\nprint(name, type(name).__name__)\nprint(is_learning, type(is_learning).__name__)\nprint(type(\"True\").__name__)",
+    "notes": [
+      "True và False phải viết hoa chữ đầu; đặt trong dấu nháy thì chúng trở thành chữ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-02-04",
+    "language": "python",
+    "title": "2.4. Ép kiểu dữ liệu",
+    "category": "Chương 2. Biến và kiểu dữ liệu",
+    "intro": "Chuyển chữ số thành số để tính.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Giá trị \"18\" là văn bản, dù trông giống một số. Muốn cộng tuổi, ta chuyển nó thành số nguyên bằng int(\"18\"). Việc chuyển từ kiểu này sang kiểu khác gọi là ép kiểu.\n\nfloat(\"3.5\") chuyển chữ “3.5” thành số thập phân. str(12) làm ngược lại: chuyển số 12 thành chữ để ghép vào thông điệp. Chỉ chuyển được khi nội dung phù hợp, nên int(\"abc\") sẽ báo lỗi."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Một số nhìn giống số nhưng có dấu nháy vẫn là văn bản. int chuyển chuỗi số nguyên thành số để tính; float dùng cho số thập phân; str chuyển giá trị thành chữ để ghép."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "age_text là chữ “18”. int biến nó thành số 18, nhờ đó cộng 2 được 20. Dòng cuối chuyển 12 thành chữ rồi nối với “ tuổi”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "20\n3.5\n12 tuổi"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "int(\"3.5\") gây lỗi vì đây không phải chuỗi số nguyên. Dùng float(\"3.5\") nếu cần giữ phần thập phân."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi age_text thành \"20\". Dự đoán kết quả age + 2 trước khi chạy.\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "age_text = \"18\"\nage = int(age_text)\nprint(age + 2)\nprint(float(\"3.5\"))\nprint(str(12) + \" tuổi\")",
+    "notes": [
+      "Trước khi tính, hãy tự hỏi: giá trị này đang là số hay chỉ là chữ số?"
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-03-01",
+    "language": "python",
+    "title": "3.1. Cộng, trừ, nhân và chia",
+    "category": "Chương 3. Toán tử",
+    "intro": "Các phép tính quen thuộc.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Bạn đã biết cộng, trừ, nhân và chia trong toán học. Trong Python, chúng lần lượt viết bằng +, -, * và /.\n\nNhân và chia được tính trước cộng và trừ. Dấu ngoặc giúp yêu cầu một nhóm phép tính được làm trước, giống khi tính trên giấy. Phép chia / thường trả về số có phần thập phân."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Dấu * là nhân, / là chia. Nhân và chia được tính trước cộng và trừ; ngoặc tròn giúp chỉ rõ phần muốn tính trước. Phép / cho kết quả kiểu float kể cả khi chia hết."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Python tính từng dòng riêng. 10 / 2 hiện 5.0; (10 + 3) * 2 cộng trong ngoặc trước nên được 26."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "13\n7\n30\n5.0\n26"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "10 + 3 * 2 ra 16, còn (10 + 3) * 2 ra 26. Đừng bỏ qua dấu ngoặc."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thêm print(10 + 3 * 2) rồi so sánh với dòng cuối.\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(10 + 3)\nprint(10 - 3)\nprint(10 * 3)\nprint(10 / 2)\nprint((10 + 3) * 2)",
+    "notes": [
+      "Không thể chia cho 0. Dấu ngoặc giúp phép tính rõ ràng hơn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-03-02",
+    "language": "python",
+    "title": "3.2. Chia nguyên, lấy dư và lũy thừa",
+    "category": "Chương 3. Toán tử",
+    "intro": "Chia thành nhóm và tìm phần dư.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Có 7 món, mỗi hộp chứa 2 món: bạn xếp được 3 hộp đầy và còn dư 1 món. Trong Python, 7 // 2 tìm số hộp đầy, còn 7 % 2 tìm phần dư.\n\nDấu ** là lũy thừa: 2 ** 3 nghĩa là 2 × 2 × 2. Với số âm, // làm tròn xuống; vì vậy -7 // 2 là -4. Khi mới học, hãy nắm ví dụ số dương trước."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "// lấy thương làm tròn xuống; % lấy phần dư. ** là lũy thừa: 2 ** 3 nghĩa là 2 × 2 × 2. Với số âm, làm tròn xuống đi về phía âm vô cùng nên -7 // 2 là -4."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Dòng đầu cho 3 và 1. Dòng tiếp theo cho 8. Cuối cùng, 24 chia 2 dư 0 nên 24 là số chẵn."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "3 1\n8\n-4\n0"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Không hiểu // là luôn bỏ phần thập phân về phía 0: điều đó sai với số âm."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Có 11 chiếc kẹo, mỗi túi 3 chiếc. Dùng // và % để tìm số túi đầy và số kẹo dư.\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(7 // 2, 7 % 2)\nprint(2 ** 3)\nprint(-7 // 2)\nprint(24 % 2)",
+    "notes": [
+      "Muốn kiểm tra số chẵn, xem phần dư khi chia 2 có bằng 0 không."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-03-03",
+    "language": "python",
+    "title": "3.3. So sánh giá trị",
+    "category": "Chương 3. Toán tử",
+    "intro": "Hỏi một câu có đáp án đúng hoặc sai.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "So sánh giúp máy trả lời câu hỏi, như “điểm có bằng 8 không?” hoặc “điểm có đạt ít nhất 5 không?”. Kết quả luôn là True hoặc False trong những ví dụ này.\n\n== hỏi có bằng nhau không; != hỏi có khác nhau không. > và < là lớn hơn/nhỏ hơn; >= và <= bao gồm cả trường hợp bằng. Phân biệt = để gán với == để so sánh."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "== hỏi bằng nhau; != hỏi khác nhau; > và < hỏi lớn hơn, nhỏ hơn. Thêm = cho phép nhận cả trường hợp bằng. Kết quả là bool, không phải lời nhận xét bằng chữ."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "score là 8, nên score == 8 đúng, score != 8 sai. Điểm 8 cũng đạt ít nhất 5 và nằm trong khoảng 0 đến 10."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "True\nFalse\nTrue\nTrue"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "score > 8 là False khi score bằng 8. Muốn tính cả 8, dùng >=."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi score thành 5 rồi thành 11. Dòng 0 <= score <= 10 thay đổi ra sao?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "score = 8\nprint(score == 8)\nprint(score != 8)\nprint(score >= 5)\nprint(0 <= score <= 10)",
+    "notes": [
+      "“Lớn hơn hoặc bằng” bao gồm ranh giới; “lớn hơn” thì không."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-03-04",
+    "language": "python",
+    "title": "3.4. Kết hợp điều kiện bằng logic",
+    "category": "Chương 3. Toán tử",
+    "intro": "Ghép hai câu hỏi.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Có lúc cần thỏa cả hai điều kiện: đủ tuổi và có vé. Từ and có thể đọc là “và”, nên chỉ đúng khi cả hai đều đúng.\n\nTừ or là “hoặc”, đúng nếu ít nhất một điều kiện đúng. not là “không”, đảo đúng thành sai và ngược lại. Bài này chỉ dùng các điều kiện cho ra True/False."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "and cần cả hai điều kiện đúng. or chỉ cần ít nhất một điều kiện đúng. not đảo kết quả đúng thành sai và ngược lại. Hãy tính từng điều kiện trước khi ghép."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Tuổi 20 thỏa điều kiện đủ 18 và has_ticket là True, nên câu hỏi ghép bằng and đúng. not has_ticket hỏi “không có vé” nên sai."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "True\nTrue\nFalse"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "or trong Python vẫn đúng khi cả hai vế đều đúng; nó không có nghĩa là chỉ được chọn một."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi has_ticket thành False. Dự đoán lần lượt ba kết quả trước khi chạy.\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "age = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)\nprint(age < 18 or has_ticket)\nprint(not has_ticket)",
+    "notes": [
+      "Viết từng điều kiện đơn giản trước, rồi mới ghép chúng lại."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-04-01",
+    "language": "python",
+    "title": "4.1. Vị trí ký tự trong chuỗi",
+    "category": "Chương 4. Xử lý chuỗi",
+    "intro": "Mỗi ký tự có một vị trí.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Chuỗi là một dãy ký tự, giống các ô chữ xếp cạnh nhau. Python đánh số vị trí từ 0, nên ký tự đầu dùng [0], ký tự thứ hai dùng [1]. Số vị trí này gọi là index.\n\n[-1] là cách chọn ký tự cuối, còn len(...) cho biết có bao nhiêu ký tự. Chọn một vị trí không tồn tại sẽ báo lỗi."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Chỉ số bắt đầu từ 0 nên ký tự thứ nhất ở vị trí 0. Chỉ số âm đếm từ cuối: -1 là ký tự cuối. len(text) đếm số ký tự, không phải vị trí cuối."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Trong “Python”, vị trí 0 là P và vị trí cuối là n. Toàn chuỗi có 6 ký tự."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "P\nn\n6"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Chuỗi có 6 ký tự nhưng text[6] gây IndexError. Vị trí cuối là 5."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thử text[1] và text[-2]. Bạn sẽ lấy được ký tự nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "text = \"Python\"\nprint(text[0])\nprint(text[-1])\nprint(len(text))",
+    "notes": [
+      "Vị trí bắt đầu từ 0, nhưng số lượng ký tự vẫn đếm bình thường từ 1."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-04-02",
+    "language": "python",
+    "title": "4.2. Lấy một phần chuỗi",
+    "category": "Chương 4. Xử lý chuỗi",
+    "intro": "Lấy một đoạn trong chuỗi.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Không cần lấy từng chữ một, bạn có thể chọn cả một đoạn bằng [start:stop]. Cách chọn đoạn này gọi là slicing.\n\n[start:stop] lấy từ vị trí start và dừng trước vị trí stop. Bỏ số đầu nghĩa là lấy từ đầu chuỗi; bỏ số cuối nghĩa là lấy tới cuối. [::2] lấy cách một chữ, còn [::-1] đi ngược từ cuối về đầu."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Cú pháp [start:stop:step] lấy từ start và dừng trước stop. Bỏ start thì bắt đầu từ đầu; bỏ stop thì đi đến cuối. Bước -1 đi ngược nên [::-1] đảo chuỗi."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "text[:3] lấy vị trí 0, 1, 2 thành “Pyt”. text[3:] lấy phần còn lại là “hon”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Pyt\nhon\nPto\nnohtyP"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "text[:3] không lấy ký tự vị trí 3. Mốc dừng luôn bị loại ra."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Dự đoán text[1:4], rồi chạy để kiểm tra có đúng là yth không.\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "text = \"Python\"\nprint(text[:3])\nprint(text[3:])\nprint(text[::2])\nprint(text[::-1])",
+    "notes": [
+      "Vị trí dừng không nằm trong kết quả. Nhìn các ô chữ trước khi chọn đoạn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-04-03",
+    "language": "python",
+    "title": "4.3. Chuẩn hóa chuỗi",
+    "category": "Chương 4. Xử lý chuỗi",
+    "intro": "Làm cho cách viết nhất quán.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Dữ liệu nhập có thể thừa dấu cách hoặc lẫn chữ hoa và thường. strip() bỏ dấu cách ở hai đầu; lower() đổi về chữ thường; upper() đổi về chữ hoa.\n\nreplace() thay một đoạn chữ bằng đoạn khác. Những thao tác này tạo chuỗi mới. Muốn giữ kết quả để dùng tiếp, bạn cần lưu nó vào một biến như clean."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Mỗi thao tác tạo một chuỗi mới. strip bỏ khoảng trắng ở hai đầu; lower đổi sang chữ thường; replace thay một đoạn chữ. Bạn lưu chuỗi mới vào clean còn raw vẫn giữ nguyên."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "raw có khoảng trắng và chữ hoa. strip().lower() tạo email gọn và chữ thường. Sau đó replace thay “example” thành “datalab”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "an@example.com\nan@datalab.com\nFalse"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "strip không xóa mọi khoảng trắng ở giữa chuỗi. Các phương thức này cũng không sửa trực tiếp chuỗi raw."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "In thêm raw sau khi tạo clean. Bạn có còn thấy chữ hoa và khoảng trắng ban đầu không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "raw = \"  AN@EXAMPLE.COM  \"\nclean = raw.strip().lower()\nprint(clean)\nprint(clean.replace(\"example\", \"datalab\"))\nprint(raw == clean)",
+    "notes": [
+      "Chuỗi gốc không tự đổi. raw và clean có thể chứa hai cách viết khác nhau."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-04-04",
+    "language": "python",
+    "title": "4.4. Tách, nối và định dạng",
+    "category": "Chương 4. Xử lý chuỗi",
+    "intro": "Tách chữ, nối chữ và chèn tên.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "split() tách một dòng chữ thành danh sách các phần. join() làm ngược lại: nối các phần bằng một dấu phân cách bạn chọn.\n\nMuốn chèn tên vào câu chào, dùng f\"Xin chào {name}!\": Python thay {name} bằng giá trị của biến. Cách viết này gọi là f-string. Từ in hỏi một đoạn chữ có nằm trong chuỗi không."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "split không truyền đối số sẽ tách theo khoảng trắng. join dùng chuỗi đứng trước dấu chấm làm phần ngăn cách. f trước dấu nháy cho phép chèn giá trị trong { } vào câu."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "split tách bốn từ. \"-\".join ghép chúng bằng dấu gạch ngang. Câu chào chèn tên An vào vị trí {name}."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['hoc', 'python', 'co', 'ban']\nhoc-python-co-ban\nXin chào An!\nTrue"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "join nhận danh sách các chuỗi. Nếu các phần tử là số, cần chuyển từng số thành str trước."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi \"-\" thành \" / \". Kết quả nối các từ sẽ trông như thế nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "parts = \"hoc python co ban\".split()\nprint(parts)\nprint(\"-\".join(parts))\nname = \"An\"\nprint(f\"Xin chào {name}!\")\nprint(\"python\" in \"hoc python\")",
+    "notes": [
+      "split tách thành nhiều phần, join nối lại thành một chuỗi."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-05-01",
+    "language": "python",
+    "title": "5.1. Một điều kiện với if",
+    "category": "Chương 5. Câu lệnh điều kiện",
+    "intro": "Chỉ làm khi điều kiện đúng.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "if có thể đọc là “nếu”. Ví dụ: nếu tuổi từ 18 trở lên thì hiện “Đủ tuổi”. Nếu chưa đủ, máy bỏ qua dòng đó.\n\nDấu hai chấm mở đầu phần việc của if. Những dòng thuộc phần việc này được viết lùi vào, thường 4 dấu cách; đó là thụt lề. Dòng không lùi vào đã ra ngoài if."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Dòng if đặt một câu hỏi. Nếu kết quả True, Python chạy các dòng thụt vào bên dưới. Dòng print cuối không thụt vào nên luôn chạy, dù điều kiện đúng hay sai."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "age là 20, điều kiện đúng nên hiện “Đủ tuổi”. “Kiểm tra xong” nằm ngoài if nên luôn hiện, kể cả khi đổi age thành 16."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Đủ tuổi\nKiểm tra xong"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Sau điều kiện cần dấu :. Các dòng trong nhánh phải thụt vào cùng mức, thường là 4 dấu cách."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi age thành 16. Dòng nào biến mất, dòng nào vẫn được in?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "age = 20\nif age >= 18:\n    print(\"Đủ tuổi\")\nprint(\"Kiểm tra xong\")",
+    "notes": [
+      "Thụt lề cho biết câu lệnh nào thuộc điều kiện, không chỉ để code đẹp hơn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-05-02",
+    "language": "python",
+    "title": "5.2. Hai nhánh với if và else",
+    "category": "Chương 5. Câu lệnh điều kiện",
+    "intro": "Chọn một trong hai cách làm.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "if và else giống một ngã rẽ hai đường. if là việc làm khi điều kiện đúng; else là việc làm khi điều kiện sai. Chỉ một đường được chọn.\n\nelse không cần viết thêm điều kiện. Nó đứng thẳng hàng với if, còn phần việc dưới mỗi nhánh đều thụt lề."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "if và else chọn một trong hai nhánh. Nếu phép chia 2 có dư bằng 0 thì số chẵn; nếu không, nhánh else chạy. Chương trình không chạy cả hai nhánh trong cùng lần kiểm tra."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Số 7 chia 2 dư 1 nên điều kiện số chẵn sai. Máy đi sang else và hiện “Số lẻ”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Số lẻ"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "else không viết thêm điều kiện và phải thẳng hàng với if."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thử number bằng 8 rồi bằng 0. Cả hai có được xem là số chẵn không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "number = 7\nif number % 2 == 0:\n    print(\"Số chẵn\")\nelse:\n    print(\"Số lẻ\")",
+    "notes": [
+      "Cặp if/else chọn một nhánh, không chạy cả hai nhánh cùng lúc."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-05-03",
+    "language": "python",
+    "title": "5.3. Nhiều nhánh với elif",
+    "category": "Chương 5. Câu lệnh điều kiện",
+    "intro": "Chọn giữa nhiều trường hợp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "elif có thể đọc là “nếu không đúng ở trên, hãy thử điều kiện này”. Máy kiểm tra lần lượt từ trên xuống và dừng ở nhánh đúng đầu tiên.\n\nĐiểm từ 8 trở lên cũng đạt từ 5 trở lên. Vì vậy cần kiểm tra mức 8 trước mức 5; nếu làm ngược, điểm cao bị chọn vào nhánh thấp hơn."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Python kiểm tra từ trên xuống. Nhánh đầu tiên có điều kiện đúng sẽ chạy; các nhánh còn lại bị bỏ qua. Vì vậy hãy đặt ngưỡng cao trước ngưỡng thấp trong ví dụ xếp loại này."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Điểm 8 đạt điều kiện đầu nên hiện “Tốt”. Máy không kiểm tra tiếp nhánh “Đạt”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Tốt"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Nếu kiểm tra >= 5 trước >= 8, điểm 8 sẽ vào nhánh Đạt và không tới nhánh Tốt."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Chạy lần lượt với 8, 5 và 4. Mỗi lần chỉ có một mức xếp loại nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "score = 8\nif score >= 8:\n    print(\"Tốt\")\nelif score >= 5:\n    print(\"Đạt\")\nelse:\n    print(\"Cần luyện thêm\")",
+    "notes": [
+      "Với các điều kiện chồng lên nhau, thứ tự kiểm tra rất quan trọng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-05-04",
+    "language": "python",
+    "title": "5.4. Giá trị biên và if độc lập",
+    "category": "Chương 5. Câu lệnh điều kiện",
+    "intro": "Một nhánh hay nhiều việc?",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Một chuỗi if/elif chọn một nhánh. Hai if riêng biệt lại là hai câu hỏi riêng, nên cả hai có thể đúng và đều chạy.\n\nGiá trị biên là số ngay tại ranh giới như 5 hoặc 8. Đọc >= và > thật kỹ. Trước khi xếp loại điểm, cần xem điểm có nằm trong khoảng hợp lệ 0 đến 10 không."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Hai câu if độc lập đều được kiểm tra khi đi vào nhánh else. Điểm 8 đáp ứng cả hai nên in hai dòng. Đây khác với chuỗi if/elif chỉ chọn một nhánh."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Điểm 8 hợp lệ, vừa >= 5 vừa >= 8 nên hai if bên trong đều chạy: “Đạt”, rồi “Tốt”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Đạt\nTốt"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Đừng thay if thứ hai bằng elif nếu bạn muốn hiện tất cả điều kiện đạt được."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thử -1, 0, 5, 8 và 11. Những giá trị nào bị chặn vì không hợp lệ?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "score = 8\nif not 0 <= score <= 10:\n    print(\"Điểm không hợp lệ\")\nelse:\n    if score >= 5:\n        print(\"Đạt\")\n    if score >= 8:\n        print(\"Tốt\")",
+    "notes": [
+      "Đọc từng câu if độc lập; đừng mặc định rằng gặp nhánh đúng là mọi if sau đều bị bỏ qua."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-06-01",
+    "language": "python",
+    "title": "6.1. Duyệt danh sách bằng for",
+    "category": "Chương 6. Vòng lặp",
+    "intro": "Làm cùng một việc với từng phần tử.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "for giúp làm một việc nhiều lần, mỗi lần với một phần tử trong danh sách. Bạn có thể đọc for name in names là “với mỗi tên trong danh sách tên”.\n\nỞ mỗi lượt, biến name nhận một tên khác. Những câu lệnh thụt lề dưới for được làm lại. Một lượt như vậy thường gọi là một lần lặp."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "for lấy lần lượt từng phần tử trong danh sách và gắn vào tên name. Phần thân vòng lặp chạy một lần cho mỗi người; bạn không cần viết ba câu print riêng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Lượt đầu name là An, lượt hai là Binh, lượt ba là Chi. Mỗi lượt in một câu chào."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Xin chào An\nXin chào Binh\nXin chào Chi"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "name là tên biến do bạn chọn, không phải từ khóa bắt buộc. Nó nhận một người mỗi lượt, không nhận cả danh sách."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thêm \"Dung\" vào cuối names. Có cần viết thêm câu print không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "names = [\"An\", \"Binh\", \"Chi\"]\nfor name in names:\n    print(f\"Xin chào {name}\")",
+    "notes": [
+      "Không cần chép ba dòng chào; vòng lặp dùng chung một câu lệnh cho ba tên."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-06-02",
+    "language": "python",
+    "title": "6.2. Dãy số với range",
+    "category": "Chương 6. Vòng lặp",
+    "intro": "Tạo một dãy số để lặp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "range giúp tạo các số theo thứ tự. range(4) cho 0, 1, 2, 3; số 4 là điểm dừng nên không được lấy.\n\nrange(start, stop, step) cho biết số đầu, điểm dừng và bước nhảy. Bước 2 tăng hai đơn vị mỗi lượt; bước -1 đi ngược một đơn vị. list(range(...)) trong ví dụ chỉ giúp hiện rõ các số."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "range(stop) bắt đầu từ 0. range(start, stop, step) cho phép chọn điểm đầu và bước nhảy. list được dùng trong ví dụ để nhìn thấy toàn bộ dãy số."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "range(1, 6) đi từ 1 đến 5. range(2, 11, 2) cho số chẵn từ 2 đến 10. range(3, 0, -1) đếm 3, 2, 1."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[0, 1, 2, 3]\n[1, 2, 3, 4, 5]\n[2, 4, 6, 8, 10]\n[3, 2, 1]"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Điểm stop không thuộc kết quả. Bước nhảy phải khác 0 và phải đi đúng hướng về điểm dừng."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Muốn tạo các số 1 đến 5, vì sao phải viết range(1, 6)?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "print(list(range(4)))\nprint(list(range(1, 6)))\nprint(list(range(2, 11, 2)))\nprint(list(range(3, 0, -1)))",
+    "notes": [
+      "Luôn nhớ điểm dừng không được lấy, kể cả khi đếm ngược."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-06-03",
+    "language": "python",
+    "title": "6.3. Lặp có điều kiện với while",
+    "category": "Chương 6. Vòng lặp",
+    "intro": "Lặp trong khi điều kiện còn đúng.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "while có thể đọc là “trong khi”. Chương trình kiểm tra điều kiện trước mỗi lượt: còn đúng thì làm tiếp, sai thì ra khỏi vòng lặp.\n\nTrong ví dụ, count giảm một đơn vị sau mỗi lượt. Nhờ đó nó đến 0 và dừng. Nếu quên cập nhật, điều kiện có thể luôn đúng và chương trình không kết thúc."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "while kiểm tra điều kiện trước mỗi lượt. Trong ví dụ, count -= 1 tương đương count = count - 1, giúp tiến gần điểm dừng. Khi điều kiện sai ngay từ đầu, thân vòng lặp không chạy."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Lần lượt in 3, 2, 1. Khi count là 0, máy không vào vòng lặp nữa và in “Kết thúc”."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "3\n2\n1\nKết thúc"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Nếu quên giảm count, điều kiện có thể luôn đúng và vòng lặp chạy mãi."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi count ban đầu thành 0. Có số nào được in trước chữ Kết thúc không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Kết thúc\")",
+    "notes": [
+      "Trước khi dùng while, hãy chỉ ra điều gì sẽ làm điều kiện trở thành sai."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-06-04",
+    "language": "python",
+    "title": "6.4. Dừng và bỏ lượt bằng break, continue",
+    "category": "Chương 6. Vòng lặp",
+    "intro": "Bỏ một lượt hoặc dừng hẳn.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "continue bỏ phần còn lại của lượt đang chạy rồi sang lượt sau. break dừng hẳn vòng lặp hiện tại. Hai lệnh này không có cùng ý nghĩa.\n\nVí dụ đang đi qua các số: gặp 3 thì bỏ lượt, gặp 5 thì dừng. Khi dùng while, hãy cẩn thận để continue không bỏ mất dòng cập nhật biến."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "continue nhảy ngay sang lượt tiếp theo, bỏ phần còn lại của lượt hiện tại. break thoát khỏi vòng lặp hoàn toàn. Hãy đánh dấu số nào chạm mỗi câu lệnh để theo dõi."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "In 1 và 2; gặp 3 thì không in. In 4; gặp 5 thì dừng, nên cũng không tới 6."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "1\n2\n4"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Không phải mọi số trong range đều được in: continue và break có thể bỏ qua câu print."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi điều kiện break thành n == 6. Kết quả có thêm số nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "for n in range(1, 7):\n    if n == 3:\n        continue\n    if n == 5:\n        break\n    print(n)",
+    "notes": [
+      "continue là bỏ lượt này; break là hết vòng lặp."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-06-05",
+    "language": "python",
+    "title": "6.5. Tích lũy kết quả",
+    "category": "Chương 6. Vòng lặp",
+    "intro": "Cộng dồn qua nhiều lượt.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Để cộng nhiều số, tạo total = 0 trước vòng lặp. Sau mỗi lượt, cộng số đang xét vào total; kết quả cũ được giữ lại cho lượt tiếp theo.\n\nCách giữ kết quả tăng dần như vậy gọi là tích lũy. Nếu đặt total = 0 bên trong vòng lặp, bạn sẽ xóa tổng cũ ở mỗi lượt."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Biến total giữ phần kết quả đã tích lũy. Mỗi lượt, total += number cộng số hiện tại vào tổng cũ. Đặt total = 0 trước vòng lặp để tổng không bị xóa sau mỗi lượt."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Ban đầu total là 0. Cộng 2 thành 2, cộng 4 thành 6, cộng 6 thành 12. Sau vòng lặp mới in kết quả."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "12"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Nếu đặt total = 0 bên trong vòng lặp, tổng bị khởi tạo lại và chỉ còn số cuối."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thêm số 8 vào numbers. Tổng cuối tăng bao nhiêu?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "numbers = [2, 4, 6]\ntotal = 0\nfor number in numbers:\n    total += number\nprint(total)",
+    "notes": [
+      "Tạo tổng trước vòng lặp và chỉ cập nhật nó ở bên trong."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-07-01",
+    "language": "python",
+    "title": "7.1. List: danh sách có thứ tự",
+    "category": "Chương 7. Cấu trúc dữ liệu",
+    "intro": "Một danh sách có thể thêm và bớt.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "List là danh sách các giá trị có thứ tự, viết trong dấu []. Bạn có thể lấy phần tử theo vị trí, thêm cuối bằng append và lấy/xóa cuối bằng pop.\n\nDanh sách cho phép trùng lặp nên “Python” có thể xuất hiện hai lần. append thay đổi danh sách ngay; không cần gán kết quả của nó về items."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "list giữ thứ tự, cho phép trùng và có thể thay đổi. append thêm một phần tử. pop không truyền vị trí sẽ vừa trả về phần tử cuối, vừa xóa phần tử ấy khỏi danh sách."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Ban đầu có Python và SQL. append thêm Python. pop lấy Python cuối cùng ra nên danh sách trở lại hai phần tử."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['Python', 'SQL', 'Python']\nPython\nPython\n['Python', 'SQL']"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "pop làm thay đổi danh sách. items[0] chỉ đọc phần tử và không xóa nó."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi phần tử được append thành \"Excel\". Hai lần in danh sách khác nhau ở đâu?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "items = [\"Python\", \"SQL\"]\nitems.append(\"Python\")\nprint(items)\nprint(items[0])\nprint(items.pop())\nprint(items)",
+    "notes": [
+      "items[0] là phần tử đầu. pop trả giá trị vừa lấy ra và đồng thời xóa nó khỏi danh sách."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-07-02",
+    "language": "python",
+    "title": "7.2. Tuple: nhóm giá trị cố định",
+    "category": "Chương 7. Cấu trúc dữ liệu",
+    "intro": "Một nhóm giá trị giữ nguyên.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Tuple giống một nhóm giá trị có thứ tự, thường viết trong dấu (). Khác list, bạn không thể thay phần tử của tuple bằng cách gán qua vị trí.\n\nVới x, y = point, Python chia hai giá trị trong point cho hai tên x và y. Việc tách này gọi là unpacking. Tuple chỉ có một phần tử cần dấu phẩy: (5,)."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "tuple gom nhiều giá trị theo thứ tự và không cho thay từng phần tử sau khi tạo. Cú pháp x, y = point tách hai phần tử thành hai tên để dùng riêng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "point chứa 3 và 4 nên x nhận 3, y nhận 4. (5,) là tuple; (5) chỉ là số 5 đặt trong ngoặc."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "3 4\ntuple\nint"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Tuple một phần tử cần dấu phẩy: (5,). Chỉ viết (5) vẫn là số nguyên 5."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi point thành (10, 20). x và y lần lượt nhận giá trị nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "point = (3, 4)\nx, y = point\nprint(x, y)\nprint(type((5,)).__name__)\nprint(type((5)).__name__)",
+    "notes": [
+      "Số tên ở bên trái cần khớp số giá trị cần tách trong ví dụ này."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-07-03",
+    "language": "python",
+    "title": "7.3. Dictionary: tra cứu theo khóa",
+    "category": "Chương 7. Cấu trúc dữ liệu",
+    "intro": "Tra cứu bằng tên thay vì vị trí.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Dictionary, thường gọi ngắn là dict, lưu các cặp “khóa: giá trị”. Khóa giống nhãn của một mục: dùng \"name\" để tìm tên, \"age\" để tìm tuổi.\n\nstudent[\"name\"] tìm trực tiếp mục name. Nếu một mục có thể chưa tồn tại, dùng get và đưa giá trị thay thế. items() cho bạn duyệt từng cặp khóa/giá trị."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "dict lưu các cặp khóa và giá trị. Khóa giống tên trường trên hồ sơ; dùng student[\"name\"] để tra đúng trường. items cho phép đọc lần lượt cả khóa và giá trị."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Tuổi được cập nhật từ 18 thành 19. Mục city chưa có nên get trả “Chưa có”. Vòng lặp in từng cặp name/An và age/19."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "An\nChưa có\nname An\nage 19"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "student[\"city\"] gây KeyError nếu thiếu khóa. get(\"city\", \"Chưa có\") cho một giá trị thay thế."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thêm student[\"city\"] = \"Hà Nội\" trước dòng get. Kết quả tra cứu đổi thế nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "student = {\"name\": \"An\", \"age\": 18}\nstudent[\"age\"] = 19\nprint(student[\"name\"])\nprint(student.get(\"city\", \"Chưa có\"))\nfor key, value in student.items():\n    print(key, value)",
+    "notes": [
+      "Khóa là tên để tra cứu, không phải số thứ tự của mục trong bảng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-07-04",
+    "language": "python",
+    "title": "7.4. Set: loại trùng và kiểm tra thành viên",
+    "category": "Chương 7. Cấu trúc dữ liệu",
+    "intro": "Giữ lại các giá trị khác nhau.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Set là tập hợp chỉ giữ mỗi giá trị một lần. Khi đưa [1, 2, 2, 3] vào set, hai số 2 được gộp thành một giá trị 2.\n\nDấu & tìm những giá trị có trong cả hai tập; dấu | lấy những giá trị xuất hiện ở ít nhất một tập. sorted trong ví dụ chỉ sắp kết quả để dễ nhìn. Set không có vị trí đầu/cuối để lấy bằng [0]."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "set phù hợp khi cần loại trùng hoặc hỏi một giá trị có xuất hiện không. & lấy phần chung; | gom phần tử của hai tập. sorted được dùng để hiện kết quả theo thứ tự rõ ràng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Tập values còn 1, 2, 3. Hai tập {1, 2} và {2, 3} có chung 2; hợp lại được 1, 2, 3."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[1, 2, 3]\nTrue\n[2]\n[1, 2, 3]"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Không truy cập set bằng vị trí như values[0]. Set không cung cấp thứ tự vị trí như list."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Thêm nhiều số 2 vào đầu vào. Tập giá trị duy nhất có thay đổi không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "values = set([1, 2, 2, 3])\nprint(sorted(values))\nprint(2 in values)\nprint(sorted({1, 2} & {2, 3}))\nprint(sorted({1, 2} | {2, 3}))",
+    "notes": [
+      "Muốn một tập rỗng, viết set(); {} là dict rỗng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-08-01",
+    "language": "python",
+    "title": "8.1. Định nghĩa và gọi hàm",
+    "category": "Chương 8. Hàm trong Python",
+    "intro": "Gói một việc để dùng lại.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Hàm là một phần chương trình có tên, dùng để làm một việc. def tạo phần việc đó; viết say_hello() mới yêu cầu nó chạy.\n\nBạn có thể gọi cùng hàm nhiều lần thay vì chép code. Các dòng thuộc hàm được viết thụt lề dưới def, giống cách đánh dấu một nhóm việc."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "def tạo một hàm, tức một nhóm lệnh có tên. Viết phần thân chưa làm nó chạy ngay. Mỗi lần gọi tên hàm kèm (), Python mới chạy nhóm lệnh đó."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "def chuẩn bị cách chào. Hai dòng say_hello() gọi cách chào hai lần nên hiện hai lời chào."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Xin chào!\nXin chào!"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Chỉ viết say_hello mà thiếu () sẽ không gọi hàm để in lời chào."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Bỏ một dòng gọi say_hello(). Có còn hai lời chào không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "def say_hello():\n    print(\"Xin chào!\")\n\nsay_hello()\nsay_hello()",
+    "notes": [
+      "Định nghĩa hàm và gọi hàm là hai việc khác nhau."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-08-02",
+    "language": "python",
+    "title": "8.2. Truyền dữ liệu vào hàm",
+    "category": "Chương 8. Hàm trong Python",
+    "intro": "Đưa dữ liệu vào một hàm.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Một hàm có thể nhận dữ liệu để làm cùng một việc với nhiều giá trị khác nhau. Trong def greet(name), name là chỗ nhận tên; khi gọi greet(\"An\"), ta đưa chữ “An” vào chỗ đó.\n\nChỗ nhận trong định nghĩa gọi là parameter, còn giá trị đưa vào khi gọi là argument. Bạn có thể nhớ trước là “chỗ nhận” và “giá trị đưa vào”. greeting có sẵn giá trị mặc định nếu người gọi không truyền thêm."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Tham số là tên ô nhận dữ liệu khi định nghĩa hàm. Đối số là giá trị bạn đưa vào khi gọi. Giá trị mặc định được dùng khi bạn bỏ qua đối số tương ứng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Lần đầu đưa An vào name và dùng lời chào mặc định. Lần sau ghi rõ name=Binh và greeting=Chào nên đổi cả hai giá trị."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Xin chào An\nChào Binh"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Tên truyền bằng từ khóa phải khớp tên tham số. Viết names=\"An\" thay cho name sẽ gây lỗi."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Gọi greet(\"Chi\", \"Chào buổi sáng\"). Bạn dự đoán cả câu được in ra thế nào?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "def greet(name, greeting=\"Xin chào\"):\n    print(greeting, name)\n\ngreet(\"An\")\ngreet(name=\"Binh\", greeting=\"Chào\")",
+    "notes": [
+      "Truyền theo tên giúp nhìn rõ giá trị nào được đưa vào chỗ nhận nào."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-08-03",
+    "language": "python",
+    "title": "8.3. Trả kết quả bằng return",
+    "category": "Chương 8. Hàm trong Python",
+    "intro": "Lấy kết quả từ hàm để dùng tiếp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "return đưa kết quả từ hàm về nơi gọi. Bạn có thể giữ kết quả trong biến rồi dùng cho phép tính tiếp theo.\n\nprint chỉ hiện thông tin cho bạn xem; nó không thay cho return. Nếu hàm không trả gì rõ ràng, kết quả nhận lại là None, nghĩa là không có giá trị được trả trong cách dùng này."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "return gửi một giá trị về nơi gọi hàm và kết thúc lần gọi đó. Nhờ lưu vào result, bạn có thể dùng kết quả cho phép tính khác. print chỉ hiển thị; nó không thay cho return."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "area tính 3 × 4 và trả 12. result giữ số 12; sau đó result + 10 cho 22."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "12\n22"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Nếu thay return bằng print, hàm sẽ trả None và result + 10 gây lỗi."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi lời gọi thành area(5, 2). Hai dòng print cuối sẽ là bao nhiêu?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "def area(width, height):\n    return width * height\n\nresult = area(3, 4)\nprint(result)\nprint(result + 10)",
+    "notes": [
+      "Muốn chương trình dùng tiếp kết quả, cần return; muốn bạn nhìn thấy nó, dùng print."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-zero-08-04",
+    "language": "python",
+    "title": "8.4. Biến bên trong và bên ngoài hàm",
+    "category": "Chương 8. Hàm trong Python",
+    "intro": "Biến ở trong và ở ngoài hàm.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một ví dụ gần gũi",
+        "text": "Một biến được tạo trong hàm thường chỉ thuộc lần chạy hàm đó. Biến ngoài hàm có cùng tên không tự bị thay đổi. Phạm vi nơi một tên được sử dụng gọi là scope.\n\nVí dụ có hai total: total ngoài giữ 100, total trong bắt đầu từ 0 để tính tổng. Đưa đầu vào qua chỗ nhận và trả kết quả bằng return giúp tránh nhầm hai nơi này."
+      },
+      {
+        "title": "Đọc từng phần của câu lệnh",
+        "text": "Biến được gán trong hàm thường thuộc phạm vi riêng của lần gọi đó. total bên trong giúp cộng dồn, còn total ngoài hàm vẫn giữ 100. Mỗi lần gọi hàm, tổng bên trong được khởi tạo lại."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "sum_numbers([2, 4]) trả 6. Danh sách rỗng trả 0 vì không có lượt cộng. total ở ngoài vẫn là 100."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "6\n0\n100"
+      },
+      {
+        "title": "Lỗi dễ gặp và cách tránh",
+        "text": "Hai tên giống nhau không có nghĩa là chúng cùng một biến. Danh sách rỗng cũng hợp lệ: không có lượt lặp nên hàm trả 0."
+      },
+      {
+        "title": "Thử thay đổi một chút",
+        "text": "Đổi total bên ngoài thành 999. Tổng của [2, 4] có đổi theo không?\n\nHãy đoán trước, sửa ví dụ ở phần Chạy thử rồi đối chiếu kết quả. Nếu khác dự đoán, quay lại xem bước nào làm giá trị thay đổi."
+      }
+    ],
+    "example": "total = 100\ndef sum_numbers(numbers):\n    total = 0\n    for number in numbers:\n        total += number\n    return total\n\nprint(sum_numbers([2, 4]))\nprint(sum_numbers([]))\nprint(total)",
+    "notes": [
+      "Cùng tên không có nghĩa cùng biến khi chúng ở trong và ngoài hàm."
+    ],
+    "stages": []
+  }
+]

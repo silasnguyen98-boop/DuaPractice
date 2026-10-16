@@ -1,3 +1,6 @@
+import pythonAnalystExamples from './pythonAnalystExamples.json'
+import pythonFoundationExamples from './pythonFoundationExamples.json'
+import { useAuth } from './authState'
 import { Database } from 'lucide-react'
 import { useState } from 'react'
 import type { KnowledgeTopic } from './knowledgeTopics'
@@ -35,15 +38,16 @@ function ExampleTable({ columns, rows, tableName, result = false }: { columns: s
 }
 
 export default function WorkedExample({ topic }: { topic: KnowledgeTopic }) {
+  const { requireAccess, user } = useAuth()
   const [revealed, setRevealed] = useState(false)
-  const example = pythonWorkedExamples[topic.id] ?? examples[topic.id]
+  const example = (pythonAnalystExamples as Record<string, Example>)[topic.id] ?? (pythonFoundationExamples as Record<string, Example>)[topic.id] ?? pythonWorkedExamples[topic.id] ?? examples[topic.id]
   if (!example) return null
   const tableName = topic.language === 'sql' ? (topic.id === 'sql-cleaning' ? 'customers' : topic.id === 'sql-union' ? 'web_orders / app_orders' : 'orders') : topic.id.startsWith('pandas') ? 'df' : undefined
   return <section className="worked-example" aria-label="Ví dụ với dữ liệu cụ thể">
     <h2>{example.question}</h2>
     <ExampleTable columns={example.columns} rows={example.input} tableName={tableName} />
     <p className="knowledge-caption">Thử dự đoán kết quả trước khi mở đáp án.</p>
-    <button className="worked-toggle" aria-expanded={revealed} onClick={() => setRevealed(current => !current)}>{revealed ? 'Ẩn kết quả' : 'Xem kết quả và giải thích'}</button>
-    {revealed && <div className="worked-answer"><ExampleTable columns={example.outputColumns ?? example.columns} rows={example.output} result /><p className="worked-reason">{example.explanation}</p>{example.note && <p className="worked-note">{example.note}</p>}</div>}
+    <button className="worked-toggle" aria-expanded={revealed} onClick={async () => { if (revealed) setRevealed(false); else if (await requireAccess('view-answer')) setRevealed(true) }}>{revealed ? 'Ẩn kết quả' : 'Xem kết quả và giải thích'}</button>
+    {revealed && user && <div className="worked-answer"><ExampleTable columns={example.outputColumns ?? example.columns} rows={example.output} result /><p className="worked-reason">{example.explanation}</p>{example.note && <p className="worked-note">{example.note}</p>}</div>}
   </section>
 }

@@ -1,0 +1,1 @@
+export const courseTitles = {"da101": "DA101 – Nhập môn Data", "data-mindset": "Data Mindset", "statistics": "Xác suất & thống kê", "google-sheets": "Google Sheets cho Data", "sql": "SQL cho Data Analyst (Cơ bản)", "python": "Lập trình python (cơ bản)", "power-bi": "Power BI & PL-300", "machine-learning": "Machine Learning nền tảng", "ai": "AI cho Data Analyst"} as const

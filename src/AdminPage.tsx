@@ -1,0 +1,78 @@
+import './AdminWorkspace.css'
+import AdminCourses from './AdminCourses'
+import AdminActivity from './AdminActivity'
+import {adminActionLabels,type AdminEvent} from './adminActivityModel'
+import AdminEnrollments from './AdminEnrollments'
+import LoadingScreen from './LoadingScreen'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { ArrowLeft, ArrowRight, RefreshCw, ShieldCheck, LayoutDashboard, Users, GraduationCap, BookOpen } from 'lucide-react'
+import { useAuth } from './authState'
+import AdminUsers from './AdminUsers'
+const features = [
+  { id: 'overview', title: 'Tổng quan', description: 'Theo dõi lớp học, học viên và các yêu cầu cần xử lý.', icon: LayoutDashboard },
+  { id: 'courses', title: 'Lớp học', description: 'Quản lý thông tin, minh họa, học phí và quyền vào học của tất cả lớp.', icon: BookOpen },
+  { id: 'enrollments', title: 'Ghi danh', description: 'Duyệt yêu cầu, cấp quyền học và theo dõi học viên trong từng lớp.', icon: GraduationCap },
+  { id: 'users', title: 'Người dùng', description: 'Tìm tài khoản và quản lý quyền truy cập.', icon: Users },
+  { id: 'administration', title: 'Quản trị & nhật ký', description: 'Tài khoản quản trị và lịch sử các thay đổi trên DataLab.', icon: ShieldCheck },
+] as const
+type Feature = typeof features[number]['id']
+const featurePath = (id: Feature) => id === 'overview' ? '/admin' : `/admin?tab=${id}`
+function readFeature(): Feature {
+  const tab = new URLSearchParams(window.location.search).get('tab')
+  const requested = tab==='theory-courses'?'courses':tab==='account'?'administration':tab
+  return features.find(feature => feature.id === requested)?.id ?? 'overview'
+}
+type Overview = {counts:Counts; summary?:{courses:number;practiceCourses:number;pending:number;approved:number;enrollments:number;newUsers:number;activeLearners:number};popular?:{course:string;title:string;approved:number;pending:number}[];recent?:AdminEvent[]}
+type Counts = { guest?: number; student?: number; admin?: number }
+export default function AdminPage() {
+  const { user, refresh } = useAuth()
+  const [active, setActive] = useState<Feature>(readFeature)
+  const selected = features.find(feature => feature.id === active)!
+  useEffect(() => {
+    const read = () => setActive(readFeature())
+    window.addEventListener('popstate', read)
+    return () => window.removeEventListener('popstate', read)
+  }, [])
+  useEffect(() => {
+    const previous = document.title
+    document.title = `${selected.title} · Quản trị DUA Edu`
+    return () => { document.title = previous }
+  }, [selected.title])
+  function navigate(event: MouseEvent<HTMLAnchorElement>, id: Feature) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (id !== active) window.history.pushState(null, '', featurePath(id))
+    setActive(id)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  const [overview,setOverview]=useState<Overview|null>(null)
+  const counts=overview?.counts
+  const [error, setError] = useState('')
+  const [version, setVersion] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    async function load() {
+      setOverview(null); setError('')
+      try {
+        const response = await fetch('/api/admin/overview', { credentials: 'same-origin', cache: 'no-store', signal: controller.signal })
+        if (response.status === 401 || response.status === 403) {
+          setError('Phiên đăng nhập hoặc quyền quản trị đã thay đổi.'); await refresh(); return
+        }
+        if (!response.ok) throw new Error('OVERVIEW_UNAVAILABLE')
+        const result = await response.json() as Overview
+        if (!controller.signal.aborted) setOverview(result)
+      } catch { if (!controller.signal.aborted) setError('Chưa tải được tổng quan. Vui lòng thử lại.') }
+    }
+    void load()
+    return () => controller.abort()
+  }, [version, refresh, user])
+  return <div className="admin-workspace"><aside className="admin-feature-sidebar"><p className="admin-sidebar-label">DUA EDU · DATALAB</p><div className="admin-sidebar-heading">Không gian quản trị</div><nav aria-label="Chức năng quản trị">{features.map(({id, title, icon: Icon}) => <a key={id} href={featurePath(id)} aria-current={active === id ? 'page' : undefined} onClick={event => navigate(event, id)}><Icon size={18} aria-hidden="true"/><span>{title}</span>{id==='enrollments'&&Boolean(overview?.summary?.pending)&&<small className="admin-pending-count">{overview?.summary?.pending}</small>}</a>)}</nav><a className="admin-sidebar-back" href="/theory"><ArrowLeft size={16}/>Về trang học</a></aside>
+    <main className="admin-main" id="admin-content"><div className="admin-title"><div><p className="admin-eyebrow">DUA EDU · DATALAB</p><h1>{selected.title}</h1><p>{selected.description}</p></div><button className="admin-refresh" onClick={() => setVersion(value => value + 1)}><RefreshCw size={16}/>Làm mới</button></div>
+    {active === 'overview' && <>{error ? <p className="auth-error" role="alert">{error}</p> : counts ? <section className="admin-stats" aria-label="Tổng quan người dùng">{[['Tổng người dùng', (counts.guest || 0) + (counts.student || 0) + (counts.admin || 0)], ['Lớp học', overview?.summary?.courses ?? 0], ['Chờ duyệt', overview?.summary?.pending ?? 0], ['Người học hoạt động · 7 ngày', overview?.summary?.activeLearners ?? 0]].map(([label, count]) => <article className="admin-stat" key={label}><span>{label}</span><strong>{count}</strong></article>)}</section> : <LoadingScreen compact message="Đang tải tổng quan…"/>}
+      <section className="admin-shortcuts" aria-label="Truy cập nhanh">{features.filter(feature => ['courses','enrollments','users'].includes(feature.id)).map(({id, title, description, icon: Icon}) => <a key={id} href={featurePath(id)} onClick={event => navigate(event, id)}><Icon size={22} aria-hidden="true"/><div><h2>{title}</h2><p>{description}</p></div><ArrowRight size={18} aria-hidden="true"/></a>)}</section><div className="admin-overview-grid"><section className="admin-panel"><header className="admin-panel-heading"><div><h2>Lớp học đang được quan tâm</h2><p>Sắp xếp theo số người đã được cấp quyền học.</p></div></header>{overview?.popular?.length?<ol className="admin-popular-list">{overview.popular.map((c,i)=><li key={c.course}><span className="admin-rank">{i+1}</span><div><a href={`/admin?tab=enrollments&course=${encodeURIComponent(c.course)}`}>{c.title}</a><small>{c.approved.toLocaleString('vi-VN')} người tham gia{c.pending?` · ${c.pending} chờ duyệt`:''}</small></div><ArrowRight size={16}/></li>)}</ol>:<p className="admin-empty">Chưa có dữ liệu ghi danh.</p>}</section><section className="admin-panel"><header className="admin-panel-heading"><div><h2>Hoạt động quản trị gần đây</h2><p>Những thay đổi mới nhất trên hệ thống.</p></div></header>{overview?.recent?.length?<ul className="admin-recent-list">{overview.recent.map(e=><li key={e.id}><strong>{adminActionLabels[e.action]??e.action}</strong><span>{e.actor} · {new Date(e.createdAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</span></li>)}</ul>:<p className="admin-empty">Chưa ghi nhận thao tác quản trị.</p>}<a className="admin-text-link" href="/admin?tab=administration" onClick={event=>navigate(event,'administration')}>Xem nhật ký<ArrowRight size={15}/></a></section></div></>}
+    {active === 'courses' && <AdminCourses reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
+    {active === 'enrollments' && <AdminEnrollments reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
+    {active === 'users' && <AdminUsers reload={version} onChanged={() => setVersion(value => value + 1)}/>}
+    {active === 'administration' && <AdminActivity reload={version}/>}
+    </main></div>
+}

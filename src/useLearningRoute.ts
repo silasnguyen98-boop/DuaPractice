@@ -24,7 +24,8 @@ export default function useLearningRoute() {
   }
   return {
     ...route,
-    setLanguage: (language: LearningRoute['language']) => navigate({ ...route, language }),
-    setSection: (section: LearningRoute['section']) => navigate({ ...route, section }),
+    setGuide: (guide?: string) => navigate({ ...route, section: 'certification', language: guide === 'hackerrank-sql' ? 'sql' : guide === 'power-bi' ? 'power-bi' : route.language, guide }),
+    setLanguage: (language: LearningRoute['language']) => navigate({ ...route, language, guide: undefined }),
+    setSection: (section: LearningRoute['section']) => navigate({ ...route, section, guide: undefined }),
   }
 }

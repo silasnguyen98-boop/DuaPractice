@@ -1,0 +1,24 @@
+.datalab-loading { display: grid; place-items: center; min-height: 70vh; padding: 40px 24px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #e8f3ec 0, #f7f8f5 65%); color: #244432; font-family: inherit; }
+.datalab-loading-content { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: 380px; }
+.datalab-loading-mark { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 64px; height: 64px; padding: 16px; box-sizing: border-box; background: #18765c; border-radius: 18px; box-shadow: 0 8px 24px #18765c20; }
+.datalab-loading-mark span { width: 7px; border-radius: 3px; background: #fff; animation: datalab-bar-pulse 1.6s ease-in-out infinite; transform-origin: bottom; }
+.datalab-loading-mark span:nth-child(1) { height: 14px; }
+.datalab-loading-mark span:nth-child(2) { height: 23px; animation-delay: .15s; opacity: .8; }
+.datalab-loading-mark span:nth-child(3) { height: 32px; animation-delay: .3s; opacity: .6; }
+.datalab-loading-brand { margin-top: 20px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -1.2px; }
+.datalab-loading-brand > span { color: #18765c; }
+.datalab-loading-content > p { margin: 14px 0 20px; color: #66766b; font-size: 14px; line-height: 1.7; }
+.datalab-loading-dots { display: flex; gap: 6px; }
+.datalab-loading-dots i { width: 5px; height: 5px; border-radius: 50%; background: #18765c; animation: datalab-dot-pulse 1.4s ease-in-out infinite; }
+.datalab-loading-dots i:nth-child(2) { animation-delay: .15s; }
+.datalab-loading-dots i:nth-child(3) { animation-delay: .3s; }
+.datalab-loading-owner { margin-top: 40px; color: #839087; font-size: 11px; letter-spacing: .2px; }
+.datalab-loading-owner strong { font-weight: 600; color: #53685a; }
+.datalab-loading-compact { min-height: 180px; padding: 24px 16px; border: 1px solid #e6ece6; border-radius: 10px; }
+.datalab-loading-compact .datalab-loading-mark { width: 40px; height: 40px; padding: 10px; gap: 4px; border-radius: 12px; }
+.datalab-loading-compact .datalab-loading-mark span { width: 4px; max-height: 20px; }
+.datalab-loading-compact .datalab-loading-brand { display: none; }
+.datalab-loading-compact .datalab-loading-content > p { margin: 12px 0; }
+@keyframes datalab-bar-pulse { 0%, 100% { transform: scaleY(.65); } 50% { transform: scaleY(1); } }
+@keyframes datalab-dot-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .datalab-loading-mark span, .datalab-loading-dots i { animation: none; } }

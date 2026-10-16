@@ -1,0 +1,2797 @@
+{
+  "py-da-basic-01-01": {
+    "title": "Chỉ cộng đơn đã thanh toán",
+    "hint": "Doanh thu đã thanh toán = 120, không phải 200.",
+    "cheats": [
+      {
+        "code": "status == \"paid\"",
+        "meaning": "Chọn đúng tập đơn"
+      },
+      {
+        "code": "sum(...)",
+        "meaning": "Cộng số tiền được giữ"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Trạng thái",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "paid",
+            120
+          ],
+          [
+            "cancelled",
+            80
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Giữ paid; bỏ cancelled trước khi cộng.",
+        "columns": [
+          "Trạng thái",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "paid",
+            120
+          ],
+          [
+            "cancelled",
+            80
+          ]
+        ],
+        "removedRows": [
+          1
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Doanh thu đã thanh toán = 120, không phải 200.",
+        "columns": [
+          "Trạng thái",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "paid",
+            120
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-01-02": {
+    "title": "Bảng gốc và bảng dùng tiếp",
+    "hint": "Sau bước xử lý: 2 dòng, tổng 30.",
+    "cheats": [
+      {
+        "code": "df.dropna(subset=[\"value\"])",
+        "meaning": "Bỏ dòng thiếu value"
+      },
+      {
+        "code": ".copy()",
+        "meaning": "Tạo bảng riêng để dùng tiếp"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "value"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đánh dấu dòng thiếu value; bảng gốc vẫn giữ đủ ba dòng.",
+        "columns": [
+          "Vị trí",
+          "value"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "removedRows": [
+          1
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Sau bước xử lý: 2 dòng, tổng 30.",
+        "columns": [
+          "Vị trí",
+          "value"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-01-03": {
+    "title": "Từ dãy số đến một cột",
+    "hint": "np và pd chỉ là hai tên gọi ngắn của thư viện.",
+    "cheats": [
+      {
+        "code": "import numpy as np",
+        "meaning": "Dụng cụ tính trên mảng"
+      },
+      {
+        "code": "import pandas as pd",
+        "meaning": "Dụng cụ xử lý bảng"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "value"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "NumPy giữ các số; pandas đặt chúng vào bảng; sum cộng cột.",
+        "columns": [
+          "Vị trí",
+          "value"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "np và pd chỉ là hai tên gọi ngắn của thư viện.",
+        "columns": [
+          "Chỉ số",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            "Tổng",
+            60
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-02-01": {
+    "title": "Nhìn rõ hàng, cột và số chiều",
+    "hint": "shape nói kích thước; ndim nói số chiều.",
+    "cheats": [
+      {
+        "code": "a.shape",
+        "meaning": "Kích thước từng chiều"
+      },
+      {
+        "code": "a.ndim",
+        "meaning": "Số chiều"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Hàng",
+          "Cột 0",
+          "Cột 1"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đếm hai hàng, hai cột; không nhầm bốn ô với bốn chiều.",
+        "columns": [
+          "Hàng",
+          "Cột 0",
+          "Cột 1"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "shape nói kích thước; ndim nói số chiều.",
+        "columns": [
+          "Thuộc tính",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "shape",
+            "(2, 2)"
+          ],
+          [
+            "ndim",
+            2
+          ],
+          [
+            "Số ô",
+            4
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-02-02": {
+    "title": "Lấy một đoạn rồi sửa bản riêng",
+    "hint": "Có copy nên mảng a không bị đổi theo part.",
+    "cheats": [
+      {
+        "code": "a[start:stop]",
+        "meaning": "Lấy từ start tới trước stop"
+      },
+      {
+        "code": ".copy()",
+        "meaning": "Tách dữ liệu để sửa độc lập"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "a"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            40
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Lấy vị trí 1 và 2 bằng a[1:3].copy(), rồi thay ô đầu của part.",
+        "columns": [
+          "Vị trí",
+          "a"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            40
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Có copy nên mảng a không bị đổi theo part.",
+        "columns": [
+          "Tên",
+          "Sau khi sửa"
+        ],
+        "rows": [
+          [
+            "part",
+            "[99, 30]"
+          ],
+          [
+            "a",
+            "[10, 20, 30, 40]"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-02-03": {
+    "title": "Mỗi ô đều nhân với 2",
+    "hint": "a * 2 nhân giá trị, không lặp danh sách.",
+    "cheats": [
+      {
+        "code": "a * 2",
+        "meaning": "Nhân từng phần tử"
+      },
+      {
+        "code": "a + 5",
+        "meaning": "Cộng 5 vào từng phần tử"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "Số ban đầu"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Cùng một phép tính được làm cho cả ba ô số.",
+        "columns": [
+          "Vị trí",
+          "Số ban đầu"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "a * 2 nhân giá trị, không lặp danh sách.",
+        "columns": [
+          "Vị trí",
+          "Số ban đầu"
+        ],
+        "rows": [
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            40
+          ],
+          [
+            2,
+            60
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-02-04": {
+    "title": "Đánh dấu số từ 25 trở lên",
+    "hint": "Giữ 30 và 40; mean của dãy gốc là 25.",
+    "cheats": [
+      {
+        "code": "a[a >= 25]",
+        "meaning": "Giữ số đạt điều kiện"
+      },
+      {
+        "code": "a.mean()",
+        "meaning": "Tính trung bình"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Số",
+          "Đạt 25?"
+        ],
+        "rows": [
+          [
+            10,
+            "Sai"
+          ],
+          [
+            20,
+            "Sai"
+          ],
+          [
+            30,
+            "Đúng"
+          ],
+          [
+            40,
+            "Đúng"
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Mask giống phiếu chọn: chỉ giữ ô được đánh dấu Đúng.",
+        "columns": [
+          "Số",
+          "Đạt 25?"
+        ],
+        "rows": [
+          [
+            10,
+            "Sai"
+          ],
+          [
+            20,
+            "Sai"
+          ],
+          [
+            30,
+            "Đúng"
+          ],
+          [
+            40,
+            "Đúng"
+          ]
+        ],
+        "removedRows": [
+          0,
+          1
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Giữ 30 và 40; mean của dãy gốc là 25.",
+        "columns": [
+          "Số",
+          "Đạt 25?"
+        ],
+        "rows": [
+          [
+            30,
+            "Đúng"
+          ],
+          [
+            40,
+            "Đúng"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-03-01": {
+    "title": "Một cột hay một bảng?",
+    "hint": "Cùng dữ liệu nhưng cách chọn quyết định loại kết quả.",
+    "cheats": [
+      {
+        "code": "df[\"score\"]",
+        "meaning": "Lấy một cột Series"
+      },
+      {
+        "code": "df[[\"score\"]]",
+        "meaning": "Lấy bảng một cột"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "name",
+          "score"
+        ],
+        "rows": [
+          [
+            "An",
+            8
+          ],
+          [
+            "Binh",
+            9
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Một tên cột lấy ra cột riêng; danh sách tên cột vẫn giữ dạng bảng.",
+        "columns": [
+          "name",
+          "score"
+        ],
+        "rows": [
+          [
+            "An",
+            8
+          ],
+          [
+            "Binh",
+            9
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Cùng dữ liệu nhưng cách chọn quyết định loại kết quả.",
+        "columns": [
+          "Cách chọn",
+          "Loại kết quả"
+        ],
+        "rows": [
+          [
+            "df[\"score\"]",
+            "Series"
+          ],
+          [
+            "df[[\"score\"]]",
+            "DataFrame"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-03-02": {
+    "title": "Giữ số 0 đầu của mã",
+    "hint": "Mã 001 vẫn là 001; revenue có thể cộng thành 200.",
+    "cheats": [
+      {
+        "code": "pd.read_csv(file, dtype={\"id\": \"string\"})",
+        "meaning": "Đọc CSV và giữ mã dạng chữ"
+      },
+      {
+        "code": "df[\"revenue\"].sum()",
+        "meaning": "Cộng cột số"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "id dạng chữ",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "read_csv đọc bảng và dtype string giữ mã nguyên vẹn.",
+        "columns": [
+          "id dạng chữ",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Mã 001 vẫn là 001; revenue có thể cộng thành 200.",
+        "columns": [
+          "id dạng chữ",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-03-03": {
+    "title": "Chọn đúng sheet trong Excel",
+    "hint": "Sheet là trang tính trong workbook Excel.",
+    "cheats": [
+      {
+        "code": "pd.read_excel(file, sheet_name=\"Sales\")",
+        "meaning": "Chọn trang cần đọc"
+      },
+      {
+        "code": "buffer.seek(0)",
+        "meaning": "Đưa điểm đọc về đầu buffer"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Sheet",
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Sales",
+            "001",
+            120
+          ],
+          [
+            "Sales",
+            "002",
+            80
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Chọn sheet Sales, đọc từ đầu file và giữ id dạng văn bản.",
+        "columns": [
+          "Sheet",
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Sales",
+            "001",
+            120
+          ],
+          [
+            "Sales",
+            "002",
+            80
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Sheet là trang tính trong workbook Excel.",
+        "columns": [
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-03-04": {
+    "title": "Xem nhanh và tìm ô trống",
+    "hint": "head chỉ xem dữ liệu, không cắt mất các dòng còn lại.",
+    "cheats": [
+      {
+        "code": "df.head(2)",
+        "meaning": "Xem hai dòng đầu"
+      },
+      {
+        "code": "df.isna().sum()",
+        "meaning": "Đếm ô thiếu mỗi cột"
+      },
+      {
+        "code": "df.shape",
+        "meaning": "Số hàng và cột"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "name",
+          "score"
+        ],
+        "rows": [
+          [
+            "An",
+            8
+          ],
+          [
+            "Binh",
+            9
+          ],
+          [
+            "Chi",
+            null
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Xem head(2), kiểm tra kích thước và đếm ô thiếu.",
+        "columns": [
+          "name",
+          "score"
+        ],
+        "rows": [
+          [
+            "An",
+            8
+          ],
+          [
+            "Binh",
+            9
+          ],
+          [
+            "Chi",
+            null
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "head chỉ xem dữ liệu, không cắt mất các dòng còn lại.",
+        "columns": [
+          "Kiểm tra",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            "shape",
+            "3 hàng × 2 cột"
+          ],
+          [
+            "score thiếu",
+            "1 ô"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-04-01": {
+    "title": "Chọn theo nhãn b",
+    "hint": "Nhãn b dẫn tới doanh thu 80.",
+    "cheats": [
+      {
+        "code": "df.loc[\"b\", \"revenue\"]",
+        "meaning": "Chọn ô theo nhãn và tên cột"
+      },
+      {
+        "code": "df.loc[[\"a\", \"c\"]]",
+        "meaning": "Chọn nhiều nhãn"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "a",
+            120
+          ],
+          [
+            "b",
+            80
+          ],
+          [
+            "c",
+            200
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "loc tìm nhãn b, không hỏi hàng đó đứng thứ mấy.",
+        "columns": [
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "a",
+            120
+          ],
+          [
+            "b",
+            80
+          ],
+          [
+            "c",
+            200
+          ]
+        ],
+        "removedRows": [
+          0,
+          2
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Nhãn b dẫn tới doanh thu 80.",
+        "columns": [
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "b",
+            80
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-04-02": {
+    "title": "Chọn theo vị trí đầu tiên",
+    "hint": "Nhãn 10 nằm ở vị trí 0. Vị trí và nhãn không phải cùng một thứ.",
+    "cheats": [
+      {
+        "code": "df.iloc[0, 0]",
+        "meaning": "Ô ở hàng đầu, cột đầu"
+      },
+      {
+        "code": "df.iloc[:2]",
+        "meaning": "Hai hàng đầu theo vị trí"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            0,
+            10,
+            120
+          ],
+          [
+            1,
+            20,
+            80
+          ],
+          [
+            2,
+            30,
+            200
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "iloc[0, 0] chọn ô hàng đầu, cột đầu trong bảng code mẫu.",
+        "columns": [
+          "Vị trí",
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            0,
+            10,
+            120
+          ],
+          [
+            1,
+            20,
+            80
+          ],
+          [
+            2,
+            30,
+            200
+          ]
+        ],
+        "removedRows": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Nhãn 10 nằm ở vị trí 0. Vị trí và nhãn không phải cùng một thứ.",
+        "columns": [
+          "Vị trí",
+          "Nhãn",
+          "revenue"
+        ],
+        "rows": [
+          [
+            0,
+            10,
+            120
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-04-03": {
+    "title": "Giữ dòng thỏa cả hai yêu cầu",
+    "hint": "Chỉ dòng Online 200 đáp ứng cả hai điều kiện.",
+    "cheats": [
+      {
+        "code": "(df[\"channel\"] == \"Online\") & (df[\"revenue\"] >= 150)",
+        "meaning": "Ghép điều kiện bằng & và ngoặc"
+      },
+      {
+        "code": "df.loc[mask]",
+        "meaning": "Giữ hàng có dấu Đúng"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            120
+          ],
+          [
+            "Store",
+            80
+          ],
+          [
+            "Online",
+            200
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Kênh Online VÀ doanh thu ít nhất 150; mỗi dòng được kiểm tra riêng.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            120
+          ],
+          [
+            "Store",
+            80
+          ],
+          [
+            "Online",
+            200
+          ]
+        ],
+        "removedRows": [
+          0,
+          1
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Chỉ dòng Online 200 đáp ứng cả hai điều kiện.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            200
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-04-04": {
+    "title": "Sắp xếp rồi lấy hai dòng đầu",
+    "hint": "Top 2 là C và A, không phải hai hàng đầu của bảng gốc.",
+    "cheats": [
+      {
+        "code": "df.sort_values(\"revenue\", ascending=False)",
+        "meaning": "Xếp lớn trước"
+      },
+      {
+        "code": ".head(2)",
+        "meaning": "Lấy hai dòng đứng đầu"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "name",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "A",
+            120
+          ],
+          [
+            "B",
+            80
+          ],
+          [
+            "C",
+            200
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đưa 200 lên trước, tiếp theo 120, sau đó mới lấy head(2).",
+        "columns": [
+          "name",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "C",
+            200
+          ],
+          [
+            "A",
+            120
+          ],
+          [
+            "B",
+            80
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Top 2 là C và A, không phải hai hàng đầu của bảng gốc.",
+        "columns": [
+          "name",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "C",
+            200
+          ],
+          [
+            "A",
+            120
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-05-01": {
+    "title": "Ô thiếu khác với số 0",
+    "hint": "Chỉ có một ô thiếu.",
+    "cheats": [
+      {
+        "code": "df[\"revenue\"].isna()",
+        "meaning": "Đánh dấu từng ô thiếu"
+      },
+      {
+        "code": ".sum()",
+        "meaning": "Đếm dấu Đúng"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "revenue"
+        ],
+        "rows": [
+          [
+            0,
+            100
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "isna đánh dấu ô chưa có dữ liệu. Ô 0 vẫn là một giá trị có thật.",
+        "columns": [
+          "Vị trí",
+          "revenue"
+        ],
+        "rows": [
+          [
+            0,
+            100
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Chỉ có một ô thiếu.",
+        "columns": [
+          "Vị trí",
+          "Kết quả kiểm tra"
+        ],
+        "rows": [
+          [
+            0,
+            "Không thiếu"
+          ],
+          [
+            1,
+            "Thiếu"
+          ],
+          [
+            2,
+            "Không thiếu"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-05-02": {
+    "title": "Hai lựa chọn cho ô thiếu",
+    "hint": "Điền dữ liệu không biến giả định thành quan sát thật.",
+    "cheats": [
+      {
+        "code": "s.dropna()",
+        "meaning": "Bỏ các ô thiếu"
+      },
+      {
+        "code": "s.fillna(s.median())",
+        "meaning": "Điền bằng giá trị giữa"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Giá trị giữa của 10 và 30 là 20; có thể điền nhưng phải nói rõ giả định.",
+        "columns": [
+          "Vị trí",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            30
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Điền dữ liệu không biến giả định thành quan sát thật.",
+        "columns": [
+          "Cách xử lý",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            "Bỏ thiếu",
+            "[10, 30]"
+          ],
+          [
+            "Điền median",
+            "[10, 20, 30]"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-05-03": {
+    "title": "Nhận ra mã 002 bị lặp",
+    "hint": "Trước khi bỏ phải biết một dòng là một đơn hay một sản phẩm.",
+    "cheats": [
+      {
+        "code": "df.duplicated(subset=[\"id\"])",
+        "meaning": "Đánh dấu bản lặp theo khóa"
+      },
+      {
+        "code": "df.drop_duplicates(subset=[\"id\"])",
+        "meaning": "Giữ một bản theo khóa"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "So khóa id, đánh dấu lần xuất hiện sau của 002 rồi giữ một bản.",
+        "columns": [
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "removedRows": [
+          2
+        ]
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Trước khi bỏ phải biết một dòng là một đơn hay một sản phẩm.",
+        "columns": [
+          "id",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "001",
+            120
+          ],
+          [
+            "002",
+            80
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-05-04": {
+    "title": "Chữ số không phải lúc nào cũng chuyển được",
+    "hint": "coerce làm lộ lỗi chuyển đổi, không tự sửa nội dung sai.",
+    "cheats": [
+      {
+        "code": "pd.to_numeric(s, errors=\"coerce\")",
+        "meaning": "Chuyển lỗi thành missing"
+      },
+      {
+        "code": "s.str.strip().str.lower()",
+        "meaning": "Làm gọn và thống nhất chữ"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Văn bản",
+          "Chuyển thành số"
+        ],
+        "rows": [
+          [
+            "120",
+            "Chưa chuyển"
+          ],
+          [
+            "80",
+            "Chưa chuyển"
+          ],
+          [
+            "invalid",
+            "Chưa chuyển"
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "to_numeric thử đọc số; nội dung invalid không phải số nên thành thiếu.",
+        "columns": [
+          "Văn bản",
+          "Chuyển thành số"
+        ],
+        "rows": [
+          [
+            "120",
+            "Chưa chuyển"
+          ],
+          [
+            "80",
+            "Chưa chuyển"
+          ],
+          [
+            "invalid",
+            "Chưa chuyển"
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "coerce làm lộ lỗi chuyển đổi, không tự sửa nội dung sai.",
+        "columns": [
+          "Giá trị sau chuyển",
+          "Trạng thái"
+        ],
+        "rows": [
+          [
+            120,
+            "Hợp lệ"
+          ],
+          [
+            80,
+            "Hợp lệ"
+          ],
+          [
+            null,
+            "Cần kiểm tra"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-01": {
+    "title": "Tạo cột doanh thu cho từng dòng",
+    "hint": "revenue mới là 20, 20, 30.",
+    "cheats": [
+      {
+        "code": "df[\"revenue\"] = df[\"price\"] * df[\"quantity\"]",
+        "meaning": "Tạo cột bằng phép nhân"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "price",
+          "quantity"
+        ],
+        "rows": [
+          [
+            10,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Mỗi dòng lấy giá nhân số lượng của chính nó.",
+        "columns": [
+          "price",
+          "quantity"
+        ],
+        "rows": [
+          [
+            10,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "revenue mới là 20, 20, 30.",
+        "columns": [
+          "price",
+          "quantity",
+          "revenue"
+        ],
+        "rows": [
+          [
+            10,
+            2,
+            20
+          ],
+          [
+            20,
+            1,
+            20
+          ],
+          [
+            15,
+            2,
+            30
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-02": {
+    "title": "Tra bảng mã để tìm tên",
+    "hint": "Unknown chỉ là nhãn hiển thị cho trường hợp chưa ánh xạ được.",
+    "cheats": [
+      {
+        "code": "s.map({\"ON\": \"Online\", \"ST\": \"Store\"})",
+        "meaning": "Tra tên từ mã"
+      },
+      {
+        "code": ".fillna(\"Unknown\")",
+        "meaning": "Hiện nhãn cho mã chưa biết"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Mã"
+        ],
+        "rows": [
+          [
+            "ON"
+          ],
+          [
+            "ST"
+          ],
+          [
+            "XX"
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Tìm từng mã trong bảng đối chiếu; XX chưa có tên nên cần kiểm tra.",
+        "columns": [
+          "Mã"
+        ],
+        "rows": [
+          [
+            "ON"
+          ],
+          [
+            "ST"
+          ],
+          [
+            "XX"
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Unknown chỉ là nhãn hiển thị cho trường hợp chưa ánh xạ được.",
+        "columns": [
+          "Mã",
+          "Tên"
+        ],
+        "rows": [
+          [
+            "ON",
+            "Online"
+          ],
+          [
+            "ST",
+            "Store"
+          ],
+          [
+            "XX",
+            "Unknown"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-03": {
+    "title": "Cùng một quy tắc cho mỗi số",
+    "hint": "Điểm ranh giới 30 thuộc high vì điều kiện là >= 30.",
+    "cheats": [
+      {
+        "code": "s.apply(band)",
+        "meaning": "Gọi hàm cho từng giá trị"
+      },
+      {
+        "code": "return \"high\" if value >= 30 else \"low\"",
+        "meaning": "Quy tắc trả nhãn"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            20
+          ],
+          [
+            30
+          ],
+          [
+            50
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đưa từng số vào hàm band: từ 30 trở lên là high.",
+        "columns": [
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            20
+          ],
+          [
+            30
+          ],
+          [
+            50
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Điểm ranh giới 30 thuộc high vì điều kiện là >= 30.",
+        "columns": [
+          "Giá trị",
+          "Nhãn"
+        ],
+        "rows": [
+          [
+            20,
+            "low"
+          ],
+          [
+            30,
+            "high"
+          ],
+          [
+            50,
+            "high"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-04": {
+    "title": "Gom cùng kênh rồi cộng",
+    "hint": "Tổng và số dòng là hai chỉ số khác nhau.",
+    "cheats": [
+      {
+        "code": "df.groupby(\"channel\")[\"revenue\"].sum()",
+        "meaning": "Tổng theo kênh"
+      },
+      {
+        "code": "df.groupby(\"channel\").size()",
+        "meaning": "Đếm dòng mỗi kênh"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            20
+          ],
+          [
+            "Store",
+            20
+          ],
+          [
+            "Online",
+            30
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đặt hai dòng Online cạnh nhau, rồi cộng 20 + 30.",
+        "columns": [
+          "channel",
+          "Tổng",
+          "Số dòng"
+        ],
+        "rows": [
+          [
+            "Online",
+            20
+          ],
+          [
+            "Online",
+            30
+          ],
+          [
+            "Store",
+            20
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Tổng và số dòng là hai chỉ số khác nhau.",
+        "columns": [
+          "channel",
+          "Tổng",
+          "Số dòng"
+        ],
+        "rows": [
+          [
+            "Online",
+            50,
+            2
+          ],
+          [
+            "Store",
+            20,
+            1
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-05": {
+    "title": "Dùng channel để ghép thêm vùng",
+    "hint": "Ghép xong vẫn có ba đơn. Other chưa tìm được vùng.",
+    "cheats": [
+      {
+        "code": "orders.merge(lookup, on=\"channel\", how=\"left\", validate=\"many_to_one\")",
+        "meaning": "Ghép qua khóa và kiểm tra bảng tra cứu"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            20
+          ],
+          [
+            "Store",
+            30
+          ],
+          [
+            "Other",
+            10
+          ]
+        ],
+        "secondary": {
+          "columns": [
+            "channel",
+            "region"
+          ],
+          "rows": [
+            [
+              "Online",
+              "North"
+            ],
+            [
+              "Store",
+              "South"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đối chiếu từng channel với bảng vùng; left giữ cả dòng không khớp.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            20
+          ],
+          [
+            "Store",
+            30
+          ],
+          [
+            "Other",
+            10
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Ghép xong vẫn có ba đơn. Other chưa tìm được vùng.",
+        "columns": [
+          "channel",
+          "revenue",
+          "region"
+        ],
+        "rows": [
+          [
+            "Online",
+            20,
+            "North"
+          ],
+          [
+            "Store",
+            30,
+            "South"
+          ],
+          [
+            "Other",
+            10,
+            "Unmatched"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-06-06": {
+    "title": "Tổng nằm trong từng ô giao nhau",
+    "hint": "North/Online có tổng 50; khai báo sum để tránh tính nhầm mean.",
+    "cheats": [
+      {
+        "code": "df.pivot_table(index=\"region\", columns=\"channel\", values=\"revenue\", aggfunc=\"sum\", fill_value=0)",
+        "meaning": "Tạo bảng chéo với tổng"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "region",
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "North",
+            "Online",
+            20
+          ],
+          [
+            "North",
+            "Online",
+            30
+          ],
+          [
+            "South",
+            "Store",
+            20
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Vùng làm nhãn hàng, kênh làm nhãn cột; cộng số trong mỗi nhóm.",
+        "columns": [
+          "region",
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "North",
+            "Online",
+            20
+          ],
+          [
+            "North",
+            "Online",
+            30
+          ],
+          [
+            "South",
+            "Store",
+            20
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "North/Online có tổng 50; khai báo sum để tránh tính nhầm mean.",
+        "columns": [
+          "region",
+          "Online",
+          "Store"
+        ],
+        "rows": [
+          [
+            "North",
+            50,
+            0
+          ],
+          [
+            "South",
+            0,
+            20
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-07-01": {
+    "title": "Trung bình không giống giá trị giữa",
+    "hint": "Xem nhiều chỉ số để hiểu tác động của giá trị rất lớn.",
+    "cheats": [
+      {
+        "code": "s.mean()",
+        "meaning": "Tổng chia số lượng"
+      },
+      {
+        "code": "s.median()",
+        "meaning": "Giá trị giữa sau sắp"
+      },
+      {
+        "code": "s.min(), s.max()",
+        "meaning": "Nhỏ nhất và lớn nhất"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Vị trí",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            100
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Mean dùng cả số 100; median lấy trung bình hai số giữa là 20 và 30.",
+        "columns": [
+          "Vị trí",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            20
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            100
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Xem nhiều chỉ số để hiểu tác động của giá trị rất lớn.",
+        "columns": [
+          "Chỉ số",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            "mean",
+            40
+          ],
+          [
+            "median",
+            25
+          ],
+          [
+            "min / max",
+            "10 / 100"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-07-02": {
+    "title": "Nhóm nhiều đơn chưa chắc có đơn lớn",
+    "hint": "Online tổng cao hơn; Store trung bình mỗi dòng cao hơn.",
+    "cheats": [
+      {
+        "code": "df[\"channel\"].value_counts()",
+        "meaning": "Đếm nhãn"
+      },
+      {
+        "code": "df.groupby(\"channel\")[\"revenue\"].mean()",
+        "meaning": "Trung bình theo nhóm"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            10
+          ],
+          [
+            "Online",
+            30
+          ],
+          [
+            "Store",
+            30
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đếm dòng, tính tổng và trung bình để thấy ba góc nhìn khác nhau.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            10
+          ],
+          [
+            "Online",
+            30
+          ],
+          [
+            "Store",
+            30
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Online tổng cao hơn; Store trung bình mỗi dòng cao hơn.",
+        "columns": [
+          "Kênh",
+          "Số dòng",
+          "Tổng",
+          "Mean"
+        ],
+        "rows": [
+          [
+            "Online",
+            2,
+            40,
+            20
+          ],
+          [
+            "Store",
+            1,
+            30,
+            30
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-07-03": {
+    "title": "Một số lớn kéo trung bình lên",
+    "hint": "Ngoại lệ có thể là dữ liệu đúng. Kiểm tra nguồn trước khi loại.",
+    "cheats": [
+      {
+        "code": "s.mean()",
+        "meaning": "Mean của mọi giá trị"
+      },
+      {
+        "code": "s[s < 200].mean()",
+        "meaning": "Kịch bản minh họa bỏ số lớn"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            11
+          ],
+          [
+            200
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "So sánh để biết số 200 ảnh hưởng bao nhiêu; chưa quyết định xóa nó.",
+        "columns": [
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            10
+          ],
+          [
+            12
+          ],
+          [
+            11
+          ],
+          [
+            200
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Ngoại lệ có thể là dữ liệu đúng. Kiểm tra nguồn trước khi loại.",
+        "columns": [
+          "Kịch bản",
+          "Mean"
+        ],
+        "rows": [
+          [
+            "Có 200",
+            58.25
+          ],
+          [
+            "Tạm bỏ 200",
+            11
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-07-04": {
+    "title": "Xếp ngày đúng rồi tính thay đổi",
+    "hint": "Ngày đầu không có kỳ trước; không tự xem thay đổi là 0.",
+    "cheats": [
+      {
+        "code": "df.sort_values(\"date\")",
+        "meaning": "Sắp đúng thời gian"
+      },
+      {
+        "code": "s.pct_change(fill_method=None) * 100",
+        "meaning": "Thay đổi theo %"
+      },
+      {
+        "code": "s.rolling(2).mean()",
+        "meaning": "Trung bình hai dòng gần nhất"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Ngày",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Jan 02",
+            120
+          ],
+          [
+            "Jan 01",
+            100
+          ],
+          [
+            "Jan 03",
+            90
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đưa Jan 01 trước Jan 02, rồi mới so mỗi ngày với ngày trước.",
+        "columns": [
+          "Ngày",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Jan 02",
+            120
+          ],
+          [
+            "Jan 01",
+            100
+          ],
+          [
+            "Jan 03",
+            90
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Ngày đầu không có kỳ trước; không tự xem thay đổi là 0.",
+        "columns": [
+          "Ngày",
+          "revenue",
+          "Thay đổi"
+        ],
+        "rows": [
+          [
+            "Jan 01",
+            100,
+            "—"
+          ],
+          [
+            "Jan 02",
+            120,
+            "+20%"
+          ],
+          [
+            "Jan 03",
+            90,
+            "−25%"
+          ]
+        ],
+        "chart": null
+      }
+    ]
+  },
+  "py-da-basic-08-01": {
+    "title": "Số trong bảng thành chiều cao cột",
+    "hint": "Chiều cao cho 220 và 170 triệu đồng, không phải số đơn.",
+    "cheats": [
+      {
+        "code": "ax.bar(labels, values)",
+        "meaning": "Vẽ cột"
+      },
+      {
+        "code": "ax.set_ylabel(\"Revenue (million VND)\")",
+        "meaning": "Ghi chỉ số và đơn vị"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Kênh",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Online",
+            220
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đặt tên kênh dưới mỗi cột, doanh thu trên trục giá trị.",
+        "columns": [
+          "Kênh",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Online",
+            220
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Chiều cao cho 220 và 170 triệu đồng, không phải số đơn.",
+        "columns": [
+          "Kênh",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Online",
+            220
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "chart": {
+          "kind": "bar",
+          "labels": [
+            "Online",
+            "Store"
+          ],
+          "values": [
+            220,
+            170
+          ],
+          "unit": "Triệu đồng"
+        }
+      }
+    ]
+  },
+  "py-da-basic-08-02": {
+    "title": "Ngày thành thứ tự các điểm",
+    "hint": "Đường đi xuống rồi lên; ba ngày chưa đủ kết luận xu hướng dài hạn.",
+    "cheats": [
+      {
+        "code": "ax.plot(dates, values, marker=\"o\")",
+        "meaning": "Vẽ đường và điểm"
+      },
+      {
+        "code": "ax.set_xlabel(\"Date\")",
+        "meaning": "Ghi trục thời gian"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Ngày",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Jan 01",
+            200
+          ],
+          [
+            "Jan 02",
+            190
+          ],
+          [
+            "Jan 03",
+            230
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Đặt các ngày theo thứ tự rồi nối điểm.",
+        "columns": [
+          "Ngày",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Jan 01",
+            200
+          ],
+          [
+            "Jan 02",
+            190
+          ],
+          [
+            "Jan 03",
+            230
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Đường đi xuống rồi lên; ba ngày chưa đủ kết luận xu hướng dài hạn.",
+        "columns": [
+          "Ngày",
+          "Doanh thu"
+        ],
+        "rows": [
+          [
+            "Jan 01",
+            200
+          ],
+          [
+            "Jan 02",
+            190
+          ],
+          [
+            "Jan 03",
+            230
+          ]
+        ],
+        "chart": {
+          "kind": "line",
+          "labels": [
+            "Jan 01",
+            "Jan 02",
+            "Jan 03"
+          ],
+          "values": [
+            200,
+            190,
+            230
+          ],
+          "unit": "Triệu đồng"
+        }
+      }
+    ]
+  },
+  "py-da-basic-08-03": {
+    "title": "Chọn hình theo câu hỏi",
+    "hint": "Biểu đồ sau mô tả ba khoảng của các số 10, 12, 15, 18, 20, 30.",
+    "cheats": [
+      {
+        "code": "ax.hist(values, bins=3)",
+        "meaning": "Xem dữ liệu tập trung ở đâu"
+      },
+      {
+        "code": "ax.scatter(x, y)",
+        "meaning": "Xem các cặp số liên hệ ra sao"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "Khoảng giá trị",
+          "Số quan sát"
+        ],
+        "rows": [
+          [
+            "10–<17",
+            3
+          ],
+          [
+            "17–<24",
+            2
+          ],
+          [
+            "24–30",
+            1
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Histogram đếm trong khoảng; scatter dùng mỗi cặp số làm một điểm.",
+        "columns": [
+          "Khoảng giá trị",
+          "Số quan sát"
+        ],
+        "rows": [
+          [
+            "10–<17",
+            3
+          ],
+          [
+            "17–<24",
+            2
+          ],
+          [
+            "24–30",
+            1
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Biểu đồ sau mô tả ba khoảng của các số 10, 12, 15, 18, 20, 30.",
+        "columns": [
+          "Khoảng giá trị",
+          "Số quan sát"
+        ],
+        "rows": [
+          [
+            "10–<17",
+            3
+          ],
+          [
+            "17–<24",
+            2
+          ],
+          [
+            "24–30",
+            1
+          ]
+        ],
+        "chart": {
+          "kind": "bar",
+          "labels": [
+            "10–<17",
+            "17–<24",
+            "24–30"
+          ],
+          "values": [
+            3,
+            2,
+            1
+          ],
+          "unit": "Số quan sát"
+        }
+      }
+    ]
+  },
+  "py-da-basic-08-04": {
+    "title": "Cộng Online trước khi vẽ tổng",
+    "hint": "Vẽ bảng đã tổng hợp; barplot trên bảng thô mặc định có thể cho mean 110.",
+    "cheats": [
+      {
+        "code": "df.groupby(\"channel\", as_index=False)[\"revenue\"].sum()",
+        "meaning": "Chuẩn bị tổng theo nhóm"
+      },
+      {
+        "code": "sns.barplot(data=summary, x=\"channel\", y=\"revenue\", errorbar=None)",
+        "meaning": "Vẽ từ bảng tổng"
+      }
+    ],
+    "scenes": [
+      {
+        "title": "1. Bảng trước khi xử lý",
+        "text": "Nhìn từng dòng và tên cột trước khi thực hiện thao tác.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            120
+          ],
+          [
+            "Online",
+            100
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "secondary": null
+      },
+      {
+        "title": "2. Thao tác đang thực hiện",
+        "text": "Gom kênh và cộng trước: Online 120 + 100 = 220.",
+        "columns": [
+          "channel",
+          "revenue"
+        ],
+        "rows": [
+          [
+            "Online",
+            120
+          ],
+          [
+            "Online",
+            100
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "removedRows": []
+      },
+      {
+        "title": "3. Kết quả sau thao tác",
+        "text": "Vẽ bảng đã tổng hợp; barplot trên bảng thô mặc định có thể cho mean 110.",
+        "columns": [
+          "channel",
+          "Tổng doanh thu"
+        ],
+        "rows": [
+          [
+            "Online",
+            220
+          ],
+          [
+            "Store",
+            170
+          ]
+        ],
+        "chart": {
+          "kind": "bar",
+          "labels": [
+            "Online",
+            "Store"
+          ],
+          "values": [
+            220,
+            170
+          ],
+          "unit": "Triệu đồng"
+        }
+      }
+    ]
+  }
+}

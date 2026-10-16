@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="18" fill="#F4F8F3"/>
+  <circle cx="320" cy="142" r="88" fill="#E2F0E5"/>
+  <path d="M320 63 389 103v79l-69 40-69-40v-79l69-40Z" fill="#168A4A"/>
+  <path d="M280 113v60m80-60v60m-80-30h80" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="268" text-anchor="middle" fill="#31563D" font-family="Arial,sans-serif" font-size="20" font-weight="700">HACKERRANK · SQL</text>
+</svg>

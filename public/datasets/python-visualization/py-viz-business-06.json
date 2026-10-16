@@ -1,0 +1,14 @@
+{
+  "stages": [
+    "Visit",
+    "Signup",
+    "Checkout",
+    "Purchase"
+  ],
+  "users": [
+    1000,
+    400,
+    180,
+    120
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "theory/applied-math",
+    "title": "Toán ứng dụng cho Phân tích dữ liệu",
+    "kind": "Lý thuyết",
+    "path": "/theory/applied-math",
+    "mode": "open"
+  },
+  {
+    "id": "theory/sql-advanced",
+    "title": "SQL cho Data Analyst (Nâng cao)",
+    "kind": "Lý thuyết",
+    "path": "/theory/sql-advanced",
+    "mode": "open"
+  },
+  {
+    "id": "theory/python-data-analyst-advanced",
+    "title": "Python cho Data Analyst (Nâng cao)",
+    "kind": "Lý thuyết",
+    "path": "/theory/python-data-analyst-advanced",
+    "mode": "open"
+  },
+  {
+    "id": "theory/python-data-analyst-intermediate",
+    "title": "Python cho Data Analyst (Trung cấp)",
+    "kind": "Lý thuyết",
+    "path": "/theory/python-data-analyst-intermediate",
+    "mode": "open"
+  },
+  {
+    "id": "theory/python-intermediate",
+    "title": "Lập trình Python (Trung cấp)",
+    "kind": "Lý thuyết",
+    "path": "/theory/python-intermediate",
+    "mode": "open"
+  },
+  {
+    "id": "theory/python-data-analyst",
+    "title": "Python cho Dân Data Analyst (Cơ bản)",
+    "kind": "Lý thuyết",
+    "path": "/theory/python-data-analyst",
+    "mode": "open"
+  },
+  {
+    "id": "certification/power-bi",
+    "title": "PL-300 · Power BI",
+    "kind": "Hướng dẫn chứng chỉ",
+    "path": "/certification/power-bi/guide/power-bi",
+    "mode": "approval"
+  },
+  {
+    "id": "practice/python",
+    "title": "Python cơ bản",
+    "kind": "Thực hành",
+    "path": "/practice/python",
+    "mode": "open"
+  },
+  {
+    "id": "practice/python-data-analyst",
+    "title": "Python cho Data Analyst",
+    "kind": "Thực hành",
+    "path": "/practice/python-data-analyst",
+    "mode": "approval"
+  },
+  {
+    "id": "practice/python-thinking",
+    "title": "150 bài tập luyện tư duy với Python",
+    "kind": "Thực hành",
+    "path": "/practice/python-thinking",
+    "mode": "approval"
+  },
+  {
+    "id": "practice/python-visualization",
+    "title": "Trực quan hóa dữ liệu bằng Python",
+    "kind": "Thực hành",
+    "path": "/practice/python-visualization",
+    "mode": "approval"
+  },
+  {
+    "id": "practice/sql",
+    "title": "SQL Cơ bản",
+    "kind": "Thực hành",
+    "path": "/practice/sql",
+    "mode": "open"
+  },
+  {
+    "id": "practice/sql-advanced",
+    "title": "SQL nâng cao",
+    "kind": "Thực hành",
+    "path": "/practice/sql-advanced",
+    "mode": "approval"
+  },
+  {
+    "id": "theory/python",
+    "title": "Lập trình python (cơ bản)",
+    "kind": "Lý thuyết",
+    "path": "/theory/python",
+    "mode": "open"
+  },
+  {
+    "id": "theory/sql",
+    "title": "SQL cho Data Analyst (Cơ bản)",
+    "kind": "Lý thuyết",
+    "path": "/theory/sql",
+    "mode": "open"
+  },
+  {
+    "id": "theory/da101",
+    "title": "DA101 – Nhập môn Data",
+    "kind": "Lý thuyết",
+    "path": "/theory/da101",
+    "mode": "open"
+  },
+  {
+    "id": "theory/google-sheets",
+    "title": "Google Sheets cho Data",
+    "kind": "Lý thuyết",
+    "path": "/theory/google-sheets",
+    "mode": "open"
+  },
+  {
+    "id": "theory/statistics",
+    "title": "Xác suất & thống kê",
+    "kind": "Lý thuyết",
+    "path": "/theory/statistics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/machine-learning",
+    "title": "Machine Learning nền tảng",
+    "kind": "Lý thuyết",
+    "path": "/theory/machine-learning",
+    "mode": "open"
+  },
+  {
+    "id": "theory/data-mindset",
+    "title": "Data Mindset",
+    "kind": "Lý thuyết",
+    "path": "/theory/data-mindset",
+    "mode": "open"
+  },
+  {
+    "id": "theory/ai",
+    "title": "AI cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/ai",
+    "mode": "open"
+  }
+]

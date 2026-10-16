@@ -1,0 +1,80 @@
+[
+  {
+    "id": "python-basic",
+    "title": "Python cơ bản",
+    "description": "Luyện viết code và giải bài toán từ những kỹ năng Python cơ bản.",
+    "level": "Cơ bản",
+    "tag": "Python",
+    "course": "practice/python",
+    "group": "mindset",
+    "subject": "python",
+    "cover": "python",
+    "sortOrder": 0,
+    "visible": true
+  },
+  {
+    "id": "python-data-analyst",
+    "title": "Python cho Data Analyst",
+    "description": "Luyện làm sạch, phân tích dữ liệu và tính chỉ số bằng Python.",
+    "level": "Ứng dụng",
+    "tag": "Python · Data Analyst",
+    "course": "practice/python-data-analyst",
+    "group": "mindset",
+    "subject": "python",
+    "cover": "python",
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
+    "id": "python-thinking",
+    "title": "150 bài tập luyện tư duy với Python",
+    "description": "Rèn tư duy logic và cách chia nhỏ bài toán khi viết Python.",
+    "level": "Cơ bản đến ứng dụng",
+    "tag": "Python · Tư duy",
+    "course": "practice/python-thinking",
+    "group": "mindset",
+    "subject": "python",
+    "cover": "python",
+    "sortOrder": 2,
+    "visible": true
+  },
+  {
+    "id": "python-visualization",
+    "title": "Trực quan hóa dữ liệu bằng Python",
+    "description": "Chọn biểu đồ phù hợp và trình bày dữ liệu rõ ràng bằng Python.",
+    "level": "Cơ bản đến ứng dụng",
+    "tag": "Python · Visualization",
+    "course": "practice/python-visualization",
+    "group": "mindset",
+    "subject": "python",
+    "cover": "python",
+    "sortOrder": 3,
+    "visible": true
+  },
+  {
+    "id": "sql-basic",
+    "title": "SQL Cơ bản",
+    "description": "Luyện lọc, kết hợp và tổng hợp dữ liệu bằng những truy vấn SQL.",
+    "level": "Cơ bản",
+    "tag": "SQL",
+    "course": "practice/sql",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 4,
+    "visible": true
+  },
+  {
+    "id": "sql-advanced",
+    "title": "SQL nâng cao",
+    "description": "Giải bài toán SQL nâng cao và tối ưu truy vấn trên SQL Server.",
+    "level": "Nâng cao",
+    "tag": "SQL Server · T-SQL",
+    "course": "practice/sql-advanced",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 5,
+    "visible": true
+  }
+]

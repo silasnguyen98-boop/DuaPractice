@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
+import { useAuth } from './authState'
 import { abResult, binomial, correlation, mean, normalCdf, normalRandom, poisson, sampleMeans, seededRandom } from './statisticsMath'
 const format = (value: number, digits=2) => value.toLocaleString('vi-VN',{maximumFractionDigits:digits})
 const xScale = (v:number,min:number,max:number) => 60+(v-min)/(max-min)*570
@@ -15,7 +16,8 @@ function Bars({values,labels,title,yLabel='Giá trị'}:{values:number[];labels:
 }
 function Choice({label,values,value,onChange}:{label:string;values:{value:string;label:string}[];value:string;onChange:(v:string)=>void}) {
  const id=useId()
- return <label className="stat-control" htmlFor={id}>{label}<select id={id} value={value} onChange={e=>onChange(e.target.value)}>{values.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+ const {requireAccess}=useAuth()
+ return <label className="stat-control" htmlFor={id}>{label}<select id={id} value={value} onChange={async e=>{const next=e.target.value;if(await requireAccess('view-result'))onChange(next)}}>{values.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
 }
 function Curve({z=1.96,shade=false}:{z?:number;shade?:boolean}) {
  const points=Array.from({length:161},(_,i)=>{const v=-4+i/20;return {v,x:xScale(v,-4,4),y:230-Math.exp(-v*v/2)*170}})

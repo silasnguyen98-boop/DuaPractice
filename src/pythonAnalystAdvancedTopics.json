@@ -1,0 +1,1237 @@
+[
+  {
+    "id": "py-da-advanced-01-01",
+    "language": "python",
+    "title": "1.1. Vectorization nâng cao",
+    "category": "Chương 1. Tối ưu xử lý dữ liệu với Pandas và NumPy",
+    "intro": "Vectorization biểu diễn phép tính theo mảng thay vì gọi hàm Python từng hàng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Vectorization biểu diễn phép tính theo mảng thay vì gọi hàm Python từng hàng. np.where, phép toán mask và broadcasting xử lý nhiều trường hợp mà vẫn giữ ý nghĩa rõ ràng.\n\nKiểm tra dtype, giá trị thiếu và thứ tự nhãn khi kết hợp pandas với NumPy. Tối ưu chỉ có ích khi kết quả khớp hợp đồng ban đầu."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mask áp dụng giảm 10% cho phần tử từ 20 trở lên; np.where không tự sửa dữ liệu gốc."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[10.0, 18.0, 27.0]\nTrue"
+      }
+    ],
+    "example": "import numpy as np\nvalues = np.array([10., 20., 30.])\nrate = np.where(values >= 20, 0.1, 0.0)\nresult = values * (1 - rate)\nprint(result.tolist())\nprint(bool(np.allclose(result, [10, 18, 27])))",
+    "notes": [
+      "Mask áp dụng giảm 10% cho phần tử từ 20 trở lên; np.where không tự sửa dữ liệu gốc."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-01-02",
+    "language": "python",
+    "title": "1.2. Memory optimization",
+    "category": "Chương 1. Tối ưu xử lý dữ liệu với Pandas và NumPy",
+    "intro": "Bộ nhớ phụ thuộc kiểu cột, nhãn index và bản sao trung gian, không chỉ kích thước file.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Bộ nhớ phụ thuộc kiểu cột, nhãn index và bản sao trung gian, không chỉ kích thước file. Chọn cột cần dùng và xem memory_usage(deep=True) trước khi tối ưu.\n\nDowncast có thể giảm bộ nhớ nhưng cần kiểm tra miền giá trị, precision và null. Không ép float về kiểu nhỏ chỉ vì số byte ít hơn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Downcast phù hợp vì miền 1–3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "int64 int8\nTrue\nTrue"
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([1,2,3], dtype=\"int64\")\nsmall = pd.to_numeric(s, downcast=\"integer\")\nprint(s.dtype.name, small.dtype.name)\nprint(bool(s.eq(small).all()))\nprint(small.memory_usage(index=False) < s.memory_usage(index=False))",
+    "notes": [
+      "Downcast phù hợp vì miền 1–3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-01-03",
+    "language": "python",
+    "title": "1.3. Categorical data types",
+    "category": "Chương 1. Tối ưu xử lý dữ liệu với Pandas và NumPy",
+    "intro": "Category lưu tập danh mục và các mã thay vì lặp chuỗi ở mỗi hàng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Category lưu tập danh mục và các mã thay vì lặp chuỗi ở mỗi hàng. Nó có thể giảm bộ nhớ cho cột có ít giá trị duy nhất lặp nhiều lần.\n\nDanh mục có thứ tự khác nhãn thông thường. Giữ categories nhất quán khi ghép tập dữ liệu; mã category không phải đại lượng để tính trung bình."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Thứ tự được định nghĩa theo nghiệp vụ, không theo alphabet hoặc mã nội bộ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "['low', 'low', 'medium', 'high']\n['low', 'medium', 'high']"
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([\"low\", \"high\", \"medium\", \"low\"])\ntype_ = pd.CategoricalDtype([\"low\", \"medium\", \"high\"], ordered=True)\nc = s.astype(type_)\nprint(c.sort_values().tolist())\nprint(c.cat.categories.tolist())",
+    "notes": [
+      "Thứ tự được định nghĩa theo nghiệp vụ, không theo alphabet hoặc mã nội bộ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-01-04",
+    "language": "python",
+    "title": "1.4. Chunk processing",
+    "category": "Chương 1. Tối ưu xử lý dữ liệu với Pandas và NumPy",
+    "intro": "Đọc CSV theo chunksize giảm lượng dữ liệu cần giữ cùng lúc.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Đọc CSV theo chunksize giảm lượng dữ liệu cần giữ cùng lúc. Một tổng có thể cộng từ tổng các chunk; mean cần cộng sum và count, không lấy trung bình các mean chunk.\n\nGroupby toàn cục, median hoặc loại trùng toàn bộ đòi hỏi thêm trạng thái hay thuật toán phù hợp. Chunk không tự làm mọi phép xử lý trở thành tiết kiệm bộ nhớ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Chunk cuối chỉ có một hàng; trung bình có trọng số sum/count vẫn là 30."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "150 5 30.0"
+      }
+    ],
+    "example": "import pandas as pd\nfrom io import StringIO\ntext = \"value\\n10\\n20\\n30\\n40\\n50\\n\"\ntotal = count = 0\nfor chunk in pd.read_csv(StringIO(text), chunksize=2):\n    total += chunk[\"value\"].sum()\n    count += chunk[\"value\"].count()\nprint(int(total), int(count), float(total/count))",
+    "notes": [
+      "Chunk cuối chỉ có một hàng; trung bình có trọng số sum/count vẫn là 30."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-01-05",
+    "language": "python",
+    "title": "1.5. Performance profiling",
+    "category": "Chương 1. Tối ưu xử lý dữ liệu với Pandas và NumPy",
+    "intro": "Profiling tìm nơi tiêu tốn thời gian hoặc số lần gọi; tối ưu thuật toán trước những thay đổi cú pháp nhỏ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Profiling tìm nơi tiêu tốn thời gian hoặc số lần gọi; tối ưu thuật toán trước những thay đổi cú pháp nhỏ. cProfile giúp xem gọi hàm, timeit đo thao tác nhỏ.\n\nBenchmark cần dữ liệu đại diện và nhiều lượt; thời gian trên browser không tương đương server. Giữ kiểm tra kết quả khi thay đổi implementation."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Kết quả 328350 kiểm tra hành vi; số giây cụ thể không được coi là chuẩn cố định."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "328350\nCalls recorded: True"
+      }
+    ],
+    "example": "import cProfile, pstats\ndef total_squares(n):\n    return sum(x*x for x in range(n))\nprofiler = cProfile.Profile()\nresult = profiler.runcall(total_squares, 100)\nstats = pstats.Stats(profiler)\nprint(result)\nprint(\"Calls recorded:\", stats.total_calls > 0)",
+    "notes": [
+      "Kết quả 328350 kiểm tra hành vi; số giây cụ thể không được coi là chuẩn cố định."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-02-01",
+    "language": "python",
+    "title": "2.1. Giới hạn của in-memory processing",
+    "category": "Chương 2. Xử lý dữ liệu lớn",
+    "intro": "In-memory cần dữ liệu và các bước trung gian vừa bộ nhớ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "In-memory cần dữ liệu và các bước trung gian vừa bộ nhớ. Một merge hoặc sort có thể dùng nhiều bộ nhớ hơn bảng đầu vào.\n\nƯớc lượng dtype, số hàng và hệ số trung gian trước khi quyết định công cụ. Bộ nhớ khả dụng còn dùng cho runtime, các process khác và hệ điều hành."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Đây là ước lượng cho năm cột số 8 byte, chưa gồm index, object và overhead."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Raw estimate MB: 40.0\nWith 3x intermediates MB: 120.0"
+      }
+    ],
+    "example": "rows = 1_000_000\nbytes_per_row = 8 * 5\nraw_mb = rows * bytes_per_row / 1_000_000\nprint(\"Raw estimate MB:\", raw_mb)\nprint(\"With 3x intermediates MB:\", raw_mb * 3)",
+    "notes": [
+      "Đây là ước lượng cho năm cột số 8 byte, chưa gồm index, object và overhead."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-02-02",
+    "language": "python",
+    "title": "2.2. Parquet và columnar storage",
+    "category": "Chương 2. Xử lý dữ liệu lớn",
+    "intro": "Parquet lưu theo cột, phù hợp đọc chọn cột và nén dữ liệu phân tích.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Parquet lưu theo cột, phù hợp đọc chọn cột và nén dữ liệu phân tích. Nó giữ schema tốt hơn CSV trong nhiều quy trình.\n\nLợi ích phụ thuộc layout, row group, partition và query; đọc ít cột không bảo đảm mọi thao tác nhanh hơn. Kiểm tra schema sau round-trip."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ví dụ chỉ đọc amount; không cần file ngoài. Cấu hình phân vùng cần xét query thực."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "['amount']\n60.0"
+      }
+    ],
+    "example": "import pandas as pd\nimport pyarrow\nfrom io import BytesIO\ndf = pd.DataFrame({\"id\": [1,2,3], \"amount\": [10.,20.,30.], \"channel\": [\"web\",\"app\",\"web\"]})\nbuffer = BytesIO()\ndf.to_parquet(buffer, index=False, engine=\"pyarrow\")\nbuffer.seek(0)\nselected = pd.read_parquet(buffer, columns=[\"amount\"], engine=\"pyarrow\")\nprint(selected.columns.tolist())\nprint(float(selected[\"amount\"].sum()))",
+    "notes": [
+      "Ví dụ chỉ đọc amount; không cần file ngoài. Cấu hình phân vùng cần xét query thực."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-02-03",
+    "language": "python",
+    "title": "2.3. Lazy evaluation",
+    "category": "Chương 2. Xử lý dữ liệu lớn",
+    "intro": "Lazy evaluation lưu kế hoạch thay vì thực hiện ngay mỗi bước.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Lazy evaluation lưu kế hoạch thay vì thực hiện ngay mỗi bước. Điều này cho phép tối ưu như đẩy filter và chọn cột về gần nguồn.\n\nĐiểm collect/compute kích hoạt chạy. Giữ ít dữ liệu đầu ra vẫn không bảo đảm nguồn có thể đọc ít nếu thao tác yêu cầu toàn cục."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "LazyFrame tạo kế hoạch; collect chạy và trả tổng 50."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[50]"
+      }
+    ],
+    "example": "import polars as pl\nquery = (pl.DataFrame({\"amount\": [10,20,30]})\n         .lazy().filter(pl.col(\"amount\") >= 20)\n         .select(pl.col(\"amount\").sum()))\nresult = query.collect()\nprint(result[\"amount\"].to_list())",
+    "notes": [
+      "LazyFrame tạo kế hoạch; collect chạy và trả tổng 50."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-02-04",
+    "language": "python",
+    "title": "2.4. Dask cơ bản",
+    "category": "Chương 2. Xử lý dữ liệu lớn",
+    "intro": "Dask chia DataFrame thành các partition và lập task graph.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Dask chia DataFrame thành các partition và lập task graph. Nó có thể xử lý dữ liệu lớn hơn RAM với cấu hình và workload phù hợp, nhưng shuffle và join vẫn có chi phí.\n\nVí dụ web minh họa phép tổng có thể kết hợp theo partition. Code Dask thật ở dưới chạy trên máy riêng sau khi cài dask[dataframe]; không phải cluster chạy trong DataLab."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Kết hợp tổng cục bộ thành tổng toàn cục; không suy ra median bằng median các partition."
+      },
+      {
+        "title": "Ví dụ Dask trên máy riêng",
+        "text": "Cài bằng python -m pip install \"dask[dataframe]\". Với bảng lớn, đặt partition phù hợp; ví dụ nhỏ chỉ minh họa API.",
+        "code": "import pandas as pd\nimport dask.dataframe as dd\ndf = dd.from_pandas(pd.DataFrame({\"amount\": [10,20,30]}), npartitions=2)\nprint(df.amount.sum().compute())"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[30, 70, 50]\n150"
+      }
+    ],
+    "example": "partitions = [[10,20], [30,40], [50]]\npartial_sums = [sum(part) for part in partitions]\nprint(partial_sums)\nprint(sum(partial_sums))",
+    "notes": [
+      "Kết hợp tổng cục bộ thành tổng toàn cục; không suy ra median bằng median các partition."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-02-05",
+    "language": "python",
+    "title": "2.5. Polars cơ bản",
+    "category": "Chương 2. Xử lý dữ liệu lớn",
+    "intro": "Polars dùng biểu thức theo cột và hỗ trợ eager/lazy API.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Polars dùng biểu thức theo cột và hỗ trợ eager/lazy API. Expr mô tả cách biến đổi hoặc tổng hợp, khác callback xử lý từng hàng.\n\nKhông giả định hành vi index giống pandas. Kiểm tra null, schema và dữ liệu đầu ra khi chuyển công cụ; chọn theo workload đã đo."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Kết quả được sort để đầu ra ổn định; group_by không mặc định thứ tự nhóm mong muốn."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'channel': ['app', 'web'], 'amount': [40, 30]}"
+      }
+    ],
+    "example": "import polars as pl\ndf = pl.DataFrame({\"channel\": [\"web\",\"web\",\"app\"], \"amount\": [10,20,40]})\nresult = df.group_by(\"channel\").agg(pl.col(\"amount\").sum()).sort(\"channel\")\nprint(result.to_dict(as_series=False))",
+    "notes": [
+      "Kết quả được sort để đầu ra ổn định; group_by không mặc định thứ tự nhóm mong muốn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-01",
+    "language": "python",
+    "title": "3.1. Data pipeline architecture",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "Pipeline cần phân tách nguồn, landing, chuẩn hóa, validation, mô hình phân tích và đầu ra.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Pipeline cần phân tách nguồn, landing, chuẩn hóa, validation, mô hình phân tích và đầu ra. Mỗi bước có đầu vào, đầu ra và trách nhiệm rõ.\n\nTheo dõi lineage và phiên bản để tái lập báo cáo. Ví dụ dưới mô tả các bước bằng hàm nhỏ, không yêu cầu dịch vụ ngoài."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Các hàm chỉ làm một việc và dữ liệu đi theo một hướng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'count': 3, 'total': 60}"
+      }
+    ],
+    "example": "def extract():\n    return [\"10\", \"20\", \"30\"]\ndef transform(raw):\n    return [int(value) for value in raw]\ndef report(values):\n    return {\"count\": len(values), \"total\": sum(values)}\nprint(report(transform(extract())))",
+    "notes": [
+      "Các hàm chỉ làm một việc và dữ liệu đi theo một hướng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-02",
+    "language": "python",
+    "title": "3.2. ETL và ELT",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "ETL biến đổi trước khi load vào hệ đích; ELT load rồi biến đổi trong hệ đích.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "ETL biến đổi trước khi load vào hệ đích; ELT load rồi biến đổi trong hệ đích. Chọn theo governance, khả năng hệ đích và yêu cầu dữ liệu thô.\n\nKhông có kiến trúc tốt nhất cho mọi nguồn. Hợp đồng schema và quy tắc dữ liệu cần giữ nhất quán dù thứ tự bước thay đổi."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ví dụ giản lược chỉ thể hiện thời điểm biến đổi; isdigit không đủ cho mọi định dạng số thực hoặc số âm."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "ETL clean total: 30\nELT landing rows: 3"
+      }
+    ],
+    "example": "raw = [\"10\", \"bad\", \"20\"]\nclean = [int(x) for x in raw if x.isdigit()]\nlanding = list(raw)\nprint(\"ETL clean total:\", sum(clean))\nprint(\"ELT landing rows:\", len(landing))",
+    "notes": [
+      "Ví dụ giản lược chỉ thể hiện thời điểm biến đổi; isdigit không đủ cho mọi định dạng số thực hoặc số âm."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-03",
+    "language": "python",
+    "title": "3.3. Extraction từ API và database",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "Trích xuất cần pagination, schema, timeout và khả năng tiếp tục khi lỗi.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Trích xuất cần pagination, schema, timeout và khả năng tiếp tục khi lỗi. Giữ cursor/watermark và khóa nguồn để đối chiếu.\n\nCode mẫu dùng payload giả lập và SQLite trong bộ nhớ; không gọi API thật hoặc cần credential. Tham số query nên được bind thay vì ghép chuỗi."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "API giả lập có hai page; database query dùng placeholder và cùng tập dữ liệu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "30"
+      }
+    ],
+    "example": "import sqlite3\npages = [{\"rows\": [{\"id\":1,\"amount\":10}]}, {\"rows\": [{\"id\":2,\"amount\":20}]}]\nrows = [row for page in pages for row in page[\"rows\"]]\nwith sqlite3.connect(\":memory:\") as db:\n    db.execute(\"CREATE TABLE sales (id INTEGER, amount INTEGER)\")\n    db.executemany(\"INSERT INTO sales VALUES (?, ?)\", [(r[\"id\"],r[\"amount\"]) for r in rows])\n    print(db.execute(\"SELECT SUM(amount) FROM sales WHERE amount >= ?\", (10,)).fetchone()[0])",
+    "notes": [
+      "API giả lập có hai page; database query dùng placeholder và cùng tập dữ liệu."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-04",
+    "language": "python",
+    "title": "3.4. Automated data cleaning",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "Tự động hóa quy tắc kiểm tra nhưng giữ báo cáo lỗi để người phụ trách xem xét.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Tự động hóa quy tắc kiểm tra nhưng giữ báo cáo lỗi để người phụ trách xem xét. Một pipeline không nên lặng lẽ sửa tất cả giá trị để chạy thành công.\n\nPhân biệt lỗi dữ liệu cần quarantine với lỗi code cần dừng. Ghi rõ quy tắc và số hàng bị ảnh hưởng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hai hàng không hợp lệ được giữ trong tập lỗi, không đổi thành 0."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Accepted/rejected: 1 2"
+      }
+    ],
+    "example": "import pandas as pd\ndef clean(raw):\n    df = raw.copy()\n    df[\"amount\"] = pd.to_numeric(df[\"amount\"], errors=\"coerce\")\n    valid = df[\"amount\"].notna() & df[\"amount\"].ge(0)\n    return df.loc[valid], df.loc[~valid]\ngood, bad = clean(pd.DataFrame({\"amount\": [\"10\",\"bad\",\"-2\"]}))\nprint(\"Accepted/rejected:\", len(good), len(bad))",
+    "notes": [
+      "Hai hàng không hợp lệ được giữ trong tập lỗi, không đổi thành 0."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-05",
+    "language": "python",
+    "title": "3.5. Scheduling và workflow automation",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "Workflow cần lịch chạy, phụ thuộc, retry, timeout và idempotency.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Workflow cần lịch chạy, phụ thuộc, retry, timeout và idempotency. Chạy lại cùng input không nên tạo bản ghi trùng.\n\nCron phù hợp tác vụ đơn giản; scheduler có dependency phù hợp workflow phức tạp. Trong web chỉ minh họa idempotency, không tạo cron thật."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Upsert theo khóa giúp lần chạy lại không nhân số dòng; hệ thực cần transaction và chính sách cập nhật."
+      },
+      {
+        "title": "Lịch trên máy/server riêng",
+        "text": "Ví dụ cron chạy hằng ngày; dùng đường dẫn interpreter của venv và timezone đã thống nhất.",
+        "code": "0 7 * * * /path/to/.venv/bin/python /path/to/pipeline.py"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "2 30"
+      }
+    ],
+    "example": "output = {}\ndef load(rows):\n    for row in rows:\n        output[row[\"id\"]] = row[\"amount\"]\nrows = [{\"id\":1,\"amount\":10}, {\"id\":2,\"amount\":20}]\nload(rows); load(rows)\nprint(len(output), sum(output.values()))",
+    "notes": [
+      "Upsert theo khóa giúp lần chạy lại không nhân số dòng; hệ thực cần transaction và chính sách cập nhật."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-03-06",
+    "language": "python",
+    "title": "3.6. Logging và error handling",
+    "category": "Chương 3. Data pipeline và tự động hóa",
+    "intro": "Log cần run_id, stage, số hàng và lỗi có ngữ cảnh.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Log cần run_id, stage, số hàng và lỗi có ngữ cảnh. Lỗi dự kiến có thể được xử lý theo chính sách; lỗi bất ngờ nên làm run thất bại để điều tra.\n\nRetry chỉ khi lỗi có khả năng tạm thời, có backoff và giới hạn. Không ghi secret hay payload nhạy cảm vào log."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mẫu ghi trạng thái, không ghi dữ liệu nguồn; catch chỉ ValueError thay vì mọi exception."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[{'stage': 'parse', 'status': 'ok'}, {'stage': 'parse', 'status': 'rejected'}]\n[10]"
+      }
+    ],
+    "example": "events = []\ndef process(value):\n    try:\n        result = int(value)\n    except ValueError:\n        events.append({\"stage\":\"parse\", \"status\":\"rejected\"})\n        return None\n    events.append({\"stage\":\"parse\", \"status\":\"ok\"})\n    return result\nvalues = [process(x) for x in [\"10\",\"bad\"]]\nprint(events)\nprint([x for x in values if x is not None])",
+    "notes": [
+      "Mẫu ghi trạng thái, không ghi dữ liệu nguồn; catch chỉ ValueError thay vì mọi exception."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-01",
+    "language": "python",
+    "title": "4.1. Statistical inference",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "Suy luận nối mẫu quan sát với population dưới mô hình và thiết kế lấy mẫu.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Suy luận nối mẫu quan sát với population dưới mô hình và thiết kế lấy mẫu. Ước lượng cần đi kèm độ bất định và giới hạn khái quát.\n\nMẫu lớn không sửa confounding hay selection bias. Ví dụ interval cho mean yêu cầu quan sát phù hợp, không chỉ tính được bằng thư viện."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Khoảng là interval cho mean theo giả định; không phải khoảng chứa 95% từng quan sát."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "12.0\n[10.04, 13.96]"
+      }
+    ],
+    "example": "import numpy as np\nfrom scipy.stats import t, sem\nx = np.array([10,12,11,13,14], dtype=float)\nci = t.interval(0.95, len(x)-1, loc=x.mean(), scale=sem(x))\nprint(round(float(x.mean()),2))\nprint([round(float(v),2) for v in ci])",
+    "notes": [
+      "Khoảng là interval cho mean theo giả định; không phải khoảng chứa 95% từng quan sát."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-02",
+    "language": "python",
+    "title": "4.2. Advanced hypothesis testing",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "Chọn test theo đơn vị độc lập, thiết kế paired/unpaired và biến đích.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Chọn test theo đơn vị độc lập, thiết kế paired/unpaired và biến đích. Dữ liệu trước/sau trên cùng người khác hai nhóm độc lập.\n\nĐịnh nghĩa H0, H1 và alpha trước; kiểm tra assumptions và báo effect size. P-value không là xác suất giả thuyết đúng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Cặp được giữ theo người; hoán đổi thứ tự một bên làm mất thiết kế paired."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Mean paired change: 1.8\np: 0.0086"
+      }
+    ],
+    "example": "from scipy.stats import ttest_rel\nbefore = [10,12,9,11,13]\nafter = [12,13,11,14,14]\ntest = ttest_rel(after, before)\nprint(\"Mean paired change:\", sum(a-b for a,b in zip(after,before))/len(before))\nprint(\"p:\", round(float(test.pvalue),4))",
+    "notes": [
+      "Cặp được giữ theo người; hoán đổi thứ tự một bên làm mất thiết kế paired."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-03",
+    "language": "python",
+    "title": "4.3. Effect size và statistical power",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "Effect size đo độ lớn tác động; power là khả năng phát hiện theo mô hình khi tác động tồn tại.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Effect size đo độ lớn tác động; power là khả năng phát hiện theo mô hình khi tác động tồn tại. Cỡ mẫu, alpha, variance và mức tác động tối thiểu đều ảnh hưởng.\n\nSignificant không đồng nghĩa có giá trị nghiệp vụ. Tính cỡ mẫu cần giả định và kiểm tra đơn vị randomization."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Đây là ước lượng t-test hai nhóm độc lập cân bằng; không dùng n này cho mọi A/B metric."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Approx n per group: 64"
+      }
+    ],
+    "example": "from statsmodels.stats.power import TTestIndPower\nanalysis = TTestIndPower()\nn = analysis.solve_power(effect_size=0.5, alpha=0.05, power=0.8, ratio=1)\nprint(\"Approx n per group:\", int(__import__(\"math\").ceil(n)))",
+    "notes": [
+      "Đây là ước lượng t-test hai nhóm độc lập cân bằng; không dùng n này cho mọi A/B metric."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-04",
+    "language": "python",
+    "title": "4.4. A/B testing",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "A/B test cần randomization, exposure, metric và cửa sổ đo xác định trước.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "A/B test cần randomization, exposure, metric và cửa sổ đo xác định trước. Kiểm tra sample ratio mismatch và dữ liệu thất thoát trước kết quả.\n\nKhông xem p liên tục rồi dừng tùy ý nếu dùng fixed-horizon test. Báo chênh lệch tuyệt đối, tương đối và interval thích hợp."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Lift 0.03 là 3 điểm phần trăm, không phải 3% tương đối. Ví dụ giả định đơn vị độc lập và phân nhóm hợp lệ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Absolute lift: 0.03\np: 0.0496"
+      }
+    ],
+    "example": "from statsmodels.stats.proportion import proportions_ztest\ncounts = [120,150]; totals = [1000,1000]\nz,p = proportions_ztest(counts, totals)\nprint(\"Absolute lift:\", round(counts[1]/totals[1]-counts[0]/totals[0],3))\nprint(\"p:\", round(float(p),4))",
+    "notes": [
+      "Lift 0.03 là 3 điểm phần trăm, không phải 3% tương đối. Ví dụ giả định đơn vị độc lập và phân nhóm hợp lệ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-05",
+    "language": "python",
+    "title": "4.5. Multiple testing",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "Kiểm tra nhiều giả thuyết tăng xác suất phát hiện giả.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Kiểm tra nhiều giả thuyết tăng xác suất phát hiện giả. Bonferroni/Holm kiểm soát family-wise error; Benjamini–Hochberg kiểm soát false discovery rate theo điều kiện phương pháp.\n\nChọn family và phương pháp trước khi xem kết quả. Điều chỉnh p không khắc phục thiết kế lấy mẫu kém."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Holm điều chỉnh ba test cùng family; diễn giải kết quả cùng effect size và ngữ cảnh."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[True, False, False]\n[0.03, 0.06, 0.2]"
+      }
+    ],
+    "example": "from statsmodels.stats.multitest import multipletests\npvalues = [0.01,0.03,0.2]\nreject, adjusted, _, _ = multipletests(pvalues, alpha=0.05, method=\"holm\")\nprint(reject.tolist())\nprint(adjusted.round(3).tolist())",
+    "notes": [
+      "Holm điều chỉnh ba test cùng family; diễn giải kết quả cùng effect size và ngữ cảnh."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-04-06",
+    "language": "python",
+    "title": "4.6. Bootstrap và resampling",
+    "category": "Chương 4. Thống kê và kiểm định nâng cao",
+    "intro": "Bootstrap lấy lại mẫu có hoàn lại để xấp xỉ độ bất định của một statistic.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Bootstrap lấy lại mẫu có hoàn lại để xấp xỉ độ bất định của một statistic. Thiết kế resampling cần giữ cấu trúc phụ thuộc như cluster hoặc thời gian.\n\nBootstrap không tự sửa mẫu lệch hoặc biến thiếu. Chọn số lần lặp và seed để tái lập, kiểm tra sự ổn định interval."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mẫu iid được resample theo hàng; chuỗi thời gian cần block/bootstrap phù hợp, không xáo trộn độc lập tùy ý."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Percentile CI: [10.8, 13.2]"
+      }
+    ],
+    "example": "import numpy as np\nx = np.array([10.,12.,11.,13.,14.])\nrng = np.random.default_rng(42)\nmeans = rng.choice(x, size=(1000,len(x)), replace=True).mean(axis=1)\nprint(\"Percentile CI:\", np.quantile(means,[0.025,0.975]).round(2).tolist())",
+    "notes": [
+      "Mẫu iid được resample theo hàng; chuỗi thời gian cần block/bootstrap phù hợp, không xáo trộn độc lập tùy ý."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-05-01",
+    "language": "python",
+    "title": "5.1. Time series decomposition",
+    "category": "Chương 5. Phân tích chuỗi thời gian nâng cao",
+    "intro": "Decomposition tách quan sát thành trend, seasonality và residual theo mô hình cộng hoặc nhân.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Decomposition tách quan sát thành trend, seasonality và residual theo mô hình cộng hoặc nhân. Chọn period theo kiến thức lịch và dữ liệu.\n\nCần đủ chu kỳ và xử lý thiếu; decomposition hai phía có thể dùng tương lai nên không dùng trực tiếp làm đặc trưng dự báo ở quá khứ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Period=4 chỉ là dữ liệu giả lập; không gán period theo tên file hoặc số điểm tùy ý."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Seasonal period: [-0.5, 1.5, -1.5, 0.5]\nTrend finite: 12"
+      }
+    ],
+    "example": "import numpy as np\nfrom statsmodels.tsa.seasonal import seasonal_decompose\nx = np.tile([10.,12.,9.,11.],4) + np.arange(16)*0.2\nresult = seasonal_decompose(x, model=\"additive\", period=4)\nprint(\"Seasonal period:\", np.round(result.seasonal[:4],2).tolist())\nprint(\"Trend finite:\", int(np.isfinite(result.trend).sum()))",
+    "notes": [
+      "Period=4 chỉ là dữ liệu giả lập; không gán period theo tên file hoặc số điểm tùy ý."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-05-02",
+    "language": "python",
+    "title": "5.2. Stationarity",
+    "category": "Chương 5. Phân tích chuỗi thời gian nâng cao",
+    "intro": "Stationarity xét đặc tính thống kê ổn định theo thời gian trong mô hình.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Stationarity xét đặc tính thống kê ổn định theo thời gian trong mô hình. Nhiều phương pháp ARMA giả định dạng stationary, có thể cần differencing.\n\nADF và KPSS có giả thuyết gốc khác nhau; p-value bị ảnh hưởng cỡ mẫu, trend và lựa chọn lag. Không coi một test là chứng minh tuyệt đối."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "ADF có H0 unit root; ví dụ noise giả lập không đại diện mọi chuỗi thực."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "ADF p: 0.0\nDifferenced length: 79"
+      }
+    ],
+    "example": "import numpy as np\nfrom statsmodels.tsa.stattools import adfuller\nx = np.random.default_rng(42).normal(size=80)\nstat,p,*_ = adfuller(x, maxlag=2, autolag=None)\nprint(\"ADF p:\", round(float(p),4))\nprint(\"Differenced length:\", len(np.diff(x)))",
+    "notes": [
+      "ADF có H0 unit root; ví dụ noise giả lập không đại diện mọi chuỗi thực."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-05-03",
+    "language": "python",
+    "title": "5.3. Autocorrelation",
+    "category": "Chương 5. Phân tích chuỗi thời gian nâng cao",
+    "intro": "ACF đo quan hệ giữa chuỗi và các lag; PACF kiểm soát các lag trung gian trong mô hình tuyến tính.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "ACF đo quan hệ giữa chuỗi và các lag; PACF kiểm soát các lag trung gian trong mô hình tuyến tính. Dùng cùng plot và kiến thức nguồn.\n\nTrend hoặc mùa vụ có thể tạo autocorrelation; sampling đều và thứ tự thời gian là điều kiện đầu tiên. Không chọn mô hình chỉ từ một đỉnh đơn lẻ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Chuỗi lặp hai điểm cho pattern ACF; mẫu rất ngắn nên không dùng để suy luận quy trình ngoài mẫu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[1.0, -0.875, 0.75, -0.625]"
+      }
+    ],
+    "example": "import numpy as np\nfrom statsmodels.tsa.stattools import acf\nx = np.array([1.,2.,1.,2.,1.,2.,1.,2.])\nprint(acf(x,nlags=3,fft=False).round(3).tolist())",
+    "notes": [
+      "Chuỗi lặp hai điểm cho pattern ACF; mẫu rất ngắn nên không dùng để suy luận quy trình ngoài mẫu."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-05-04",
+    "language": "python",
+    "title": "5.4. ARIMA và SARIMA cơ bản",
+    "category": "Chương 5. Phân tích chuỗi thời gian nâng cao",
+    "intro": "ARIMA mô hình hóa phần AR, differencing và MA; SARIMA thêm thành phần theo period mùa vụ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "ARIMA mô hình hóa phần AR, differencing và MA; SARIMA thêm thành phần theo period mùa vụ. Chọn cấu hình từ giả định và backtest, không tối ưu fit toàn bộ dữ liệu.\n\nARIMA(p,d,q) khác seasonal_order(P,D,Q,s). Kiểm tra hội tụ, residual và baseline; dữ liệu ngắn không hỗ trợ cấu hình quá phức tạp."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Code chạy ARIMA đơn giản; SARIMA dùng thêm seasonal_order và cần đủ chu kỳ."
+      },
+      {
+        "title": "Cấu hình mùa vụ",
+        "text": "Ví dụ chạy khi có chuỗi nhiều chu kỳ, đều tần suất. Không fit cấu hình này lên mẫu 40 điểm chỉ để có kết quả.",
+        "code": "from statsmodels.tsa.statespace.sarimax import SARIMAX\nmodel = SARIMAX(series, order=(1,1,1), seasonal_order=(1,1,1,12))\nresult = model.fit()"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Forecast count: 2\nFinite: True"
+      }
+    ],
+    "example": "import numpy as np\nfrom statsmodels.tsa.arima.model import ARIMA\nx = 10 + np.random.default_rng(42).normal(size=40)\nfit = ARIMA(x, order=(1,0,0)).fit()\nforecast = fit.forecast(2)\nprint(\"Forecast count:\", len(forecast))\nprint(\"Finite:\", bool(np.isfinite(forecast).all()))",
+    "notes": [
+      "Code chạy ARIMA đơn giản; SARIMA dùng thêm seasonal_order và cần đủ chu kỳ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-05-05",
+    "language": "python",
+    "title": "5.5. Forecast evaluation",
+    "category": "Chương 5. Phân tích chuỗi thời gian nâng cao",
+    "intro": "Chia dữ liệu theo thời gian và dùng rolling-origin evaluation để mô phỏng quyết định thực.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Chia dữ liệu theo thời gian và dùng rolling-origin evaluation để mô phỏng quyết định thực. Giữ tập cuối để đánh giá và so sánh baseline naive/seasonal naive.\n\nMAE, RMSE và MAPE có ý nghĩa khác nhau; MAPE gặp vấn đề khi actual bằng 0. Không dùng kết quả fit trong mẫu thay cho hiệu năng dự báo."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Sai số 10,10,20 làm RMSE nhạy hơn với sai số lớn; còn cần đánh giá từng horizon."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "MAE: 13.33\nRMSE: 14.14"
+      }
+    ],
+    "example": "import numpy as np\nactual = np.array([100.,120.,90.])\npred = np.array([110.,110.,110.])\nerror = actual - pred\nprint(\"MAE:\", round(float(np.abs(error).mean()),2))\nprint(\"RMSE:\", round(float(np.sqrt((error**2).mean())),2))",
+    "notes": [
+      "Sai số 10,10,20 làm RMSE nhạy hơn với sai số lớn; còn cần đánh giá từng horizon."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-01",
+    "language": "python",
+    "title": "6.1. Advanced cohort analysis",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "Cohort so sánh theo tuổi kể từ sự kiện đầu vào, có thể phân tầng theo kênh hoặc sản phẩm.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Cohort so sánh theo tuổi kể từ sự kiện đầu vào, có thể phân tầng theo kênh hoặc sản phẩm. Giữ đúng mẫu số ban đầu và trạng thái đã quan sát từng kỳ.\n\nCohort trẻ chưa có đủ thời gian để đạt các kỳ sau; ô đó không phải retention=0. Báo số khách và lịch quan sát cùng tỷ lệ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Cohort tháng 1 có 2 khách, còn 1 khách active ở age1; cohort tháng 2 chưa có age1."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{(1, 0): 1.0, (1, 1): 0.5, (2, 0): 1.0}"
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"customer\":[\"A\",\"A\",\"B\",\"C\"],\"month\":[1,2,1,2]})\ndf[\"cohort\"] = df.groupby(\"customer\")[\"month\"].transform(\"min\")\ndf[\"age\"] = df[\"month\"]-df[\"cohort\"]\ncounts = df.groupby([\"cohort\",\"age\"])[\"customer\"].nunique()\nbase = counts.xs(0,level=\"age\")\nprint((counts / counts.index.get_level_values(\"cohort\").map(base)).to_dict())",
+    "notes": [
+      "Cohort tháng 1 có 2 khách, còn 1 khách active ở age1; cohort tháng 2 chưa có age1."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-02",
+    "language": "python",
+    "title": "6.2. Customer lifetime value",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "CLV ước lượng giá trị tương lai theo horizon, margin, retention và discount; không chỉ tổng doanh thu lịch sử.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "CLV ước lượng giá trị tương lai theo horizon, margin, retention và discount; không chỉ tổng doanh thu lịch sử. Cần chọn mô hình theo dữ liệu và quyết định.\n\nMô hình đơn giản giả định retention và margin ổn định; kiểm tra sensitivity và cohort. Không xem một công thức minh họa như định giá thật cho từng người."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Đây là kịch bản 3 kỳ với giả định rõ ràng, không là CLV được học từ dữ liệu thực."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Scenario CLV: 164.09"
+      }
+    ],
+    "example": "margin = 100\nretention = 0.8\ndiscount = 0.1\nhorizon = 3\nclv = sum(margin * retention**period / (1+discount)**period for period in range(1,horizon+1))\nprint(\"Scenario CLV:\", round(clv,2))",
+    "notes": [
+      "Đây là kịch bản 3 kỳ với giả định rõ ràng, không là CLV được học từ dữ liệu thực."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-03",
+    "language": "python",
+    "title": "6.3. Churn analysis chuyên sâu",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "Churn cần định nghĩa cửa sổ inactive, exposure và nhãn theo thời điểm.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Churn cần định nghĩa cửa sổ inactive, exposure và nhãn theo thời điểm. Tránh leakage từ hành vi sau ngày dự báo.\n\nCensoring xảy ra khi chưa quan sát đủ thời gian; không gán khách mới thành retained chỉ vì chưa có cơ hội churn. Hệ không hợp đồng cần giả định khác hệ subscription."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ngưỡng 30 ngày là giả định nghiệp vụ của ví dụ; không là định nghĩa churn chung."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Inactive >=30 days: [False, True, True]\nDays: [7, 31, 62]"
+      }
+    ],
+    "example": "import pandas as pd\nsnapshot = pd.Timestamp(\"2026-02-01\")\nlast = pd.to_datetime([\"2026-01-25\",\"2026-01-01\",\"2025-12-01\"])\ndays = (snapshot-last).days\nprint(\"Inactive >=30 days:\", (days>=30).tolist())\nprint(\"Days:\", days.tolist())",
+    "notes": [
+      "Ngưỡng 30 ngày là giả định nghiệp vụ của ví dụ; không là định nghĩa churn chung."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-04",
+    "language": "python",
+    "title": "6.4. Funnel và conversion analysis",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "Conversion cần xác định mẫu số đủ điều kiện, sự kiện theo thứ tự và cửa sổ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Conversion cần xác định mẫu số đủ điều kiện, sự kiện theo thứ tự và cửa sổ. Segment hoặc device có thể làm tỷ lệ tổng gây hiểu nhầm.\n\nSo sánh cùng cohort và thời gian; không gộp event count với user count. Các lượt thử lặp và hành trình đa thiết bị cần chính sách rõ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Conversion tổng dùng tổng tử/mẫu số, không lấy trung bình hai tỷ lệ nhóm khi sizes khác nhau."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[0.2, 0.3]\nOverall: 0.23333333333333334"
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"segment\":[\"web\",\"app\"],\"visitors\":[100,50],\"buyers\":[20,15]})\ndf[\"conversion\"] = df[\"buyers\"]/df[\"visitors\"]\nprint(df[\"conversion\"].tolist())\nprint(\"Overall:\", df[\"buyers\"].sum()/df[\"visitors\"].sum())",
+    "notes": [
+      "Conversion tổng dùng tổng tử/mẫu số, không lấy trung bình hai tỷ lệ nhóm khi sizes khác nhau."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-05",
+    "language": "python",
+    "title": "6.5. Customer segmentation chuyên sâu",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "Segmentation có thể dùng hành vi đa chiều, nhưng phải chuẩn hóa ý nghĩa, chọn tiêu chí và kiểm tra ổn định.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Segmentation có thể dùng hành vi đa chiều, nhưng phải chuẩn hóa ý nghĩa, chọn tiêu chí và kiểm tra ổn định. Các nhóm nên dẫn đến một hành động có thể đánh giá.\n\nCluster label không là thứ hạng tự nhiên. Ví dụ dùng phân vị spend và tần suất minh họa quy tắc; không gọi đây là mô hình clustering."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ngưỡng dựa trên mẫu nên cần đánh giá drift; nhóm other gồm nhiều hành vi, không có cùng ý nghĩa."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "[{'customer': 'A', 'segment': 'other'}, {'customer': 'B', 'segment': 'other'}, {'customer': 'C', 'segment': 'loyal-high'}, {'customer': 'D', 'segment': 'other'}]"
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"customer\":[\"A\",\"B\",\"C\",\"D\"],\"spend\":[100,300,700,900],\"frequency\":[1,2,5,2]})\nthreshold = df[\"spend\"].median()\ndf[\"segment\"] = [\"loyal-high\" if s>=threshold and f>=3 else \"other\" for s,f in zip(df.spend,df.frequency)]\nprint(df[[\"customer\",\"segment\"]].to_dict(\"records\"))",
+    "notes": [
+      "Ngưỡng dựa trên mẫu nên cần đánh giá drift; nhóm other gồm nhiều hành vi, không có cùng ý nghĩa."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-06-06",
+    "language": "python",
+    "title": "6.6. Phân tích nguyên nhân biến động KPI",
+    "category": "Chương 6. Phân tích khách hàng và kinh doanh chuyên sâu",
+    "intro": "Phân rã KPI xác định thành phần đóng góp số học; điều tra nguyên nhân cần thêm bằng chứng, thời điểm và yếu tố nhiễu.\n\nDoanh thu có thể tăng do volume, price hoặc mix.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Phân rã KPI xác định thành phần đóng góp số học; điều tra nguyên nhân cần thêm bằng chứng, thời điểm và yếu tố nhiễu.\n\nDoanh thu có thể tăng do volume, price hoặc mix. Các phương pháp phân bổ interaction khác nhau cho kết quả thành phần khác, nhưng tổng phải reconcile."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Phương pháp thay volume trước rồi AOV phân interaction vào AOV; đóng góp không tự là nhân quả."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Sequential contributions: 400 600\nTotal: 1000"
+      }
+    ],
+    "example": "old = {\"orders\":100,\"aov\":20}\nnew = {\"orders\":120,\"aov\":25}\nvolume = (new[\"orders\"]-old[\"orders\"])*old[\"aov\"]\naov = new[\"orders\"]*(new[\"aov\"]-old[\"aov\"])\nprint(\"Sequential contributions:\", volume,aov)\nprint(\"Total:\", volume+aov)",
+    "notes": [
+      "Phương pháp thay volume trước rồi AOV phân interaction vào AOV; đóng góp không tự là nhân quả."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-01",
+    "language": "python",
+    "title": "7.1. Multivariate analysis",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "Phân tích đa biến xem nhiều đặc điểm đồng thời để nhận diện cấu trúc và quan hệ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Phân tích đa biến xem nhiều đặc điểm đồng thời để nhận diện cấu trúc và quan hệ. Chuẩn hóa, missing và grain ảnh hưởng mạnh đến kết quả.\n\nCorrelation matrix là bước mô tả, không đủ để chứng minh quan hệ có điều kiện hoặc nhân quả. Kiểm tra danh mục được mã hóa đúng trước tính correlation."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Bốn quan sát là minh họa thao tác, không đủ cho mô hình đa biến đáng tin."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'visits': {'visits': 1.0, 'spend': 0.88, 'age': 0.83}, 'spend': {'visits': 0.88, 'spend': 1.0, 'age': 1.0}, 'age': {'visits': 0.83, 'spend': 1.0, 'age': 1.0}}"
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"visits\":[1,2,3,4],\"spend\":[10,25,20,40],\"age\":[20,30,25,40]})\nprint(df.corr().round(2).to_dict())",
+    "notes": [
+      "Bốn quan sát là minh họa thao tác, không đủ cho mô hình đa biến đáng tin."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-02",
+    "language": "python",
+    "title": "7.2. Multiple linear regression",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "OLS đa biến ước lượng quan hệ của Y với nhiều predictors trong mô hình.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "OLS đa biến ước lượng quan hệ của Y với nhiều predictors trong mô hình. Hệ số biểu thị thay đổi theo X khi giữ các biến khác trong mô hình cố định.\n\nKiểm tra tuyến tính, độc lập, collinearity và residual; robust covariance có thể xử lý một số giả định variance nhưng không sửa confounding. Cần split/backtest nếu mục tiêu dự báo."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Constant cần thêm rõ ràng; dữ liệu được tạo gần quan hệ biết trước nên không là bằng chứng nghiệp vụ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Coefficients: [1.84, 2.98, 2.11]\nFinite predictions: True"
+      }
+    ],
+    "example": "import numpy as np\nimport statsmodels.api as sm\nx = np.array([[1,2],[2,1],[3,3],[4,2],[5,4],[6,1]],dtype=float)\ny = 2 + x[:,0]*3 + x[:,1]*2 + np.array([0.1,-0.2,0.2,-0.1,0.1,-0.1])\nfit = sm.OLS(y,sm.add_constant(x)).fit()\nprint(\"Coefficients:\", fit.params.round(2).tolist())\nprint(\"Finite predictions:\", bool(np.isfinite(fit.predict()).all()))",
+    "notes": [
+      "Constant cần thêm rõ ràng; dữ liệu được tạo gần quan hệ biết trước nên không là bằng chứng nghiệp vụ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-03",
+    "language": "python",
+    "title": "7.3. Logistic regression",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0–1.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0–1. Hệ số không trực tiếp là thay đổi xác suất cố định.\n\nKiểm tra event count, separation, calibration và threshold theo chi phí quyết định. Không dùng accuracy đơn lẻ cho lớp hiếm."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "GLM binomial là logistic với link mặc định; nhãn minh họa tránh perfect separation."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Probabilities valid: True\nN: 8"
+      }
+    ],
+    "example": "import numpy as np\nimport statsmodels.api as sm\nx = sm.add_constant(np.arange(1,9,dtype=float))\ny = np.array([0,1,0,1,1,0,1,1])\nfit = sm.GLM(y,x,family=sm.families.Binomial()).fit()\nprob = fit.predict(x)\nprint(\"Probabilities valid:\", bool(((prob>=0)&(prob<=1)).all()))\nprint(\"N:\", len(prob))",
+    "notes": [
+      "GLM binomial là logistic với link mặc định; nhãn minh họa tránh perfect separation."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-04",
+    "language": "python",
+    "title": "7.4. Multicollinearity",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "Predictors gần phụ thuộc tuyến tính làm hệ số không ổn định và tăng uncertainty.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Predictors gần phụ thuộc tuyến tính làm hệ số không ổn định và tăng uncertainty. VIF kiểm tra mức một predictor được giải thích bởi các predictor khác.\n\nNgưỡng VIF chỉ là heuristic. Xem kiến thức nghiệp vụ, mục tiêu dự báo/diễn giải và phương pháp regularization thay vì loại biến máy móc."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hai cột gần trùng thông tin nên VIF cao; constant có ý nghĩa riêng, không đọc VIF constant như predictor."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "VIF high: True"
+      }
+    ],
+    "example": "import numpy as np\nimport statsmodels.api as sm\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor\nx1 = np.arange(1,11,dtype=float)\nx2 = x1 + np.array([.1,-.1,.2,-.2,.1,-.1,.2,-.2,.1,-.1])\nx = sm.add_constant(np.column_stack([x1,x2]))\nprint(\"VIF high:\", variance_inflation_factor(x,1)>10)",
+    "notes": [
+      "Hai cột gần trùng thông tin nên VIF cao; constant có ý nghĩa riêng, không đọc VIF constant như predictor."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-05",
+    "language": "python",
+    "title": "7.5. Model diagnostics",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "Diagnostics kiểm tra residual, heteroskedasticity, autocorrelation, leverage và influence tùy mô hình.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Diagnostics kiểm tra residual, heteroskedasticity, autocorrelation, leverage và influence tùy mô hình. Một fit tốt trong mẫu có thể vẫn sai specification.\n\nDùng plot, kiểm tra giả định và đánh giá ngoài mẫu. Không chọn kết luận từ một p-value diagnostic duy nhất."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Durbin-Watson mô tả cấu trúc residual theo thứ tự, không tự chứng minh mô hình đúng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Residuals finite: True\nDurbin-Watson: 3.3"
+      }
+    ],
+    "example": "import numpy as np\nimport statsmodels.api as sm\nfrom statsmodels.stats.stattools import durbin_watson\nx = sm.add_constant(np.arange(8,dtype=float))\ny = np.array([1.,3.,4.,7.,8.,11.,12.,15.])\nfit = sm.OLS(y,x).fit()\nprint(\"Residuals finite:\", bool(np.isfinite(fit.resid).all()))\nprint(\"Durbin-Watson:\", round(float(durbin_watson(fit.resid)),2))",
+    "notes": [
+      "Durbin-Watson mô tả cấu trúc residual theo thứ tự, không tự chứng minh mô hình đúng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-07-06",
+    "language": "python",
+    "title": "7.6. Diễn giải kết quả mô hình",
+    "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
+    "intro": "Diễn giải cần coefficient, interval, đơn vị và điều kiện giữ biến khác cố định.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Diễn giải cần coefficient, interval, đơn vị và điều kiện giữ biến khác cố định. Predictive association khác tác động can thiệp.\n\nVới logistic, exp(coef) là odds ratio, không là risk ratio. Nêu phạm vi dữ liệu, uncertainty và giả định trước khi đề xuất hành động."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Odds ratio 1.492 không có nghĩa xác suất tăng 49.2 điểm phần trăm; xác suất phụ thuộc mức nền."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Odds ratio: 1.492\nIllustrative probability: 0.272"
+      }
+    ],
+    "example": "import math\ncoefficient = 0.4\nprint(\"Odds ratio:\", round(math.exp(coefficient),3))\nbase_prob = 0.2\nbase_odds = base_prob/(1-base_prob)\nnew_odds = base_odds*math.exp(coefficient)\nprint(\"Illustrative probability:\", round(new_odds/(1+new_odds),3))",
+    "notes": [
+      "Odds ratio 1.492 không có nghĩa xác suất tăng 49.2 điểm phần trăm; xác suất phụ thuộc mức nền."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-01",
+    "language": "python",
+    "title": "8.1. Reusable analytics workflow",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Workflow tái sử dụng có configuration, hàm xử lý và đầu ra với hợp đồng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Workflow tái sử dụng có configuration, hàm xử lý và đầu ra với hợp đồng. Tách code biến đổi khỏi giao diện và lịch chạy.\n\nGiữ version, kiểm thử và dữ liệu mẫu để thay đổi an toàn. Tránh một notebook chứa trạng thái ẩn làm kết quả phụ thuộc thứ tự chạy."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Cùng hàm dùng cho hai input và config khác nhau; không phụ thuộc biến global."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'rows': 2, 'total': 50}\n{'rows': 1, 'total': 15}"
+      }
+    ],
+    "example": "def summarize(rows, threshold=0):\n    selected = [value for value in rows if value>=threshold]\n    return {\"rows\":len(selected),\"total\":sum(selected)}\nprint(summarize([10,20,30],threshold=20))\nprint(summarize([5,15],threshold=10))",
+    "notes": [
+      "Cùng hàm dùng cho hai input và config khác nhau; không phụ thuộc biến global."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-02",
+    "language": "python",
+    "title": "8.2. Data quality monitoring",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Monitoring theo dõi schema, completeness, freshness và volume qua thời gian.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Monitoring theo dõi schema, completeness, freshness và volume qua thời gian. Alert cần ngưỡng, chủ sở hữu và hành động rõ ràng.\n\nBaseline có thể thay đổi; giảm false alarm nhưng không che lỗi. Báo observed và expected để điều tra."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ngưỡng minh họa phát hiện giảm volume, chưa xác định nguyên nhân; không dùng một dải cố định cho mọi nguồn."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'metric': 'row_count', 'observed': 70, 'alert': True}"
+      }
+    ],
+    "example": "expected_min, expected_max = 90,110\nobserved = 70\nalert = not expected_min<=observed<=expected_max\nprint({\"metric\":\"row_count\",\"observed\":observed,\"alert\":alert})",
+    "notes": [
+      "Ngưỡng minh họa phát hiện giảm volume, chưa xác định nguyên nhân; không dùng một dải cố định cho mọi nguồn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-03",
+    "language": "python",
+    "title": "8.3. Automated KPI reporting",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Báo cáo tự động cần định nghĩa metric, cutoff, timezone và khả năng chạy lại.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Báo cáo tự động cần định nghĩa metric, cutoff, timezone và khả năng chạy lại. Kết quả phải đối chiếu với nguồn trước xuất bản.\n\nCode mẫu tạo báo cáo trong bộ nhớ, không gửi email hoặc ghi ra hệ bên ngoài. Reporting nên dừng hoặc gắn trạng thái khi quality gate thất bại."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Ngày chốt được khai báo tường minh để ví dụ tái lập; dữ liệu trống cần quy tắc riêng cho AOV."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "{'as_of': '2026-01-31', 'orders': 3, 'revenue': 60, 'aov': 20.0}"
+      }
+    ],
+    "example": "from datetime import date\norders = [10,20,30]\nreport = {\"as_of\":date(2026,1,31).isoformat(),\"orders\":len(orders),\"revenue\":sum(orders),\"aov\":sum(orders)/len(orders)}\nprint(report)",
+    "notes": [
+      "Ngày chốt được khai báo tường minh để ví dụ tái lập; dữ liệu trống cần quy tắc riêng cho AOV."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-04",
+    "language": "python",
+    "title": "8.4. Export và report generation",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Xuất báo cáo cần format, schema, encoding và metadata phù hợp người dùng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Xuất báo cáo cần format, schema, encoding và metadata phù hợp người dùng. CSV/JSON/XLSX có đặc tính khác nhau; lưu raw output và version để kiểm toán.\n\nGiữ mã dạng chuỗi và không xuất dữ liệu nhạy cảm không cần thiết. Code dưới xuất vào buffer, không yêu cầu dịch vụ ngoài."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "CSV giữ tên cột và hai metric; thêm đơn vị/metadata khi báo cáo cần nhiều người sử dụng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "metric,value\nrevenue,60\norders,3"
+      }
+    ],
+    "example": "import pandas as pd\nfrom io import StringIO\ndf = pd.DataFrame({\"metric\":[\"revenue\",\"orders\"],\"value\":[60,3]})\nbuffer = StringIO()\ndf.to_csv(buffer,index=False)\nprint(buffer.getvalue().strip())",
+    "notes": [
+      "CSV giữ tên cột và hai metric; thêm đơn vị/metadata khi báo cáo cần nhiều người sử dụng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-05",
+    "language": "python",
+    "title": "8.5. Interactive analytics với Streamlit",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Streamlit chạy app Python trên máy/server và hiển thị qua browser.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Streamlit chạy app Python trên máy/server và hiển thị qua browser. Widget thay configuration rồi rerun code; caching cần hiểu dữ liệu và phạm vi người dùng.\n\nDataLab không chạy một Streamlit server bên trong bài. Code web minh họa hàm lọc; ví dụ app thật bên dưới chạy bằng streamlit run app.py trên máy riêng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Tách hàm phân tích giúp gọi từ widget hoặc test mà không phụ thuộc Streamlit."
+      },
+      {
+        "title": "app.py trên máy riêng",
+        "text": "Cài python -m pip install streamlit rồi chạy streamlit run app.py. App dùng dữ liệu giả lập, không cần credential.",
+        "code": "import streamlit as st\nimport pandas as pd\ndf = pd.DataFrame({\"amount\":[10,20,30]})\nthreshold = st.slider(\"Minimum amount\",0,30,10)\nselected = df[df.amount>=threshold]\nst.metric(\"Total\",int(selected.amount.sum()))\nst.dataframe(selected)"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "50"
+      }
+    ],
+    "example": "def filtered_total(values,min_amount):\n    return sum(value for value in values if value>=min_amount)\nprint(filtered_total([10,20,30],20))",
+    "notes": [
+      "Tách hàm phân tích giúp gọi từ widget hoặc test mà không phụ thuộc Streamlit."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-advanced-08-06",
+    "language": "python",
+    "title": "8.6. End-to-end analytics project",
+    "category": "Chương 8. Xây dựng hệ thống phân tích và báo cáo tự động",
+    "intro": "Dự án hoàn chỉnh bắt đầu từ câu hỏi, hợp đồng dữ liệu, preparation, quality gate và báo cáo có giới hạn.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Dự án hoàn chỉnh bắt đầu từ câu hỏi, hợp đồng dữ liệu, preparation, quality gate và báo cáo có giới hạn. Chọn output phục vụ một quyết định cụ thể.\n\nMẫu cuối tổng hợp doanh thu đã thanh toán theo kênh, báo bản lỗi và đối chiếu tổng. Đây là mini project giả lập; triển khai thực cần monitoring, version và phê duyệt publication phù hợp."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Bản bad được báo lỗi; đơn cancelled không góp doanh thu paid. Tổng 180 khớp bảng chi tiết."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Dữ liệu minh họa được tạo sẵn; code chạy độc lập để đối chiếu kết quả.",
+        "code": "Rejected: 1\n{'app': 80.0, 'web': 100.0}\nReconciled: True"
+      }
+    ],
+    "example": "import pandas as pd\nfrom io import StringIO\nraw = pd.read_csv(StringIO(\"channel,amount,status\\nweb,100,paid\\napp,80,paid\\nweb,50,cancelled\\napp,bad,paid\\n\"))\nraw[\"amount\"] = pd.to_numeric(raw.amount,errors=\"coerce\")\ninvalid = raw.amount.isna()\nclean = raw.loc[~invalid].copy()\npaid = clean.loc[clean.status==\"paid\"]\nsummary = paid.groupby(\"channel\")[\"amount\"].sum()\nprint(\"Rejected:\",int(invalid.sum()))\nprint(summary.to_dict())\nprint(\"Reconciled:\",summary.sum()==paid.amount.sum())",
+    "notes": [
+      "Bản bad được báo lỗi; đơn cancelled không góp doanh thu paid. Tổng 180 khớp bảng chi tiết."
+    ],
+    "stages": []
+  }
+]

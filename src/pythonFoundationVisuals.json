@@ -1,0 +1,332 @@
+{
+  "py-zero-01-01": {
+    "title": "Bạn đang nhờ máy nói một câu",
+    "steps": [
+      "Câu lệnh print",
+      "Lấy chữ trong dấu nháy",
+      "Màn hình: Xin chào Python!"
+    ],
+    "explanation": "print là tên lệnh; cặp ngoặc chứa thứ cần hiển thị. Dấu nháy đánh dấu điểm bắt đầu và kết thúc của văn bản.",
+    "challenge": "Đổi lời chào thành tên bạn, giữ nguyên dấu nháy và ngoặc. Kết quả sẽ thay đổi thế nào?"
+  },
+  "py-zero-01-02": {
+    "title": "Cùng ký tự, hai cách hiểu",
+    "steps": [
+      "2 + 3 → phép tính",
+      "Python cộng hai số → 5",
+      "\"2 + 3\" → giữ nguyên chữ"
+    ],
+    "explanation": "Nhìn dấu nháy trước khi đoán kết quả. Không có dấu nháy, dấu + là phép cộng. Có dấu nháy, cả cụm chỉ là văn bản.",
+    "challenge": "Thay hai số bằng 4 và 6 ở cả hai dòng. Dòng nào hiện 10?"
+  },
+  "py-zero-01-03": {
+    "title": "Đọc code như đọc từng dòng hướng dẫn",
+    "steps": [
+      "# Ghi chú → bỏ qua",
+      "print đầu → Bắt đầu",
+      "print sau → Hoàn thành"
+    ],
+    "explanation": "Hãy lần ngón tay từ dòng trên xuống dòng dưới. Chỉ câu lệnh được chạy mới tạo kết quả; ghi chú sau # dành cho người đọc.",
+    "challenge": "Đổi chỗ hai dòng print. Thứ tự kết quả có đổi theo không?"
+  },
+  "py-zero-01-04": {
+    "title": "Sửa từng cặp dấu trước",
+    "steps": [
+      "Mở ngoặc (",
+      "Văn bản có đủ hai dấu nháy",
+      "Đóng ngoặc ) → chạy được"
+    ],
+    "explanation": "Khi gặp SyntaxError, hãy tìm dòng được chỉ ra và kiểm tra cặp ngoặc, dấu nháy. Đôi khi dấu bị thiếu nằm ở dòng ngay trước đó. Sửa một lỗi rồi chạy lại.",
+    "challenge": "Bỏ dấu ngoặc cuối, chạy để đọc lỗi, rồi thêm lại. Chương trình có chạy được chưa?"
+  },
+  "py-zero-02-01": {
+    "title": "Tên biến giống nhãn dán lên giá trị",
+    "steps": [
+      "age → 18",
+      "Đọc age + 1 → 19",
+      "Gán lại: age → 19"
+    ],
+    "explanation": "Dấu = yêu cầu Python tính bên phải trước, sau đó gắn tên bên trái với kết quả. Vì vậy age = age + 1 dùng giá trị cũ để tạo giá trị mới.",
+    "challenge": "Đổi tuổi ban đầu thành 25. Hai dòng in ra sẽ là gì?"
+  },
+  "py-zero-02-02": {
+    "title": "Số đếm và số có phần thập phân",
+    "steps": [
+      "count = 3 → int",
+      "height = 1.65 → float",
+      "3 + 1.65 → 4.65"
+    ],
+    "explanation": "int là số nguyên, phù hợp để đếm người hoặc sản phẩm. float biểu diễn số có phần thập phân, như chiều cao. type giúp hỏi Python một giá trị thuộc kiểu nào.",
+    "challenge": "Đổi count thành 3.0. type(count) còn là int không?"
+  },
+  "py-zero-02-03": {
+    "title": "Chữ và đúng/sai phục vụ hai việc khác nhau",
+    "steps": [
+      "\"An\" → văn bản str",
+      "True → giá trị bool",
+      "\"True\" → văn bản str"
+    ],
+    "explanation": "str là kiểu văn bản; bool chỉ có hai giá trị True và False. Bool thường trả lời câu hỏi như “đã đăng ký chưa?”, còn str lưu nội dung như tên người học.",
+    "challenge": "Đổi is_learning thành False. Giá trị thay đổi nhưng kiểu dữ liệu có đổi không?"
+  },
+  "py-zero-02-04": {
+    "title": "Đổi kiểu trước khi tính",
+    "steps": [
+      "\"18\" → chữ số dạng str",
+      "int(\"18\") → số 18",
+      "18 + 2 → 20"
+    ],
+    "explanation": "Một số nhìn giống số nhưng có dấu nháy vẫn là văn bản. int chuyển chuỗi số nguyên thành số để tính; float dùng cho số thập phân; str chuyển giá trị thành chữ để ghép.",
+    "challenge": "Đổi age_text thành \"20\". Dự đoán kết quả age + 2 trước khi chạy."
+  },
+  "py-zero-03-01": {
+    "title": "Python cũng làm được việc của máy tính bỏ túi",
+    "steps": [
+      "10 + 3 → 13",
+      "10 / 2 → 5.0",
+      "(10 + 3) × 2 → 26"
+    ],
+    "explanation": "Dấu * là nhân, / là chia. Nhân và chia được tính trước cộng và trừ; ngoặc tròn giúp chỉ rõ phần muốn tính trước. Phép / cho kết quả kiểu float kể cả khi chia hết.",
+    "challenge": "Thêm print(10 + 3 * 2) rồi so sánh với dòng cuối."
+  },
+  "py-zero-03-02": {
+    "title": "Chia kẹo vào túi để hiểu phần nguyên và phần dư",
+    "steps": [
+      "7 chiếc ÷ 2 chiếc mỗi túi",
+      "7 // 2 → 3 túi đầy",
+      "7 % 2 → dư 1 chiếc"
+    ],
+    "explanation": "// lấy thương làm tròn xuống; % lấy phần dư. ** là lũy thừa: 2 ** 3 nghĩa là 2 × 2 × 2. Với số âm, làm tròn xuống đi về phía âm vô cùng nên -7 // 2 là -4.",
+    "challenge": "Có 11 chiếc kẹo, mỗi túi 3 chiếc. Dùng // và % để tìm số túi đầy và số kẹo dư."
+  },
+  "py-zero-03-03": {
+    "title": "Một phép so sánh trả lời đúng hay sai",
+    "steps": [
+      "score → 8",
+      "Hỏi: score >= 5?",
+      "Trả lời: True"
+    ],
+    "explanation": "== hỏi bằng nhau; != hỏi khác nhau; > và < hỏi lớn hơn, nhỏ hơn. Thêm = cho phép nhận cả trường hợp bằng. Kết quả là bool, không phải lời nhận xét bằng chữ.",
+    "challenge": "Đổi score thành 5 rồi thành 11. Dòng 0 <= score <= 10 thay đổi ra sao?"
+  },
+  "py-zero-03-04": {
+    "title": "Ghép các câu hỏi nhỏ",
+    "steps": [
+      "Đủ 18 tuổi? → True",
+      "Có vé? → True",
+      "and: cả hai đúng → True"
+    ],
+    "explanation": "and cần cả hai điều kiện đúng. or chỉ cần ít nhất một điều kiện đúng. not đảo kết quả đúng thành sai và ngược lại. Hãy tính từng điều kiện trước khi ghép.",
+    "challenge": "Đổi has_ticket thành False. Dự đoán lần lượt ba kết quả trước khi chạy."
+  },
+  "py-zero-04-01": {
+    "title": "Mỗi ký tự có một địa chỉ",
+    "steps": [
+      "Ký tự: P  y  t  h  o  n",
+      "Vị trí: 0  1  2  3  4  5",
+      "text[0] → P; text[-1] → n"
+    ],
+    "explanation": "Chỉ số bắt đầu từ 0 nên ký tự thứ nhất ở vị trí 0. Chỉ số âm đếm từ cuối: -1 là ký tự cuối. len(text) đếm số ký tự, không phải vị trí cuối.",
+    "challenge": "Thử text[1] và text[-2]. Bạn sẽ lấy được ký tự nào?"
+  },
+  "py-zero-04-02": {
+    "title": "Cắt chuỗi như lấy một đoạn trên thước",
+    "steps": [
+      "Python → vị trí 0…5",
+      "text[:3] → lấy 0, 1, 2",
+      "Kết quả: Pyt"
+    ],
+    "explanation": "Cú pháp [start:stop:step] lấy từ start và dừng trước stop. Bỏ start thì bắt đầu từ đầu; bỏ stop thì đi đến cuối. Bước -1 đi ngược nên [::-1] đảo chuỗi.",
+    "challenge": "Dự đoán text[1:4], rồi chạy để kiểm tra có đúng là yth không."
+  },
+  "py-zero-04-03": {
+    "title": "Làm sạch chữ qua từng trạm",
+    "steps": [
+      "\"  AN@EXAMPLE.COM  \"",
+      "strip() → bỏ khoảng trắng hai đầu",
+      "lower() → an@example.com"
+    ],
+    "explanation": "Mỗi thao tác tạo một chuỗi mới. strip bỏ khoảng trắng ở hai đầu; lower đổi sang chữ thường; replace thay một đoạn chữ. Bạn lưu chuỗi mới vào clean còn raw vẫn giữ nguyên.",
+    "challenge": "In thêm raw sau khi tạo clean. Bạn có còn thấy chữ hoa và khoảng trắng ban đầu không?"
+  },
+  "py-zero-04-04": {
+    "title": "Tách thành mảnh, rồi nối theo cách bạn muốn",
+    "steps": [
+      "\"hoc python co ban\"",
+      "split() → 4 từ trong list",
+      "\"-\".join(parts) → hoc-python-co-ban"
+    ],
+    "explanation": "split không truyền đối số sẽ tách theo khoảng trắng. join dùng chuỗi đứng trước dấu chấm làm phần ngăn cách. f trước dấu nháy cho phép chèn giá trị trong { } vào câu.",
+    "challenge": "Đổi \"-\" thành \" / \". Kết quả nối các từ sẽ trông như thế nào?"
+  },
+  "py-zero-05-01": {
+    "title": "Chỉ làm việc khi điều kiện đúng",
+    "steps": [
+      "age = 20",
+      "20 >= 18 → True",
+      "Chạy nhánh: Đủ tuổi"
+    ],
+    "explanation": "Dòng if đặt một câu hỏi. Nếu kết quả True, Python chạy các dòng thụt vào bên dưới. Dòng print cuối không thụt vào nên luôn chạy, dù điều kiện đúng hay sai.",
+    "challenge": "Đổi age thành 16. Dòng nào biến mất, dòng nào vẫn được in?"
+  },
+  "py-zero-05-02": {
+    "title": "Một ngã rẽ, hai hướng",
+    "steps": [
+      "number = 7 → dư 1 khi chia 2",
+      "Điều kiện số chẵn → False",
+      "Đi nhánh else → Số lẻ"
+    ],
+    "explanation": "if và else chọn một trong hai nhánh. Nếu phép chia 2 có dư bằng 0 thì số chẵn; nếu không, nhánh else chạy. Chương trình không chạy cả hai nhánh trong cùng lần kiểm tra.",
+    "challenge": "Thử number bằng 8 rồi bằng 0. Cả hai có được xem là số chẵn không?"
+  },
+  "py-zero-05-03": {
+    "title": "Xét lần lượt, gặp nhánh đúng thì dừng chọn",
+    "steps": [
+      "score = 8",
+      "score >= 8 → True → Tốt",
+      "Bỏ qua elif và else"
+    ],
+    "explanation": "Python kiểm tra từ trên xuống. Nhánh đầu tiên có điều kiện đúng sẽ chạy; các nhánh còn lại bị bỏ qua. Vì vậy hãy đặt ngưỡng cao trước ngưỡng thấp trong ví dụ xếp loại này.",
+    "challenge": "Chạy lần lượt với 8, 5 và 4. Mỗi lần chỉ có một mức xếp loại nào?"
+  },
+  "py-zero-05-04": {
+    "title": "Hai if riêng là hai lần kiểm tra",
+    "steps": [
+      "8 nằm trong 0…10 → hợp lệ",
+      "8 >= 5 → in Đạt",
+      "8 >= 8 → in Tốt"
+    ],
+    "explanation": "Hai câu if độc lập đều được kiểm tra khi đi vào nhánh else. Điểm 8 đáp ứng cả hai nên in hai dòng. Đây khác với chuỗi if/elif chỉ chọn một nhánh.",
+    "challenge": "Thử -1, 0, 5, 8 và 11. Những giá trị nào bị chặn vì không hợp lệ?"
+  },
+  "py-zero-06-01": {
+    "title": "Gửi lời chào cho từng người",
+    "steps": [
+      "Lượt 1: name → An",
+      "Lượt 2: name → Binh",
+      "Lượt 3: name → Chi"
+    ],
+    "explanation": "for lấy lần lượt từng phần tử trong danh sách và gắn vào tên name. Phần thân vòng lặp chạy một lần cho mỗi người; bạn không cần viết ba câu print riêng.",
+    "challenge": "Thêm \"Dung\" vào cuối names. Có cần viết thêm câu print không?"
+  },
+  "py-zero-06-02": {
+    "title": "Tạo dãy số với điểm dừng rõ ràng",
+    "steps": [
+      "range(1, 6)",
+      "Bắt đầu 1, mỗi lượt tăng 1",
+      "Nhận 1, 2, 3, 4, 5; dừng trước 6"
+    ],
+    "explanation": "range(stop) bắt đầu từ 0. range(start, stop, step) cho phép chọn điểm đầu và bước nhảy. list được dùng trong ví dụ để nhìn thấy toàn bộ dãy số.",
+    "challenge": "Muốn tạo các số 1 đến 5, vì sao phải viết range(1, 6)?"
+  },
+  "py-zero-06-03": {
+    "title": "Đếm ngược và kiểm tra lại sau mỗi lượt",
+    "steps": [
+      "count = 3 → in 3, giảm còn 2",
+      "count = 2 rồi 1 → tiếp tục",
+      "count = 0 → điều kiện sai → dừng"
+    ],
+    "explanation": "while kiểm tra điều kiện trước mỗi lượt. Trong ví dụ, count -= 1 tương đương count = count - 1, giúp tiến gần điểm dừng. Khi điều kiện sai ngay từ đầu, thân vòng lặp không chạy.",
+    "challenge": "Đổi count ban đầu thành 0. Có số nào được in trước chữ Kết thúc không?"
+  },
+  "py-zero-06-04": {
+    "title": "Bỏ một lượt khác với kết thúc cả vòng",
+    "steps": [
+      "1, 2 → được in",
+      "3 → continue → bỏ lượt; 4 → in",
+      "5 → break → dừng, không tới 6"
+    ],
+    "explanation": "continue nhảy ngay sang lượt tiếp theo, bỏ phần còn lại của lượt hiện tại. break thoát khỏi vòng lặp hoàn toàn. Hãy đánh dấu số nào chạm mỗi câu lệnh để theo dõi.",
+    "challenge": "Đổi điều kiện break thành n == 6. Kết quả có thêm số nào?"
+  },
+  "py-zero-06-05": {
+    "title": "Một chiếc giỏ cộng dồn qua từng lượt",
+    "steps": [
+      "Ban đầu total = 0",
+      "Thêm 2 → 2; thêm 4 → 6",
+      "Thêm 6 → 12; in tổng"
+    ],
+    "explanation": "Biến total giữ phần kết quả đã tích lũy. Mỗi lượt, total += number cộng số hiện tại vào tổng cũ. Đặt total = 0 trước vòng lặp để tổng không bị xóa sau mỗi lượt.",
+    "challenge": "Thêm số 8 vào numbers. Tổng cuối tăng bao nhiêu?"
+  },
+  "py-zero-07-01": {
+    "title": "Danh sách giống một hàng ô có số thứ tự",
+    "steps": [
+      "[0] Python · [1] SQL",
+      "append → thêm Python ở cuối",
+      "pop → lấy và bỏ phần tử cuối"
+    ],
+    "explanation": "list giữ thứ tự, cho phép trùng và có thể thay đổi. append thêm một phần tử. pop không truyền vị trí sẽ vừa trả về phần tử cuối, vừa xóa phần tử ấy khỏi danh sách.",
+    "challenge": "Đổi phần tử được append thành \"Excel\". Hai lần in danh sách khác nhau ở đâu?"
+  },
+  "py-zero-07-02": {
+    "title": "Gom một cặp tọa độ",
+    "steps": [
+      "point → (3, 4)",
+      "x, y = point",
+      "x → 3; y → 4"
+    ],
+    "explanation": "tuple gom nhiều giá trị theo thứ tự và không cho thay từng phần tử sau khi tạo. Cú pháp x, y = point tách hai phần tử thành hai tên để dùng riêng.",
+    "challenge": "Đổi point thành (10, 20). x và y lần lượt nhận giá trị nào?"
+  },
+  "py-zero-07-03": {
+    "title": "Tra cứu bằng nhãn thay vì vị trí",
+    "steps": [
+      "Khóa name → An",
+      "Khóa age: 18 → cập nhật 19",
+      "Thiếu city → get trả Chưa có"
+    ],
+    "explanation": "dict lưu các cặp khóa và giá trị. Khóa giống tên trường trên hồ sơ; dùng student[\"name\"] để tra đúng trường. items cho phép đọc lần lượt cả khóa và giá trị.",
+    "challenge": "Thêm student[\"city\"] = \"Hà Nội\" trước dòng get. Kết quả tra cứu đổi thế nào?"
+  },
+  "py-zero-07-04": {
+    "title": "Chỉ giữ mỗi giá trị một lần",
+    "steps": [
+      "[1, 2, 2, 3]",
+      "set → giữ 1, 2, 3",
+      "Giao {1,2} & {2,3} → {2}"
+    ],
+    "explanation": "set phù hợp khi cần loại trùng hoặc hỏi một giá trị có xuất hiện không. & lấy phần chung; | gom phần tử của hai tập. sorted được dùng để hiện kết quả theo thứ tự rõ ràng.",
+    "challenge": "Thêm nhiều số 2 vào đầu vào. Tập giá trị duy nhất có thay đổi không?"
+  },
+  "py-zero-08-01": {
+    "title": "Viết hướng dẫn một lần, dùng nhiều lần",
+    "steps": [
+      "def → đặt tên và lưu hướng dẫn",
+      "say_hello() → chạy lần 1",
+      "say_hello() → chạy lần 2"
+    ],
+    "explanation": "def tạo một hàm, tức một nhóm lệnh có tên. Viết phần thân chưa làm nó chạy ngay. Mỗi lần gọi tên hàm kèm (), Python mới chạy nhóm lệnh đó.",
+    "challenge": "Bỏ một dòng gọi say_hello(). Có còn hai lời chào không?"
+  },
+  "py-zero-08-02": {
+    "title": "Cùng một khuôn, thay dữ liệu đầu vào",
+    "steps": [
+      "greet(\"An\") → name nhận An",
+      "Thiếu greeting → dùng Xin chào",
+      "Truyền greeting=\"Chào\" → dùng Chào"
+    ],
+    "explanation": "Tham số là tên ô nhận dữ liệu khi định nghĩa hàm. Đối số là giá trị bạn đưa vào khi gọi. Giá trị mặc định được dùng khi bạn bỏ qua đối số tương ứng.",
+    "challenge": "Gọi greet(\"Chi\", \"Chào buổi sáng\"). Bạn dự đoán cả câu được in ra thế nào?"
+  },
+  "py-zero-08-03": {
+    "title": "Hàm nhận số, gửi kết quả trở lại",
+    "steps": [
+      "area(3, 4) → width=3, height=4",
+      "return 3 × 4 → 12",
+      "result = 12 → có thể cộng thêm 10"
+    ],
+    "explanation": "return gửi một giá trị về nơi gọi hàm và kết thúc lần gọi đó. Nhờ lưu vào result, bạn có thể dùng kết quả cho phép tính khác. print chỉ hiển thị; nó không thay cho return.",
+    "challenge": "Đổi lời gọi thành area(5, 2). Hai dòng print cuối sẽ là bao nhiêu?"
+  },
+  "py-zero-08-04": {
+    "title": "Hai biến cùng tên ở hai phạm vi",
+    "steps": [
+      "Bên ngoài: total → 100",
+      "Trong hàm: total → 0 → 2 → 6",
+      "Hàm trả 6; bên ngoài vẫn 100"
+    ],
+    "explanation": "Biến được gán trong hàm thường thuộc phạm vi riêng của lần gọi đó. total bên trong giúp cộng dồn, còn total ngoài hàm vẫn giữ 100. Mỗi lần gọi hàm, tổng bên trong được khởi tạo lại.",
+    "challenge": "Đổi total bên ngoài thành 999. Tổng của [2, 4] có đổi theo không?"
+  }
+}

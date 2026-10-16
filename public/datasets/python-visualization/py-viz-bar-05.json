@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "North",
+    "Central",
+    "South"
+  ],
+  "online": [
+    120,
+    80,
+    200
+  ],
+  "store": [
+    200,
+    100,
+    250
+  ]
+}

@@ -1,11 +1,13 @@
-import { Code2, Database, ChartNoAxesCombined, Sparkles, Sheet, BookOpen } from 'lucide-react'
+import { Code2, Database, ChartNoAxesCombined, Sparkles, Sheet, BookOpen, BrainCircuit, Compass } from 'lucide-react'
 import RouteLink from './RouteLink'
 import { routePath, type LearningRoute } from './routeModel'
 const subjects = [
   { id: 'da101', label: 'DA101', icon: BookOpen },
+  { id: 'data-mindset', label: 'Data Mindset', icon: Compass },
   { id: 'sql', label: 'SQL', icon: Database },
   { id: 'python', label: 'Python', icon: Code2 },
-  { id: 'statistics', label: 'Statistics', icon: ChartNoAxesCombined },
+  { id: 'machine-learning', label: 'Machine Learning', icon: BrainCircuit },
+  { id: 'statistics', label: 'Xác suất & thống kê', icon: ChartNoAxesCombined },
   { id: 'power-bi', label: 'Power BI', icon: ChartNoAxesCombined },
   { id: 'ai', label: 'AI cho Data Analyst', icon: Sparkles },
   { id: 'google-sheets', label: 'Google Sheets', icon: Sheet },

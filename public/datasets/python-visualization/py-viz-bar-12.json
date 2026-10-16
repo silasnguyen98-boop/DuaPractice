@@ -1,0 +1,17 @@
+{
+  "categories": [
+    "North",
+    "Central",
+    "South"
+  ],
+  "values": [
+    320,
+    180,
+    450
+  ],
+  "plan": [
+    300,
+    200,
+    400
+  ]
+}

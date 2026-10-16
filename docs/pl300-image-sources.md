@@ -1,0 +1,31 @@
+# PL-300 instructional images
+
+Images selected from Microsoft Learn on 2026-10-13. The original screenshot files are stored unchanged under `public/images/pl300/`; each rendered figure links to its source article. Captions explicitly map the documented example to the names/values in the DUA sample dataset. The source screenshot uses Microsoft sample data, while the custom SVGs use the DUA exercise data.
+
+21 official screenshots and 5 native SVG diagrams cover all 20 lessons. Images are placed next to the relevant numbered step or numeric result, with original dimensions, alt text and a link to open the full image. Small source crops are not stretched beyond their intrinsic size.
+
+The five SVGs are generated with `python3 scripts/generate-pl300-diagrams.py`; report values are computed from the supplied Sales.csv. They illustrate the skill areas, star schema, time-intelligence checkpoints, report layout and exam preparation flow. They are diagrams, not fabricated Power BI screenshots.
+
+## Original Microsoft files
+
+- lab-setup: [get-data.png](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connect-to-data) · [original image](https://learn.microsoft.com/en-us/power-bi/connect-data/media/desktop-connect-to-data/get-data-from-web.png)
+- lab-setup: [close-apply.png](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connect-to-data) · [original image](https://learn.microsoft.com/en-us/power-bi/connect-data/media/desktop-connect-to-data/close-apply.png)
+- connections: [create-parameter.png](https://learn.microsoft.com/en-us/power-query/power-query-query-parameters) · [original image](https://learn.microsoft.com/en-us/power-query/media/power-query-query-parameters/create-parameter.png)
+- data-quality: [enable-profiling.png](https://learn.microsoft.com/en-us/power-query/data-profiling-tools) · [original image](https://learn.microsoft.com/en-us/power-query/media/data-profiling-tools/enable-data-preview-tools.png)
+- data-quality: [filter-rows.png](https://learn.microsoft.com/en-us/power-query/filter-values) · [original image](https://learn.microsoft.com/en-us/power-query/media/filter-values/filter-rows-window.png)
+- power-query-transforms: [merge-dialog.png](https://learn.microsoft.com/en-us/power-query/merge-queries-overview) · [original image](https://learn.microsoft.com/en-us/power-query/media/merge-queries-overview/merge-window-one-column-sample.png)
+- power-query-transforms: [unpivot-menu.png](https://learn.microsoft.com/en-us/power-query/unpivot-column) · [original image](https://learn.microsoft.com/en-us/power-query/media/unpivot-column/unpivot-transform-tab.png)
+- star-schema: [relationship-cardinality.png](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand) · [original image](https://learn.microsoft.com/en-us/power-bi/transform-model/media/desktop-relationships-understand/model-diagram-cardinality.png)
+- dates-relationships: [mark-date-table.png](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables) · [original image](https://learn.microsoft.com/en-us/power-bi/transform-model/media/desktop-date-tables/date-tables_01.png)
+- dax-fundamentals: [new-measure.png](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tutorial-create-measures) · [original image](https://learn.microsoft.com/en-us/power-bi/transform-model/media/desktop-tutorial-create-measures/meastut_netsales_newmeasureribbon.png)
+- advanced-model: [calculation-group.png](https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups) · [original image](https://learn.microsoft.com/en-us/power-bi/transform-model/media/calculation-groups/calculation-groups-01.png)
+- performance: [performance-recording.png](https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer) · [original image](https://learn.microsoft.com/en-us/power-bi/create-reports/media/desktop-performance-analyzer/performance-analyzer-03.png)
+- report-design: [slicer-selections.png](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers) · [original image](https://learn.microsoft.com/en-us/power-bi/visuals/media/power-bi-visualization-slicers/select-all-is-not-filtering.png)
+- report-navigation: [bookmark-options.png](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks) · [original image](https://learn.microsoft.com/en-us/power-bi/create-reports/media/desktop-bookmarks/power-bi-bookmark-display.png)
+- analytics: [decomposition-menu.png](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree) · [original image](https://learn.microsoft.com/en-us/power-bi/visuals/media/power-bi-visualization-decomposition-tree/tree-menu.png)
+- copilot-visual-calculations: [visual-calculation-editor.png](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview) · [original image](https://learn.microsoft.com/en-us/power-bi/transform-model/media/desktop-visual-calculations-overview/desktop-visual-calculations-03.png)
+- workspaces-apps: [workspace-access.png](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces) · [original image](https://learn.microsoft.com/en-us/power-bi/collaborate-share/media/service-roles-new-workspaces/power-bi-roles-access.png)
+- refresh: [scheduled-refresh.png](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data) · [original image](https://learn.microsoft.com/en-us/power-bi/connect-data/media/refresh-data/power-bi-refresh-data-01.png)
+- refresh: [refresh-history.png](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data) · [original image](https://learn.microsoft.com/en-us/power-bi/connect-data/media/refresh-data/refresh-history.png)
+- rls-governance: [rls-membership.png](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security) · [original image](https://learn.microsoft.com/en-us/fabric/security/media/service-admin-row-level-security/row-level-security-add-member.png)
+- rls-governance: [rls-test-role.png](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security) · [original image](https://learn.microsoft.com/en-us/fabric/security/media/service-admin-row-level-security/row-level-security-test-role.png)

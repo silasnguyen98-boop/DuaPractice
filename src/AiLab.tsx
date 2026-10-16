@@ -1,3 +1,4 @@
+import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
 import { Fragment, useState } from 'react'
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
 import AppNavigation from './AppNavigation'
@@ -14,7 +15,8 @@ const aiTopics = aiTheoryLessons.map(lesson => ({ id: lesson.id, title: lesson.t
 const groups = [...new Set(aiTheoryLessons.map(item => item.group))]
 
 export default function AiLab({ section, onLanguage, onSection }: { section: LearningRoute['section']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
-  const [activeId, setActiveId] = useState(aiTheoryLessons[0].id)
+  const { entries } = useLearningProgress()
+  const [activeId, setActiveId] = useState(() => initialLesson('theory/ai', aiTheoryLessons, entries))
   const lesson = aiTheoryLessons.find(item => item.id === activeId) ?? aiTheoryLessons[0]
   const lessonIndex = aiTheoryLessons.findIndex(item => item.id === activeId)
   const articleImage = aiArticleImages[lesson.id]
@@ -42,7 +44,7 @@ export default function AiLab({ section, onLanguage, onSection }: { section: Lea
   return (
     <div className="app-shell ai-shell ai-docs-shell ai-sharing-shell">
       <aside className="sidebar ai-sidebar">
-        <div className="sidebar-heading"><span>LỘ TRÌNH AI</span><span>{lessonIndex + 1}/{aiTheoryLessons.length}</span></div>
+        <div className="sidebar-heading"><span>AI cho Data Analyst</span><span>{lessonIndex + 1}/{aiTheoryLessons.length}</span></div>
         <KnowledgeTopicNav topics={aiTopics} selected={aiTopics[lessonIndex]} onSelect={changeLesson} />
       </aside>
       <main className="main-area">
@@ -51,7 +53,7 @@ export default function AiLab({ section, onLanguage, onSection }: { section: Lea
         <div className="ai-docs-layout">
           <article className="ai-doc-article" id="ai-article">
             <header className="ai-doc-header">
-              <p className="ai-doc-breadcrumb">AI cho Data Analyst · Chia sẻ <span>/</span> {lesson.group}</p>
+              <p className="ai-doc-breadcrumb">AI cho Data Analyst <span>/</span> {lesson.group}</p>
               <div className="ai-doc-meta"><span><Clock3 size={14} />{lesson.duration}</span></div>
               <h1>{lesson.title}</h1><p className="ai-doc-lead">{lesson.summary}</p>
             </header>
@@ -67,7 +69,7 @@ export default function AiLab({ section, onLanguage, onSection }: { section: Lea
               {lesson.caseStudy.note && <aside className="ai-doc-note"><strong>Đọc cùng bảng</strong><p>{lesson.caseStudy.note}</p></aside>}
             </section>}
             <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button onClick={() => moveLesson(-1)} disabled={lessonIndex === 0}><ArrowLeft size={16} /><span><small>Bài trước</small>{aiTheoryLessons[lessonIndex - 1]?.title ?? 'Bắt đầu lộ trình'}</span></button><button onClick={() => moveLesson(1)} disabled={lessonIndex === aiTheoryLessons.length - 1}><span><small>Bài tiếp</small>{aiTheoryLessons[lessonIndex + 1]?.title ?? 'Hết lộ trình'}</span><ArrowRight size={16} /></button></nav>
-          </article>
+          <TheoryProgress course="theory/ai" lesson={activeId} /></article>
         </div>
       </main>
     </div>

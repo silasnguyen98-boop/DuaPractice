@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test'
+const guide = '/certification/sql/guide/hackerrank-sql'
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { user: { id: 'enrolled', name: 'Học viên', email: 'enrolled@example.test', role: 'guest', hackerRankAccess: true, image: null }, configured: true } }))
+})
+test('guide has a separate URL, survives refresh and supports browser history', async ({ page }) => {
+  await page.goto('/certification/sql')
+  await page.getByRole('link', { name: 'Hướng dẫn: HackerRank SQL Skill Certification' }).click()
+  await expect(page).toHaveURL(new RegExp(guide + '$'))
+  await expect(page.locator('.tutorial-round li')).toHaveCount(16)
+  await page.getByRole('link', { name: 'Bắt đầu bài đầu tiên' }).click()
+  await expect(page).toHaveURL(new RegExp(guide + '\\?lesson=basic-1$'))
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('SELECT, DISTINCT và WHERE')
+  await expect(page.locator('.tutorial-lesson-content .knowledge-code').first()).toContainText('SELECT')
+  await expect(page.locator('.tutorial-lesson-content a[href*="hackerrank.com/challenges/"]').first()).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('SELECT, DISTINCT và WHERE')
+  await page.getByRole('link', { name: 'Bài tiếp theo', exact: true }).click()
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('Chuỗi, LIKE và ký tự đại diện')
+  await expect(page.locator('.tutorial-table-scroll').first()).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('SELECT, DISTINCT và WHERE')
+  await page.goBack()
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('Tự học SQL để chinh phục chứng chỉ HackerRank')
+  await page.getByRole('link', { name: 'Quay lại danh sách chứng chỉ' }).click()
+  await expect(page).toHaveURL(/\/certification\/sql$/)
+})
+test('other certificate guides open their own routes', async ({ page }) => {
+  await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { user: { id: 'student', name: 'Học viên', email: 'student@example.test', role: 'student', hackerRankAccess: true, image: null }, configured: true } }))
+  await page.goto('/certification/python')
+  await page.getByRole('link', { name: 'Hướng dẫn: Microsoft Certified: Power BI Data Analyst Associate' }).click()
+  await expect(page).toHaveURL(/\/certification\/power-bi\/guide\/power-bi$/)
+  await expect(page.locator('.hr-guide h1')).toHaveText('Microsoft Certified: Power BI Data Analyst Associate')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.reload()
+  await expect(page.locator('.hr-guide-header')).toContainText('20 bài hướng dẫn')
+})
+test('all source lessons render with tables and SQL, including intermediate deep links', async ({ page }) => {
+  const lessonIds = [...Array.from({ length: 11 }, (_, i) => `basic-${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `intermediate-${i + 1}`)]
+  await page.goto(guide)
+  for (const id of lessonIds) {
+    const link = page.locator(`.tutorial-outline a[href="${guide}?lesson=${id}"]`)
+    if (!await link.isVisible()) await page.locator('.tutorial-outline .knowledge-group-toggle').filter({ hasText: id.startsWith('basic') ? 'Round 1 · Basic' : 'Round 2 · Intermediate' }).click()
+    await link.click()
+    await expect(page.locator('.tutorial-lesson-content')).toBeVisible()
+    await expect(page.locator('.tutorial-lesson-content .knowledge-code').first()).toBeVisible()
+    await expect(page.locator('.tutorial-goal')).not.toBeEmpty()
+    await expect(page.locator('.hr-guide-source a')).toHaveAttribute('href', /https:\/\/www\.notion\.so\//)
+    expect(await page.locator('.tutorial-lesson-content a[href*="app.notion.com/www.hackerrank.com"]').count()).toBe(0)
+  }
+  await page.goto(guide + '?lesson=intermediate-3')
+  await expect(page.locator('.hr-guide-header h1')).toHaveText('Window functions')
+  await expect(page.locator('.tutorial-lesson-content')).toContainText('RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW')
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.screenshot({ path: '/tmp/dua-sql-tutorial-mobile.png', fullPage: false })
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.screenshot({ path: '/tmp/dua-sql-tutorial-desktop.png', fullPage: false })
+})
+
+for (const role of [null, 'guest', 'student', 'admin']) {
+  test(`certificate guides require membership: ${role || 'anonymous'}`, async ({ page }) => {
+    await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { user: role ? { id: 'user', name: 'User', email: 'user@example.test', role, image: null } : null, configured: true } }))
+    await page.goto('/certification/sql')
+    const member = role === 'student' || role === 'admin'
+    await expect(page.locator('.cert-guide-locked')).toHaveCount(member ? 1 : 2)
+    await expect(page.locator('.cert-member-label')).toHaveCount(2)
+    await page.getByRole(member ? 'link' : 'button', { name: 'Hướng dẫn: Microsoft Certified: Power BI Data Analyst Associate', exact: true }).click()
+    if (member) await expect(page.locator('.hr-guide-header')).toContainText('20 bài hướng dẫn')
+    else {
+      await expect(page).toHaveURL(/\/certification\/sql$/)
+      await expect(page.locator('.cert-guide-dialog')).toBeVisible()
+      await expect(page.locator('.cert-guide-dialog h2')).toHaveText('Hướng dẫn dành riêng cho học viên DUA Edu')
+      await expect(page.locator('.cert-guide-dialog').getByRole('link', { name: 'Trở thành học viên DUA Edu' })).toHaveAttribute('href', 'https://duadata.net/courses')
+      await expect(page.locator('.hr-guide')).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(page.locator('.cert-guide-dialog')).not.toBeVisible()
+    }
+    await page.goto('/certification/sql/guide/hackerrank-sql')
+    await expect(page.locator('.cert-member-gate h1')).toHaveText('Hướng dẫn dành cho học viên lớp HackerRank')
+    await expect(page.locator('.tutorial-lesson-content')).toHaveCount(0)
+  })
+}
+
+test('unenrolled HackerRank click opens a popup and keeps the directory URL', async ({ page }) => {
+  await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { user: null, configured: true } }))
+  await page.goto('/certification/sql')
+  await page.getByRole('button', { name: 'Hướng dẫn: HackerRank SQL Skill Certification' }).click()
+  await expect(page).toHaveURL(/\/certification\/sql$/)
+  await expect(page.locator('.cert-guide-dialog')).toContainText('Email phải có trong danh sách học viên của lớp')
+})

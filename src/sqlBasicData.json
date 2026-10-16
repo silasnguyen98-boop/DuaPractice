@@ -1,0 +1,914 @@
+[
+  {
+    "label": "Dữ liệu mẫu",
+    "tables": [
+      {
+        "name": "Customers",
+        "columns": [
+          "CustomerID",
+          "CustomerName",
+          "City",
+          "Region",
+          "Email",
+          "Phone",
+          "SignupDate"
+        ],
+        "rows": [
+          [
+            1,
+            "An",
+            "Ha Noi",
+            "North",
+            "An@example.com",
+            "0901234567",
+            "2025-01-10"
+          ],
+          [
+            2,
+            "Binh",
+            "Ho Chi Minh",
+            "South",
+            "binh@example.com",
+            "0912345678",
+            "2025-02-20"
+          ],
+          [
+            3,
+            "Chi",
+            "Da Nang",
+            "Central",
+            null,
+            "",
+            "2025-03-15"
+          ],
+          [
+            4,
+            " Dung ",
+            "Hue",
+            "Central",
+            "dung@work.vn",
+            "0934567890",
+            "2025-06-01"
+          ],
+          [
+            5,
+            "Ha",
+            "Ha Noi",
+            "North",
+            "",
+            null,
+            "2024-02-29"
+          ],
+          [
+            6,
+            "Linh-Ngoc",
+            "Can Tho",
+            null,
+            " LINH@EXAMPLE.COM ",
+            null,
+            "2026-01-01"
+          ]
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          "ProductID",
+          "ProductName",
+          "Category",
+          "Price",
+          "Cost"
+        ],
+        "rows": [
+          [
+            1,
+            "Laptop Pro",
+            "Electronics",
+            1500000,
+            1100000
+          ],
+          [
+            2,
+            "Mouse",
+            "Accessories",
+            500000,
+            300000
+          ],
+          [
+            3,
+            "Monitor Pro",
+            "Electronics",
+            800000,
+            600000
+          ],
+          [
+            4,
+            "Tablet",
+            "Electronics",
+            3000000,
+            2200000
+          ],
+          [
+            5,
+            "Keyboard",
+            "Accessories",
+            750000,
+            450000
+          ],
+          [
+            6,
+            "Phone",
+            "Electronics",
+            2000000,
+            1400000
+          ],
+          [
+            7,
+            "Cable",
+            null,
+            200000,
+            250000
+          ],
+          [
+            8,
+            "Stand",
+            "Accessories",
+            500000,
+            200000
+          ]
+        ]
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          "OrderID",
+          "CustomerID",
+          "OrderDate",
+          "Revenue",
+          "Status",
+          "Discount",
+          "ShippedDate"
+        ],
+        "rows": [
+          [
+            101,
+            1,
+            "2026-01-15",
+            1500000,
+            "Paid",
+            0.1,
+            "2026-01-17"
+          ],
+          [
+            102,
+            2,
+            "2026-01-31",
+            1000000,
+            "Paid",
+            null,
+            "2026-02-02"
+          ],
+          [
+            103,
+            1,
+            "2026-02-01",
+            2400000,
+            "Paid",
+            0,
+            "2026-02-03"
+          ],
+          [
+            104,
+            3,
+            "2026-02-20",
+            500000,
+            "Cancelled",
+            0,
+            null
+          ],
+          [
+            105,
+            4,
+            "2026-03-01",
+            0,
+            "Pending",
+            null,
+            null
+          ],
+          [
+            106,
+            2,
+            "2026-03-05",
+            3000000,
+            "Paid",
+            0.2,
+            "2026-03-10"
+          ],
+          [
+            107,
+            null,
+            "2025-12-31",
+            750000,
+            "Paid",
+            0,
+            null
+          ],
+          [
+            108,
+            999,
+            "2026-03-31",
+            2000000,
+            "Paid",
+            0.05,
+            "2026-04-02"
+          ]
+        ]
+      },
+      {
+        "name": "OrderItems",
+        "columns": [
+          "OrderID",
+          "ProductID",
+          "Quantity",
+          "UnitPrice"
+        ],
+        "rows": [
+          [
+            101,
+            1,
+            1,
+            1500000
+          ],
+          [
+            102,
+            2,
+            2,
+            500000
+          ],
+          [
+            103,
+            3,
+            3,
+            800000
+          ],
+          [
+            104,
+            2,
+            1,
+            500000
+          ],
+          [
+            106,
+            4,
+            1,
+            3000000
+          ],
+          [
+            107,
+            5,
+            1,
+            750000
+          ],
+          [
+            108,
+            6,
+            1,
+            2000000
+          ]
+        ]
+      },
+      {
+        "name": "Regions",
+        "columns": [
+          "RegionID",
+          "RegionName"
+        ],
+        "rows": [
+          [
+            "North",
+            "Mien Bac"
+          ],
+          [
+            "Central",
+            "Mien Trung"
+          ],
+          [
+            "South",
+            "Mien Nam"
+          ],
+          [
+            "West",
+            "Mien Tay"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Dữ liệu khác, đồng hạng, NULL và nhiều chi tiết",
+    "tables": [
+      {
+        "name": "Customers",
+        "columns": [
+          "CustomerID",
+          "CustomerName",
+          "City",
+          "Region",
+          "Email",
+          "Phone",
+          "SignupDate"
+        ],
+        "rows": [
+          [
+            21,
+            "An",
+            "Ha Noi",
+            "North",
+            "An@example.com",
+            "0901234567",
+            "2025-01-10"
+          ],
+          [
+            22,
+            "Binh",
+            "Ho Chi Minh",
+            "South",
+            "binh@example.com",
+            "0912345678",
+            "2025-02-20"
+          ],
+          [
+            23,
+            "Chi",
+            "Da Nang",
+            "Central",
+            null,
+            "",
+            "2025-03-15"
+          ],
+          [
+            24,
+            " Dung ",
+            "Hue",
+            "Central",
+            "dung@work.vn",
+            "0934567890",
+            "2025-06-01"
+          ],
+          [
+            25,
+            "Ha",
+            "Ha Noi",
+            "North",
+            "",
+            null,
+            "2024-02-29"
+          ],
+          [
+            26,
+            "Linh-Ngoc",
+            "Can Tho",
+            null,
+            " LINH@EXAMPLE.COM ",
+            null,
+            "2026-01-01"
+          ],
+          [
+            40,
+            "Bao",
+            "Ha Noi",
+            "North",
+            null,
+            null,
+            "2024-02-29"
+          ]
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          "ProductID",
+          "ProductName",
+          "Category",
+          "Price",
+          "Cost"
+        ],
+        "rows": [
+          [
+            21,
+            "Laptop Pro",
+            "Electronics",
+            1300000.0,
+            980000.0
+          ],
+          [
+            22,
+            "Mouse",
+            "Accessories",
+            500000.0,
+            340000.0
+          ],
+          [
+            23,
+            "Monitor Pro",
+            "Electronics",
+            740000.0,
+            580000.0
+          ],
+          [
+            24,
+            "Tablet",
+            "Electronics",
+            2500000.0,
+            1860000.0
+          ],
+          [
+            25,
+            "Keyboard",
+            "Accessories",
+            700000.0,
+            460000.0
+          ],
+          [
+            26,
+            "Phone",
+            "Electronics",
+            1700000.0,
+            1220000.0
+          ],
+          [
+            27,
+            "Cable",
+            null,
+            260000.0,
+            300000.0
+          ],
+          [
+            28,
+            "Stand",
+            "Accessories",
+            500000.0,
+            260000.0
+          ],
+          [
+            40,
+            "Zero price",
+            "Accessories",
+            0,
+            10000
+          ],
+          [
+            41,
+            "Top tie",
+            "Electronics",
+            2500000,
+            1500000
+          ]
+        ]
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          "OrderID",
+          "CustomerID",
+          "OrderDate",
+          "Revenue",
+          "Status",
+          "Discount",
+          "ShippedDate"
+        ],
+        "rows": [
+          [
+            121,
+            21,
+            "2026-01-15",
+            1300000.0,
+            "Paid",
+            0.1,
+            "2026-01-17"
+          ],
+          [
+            122,
+            22,
+            "2026-01-31",
+            900000.0,
+            "Paid",
+            null,
+            "2026-02-02"
+          ],
+          [
+            123,
+            21,
+            "2026-02-01",
+            2020000.0,
+            "Paid",
+            0,
+            "2026-02-03"
+          ],
+          [
+            124,
+            23,
+            "2026-02-20",
+            500000.0,
+            "Cancelled",
+            0,
+            null
+          ],
+          [
+            125,
+            24,
+            "2026-03-01",
+            0,
+            "Pending",
+            null,
+            null
+          ],
+          [
+            126,
+            22,
+            "2026-03-05",
+            2500000.0,
+            "Paid",
+            0.2,
+            "2026-03-10"
+          ],
+          [
+            127,
+            null,
+            "2025-12-31",
+            700000.0,
+            "Paid",
+            0,
+            null
+          ],
+          [
+            128,
+            999,
+            "2026-03-31",
+            1700000.0,
+            "Paid",
+            0.05,
+            "2026-04-02"
+          ],
+          [
+            140,
+            21,
+            "2026-02-28",
+            null,
+            "Pending",
+            null,
+            null
+          ],
+          [
+            141,
+            22,
+            "2026-01-31",
+            1000000,
+            "Paid",
+            0,
+            "2026-02-05"
+          ]
+        ]
+      },
+      {
+        "name": "OrderItems",
+        "columns": [
+          "OrderID",
+          "ProductID",
+          "Quantity",
+          "UnitPrice"
+        ],
+        "rows": [
+          [
+            121,
+            21,
+            1,
+            1300000.0
+          ],
+          [
+            122,
+            22,
+            2,
+            500000.0
+          ],
+          [
+            123,
+            23,
+            3,
+            740000.0
+          ],
+          [
+            124,
+            22,
+            1,
+            500000.0
+          ],
+          [
+            126,
+            24,
+            1,
+            2500000.0
+          ],
+          [
+            127,
+            25,
+            1,
+            700000.0
+          ],
+          [
+            128,
+            26,
+            1,
+            1700000.0
+          ],
+          [
+            121,
+            22,
+            1,
+            200000
+          ],
+          [
+            141,
+            22,
+            2,
+            500000
+          ]
+        ]
+      },
+      {
+        "name": "Regions",
+        "columns": [
+          "RegionID",
+          "RegionName"
+        ],
+        "rows": [
+          [
+            "North",
+            "Mien Bac"
+          ],
+          [
+            "Central",
+            "Mien Trung"
+          ],
+          [
+            "South",
+            "Mien Nam"
+          ],
+          [
+            "West",
+            "Mien Tay"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Khách chưa đặt đơn",
+    "tables": [
+      {
+        "name": "Customers",
+        "columns": [
+          "CustomerID",
+          "CustomerName",
+          "City",
+          "Region",
+          "Email",
+          "Phone",
+          "SignupDate"
+        ],
+        "rows": [
+          [
+            1,
+            "An",
+            "Ha Noi",
+            "North",
+            "An@example.com",
+            "0901234567",
+            "2025-01-10"
+          ],
+          [
+            2,
+            "Binh",
+            "Ho Chi Minh",
+            "South",
+            "binh@example.com",
+            "0912345678",
+            "2025-02-20"
+          ],
+          [
+            3,
+            "Chi",
+            "Da Nang",
+            "Central",
+            null,
+            "",
+            "2025-03-15"
+          ],
+          [
+            4,
+            " Dung ",
+            "Hue",
+            "Central",
+            "dung@work.vn",
+            "0934567890",
+            "2025-06-01"
+          ],
+          [
+            5,
+            "Ha",
+            "Ha Noi",
+            "North",
+            "",
+            null,
+            "2024-02-29"
+          ],
+          [
+            6,
+            "Linh-Ngoc",
+            "Can Tho",
+            null,
+            " LINH@EXAMPLE.COM ",
+            null,
+            "2026-01-01"
+          ]
+        ]
+      },
+      {
+        "name": "Products",
+        "columns": [
+          "ProductID",
+          "ProductName",
+          "Category",
+          "Price",
+          "Cost"
+        ],
+        "rows": [
+          [
+            1,
+            "Laptop Pro",
+            "Electronics",
+            1500000,
+            1100000
+          ],
+          [
+            2,
+            "Mouse",
+            "Accessories",
+            500000,
+            300000
+          ],
+          [
+            3,
+            "Monitor Pro",
+            "Electronics",
+            800000,
+            600000
+          ],
+          [
+            4,
+            "Tablet",
+            "Electronics",
+            3000000,
+            2200000
+          ],
+          [
+            5,
+            "Keyboard",
+            "Accessories",
+            750000,
+            450000
+          ],
+          [
+            6,
+            "Phone",
+            "Electronics",
+            2000000,
+            1400000
+          ],
+          [
+            7,
+            "Cable",
+            null,
+            200000,
+            250000
+          ],
+          [
+            8,
+            "Stand",
+            "Accessories",
+            500000,
+            200000
+          ]
+        ]
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          "OrderID",
+          "CustomerID",
+          "OrderDate",
+          "Revenue",
+          "Status",
+          "Discount",
+          "ShippedDate"
+        ],
+        "rows": []
+      },
+      {
+        "name": "OrderItems",
+        "columns": [
+          "OrderID",
+          "ProductID",
+          "Quantity",
+          "UnitPrice"
+        ],
+        "rows": []
+      },
+      {
+        "name": "Regions",
+        "columns": [
+          "RegionID",
+          "RegionName"
+        ],
+        "rows": [
+          [
+            "North",
+            "Mien Bac"
+          ],
+          [
+            "Central",
+            "Mien Trung"
+          ],
+          [
+            "South",
+            "Mien Nam"
+          ],
+          [
+            "West",
+            "Mien Tay"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Tất cả bảng rỗng",
+    "tables": [
+      {
+        "name": "Customers",
+        "columns": [
+          "CustomerID",
+          "CustomerName",
+          "City",
+          "Region",
+          "Email",
+          "Phone",
+          "SignupDate"
+        ],
+        "rows": []
+      },
+      {
+        "name": "Products",
+        "columns": [
+          "ProductID",
+          "ProductName",
+          "Category",
+          "Price",
+          "Cost"
+        ],
+        "rows": []
+      },
+      {
+        "name": "Orders",
+        "columns": [
+          "OrderID",
+          "CustomerID",
+          "OrderDate",
+          "Revenue",
+          "Status",
+          "Discount",
+          "ShippedDate"
+        ],
+        "rows": []
+      },
+      {
+        "name": "OrderItems",
+        "columns": [
+          "OrderID",
+          "ProductID",
+          "Quantity",
+          "UnitPrice"
+        ],
+        "rows": []
+      },
+      {
+        "name": "Regions",
+        "columns": [
+          "RegionID",
+          "RegionName"
+        ],
+        "rows": []
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, Sparkles, Database, Check, Workflow } from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import type { LearningRoute } from './routeModel'
 
@@ -75,6 +75,17 @@ const aiTopics = [
   },
 ] as const
 
+function DashboardPreview({ variant }: { variant: number }) {
+  return <div className={`bi-dashboard bi-dashboard-${variant}`} aria-hidden="true">
+    <div className="bi-dash-top"><span className="bi-dash-logo"><ChartNoAxesCombined size={14} />{variant === 2 ? 'DATA WORKSPACE' : 'DATA OVERVIEW'}</span><span className="bi-dash-period">2026 · Q3 <span>⌄</span></span></div>
+    {variant === 2 ? <div className="bi-pipeline">{['DỮ LIỆU', 'XỬ LÝ', 'INSIGHT'].map((label,i)=><div key={label}><span>{i===0?<Database size={25}/>:i===1?<Workflow size={25}/>:<ChartNoAxesCombined size={25}/>}</span><strong>{label}</strong><small>{['SQL · Excel','Power Query','Power BI'][i]}</small>{i<2&&<ArrowRight className="bi-pipeline-arrow" size={18}/>}</div>)}</div> : <>
+      <div className="bi-kpis">{[['BẢN GHI','12.480','Dữ liệu tổng hợp'],['NGUỒN DỮ LIỆU','06','Đã kết nối'],['BÁO CÁO','08','Sẵn sàng phân tích']].map(kpi=><div key={kpi[0]}><small>{kpi[0]}</small><strong>{kpi[1]}</strong><span>{kpi[2]}</span></div>)}</div>
+      <div className="bi-dash-charts"><div className="bi-revenue"><strong>Xu hướng dữ liệu <small>6 tháng gần nhất</small></strong><svg viewBox="0 0 300 120"><path className="bi-chart-grid" d="M10 25H290 M10 60H290 M10 95H290"/>{variant===1?<><path className="bi-chart-area" d="M10 90L60 68L110 78L160 40L210 52L290 15V110H10Z"/><path className="bi-chart-line" d="M10 90L60 68L110 78L160 40L210 52L290 15"/></>: [45,65,54,85,73,105].map((h,i)=><rect key={i} className="bi-chart-bar" x={20+i*46} y={115-h} width="26" height={h} rx="3" style={{animationDelay:`${i*70}ms`}}/>)}</svg><div className="bi-months"><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span></div></div><div className="bi-channel"><strong>Phân bố dữ liệu</strong><div className="bi-donut"><span>3<small>NHÓM</small></span></div><div className="bi-legend"><span>Nhóm A</span><span>Nhóm B</span><span>Nhóm C</span></div></div></div>
+    </>}
+    <div className="bi-dash-footer"><span>● Dữ liệu minh họa</span><span>DuaData Studio</span></div>
+  </div>
+}
+
 export default function UpcomingSubjectPage({ section, language, onLanguage, onSection }: { section: LearningRoute['section']; language: keyof typeof subjects; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
   const { label, icon: Icon } = subjects[language]
 
@@ -82,21 +93,38 @@ export default function UpcomingSubjectPage({ section, language, onLanguage, onS
     return (
       <div className="app-shell certification-shell">
         <AppNavigation section={section} language={language} onLanguage={onLanguage} onSection={onSection} trail="Power BI" />
-        <main className="certification-main powerbi-main">
-          <span className="certification-icon"><Icon size={30} /></span>
-          <p className="eyebrow">POWER BI</p>
-          <h1>Bạn muốn học Power BI theo hướng nào?</h1>
-          <p className="powerbi-intro">Bắt đầu từ kiến thức căn bản, học thiết kế dashboard, hoặc khám phá quy trình phân tích với nhiều công cụ.</p>
-          <div className="powerbi-grid">
-            {powerBiCourses.map((course) => (
-              <a key={course.title} className="powerbi-card" href={course.href} target="_blank" rel="noopener noreferrer">
-                <span className="powerbi-card-category">{course.category}</span>
-                <strong>{course.title}</strong>
-                <p>{course.description}</p>
-                <span className="powerbi-card-link">Học ngay <ArrowUpRight size={16} /></span>
-              </a>
-            ))}
-          </div>
+        <main className="certification-main powerbi-main bi-redesign">
+          <header className="bi-hero">
+            <div className="bi-hero-copy">
+              <p className="bi-eyebrow"><Icon size={17} /> POWER BI LEARNING PATH</p>
+              <h1>Biến dữ liệu thành<br /><em>câu chuyện có sức nặng.</em></h1>
+              <p>Từ bảng dữ liệu đầu tiên đến dashboard giúp ra quyết định. Chọn điểm bắt đầu phù hợp với bạn.</p>
+              <a className="bi-hero-cta" href="#bi-paths">Khám phá lộ trình <ArrowRight size={17} /></a>
+              <div className="bi-hero-tags"><span><Database size={14} /> Kết nối dữ liệu</span><span><ChartNoAxesCombined size={14} /> Thiết kế báo cáo</span><span><Workflow size={14} /> Phân tích thực tế</span></div>
+            </div>
+            <div className="bi-hero-art"><DashboardPreview variant={0} /><span className="bi-art-caption">TỪ DỮ LIỆU → INSIGHT → QUYẾT ĐỊNH</span></div>
+          </header>
+          <section className="bi-paths" id="bi-paths" aria-labelledby="bi-paths-title">
+            <div className="bi-section-heading"><div><p className="bi-eyebrow">CHỌN ĐIỂM BẮT ĐẦU</p><h2 id="bi-paths-title">Một mục tiêu. Một lộ trình phù hợp.</h2></div><span>03 hướng học cùng DuaData</span></div>
+            <div className="powerbi-grid">
+              {powerBiCourses.map((course, index) => (
+                <a key={course.title} className="powerbi-card" href={course.href} target="_blank" rel="noopener noreferrer">
+                  <div className="bi-course-art"><span className="bi-course-index">0{index + 1} / LỘ TRÌNH</span><DashboardPreview variant={index} /></div>
+                  <div className="bi-course-body">
+                    <span className="powerbi-card-category">{course.category}</span>
+                    <h3>{course.title}</h3>
+                    <p>{course.description}</p>
+                    <ul className="bi-outcomes">{[
+                      ['Kết nối & làm sạch dữ liệu', 'Data model & báo cáo đầu tiên'],
+                      ['Bố cục, màu sắc & phân cấp', 'Truyền tải insight bằng hình ảnh'],
+                      ['Kết hợp nhiều công cụ', 'Quy trình phân tích thực tế'],
+                    ][index].map(item => <li key={item}><Check size={14} />{item}</li>)}</ul>
+                    <span className="powerbi-card-link">Xem chi tiết <ArrowUpRight size={18} /></span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
         </main>
       </div>
     )

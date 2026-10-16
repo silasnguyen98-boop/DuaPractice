@@ -1,0 +1,1765 @@
+{
+  "sql-da-advanced-01-01": {
+    "sqlHash": "c5c9e46ce56fe9a6daf17a9d0fdb1987ab54a6758762eb5872e9a990b28386b9",
+    "result": {
+      "columns": [
+        "OrderID",
+        "CustomerID",
+        "CustomerRevenue"
+      ],
+      "values": [
+        [
+          107,
+          null,
+          750000
+        ],
+        [
+          109,
+          1,
+          5400000
+        ],
+        [
+          101,
+          1,
+          5400000
+        ],
+        [
+          103,
+          1,
+          5400000
+        ],
+        [
+          106,
+          2,
+          5000000
+        ],
+        [
+          102,
+          2,
+          5000000
+        ],
+        [
+          110,
+          2,
+          5000000
+        ],
+        [
+          108,
+          999,
+          2000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-02": {
+    "sqlHash": "c6becb85321ac2f6bde31cb10dbc6979ea64719df7553f2733cc5604caf07102",
+    "result": {
+      "columns": [
+        "OrderID",
+        "CustomerID",
+        "RowNo"
+      ],
+      "values": [
+        [
+          107,
+          null,
+          "1"
+        ],
+        [
+          101,
+          1,
+          "1"
+        ],
+        [
+          103,
+          1,
+          "2"
+        ],
+        [
+          109,
+          1,
+          "3"
+        ],
+        [
+          102,
+          2,
+          "1"
+        ],
+        [
+          110,
+          2,
+          "2"
+        ],
+        [
+          106,
+          2,
+          "3"
+        ],
+        [
+          104,
+          3,
+          "1"
+        ],
+        [
+          105,
+          4,
+          "1"
+        ],
+        [
+          108,
+          999,
+          "1"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-03": {
+    "sqlHash": "9339526a54bd522d44113b5ff29d189e3bc19663916590605ae5e84bc7c640fd",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue",
+        "RowNum",
+        "RevenueRank",
+        "DenseRank"
+      ],
+      "values": [
+        [
+          106,
+          3000000,
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          103,
+          2400000,
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          108,
+          2000000,
+          "3",
+          "3",
+          "3"
+        ],
+        [
+          101,
+          1500000,
+          "4",
+          "4",
+          "4"
+        ],
+        [
+          109,
+          1500000,
+          "5",
+          "4",
+          "4"
+        ],
+        [
+          102,
+          1000000,
+          "6",
+          "6",
+          "5"
+        ],
+        [
+          110,
+          1000000,
+          "7",
+          "6",
+          "5"
+        ],
+        [
+          107,
+          750000,
+          "8",
+          "8",
+          "6"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-04": {
+    "sqlHash": "610abfd497f5c21b085f72985a26ac5951a5cf92ef21e2242797580cd9dcde05",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "MonthStart",
+        "Revenue",
+        "PreviousRevenue",
+        "NextRevenue"
+      ],
+      "values": [
+        [
+          1,
+          "2026-01-01",
+          1000000,
+          null,
+          1500000
+        ],
+        [
+          1,
+          "2026-02-01",
+          1500000,
+          1000000,
+          1200000
+        ],
+        [
+          1,
+          "2026-03-01",
+          1200000,
+          1500000,
+          800000
+        ],
+        [
+          1,
+          "2026-04-01",
+          800000,
+          1200000,
+          null
+        ],
+        [
+          2,
+          "2026-01-01",
+          0,
+          null,
+          2000000
+        ],
+        [
+          2,
+          "2026-03-01",
+          2000000,
+          0,
+          2000000
+        ],
+        [
+          2,
+          "2026-04-01",
+          2000000,
+          2000000,
+          null
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-05": {
+    "sqlHash": "03d31fedf57ab44be837dc7bb5679261fa91bcee74249191986e62f4566ac315",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "MonthStart",
+        "Revenue",
+        "FirstRevenue",
+        "LastRevenue"
+      ],
+      "values": [
+        [
+          1,
+          "2026-01-01",
+          1000000,
+          1000000,
+          800000
+        ],
+        [
+          1,
+          "2026-02-01",
+          1500000,
+          1000000,
+          800000
+        ],
+        [
+          1,
+          "2026-03-01",
+          1200000,
+          1000000,
+          800000
+        ],
+        [
+          1,
+          "2026-04-01",
+          800000,
+          1000000,
+          800000
+        ],
+        [
+          2,
+          "2026-01-01",
+          0,
+          0,
+          2000000
+        ],
+        [
+          2,
+          "2026-03-01",
+          2000000,
+          0,
+          2000000
+        ],
+        [
+          2,
+          "2026-04-01",
+          2000000,
+          0,
+          2000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-06": {
+    "sqlHash": "bffbf93913d251df906c8c67e3ee17b2d05bbd71e227a66707adf307d944e4cb",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "MonthStart",
+        "RunningRevenue"
+      ],
+      "values": [
+        [
+          1,
+          "2026-01-01",
+          1000000
+        ],
+        [
+          1,
+          "2026-02-01",
+          2500000
+        ],
+        [
+          1,
+          "2026-03-01",
+          3700000
+        ],
+        [
+          1,
+          "2026-04-01",
+          4500000
+        ],
+        [
+          2,
+          "2026-01-01",
+          0
+        ],
+        [
+          2,
+          "2026-03-01",
+          2000000
+        ],
+        [
+          2,
+          "2026-04-01",
+          4000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-01-07": {
+    "sqlHash": "17fe4ea6227fb1a1855f2a62905b468fa8a151bf1bb6ed1d073827f3cb64a061",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "MonthStart",
+        "MovingAverage"
+      ],
+      "values": [
+        [
+          1,
+          "2026-01-01",
+          1000000
+        ],
+        [
+          1,
+          "2026-02-01",
+          1250000
+        ],
+        [
+          1,
+          "2026-03-01",
+          1233333.33
+        ],
+        [
+          1,
+          "2026-04-01",
+          1166666.67
+        ],
+        [
+          2,
+          "2026-01-01",
+          0
+        ],
+        [
+          2,
+          "2026-03-01",
+          1000000
+        ],
+        [
+          2,
+          "2026-04-01",
+          1333333.33
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-01": {
+    "sqlHash": "73fa994d497079676b38d8fe748121cddc12131b04ecc586a14fa30db13cbf3f",
+    "result": {
+      "columns": [
+        "TotalOrders",
+        "PaidRevenue",
+        "CancelledOrders"
+      ],
+      "values": [
+        [
+          10,
+          13150000,
+          1
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-02": {
+    "sqlHash": "0c29ff04f5b2960b168dbc706b3fe8a78a6c5f6aa403fae899670d95c1d02ed8",
+    "result": {
+      "columns": [
+        "Revenue",
+        "OrderCount",
+        "ReportedRevenue",
+        "AverageOrderValue"
+      ],
+      "values": [
+        [
+          120,
+          2,
+          120,
+          60
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          null
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-03": {
+    "sqlHash": "57f3fefc611658eca1cbfaf586048055c849df42957df63d69d74c331abc2c94",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "CleanEmail",
+        "EmailDomain"
+      ],
+      "values": [
+        [
+          1,
+          "an@example.com",
+          "example.com"
+        ],
+        [
+          2,
+          "binh@example.com",
+          "example.com"
+        ],
+        [
+          3,
+          null,
+          null
+        ],
+        [
+          4,
+          "dung@work.vn",
+          "work.vn"
+        ],
+        [
+          5,
+          "",
+          null
+        ],
+        [
+          6,
+          "linh@example.com",
+          "example.com"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-04": {
+    "sqlHash": "893342624380f4dba97525d28a6ca8ff7fe1c0f3cfecb981b379c2f0c7ac7c7b",
+    "result": {
+      "columns": [
+        "OrderID",
+        "OrderDate",
+        "MonthStart",
+        "ShippingDays"
+      ],
+      "values": [
+        [
+          101,
+          "2026-01-15",
+          "2026-01-01",
+          2
+        ],
+        [
+          102,
+          "2026-01-31",
+          "2026-01-01",
+          2
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-05": {
+    "sqlHash": "93a48dc4623badc1f4aa73a271850684973b96a5697dee98242cdf58f82c5ae0",
+    "result": {
+      "columns": [
+        "RawValue",
+        "ParsedAmount",
+        "ISODate"
+      ],
+      "values": [
+        [
+          "120.50",
+          120.5,
+          "2026-01-15"
+        ],
+        [
+          "abc",
+          null,
+          "2026-01-15"
+        ],
+        [
+          null,
+          null,
+          "2026-01-15"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-02-06": {
+    "sqlHash": "8bf6e1d65b3d7e0851bbc3a367a432ae347068ce0e4deaeaaa1601312d76d653",
+    "result": {
+      "columns": [
+        "ProductID",
+        "QuarterName",
+        "Revenue"
+      ],
+      "values": [
+        [
+          1,
+          "Q1",
+          1000000
+        ],
+        [
+          1,
+          "Q2",
+          2000000
+        ],
+        [
+          1,
+          "Q4",
+          500000
+        ],
+        [
+          2,
+          "Q1",
+          500000
+        ],
+        [
+          2,
+          "Q2",
+          0
+        ],
+        [
+          2,
+          "Q3",
+          750000
+        ],
+        [
+          2,
+          "Q4",
+          1000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-03-01": {
+    "sqlHash": "6ea02a0ca42122886806e5459ab2570e9d364bf6c430849c6faa4b0813ec6e80",
+    "result": {
+      "columns": [
+        "OrderID",
+        "CustomerID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          103,
+          1,
+          2400000
+        ],
+        [
+          106,
+          2,
+          3000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-03-02": {
+    "sqlHash": "e25437e5fa747f9d821364dc910924c7363448a596edf3b812c2a2d8ac3b9e52",
+    "result": {
+      "columns": [
+        "EmployeeID",
+        "EmployeeName",
+        "LevelNo"
+      ],
+      "values": [
+        [
+          1,
+          "Mai",
+          0
+        ],
+        [
+          5,
+          "Bao",
+          0
+        ],
+        [
+          6,
+          "Lan",
+          1
+        ],
+        [
+          2,
+          "Nam",
+          1
+        ],
+        [
+          3,
+          "Linh",
+          1
+        ],
+        [
+          4,
+          "Hoa",
+          2
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-03-03": {
+    "sqlHash": "c9ecd9822aa579e717947d9a794ead65c3c7b90837c4566b22a5c895986d8d80",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "PaidRevenue",
+        "OrderCount"
+      ],
+      "values": [
+        [
+          1,
+          5400000,
+          3
+        ],
+        [
+          2,
+          5000000,
+          3
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-03-04": {
+    "sqlHash": "d17ca5155c40f70bcdb6a6842e1efa5217a7b15a45cdbf4c1cfd511735170951",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          1,
+          109,
+          1500000
+        ],
+        [
+          2,
+          106,
+          3000000
+        ],
+        [
+          3,
+          104,
+          500000
+        ],
+        [
+          4,
+          105,
+          0
+        ],
+        [
+          5,
+          null,
+          null
+        ],
+        [
+          6,
+          null,
+          null
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-03-05": {
+    "sqlHash": "8339a657a647e6c493017232c531a222b309e118b3ba3d108376bc7877d954f0",
+    "result": {
+      "columns": [
+        "OrderID",
+        "CustomerID",
+        "RowNo"
+      ],
+      "values": [
+        [
+          107,
+          null,
+          "1"
+        ],
+        [
+          101,
+          1,
+          "1"
+        ],
+        [
+          103,
+          1,
+          "2"
+        ],
+        [
+          102,
+          2,
+          "1"
+        ],
+        [
+          110,
+          2,
+          "2"
+        ],
+        [
+          104,
+          3,
+          "1"
+        ],
+        [
+          105,
+          4,
+          "1"
+        ],
+        [
+          108,
+          999,
+          "1"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-01": {
+    "sqlHash": "4e4f9d572d91ee0cad24f9257fc11391772352815b97587f9283d1eaf756e26e",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1500000
+        ],
+        [
+          103,
+          2400000
+        ],
+        [
+          106,
+          3000000
+        ],
+        [
+          108,
+          2000000
+        ],
+        [
+          109,
+          1500000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-02": {
+    "sqlHash": "30bb5c4818cf7db8237fc2866326de8296ac1b030cd802d65775304794b47d75",
+    "result": {
+      "columns": [
+        "Revenue"
+      ],
+      "values": [
+        [
+          13150000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-03": {
+    "sqlHash": "f3eaeb376a9a093d526216ac2c546fae4d17c48a99071e1ec0e10919b9c702dc",
+    "result": {
+      "columns": [
+        "OrderID",
+        "OrderDate",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          "2026-01-15",
+          1500000
+        ],
+        [
+          102,
+          "2026-01-31",
+          1000000
+        ],
+        [
+          103,
+          "2026-02-01",
+          2400000
+        ],
+        [
+          104,
+          "2026-02-20",
+          500000
+        ],
+        [
+          110,
+          "2026-02-15",
+          1000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-04": {
+    "sqlHash": "980da3e8d9e2e8f707b89dd7da962dc997f03a3073cc088536620691be139248",
+    "result": {
+      "columns": [
+        "OrderID",
+        "OrderDate",
+        "Revenue"
+      ],
+      "values": [
+        [
+          103,
+          "2026-02-01",
+          2400000
+        ],
+        [
+          104,
+          "2026-02-20",
+          500000
+        ],
+        [
+          105,
+          "2026-03-01",
+          0
+        ],
+        [
+          106,
+          "2026-03-05",
+          3000000
+        ],
+        [
+          108,
+          "2026-03-31",
+          2000000
+        ],
+        [
+          109,
+          "2026-03-15",
+          1500000
+        ],
+        [
+          110,
+          "2026-02-15",
+          1000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-05": {
+    "sqlHash": "7c20cd3c820763cedc4a36a1950f3d9a7bbf8362669dbb0a79b8bdd68df2f469",
+    "result": {
+      "columns": [
+        "n"
+      ],
+      "values": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-04-06": {
+    "sqlHash": "f75bc5b0e4615f94870302bc9e4695ff6487c42cbc6abfce11eee3e39b364871",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1500000
+        ],
+        [
+          103,
+          2400000
+        ],
+        [
+          106,
+          3000000
+        ],
+        [
+          108,
+          2000000
+        ],
+        [
+          109,
+          1500000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-05-01": {
+    "sqlHash": "6241bf925d08d75be3f962ef746b591e01b52ee79e4ba11bf39bd44aba008bdf",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1500000
+        ],
+        [
+          102,
+          1000000
+        ],
+        [
+          103,
+          2400000
+        ],
+        [
+          106,
+          3000000
+        ],
+        [
+          107,
+          750000
+        ],
+        [
+          108,
+          2000000
+        ],
+        [
+          109,
+          1500000
+        ],
+        [
+          110,
+          1000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-05-02": {
+    "sqlHash": "f8cde0269287bceb3e4662765694cfeeecb7396e391f95a119ec0027fafba036",
+    "result": {
+      "columns": [
+        "CustomerID"
+      ],
+      "values": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-05-03": {
+    "sqlHash": "5741d5d2131d77c5127010dea0b1f3cac9d09d8ab75d4e5af74279c06e26d0e7",
+    "result": {
+      "columns": [
+        "AccountID",
+        "Balance"
+      ],
+      "values": [
+        [
+          1,
+          900
+        ],
+        [
+          2,
+          600
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-05-04": {
+    "sqlHash": "56b5fc71ed7a6e7800153d3cee95ff4125f13c0c904fe52b8a0f9a12d42e9efd",
+    "result": {
+      "columns": [
+        "AccountID",
+        "Balance"
+      ],
+      "values": [
+        [
+          1,
+          1000
+        ],
+        [
+          2,
+          500
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-05-05": {
+    "sqlHash": "997c9293a0bfcbf17bc896bd6ca594539040f1f625391ba70ac4e7ae923e51a2",
+    "result": {
+      "columns": [
+        "AccountID",
+        "Balance"
+      ],
+      "values": [
+        [
+          1,
+          1000
+        ],
+        [
+          2,
+          500
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-06-01": {
+    "sqlHash": "c249a0010ef41e0ae6033aadaf1d6c5703c1f8f97d02e0b1566947dd95ae1a25",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1500000
+        ],
+        [
+          102,
+          1000000
+        ],
+        [
+          103,
+          2400000
+        ],
+        [
+          106,
+          3000000
+        ],
+        [
+          107,
+          750000
+        ],
+        [
+          108,
+          2000000
+        ],
+        [
+          109,
+          1500000
+        ],
+        [
+          110,
+          1000000
+        ]
+      ]
+    },
+    "operators": [
+      "Table Scan"
+    ]
+  },
+  "sql-da-advanced-06-02": {
+    "sqlHash": "28fa0eaf15af838b7465665d3813d43c7253ce1e329086aa0cb8abb63aa47208",
+    "result": {
+      "columns": [
+        "OrderID",
+        "CustomerID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1,
+          1500000
+        ],
+        [
+          102,
+          2,
+          1000000
+        ],
+        [
+          103,
+          1,
+          2400000
+        ],
+        [
+          104,
+          3,
+          500000
+        ],
+        [
+          110,
+          2,
+          1000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-06-03": {
+    "sqlHash": "c249a0010ef41e0ae6033aadaf1d6c5703c1f8f97d02e0b1566947dd95ae1a25",
+    "result": {
+      "columns": [
+        "OrderID",
+        "Revenue"
+      ],
+      "values": [
+        [
+          101,
+          1500000
+        ],
+        [
+          102,
+          1000000
+        ],
+        [
+          103,
+          2400000
+        ],
+        [
+          106,
+          3000000
+        ],
+        [
+          107,
+          750000
+        ],
+        [
+          108,
+          2000000
+        ],
+        [
+          109,
+          1500000
+        ],
+        [
+          110,
+          1000000
+        ]
+      ]
+    },
+    "operators": [
+      "Table Scan"
+    ]
+  },
+  "sql-da-advanced-06-04": {
+    "sqlHash": "02ab7d8f851caa48e4b1cf798ace72dc95b0ba6bd52d19e1064e30d698544be4",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "CustomerName",
+        "PaidRevenue"
+      ],
+      "values": [
+        [
+          1,
+          "An",
+          5400000
+        ],
+        [
+          2,
+          "Binh",
+          5000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-06-05": {
+    "sqlHash": "c2343b97c4daecd3aa6ca0915becd5d2b6b08567fe68a44fe9430a2a24ccdf81",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "PaidRevenue"
+      ],
+      "values": [
+        [
+          null,
+          750000
+        ],
+        [
+          1,
+          5400000
+        ],
+        [
+          2,
+          5000000
+        ],
+        [
+          999,
+          2000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-06-06": {
+    "sqlHash": "663115c99561ab7e2e41ae2daada685e8459d5a7c4cfd2e5c7d59c9e68eeb8e7",
+    "result": {
+      "columns": [
+        "OrderID"
+      ],
+      "values": [
+        [
+          101
+        ],
+        [
+          102
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-01": {
+    "sqlHash": "bedacdd64a51bc2fb4f33f2d88d07fb8d852eaa6e9a4d7289aae56965153ac63",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "PaidRevenue",
+        "Segment"
+      ],
+      "values": [
+        [
+          1,
+          5400000,
+          "High"
+        ],
+        [
+          2,
+          5000000,
+          "High"
+        ],
+        [
+          3,
+          0,
+          "No paid orders"
+        ],
+        [
+          4,
+          0,
+          "No paid orders"
+        ],
+        [
+          5,
+          0,
+          "No paid orders"
+        ],
+        [
+          6,
+          0,
+          "No paid orders"
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-02": {
+    "sqlHash": "d4180fb077312fad86c69c8a93f375c1493c397f7c687907c95e5142652a8868",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "RecencyDays",
+        "Frequency",
+        "Monetary"
+      ],
+      "values": [
+        [
+          1,
+          17,
+          3,
+          5400000
+        ],
+        [
+          2,
+          27,
+          3,
+          5000000
+        ],
+        [
+          3,
+          null,
+          0,
+          0
+        ],
+        [
+          4,
+          null,
+          0,
+          0
+        ],
+        [
+          5,
+          null,
+          0,
+          0
+        ],
+        [
+          6,
+          null,
+          0,
+          0
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-03": {
+    "sqlHash": "a9c6f81696cb1f3f150b0503fbd2683dec62b07c2d49df89384662bb5757064d",
+    "result": {
+      "columns": [
+        "CohortMonth",
+        "MonthNumber",
+        "ActiveCustomers",
+        "CohortSize",
+        "RetentionRate"
+      ],
+      "values": [
+        [
+          "2026-01-01",
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          "2026-01-01",
+          1,
+          2,
+          2,
+          1
+        ],
+        [
+          "2026-01-01",
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          "2026-03-01",
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-04": {
+    "sqlHash": "c275317df7f698ea77221072ef1e5fbb997d3b4f68b1808e2f53e493deed999d",
+    "result": {
+      "columns": [
+        "MonthStart",
+        "ActiveCustomers",
+        "RetainedNextMonth",
+        "InactiveNextMonth",
+        "RetentionRate"
+      ],
+      "values": [
+        [
+          "2026-01-01",
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          "2026-02-01",
+          2,
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-05": {
+    "sqlHash": "8a14b34146d90add3d04aec9a91a373545b3be04bd10b7bd858ed501a5ce61bb",
+    "result": {
+      "columns": [
+        "ViewedUsers",
+        "CartUsers",
+        "PurchasedUsers",
+        "ViewToPurchaseRate"
+      ],
+      "values": [
+        [
+          3,
+          2,
+          1,
+          0.333333333333
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-07-06": {
+    "sqlHash": "f90e2ae0e2702aba3d5829ceb7a0eba407f9201af8dcf10702bf2a12a0d808a0",
+    "result": {
+      "columns": [
+        "MonthStart",
+        "Revenue",
+        "PreviousRevenue",
+        "Change",
+        "GrowthRate"
+      ],
+      "values": [
+        [
+          "2025-12-01",
+          750000,
+          null,
+          null,
+          null
+        ],
+        [
+          "2026-01-01",
+          2500000,
+          750000,
+          1750000,
+          2.333333
+        ],
+        [
+          "2026-02-01",
+          3400000,
+          2500000,
+          900000,
+          0.36
+        ],
+        [
+          "2026-03-01",
+          6500000,
+          3400000,
+          3100000,
+          0.911764
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-08-01": {
+    "sqlHash": "eb1ed57f151455d86fbf0eddf07e7e1356eb9205fc281c084d5b377834abea1e",
+    "result": {
+      "columns": [
+        "Region",
+        "PaidOrders",
+        "PaidRevenue",
+        "AverageOrderValue"
+      ],
+      "values": [
+        [
+          "North",
+          3,
+          5400000,
+          1800000
+        ],
+        [
+          "South",
+          3,
+          5000000,
+          1666666.666666
+        ],
+        [
+          "Unknown",
+          1,
+          2000000,
+          2000000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-08-02": {
+    "sqlHash": "ecdef2175caebd9f737a8d8f76e0f8e6ec0059e7b19fb9ca39a89131da2bfb4c",
+    "result": {
+      "columns": [
+        "CustomerID",
+        "OrderID",
+        "OrderDate",
+        "DaysSincePreviousOrder"
+      ],
+      "values": [
+        [
+          1,
+          101,
+          "2026-01-15",
+          null
+        ],
+        [
+          1,
+          103,
+          "2026-02-01",
+          17
+        ],
+        [
+          1,
+          109,
+          "2026-03-15",
+          42
+        ],
+        [
+          2,
+          102,
+          "2026-01-31",
+          null
+        ],
+        [
+          2,
+          110,
+          "2026-02-15",
+          15
+        ],
+        [
+          2,
+          106,
+          "2026-03-05",
+          18
+        ],
+        [
+          999,
+          108,
+          "2026-03-31",
+          null
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-08-03": {
+    "sqlHash": "37a0956bdf6d964a1a2cf82591bc673d03f2f351dfcc2cb5875c7705d77e3ef2",
+    "result": {
+      "columns": [
+        "ProductID",
+        "ProductName",
+        "Units",
+        "ItemRevenue",
+        "EstimatedGrossProfit"
+      ],
+      "values": [
+        [
+          1,
+          "Laptop Pro",
+          2,
+          3000000,
+          800000
+        ],
+        [
+          4,
+          "Tablet",
+          1,
+          3000000,
+          800000
+        ],
+        [
+          3,
+          "Monitor Pro",
+          3,
+          2400000,
+          600000
+        ],
+        [
+          2,
+          "Mouse",
+          4,
+          2000000,
+          800000
+        ],
+        [
+          6,
+          "Phone",
+          1,
+          2000000,
+          600000
+        ],
+        [
+          5,
+          "Keyboard",
+          1,
+          750000,
+          300000
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-08-04": {
+    "sqlHash": "460325151ce791e11b032e4340fe6e979f08056836ca02294b201763c7283322",
+    "result": {
+      "columns": [
+        "Buyers",
+        "RepeatBuyers",
+        "RepeatBuyerRate"
+      ],
+      "values": [
+        [
+          3,
+          2,
+          0.666666666666
+        ]
+      ]
+    },
+    "operators": []
+  },
+  "sql-da-advanced-08-05": {
+    "sqlHash": "89d41360f774c23bd922293e6fb3a3ecdb233a4a14fc1182ab556fce0a522034",
+    "result": {
+      "columns": [
+        "MonthStart",
+        "PaidOrders",
+        "Buyers",
+        "Revenue",
+        "RevenueChange",
+        "GrowthRate"
+      ],
+      "values": [
+        [
+          "2026-01-01",
+          2,
+          2,
+          2500000,
+          null,
+          null
+        ],
+        [
+          "2026-02-01",
+          2,
+          2,
+          3400000,
+          900000,
+          0.36
+        ],
+        [
+          "2026-03-01",
+          3,
+          3,
+          6500000,
+          3100000,
+          0.911764
+        ]
+      ]
+    },
+    "operators": []
+  }
+}

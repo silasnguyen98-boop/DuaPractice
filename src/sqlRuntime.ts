@@ -1,3 +1,4 @@
+import { normalizePracticeSql, registerPracticeFunctions } from './sqlCompatibility'
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
 import { type SqlLesson, type SqlTable } from './sqlLessons'
@@ -11,6 +12,7 @@ function getRuntime() {
 }
 function createDatabase(SQL: SqlJsStatic, tables: SqlTable[]) {
   const db = new SQL.Database()
+  registerPracticeFunctions(db)
   for (const table of tables) db.run(`CREATE TABLE "${table.name}" (${table.columns.map((column, index) => {
     const samples = table.rows.map(row => row[index]).filter(value => value !== null)
     return `"${column}" ${samples.length && samples.every(value => typeof value === 'number') ? 'REAL' : 'TEXT'}`
@@ -20,6 +22,7 @@ function createDatabase(SQL: SqlJsStatic, tables: SqlTable[]) {
   return db
 }
 export function queryDatabase(db: Database, code: string): SqlResult {
+  code = normalizePracticeSql(code)
   let count = 0
   for (const statement of db.iterateStatements(code)) { void statement; count++ }
   if (count !== 1) throw new Error('Viết đúng một truy vấn trả kết quả cho mỗi bài.')
@@ -36,7 +39,8 @@ function sameResult(actual: SqlResult, expected: SqlResult, ordered: boolean) {
   const rows = (result: SqlResult) => ordered ? result.values : result.values.map((row) => JSON.stringify(row)).sort()
   return JSON.stringify(actual.columns) === JSON.stringify(expected.columns) && JSON.stringify(rows(actual)) === JSON.stringify(rows(expected))
 }
-export async function executeSql(code: string, lesson: SqlLesson, check: boolean) {
+export async function executeSql(code: string, lesson: SqlLesson, check: boolean): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
+  if (lesson.engine === 'sqlserver') return executeSqlServerExample(code, lesson.id, check)
   const sqlFixtures = getSqlFixtures(lesson)
   const SQL = await getRuntime()
   const db = createDatabase(SQL, sqlFixtures[0].tables)
@@ -71,4 +75,11 @@ export async function executeSqlExample(code: string, tables: SqlTable[]): Promi
     if (!results.length) throw new Error('Nhập code SQL trước khi chạy thử.')
     return results
   } finally { db.close() }
+}
+
+export async function executeSqlServerExample(code: string, lessonId: string, check = false): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
+  const response = await fetch('/api/practice/sql-advanced/execute', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, code, check }) })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.error || 'SQL Server lab tạm thời gián đoạn.')
+  return data
 }

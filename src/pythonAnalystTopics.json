@@ -1,0 +1,1157 @@
+[
+  {
+    "id": "py-da-basic-01-01",
+    "language": "python",
+    "title": "1.1. Đặt câu hỏi và chọn chỉ số",
+    "category": "Chương 1. Python trong phân tích dữ liệu",
+    "intro": "Bạn cần biết Python cơ bản trước khi bắt đầu lớp học này.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Kiến thức cần có: biến, kiểu dữ liệu, điều kiện, vòng lặp, list, dictionary và hàm. Lớp này tập trung vào NumPy, pandas và phân tích dữ liệu, không dạy lại cú pháp Python từ đầu.\n\nTrước khi mở bảng hay viết code, hãy hỏi: “mình đang cần biết điều gì?”. Ví dụ, muốn biết doanh thu đã nhận thì chỉ cộng đơn đã thanh toán, không cộng đơn hủy.\n\nMột con số dùng để trả lời câu hỏi thường gọi là chỉ số. Hãy nói rõ nó tính từ những đơn nào và trong khoảng thời gian nào. Máy có thể cộng đúng nhưng câu trả lời vẫn sai nếu chọn nhầm đơn."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Có hai đơn: 120 đã thanh toán và 80 đã hủy. Chỉ chọn đơn đầu, nên doanh thu đã thanh toán là 120."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Đơn hủy không tạo doanh thu đã thanh toán. Đừng cộng cả 200 chỉ vì có hai dòng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "120"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu đổi đơn 80 thành paid, doanh thu sẽ tăng lên bao nhiêu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "orders = [{\"revenue\": 120, \"status\": \"paid\"}, {\"revenue\": 80, \"status\": \"cancelled\"}]\npaid_revenue = sum(x[\"revenue\"] for x in orders if x[\"status\"] == \"paid\")\nprint(paid_revenue)",
+    "notes": [
+      "Có hai đơn: 120 đã thanh toán và 80 đã hủy. Chỉ chọn đơn đầu, nên doanh thu đã thanh toán là 120."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-01-02",
+    "language": "python",
+    "title": "1.2. Quy trình và dữ liệu gốc",
+    "category": "Chương 1. Python trong phân tích dữ liệu",
+    "intro": "Giữ bản gốc để đối chiếu.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Xử lý dữ liệu giống sửa một bản nháp: nên giữ bản ban đầu để biết mình đã thay đổi gì. Trong ví dụ, raw là bảng gốc, clean là bảng dùng tiếp sau khi bỏ dòng thiếu.\n\nTrước và sau mỗi bước, đếm số dòng và xem một vài dòng mẫu. Nếu số dòng giảm, hãy giải thích dòng nào bị bỏ và vì sao, thay vì chỉ tin rằng code chạy được."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Bảng gốc có 3 dòng, trong đó 1 dòng không có value. Bảng clean còn 2 dòng, tổng 10 + 20 là 30."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Bỏ 1 dòng thiếu, giữ 2 dòng và tổng 30. raw vẫn có 3 dòng để đối chiếu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Rows: 3 2\nTotal: 30.0"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu điền 0 thay vì bỏ dòng, số dòng và tổng có thay đổi giống nhau không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\nraw = pd.DataFrame({\"value\": [10, None, 20]})\nclean = raw.dropna(subset=[\"value\"]).copy()\nprint(\"Rows:\", len(raw), len(clean))\nprint(\"Total:\", clean[\"value\"].sum())",
+    "notes": [
+      "Bảng gốc có 3 dòng, trong đó 1 dòng không có value. Bảng clean còn 2 dòng, tổng 10 + 20 là 30."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-01-03",
+    "language": "python",
+    "title": "1.3. Thư viện và import",
+    "category": "Chương 1. Python trong phân tích dữ liệu",
+    "intro": "Lấy đúng bộ dụng cụ.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Thư viện là một bộ code đã viết sẵn để bạn dùng lại. NumPy giúp tính trên nhiều số; pandas giúp làm việc với bảng; Matplotlib và Seaborn giúp vẽ biểu đồ.\n\nimport là bước đưa bộ dụng cụ vào chương trình. np và pd chỉ là tên gọi ngắn ta chọn cho NumPy và pandas. Bạn không phải tự viết mọi phép xử lý từ đầu."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "NumPy tạo dãy 10, 20, 30. pandas đặt các số đó vào cột value. sum cộng cột và cho 60."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "np.array tạo dãy số; pd.DataFrame đưa dãy vào một cột; sum cộng cột đó."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "60"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Thêm số 40 vào array. Tổng mới là bao nhiêu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import numpy as np\nimport pandas as pd\nvalues = np.array([10, 20, 30])\ndf = pd.DataFrame({\"value\": values})\nprint(df[\"value\"].sum())",
+    "notes": [
+      "NumPy tạo dãy 10, 20, 30. pandas đặt các số đó vào cột value. sum cộng cột và cho 60."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-02-01",
+    "language": "python",
+    "title": "2.1. Tạo array và đọc shape",
+    "category": "Chương 2. NumPy cơ bản",
+    "intro": "Một mảng giống một khay số.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Array, hay mảng, có thể hình dung là các ô số trong một khay. Mảng một chiều là một hàng số; mảng hai chiều có hàng và cột.\n\nshape cho biết kích thước: (2, 2) là 2 hàng và 2 cột. ndim cho biết số chiều, nên một bảng hàng/cột có ndim = 2. Đừng nhầm số chiều với số ô."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Mảng có hàng [1, 2] và hàng [3, 4]. Có 4 ô nhưng chỉ 2 chiều: hàng và cột."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "shape (2, 2) nghĩa là 2 hàng và 2 cột. ndim = 2 nghĩa là array có hai chiều."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "(2, 2)\n2\n[[1, 2], [3, 4]]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Thêm hàng [5, 6]. shape mới sẽ là gì?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nprint(a.shape)\nprint(a.ndim)\nprint(a.tolist())",
+    "notes": [
+      "Mảng có hàng [1, 2] và hàng [3, 4]. Có 4 ô nhưng chỉ 2 chiều: hàng và cột."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-02-02",
+    "language": "python",
+    "title": "2.2. Indexing và slicing array",
+    "category": "Chương 2. NumPy cơ bản",
+    "intro": "Chọn ô và lấy một đoạn.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Index là số vị trí, bắt đầu từ 0. Slicing là lấy một đoạn bằng [start:stop], không lấy vị trí stop.\n\nVới NumPy, một đoạn lấy ra có thể vẫn dùng chung dữ liệu với mảng gốc. Muốn sửa đoạn mà không ảnh hưởng bản gốc, thêm .copy() để tạo bản riêng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "a[1:3] lấy 20 và 30. Nhờ copy, đổi 20 thành 99 trong part không làm a thay đổi."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Lấy 20 và 30. copy tách vùng dữ liệu; sửa part không làm a thay đổi."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "10\n[99, 30]\n[10, 20, 30, 40]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu bỏ copy, việc sửa part có thể ảnh hưởng đến a thế nào?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import numpy as np\na = np.array([10, 20, 30, 40])\nprint(a[0])\npart = a[1:3].copy()\npart[0] = 99\nprint(part.tolist())\nprint(a.tolist())",
+    "notes": [
+      "a[1:3] lấy 20 và 30. Nhờ copy, đổi 20 thành 99 trong part không làm a thay đổi."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-02-03",
+    "language": "python",
+    "title": "2.3. Phép toán theo phần tử",
+    "category": "Chương 2. NumPy cơ bản",
+    "intro": "Tính một lần cho cả dãy.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "NumPy có thể áp dụng cùng phép tính cho mọi ô số. a * 2 nghĩa là nhân từng số trong a với 2, không phải chép dãy hai lần.\n\nCộng 5 hoặc chia 10 cũng làm trên từng ô. Cách này thường gọi là phép toán theo phần tử: mỗi phần tử là một giá trị trong dãy."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Dãy [10, 20, 30] nhân 2 thành [20, 40, 60]. Cộng 5 thành [15, 25, 35]."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Số 2 được nhân với từng ô. Bạn không cần tự viết một vòng for để nhân từng số."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[20, 40, 60]\n[15, 25, 35]\n[1.0, 2.0, 3.0]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Thay * 2 bằng * 3. Ba giá trị mới là gì?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import numpy as np\na = np.array([10, 20, 30])\nprint((a * 2).tolist())\nprint((a + 5).tolist())\nprint((a / 10).tolist())",
+    "notes": [
+      "Dãy [10, 20, 30] nhân 2 thành [20, 40, 60]. Cộng 5 thành [15, 25, 35]."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-02-04",
+    "language": "python",
+    "title": "2.4. Boolean mask và thống kê",
+    "category": "Chương 2. NumPy cơ bản",
+    "intro": "Đánh dấu rồi giữ số phù hợp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "So sánh a >= 25 tạo một dãy dấu đúng/sai, mỗi dấu ứng với một số. Dãy dấu này gọi là boolean mask; bạn có thể nhớ là “phiếu đánh dấu để chọn”.\n\nLấy a[mask] sẽ giữ các ô được đánh dấu đúng. mean tính trung bình, sum tính tổng. Với bảng hai chiều, axis=0 cộng xuống theo cột; axis=1 cộng ngang theo hàng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "10 và 20 không đạt 25, còn 30 và 40 đạt nên được giữ. Với bảng [[1, 2], [3, 4]], tổng cột là [4, 6] và tổng hàng là [3, 7]."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Chỉ vị trí có True được giữ. Với [[1,2],[3,4]], axis=0 cộng xuống hàng ra [4,6]; axis=1 cộng ngang cột ra [3,7]."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[30, 40]\n25.0\n[4, 6]\n[3, 7]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Đổi ngưỡng từ 25 sang 20. Có thêm giá trị nào được giữ?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import numpy as np\na = np.array([10, 20, 30, 40])\nprint(a[a >= 25].tolist())\nprint(float(a.mean()))\nm = np.array([[1, 2], [3, 4]])\nprint(m.sum(axis=0).tolist())\nprint(m.sum(axis=1).tolist())",
+    "notes": [
+      "10 và 20 không đạt 25, còn 30 và 40 đạt nên được giữ. Với bảng [[1, 2], [3, 4]], tổng cột là [4, 6] và tổng hàng là [3, 7]."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-03-01",
+    "language": "python",
+    "title": "3.1. Series và DataFrame",
+    "category": "Chương 3. Pandas cơ bản",
+    "intro": "Một cột và một bảng khác nhau.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "DataFrame là một bảng có hàng và cột, giống bảng tính. Series là một cột có nhãn; nó cũng có thể tồn tại riêng.\n\ndf[\"score\"] lấy cột score thành Series. df[[\"score\"]] vẫn giữ dạng bảng một cột. Hai cách viết gần giống nhau nhưng loại kết quả khác nhau."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Cột score chứa 8 và 9. Một tên cột cho Series; danh sách tên cột trong ngoặc cho DataFrame."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Một cặp ngoặc vuông lấy Series. Hai cặp ngoặc giữ bảng hai chiều dù chỉ có một cột."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Series\nDataFrame\n[8, 9]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu cần ghép với một DataFrame khác, bạn muốn giữ kiểu nào?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"An\", \"Binh\"], \"score\": [8, 9]})\nprint(type(df[\"score\"]).__name__)\nprint(type(df[[\"score\"]]).__name__)\nprint(df[\"score\"].tolist())",
+    "notes": [
+      "Cột score chứa 8 và 9. Một tên cột cho Series; danh sách tên cột trong ngoặc cho DataFrame."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-03-02",
+    "language": "python",
+    "title": "3.2. Đọc CSV và giữ đúng kiểu",
+    "category": "Chương 3. Pandas cơ bản",
+    "intro": "Đọc CSV mà không mất mã.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "CSV là file văn bản lưu bảng, thường dùng dấu phẩy ngăn cách các cột. read_csv đọc nội dung đó thành bảng pandas.\n\nMã 001 là tên nhận diện, không phải số để cộng. Nếu không nói rõ kiểu, chương trình có thể đọc nó thành số 1. dtype={\"id\": \"string\"} yêu cầu giữ id như văn bản."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "StringIO giúp ví dụ dùng chữ có sẵn thay cho một file bên ngoài. Các mã 001 và 002 được giữ nguyên; doanh thu cộng được 200."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "001 là mã, không phải số để cộng. Chỉ định kiểu string khi đọc giúp giữ số 0 ở đầu. Tổng revenue là 200."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['001', '002']\n200"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu id bị đọc thành số 1, bạn còn phân biệt được mã 001 với 1 không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\nfrom io import StringIO\ntext = \"id,revenue\\n001,120\\n002,80\\n\"\ndf = pd.read_csv(StringIO(text), dtype={\"id\": \"string\"})\nprint(df[\"id\"].tolist())\nprint(df[\"revenue\"].sum())",
+    "notes": [
+      "StringIO giúp ví dụ dùng chữ có sẵn thay cho một file bên ngoài. Các mã 001 và 002 được giữ nguyên; doanh thu cộng được 200."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-03-03",
+    "language": "python",
+    "title": "3.3. Đọc Excel và chọn sheet",
+    "category": "Chương 3. Pandas cơ bản",
+    "intro": "Chọn đúng trang trong file Excel.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Một file Excel có thể có nhiều sheet, tức các trang tính. read_excel cần biết trang nào bạn muốn đọc; trong ví dụ là Sales.\n\nopenpyxl là bộ dụng cụ giúp đọc/ghi file .xlsx. Ví dụ tạo file trong bộ nhớ để bạn chạy ngay trên web; nó không tự mở file đang nằm trên máy bạn."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Ghi hai dòng vào sheet Sales, đưa con trỏ đọc về đầu bằng seek(0), rồi đọc lại đúng sheet và giữ id dạng chữ."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Tên sheet xác định bảng cần đọc. Với dữ liệu này, hai mã được giữ nguyên và tổng doanh thu là 200."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['001', '002']\n200"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu file có cả Sales và Customers, vì sao không nên dựa vào sheet đầu tiên?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\nimport openpyxl\nfrom io import BytesIO\nsource = pd.DataFrame({\"id\": [\"001\", \"002\"], \"revenue\": [120, 80]})\nbuffer = BytesIO()\nsource.to_excel(buffer, sheet_name=\"Sales\", index=False, engine=\"openpyxl\")\nbuffer.seek(0)\ndf = pd.read_excel(buffer, sheet_name=\"Sales\", dtype={\"id\": \"string\"}, engine=\"openpyxl\")\nprint(df[\"id\"].tolist())\nprint(df[\"revenue\"].sum())",
+    "notes": [
+      "Ghi hai dòng vào sheet Sales, đưa con trỏ đọc về đầu bằng seek(0), rồi đọc lại đúng sheet và giữ id dạng chữ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-03-04",
+    "language": "python",
+    "title": "3.4. Kiểm tra bảng vừa đọc",
+    "category": "Chương 3. Pandas cơ bản",
+    "intro": "Nhìn bảng trước khi phân tích.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Sau khi đọc bảng, hãy xem số hàng/cột, tên cột và vài dòng đầu. shape đếm kích thước, columns cho tên cột, head(2) xem hai dòng đầu.\n\nKiểm tra bảng giống kiểm lại nguyên liệu trước khi nấu: có đủ cột cần dùng không, có ô trống không? info cho biết thêm về từng cột, còn isna().sum() đếm các ô thiếu."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Bảng có 3 hàng và 2 cột. head(2) chỉ hiển thị hai hàng đầu; không xóa hàng thứ ba. Cột score có 1 ô thiếu."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Bảng có 3 hàng, 2 cột. head(2) chỉ xem hai hàng đầu; ô trống ở hàng thứ ba cần isna để phát hiện."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "(3, 2)\n['name', 'score']\nname  score\n  An    8.0\nBinh    9.0\n{'name': 0, 'score': 1}"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Chỉ xem head(2) có đủ để kết luận bảng không có ô thiếu không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"An\", \"Binh\", \"Chi\"], \"score\": [8, 9, None]})\nprint(df.shape)\nprint(df.columns.tolist())\nprint(df.head(2).to_string(index=False))\nprint(df.isna().sum().to_dict())",
+    "notes": [
+      "Bảng có 3 hàng và 2 cột. head(2) chỉ hiển thị hai hàng đầu; không xóa hàng thứ ba. Cột score có 1 ô thiếu."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-04-01",
+    "language": "python",
+    "title": "4.1. Chọn theo nhãn bằng loc",
+    "category": "Chương 4. Truy vấn và lọc dữ liệu",
+    "intro": "Tìm hàng bằng nhãn: loc.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Nhãn hàng giống tên trên một ngăn tủ. loc chọn theo nhãn này và tên cột, không dựa vào hàng đang đứng thứ mấy.\n\nNếu nhãn là a, b, c, dùng loc[\"b\", \"revenue\"] để đọc doanh thu hàng b. Bạn cũng có thể đưa nhiều nhãn để chọn nhiều hàng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Hàng b có doanh thu 80. Chọn a và c thì được 120 và 200. Nhãn không bắt buộc phải là số."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "loc tìm nhãn b, không phải vị trí thứ b. df.loc[[\"a\", \"c\"], \"revenue\"] lấy [120, 200]."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "80\n[120, 200]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu đổi nhãn b thành x, bạn cần đổi phần nào trong câu lệnh?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"revenue\": [120, 80, 200]}, index=[\"a\", \"b\", \"c\"])\nprint(df.loc[\"b\", \"revenue\"])\nprint(df.loc[[\"a\", \"c\"], \"revenue\"].tolist())",
+    "notes": [
+      "Hàng b có doanh thu 80. Chọn a và c thì được 120 và 200. Nhãn không bắt buộc phải là số."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-04-02",
+    "language": "python",
+    "title": "4.2. Chọn theo vị trí bằng iloc",
+    "category": "Chương 4. Truy vấn và lọc dữ liệu",
+    "intro": "Tìm hàng bằng thứ tự: iloc.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "iloc chọn theo số thứ tự, bắt đầu từ 0. Vị trí 0 là hàng đầu tiên, vị trí 1 là hàng thứ hai, dù nhãn của chúng viết là gì.\n\nTrong df.iloc[0, 0], số đầu chọn hàng, số sau chọn cột. [:2] lấy vị trí 0 và 1, không lấy vị trí 2."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Nhãn hàng đầu là 10 nhưng vị trí của nó là 0. iloc[0, 0] lấy 120; iloc[:2, 0] lấy 120 và 80."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Dù nhãn là 10, 20, 30, vị trí vẫn là 0, 1, 2. :2 lấy hai dòng đầu và dừng trước vị trí 2."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "120\n[120, 80]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "df.iloc[1, 0] lấy 20 hay 80? Vì sao?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"revenue\": [120, 80, 200]}, index=[10, 20, 30])\nprint(df.iloc[0, 0])\nprint(df.iloc[:2, 0].tolist())",
+    "notes": [
+      "Nhãn hàng đầu là 10 nhưng vị trí của nó là 0. iloc[0, 0] lấy 120; iloc[:2, 0] lấy 120 và 80."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-04-03",
+    "language": "python",
+    "title": "4.3. Lọc bằng điều kiện",
+    "category": "Chương 4. Truy vấn và lọc dữ liệu",
+    "intro": "Lọc như đặt tiêu chí tìm kiếm.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Lọc dữ liệu nghĩa là giữ những dòng đáp ứng yêu cầu. Ví dụ: kênh Online và doanh thu ít nhất 150.\n\nMỗi điều kiện tạo một dấu đúng/sai cho từng dòng. Dùng & cho “và”, | cho “hoặc” khi ghép các điều kiện trên cột; đặt từng điều kiện trong ngoặc. Không dùng and/or như với một giá trị đơn lẻ."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online 120 chưa đạt mức 150; Store 80 sai kênh; Online 200 đạt cả hai điều kiện nên được giữ."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Dòng 120 đúng kênh nhưng chưa đủ ngưỡng. Dòng 200 thỏa cả hai. Dùng & giữa các Series và đặt ngoặc cho từng điều kiện."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[200]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Giảm ngưỡng xuống 100 thì có bao nhiêu dòng được giữ?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"channel\": [\"Online\", \"Store\", \"Online\"], \"revenue\": [120, 80, 200]})\nmask = (df[\"channel\"] == \"Online\") & (df[\"revenue\"] >= 150)\nprint(df.loc[mask, \"revenue\"].tolist())",
+    "notes": [
+      "Online 120 chưa đạt mức 150; Store 80 sai kênh; Online 200 đạt cả hai điều kiện nên được giữ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-04-04",
+    "language": "python",
+    "title": "4.4. Sắp xếp và lấy top",
+    "category": "Chương 4. Truy vấn và lọc dữ liệu",
+    "intro": "Xếp thứ tự rồi chọn đầu bảng.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "sort_values sắp xếp theo một cột. ascending=False đặt giá trị lớn lên trước. Sau đó head(2) lấy hai dòng đứng đầu.\n\nLấy hai dòng đầu trước khi sắp xếp chỉ lấy theo thứ tự gốc, không chắc là hai giá trị cao nhất. Nếu bằng nhau, có thể chọn thêm cột phụ để thứ tự rõ ràng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "C có 200, A có 120, B có 80. Sau khi sắp giảm dần, hai dòng đầu là C và A."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "False cho thứ tự giảm dần: 200, 120, 80. Sau đó head(2) lấy hai dòng lớn nhất."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['C', 'A']\n[200, 120]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu head(2) trước khi sắp xếp, bạn có còn lấy được C không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"A\", \"B\", \"C\"], \"revenue\": [120, 80, 200]})\ntop = df.sort_values(\"revenue\", ascending=False).head(2)\nprint(top[\"name\"].tolist())\nprint(top[\"revenue\"].tolist())",
+    "notes": [
+      "C có 200, A có 120, B có 80. Sau khi sắp giảm dần, hai dòng đầu là C và A."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-05-01",
+    "language": "python",
+    "title": "5.1. Phát hiện dữ liệu thiếu",
+    "category": "Chương 5. Làm sạch dữ liệu",
+    "intro": "Ô trống không có nghĩa là 0.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Dữ liệu thiếu là ô chưa có thông tin. Giá trị 0 lại là một thông tin cụ thể. Đừng tự xem hai trường hợp là giống nhau.\n\nisna đánh dấu các ô thiếu, rồi sum đếm số dấu đúng. None trong ví dụ được pandas hiểu là thiếu; số 0 thì không."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Cột revenue có [100, thiếu, 0]. Chỉ ô giữa bị đánh dấu; có 1 ô thiếu, không phải 2."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Số 0 là một giá trị đã biết, còn ô thiếu là chưa biết. revenue có 1 ô thiếu, không phải 2."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "{'revenue': 1, 'channel': 1}\n[False, True, False]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Vì sao thay toàn bộ ô thiếu bằng 0 có thể làm sai ý nghĩa dữ liệu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"revenue\": [100, None, 0], \"channel\": [\"Online\", None, \"Store\"]})\nprint(df.isna().sum().to_dict())\nprint(df[\"revenue\"].isna().tolist())",
+    "notes": [
+      "Cột revenue có [100, thiếu, 0]. Chỉ ô giữa bị đánh dấu; có 1 ô thiếu, không phải 2."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-05-02",
+    "language": "python",
+    "title": "5.2. Điền hay loại dữ liệu thiếu",
+    "category": "Chương 5. Làm sạch dữ liệu",
+    "intro": "Chọn cách xử lý ô thiếu.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Bạn có thể bỏ dòng thiếu bằng dropna, hoặc điền bằng fillna. Không có cách nào luôn đúng; phải xem ô thiếu có ý nghĩa gì.\n\nTrong ví dụ, median là giá trị giữa sau khi xếp số theo thứ tự. Với hai số 10 và 30, median là 20. Điền 20 chỉ là một giả định, không biến nó thành giá trị đã quan sát."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Bỏ ô thiếu còn [10, 30]. Điền median thành [10, 20, 30]. Hai cách giữ số dòng khác nhau."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Trung vị của 10 và 30 là 20. dropna còn 2 giá trị; fillna giữ 3 giá trị. Dấu — trong bảng so sánh chỉ chỗ không có dòng tương ứng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[10.0, 30.0]\n[10.0, 20.0, 30.0]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Trường hợp nào nên giữ dòng và đánh dấu đã điền thay vì xóa?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([10, None, 30])\nprint(s.dropna().tolist())\nprint(s.fillna(s.median()).tolist())",
+    "notes": [
+      "Bỏ ô thiếu còn [10, 30]. Điền median thành [10, 20, 30]. Hai cách giữ số dòng khác nhau."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-05-03",
+    "language": "python",
+    "title": "5.3. Phát hiện và xử lý trùng",
+    "category": "Chương 5. Làm sạch dữ liệu",
+    "intro": "Nhận ra bản ghi bị lặp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "duplicated giúp đánh dấu những dòng đã xuất hiện theo cột khóa bạn chọn. drop_duplicates giữ một bản đại diện.\n\nTrước khi xóa, hãy hỏi một dòng mô tả điều gì: một đơn hay một sản phẩm trong đơn? Mã đơn lặp có thể hợp lệ nếu mỗi dòng là một sản phẩm khác."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Các mã là 001, 002, 002. Bản 002 xuất hiện sau bị đánh dấu trùng; bỏ nó còn 2 dòng. Giữ bản đầu không có nghĩa bản đó chắc chắn đúng."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "duplicated đánh dấu [False, False, True]. Với mặc định keep=\"first\", giữ bản đầu của 002. Trong dữ liệu thật cần kiểm tra bản nào đúng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[False, False, True]\n2"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu hai dòng 002 có revenue khác nhau, có nên xóa ngay không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"id\": [\"001\", \"002\", \"002\"], \"revenue\": [120, 80, 80]})\nprint(df.duplicated(subset=[\"id\"]).tolist())\nclean = df.drop_duplicates(subset=[\"id\"])\nprint(len(clean))",
+    "notes": [
+      "Các mã là 001, 002, 002. Bản 002 xuất hiện sau bị đánh dấu trùng; bỏ nó còn 2 dòng. Giữ bản đầu không có nghĩa bản đó chắc chắn đúng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-05-04",
+    "language": "python",
+    "title": "5.4. Chuyển kiểu và chuẩn hóa nhãn",
+    "category": "Chương 5. Làm sạch dữ liệu",
+    "intro": "Làm cho dữ liệu cùng cách viết.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Dữ liệu có thể chứa chữ số dưới dạng văn bản hoặc cùng một tên kênh viết khác nhau. to_numeric chuyển chữ số thành số; strip và lower làm gọn nhãn.\n\nerrors=\"coerce\" nghĩa là nếu không chuyển được thì để thành thiếu, nhằm phát hiện lỗi. Nó không tự sửa nội dung như “invalid” thành một con số đúng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "120 và 80 chuyển được; invalid thành thiếu. “ Online ” thành online, “STORE” thành store."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "invalid trở thành ô thiếu để kiểm tra. Nhãn \" Online \" thành \"online\", \"STORE\" thành \"store\". coerce không tự sửa số sai."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[False, False, True]\n['online', 'store']"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Sau khi chuyển kiểu, dùng lệnh nào đếm số ô vừa bị chuyển thành thiếu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([\"120\", \"80\", \"invalid\"])\nvalues = pd.to_numeric(s, errors=\"coerce\")\nprint(values.isna().tolist())\nlabels = pd.Series([\" Online \", \"STORE\"])\nprint(labels.str.strip().str.lower().tolist())",
+    "notes": [
+      "120 và 80 chuyển được; invalid thành thiếu. “ Online ” thành online, “STORE” thành store."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-01",
+    "language": "python",
+    "title": "6.1. Tạo cột bằng phép toán vector",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Thêm một cột từ hai cột có sẵn.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Muốn tính doanh thu mỗi dòng, nhân giá với số lượng. pandas có thể làm trên hai cột cùng lúc: price * quantity.\n\nĐây là cách tính theo cột, thường gọi là phép toán vector. Trong bài này, bạn chỉ cần hiểu: mỗi dòng lấy giá của chính nó nhân số lượng của chính nó."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Ba phép tính là 10 × 2 = 20, 20 × 1 = 20, 15 × 2 = 30. Kết quả trở thành cột revenue mới."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Mỗi đơn lấy giá của chính nó nhân số lượng của chính nó. Ba doanh thu là 20, 20 và 30."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[20, 20, 30]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu hàng đầu quantity đổi thành 3, chỉ số doanh thu nào đổi?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"price\": [10, 20, 15], \"quantity\": [2, 1, 2]})\ndf[\"revenue\"] = df[\"price\"] * df[\"quantity\"]\nprint(df[\"revenue\"].tolist())",
+    "notes": [
+      "Ba phép tính là 10 × 2 = 20, 20 × 1 = 20, 15 × 2 = 30. Kết quả trở thành cột revenue mới."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-02",
+    "language": "python",
+    "title": "6.2. Ánh xạ giá trị bằng map",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Đổi mã ngắn thành tên dễ hiểu.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "map dùng một bảng đối chiếu để đổi từng giá trị. Ví dụ ON đổi thành Online, ST đổi thành Store.\n\nNếu mã chưa có trong bảng đối chiếu, kết quả sẽ thiếu. Bạn có thể hiện Unknown để dễ nhận ra, nhưng vẫn cần kiểm tra mã nguồn vì sao chưa được định nghĩa."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "ON và ST tìm được tên tương ứng. XX không có trong bảng nên thành thiếu, rồi được hiển thị là Unknown."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "XX không có trong từ điển nên map tạo ô thiếu. fillna thay chỗ đó bằng Unknown. Trước khi điền, có 1 ô thiếu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['Online', 'Store', 'Unknown']\n1"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Thêm \"XX\": \"Other\" vào bảng mã. Số ô thiếu còn lại là bao nhiêu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([\"ON\", \"ST\", \"XX\"])\nlabels = s.map({\"ON\": \"Online\", \"ST\": \"Store\"})\nprint(labels.fillna(\"Unknown\").tolist())\nprint(labels.isna().sum())",
+    "notes": [
+      "ON và ST tìm được tên tương ứng. XX không có trong bảng nên thành thiếu, rồi được hiển thị là Unknown."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-03",
+    "language": "python",
+    "title": "6.3. Áp dụng hàm bằng apply",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Áp dụng cùng một cách xử lý.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "apply gọi một hàm với từng giá trị. Hàm giống một quy tắc có tên: nhận một số rồi trả về nhãn phù hợp.\n\nVí dụ band đặt nhãn high nếu số từ 30 trở lên, còn lại low. Với phép nhân đơn giản, dùng trực tiếp phép tính trên cột thường rõ hơn; không cần dùng apply cho mọi việc."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "20 đi vào hàm và trả low. 30 và 50 đều đạt mức 30 nên trả high."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Hàm band kiểm tra >= 30 cho từng số. Đúng ngưỡng 30 đã được xếp high. Với phép tính đơn giản, cân nhắc phép toán vector trước apply."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['low', 'high', 'high']"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu đổi >= thành >, phần tử nào đổi nhóm?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([20, 30, 50])\ndef band(value):\n    return \"high\" if value >= 30 else \"low\"\nprint(s.apply(band).tolist())",
+    "notes": [
+      "20 đi vào hàm và trả low. 30 và 50 đều đạt mức 30 nên trả high."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-04",
+    "language": "python",
+    "title": "6.4. Tổng hợp theo nhóm với groupby",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Gom nhóm rồi tính cho từng nhóm.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "groupby có thể đọc là “gom các dòng cùng nhãn lại”. Sau đó chọn việc làm cho từng nhóm: cộng tiền, tính trung bình hoặc đếm dòng.\n\nMột nhóm có nhiều dòng không đồng nghĩa nhiều đơn nếu một đơn có nhiều sản phẩm. Trong ví dụ đơn giản, ta đếm dòng bằng size và cộng revenue bằng sum."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online có hai dòng 20 và 30 nên tổng là 50, số dòng là 2. Store có một dòng 20."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Online gom hai dòng 20 và 30 nên tổng 50. size đếm dòng, không cộng doanh thu: Online có 2 dòng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "{'Online': 50, 'Store': 20}\n{'Online': 2, 'Store': 1}"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu hỏi số đơn theo kênh, chọn sum hay size?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"channel\": [\"Online\", \"Store\", \"Online\"], \"revenue\": [20, 20, 30]})\nprint(df.groupby(\"channel\")[\"revenue\"].sum().to_dict())\nprint(df.groupby(\"channel\").size().to_dict())",
+    "notes": [
+      "Online có hai dòng 20 và 30 nên tổng là 50, số dòng là 2. Store có một dòng 20."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-05",
+    "language": "python",
+    "title": "6.5. Ghép bảng bằng merge",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Ghép hai bảng qua một khóa chung.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "merge giống đối chiếu hai danh sách bằng cùng một mã. Một bảng có đơn hàng, bảng kia nói mỗi kênh thuộc vùng nào.\n\nKhóa là cột dùng để đối chiếu, ở đây là channel. how=\"left\" giữ các dòng bảng trái; không tìm thấy bên phải thì phần thêm vào bị thiếu. validate kiểm tra bảng vùng không lặp một kênh nhiều lần."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online ghép với North, Store ghép với South. Other không tìm được nên vẫn giữ đơn nhưng vùng là Unmatched."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "left giữ đủ 3 đơn. Other không có khóa khớp nên region thiếu, rồi được hiện là Unmatched. validate ngăn bảng tra có khóa trùng gây nhân dòng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "['North', 'South', 'Unmatched']\n3"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu lookup có hai dòng Online, vì sao tổng doanh thu sau ghép có thể tăng sai?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\norders = pd.DataFrame({\"channel\": [\"Online\", \"Store\", \"Other\"], \"revenue\": [20, 30, 10]})\nlookup = pd.DataFrame({\"channel\": [\"Online\", \"Store\"], \"region\": [\"North\", \"South\"]})\njoined = orders.merge(lookup, on=\"channel\", how=\"left\", validate=\"many_to_one\")\nprint(joined[\"region\"].fillna(\"Unmatched\").tolist())\nprint(len(joined))",
+    "notes": [
+      "Online ghép với North, Store ghép với South. Other không tìm được nên vẫn giữ đơn nhưng vùng là Unmatched."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-06-06",
+    "language": "python",
+    "title": "6.6. Bảng chéo với pivot_table",
+    "category": "Chương 6. Biến đổi và kết hợp dữ liệu",
+    "intro": "Đổi cách nhìn bảng tổng hợp.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "pivot_table tạo bảng tóm tắt có nhãn hàng và nhãn cột. Ví dụ muốn hàng là vùng, cột là kênh, ô bên trong là tổng doanh thu.\n\nindex chọn nhãn hàng; columns chọn nhãn cột; values chọn số để tính; aggfunc chọn cách tính. Ghi rõ sum khi muốn tổng, vì mặc định thường là trung bình."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Hai dòng North/Online có 20 và 30, nên ô North/Online là 50. South/Store là 20. Các ô vắng được điền 0 theo giả định của ví dụ."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "North/Online cộng 20 + 30 = 50. Ô không có giao dịch được điền 0 theo quy ước của ví dụ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "channel  Online  Store\nregion                \nNorth        50      0\nSouth         0     20"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Vì sao cần chỉ rõ aggfunc=\"sum\" nếu muốn tổng doanh thu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"region\": [\"North\", \"North\", \"South\"], \"channel\": [\"Online\", \"Online\", \"Store\"], \"revenue\": [20, 30, 20]})\npivot = df.pivot_table(index=\"region\", columns=\"channel\", values=\"revenue\", aggfunc=\"sum\", fill_value=0)\nprint(pivot.to_string())",
+    "notes": [
+      "Hai dòng North/Online có 20 và 30, nên ô North/Online là 50. South/Store là 20. Các ô vắng được điền 0 theo giả định của ví dụ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-07-01",
+    "language": "python",
+    "title": "7.1. Thống kê mô tả",
+    "category": "Chương 7. Phân tích dữ liệu khám phá",
+    "intro": "Hiểu vài con số tóm tắt.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Mean là trung bình: cộng tất cả rồi chia số lượng. Median là số ở giữa sau khi sắp xếp; nếu có hai số giữa, lấy trung bình hai số đó.\n\nMin và max là nhỏ nhất/lớn nhất. Một giá trị rất lớn kéo mean lên, nên xem thêm median để hiểu phần lớn dữ liệu đang ở đâu."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Với [10, 20, 30, 100], mean là 40 nhưng median là 25. Giá trị 100 kéo trung bình lên."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Tổng 160 chia 4 bằng 40. Trung vị là (20 + 30) / 2 = 25. Hai chỉ số trả lời các góc nhìn khác nhau."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "40.0\n25.0\n10 100"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu 100 thành 1000, mean hay median đổi nhiều hơn?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([10, 20, 30, 100])\nprint(float(s.mean()))\nprint(float(s.median()))\nprint(s.min(), s.max())",
+    "notes": [
+      "Với [10, 20, 30, 100], mean là 40 nhưng median là 25. Giá trị 100 kéo trung bình lên."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-07-02",
+    "language": "python",
+    "title": "7.2. Tần suất và so sánh nhóm",
+    "category": "Chương 7. Phân tích dữ liệu khám phá",
+    "intro": "Đếm nhóm và so sánh công bằng.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "value_counts đếm một nhãn xuất hiện bao nhiêu lần. groupby(...).mean() tính giá trị trung bình trong mỗi nhóm.\n\nNhóm có nhiều đơn thường dễ có tổng lớn hơn. Muốn hiểu “một đơn điển hình cao hay thấp”, cần xem thêm trung bình và số đơn, không chỉ nhìn tổng."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online có 2 dòng, trung bình 20. Store có 1 dòng, trung bình 30. Tổng Online cao hơn nhưng trung bình mỗi dòng thấp hơn."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Online xuất hiện nhiều hơn nhưng doanh thu trung bình mỗi dòng thấp hơn Store. Nhiều đơn không đồng nghĩa đơn trung bình lớn hơn."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "{'Online': 2, 'Store': 1}\n{'Online': 20.0, 'Store': 30.0}"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Kênh nào có tổng doanh thu cao hơn? Có giống thứ hạng trung bình không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"channel\": [\"Online\", \"Online\", \"Store\"], \"revenue\": [10, 30, 30]})\nprint(df[\"channel\"].value_counts().to_dict())\nprint(df.groupby(\"channel\")[\"revenue\"].mean().to_dict())",
+    "notes": [
+      "Online có 2 dòng, trung bình 20. Store có 1 dòng, trung bình 30. Tổng Online cao hơn nhưng trung bình mỗi dòng thấp hơn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-07-03",
+    "language": "python",
+    "title": "7.3. Ngoại lệ và giới hạn kết luận",
+    "category": "Chương 7. Phân tích dữ liệu khám phá",
+    "intro": "Giá trị khác thường cần được tìm hiểu.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Một số khác xa phần còn lại thường được gọi là ngoại lệ. Nó có thể là lỗi nhập hoặc một giao dịch thật rất lớn.\n\nĐừng xóa chỉ vì số lớn. So sánh kết quả có và không có số đó giúp hiểu nó ảnh hưởng thế nào, rồi kiểm tra nguồn trước khi quyết định."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Trong [10, 12, 11, 200], mean là 58.25. Tạm bỏ 200 thì mean là 11. Việc bỏ chỉ để nhìn mức ảnh hưởng, không phải quy tắc xóa."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Bỏ 200 giúp kiểm tra độ nhạy của trung bình, không chứng minh 200 là dữ liệu sai. Cần hỏi đó là đơn lớn thật hay lỗi nhập."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "All mean: 58.25\nWithout largest: 11.0"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu 200 là giao dịch thật, nên giải thích nó trong báo cáo thế nào?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ns = pd.Series([10, 12, 11, 200])\nprint(\"All mean:\", float(s.mean()))\nprint(\"Without largest:\", float(s[s < 200].mean()))",
+    "notes": [
+      "Trong [10, 12, 11, 200], mean là 58.25. Tạm bỏ 200 thì mean là 11. Việc bỏ chỉ để nhìn mức ảnh hưởng, không phải quy tắc xóa."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-07-04",
+    "language": "python",
+    "title": "7.4. Xu hướng theo thời gian",
+    "category": "Chương 7. Phân tích dữ liệu khám phá",
+    "intro": "Sắp đúng thời gian trước khi so sánh.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Muốn biết doanh thu tăng hay giảm theo ngày, phải đặt ngày cũ trước ngày mới. to_datetime giúp pandas hiểu cột ngày là thời gian, rồi sort_values sắp lại.\n\npct_change tính mức thay đổi so với dòng trước. rolling(2).mean() tính trung bình mỗi cặp hai dòng gần nhau. Dữ liệu ít ngày chỉ là một góc nhìn ngắn, chưa chứng minh xu hướng dài hạn."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Sau khi sắp, doanh thu là 100, 120, 90: tăng 20% rồi giảm 25%. Trung bình từng cặp là 110 và 105."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Sau khi sắp xếp: 100 → 120 → 90. Tăng 20%, rồi giảm 25%. rolling(2) lần lượt tính (100+120)/2 và (120+90)/2."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[20.0, -25.0]\n[110.0, 105.0]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Vì sao phần trăm ngày đầu không có giá trị?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\ndf = pd.DataFrame({\"date\": [\"2026-01-02\", \"2026-01-01\", \"2026-01-03\"], \"revenue\": [120, 100, 90]})\ndf[\"date\"] = pd.to_datetime(df[\"date\"])\ndf = df.sort_values(\"date\")\nprint(df[\"revenue\"].pct_change(fill_method=None).mul(100).dropna().round(2).tolist())\nprint(df[\"revenue\"].rolling(2).mean().dropna().tolist())",
+    "notes": [
+      "Sau khi sắp, doanh thu là 100, 120, 90: tăng 20% rồi giảm 25%. Trung bình từng cặp là 110 và 105."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-08-01",
+    "language": "python",
+    "title": "8.1. So sánh nhóm bằng biểu đồ cột",
+    "category": "Chương 8. Trực quan hóa dữ liệu",
+    "intro": "So sánh nhóm bằng chiều cao cột.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Biểu đồ cột giúp nhìn nhanh nhóm nào có giá trị lớn hơn. Mỗi cột đại diện một nhóm; chiều cao cột ứng với số cần so sánh.\n\nGhi tên nhóm ở trục ngang và chỉ số/đơn vị ở trục dọc. Trục giá trị thường bắt đầu từ 0 để khác biệt không bị phóng đại."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online có 220 triệu đồng, Store có 170 triệu đồng. Cột Online cao hơn; đó là doanh thu, không phải số đơn."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Mỗi kênh là một nhóm riêng. Cột Online cao hơn vì 220 > 170; chênh lệch là 50 triệu đồng. Trục số bắt đầu từ 0."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Values: [220, 170]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Đổi đơn vị từ triệu sang nghìn đồng thì cần đổi cả số hay chỉ đổi nhãn?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(5, 3))\nax.bar([\"Online\", \"Store\"], [220, 170], color=\"#769c64\")\nax.set(title=\"Revenue by channel\", xlabel=\"Channel\", ylabel=\"Revenue (million VND)\")\nfig.tight_layout()\nprint(\"Values:\", [220, 170])\nplt.show()",
+    "notes": [
+      "Online có 220 triệu đồng, Store có 170 triệu đồng. Cột Online cao hơn; đó là doanh thu, không phải số đơn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-08-02",
+    "language": "python",
+    "title": "8.2. Thời gian với biểu đồ đường",
+    "category": "Chương 8. Trực quan hóa dữ liệu",
+    "intro": "Theo dõi thay đổi bằng đường nối.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Biểu đồ đường phù hợp để theo dõi số liệu có thứ tự, thường theo thời gian. Mỗi điểm là một quan sát, đường nối giúp nhìn hướng thay đổi.\n\nĐặt ngày theo đúng thứ tự và ghi rõ đơn vị. Đường giữa hai điểm chỉ là cách nối; không có nghĩa bạn đã đo mọi thời điểm ở giữa."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Doanh thu đi từ 200 xuống 190 rồi lên 230. Đây là ba ngày minh họa, chưa đủ kết luận dài hạn."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Đường đi xuống từ 200 đến 190 rồi lên 230. Nhìn hai đầu sẽ bỏ lỡ lần giảm ở giữa."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Values: [200, 190, 230]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Nếu đảo thứ tự ngày trước khi vẽ, câu chuyện của đường biểu diễn có còn đúng không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(5, 3))\nax.plot([\"Jan 01\", \"Jan 02\", \"Jan 03\"], [200, 190, 230], marker=\"o\", color=\"#315d44\")\nax.set(title=\"Daily revenue\", xlabel=\"Date\", ylabel=\"Revenue (million VND)\")\nfig.tight_layout()\nprint(\"Values:\", [200, 190, 230])\nplt.show()",
+    "notes": [
+      "Doanh thu đi từ 200 xuống 190 rồi lên 230. Đây là ba ngày minh họa, chưa đủ kết luận dài hạn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-08-03",
+    "language": "python",
+    "title": "8.3. Phân phối và mối liên hệ",
+    "category": "Chương 8. Trực quan hóa dữ liệu",
+    "intro": "Hai câu hỏi, hai kiểu hình.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Histogram gom giá trị vào các khoảng rồi đếm số lượng trong mỗi khoảng, giúp nhìn dữ liệu tập trung ở đâu. Scatter plot đặt mỗi cặp số thành một điểm, giúp nhìn mối liên hệ giữa hai đại lượng.\n\nHai hình trả lời hai câu hỏi khác nhau. Số khoảng bins làm histogram thay đổi hình dáng; các điểm cùng tăng không chứng minh đại lượng này gây ra đại lượng kia."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Biểu đồ đầu đếm sáu giá trị vào ba khoảng. Biểu đồ sau đặt bốn cặp số lượng/doanh thu thành bốn điểm."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Histogram gom 6 giá trị vào 3 khoảng: 3, 2, 1 quan sát. Scatter dùng các cặp (1,10), (2,20), (3,18), (4,35); quan hệ trên hình không tự chứng minh nguyên nhân."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "Observations: 6"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Đổi số khoảng có làm tổng số quan sát thay đổi không?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import matplotlib.pyplot as plt\nfig, axes = plt.subplots(1, 2, figsize=(8, 3))\nvalues = [10, 12, 15, 18, 20, 30]\naxes[0].hist(values, bins=3, color=\"#769c64\")\naxes[0].set(title=\"Value distribution\", xlabel=\"Value\", ylabel=\"Count\")\naxes[1].scatter([1, 2, 3, 4], [10, 20, 18, 35], color=\"#315d44\")\naxes[1].set(title=\"Quantity and revenue\", xlabel=\"Quantity\", ylabel=\"Revenue\")\nfig.tight_layout()\nprint(\"Observations:\", len(values))\nplt.show()",
+    "notes": [
+      "Biểu đồ đầu đếm sáu giá trị vào ba khoảng. Biểu đồ sau đặt bốn cặp số lượng/doanh thu thành bốn điểm."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-da-basic-08-04",
+    "language": "python",
+    "title": "8.4. Seaborn và tổng hợp trước khi vẽ",
+    "category": "Chương 8. Trực quan hóa dữ liệu",
+    "intro": "Cộng theo nhóm trước khi vẽ tổng.",
+    "sections": [
+      {
+        "title": "Hiểu bằng một tình huống đơn giản",
+        "text": "Seaborn là bộ dụng cụ vẽ biểu đồ thuận tiện từ bảng pandas. Nhưng barplot mặc định thường tính trung bình mỗi nhóm, không phải tổng.\n\nMuốn biểu đồ tổng doanh thu, cộng từng kênh bằng groupby.sum trước rồi mới vẽ. errorbar=None trong mẫu bỏ thanh thể hiện độ bất định; nó không đổi tổng thành trung bình."
+      },
+      {
+        "title": "Đi theo từng bước",
+        "text": "Online có 120 và 100 nên tổng 220, Store là 170. Nếu đưa bảng thô vào barplot mặc định, Online sẽ hiện trung bình 110 thay vì tổng 220."
+      },
+      {
+        "title": "Đọc kết quả và tránh nhầm",
+        "text": "Online phải là tổng 220. Nếu đưa dữ liệu gốc vào barplot mà dùng mặc định trung bình, Online sẽ là 110; đó là một chỉ số khác."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Chạy code trong phần bên dưới rồi đối chiếu kết quả.",
+        "code": "[220, 170]"
+      },
+      {
+        "title": "Tự kiểm tra cách hiểu",
+        "text": "Trong báo cáo tổng doanh thu, vì sao cột Online = 110 là sai yêu cầu?\n\nHãy ghi lại dự đoán, sửa ví dụ trong phần Chạy thử rồi đối chiếu. Luôn kiểm tra số dòng, kiểu dữ liệu và ý nghĩa của chỉ số sau khi xử lý."
+      }
+    ],
+    "example": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndf = pd.DataFrame({\"channel\": [\"Online\", \"Online\", \"Store\"], \"revenue\": [120, 100, 170]})\nsummary = df.groupby(\"channel\", as_index=False)[\"revenue\"].sum()\nfig, ax = plt.subplots(figsize=(5, 3))\nsns.barplot(data=summary, x=\"channel\", y=\"revenue\", errorbar=None, color=\"#769c64\", ax=ax)\nax.set(title=\"Total revenue\", xlabel=\"Channel\", ylabel=\"Revenue (million VND)\")\nfig.tight_layout()\nprint(summary[\"revenue\"].tolist())\nplt.show()",
+    "notes": [
+      "Online có 120 và 100 nên tổng 220, Store là 170. Nếu đưa bảng thô vào barplot mặc định, Online sẽ hiện trung bình 110 thay vì tổng 220."
+    ],
+    "stages": []
+  }
+]

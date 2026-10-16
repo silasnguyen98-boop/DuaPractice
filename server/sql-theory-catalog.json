@@ -1,0 +1,509 @@
+[
+  {
+    "id": "sql-da-advanced-01-01",
+    "title": "Tổng quan Window Functions và OVER()",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    OrderID,\n    CustomerID,\n    SUM(Revenue) OVER (\n        PARTITION BY CustomerID\n    ) AS CustomerRevenue\nFROM Orders\nWHERE Status = 'Paid';",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-02",
+    "title": "PARTITION BY và ORDER BY",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    OrderID,\n    CustomerID,\n    ROW_NUMBER() OVER (\n        PARTITION BY CustomerID\n        ORDER BY OrderDate,\n            OrderID\n    ) AS RowNo\nFROM Orders;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-03",
+    "title": "ROW_NUMBER, RANK, DENSE_RANK",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    OrderID,\n    Revenue,\n    ROW_NUMBER() OVER (\n        ORDER BY Revenue DESC,\n            OrderID\n    ) AS RowNum,\n    RANK() OVER (\n        ORDER BY Revenue DESC\n    ) AS RevenueRank,\n    DENSE_RANK() OVER (\n        ORDER BY Revenue DESC\n    ) AS DenseRank\nFROM Orders\nWHERE Status = 'Paid'\nORDER BY Revenue DESC,\n    OrderID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-04",
+    "title": "LAG và LEAD",
+    "tables": [
+      "MonthlySales"
+    ],
+    "answer": "SELECT\n    CustomerID,\n    MonthStart,\n    Revenue,\n    LAG(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n    ) AS PreviousRevenue,\n    LEAD(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n    ) AS NextRevenue\nFROM MonthlySales\nORDER BY CustomerID,\n    MonthStart;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-05",
+    "title": "FIRST_VALUE và LAST_VALUE",
+    "tables": [
+      "MonthlySales"
+    ],
+    "answer": "SELECT\n    CustomerID,\n    MonthStart,\n    Revenue,\n    FIRST_VALUE(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n    ) AS FirstRevenue,\n    LAST_VALUE(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n    ) AS LastRevenue\nFROM MonthlySales\nORDER BY CustomerID,\n    MonthStart;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-06",
+    "title": "ROWS BETWEEN và Running Total",
+    "tables": [
+      "MonthlySales"
+    ],
+    "answer": "SELECT\n    CustomerID,\n    MonthStart,\n    SUM(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS RunningRevenue\nFROM MonthlySales;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-01-07",
+    "title": "Moving Average và phân tích xu hướng",
+    "tables": [
+      "MonthlySales"
+    ],
+    "answer": "SELECT\n    CustomerID,\n    MonthStart,\n    ROUND(\n        AVG(Revenue) OVER (\n            PARTITION BY CustomerID\n            ORDER BY MonthStart\n            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n        ),\n        2\n    ) AS MovingAverage\nFROM MonthlySales;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-01",
+    "title": "CASE WHEN nâng cao",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    COUNT(*) AS TotalOrders,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN Status = 'Paid' THEN Revenue\n                ELSE 0\n            END\n        ),\n        0\n    ) AS PaidRevenue,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN Status = 'Cancelled' THEN 1\n                ELSE 0\n            END\n        ),\n        0\n    ) AS CancelledOrders\nFROM Orders;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-02",
+    "title": "COALESCE, NULLIF và xử lý NULL",
+    "tables": [],
+    "answer": "SELECT\n    Revenue,\n    OrderCount,\n    COALESCE(Revenue, 0) AS ReportedRevenue,\n    Revenue / NULLIF(OrderCount, 0) AS AverageOrderValue\nFROM (\n        VALUES\n            (CAST(120 AS decimal(12, 2)), 2),\n            (0, 0),\n            (NULL, 0)\n    ) AS sample (Revenue, OrderCount);",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-03",
+    "title": "String Functions nâng cao",
+    "tables": [
+      "Customers"
+    ],
+    "answer": "SELECT\n    CustomerID,\n    LOWER(TRIM(Email)) AS CleanEmail,\n    CASE\n        WHEN CHARINDEX('@', Email) > 0 THEN LOWER(\n            TRIM(\n                SUBSTRING(Email, CHARINDEX('@', Email) + 1, LEN(Email))\n            )\n        )\n    END AS EmailDomain\nFROM Customers\nORDER BY CustomerID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-04",
+    "title": "Date & Time Functions nâng cao",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    OrderID,\n    OrderDate,\n    DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart,\n    DATEDIFF(day, OrderDate, ShippedDate) AS ShippingDays\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < DATEADD(month, 1, CAST('2026-01-01' AS date))\nORDER BY OrderID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-05",
+    "title": "CAST, CONVERT và TRY_CAST",
+    "tables": [],
+    "answer": "SELECT\n    RawValue,\n    TRY_CAST(RawValue AS decimal(12, 2)) AS ParsedAmount,\n    CONVERT(char(10), CAST('2026-01-15' AS date), 23) AS ISODate\nFROM (\n        VALUES\n            ('120.50'),\n            ('abc'),\n            (NULL)\n    ) AS sample (RawValue);",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-02-06",
+    "title": "PIVOT và UNPIVOT",
+    "tables": [
+      "Orders",
+      "ProductQuarter"
+    ],
+    "answer": "-- Chuyển trạng thái thành cột doanh thu\nSELECT\n    CustomerID,\n    [Paid],\n    [Cancelled]\nFROM (\n        SELECT\n            CustomerID,\n            Status,\n            Revenue\n        FROM Orders\n    ) src PIVOT (SUM(Revenue) FOR Status IN ([Paid], [Cancelled])) p\nORDER BY CustomerID;\n\nGO\n-- Chuyển các cột quý thành dòng\nSELECT\n    ProductID,\n    QuarterName,\n    Revenue\nFROM ProductQuarter UNPIVOT (Revenue FOR QuarterName IN (Q1, Q2, Q3, Q4)) u;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-03-01",
+    "title": "Correlated Subquery",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    o.OrderID,\n    o.CustomerID,\n    o.Revenue\nFROM Orders o\nWHERE o.Revenue > (\n        SELECT\n            AVG(x.Revenue)\n        FROM Orders x\n        WHERE x.CustomerID = o.CustomerID\n    );",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-03-02",
+    "title": "Recursive CTE",
+    "tables": [
+      "Employees"
+    ],
+    "answer": "WITH tree AS (\n    SELECT\n        EmployeeID,\n        EmployeeName,\n        ManagerID,\n        0 AS LevelNo\n    FROM Employees\n    WHERE ManagerID IS NULL\n    UNION ALL\n    SELECT\n        e.EmployeeID,\n        e.EmployeeName,\n        e.ManagerID,\n        t.LevelNo + 1\n    FROM Employees e\n        JOIN tree t ON e.ManagerID = t.EmployeeID\n)\nSELECT\n    EmployeeID,\n    EmployeeName,\n    LevelNo\nFROM tree\nOPTION (MAXRECURSION 20);",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-03-03",
+    "title": "Multiple CTE và Nested Queries",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "WITH rev AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid'\n    GROUP BY CustomerID\n),\ncnt AS (\n    SELECT\n        CustomerID,\n        COUNT(*) AS N\n    FROM Orders\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    COALESCE(r.Revenue, 0) AS PaidRevenue,\n    COALESCE(n.N, 0) AS OrderCount\nFROM Customers c\n    LEFT JOIN rev r ON r.CustomerID = c.CustomerID\n    LEFT JOIN cnt n ON n.CustomerID = c.CustomerID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-03-04",
+    "title": "CROSS APPLY và OUTER APPLY",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "SELECT\n    c.CustomerID,\n    a.OrderID,\n    a.Revenue\nFROM Customers c\n    OUTER APPLY (\n        SELECT\n            TOP 1 OrderID,\n            Revenue\n        FROM Orders o\n        WHERE o.CustomerID = c.CustomerID\n        ORDER BY OrderDate DESC,\n            OrderID DESC\n    ) a;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-03-05",
+    "title": "Giải quyết bài toán Top N per Group",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH ranked AS (\n    SELECT\n        OrderID,\n        CustomerID,\n        ROW_NUMBER() OVER (\n            PARTITION BY CustomerID\n            ORDER BY OrderDate,\n                OrderID\n        ) AS RowNo\n    FROM Orders\n)\nSELECT\n    OrderID,\n    CustomerID,\n    RowNo\nFROM ranked\nWHERE RowNo <= 2;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-01",
+    "title": "Biến và tham số trong SQL",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "DECLARE @MinRevenue DECIMAL(18,2) = 1000000;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Revenue > @MinRevenue;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-02",
+    "title": "Stored Procedure cơ bản",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE OR ALTER PROCEDURE dbo.GetPaidTotal\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    SELECT\n        COALESCE(SUM(Revenue), 0) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid';\nEND;\nGO\n\nEXEC dbo.GetPaidTotal;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-03",
+    "title": "Stored Procedure với tham số",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE OR ALTER PROCEDURE dbo.GetOrdersByDate\n    @StartDate DATE,\n    @EndDate DATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    SELECT\n        OrderID,\n        OrderDate,\n        Revenue\n    FROM Orders\n    WHERE OrderDate >= @StartDate\n      AND OrderDate < @EndDate;\nEND;\nGO\n\nEXEC dbo.GetOrdersByDate\n    @StartDate = '2026-01-01',\n    @EndDate = '2026-03-01';",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-04",
+    "title": "User Defined Function",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE OR ALTER FUNCTION dbo.OrdersSince(@StartDate DATE)\nRETURNS TABLE\nAS\nRETURN (\n    SELECT\n        OrderID,\n        OrderDate,\n        Revenue\n    FROM Orders\n    WHERE OrderDate >= @StartDate\n);\nGO\n\nSELECT\n    OrderID,\n    OrderDate,\n    Revenue\nFROM dbo.OrdersSince('2026-02-01');",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-05",
+    "title": "IF ELSE và WHILE",
+    "tables": [],
+    "answer": "DECLARE @i INT = 1;\nDECLARE @Numbers TABLE(n INT);\n\nWHILE @i <= 5\nBEGIN\n    INSERT INTO @Numbers\n    VALUES (@i);\n\n    SET @i = @i + 1;\nEND;\n\nSELECT n\nFROM @Numbers\nORDER BY n;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-04-06",
+    "title": "Dynamic SQL và sp_executesql",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "DECLARE @sql NVARCHAR(MAX) = N'\n    SELECT\n        OrderID,\n        Revenue\n    FROM Orders\n    WHERE Revenue > @Min;\n';\n\nEXEC sp_executesql\n    @sql,\n    N'@Min DECIMAL(18,2)',\n    @Min = 1000000;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-05-01",
+    "title": "Temporary Table",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SELECT\n    OrderID,\n    Revenue\nINTO #Paid\nFROM Orders\nWHERE Status = 'Paid';\n\nSELECT\n    OrderID,\n    Revenue\nFROM #Paid;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-05-02",
+    "title": "Table Variable",
+    "tables": [
+      "Customers"
+    ],
+    "answer": "DECLARE @Ids TABLE(CustomerID INT);\n\nINSERT INTO @Ids\nSELECT CustomerID\nFROM Customers\nWHERE Region = 'North';\n\nSELECT CustomerID\nFROM @Ids;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-05-03",
+    "title": "Transaction: BEGIN, COMMIT, ROLLBACK",
+    "tables": [
+      "Accounts"
+    ],
+    "answer": "BEGIN TRANSACTION;\n\nUPDATE Accounts\nSET Balance = Balance - 100\nWHERE AccountID = 1;\n\nUPDATE Accounts\nSET Balance = Balance + 100\nWHERE AccountID = 2;\n\nCOMMIT TRANSACTION;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-05-04",
+    "title": "TRY CATCH và xử lý lỗi",
+    "tables": [
+      "Accounts"
+    ],
+    "answer": "BEGIN TRY\n    BEGIN TRANSACTION;\n\n    UPDATE Accounts\n    SET Balance = Balance - 100\n    WHERE AccountID = 1;\n\n    THROW 50001, 'Demo business error', 1;\n\n    COMMIT TRANSACTION;\nEND TRY\nBEGIN CATCH\n    IF XACT_STATE() <> 0\n        ROLLBACK TRANSACTION;\nEND CATCH;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-05-05",
+    "title": "Transaction và tính toàn vẹn dữ liệu",
+    "tables": [
+      "Accounts"
+    ],
+    "answer": "BEGIN TRANSACTION;\n\nUPDATE Accounts\nSET Balance = Balance - 100\nWHERE AccountID = 1;\n\nROLLBACK TRANSACTION;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-01",
+    "title": "Hiểu cách SQL thực thi truy vấn",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE INDEX IX_Orders_Plan ON Orders (OrderDate);\n\nSET\nSTATISTICS XML ON;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Status = 'Paid';\n\nSET\nSTATISTICS XML OFF;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-02",
+    "title": "Clustered và Nonclustered Index",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE CLUSTERED INDEX CX_Orders_OrderID ON Orders (OrderID);\n\nCREATE NONCLUSTERED\nINDEX IX_Orders_Date ON Orders (OrderDate) INCLUDE (CustomerID, Revenue);\n\nSELECT\n    OrderID,\n    CustomerID,\n    Revenue\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < '2026-03-01'\nORDER BY OrderID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-03",
+    "title": "Đọc Execution Plan",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE INDEX IX_Orders_Plan ON Orders (OrderDate);\n\nSET\nSTATISTICS XML ON;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Status = 'Paid';\n\nSET\nSTATISTICS XML OFF;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-04",
+    "title": "Tối ưu JOIN, WHERE và GROUP BY",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "WITH paid AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS PaidRevenue\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    c.CustomerName,\n    p.PaidRevenue\nFROM paid p\n    JOIN Customers c ON c.CustomerID = p.CustomerID\nORDER BY c.CustomerID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-05",
+    "title": "Phát hiện truy vấn chậm",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "SET\nSTATISTICS IO ON;\n\nSET\nSTATISTICS TIME ON;\n\nSELECT\n    CustomerID,\n    SUM(Revenue) AS PaidRevenue\nFROM Orders\nWHERE Status = 'Paid'\nGROUP BY CustomerID;\n\nSET\nSTATISTICS IO OFF;\n\nSET\nSTATISTICS TIME OFF;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-06-06",
+    "title": "Viết lại truy vấn để cải thiện hiệu suất",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "CREATE INDEX IX_Orders_DateRange ON Orders (OrderDate);\n\nSELECT\n    OrderID\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < '2026-02-01';",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-01",
+    "title": "Customer Segmentation – Phân khúc khách hàng",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "WITH spend AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS PaidRevenue\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    COALESCE(s.PaidRevenue, 0) AS PaidRevenue,\n    CASE\n        WHEN s.CustomerID IS NULL THEN 'No paid orders'\n        WHEN s.PaidRevenue >= 2000000 THEN 'High'\n        ELSE 'Standard'\n    END AS Segment\nFROM Customers c\n    LEFT JOIN spend s ON s.CustomerID = c.CustomerID\nORDER BY c.CustomerID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-02",
+    "title": "RFM Analysis",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "SELECT\n    c.CustomerID,\n    DATEDIFF(day, MAX(o.OrderDate), CAST('2026-04-01' AS date)) AS RecencyDays,\n    COUNT(o.OrderID) AS Frequency,\n    COALESCE(SUM(o.Revenue), 0) AS Monetary\nFROM Customers c\n    LEFT JOIN Orders o ON o.CustomerID = c.CustomerID\n    AND o.Status = 'Paid'\n    AND o.OrderDate < '2026-04-01'\nGROUP BY c.CustomerID\nORDER BY c.CustomerID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-03",
+    "title": "Cohort Analysis",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH activity AS (\n    SELECT DISTINCT\n        CustomerID,\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n),\nfirsts AS (\n    SELECT\n        CustomerID,\n        MIN(MonthStart) AS CohortMonth\n    FROM activity\n    GROUP BY CustomerID\n),\nsizes AS (\n    SELECT\n        CohortMonth,\n        COUNT(*) AS CohortSize\n    FROM firsts\n    GROUP BY CohortMonth\n)\nSELECT\n    f.CohortMonth,\n    DATEDIFF(month, f.CohortMonth, a.MonthStart) AS MonthNumber,\n    COUNT(*) AS ActiveCustomers,\n    s.CohortSize,\n    1.0 * COUNT(*) / s.CohortSize AS RetentionRate\nFROM firsts f\n    JOIN activity a ON a.CustomerID = f.CustomerID\n    JOIN sizes s ON s.CohortMonth = f.CohortMonth\nGROUP BY f.CohortMonth,\n    a.MonthStart,\n    s.CohortSize\nORDER BY f.CohortMonth,\n    MonthNumber;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-04",
+    "title": "Retention & Churn Analysis",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH activity AS (\n    SELECT DISTINCT\n        CustomerID,\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n)\nSELECT\n    a.MonthStart,\n    COUNT(*) AS ActiveCustomers,\n    COUNT(b.CustomerID) AS RetainedNextMonth,\n    COUNT(*) - COUNT(b.CustomerID) AS InactiveNextMonth,\n    1.0 * COUNT(b.CustomerID) / COUNT(*) AS RetentionRate\nFROM activity a\n    LEFT JOIN activity b ON b.CustomerID = a.CustomerID\n    AND b.MonthStart = DATEADD(month, 1, a.MonthStart)\nWHERE a.MonthStart < '2026-03-01'\nGROUP BY a.MonthStart\nORDER BY a.MonthStart;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-05",
+    "title": "Funnel Analysis",
+    "tables": [],
+    "answer": "WITH events AS (\n    SELECT\n        *\n    FROM (\n            VALUES\n                (1, 'view', 1),\n                (1, 'cart', 2),\n                (1, 'purchase', 3),\n                (2, 'view', 1),\n                (2, 'cart', 2),\n                (3, 'view', 1),\n                (4, 'purchase', 1)\n        ) v (UserID, Stage, EventTime)\n),\nvisits AS (\n    SELECT\n        UserID,\n        MIN(EventTime) AS ViewedAt\n    FROM events\n    WHERE Stage = 'view'\n    GROUP BY UserID\n),\ncarts AS (\n    SELECT\n        v.UserID,\n        v.ViewedAt,\n        MIN(e.EventTime) AS CartAt\n    FROM visits v\n        LEFT JOIN events e ON e.UserID = v.UserID\n        AND e.Stage = 'cart'\n        AND e.EventTime > v.ViewedAt\n    GROUP BY v.UserID,\n        v.ViewedAt\n),\npurchases AS (\n    SELECT\n        c.UserID,\n        c.CartAt,\n        MIN(e.EventTime) AS PurchasedAt\n    FROM carts c\n        LEFT JOIN events e ON e.UserID = c.UserID\n        AND e.Stage = 'purchase'\n        AND e.EventTime > c.CartAt\n    GROUP BY c.UserID,\n        c.CartAt\n)\nSELECT\n    COUNT(*) AS ViewedUsers,\n    COUNT(CartAt) AS CartUsers,\n    COUNT(PurchasedAt) AS PurchasedUsers,\n    1.0 * COUNT(PurchasedAt) / NULLIF(COUNT(*), 0) AS ViewToPurchaseRate\nFROM purchases;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-07-06",
+    "title": "Revenue Growth và KPI Analysis",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH m AS (\n    SELECT\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart,\n        SUM(Revenue) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid'\n    GROUP BY DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1)\n),\np AS (\n    SELECT\n        *,\n        LAG(Revenue) OVER (\n            ORDER BY MonthStart\n        ) AS PreviousRevenue\n    FROM m\n)\nSELECT\n    MonthStart,\n    Revenue,\n    PreviousRevenue,\n    Revenue - PreviousRevenue AS Change,\n    1.0 * (Revenue - PreviousRevenue) / NULLIF(PreviousRevenue, 0) AS GrowthRate\nFROM p\nORDER BY MonthStart;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-08-01",
+    "title": "Phân tích doanh thu thương mại điện tử",
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "answer": "SELECT\n    COALESCE(c.Region, 'Unknown') AS Region,\n    COUNT(*) AS PaidOrders,\n    SUM(o.Revenue) AS PaidRevenue,\n    AVG(CAST(o.Revenue AS decimal(18, 2))) AS AverageOrderValue\nFROM Orders o\n    LEFT JOIN Customers c ON c.CustomerID = o.CustomerID\nWHERE o.Status = 'Paid'\n    AND o.OrderDate >= '2026-01-01'\n    AND o.OrderDate < '2026-04-01'\nGROUP BY COALESCE(c.Region, 'Unknown')\nORDER BY PaidRevenue DESC,\n    Region;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-08-02",
+    "title": "Phân tích hành vi mua hàng",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH purchases AS (\n    SELECT\n        CustomerID,\n        OrderID,\n        OrderDate,\n        LAG(OrderDate) OVER (\n            PARTITION BY CustomerID\n            ORDER BY OrderDate,\n                OrderID\n        ) AS PreviousOrderDate\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n)\nSELECT\n    CustomerID,\n    OrderID,\n    OrderDate,\n    DATEDIFF(day, PreviousOrderDate, OrderDate) AS DaysSincePreviousOrder\nFROM purchases\nORDER BY CustomerID,\n    OrderDate,\n    OrderID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-08-03",
+    "title": "Phân tích hiệu suất sản phẩm",
+    "tables": [
+      "Products",
+      "Orders",
+      "OrderItems"
+    ],
+    "answer": "SELECT\n    p.ProductID,\n    p.ProductName,\n    SUM(i.Quantity) AS Units,\n    SUM(i.Quantity * i.UnitPrice) AS ItemRevenue,\n    SUM(i.Quantity * (i.UnitPrice - p.Cost)) AS EstimatedGrossProfit\nFROM OrderItems i\n    JOIN Orders o ON o.OrderID = i.OrderID\n    JOIN Products p ON p.ProductID = i.ProductID\nWHERE o.Status = 'Paid'\nGROUP BY p.ProductID,\n    p.ProductName\nORDER BY ItemRevenue DESC,\n    p.ProductID;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-08-04",
+    "title": "Phân tích khách hàng quay lại",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH buyers AS (\n    SELECT\n        CustomerID,\n        COUNT(*) AS PaidOrders\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    COUNT(*) AS Buyers,\n    SUM(\n        CASE\n            WHEN PaidOrders >= 2 THEN 1\n            ELSE 0\n        END\n    ) AS RepeatBuyers,\n    1.0 * SUM(\n        CASE\n            WHEN PaidOrders >= 2 THEN 1\n            ELSE 0\n        END\n    ) / NULLIF(COUNT(*), 0) AS RepeatBuyerRate\nFROM buyers;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  },
+  {
+    "id": "sql-da-advanced-08-05",
+    "title": "Final SQL Challenge",
+    "tables": [
+      "Orders"
+    ],
+    "answer": "WITH calendar AS (\n    SELECT\n        CAST(v.MonthStart AS date) AS MonthStart\n    FROM (\n            VALUES\n                ('2026-01-01'),\n                ('2026-02-01'),\n                ('2026-03-01')\n        ) v (MonthStart)\n),\nmonthly AS (\n    SELECT\n        c.MonthStart,\n        COUNT(o.OrderID) AS PaidOrders,\n        COUNT(DISTINCT o.CustomerID) AS Buyers,\n        COALESCE(SUM(o.Revenue), 0) AS Revenue\n    FROM calendar c\n        LEFT JOIN Orders o ON o.OrderDate >= c.MonthStart\n        AND o.OrderDate < DATEADD(month, 1, c.MonthStart)\n        AND o.Status = 'Paid'\n    GROUP BY c.MonthStart\n),\ncompared AS (\n    SELECT\n        *,\n        LAG(Revenue) OVER (\n            ORDER BY MonthStart\n        ) AS PreviousRevenue\n    FROM monthly\n)\nSELECT\n    MonthStart,\n    PaidOrders,\n    Buyers,\n    Revenue,\n    Revenue - PreviousRevenue AS RevenueChange,\n    1.0 * (Revenue - PreviousRevenue) / NULLIF(PreviousRevenue, 0) AS GrowthRate\nFROM compared\nORDER BY MonthStart;",
+    "checks": [],
+    "ordered": false,
+    "engine": "sqlserver"
+  }
+]

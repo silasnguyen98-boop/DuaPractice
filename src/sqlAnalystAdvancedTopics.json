@@ -1,0 +1,1521 @@
+[
+  {
+    "id": "sql-da-advanced-01-01",
+    "language": "sql",
+    "title": "1.1. Tổng quan Window Functions và OVER()",
+    "category": "Window Functions",
+    "intro": "Bạn muốn xem từng đơn hàng cùng tổng chi tiêu của khách mà không gộp mất các dòng đơn.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Bạn muốn xem từng đơn hàng cùng tổng chi tiêu của khách mà không gộp mất các dòng đơn. SUM(...) OVER(...) tính tổng trên một cửa sổ và giữ nguyên mỗi đơn ở kết quả.\n\nCú pháp tổng quát là `hàm(...) OVER (PARTITION BY nhóm ORDER BY thứ_tự ROWS ...)`. Phần hàm chọn phép tính; phần `OVER` chọn các dòng được dùng để tính cho dòng hiện tại. `OVER ()` dùng toàn bộ tập dữ liệu sau bước lọc. Không phải hàm nào cũng nhận mọi thành phần: hàm xếp hạng cần thứ tự nhưng không dùng khung `ROWS`.\n\nHãy xác định cấp dữ liệu trước: một dòng là một đơn, một khách hay một tháng? Window function không tự sửa cấp dữ liệu. Nếu JOIN làm một đơn xuất hiện ba lần, tổng theo cửa sổ cũng sẽ cộng ba lần. Vì vậy, kiểm tra khóa và số dòng trước khi thêm phép tính."
+      }
+    ],
+    "example": "SELECT\n    OrderID,\n    CustomerID,\n    SUM(Revenue) OVER (\n        PARTITION BY CustomerID\n    ) AS CustomerRevenue\nFROM Orders\nWHERE Status = 'Paid';",
+    "notes": [
+      "GROUP BY gộp dòng; window function giữ dòng. WHERE lọc trước khi window được tính."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ lọc `Status='Paid'` trước, sau đó chia các đơn theo `CustomerID`. Với mỗi đơn, `SUM(Revenue)` cộng doanh thu của toàn bộ đơn Paid thuộc cùng khách. Hai đơn của cùng khách sẽ cùng hiển thị một giá trị `CustomerRevenue`; đây không phải doanh thu riêng của từng đơn.",
+      "Để tự đối chiếu, giả sử một khách có hai đơn 100 và 200: kết quả vẫn có hai dòng, mỗi dòng mang tổng 300. Không cộng tiếp cột tổng này để tính doanh thu toàn hệ thống, vì sẽ ra 600. Nếu chỉ cần một dòng mỗi khách, dùng `GROUP BY CustomerID` sẽ phù hợp hơn."
+    ],
+    "exercise": "Thêm cột Revenue vào SELECT và thay PARTITION BY CustomerID bằng OVER (). Giải thích vì sao số dòng giữ nguyên nhưng cột tổng thay đổi.",
+    "businessCase": {
+      "title": "Xem từng đơn mà vẫn biết tổng chi tiêu của khách",
+      "context": "Nhân viên chăm sóc khách hàng đang xem danh sách đơn và cần nhận ra đơn đó thuộc một khách mua nhiều hay mua ít. Gộp theo khách sẽ làm mất chi tiết từng đơn.",
+      "approach": "Dùng `SUM(Revenue) OVER (PARTITION BY CustomerID)` để đặt tổng doanh thu Paid của khách cạnh mỗi đơn. Giữ cấp dữ liệu là một dòng mỗi đơn.",
+      "outcome": "Mã đơn, mã khách và tổng Paid của khách; không cộng lại cột tổng đang lặp trên nhiều đơn."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-02",
+    "language": "sql",
+    "title": "1.2. PARTITION BY và ORDER BY",
+    "category": "Window Functions",
+    "intro": "PARTITION BY chia cửa sổ theo khách; ORDER BY xác định thứ tự bên trong mỗi khách.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "PARTITION BY chia cửa sổ theo khách; ORDER BY xác định thứ tự bên trong mỗi khách. Ví dụ đánh số đơn theo ngày, dùng OrderID để phân định các đơn cùng ngày.\n\n`PARTITION BY` tạo các nhóm độc lập cho hàm cửa sổ, còn `ORDER BY` bên trong `OVER` quy định thứ tự xử lý trong từng nhóm. Bỏ `PARTITION BY` nghĩa là tất cả dòng thuộc một nhóm. Bỏ khóa sắp xếp phụ có thể khiến các dòng bằng nhau nhận thứ tự khác giữa các lần chạy.\n\nCó hai lớp thứ tự cần phân biệt: thứ tự để tính và thứ tự để trình bày. `ORDER BY OrderDate, OrderID` trong cửa sổ quyết định số thứ tự của từng đơn. Muốn bảng kết quả được hiển thị theo khách rồi theo số thứ tự, vẫn phải viết `ORDER BY CustomerID, RowNo` ở ngoài cùng."
+      }
+    ],
+    "example": "SELECT\n    OrderID,\n    CustomerID,\n    ROW_NUMBER() OVER (\n        PARTITION BY CustomerID\n        ORDER BY OrderDate,\n            OrderID\n    ) AS RowNo\nFROM Orders;",
+    "notes": [
+      "ORDER BY trong OVER không sắp xếp bảng kết quả cuối; cần ORDER BY ngoài SELECT."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-02",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "`ROW_NUMBER()` bắt đầu từ 1 khi chuyển sang khách mới. Trong mỗi khách, đơn có ngày sớm hơn nhận số nhỏ hơn; nếu cùng ngày, OrderID nhỏ hơn đứng trước. Vì vậy RowNo mô tả thứ tự mua của từng khách, không phải thứ tự toàn bộ đơn hàng.",
+      "Kiểm tra bằng cách tìm một khách có nhiều đơn và đọc các ngày mua theo RowNo. Sau đó bỏ PARTITION BY: số thứ tự sẽ chạy liên tục trên toàn bộ bảng. Thay OrderDate bằng Revenue DESC lại trả lời câu hỏi khác: thứ tự đơn theo giá trị, không còn là thứ tự mua."
+    ],
+    "exercise": "Đánh số đơn từ mới nhất đến cũ nhất cho từng khách, rồi sắp xếp bảng kết quả theo CustomerID và RowNo.",
+    "businessCase": {
+      "title": "Đâu là đơn đầu tiên của mỗi khách?",
+      "context": "Đội CRM cần phân biệt đơn đầu, đơn thứ hai và các lần mua tiếp theo để thiết kế chuỗi chăm sóc sau mua. Thứ tự phải tính riêng cho từng khách.",
+      "approach": "Chia theo `CustomerID`, sắp `OrderDate, OrderID` rồi dùng `ROW_NUMBER()`. Khóa phụ giúp hai đơn cùng ngày vẫn được đánh số ổn định.",
+      "outcome": "Mỗi đơn có số thứ tự mua trong lịch sử của chính khách đó."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-03",
+    "language": "sql",
+    "title": "1.3. ROW_NUMBER, RANK, DENSE_RANK",
+    "category": "Window Functions",
+    "intro": "Ba hàm đều xếp thứ tự nhưng xử lý đồng hạng khác nhau.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Ba hàm đều xếp thứ tự nhưng xử lý đồng hạng khác nhau. ROW_NUMBER cho mỗi dòng một số; RANK bỏ bậc sau đồng hạng; DENSE_RANK giữ các bậc liên tiếp.\n\nKhi cần lấy đúng một dòng cho mỗi vị trí, dùng `ROW_NUMBER()`. Khi cùng giá trị phải cùng hạng và thứ hạng phản ánh số dòng đứng trước, dùng `RANK()`. Khi quan tâm các mức giá trị khác biệt, dùng `DENSE_RANK()`. Ví dụ doanh thu 100, 100, 80 cho RANK là 1, 1, 3 và DENSE_RANK là 1, 1, 2.\n\nKhóa dùng để xác định đồng hạng phải phản ánh nghiệp vụ. Với xếp hạng doanh thu, `ORDER BY Revenue DESC` giữ các đơn bằng doanh thu cùng hạng. Thêm OrderID vào cửa sổ RANK sẽ làm mỗi cặp khóa gần như duy nhất, nên mất ý nghĩa đồng hạng theo doanh thu."
+      }
+    ],
+    "example": "SELECT\n    OrderID,\n    Revenue,\n    ROW_NUMBER() OVER (\n        ORDER BY Revenue DESC,\n            OrderID\n    ) AS RowNum,\n    RANK() OVER (\n        ORDER BY Revenue DESC\n    ) AS RevenueRank,\n    DENSE_RANK() OVER (\n        ORDER BY Revenue DESC\n    ) AS DenseRank\nFROM Orders\nWHERE Status = 'Paid'\nORDER BY Revenue DESC,\n    OrderID;",
+    "notes": [
+      "Chỉ thêm khóa phụ vào ROW_NUMBER khi cần thứ tự ổn định. Thêm ID vào RANK sẽ làm mất đồng hạng."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-03",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ba cột trong ví dụ được tính trên cùng tập đơn Paid. RowNum có thêm OrderID để mỗi dòng nhận một vị trí ổn định. RevenueRank và DenseRank chỉ sắp theo Revenue để giữ quy tắc đồng hạng. ORDER BY cuối cùng chỉ định cách hiển thị bảng, không thay đổi hạng đã tính.",
+      "Nếu đề bài yêu cầu ba đơn lớn nhất, lọc RowNum <= 3 ở truy vấn ngoài. Nếu yêu cầu ba mức doanh thu cao nhất, lọc DenseRank <= 3; số dòng có thể lớn hơn ba. Window function không thể được dùng trực tiếp trong WHERE của cùng cấp SELECT, nên cần CTE hoặc truy vấn bao ngoài."
+    ],
+    "exercise": "Viết CTE lấy hai mức doanh thu Paid cao nhất. Kiểm tra số dòng khác gì khi thay DENSE_RANK bằng ROW_NUMBER.",
+    "businessCase": {
+      "title": "Chọn người đứng đầu khi có đồng hạng",
+      "context": "Bảng thưởng cần chọn các đơn có doanh thu cao nhất. Hai đơn bằng tiền có được cùng hạng không, hay danh sách phải dừng đúng ba dòng?",
+      "approach": "Dùng `ROW_NUMBER` cho số vị trí cố định; `RANK` hoặc `DENSE_RANK` để giữ đồng hạng. Quy tắc thưởng quyết định chọn hàm nào.",
+      "outcome": "Bảng thể hiện rõ số thứ tự và hạng theo doanh thu; hiểu vì sao Top 3 có thể trả hơn ba dòng."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-04",
+    "language": "sql",
+    "title": "1.4. LAG và LEAD",
+    "category": "Window Functions",
+    "intro": "LAG lấy giá trị ở dòng trước; LEAD lấy ở dòng sau trong cùng cửa sổ.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "LAG lấy giá trị ở dòng trước; LEAD lấy ở dòng sau trong cùng cửa sổ. Đặt hai giá trị cạnh doanh thu hiện tại để so sánh giữa các kỳ.\n\nCú pháp `LAG(Revenue, 1, giá_trị_mặc_định) OVER (...)` lấy Revenue của dòng đứng trước một vị trí; `LEAD` nhìn theo chiều ngược lại. Offset mặc định là 1. Giá trị mặc định chỉ dùng khi không có dòng ở vị trí đó, không thay thế NULL thực sự trong cột của dòng đã tìm thấy.\n\nCửa sổ cần được chia theo thực thể và sắp theo thời gian. Nếu bỏ CustomerID khỏi PARTITION BY, doanh thu trước của một khách có thể bị lấy từ khách khác. Nếu cần so sánh chính xác tháng liền trước, hãy tạo lịch tháng rồi nối dữ liệu vào lịch trước khi tính LAG."
+      }
+    ],
+    "example": "SELECT\n    CustomerID,\n    MonthStart,\n    Revenue,\n    LAG(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n    ) AS PreviousRevenue,\n    LEAD(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n    ) AS NextRevenue\nFROM MonthlySales\nORDER BY CustomerID,\n    MonthStart;",
+    "notes": [
+      "Dòng trước không nhất thiết là tháng trước nếu dữ liệu thiếu tháng. Cần bổ sung lịch trước khi tính tăng trưởng theo tháng."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-04",
+    "sqlServerTables": [
+      "MonthlySales"
+    ],
+    "walkthrough": [
+      "Với mỗi khách trong MonthlySales, dòng đầu có PreviousRevenue là NULL; dòng cuối có NextRevenue là NULL. Các dòng ở giữa cho phép so sánh cả hai phía mà không cần tự nối bảng nhiều lần. Dữ liệu phải có một dòng cho mỗi khách-tháng trước khi dùng cách viết này.",
+      "Ví dụ có tháng 1 và tháng 3 nhưng thiếu tháng 2: LAG ở tháng 3 lấy tháng 1. Chênh lệch đó là thay đổi giữa hai quan sát liên tiếp, không phải tăng trưởng tháng 3 so với tháng 2. Đừng đổi mọi NULL thành 0: thiếu kỳ trước khác với kỳ trước có doanh thu bằng 0."
+    ],
+    "exercise": "Thêm cột tháng trước bằng LAG(MonthStart). Chỉ tính chênh lệch khi hai tháng cách nhau đúng một tháng.",
+    "businessCase": {
+      "title": "Nhìn doanh thu trước và sau một kỳ giảm",
+      "context": "Nhóm vận hành thấy doanh thu một khách giảm và muốn đặt quan sát trước, hiện tại, tiếp theo cạnh nhau để xem đó là dao động ngắn hay xu hướng.",
+      "approach": "Dùng `LAG` và `LEAD` theo khách và thời gian. Kiểm tra khoảng cách giữa hai tháng trước khi gọi đó là thay đổi so với tháng liền trước.",
+      "outcome": "Mỗi khách-tháng có Revenue, PreviousRevenue và NextRevenue; thiếu quan sát không bị tự đổi thành 0."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-05",
+    "language": "sql",
+    "title": "1.5. FIRST_VALUE và LAST_VALUE",
+    "category": "Window Functions",
+    "intro": "FIRST_VALUE và LAST_VALUE đọc hai đầu của khung cửa sổ.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "FIRST_VALUE và LAST_VALUE đọc hai đầu của khung cửa sổ. Để lấy doanh thu tháng cuối của cả khách, mở khung đến UNBOUNDED FOLLOWING.\n\nCần phân biệt partition là toàn bộ nhóm với frame là phần của nhóm mà hàm được phép đọc tại dòng hiện tại. Khi có ORDER BY nhưng không khai báo frame, nhiều hàm phân tích dùng khung từ đầu nhóm đến dòng hiện tại và các dòng đồng giá trị sắp xếp. Vì thế LAST_VALUE thường chưa nhìn tới cuối partition.\n\n`ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING` mở khung từ đầu đến cuối nhóm. FIRST_VALUE và LAST_VALUE khi đó trả giá trị đầu/cuối theo thứ tự đã chọn. Đây không phải MIN và MAX: giá trị cuối theo thời gian có thể nhỏ hơn giá trị đầu."
+      }
+    ],
+    "example": "SELECT\n    CustomerID,\n    MonthStart,\n    Revenue,\n    FIRST_VALUE(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n    ) AS FirstRevenue,\n    LAST_VALUE(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n    ) AS LastRevenue\nFROM MonthlySales\nORDER BY CustomerID,\n    MonthStart;",
+    "notes": [
+      "Khung mặc định có ORDER BY thường dừng ở dòng hiện tại. LAST_VALUE khi đó chưa chắc là giá trị cuối cả nhóm."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-05",
+    "sqlServerTables": [
+      "MonthlySales"
+    ],
+    "walkthrough": [
+      "Ví dụ sắp MonthStart tăng dần và áp dụng khung toàn nhóm cho từng CustomerID. Các dòng của cùng khách lặp lại FirstRevenue và LastRevenue, còn Revenue vẫn là doanh thu của riêng tháng đang xét. Việc lặp lại giúp so sánh từng tháng với hai mốc cố định.",
+      "Để thấy bẫy frame, bỏ phần ROWS của LAST_VALUE rồi đối chiếu từng dòng. Giá trị nhận được sẽ phụ thuộc khung mặc định thay vì luôn là doanh thu ở tháng cuối. Nếu có nhiều dòng cùng MonthStart, cần tổng hợp trước hoặc thêm khóa sắp xếp phù hợp để xác định đâu là đầu và cuối."
+    ],
+    "exercise": "Thêm LastRevenue - FirstRevenue thành mức thay đổi giữa hai mốc. Giải thích vì sao nó giống nhau trên mọi dòng của cùng khách.",
+    "businessCase": {
+      "title": "So sánh mức đầu và cuối của hành trình khách hàng",
+      "context": "Nhóm chăm sóc muốn biết doanh thu tháng cuối quan sát được của từng khách cao hay thấp hơn tháng đầu, đồng thời vẫn xem toàn bộ chuỗi tháng.",
+      "approach": "Dùng `FIRST_VALUE` và `LAST_VALUE` trên khung phủ toàn partition. Không lấy MAX/MIN vì lớn nhất và nhỏ nhất không đồng nghĩa đầu và cuối theo thời gian.",
+      "outcome": "Hai mốc doanh thu theo thời gian xuất hiện cạnh từng tháng của cùng khách."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-06",
+    "language": "sql",
+    "title": "1.6. ROWS BETWEEN và Running Total",
+    "category": "Window Functions",
+    "intro": "Doanh thu lũy kế tại một tháng bằng tổng từ đầu đến tháng đó.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Doanh thu lũy kế tại một tháng bằng tổng từ đầu đến tháng đó. ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW mô tả chính xác khung cần cộng.\n\n`UNBOUNDED PRECEDING` bắt đầu ở dòng đầu của partition; `CURRENT ROW` kết thúc tại dòng hiện tại. `SUM(...) OVER (ORDER BY thời_gian ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` vì thế cộng dần qua từng dòng. Thêm PARTITION BY khi mỗi khách, sản phẩm hoặc năm cần bắt đầu lũy kế riêng.\n\n`ROWS` tính theo vị trí vật lý trong thứ tự cửa sổ. Với khóa sắp xếp bị trùng, khung mặc định kiểu RANGE có thể đưa tất cả các dòng đồng khóa vào cùng một lần cộng. Khi muốn lũy kế từng đơn, dùng ROWS và thứ tự duy nhất như OrderDate, OrderID."
+      }
+    ],
+    "example": "SELECT\n    CustomerID,\n    MonthStart,\n    SUM(Revenue) OVER (\n        PARTITION BY CustomerID\n        ORDER BY MonthStart\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS RunningRevenue\nFROM MonthlySales;",
+    "notes": [
+      "Nếu khóa sắp xếp bị trùng, thêm khóa phân định để lũy kế từng dòng có thứ tự rõ ràng."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-06",
+    "sqlServerTables": [
+      "MonthlySales"
+    ],
+    "walkthrough": [
+      "Ví dụ dùng MonthlySales nên mỗi dòng là một khách-tháng. Running total ở tháng thứ hai bằng tháng thứ nhất cộng tháng thứ hai; ở tháng cuối bằng tổng doanh thu các tháng của khách. Khi chuyển CustomerID, tổng được tính lại từ đầu.",
+      "Một kiểm tra quan trọng là so sánh lũy kế cuối kỳ với SUM theo cùng khách và cùng phạm vi ngày. Lọc bỏ các tháng trước rồi mới tính window sẽ làm mất số dư đầu kỳ. Nếu báo cáo cần hiển thị một quý nhưng lũy kế từ đầu năm, hãy tính lũy kế trước rồi mới lọc phạm vi hiển thị ở cấp ngoài."
+    ],
+    "exercise": "Viết một phiên bản lũy kế toàn hệ thống theo tháng. Tổng hợp về một dòng mỗi tháng trước khi thêm SUM OVER.",
+    "businessCase": {
+      "title": "Theo dõi doanh thu tích lũy trong kỳ",
+      "context": "Người phụ trách khách hàng cần biết đến mỗi tháng đã mang về tổng cộng bao nhiêu doanh thu, thay vì chỉ xem con số riêng của tháng đó.",
+      "approach": "Cộng dồn từ đầu nhóm đến dòng hiện tại bằng `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`; mỗi khách có một chuỗi lũy kế riêng.",
+      "outcome": "Doanh thu tháng và lũy kế có thể đối chiếu; lũy kế cuối bằng tổng của cùng phạm vi dữ liệu."
+    }
+  },
+  {
+    "id": "sql-da-advanced-01-07",
+    "language": "sql",
+    "title": "1.7. Moving Average và phân tích xu hướng",
+    "category": "Window Functions",
+    "intro": "Trung bình trượt làm dịu các dao động ngắn hạn.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Trung bình trượt làm dịu các dao động ngắn hạn. Khung 2 PRECEDING đến CURRENT ROW tính trên dòng hiện tại và tối đa hai dòng trước.\n\n`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` lấy tối đa ba dòng: hai dòng trước và dòng hiện tại. AVG trên khung này tạo trung bình trượt, giúp nhìn xu hướng ít nhạy hơn với một kỳ tăng hoặc giảm bất thường. Số 2 đếm dòng, không đếm tháng hay ngày.\n\nKhung ở đầu chuỗi chưa đủ ba dòng: tháng đầu chỉ dùng một giá trị, tháng thứ hai dùng hai. Nếu báo cáo chỉ chấp nhận cửa sổ đầy đủ, tính thêm COUNT trên cùng khung và chỉ hiển thị trung bình khi số quan sát đạt yêu cầu. AVG cũng bỏ qua giá trị NULL, nên cần biết mình đang trung bình trên bao nhiêu giá trị."
+      }
+    ],
+    "example": "SELECT\n    CustomerID,\n    MonthStart,\n    ROUND(\n        AVG(Revenue) OVER (\n            PARTITION BY CustomerID\n            ORDER BY MonthStart\n            ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n        ),\n        2\n    ) AS MovingAverage\nFROM MonthlySales;",
+    "notes": [
+      "Ba dòng dữ liệu không tự động bằng ba tháng liên tiếp; các dòng đầu có ít hơn ba quan sát."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-01-07",
+    "sqlServerTables": [
+      "MonthlySales"
+    ],
+    "walkthrough": [
+      "Ví dụ chia theo khách rồi sắp MonthStart. Với ba tháng minh họa có doanh thu 90, 120, 150, trung bình trượt lần lượt là 90, 105, 120. Nếu tháng sau là 210, khung mới bỏ 90 và tính trung bình của 120, 150, 210 bằng 160.",
+      "Không so sánh trực tiếp trung bình hai quan sát đầu với trung bình ba quan sát sau mà quên khác biệt về độ phủ. Khi lịch tháng có ô thiếu, cần quyết định ô đó là doanh thu 0 đã xác nhận hay dữ liệu chưa có; hai cách xử lý tạo ra đường xu hướng khác nhau."
+    ],
+    "exercise": "Đổi cửa sổ thành bốn dòng và thêm cột đếm số quan sát trong cửa sổ. Chỉ trả trung bình khi đủ bốn giá trị.",
+    "businessCase": {
+      "title": "Đừng kết luận từ một tháng tăng giảm bất thường",
+      "context": "Doanh thu tăng mạnh vì một đơn lớn rồi giảm trở lại. Nhìn từng tháng riêng lẻ dễ tạo cảm giác tăng trưởng hoặc suy giảm quá mức.",
+      "approach": "Dùng trung bình trượt tối đa ba quan sát để nhìn xu hướng nền. Kiểm tra tháng bị thiếu và số quan sát thực sự trong mỗi khung.",
+      "outcome": "Mỗi khách-tháng có MovingAverage; các kỳ đầu được hiểu là khung chưa đủ ba quan sát."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-01",
+    "language": "sql",
+    "title": "2.1. CASE WHEN nâng cao",
+    "category": "Xử lý dữ liệu",
+    "intro": "Dùng CASE để gán nhãn theo nhiều điều kiện hoặc tạo nhiều KPI trong một truy vấn.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Dùng CASE để gán nhãn theo nhiều điều kiện hoặc tạo nhiều KPI trong một truy vấn. SQL chọn nhánh WHEN đúng đầu tiên, nên đặt điều kiện hẹp trước điều kiện rộng.\n\nCú pháp searched CASE là `CASE WHEN điều_kiện THEN giá_trị ... ELSE giá_trị END`. SQL xét các nhánh theo thứ tự và chọn nhánh đầu tiên thỏa điều kiện. Nếu không có nhánh đúng và không có ELSE, kết quả là NULL. Các giá trị trả về cần tương thích về kiểu dữ liệu để tránh chuyển kiểu ngoài ý muốn.\n\nKết hợp CASE với SUM hoặc COUNT để tổng hợp có điều kiện. `SUM(CASE WHEN Status='Paid' THEN Revenue ELSE 0 END)` cộng doanh thu Paid; `COUNT(CASE WHEN Status='Paid' THEN 1 END)` đếm các dòng Paid vì COUNT bỏ NULL. Không thêm ELSE 0 vào biểu thức COUNT này, vì 0 vẫn là giá trị được đếm."
+      }
+    ],
+    "example": "SELECT\n    COUNT(*) AS TotalOrders,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN Status = 'Paid' THEN Revenue\n                ELSE 0\n            END\n        ),\n        0\n    ) AS PaidRevenue,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN Status = 'Cancelled' THEN 1\n                ELSE 0\n            END\n        ),\n        0\n    ) AS CancelledOrders\nFROM Orders;",
+    "notes": [
+      "Các nhánh phải trả về kiểu tương thích. CASE trả giá trị, không thay cho IF điều khiển nhiều câu lệnh."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ tạo nhiều KPI từ Orders trong một lượt SELECT: mỗi biểu thức CASE lựa chọn đúng trạng thái, sau đó hàm tổng hợp cộng hoặc đếm. Kết quả chỉ còn một dòng vì không có GROUP BY. Đây là cách đặt các KPI có cùng phạm vi dữ liệu cạnh nhau.",
+      "Khi phân loại các mức doanh thu, điều kiện >= 100 phải đứng sau >= 1000 nếu cả hai đều có thể đúng. Còn với chia hoặc chuyển kiểu dễ gây lỗi, đừng dựa vào CASE như một bảo đảm mọi biểu thức đều được đánh giá ngắn mạch; dùng NULLIF hoặc TRY_CAST ở đúng phép toán cần bảo vệ."
+    ],
+    "exercise": "Thêm KPI PendingRevenue và tỷ lệ số đơn Cancelled trên toàn bộ số đơn. Xác định rõ mẫu số khi bảng không có dòng.",
+    "businessCase": {
+      "title": "Gom nhiều KPI của cửa hàng vào một hàng",
+      "context": "Báo cáo vận hành cần cùng lúc tổng số đơn, doanh thu Paid và số đơn Cancelled. Viết ba truy vấn độc lập dễ dùng ba phạm vi khác nhau.",
+      "approach": "Đặt từng điều kiện trong `CASE` rồi tổng hợp ở cùng một SELECT. Phân biệt `COUNT` bỏ NULL với `SUM` cộng giá trị 0.",
+      "outcome": "Một dòng KPI với định nghĩa trạng thái rõ cho từng cột."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-02",
+    "language": "sql",
+    "title": "2.2. COALESCE, NULLIF và xử lý NULL",
+    "category": "Xử lý dữ liệu",
+    "intro": "COALESCE chọn giá trị không NULL đầu tiên; NULLIF(a,b) trả NULL khi a bằng b.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "COALESCE chọn giá trị không NULL đầu tiên; NULLIF(a,b) trả NULL khi a bằng b. Kết hợp chúng để diễn đạt giá trị thay thế và tránh phép chia cho 0.\n\nNULL biểu thị thiếu hoặc chưa xác định, không đồng nghĩa với số 0 hay chuỗi rỗng. So sánh NULL bằng `IS NULL` hoặc `IS NOT NULL`, không dùng dấu bằng. `COALESCE(a,b,...)` chọn biểu thức không NULL đầu tiên; việc thay thế phải phù hợp nghiệp vụ, chẳng hạn báo cáo tổng bằng 0 khi thực sự không có giao dịch.\n\n`NULLIF(mẫu_số,0)` biến mẫu số bằng 0 thành NULL, từ đó phép chia trả NULL thay vì báo lỗi chia cho 0. Để phép chia giữ phần thập phân, ít nhất một toán hạng phải có kiểu số thập phân. Không tự bọc COALESCE ở ngoài để biến tỷ lệ chưa xác định thành 0 mà chưa thống nhất cách diễn giải."
+      }
+    ],
+    "example": "SELECT\n    Revenue,\n    OrderCount,\n    COALESCE(Revenue, 0) AS ReportedRevenue,\n    Revenue / NULLIF(OrderCount, 0) AS AverageOrderValue\nFROM (\n        VALUES\n            (CAST(120 AS decimal(12, 2)), 2),\n            (0, 0),\n            (NULL, 0)\n    ) AS sample (Revenue, OrderCount);",
+    "notes": [
+      "Tỷ lệ không có mẫu số có thể là chưa xác định; đừng tự đổi thành 0 nếu nghiệp vụ không cho phép."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-02",
+    "sqlServerTables": [],
+    "walkthrough": [
+      "Ví dụ tự khai báo ba dòng: doanh thu 120 với 2 đơn, doanh thu 0 với 0 đơn, và doanh thu NULL với 0 đơn. AverageOrderValue của dòng đầu là 60; hai dòng sau là NULL vì mẫu số không hợp lệ. ReportedRevenue có thể hiện 0 nhưng điều đó không làm tỷ lệ trở nên xác định.",
+      "Sự khác biệt giữa cột gốc và cột hiển thị giúp giữ dấu vết dữ liệu thiếu. Nếu thay NULL doanh thu bằng 0 trước khi tính tất cả các chỉ số, bạn có thể vô tình coi một kỳ chưa nhập liệu là kỳ không có doanh thu. Hãy xác định quy tắc cho từng cột riêng."
+    ],
+    "exercise": "Thêm dòng doanh thu 100, số đơn 0 và giải thích vì sao không được báo AOV bằng 0.",
+    "businessCase": {
+      "title": "Báo cáo AOV khi số đơn bằng 0 hoặc dữ liệu bị thiếu",
+      "context": "Một file tổng hợp có dòng doanh thu 120 và hai đơn, nhưng cũng có kỳ không có đơn hoặc doanh thu chưa nhập. Dashboard không được báo lỗi chia cho 0.",
+      "approach": "Dùng `NULLIF` để bảo vệ mẫu số và `COALESCE` ở cột hiển thị phù hợp. Không biến tỷ lệ chưa xác định thành 0 chỉ để biểu đồ trông đầy đủ.",
+      "outcome": "120/2 cho AOV 60; kỳ có mẫu số 0 giữ AOV NULL để phân biệt với một giá trị thực bằng 0."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-03",
+    "language": "sql",
+    "title": "2.3. String Functions nâng cao",
+    "category": "Xử lý dữ liệu",
+    "intro": "Chuẩn hóa email bằng TRIM và LOWER trước khi nhóm hoặc đối chiếu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Chuẩn hóa email bằng TRIM và LOWER trước khi nhóm hoặc đối chiếu. Kết hợp CHARINDEX và SUBSTRING để tách phần miền sau dấu @.\n\nChuẩn hóa chuỗi thường gồm bỏ khoảng trắng ở hai đầu, thống nhất chữ hoa/thường và tách thành phần có ý nghĩa. `TRIM(Email)` xử lý khoảng trắng thông thường ở hai đầu; `LOWER` đưa chữ về dạng thường. `CHARINDEX` trả vị trí đầu tiên của một chuỗi con, hoặc 0 nếu không tìm thấy; vị trí trong các hàm chuỗi này bắt đầu từ 1.\n\n`SUBSTRING(chuỗi,vị_trí,độ_dài)` lấy một đoạn; `LEN` trả độ dài nhưng không tính khoảng trắng cuối. Vì vậy cần hiểu dữ liệu trước khi ghép các hàm. Khoảng trắng không ngắt, tab và dấu xuống dòng có thể cần bước làm sạch riêng, không nên giả định TRIM đã xử lý mọi ký tự vô hình."
+      }
+    ],
+    "example": "SELECT\n    CustomerID,\n    LOWER(TRIM(Email)) AS CleanEmail,\n    CASE\n        WHEN CHARINDEX('@', Email) > 0 THEN LOWER(\n            TRIM(\n                SUBSTRING(Email, CHARINDEX('@', Email) + 1, LEN(Email))\n            )\n        )\n    END AS EmailDomain\nFROM Customers\nORDER BY CustomerID;",
+    "notes": [
+      "Đây là ví dụ tách chuỗi, không phải kiểm tra email hợp lệ đầy đủ. Giữ dữ liệu gốc để đối chiếu."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-03",
+    "sqlServerTables": [
+      "Customers"
+    ],
+    "walkthrough": [
+      "Ví dụ dùng CASE để chỉ tách miền khi tìm thấy dấu @. Nếu có, vị trí bắt đầu là CHARINDEX cộng 1; LOWER và TRIM chuẩn hóa phần miền. Email NULL hoặc thiếu @ cho EmailDomain là NULL, thay vì tạo một miền có vẻ hợp lệ từ cả chuỗi.",
+      "Tên miền đã tách chưa chứng minh email tồn tại hoặc đúng chuẩn. Khi đối chiếu khách, hãy lưu cả Email gốc và CleanEmail, đếm các giá trị sau chuẩn hóa bị trùng rồi mới chọn cách gộp. Việc áp dụng hàm ngay trên cột JOIN cũng có thể làm việc dùng index khó hơn trên dữ liệu lớn."
+    ],
+    "exercise": "Thêm cột đánh dấu email thiếu @ hoặc không có phần miền. Giữ nguyên giá trị gốc để kiểm tra lại.",
+    "businessCase": {
+      "title": "Chuẩn bị email trước khi chia nhóm khách",
+      "context": "Danh sách CRM chứa email viết hoa, khoảng trắng và địa chỉ thiếu dấu @. Nhóm marketing cần chuẩn hóa và tách miền trước khi phân tích.",
+      "approach": "Giữ Email gốc, tạo CleanEmail bằng `TRIM` và `LOWER`, rồi dùng `CHARINDEX` để tách miền khi có dấu @. Đây chưa phải kiểm tra email hợp lệ đầy đủ.",
+      "outcome": "Mã khách, email chuẩn hóa và miền có thể đối chiếu ngược về dữ liệu nguồn."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-04",
+    "language": "sql",
+    "title": "2.4. Date & Time Functions nâng cao",
+    "category": "Xử lý dữ liệu",
+    "intro": "DATEFROMPARTS giúp gom ngày về đầu tháng; DATEADD tạo mốc kết thúc.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "DATEFROMPARTS giúp gom ngày về đầu tháng; DATEADD tạo mốc kết thúc. Lọc từ đầu kỳ đến trước đầu kỳ sau để dùng được cả dữ liệu có giờ.\n\nDùng kiểu DATE hoặc DATETIME phù hợp thay vì giữ ngày dưới dạng chuỗi để so sánh tùy tiện. DATEFROMPARTS tạo ngày đầu tháng từ năm và tháng; DATEADD dịch một mốc theo đơn vị chỉ định. Bộ lọc `OrderDate >= đầu_kỳ AND OrderDate < đầu_kỳ_sau` bao phủ cả phần giờ mà không phải đoán thời điểm cuối cùng trong ngày.\n\nDATEDIFF tính số ranh giới đơn vị thời gian được đi qua. Hai thời điểm cách vài phút nhưng nằm ở hai ngày khác nhau có thể cho DATEDIFF(day) bằng 1. Nó không tự tính số ngày làm việc, ngày nghỉ hoặc thời lượng theo giờ; các định nghĩa đó cần lịch và quy tắc bổ sung."
+      }
+    ],
+    "example": "SELECT\n    OrderID,\n    OrderDate,\n    DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart,\n    DATEDIFF(day, OrderDate, ShippedDate) AS ShippingDays\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < DATEADD(month, 1, CAST('2026-01-01' AS date))\nORDER BY OrderID;",
+    "notes": [
+      "DATEDIFF đếm ranh giới đơn vị thời gian đã đi qua, không phải số chu kỳ hoàn chỉnh."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-04",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ chỉ chọn đơn trong tháng 1/2026, tạo MonthStart để nhóm và tính ShippingDays từ OrderDate đến ShippedDate. Khi ShippedDate thiếu, ShippingDays là NULL: đơn chưa có ngày giao không phải là giao trong 0 ngày.",
+      "Cùng một bộ lọc vẫn đúng khi cột OrderDate chuyển từ DATE sang DATETIME có giờ. So với điều kiện MONTH(OrderDate)=1, khoảng ngày còn giới hạn rõ năm và thường thuận lợi hơn cho index trên OrderDate. Với dữ liệu nhiều múi giờ, phải quy đổi về múi giờ báo cáo trước khi cắt ngày."
+    ],
+    "exercise": "Đổi phạm vi sang quý I/2026 và thêm cột phân loại đơn chưa giao, giao trong 2 ngày và giao lâu hơn.",
+    "businessCase": {
+      "title": "Kiểm tra thời gian giao hàng của đơn trong tháng",
+      "context": "Bộ phận kho muốn xem đơn tháng 1/2026 mất bao nhiêu ngày để giao. Đơn chưa giao phải được phân biệt với giao ngay trong ngày.",
+      "approach": "Lọc khoảng ngày nửa mở, dùng `DATEDIFF` giữa ngày đặt và ngày giao; giữ NULL khi thiếu ngày giao. Tạo MonthStart để dùng trong báo cáo tháng.",
+      "outcome": "Danh sách đúng kỳ với ShippingDays; không bỏ sót đơn ở cuối ngày nếu dữ liệu có phần giờ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-05",
+    "language": "sql",
+    "title": "2.5. CAST, CONVERT và TRY_CAST",
+    "category": "Xử lý dữ liệu",
+    "intro": "CAST đổi kiểu; CONVERT bổ sung lựa chọn định dạng; TRY_CAST trả NULL khi một giá trị không chuyển được sang kiểu yêu cầu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "CAST đổi kiểu; CONVERT bổ sung lựa chọn định dạng; TRY_CAST trả NULL khi một giá trị không chuyển được sang kiểu yêu cầu. Dùng bảng nhỏ để nhìn thấy bản ghi lỗi.\n\n`CAST(giá_trị AS kiểu)` chuyển dữ liệu sang kiểu đích; `CONVERT(kiểu,giá_trị,style)` bổ sung style cho những phép đổi hỗ trợ định dạng. `TRY_CAST` hữu ích khi đọc dữ liệu bẩn vì giá trị chuyển không được thường trả NULL, nhưng phép đổi kiểu vốn bị cấm vẫn có thể gây lỗi.\n\nChọn precision và scale theo phạm vi nghiệp vụ: decimal(12,2) có tổng 12 chữ số, trong đó 2 chữ số sau dấu thập phân. Làm tròn, vượt miền giá trị và dùng float cho tiền có thể làm thay đổi kết quả. Việc định dạng ngày thành chuỗi nên dành cho xuất báo cáo; tính toán và lọc vẫn nên dùng kiểu ngày."
+      }
+    ],
+    "example": "SELECT\n    RawValue,\n    TRY_CAST(RawValue AS decimal(12, 2)) AS ParsedAmount,\n    CONVERT(char(10), CAST('2026-01-15' AS date), 23) AS ISODate\nFROM (\n        VALUES\n            ('120.50'),\n            ('abc'),\n            (NULL)\n    ) AS sample (RawValue);",
+    "notes": [
+      "TRY_CAST vẫn có thể báo lỗi với phép đổi kiểu bị cấm. Không bỏ các dòng lỗi một cách âm thầm."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-05",
+    "sqlServerTables": [],
+    "walkthrough": [
+      "Trong bảng tự khai báo, chuỗi 120.50 chuyển thành số thập phân, chuỗi abc không chuyển được, còn NULL vẫn là NULL. Chỉ nhìn ParsedAmount sẽ không phân biệt thiếu từ nguồn với lỗi định dạng; vì vậy ví dụ giữ cả RawValue để đối chiếu.",
+      "ISODate minh họa style 23 của CONVERT, tạo chuỗi theo dạng năm-tháng-ngày. Đây là biểu diễn văn bản, không còn là cột DATE. Khi làm sạch thật, nên thêm cột trạng thái lỗi và thống kê tỷ lệ chuyển thất bại, thay vì loại hết các dòng có ParsedAmount NULL."
+    ],
+    "exercise": "Thêm một chuỗi số vượt giới hạn decimal(12,2) và một chuỗi rỗng. Ghi lại kết quả thay vì đoán mọi giá trị không chuẩn đều giống nhau.",
+    "businessCase": {
+      "title": "Đọc cột tiền từ file có dữ liệu bẩn",
+      "context": "Cột tiền trong file nhập có cả 120.50, abc và ô trống. Một dòng lỗi không nên làm hỏng toàn bộ bước kiểm tra dữ liệu.",
+      "approach": "Dùng `TRY_CAST` sang kiểu decimal và giữ cột RawValue. Tách giá trị thiếu từ nguồn với giá trị chuyển kiểu thất bại để người phụ trách sửa đúng chỗ.",
+      "outcome": "Số tiền đã chuyển kiểu cùng giá trị gốc; các dòng lỗi còn truy vết được."
+    }
+  },
+  {
+    "id": "sql-da-advanced-02-06",
+    "language": "sql",
+    "title": "2.6. PIVOT và UNPIVOT",
+    "category": "Xử lý dữ liệu",
+    "intro": "PIVOT biến giá trị trạng thái thành cột; UNPIVOT đưa các cột quý về dạng dòng.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "PIVOT biến giá trị trạng thái thành cột; UNPIVOT đưa các cột quý về dạng dòng. Ví dụ dưới đưa doanh thu Q1 đến Q4 về một cột để tiếp tục tổng hợp.\n\nPIVOT cần ba vai trò: khóa của dòng, cột chứa nhãn sẽ trở thành tên cột và giá trị được tổng hợp. Truy vấn nguồn chỉ nên giữ các cột thực sự cần; cột thừa có thể trở thành khóa nhóm ngoài ý muốn và tạo nhiều dòng hơn dự kiến. Danh sách cột trong IN là tĩnh, nên trạng thái mới không tự xuất hiện thành cột mới.\n\nUNPIVOT đi theo chiều từ các cột cùng ý nghĩa sang cặp nhãn-giá trị. Đây không phải phép đảo hoàn toàn của PIVOT: dữ liệu đã được tổng hợp không thể khôi phục chi tiết ban đầu, và UNPIVOT bỏ các ô NULL. Với phân tích hoặc trực quan hóa, dạng dài thường dễ nhóm và lọc hơn dạng rộng."
+      }
+    ],
+    "example": "-- Chuyển trạng thái thành cột doanh thu\nSELECT\n    CustomerID,\n    [Paid],\n    [Cancelled]\nFROM (\n        SELECT\n            CustomerID,\n            Status,\n            Revenue\n        FROM Orders\n    ) src PIVOT (SUM(Revenue) FOR Status IN ([Paid], [Cancelled])) p\nORDER BY CustomerID;\n\nGO\n-- Chuyển các cột quý thành dòng\nSELECT\n    ProductID,\n    QuarterName,\n    Revenue\nFROM ProductQuarter UNPIVOT (Revenue FOR QuarterName IN (Q1, Q2, Q3, Q4)) u;",
+    "notes": [
+      "UNPIVOT bỏ ô NULL. Khi cần giữ ô thiếu, dùng CROSS APPLY VALUES và ghi rõ cách hiểu. Ví dụ gồm hai truy vấn; bảng hiển thị là kết quả truy vấn cuối."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-02-06",
+    "sqlServerTables": [
+      "Orders",
+      "ProductQuarter"
+    ],
+    "walkthrough": [
+      "Truy vấn đầu lấy đúng CustomerID, Status, Revenue từ Orders rồi tổng doanh thu vào cột Paid và Cancelled. Một khách có nhiều đơn cùng trạng thái sẽ được cộng lại. Nếu không có trạng thái tương ứng, ô kết quả là NULL chứ chưa tự biến thành 0.",
+      "Truy vấn thứ hai chuyển ProductQuarter thành các dòng ProductID, Quarter, Revenue; bảng hiển thị sau chạy là kết quả truy vấn cuối. Đếm số dòng theo từng sản phẩm và đối chiếu số quý không NULL trong bảng nguồn. Nếu cần giữ cả quý thiếu doanh thu, viết CROSS APPLY VALUES thay cho UNPIVOT."
+    ],
+    "exercise": "Thêm Pending vào PIVOT. Sau đó viết lại UNPIVOT bằng CROSS APPLY VALUES và so sánh số dòng có Revenue NULL.",
+    "businessCase": {
+      "title": "Đổi hình dạng bảng cho báo cáo và biểu đồ",
+      "context": "Báo cáo cần mỗi trạng thái đơn thành một cột doanh thu; trong khi biểu đồ theo quý lại cần đưa Q1–Q4 từ các cột về dạng dòng.",
+      "approach": "Dùng `PIVOT` cho bảng tổng theo trạng thái và `UNPIVOT` cho bảng quý. Hai truy vấn trong bài minh họa hai nhu cầu riêng, không phải một phép đảo khôi phục dữ liệu gốc.",
+      "outcome": "Biết chọn dạng rộng hay dạng dài, và nhận ra ô NULL có thể biến mất khi UNPIVOT."
+    }
+  },
+  {
+    "id": "sql-da-advanced-03-01",
+    "language": "sql",
+    "title": "3.1. Correlated Subquery",
+    "category": "Truy vấn nâng cao",
+    "intro": "Truy vấn con tương quan dùng giá trị của dòng ngoài.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Truy vấn con tương quan dùng giá trị của dòng ngoài. Ví dụ chỉ lấy các đơn lớn hơn doanh thu trung bình của chính khách đó.\n\nĐiểm nhận diện truy vấn con tương quan là một biểu thức bên trong tham chiếu alias của truy vấn ngoài. Trong ví dụ, `x.CustomerID=o.CustomerID` giới hạn tập tính trung bình theo khách của đơn đang xét. Nếu bỏ điều kiện này, phép so sánh chuyển thành trung bình toàn bộ bảng và trả lời một câu hỏi khác.\n\nĐọc logic tương quan như một phép tính theo từng dòng giúp hiểu câu lệnh, nhưng không nên kết luận engine bắt buộc chạy lại truy vấn con nguyên vẹn cho từng dòng. Optimizer có thể biến đổi kế hoạch. Khi cần tái sử dụng cùng trung bình ở nhiều cột, có thể tổng hợp một CTE theo khách rồi JOIN, hoặc dùng AVG OVER nếu cấp dữ liệu phù hợp."
+      }
+    ],
+    "example": "SELECT\n    o.OrderID,\n    o.CustomerID,\n    o.Revenue\nFROM Orders o\nWHERE o.Revenue > (\n        SELECT\n            AVG(x.Revenue)\n        FROM Orders x\n        WHERE x.CustomerID = o.CustomerID\n    );",
+    "notes": [
+      "Đặt alias rõ ràng cho cột bên trong và ngoài; kiểm tra execution plan khi dữ liệu lớn."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-03-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Đơn được giữ khi Revenue lớn hơn trung bình của chính nhóm khách theo bộ lọc trong truy vấn con. Đơn bằng trung bình không được giữ vì dùng dấu >. Với nhóm chỉ có một doanh thu không NULL, giá trị đó bằng trung bình nên không thỏa điều kiện.",
+      "Kiểm tra trạng thái đơn ở cả truy vấn ngoài và trong: nếu ngoài chỉ lấy Paid nhưng trung bình bên trong tính mọi trạng thái, mốc so sánh vẫn bao gồm đơn hủy. Đây có thể là lỗi định nghĩa chỉ số, dù SQL chạy đúng. Revenue hoặc CustomerID NULL cũng có thể làm điều kiện so sánh không nhận giá trị TRUE."
+    ],
+    "exercise": "Viết phiên bản chỉ so sánh các đơn Paid với trung bình Paid cùng khách, rồi đối chiếu bằng một CTE tổng hợp riêng.",
+    "businessCase": {
+      "title": "Tìm đơn lớn bất thường so với chính khách đó",
+      "context": "Một đơn 1 triệu có thể bình thường với khách mua nhiều nhưng rất lớn với khách thường mua vài trăm nghìn. Ngưỡng chung không phản ánh thói quen từng người.",
+      "approach": "Dùng truy vấn con tương quan để lấy trung bình đơn của cùng `CustomerID` rồi so sánh. Đây là bước sàng lọc để xem lại, chưa phải kết luận gian lận.",
+      "outcome": "Các đơn vượt trung bình của khách, với phạm vi trạng thái được đọc đúng theo code hiện tại."
+    }
+  },
+  {
+    "id": "sql-da-advanced-03-02",
+    "language": "sql",
+    "title": "3.2. Recursive CTE",
+    "category": "Truy vấn nâng cao",
+    "intro": "Recursive CTE gồm phần neo và phần đệ quy.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Recursive CTE gồm phần neo và phần đệ quy. Bắt đầu từ nhân viên không có quản lý rồi lần xuống các cấp để dựng cây tổ chức.\n\nCTE đệ quy kết hợp phần neo chọn điểm xuất phát với phần đệ quy tham chiếu lại tên CTE. Engine dùng kết quả cấp trước để tìm cấp tiếp theo, lặp đến khi không sinh thêm dòng. Trong cây nhân viên, phần neo lấy người không có quản lý; phần đệ quy nối ManagerID của nhân viên con với EmployeeID ở cấp trước.\n\nHai phần phải trả cùng số cột và kiểu tương thích; cột cấp độ thường bắt đầu từ 0 rồi tăng 1 ở mỗi lượt. `UNION ALL` kết nối phần neo và phần đệ quy. Nếu dữ liệu là đồ thị có chu kỳ, chỉ tăng cấp độ không ngăn được vòng lặp; cần kiểm tra đường đi hoặc quy tắc tránh quay lại nút đã thăm."
+      }
+    ],
+    "example": "WITH tree AS (\n    SELECT\n        EmployeeID,\n        EmployeeName,\n        ManagerID,\n        0 AS LevelNo\n    FROM Employees\n    WHERE ManagerID IS NULL\n    UNION ALL\n    SELECT\n        e.EmployeeID,\n        e.EmployeeName,\n        e.ManagerID,\n        t.LevelNo + 1\n    FROM Employees e\n        JOIN tree t ON e.ManagerID = t.EmployeeID\n)\nSELECT\n    EmployeeID,\n    EmployeeName,\n    LevelNo\nFROM tree\nOPTION (MAXRECURSION 20);",
+    "notes": [
+      "Cần điều kiện dừng và kiểm tra chu kỳ. MAXRECURSION giới hạn số lần đệ quy, không thay cho xử lý dữ liệu sai."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-03-02",
+    "sqlServerTables": [
+      "Employees"
+    ],
+    "walkthrough": [
+      "Đọc kết quả bằng EmployeeID, ManagerID và cấp độ để biết nhân viên thuộc nhánh nào. Một dòng có cấp 2 nghĩa là đã đi qua hai quan hệ quản lý từ điểm neo, không nhất thiết là chức danh hay cấp bậc trong công ty.",
+      "Bản ghi trỏ tới người quản lý không tồn tại sẽ không được đi tới từ gốc. Cây có nhiều gốc tạo nhiều nhánh độc lập. SQL Server có giới hạn đệ quy mặc định; OPTION(MAXRECURSION n) điều chỉnh giới hạn, còn đặt 0 bỏ giới hạn bảo vệ nên chỉ dùng khi đã chắc chắn điều kiện dừng."
+    ],
+    "exercise": "Đổi phần neo thành một EmployeeID cụ thể để lấy toàn bộ cấp dưới của người đó; giữ cấp độ tương đối bắt đầu từ 0.",
+    "businessCase": {
+      "title": "Lấy toàn bộ cấp dưới của một quản lý",
+      "context": "HR cần danh sách nhân viên trong một nhánh tổ chức, kể cả cấp dưới gián tiếp. Số cấp của cây không cố định nên JOIN hai hay ba lần chưa đủ.",
+      "approach": "Dùng recursive CTE: phần neo chọn gốc, phần đệ quy tìm cấp dưới qua `ManagerID`. Theo dõi cấp độ và bảo vệ trước chu kỳ dữ liệu.",
+      "outcome": "Cây có EmployeeID, tên và LevelNo; hiểu bản ghi nào không được đi tới từ gốc."
+    }
+  },
+  {
+    "id": "sql-da-advanced-03-03",
+    "language": "sql",
+    "title": "3.3. Multiple CTE và Nested Queries",
+    "category": "Truy vấn nâng cao",
+    "intro": "Tách doanh thu và số đơn thành hai CTE có tên rõ ràng rồi ghép theo CustomerID.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Tách doanh thu và số đơn thành hai CTE có tên rõ ràng rồi ghép theo CustomerID. Mỗi bước giữ đúng một dòng cho mỗi khách để tránh nhân đôi số liệu.\n\nNhiều CTE trong cùng câu lệnh được ngăn bằng dấu phẩy sau một từ khóa WITH. CTE định nghĩa sau có thể đọc CTE trước, nên đặt tên theo tập dữ liệu hoặc cấp tổng hợp như customer_revenue thay vì step1. CTE giúp diễn đạt các bước logic; bản thân nó không cam kết vật chất hóa hay lưu kết quả để dùng lại.\n\nTrước mỗi JOIN, ghi rõ khóa duy nhất của hai bên. Nếu hai CTE đều có một dòng mỗi CustomerID thì JOIN theo khóa đó giữ cấp khách. Nếu một CTE còn ở cấp đơn, doanh thu theo khách có thể bị lặp trên từng đơn. Chia nhỏ truy vấn chỉ giúp dễ đọc khi bạn vẫn kiểm soát được cấp dữ liệu."
+      }
+    ],
+    "example": "WITH rev AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid'\n    GROUP BY CustomerID\n),\ncnt AS (\n    SELECT\n        CustomerID,\n        COUNT(*) AS N\n    FROM Orders\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    COALESCE(r.Revenue, 0) AS PaidRevenue,\n    COALESCE(n.N, 0) AS OrderCount\nFROM Customers c\n    LEFT JOIN rev r ON r.CustomerID = c.CustomerID\n    LEFT JOIN cnt n ON n.CustomerID = c.CustomerID;",
+    "notes": [
+      "CTE chỉ tồn tại trong câu lệnh theo sau; không mặc định lưu sẵn kết quả hay làm truy vấn nhanh hơn."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-03-03",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ tính doanh thu và số đơn riêng rồi đặt cạnh thông tin khách. Đối chiếu tập khách xuất hiện ở mỗi CTE: một CTE có thể chỉ bao gồm khách có Paid, trong khi CTE đếm đơn có thể bao gồm nhiều trạng thái hơn. Cách JOIN và COALESCE sẽ quyết định giữ khách không có dữ liệu ra sao.",
+      "Một truy vấn con lồng trong FROM có thể diễn đạt cùng logic, nhưng tên CTE thường giúp kiểm tra từng phần dễ hơn. Khi cần kiểm tra, tạm thay SELECT cuối bằng SELECT từ một CTE; không chạy riêng định nghĩa CTE mà thiếu câu lệnh sử dụng phía sau."
+    ],
+    "exercise": "Thêm chỉ số doanh thu trung bình mỗi đơn Paid. Đảm bảo doanh thu và số đơn dùng cùng trạng thái và phạm vi ngày.",
+    "businessCase": {
+      "title": "Ghép các chỉ số khác phạm vi vào hồ sơ khách",
+      "context": "CRM muốn xem doanh thu Paid và tổng số đơn mọi trạng thái cạnh nhau cho từng khách. JOIN chi tiết trước khi cộng dễ làm sai tổng.",
+      "approach": "Tạo một CTE doanh thu và một CTE số đơn, mỗi tập một dòng mỗi khách, rồi LEFT JOIN vào bảng Customers.",
+      "outcome": "Một dòng mỗi khách, có PaidRevenue và OrderCount; khách chưa mua vẫn được giữ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-03-04",
+    "language": "sql",
+    "title": "3.4. CROSS APPLY và OUTER APPLY",
+    "category": "Truy vấn nâng cao",
+    "intro": "APPLY chạy biểu thức bảng theo từng dòng trái.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "APPLY chạy biểu thức bảng theo từng dòng trái. CROSS APPLY chỉ giữ dòng có kết quả; OUTER APPLY vẫn giữ khách chưa có đơn và điền NULL.\n\nBiểu thức bảng bên phải APPLY có thể dùng cột từ dòng bên trái, chẳng hạn `WHERE o.CustomerID=c.CustomerID`. Mỗi khách có thể trả 0, 1 hoặc nhiều đơn ở phía phải. CROSS APPLY bỏ khách có 0 dòng khớp; OUTER APPLY giữ khách đó với các cột phía phải là NULL.\n\nMẫu TOP(1) đi cùng ORDER BY thường dùng để lấy bản ghi gần nhất cho từng thực thể. ORDER BY phải mô tả đầy đủ quy tắc: OrderDate DESC để chọn ngày mới nhất, OrderID DESC để phân định khi cùng ngày. Index có khóa bắt đầu bằng CustomerID và tiếp theo là cột thời gian có thể hữu ích, nhưng vẫn phải xem plan."
+      }
+    ],
+    "example": "SELECT\n    c.CustomerID,\n    a.OrderID,\n    a.Revenue\nFROM Customers c\n    OUTER APPLY (\n        SELECT\n            TOP 1 OrderID,\n            Revenue\n        FROM Orders o\n        WHERE o.CustomerID = c.CustomerID\n        ORDER BY OrderDate DESC,\n            OrderID DESC\n    ) a;",
+    "notes": [
+      "TOP cần ORDER BY cùng khóa phân định. Dùng OUTER APPLY nếu khách chưa có đơn vẫn nằm trong phạm vi báo cáo."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-03-04",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ bắt đầu từ Customers, nên phạm vi là khách trong bảng chủ. OUTER APPLY trả đơn gần nhất của mỗi khách nếu có; khách chưa từng đặt đơn vẫn còn trong kết quả. Điều này khác bắt đầu từ Orders rồi nhóm, vì cách đó không tạo ra dòng cho khách chưa có đơn.",
+      "Nếu đổi TOP(1) thành TOP(2), một khách có thể xuất hiện hai lần. Nếu thêm WHERE ngoài cùng yêu cầu cột đơn không NULL, bạn lại loại khách chưa có đơn và mất ý nghĩa giữ dòng của OUTER APPLY. Đặt điều kiện ở vị trí phản ánh đúng phạm vi mong muốn."
+    ],
+    "exercise": "Chỉ lấy đơn Paid mới nhất nhưng vẫn giữ khách chưa có đơn Paid. Đặt bộ lọc trạng thái trong APPLY rồi so sánh với đặt ở WHERE ngoài.",
+    "businessCase": {
+      "title": "Lấy đơn mới nhất nhưng không bỏ khách chưa mua",
+      "context": "Nhân viên cần danh sách tất cả khách cùng đơn gần nhất để chuẩn bị liên hệ. Khách chưa có đơn vẫn phải có tên trong danh sách.",
+      "approach": "Dùng `OUTER APPLY` với `TOP 1` và thứ tự ngày giảm dần, có OrderID phân định khi cùng ngày. CROSS APPLY sẽ bỏ khách không có đơn.",
+      "outcome": "Một dòng mỗi khách; các cột đơn là NULL nếu chưa có giao dịch."
+    }
+  },
+  {
+    "id": "sql-da-advanced-03-05",
+    "language": "sql",
+    "title": "3.5. Giải quyết bài toán Top N per Group",
+    "category": "Truy vấn nâng cao",
+    "intro": "Xếp hạng trong từng CustomerID bằng ROW_NUMBER rồi lọc ở truy vấn ngoài để lấy hai đơn đầu của mỗi khách..",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Xếp hạng trong từng CustomerID bằng ROW_NUMBER rồi lọc ở truy vấn ngoài để lấy hai đơn đầu của mỗi khách.\n\nBài toán Top N per Group có ba lựa chọn phải chốt: nhóm theo khóa nào, xếp theo tiêu chí nào, và xử lý đồng hạng ra sao. ROW_NUMBER phù hợp lấy tối đa N dòng cho mỗi nhóm. RANK hoặc DENSE_RANK phù hợp giữ đồng hạng, nhưng số dòng có thể vượt N và quy tắc bỏ bậc khác nhau.\n\nCần tính window trước rồi lọc ở cấp ngoài: `WITH ranked AS (...) SELECT ... FROM ranked WHERE rn <= 2`. Không đưa rn vào WHERE cùng cấp SELECT vì alias và kết quả window chưa sẵn ở bước lọc đó. Nếu cần N đơn Paid, lọc Paid trong CTE trước khi đánh số, không lấy N đơn mọi trạng thái rồi mới lọc."
+      }
+    ],
+    "example": "WITH ranked AS (\n    SELECT\n        OrderID,\n        CustomerID,\n        ROW_NUMBER() OVER (\n            PARTITION BY CustomerID\n            ORDER BY OrderDate,\n                OrderID\n        ) AS RowNo\n    FROM Orders\n)\nSELECT\n    OrderID,\n    CustomerID,\n    RowNo\nFROM ranked\nWHERE RowNo <= 2;",
+    "notes": [
+      "ROW_NUMBER lấy đúng N dòng khi đủ dữ liệu; dùng DENSE_RANK nếu muốn giữ toàn bộ dòng đồng hạng theo giá trị."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-03-05",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ hiện tại sắp theo ngày tăng dần nên lấy hai đơn đầu, không phải hai đơn có doanh thu lớn nhất. Đây là chi tiết quan trọng: đổi yêu cầu kinh doanh phải đổi ORDER BY, chứ không chỉ đổi tên cột kết quả.",
+      "Khách có một đơn chỉ trả một dòng; không cần tạo dòng giả để đủ hai. Khách không có đơn sẽ không xuất hiện nếu truy vấn bắt đầu từ Orders. Muốn báo cáo cả khách chưa mua, hãy tạo tập Top N rồi LEFT JOIN vào Customers và ghi rõ các cột đơn có thể NULL."
+    ],
+    "exercise": "Lấy hai đơn Paid lớn nhất mỗi khách, cho phép nhiều hơn hai dòng nếu đồng hạng ở mức doanh thu thứ hai. Chọn hàm xếp hạng phù hợp.",
+    "businessCase": {
+      "title": "Xem hai lần mua đầu để phân tích onboarding",
+      "context": "Nhóm tăng trưởng muốn so sánh đơn đầu và đơn thứ hai của mỗi khách, không chỉ hai đơn đầu tiên của toàn bộ cửa hàng.",
+      "approach": "Xếp `ROW_NUMBER` trong từng khách theo ngày mua rồi lọc RowNo ở truy vấn ngoài. Nếu đổi sang đơn lớn nhất, phải đổi tiêu chí sắp xếp.",
+      "outcome": "Tối đa hai đơn đầu mỗi khách, với thứ tự mua còn nhìn thấy được."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-01",
+    "language": "sql",
+    "title": "4.1. Biến và tham số trong SQL",
+    "category": "Procedure & Function",
+    "intro": "DECLARE tạo biến cục bộ và SET gán giá trị.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "DECLARE tạo biến cục bộ và SET gán giá trị. Biến ngưỡng giúp bạn thay điều kiện mà không viết lại logic lọc.\n\n`DECLARE @MinRevenue decimal(18,2)=...` tạo một biến có kiểu và giá trị khởi đầu. Nếu chưa gán, biến thường có giá trị NULL; điều kiện Revenue >= NULL không nhận TRUE nên có thể không trả dòng nào. `SET @MinRevenue=...` gán trực tiếp; SELECT cũng có thể gán nhưng hành vi với nhiều dòng cần được hiểu rõ.\n\nPhạm vi biến là batch hoặc routine đang chạy. GO kết thúc batch nên không thể khai báo ở phía trước rồi dùng biến ở phía sau GO như cùng một phạm vi. Tham số procedure giống biến đầu vào có tên và kiểu, giúp đưa cùng logic sang nhiều lần chạy mà không sửa thân câu lệnh."
+      }
+    ],
+    "example": "DECLARE @MinRevenue DECIMAL(18,2) = 1000000;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Revenue > @MinRevenue;",
+    "notes": [
+      "Chọn kiểu biến phù hợp với cột dữ liệu; không dùng chuỗi để thay cho số hoặc ngày."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Biến trong ví dụ được đưa vào WHERE như một giá trị có kiểu, không thay thế tên cột hay tên bảng. Khi tăng ngưỡng, số đơn thỏa điều kiện có thể giảm; khi giảm ngưỡng, phạm vi có thể mở rộng. Các đơn Revenue NULL vẫn không thỏa so sánh.",
+      "Chọn decimal cho ngưỡng tiền và DATE cho mốc ngày để tránh engine phải đổi kiểu cột trong lúc lọc. Nếu cần gán từ một truy vấn, bảo đảm truy vấn chỉ tạo một giá trị theo định nghĩa, chẳng hạn MAX(Revenue); đừng dựa vào việc SELECT gán biến từ nhiều dòng sẽ tình cờ chọn đúng dòng mong muốn."
+    ],
+    "exercise": "Thêm biến ngày bắt đầu và ngày kết thúc. Lọc đơn theo cả khoảng ngày nửa mở và ngưỡng doanh thu.",
+    "businessCase": {
+      "title": "Thay ngưỡng lọc mà không sửa toàn bộ truy vấn",
+      "context": "Nhóm vận hành thường đổi ngưỡng giá trị đơn cần xem lại: hôm nay 1 triệu, lần sau một mức khác. Sửa nhiều chỗ trong code dễ sót.",
+      "approach": "Khai báo một biến decimal cho ngưỡng và tham chiếu biến trong WHERE. Chốt rõ dùng > hay >= để xử lý các đơn bằng đúng ngưỡng.",
+      "outcome": "Danh sách đơn phụ thuộc vào một giá trị đầu vào có kiểu rõ ràng."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-02",
+    "language": "sql",
+    "title": "4.2. Stored Procedure cơ bản",
+    "category": "Procedure & Function",
+    "intro": "Stored procedure đóng gói một nhóm câu lệnh để gọi bằng EXEC.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Stored procedure đóng gói một nhóm câu lệnh để gọi bằng EXEC. Ví dụ tạo một procedure trả doanh thu đã thanh toán rồi gọi ngay trong lượt chạy.\n\nProcedure là đối tượng có tên trong database, chứa một hoặc nhiều câu lệnh và được gọi bằng EXEC. Có thể nhận tham số, trả tập kết quả hoặc tham số OUTPUT. Nó phù hợp đóng gói thao tác hoặc báo cáo dùng lại; tên procedure không biến logic bên trong thành đúng hay nhanh một cách tự động.\n\n`CREATE OR ALTER PROCEDURE dbo.Tên ... AS BEGIN ... END` khai báo routine trong schema dbo. Phần tạo procedure phải bắt đầu batch; vì vậy ví dụ tách phần khai báo và lệnh gọi bằng GO. `SET NOCOUNT ON` giảm các thông báo số dòng bị tác động, không ngăn SELECT trả kết quả."
+      }
+    ],
+    "example": "CREATE OR ALTER PROCEDURE dbo.GetPaidTotal\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    SELECT\n        COALESCE(SUM(Revenue), 0) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid';\nEND;\nGO\n\nEXEC dbo.GetPaidTotal;",
+    "notes": [
+      "CREATE PROCEDURE phải nằm đầu batch. GO tách batch trong công cụ chạy, không phải câu lệnh T-SQL."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-02",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Code đầu tiên tạo GetPaidTotal, nhưng chưa trả doanh thu cho người gọi cho đến khi EXEC chạy. SELECT bên trong chỉ lấy Paid và COALESCE tổng thành 0 khi không có dòng phù hợp. Kết quả được trả như một bảng một dòng, không phải giá trị RETURN của procedure.",
+      "Trong môi trường làm việc, procedure tồn tại sau khi tạo và cần quyền thích hợp để sửa hoặc chạy. Trong ô học này, mỗi lượt dùng sandbox mới; code mẫu vì thế tạo rồi gọi trong cùng lượt. Khi sửa logic, đọc cả phần định nghĩa lẫn lệnh EXEC để tránh tưởng mình đang chạy một phiên bản khác."
+    ],
+    "exercise": "Đổi procedure để trả thêm số đơn Paid. Giữ một dòng kết quả và đối chiếu doanh thu với truy vấn SELECT trực tiếp.",
+    "businessCase": {
+      "title": "Đóng gói một báo cáo dùng lại nhiều lần",
+      "context": "Bộ phận tài chính cần lấy cùng một định nghĩa tổng doanh thu Paid. Mỗi người tự chép SELECT dễ làm lệch điều kiện trạng thái.",
+      "approach": "Đóng gói phép tính trong GetPaidTotal và gọi bằng `EXEC`. Ví dụ hiện tính trên toàn bộ dữ liệu, chưa có tham số kỳ báo cáo.",
+      "outcome": "Một routine dùng lại cho cùng định nghĩa; kết quả được đối chiếu với SELECT trực tiếp."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-03",
+    "language": "sql",
+    "title": "4.3. Stored Procedure với tham số",
+    "category": "Procedure & Function",
+    "intro": "Tham số giúp một procedure dùng lại cho nhiều kỳ báo cáo.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Tham số giúp một procedure dùng lại cho nhiều kỳ báo cáo. Truyền ngày bắt đầu và kết thúc, lọc theo khoảng nửa mở để không mất bản ghi có giờ.\n\nTham số được khai báo sau tên procedure, ví dụ `@StartDate date, @EndDate date`. Khi gọi, truyền bằng tên để dễ đọc và ít phụ thuộc thứ tự. Mốc bắt đầu bao gồm, mốc kết thúc không bao gồm tạo khoảng `[StartDate, EndDate)`, nên hai kỳ liền nhau không đếm trùng bản ghi ở ranh giới.\n\nMột routine dùng chung nên kiểm tra đầu vào: ngày kết thúc phải lớn hơn ngày bắt đầu, NULL có được phép hay không, và phạm vi tối đa là bao nhiêu. Giá trị mặc định phù hợp cho lựa chọn thông thường nhưng không thay thế được quy tắc kiểm tra. Tham số là giá trị lọc; không thể truyền tên cột qua tham số DATE hay chuỗi rồi mong SQL tự coi đó là định danh."
+      }
+    ],
+    "example": "CREATE OR ALTER PROCEDURE dbo.GetOrdersByDate\n    @StartDate DATE,\n    @EndDate DATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    SELECT\n        OrderID,\n        OrderDate,\n        Revenue\n    FROM Orders\n    WHERE OrderDate >= @StartDate\n      AND OrderDate < @EndDate;\nEND;\nGO\n\nEXEC dbo.GetOrdersByDate\n    @StartDate = '2026-01-01',\n    @EndDate = '2026-03-01';",
+    "notes": [
+      "Giá trị tham số khác tên cột. Giữ cùng định nghĩa đầu kỳ, cuối kỳ giữa các lần so sánh."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-03",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ tạo GetOrdersByDate rồi gọi cho khoảng từ 01/01/2026 đến trước 01/03/2026. Các đơn tháng 1 và tháng 2 nằm trong kỳ; ngày 01/03 không nằm trong kỳ. WHERE so sánh trực tiếp với cột OrderDate, không chuyển cột thành chuỗi.",
+      "Thân procedure hiện lọc theo ngày, không tự giới hạn Paid. Nếu báo cáo yêu cầu doanh thu thanh toán, bạn cần bổ sung điều kiện trạng thái hoặc một tham số trạng thái có quy tắc rõ ràng. Thử thay khoảng ngày nhưng giữ cùng tập cột để thấy tính tái sử dụng của routine."
+    ],
+    "exercise": "Thêm kiểm tra @EndDate <= @StartDate và báo lỗi bằng THROW. Chạy một khoảng hợp lệ và một khoảng không hợp lệ.",
+    "businessCase": {
+      "title": "Chạy cùng báo cáo cho nhiều kỳ đối soát",
+      "context": "Nhân viên cần lấy danh sách đơn tháng trước, tuần trước hoặc một khoảng tùy chọn mà không tạo một procedure riêng cho từng kỳ.",
+      "approach": "Truyền `@StartDate` và `@EndDate`, lọc từ đầu kỳ đến trước cuối kỳ. Kiểm tra đầu vào và đọc rõ code có lọc trạng thái hay không.",
+      "outcome": "Cùng cấu trúc đầu ra cho các khoảng ngày khác nhau, không đếm trùng ranh giới hai kỳ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-04",
+    "language": "sql",
+    "title": "4.4. User Defined Function",
+    "category": "Procedure & Function",
+    "intro": "Hàm người dùng trả một giá trị hoặc một bảng để dùng trong truy vấn.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Hàm người dùng trả một giá trị hoặc một bảng để dùng trong truy vấn. Ví dụ inline table-valued function trả các đơn Paid từ ngày bắt đầu.\n\nCó hai nhóm UDF thường gặp: scalar function trả một giá trị và table-valued function trả một bảng. Inline TVF có dạng `RETURNS TABLE AS RETURN (SELECT ...)`, cho phép dùng như nguồn dữ liệu trong FROM hoặc APPLY. Cách chọn loại hàm nên dựa vào kiểu đầu ra cần dùng trong truy vấn.\n\nUDF có các giới hạn về tác dụng phụ và câu lệnh được dùng; không thể coi nó như procedure để tùy ý sửa bảng nguồn hay chạy dynamic SQL. Với scalar UDF, chi phí gọi trên nhiều dòng và khả năng được inline phụ thuộc hàm, phiên bản và mức tương thích; không kết luận mọi UDF đều chậm hoặc đều được tối ưu."
+      }
+    ],
+    "example": "CREATE OR ALTER FUNCTION dbo.OrdersSince(@StartDate DATE)\nRETURNS TABLE\nAS\nRETURN (\n    SELECT\n        OrderID,\n        OrderDate,\n        Revenue\n    FROM Orders\n    WHERE OrderDate >= @StartDate\n);\nGO\n\nSELECT\n    OrderID,\n    OrderDate,\n    Revenue\nFROM dbo.OrdersSince('2026-02-01');",
+    "notes": [
+      "UDF có giới hạn tác dụng phụ; không dùng như procedure để sửa dữ liệu nguồn. Hiệu năng scalar UDF phụ thuộc phiên bản và cách viết."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-04",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "OrdersSince nhận một mốc ngày và trả các đơn từ ngày đó trở đi. SELECT ngoài gọi `dbo.OrdersSince(...)` như một bảng, rồi có thể tiếp tục JOIN, lọc hoặc tổng hợp. Khác procedure, inline TVF có thể tham gia trực tiếp vào biểu thức truy vấn.",
+      "Hàm hiện không có ngày kết thúc và không lọc Paid; tên và tham số phải được đọc cùng code để hiểu phạm vi. Trong sandbox, GO tách khai báo hàm khỏi SELECT gọi hàm. Kết quả của lần gọi không được lưu tự động cho những lần sau như một bảng vật chất hóa."
+    ],
+    "exercise": "Thêm tham số @EndDate cho hàm và chỉ trả đơn Paid trong khoảng. Dùng hàm trong một SELECT tổng hợp doanh thu theo CustomerID.",
+    "businessCase": {
+      "title": "Tái sử dụng một tập đơn trong truy vấn khác",
+      "context": "Nhiều báo cáo cần tập đơn kể từ một ngày bắt đầu rồi tiếp tục JOIN hoặc tổng hợp. Procedure khó dùng trực tiếp như một nguồn trong FROM.",
+      "approach": "Tạo inline table-valued function OrdersSince để trả bảng theo tham số ngày. SELECT ngoài có thể dùng tập đó như một nguồn dữ liệu.",
+      "outcome": "Một tập OrderID, OrderDate, Revenue có thể tham gia truy vấn tiếp theo."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-05",
+    "language": "sql",
+    "title": "4.5. IF ELSE và WHILE",
+    "category": "Procedure & Function",
+    "intro": "IF ELSE chọn nhóm câu lệnh để chạy; WHILE lặp khi điều kiện còn đúng.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "IF ELSE chọn nhóm câu lệnh để chạy; WHILE lặp khi điều kiện còn đúng. Ví dụ sinh dãy số trong bảng biến để quan sát biến tăng sau mỗi lượt.\n\nIF kiểm tra một biểu thức điều kiện để chọn nhóm câu lệnh. Dùng BEGIN...END khi một nhánh gồm nhiều câu lệnh. WHILE đánh giá điều kiện trước mỗi vòng; nếu điều kiện không đúng ngay từ đầu, thân vòng lặp không chạy lần nào. BREAK kết thúc vòng; CONTINUE chuyển sang lần kiểm tra điều kiện tiếp theo.\n\nPhân biệt IF với CASE: IF điều khiển luồng nhiều câu lệnh, CASE tạo một giá trị trong biểu thức. Trước khi dùng WHILE để sửa từng dòng, cân nhắc một UPDATE theo tập hoặc hàm cửa sổ. Vòng lặp vẫn hữu ích trong một số thao tác điều phối, nhưng dễ sinh nhiều lượt đọc/ghi và giữ khóa lâu."
+      }
+    ],
+    "example": "DECLARE @i INT = 1;\nDECLARE @Numbers TABLE(n INT);\n\nWHILE @i <= 5\nBEGIN\n    INSERT INTO @Numbers\n    VALUES (@i);\n\n    SET @i = @i + 1;\nEND;\n\nSELECT n\nFROM @Numbers\nORDER BY n;",
+    "notes": [
+      "Luôn cập nhật biến hoặc có BREAK để vòng lặp dừng. Ưu tiên xử lý theo tập khi có thể."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-05",
+    "sqlServerTables": [],
+    "walkthrough": [
+      "Ví dụ khai báo biến đếm và bảng biến, chèn số hiện tại vào bảng rồi tăng biến. Bảng kết quả giúp quan sát dãy được tạo. Nếu bỏ bước tăng, điều kiện còn đúng mãi và sandbox có thể phải hủy lượt chạy do quá thời gian.",
+      "Vị trí cập nhật biến rất quan trọng khi thêm CONTINUE: nếu chuyển vòng trước khi tăng biến, chương trình có thể lặp vô hạn ở một giá trị. Khi có transaction, còn cần đảm bảo nhánh BREAK hoặc lỗi không bỏ lại transaction đang mở."
+    ],
+    "exercise": "Chỉ chèn các số chẵn trong đoạn 1 đến 10. Viết thêm một cách xử lý theo tập để so sánh độ rõ ràng với WHILE.",
+    "businessCase": {
+      "title": "Điều khiển tác vụ chạy theo từng đợt",
+      "context": "Một quy trình cần xử lý lần lượt các đợt và ghi nhận lượt đã chạy; số lượt phụ thuộc điều kiện dừng, không chỉ một SELECT trả bảng.",
+      "approach": "Dùng WHILE cùng biến đếm và bước cập nhật rõ ràng. Code sinh dãy 1–5 để quan sát cơ chế; khi áp dụng, thay thao tác ghi số bằng công việc của mỗi đợt.",
+      "outcome": "Hiểu luồng lặp, điều kiện dừng và vị trí tăng biến; cân nhắc giải pháp theo tập trước khi lặp từng dòng."
+    }
+  },
+  {
+    "id": "sql-da-advanced-04-06",
+    "language": "sql",
+    "title": "4.6. Dynamic SQL và sp_executesql",
+    "category": "Procedure & Function",
+    "intro": "Dynamic SQL tạo câu lệnh lúc chạy.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Dynamic SQL tạo câu lệnh lúc chạy. sp_executesql nhận khai báo tham số và giá trị riêng để lọc theo ngưỡng mà không nối trực tiếp dữ liệu vào chuỗi SQL.\n\nChuỗi SQL và các giá trị đầu vào nên được truyền riêng: `EXEC sys.sp_executesql @sql, N'@Min decimal(18,2)', @Min=@Value`. Tên tham số trong chuỗi phải khớp khai báo. Dùng nvarchar cho văn bản SQL và tiền tố N cho chuỗi Unicode. Biến bên ngoài không tự xuất hiện trong batch SQL động nếu không được truyền vào.\n\nTham số hóa giá trị giảm nguy cơ chèn lệnh và cho phép engine có cơ hội tái sử dụng plan khi cấu trúc câu lệnh giữ nguyên. Tên bảng, tên cột và hướng ASC/DESC là thành phần cú pháp, không thể thay bằng tham số giá trị. Chúng cần danh sách cho phép; QUOTENAME chỉ giúp bao định danh đúng cú pháp, không thay cho kiểm soát quyền."
+      }
+    ],
+    "example": "DECLARE @sql NVARCHAR(MAX) = N'\n    SELECT\n        OrderID,\n        Revenue\n    FROM Orders\n    WHERE Revenue > @Min;\n';\n\nEXEC sp_executesql\n    @sql,\n    N'@Min DECIMAL(18,2)',\n    @Min = 1000000;",
+    "notes": [
+      "Tham số hóa giá trị; tên bảng/cột cần danh sách cho phép và QUOTENAME. Không nhận nguyên SQL không tin cậy trong ứng dụng thực tế."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-04-06",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ giữ nguyên câu SELECT và đưa ngưỡng doanh thu vào tham số. Khi đổi ngưỡng, text truy vấn không cần chứa trực tiếp chữ số mới. Kết quả vì thế phải tương đương SELECT viết tĩnh với cùng điều kiện và cùng kiểu tham số.",
+      "Không tạo chuỗi bằng cách nối trực tiếp giá trị người dùng, kể cả khi đang lọc một cột quen thuộc. Cũng không mặc định mọi tham số đều có cùng plan tối ưu: dữ liệu lệch và parameter sensitivity có thể khiến cần điều tra thêm. Quyết định tối ưu phải dựa trên quan sát, không chỉ vì đã dùng sp_executesql."
+    ],
+    "exercise": "Thêm tham số ngày bắt đầu vào SQL động. Giữ nguyên text câu lệnh khi đổi giá trị ngưỡng và ngày.",
+    "businessCase": {
+      "title": "Báo cáo linh hoạt nhưng không ghép thẳng đầu vào",
+      "context": "Một màn hình cho người dùng chọn ngưỡng doanh thu. Câu SQL cần nhận giá trị mới mà không nối trực tiếp nội dung họ nhập vào chuỗi lệnh.",
+      "approach": "Giữ cấu trúc SQL trong @sql, truyền @Min riêng qua `sp_executesql`. Tham số hóa giá trị; tên cột hoặc bảng cần cách kiểm soát riêng.",
+      "outcome": "Text truy vấn giữ cấu trúc rõ, còn giá trị lọc được truyền theo kiểu decimal."
+    }
+  },
+  {
+    "id": "sql-da-advanced-05-01",
+    "language": "sql",
+    "title": "5.1. Temporary Table",
+    "category": "Temp Table & Transaction",
+    "intro": "Bảng tạm #PaidOrders lưu tập đơn đã lọc để dùng ở nhiều bước.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Bảng tạm #Paid lưu tập đơn đã lọc để dùng ở nhiều bước. Ví dụ tạo bảng, đọc kết quả và kết thúc trong một lượt chạy.\n\nBảng tạm cục bộ có tên bắt đầu bằng # và được quản lý trong tempdb. Có thể tạo bằng CREATE TABLE rồi INSERT, hoặc SELECT ... INTO để lấy cấu trúc từ kết quả truy vấn. Bảng tạm hữu ích khi cần tái sử dụng một tập trung gian, thêm index hoặc kiểm tra các bước xử lý.\n\nKhác CTE, bảng tạm là một đối tượng được tạo và chứa dữ liệu trong phiên. Nó có thể được dùng qua nhiều batch trong cùng kết nối, nhưng phạm vi còn phụ thuộc nơi tạo, chẳng hạn procedure. Chi phí tạo/ghi vào tempdb có thật; không nên tách mọi truy vấn thành bảng tạm nếu chỉ làm tăng công việc."
+      }
+    ],
+    "example": "SELECT\n    OrderID,\n    Revenue\nINTO #Paid\nFROM Orders\nWHERE Status = 'Paid';\n\nSELECT\n    OrderID,\n    Revenue\nFROM #Paid;",
+    "notes": [
+      "Bảng tạm gắn với phiên kết nối. Lượt chạy tiếp theo ở đây dùng sandbox mới, không giữ bảng từ lượt trước."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-05-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ chọn đơn Paid vào #Paid rồi đọc từ bảng tạm. Sau bước tạo, dữ liệu trong bảng tạm là bản chụp kết quả tại thời điểm SELECT INTO; nó không tự cập nhật khi bảng nguồn thay đổi. UPDATE bảng tạm cũng không tự sửa Orders.",
+      "Ở đây mỗi lượt chạy dùng sandbox và kết nối mới, nên không thể tạo #Paid ở lượt trước rồi chỉ SELECT nó ở lượt sau. Giữ toàn bộ chuỗi thao tác trong cùng code. Khi tối ưu quy trình thật, đo cả thời gian tạo và ghi bảng tạm, không chỉ đo SELECT cuối."
+    ],
+    "exercise": "Thêm bước GROUP BY CustomerID từ #Paid. Sau đó tạo index trên CustomerID và xem kế hoạch có thay đổi trên dữ liệu mẫu hay không.",
+    "businessCase": {
+      "title": "Dùng lại tập đơn Paid cho nhiều bước báo cáo",
+      "context": "Một báo cáo cần lọc đơn Paid rồi tính nhiều bảng tổng hợp từ cùng tập đơn. Lặp lại bộ lọc ở mọi bước khó kiểm tra và có thể làm thừa công việc.",
+      "approach": "Lưu tập trung gian vào #Paid trong cùng phiên, rồi đọc lại cho các bước sau. Đo cả chi phí tạo và ghi bảng tạm trước khi kết luận nhanh hơn.",
+      "outcome": "Tập đơn Paid có thể kiểm tra riêng và tái sử dụng trong cùng lượt chạy."
+    }
+  },
+  {
+    "id": "sql-da-advanced-05-02",
+    "language": "sql",
+    "title": "5.2. Table Variable",
+    "category": "Temp Table & Transaction",
+    "intro": "DECLARE @Chosen TABLE tạo bảng biến để lưu tập ID nhỏ.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "DECLARE @Chosen TABLE tạo bảng biến để lưu tập ID nhỏ. Ví dụ lấy ID khách thuộc vùng North vào bảng biến rồi đọc lại.\n\nBảng biến được khai báo bằng `DECLARE @Tên TABLE (...)`; có thể dùng trong SELECT, JOIN và các thao tác dữ liệu trong phạm vi cho phép. Nó là biến có kiểu bảng, không phải một CTE có tên @. Phạm vi của bảng biến không đi xuyên qua GO như bảng tạm cùng kết nối.\n\nKhông mặc định bảng biến chỉ nằm trong RAM. Các cấu trúc này vẫn liên quan tới tempdb và có đặc tính tối ưu riêng. Ước tính số dòng, thống kê và deferred compilation phụ thuộc phiên bản/mức tương thích; lượng dữ liệu và cách dùng quyết định nên chọn bảng biến hay bảng tạm."
+      }
+    ],
+    "example": "DECLARE @Ids TABLE(CustomerID INT);\n\nINSERT INTO @Ids\nSELECT CustomerID\nFROM Customers\nWHERE Region = 'North';\n\nSELECT CustomerID\nFROM @Ids;",
+    "notes": [
+      "Bảng biến có phạm vi batch; GO kết thúc phạm vi biến. Đừng mặc định bảng biến nhanh hơn bảng tạm."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-05-02",
+    "sqlServerTables": [
+      "Customers"
+    ],
+    "walkthrough": [
+      "Ví dụ khai báo @Ids, dùng INSERT SELECT để lấy CustomerID từ Customers có Region bằng North, rồi SELECT từ chính @Ids. Bảng biến giữ tập ID trung gian trong batch; bạn có thể dùng tập đó để JOIN với dữ liệu khác trong bước tiếp theo.",
+      "Nếu danh sách ID có trùng, JOIN có thể lặp dòng khách. Có thể khai báo PRIMARY KEY trong bảng biến để ràng buộc duy nhất nếu nghiệp vụ yêu cầu. Hãy cân nhắc cả trường hợp danh sách rỗng và ID không tồn tại: INNER JOIN sẽ không tạo dòng cho chúng."
+    ],
+    "exercise": "Thêm một ID trùng vào danh sách và quan sát kết quả. Sau đó dùng PRIMARY KEY hoặc tập DISTINCT để loại nguyên nhân nhân dòng.",
+    "businessCase": {
+      "title": "Chuẩn bị danh sách khách cho chiến dịch theo vùng",
+      "context": "Nhóm marketing chọn khách vùng North làm tập đầu vào cho một bước xử lý. Danh sách ID cần có cấu trúc, không phải chuỗi ghép bằng dấu phẩy.",
+      "approach": "Khai báo @Ids, dùng INSERT SELECT lấy CustomerID có Region North và đọc lại bảng biến. Có thể JOIN tập ID này với bảng khác trong cùng batch.",
+      "outcome": "Một bảng CustomerID đúng phạm vi vùng, với quy tắc xử lý ID trùng cần được xác định."
+    }
+  },
+  {
+    "id": "sql-da-advanced-05-03",
+    "language": "sql",
+    "title": "5.3. Transaction: BEGIN, COMMIT, ROLLBACK",
+    "category": "Temp Table & Transaction",
+    "intro": "Transaction nhóm các thay đổi thành một đơn vị.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Transaction nhóm các thay đổi thành một đơn vị. Ví dụ trừ tiền trong một tài khoản và cộng sang tài khoản khác, chỉ COMMIT sau khi cả hai bước thành công.\n\nBEGIN TRANSACTION mở một giao dịch; COMMIT xác nhận thay đổi; ROLLBACK hủy những thay đổi chưa commit trong giao dịch. Bài toán chuyển tiền cần hai cập nhật cùng thành công hoặc cùng bị hủy, tránh trừ ở nguồn nhưng chưa cộng vào đích.\n\nTính nguyên tử không tự đảm bảo mọi quy tắc nghiệp vụ. Cần kiểm tra tài khoản tồn tại, số tiền dương, đủ số dư và số dòng thực sự được cập nhật. Isolation và cách khóa quyết định các phiên đồng thời nhìn thấy và tranh chấp dữ liệu ra sao. Giữ transaction ngắn; không để người dùng chờ thao tác nhập liệu khi đang giữ khóa."
+      }
+    ],
+    "example": "BEGIN TRANSACTION;\n\nUPDATE Accounts\nSET Balance = Balance - 100\nWHERE AccountID = 1;\n\nUPDATE Accounts\nSET Balance = Balance + 100\nWHERE AccountID = 2;\n\nCOMMIT TRANSACTION;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "notes": [
+      "Phải đóng transaction trên mọi đường chạy. ROLLBACK hủy thay đổi trong transaction chưa commit."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-05-03",
+    "sqlServerTables": [
+      "Accounts"
+    ],
+    "walkthrough": [
+      "Ví dụ cập nhật hai tài khoản trong cùng transaction rồi COMMIT và SELECT số dư. Tổng số dư trước/sau phải giữ nguyên nếu chỉ chuyển tiền nội bộ. Đó là phép đối chiếu giúp phát hiện cập nhật thiếu hoặc tính sai số tiền.",
+      "COMMIT hoàn tất không có nghĩa là có thể ROLLBACK giao dịch đó ở một câu lệnh sau để quay về ban đầu. Trong sandbox, dữ liệu được tạo lại ở lượt mới, nhưng production không có cơ chế tự reset như vậy. Nếu có lỗi giữa hai UPDATE, cần xử lý để giao dịch không bị bỏ mở."
+    ],
+    "exercise": "Thêm kiểm tra tài khoản đích tồn tại trước khi commit. Cố tình dùng ID không tồn tại và xác nhận không mất tiền từ tài khoản nguồn.",
+    "businessCase": {
+      "title": "Chuyển tiền mà không mất một nửa giao dịch",
+      "context": "Chuyển 100 từ tài khoản 1 sang tài khoản 2 cần trừ ở nguồn và cộng ở đích. Nếu chỉ một cập nhật thành công, tổng số dư sẽ sai.",
+      "approach": "Đặt hai UPDATE trong cùng transaction, chỉ COMMIT khi đủ điều kiện. Đối chiếu số dòng cập nhật và tổng số dư trước/sau.",
+      "outcome": "Số dư 1.000 và 500 thành 900 và 600; tổng tiền vẫn là 1.500."
+    }
+  },
+  {
+    "id": "sql-da-advanced-05-04",
+    "language": "sql",
+    "title": "5.4. TRY CATCH và xử lý lỗi",
+    "category": "Temp Table & Transaction",
+    "intro": "TRY CATCH chuyển luồng sang phần xử lý khi gặp lỗi có thể bắt được.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "TRY CATCH chuyển luồng sang phần xử lý khi gặp lỗi có thể bắt được. Nếu transaction còn mở, rollback trước khi trả thông báo lỗi.\n\nĐặt các câu lệnh có thể lỗi trong BEGIN TRY...END TRY và xử lý trong BEGIN CATCH...END CATCH. Các hàm ERROR_NUMBER(), ERROR_MESSAGE() và ERROR_LINE() giúp giữ thông tin chẩn đoán. THROW có thể báo lại lỗi cho bên gọi sau khi đã xử lý tài nguyên và transaction.\n\n`XACT_STATE()` trả 0 nếu không có transaction, 1 nếu transaction còn có thể commit và -1 nếu không thể commit. Với giao dịch nhiều bước cần hủy toàn bộ khi lỗi, nhánh CATCH thường kiểm tra XACT_STATE() <> 0 rồi ROLLBACK. TRY CATCH không bao phủ mọi lỗi biên dịch ở cùng cấp, mất kết nối hay việc người dùng hủy yêu cầu."
+      }
+    ],
+    "example": "BEGIN TRY\n    BEGIN TRANSACTION;\n\n    UPDATE Accounts\n    SET Balance = Balance - 100\n    WHERE AccountID = 1;\n\n    THROW 50001, 'Demo business error', 1;\n\n    COMMIT TRANSACTION;\nEND TRY\nBEGIN CATCH\n    IF XACT_STATE() <> 0\n        ROLLBACK TRANSACTION;\nEND CATCH;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "notes": [
+      "XACT_STATE() cho biết transaction không còn, có thể commit, hay chỉ có thể rollback. Không phải mọi lỗi đều được CATCH bắt."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-05-04",
+    "sqlServerTables": [
+      "Accounts"
+    ],
+    "walkthrough": [
+      "Ví dụ tạo một lỗi nghiệp vụ trong quy trình có transaction rồi chuyển tới CATCH để rollback. Đọc số dư sau xử lý để xác nhận các thay đổi trước lỗi chưa được giữ lại. Một thông báo lỗi đẹp mà số dư đã bị sửa vẫn là xử lý sai.",
+      "Mẫu code này chỉ giúp quan sát số dư sau rollback, chưa trả chi tiết lỗi cho bên gọi. Trong ứng dụng, không nên nuốt lỗi rồi trả kết quả trông như thành công: cần THROW lại hoặc trả trạng thái thất bại có quy ước rõ. Chính sách retry cũng phải phân biệt lỗi tạm thời với đầu vào không hợp lệ và tránh thực hiện giao dịch hai lần."
+    ],
+    "exercise": "Trả thêm ERROR_NUMBER(), ERROR_MESSAGE() và XACT_STATE() trong nhánh CATCH sau rollback. Giải thích trạng thái mong đợi của transaction lúc đó.",
+    "businessCase": {
+      "title": "Khôi phục dữ liệu khi lỗi xảy ra giữa quy trình",
+      "context": "Quy trình đã trừ tiền ở bước đầu nhưng phát hiện lỗi nghiệp vụ trước khi hoàn tất. Hệ thống phải hủy thay đổi thay vì trả kết quả giống thành công.",
+      "approach": "Đưa thao tác vào TRY, chuyển sang CATCH khi lỗi và ROLLBACK nếu còn transaction. Ví dụ dùng THROW để tạo đúng thời điểm lỗi cần quan sát.",
+      "outcome": "Số dư sau lỗi trở về ban đầu; thông tin thất bại cần được xử lý rõ khi áp dụng trong ứng dụng."
+    }
+  },
+  {
+    "id": "sql-da-advanced-05-05",
+    "language": "sql",
+    "title": "5.5. Transaction và tính toàn vẹn dữ liệu",
+    "category": "Temp Table & Transaction",
+    "intro": "Kiểm tra điều kiện nghiệp vụ trước khi commit và dùng ràng buộc ở database để bảo vệ dữ liệu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Kiểm tra điều kiện nghiệp vụ trước khi commit và dùng ràng buộc ở database để bảo vệ dữ liệu. Ví dụ cho thấy ROLLBACK đưa số dư về trạng thái ban đầu.\n\nTính toàn vẹn gồm ràng buộc ở từng dòng và giữa nhiều dòng hoặc nhiều bảng. NOT NULL, CHECK, UNIQUE và FOREIGN KEY bảo vệ các quy tắc phù hợp tại database. Transaction kết hợp các thay đổi thành một đơn vị, nhưng không thay thế các ràng buộc đó.\n\nMột mẫu kiểm tra số dư bằng SELECT rồi UPDATE có thể gặp race condition: hai phiên cùng đọc số dư cũ rồi đều quyết định được rút. Có thể cần UPDATE có điều kiện và kiểm tra số dòng tác động, hoặc cách khóa/isolation thích hợp. Lựa chọn phải dựa trên các thao tác đồng thời thực tế và nguy cơ deadlock."
+      }
+    ],
+    "example": "BEGIN TRANSACTION;\n\nUPDATE Accounts\nSET Balance = Balance - 100\nWHERE AccountID = 1;\n\nROLLBACK TRANSACTION;\n\nSELECT\n    AccountID,\n    Balance\nFROM Accounts;",
+    "notes": [
+      "Kiểm tra rồi cập nhật có thể gặp tranh chấp đồng thời. Thiết kế isolation, khóa và ràng buộc theo tình huống thực tế."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-05-05",
+    "sqlServerTables": [
+      "Accounts"
+    ],
+    "walkthrough": [
+      "Code hiện tại cố ý cập nhật trong transaction rồi ROLLBACK để quan sát số dư quay về trạng thái trước giao dịch. Đây là minh họa tính hoàn tác, không phải một quy trình chuyển tiền hoàn chỉnh có đủ kiểm tra đồng thời.",
+      "Đừng dùng chỉ một lần chạy thành công để kết luận dữ liệu an toàn. Kiểm tra các đường lỗi: thiếu tài khoản, thiếu số dư, lỗi sau cập nhật thứ nhất, cập nhật tác động 0 dòng và hai yêu cầu đồng thời. Trong quy trình thật, cần thêm cơ chế nhận diện yêu cầu trùng nếu cùng giao dịch có thể được gửi lại."
+    ],
+    "exercise": "Viết điều kiện UPDATE chỉ trừ tiền khi Balance đủ số tiền yêu cầu, kiểm tra @@ROWCOUNT và rollback nếu không đúng một tài khoản được cập nhật.",
+    "businessCase": {
+      "title": "Bảo vệ số dư khi có yêu cầu đồng thời",
+      "context": "Hai yêu cầu cùng đọc một số dư cũ có thể đều nghĩ tài khoản còn đủ tiền. Chỉ thêm BEGIN TRANSACTION chưa tự giải quyết mọi tranh chấp.",
+      "approach": "Dùng mẫu rollback để hiểu khả năng hoàn tác, rồi thiết kế UPDATE có điều kiện, kiểm tra @@ROWCOUNT và quy tắc khóa/isolation phù hợp. Bài tự kiểm tra đi tiếp vào bước bảo vệ này.",
+      "outcome": "Xác định được điều kiện toàn vẹn cần kiểm trước commit; không coi chạy một lượt đúng là đã an toàn đồng thời."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-01",
+    "language": "sql",
+    "title": "6.1. Hiểu cách SQL thực thi truy vấn",
+    "category": "Tối ưu truy vấn",
+    "intro": "SQL mô tả kết quả cần lấy; optimizer chọn cách truy cập và kết hợp dữ liệu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "SQL mô tả kết quả cần lấy; optimizer chọn cách truy cập và kết hợp dữ liệu. Đọc plan để xem các toán tử engine thực sự sử dụng.\n\nỞ góc nhìn logic, FROM và JOIN tạo tập dữ liệu, WHERE lọc dòng, GROUP BY/HAVING tổng hợp và lọc nhóm, rồi SELECT tạo các biểu thức đầu ra trước ORDER BY cuối. Thứ tự này giải thích vì sao nhiều alias trong SELECT chưa dùng được ở WHERE. Nó không mô tả một chuỗi thao tác vật lý bắt buộc mà engine phải làm y hệt.\n\nOptimizer cân nhắc nhiều cách truy cập, thứ tự JOIN và thuật toán dựa trên schema, thống kê và ước tính chi phí. Một truy vấn ngắn không mặc định nhanh hơn truy vấn dài có CTE. Khi điều tra, cần biết tập kết quả đúng là gì và thao tác nào trong plan tốn nhiều công việc nhất."
+      }
+    ],
+    "example": "CREATE INDEX IX_Orders_Plan ON Orders (OrderDate);\n\nSET\nSTATISTICS XML ON;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Status = 'Paid';\n\nSET\nSTATISTICS XML OFF;",
+    "notes": [
+      "Thứ tự xử lý logic không phải thứ tự thực thi vật lý. Dataset nhỏ chưa đại diện cho tải production."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-01",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ bật STATISTICS XML, chạy một truy vấn và trả plan cùng dữ liệu. Plan là bằng chứng về cách engine xử lý câu lệnh trong lần chạy đó, không phải một sơ đồ do giao diện đoán từ cú pháp. Có thể tải file .sqlplan để xem chi tiết trong công cụ phù hợp.",
+      "Quan sát đối tượng được đọc, bộ lọc và số dòng ở các toán tử. Đừng sửa truy vấn chỉ vì thấy Scan: với bảng rất nhỏ, quét bảng có thể hợp lý. Để đo tác động tối ưu thật, cần dữ liệu có quy mô/phân bố tương tự công việc, cùng tham số và phép đối chiếu kết quả."
+    ],
+    "exercise": "Dự đoán tập dòng đi qua WHERE rồi đối chiếu plan. Ghi một giả thuyết tối ưu có thể kiểm chứng, thay vì chỉ nói truy vấn cần chạy nhanh hơn.",
+    "businessCase": {
+      "title": "Điều tra báo cáo chậm thay vì đoán từ độ dài SQL",
+      "context": "Cùng một báo cáo có thể dùng nhiều cách JOIN và lọc. Nhìn câu lệnh dài hay ngắn không cho biết engine đang làm bao nhiêu công việc.",
+      "approach": "Lấy actual execution plan để biết toán tử truy cập và xử lý dữ liệu. Đọc số dòng cùng điều kiện lọc trước khi đề xuất rewrite hay index.",
+      "outcome": "Một giả thuyết tối ưu dựa trên plan thực; không mặc định mọi Scan đều là lỗi."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-02",
+    "language": "sql",
+    "title": "6.2. Clustered và Nonclustered Index",
+    "category": "Tối ưu truy vấn",
+    "intro": "Clustered index tổ chức dữ liệu hàng theo khóa; nonclustered index là cấu trúc truy cập riêng có khóa định vị đến hàng.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Clustered index tổ chức dữ liệu hàng theo khóa; nonclustered index là cấu trúc truy cập riêng có khóa định vị đến hàng. Ví dụ thêm index cho bộ lọc ngày.\n\nVới rowstore, clustered index tổ chức dữ liệu ở mức lá theo khóa; nonclustered index lưu một cấu trúc riêng cùng thông tin định vị hàng. Một bảng chỉ có một clustered index nhưng có thể có nhiều nonclustered index. Dù có index, SELECT vẫn không được đảm bảo thứ tự nếu thiếu ORDER BY.\n\nVới nonclustered index, thứ tự các cột khóa ảnh hưởng khả năng tìm theo bộ lọc và thứ tự. INCLUDE đưa thêm cột vào mức lá để có cơ hội bao phủ truy vấn mà không mở rộng toàn bộ khóa. Mỗi index cần dung lượng và chi phí bảo trì khi INSERT, UPDATE, DELETE, nên thêm index luôn có đánh đổi."
+      }
+    ],
+    "example": "CREATE CLUSTERED INDEX CX_Orders_OrderID ON Orders (OrderID);\n\nCREATE NONCLUSTERED\nINDEX IX_Orders_Date ON Orders (OrderDate) INCLUDE (CustomerID, Revenue);\n\nSELECT\n    OrderID,\n    CustomerID,\n    Revenue\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < '2026-03-01'\nORDER BY OrderID;",
+    "notes": [
+      "Một bảng chỉ có một clustered index. Index tăng chi phí ghi và không đảm bảo kết quả SELECT có thứ tự."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-02",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ tạo clustered index trên OrderID và nonclustered index trên OrderDate kèm CustomerID, Revenue. Truy vấn lọc khoảng ngày và cần các cột được bao phủ, nên engine có thêm lựa chọn truy cập thay vì đọc toàn bộ dữ liệu.",
+      "Không kết luận index ngày chắc chắn được dùng: tập mẫu nhỏ, tỷ lệ dòng được chọn và ước tính chi phí có thể khiến optimizer chọn cách khác. Trong production còn cần cân nhắc khóa tăng dần, kích thước khóa, phân bố dữ liệu và tần suất ghi. Tạo nhiều index gần giống nhau có thể làm hệ thống chậm ở phía ghi."
+    ],
+    "exercise": "Bỏ Revenue khỏi INCLUDE rồi so sánh plan với phiên bản có INCLUDE. Giải thích tại sao dữ liệu nhỏ có thể chưa cho thấy khác biệt rõ ràng.",
+    "businessCase": {
+      "title": "Hỗ trợ màn hình tìm đơn theo khoảng ngày",
+      "context": "Nhân viên thường tìm đơn theo OrderDate và xem mã đơn, mã khách, doanh thu. Khi dữ liệu lớn, cần cân nhắc cấu trúc truy cập cho mẫu truy vấn này.",
+      "approach": "Xem vai trò clustered key và nonclustered index theo ngày có INCLUDE. Cân bằng lợi ích đọc với dung lượng và chi phí cập nhật index.",
+      "outcome": "Biết vì sao index phù hợp với bộ lọc và cột đầu ra, nhưng vẫn kiểm tra engine có chọn dùng hay không."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-03",
+    "language": "sql",
+    "title": "6.3. Đọc Execution Plan",
+    "category": "Tối ưu truy vấn",
+    "intro": "Đối chiếu Scan/Seek, kiểu JOIN và số dòng ước tính với thực tế.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Đối chiếu Scan/Seek, kiểu JOIN và số dòng ước tính với thực tế. Ví dụ bật STATISTICS XML để lấy plan do SQL Server tạo.\n\nExecution plan biểu diễn các toán tử vật lý trao đổi dòng dữ liệu. Các tên thường gặp gồm Scan, Seek, Sort, Nested Loops, Hash Match và Stream Aggregate. Khi đọc cây đồ họa, lần theo dòng dữ liệu từ các toán tử nguồn đến đầu ra; đừng chỉ nhìn phần trăm cost cao nhất rồi đoán nguyên nhân.\n\nSo sánh số dòng ước tính và số dòng thực tế ở từng bước. Chênh lệch lớn có thể dẫn tới lựa chọn JOIN hoặc cấp bộ nhớ không phù hợp. Tìm thêm cảnh báo như spill, chuyển kiểu ảnh hưởng truy cập hoặc thông tin thiếu index, nhưng coi chúng là tín hiệu điều tra chứ không phải lệnh phải làm ngay."
+      }
+    ],
+    "example": "CREATE INDEX IX_Orders_Plan ON Orders (OrderDate);\n\nSET\nSTATISTICS XML ON;\n\nSELECT\n    OrderID,\n    Revenue\nFROM Orders\nWHERE Status = 'Paid';\n\nSET\nSTATISTICS XML OFF;",
+    "notes": [
+      "Scan có thể hợp lý với bảng nhỏ hoặc khi đọc phần lớn dữ liệu. Phần trăm cost trong plan không phải thời gian đo thực tế."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-03",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ bật STATISTICS XML để lấy actual plan của câu SELECT. Bảng hiển thị trên trang rút ra tên toán tử, đối tượng, ước tính và thực tế từ XML; file tải xuống giữ nhiều chi tiết hơn bảng tóm tắt.",
+      "Cost trong plan là giá trị mô hình, không phải số giây đo của toán tử. Một Index Seek vẫn có thể đọc nhiều dòng qua residual predicate hoặc lặp lại hàng nghìn lần. Hãy nhìn cả số dòng, số lần thực hiện, logical reads và phạm vi dữ liệu trước khi quyết định Seek tốt còn Scan xấu."
+    ],
+    "exercise": "Chọn một toán tử trong file plan và ghi: nó đọc từ đâu, trả bao nhiêu dòng, có bộ lọc nào, ước tính khác thực tế ra sao.",
+    "businessCase": {
+      "title": "Đọc plan trước khi thêm index theo cảm giác",
+      "context": "Truy vấn trả ít dòng nhưng vẫn tốn nhiều tài nguyên. Nhóm kỹ thuật cần phân biệt số dòng trả về với số dòng đọc và các thao tác trung gian.",
+      "approach": "Đọc actual plan, so estimated/actual rows và nhận diện Scan, Seek, Sort hoặc JOIN. File plan giúp xem chi tiết hơn bảng tóm tắt.",
+      "outcome": "Nêu được toán tử đáng điều tra cùng bằng chứng, thay vì chỉ dựa vào phần trăm cost."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-04",
+    "language": "sql",
+    "title": "6.4. Tối ưu JOIN, WHERE và GROUP BY",
+    "category": "Tối ưu truy vấn",
+    "intro": "Lọc phạm vi ngày trước khi tổng hợp và ghép đúng cấp dữ liệu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Lọc phạm vi ngày trước khi tổng hợp và ghép đúng cấp dữ liệu. Ví dụ tổng hợp doanh thu theo khách rồi mới nối tên khách, tránh JOIN làm nhân doanh thu.\n\nTối ưu JOIN bắt đầu bằng tính đúng: xác định khóa nối và cấp dữ liệu, tránh nối một-nhiều rồi vô tình cộng lại chỉ số đầu đơn. Nếu mục tiêu là doanh thu mỗi khách, tổng hợp Orders về CustomerID trước khi ghép tên khách có thể làm logic rõ hơn và giảm số dòng trung gian.\n\nVới WHERE, ưu tiên điều kiện so sánh trực tiếp trên cột có thể được hỗ trợ bởi index, chẳng hạn khoảng ngày thay cho YEAR(cột)=n. Với GROUP BY, chỉ nhóm các chiều thực sự cần, tránh thêm các cột làm thay đổi cấp đầu ra. Optimizer có thể tự đẩy bộ lọc hoặc đổi thứ tự JOIN; CTE không ép engine phải lưu từng bước."
+      }
+    ],
+    "example": "WITH paid AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS PaidRevenue\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    c.CustomerName,\n    p.PaidRevenue\nFROM paid p\n    JOIN Customers c ON c.CustomerID = p.CustomerID\nORDER BY c.CustomerID;",
+    "notes": [
+      "Đặt hàm lên cột lọc có thể cản trở truy cập index. Kiểm tra plan thay vì suy đoán từ cách viết."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-04",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "CTE paid trong ví dụ chỉ lấy Paid thuộc quý I, sau đó SUM theo CustomerID. SELECT ngoài JOIN một dòng tổng của khách với Customers để lấy CustomerName. Mỗi dòng kết quả là một khách có doanh thu Paid trong kỳ và có bản ghi master khớp.",
+      "INNER JOIN hiện loại các CustomerID không tồn tại trong Customers. Nếu báo cáo phải giữ doanh thu chưa khớp khách, đổi LEFT JOIN và xác định nhãn Unknown. Đối chiếu tổng trước và sau JOIN là phép kiểm tra bắt buộc trước khi so sánh tốc độ hai cách viết."
+    ],
+    "exercise": "Viết phiên bản JOIN trước rồi GROUP BY sau và đối chiếu kết quả. Thêm một khách không khớp để xem lựa chọn INNER/LEFT JOIN làm thay đổi tổng ra sao.",
+    "businessCase": {
+      "title": "Ghép hồ sơ khách với doanh thu mà không nhân số liệu",
+      "context": "Dashboard cần một dòng mỗi khách với tên và tổng Paid trong quý. Nếu giữ cấp đơn hay ghép thêm chi tiết không đúng khóa, tổng có thể bị lặp.",
+      "approach": "Lọc và tổng hợp Orders về CustomerID trước, rồi JOIN thông tin khách. Đối chiếu doanh thu trước/sau JOIN và quyết định giữ hay loại khách không khớp.",
+      "outcome": "Một dòng mỗi khách với PaidRevenue đúng phạm vi và cấp dữ liệu."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-05",
+    "language": "sql",
+    "title": "6.5. Phát hiện truy vấn chậm",
+    "category": "Tối ưu truy vấn",
+    "intro": "STATISTICS IO và TIME giúp đọc logical reads, CPU và elapsed time của lượt chạy.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "STATISTICS IO và TIME giúp đọc logical reads, CPU và elapsed time của lượt chạy. Xem cùng execution plan để tìm bước đọc nhiều hoặc ước tính sai.\n\nLogical reads đo số lần đọc trang từ bộ đệm, không đồng nghĩa số dòng trả về. CPU time là công xử lý của CPU; elapsed time là thời gian từ đầu đến cuối và có thể bao gồm chờ. Một truy vấn trả một dòng vẫn có thể đọc rất nhiều trang để tạo dòng tổng đó.\n\nBật STATISTICS IO/TIME cho một phép đo có mục tiêu và tắt sau khi xong. Khi so sánh, giữ cùng dữ liệu, tham số và điều kiện thực thi, chạy nhiều lần để giảm ảnh hưởng dao động. Không tự xóa cache hoặc đổi cấu hình production chỉ để tạo phép đo thử nghiệm."
+      }
+    ],
+    "example": "SET\nSTATISTICS IO ON;\n\nSET\nSTATISTICS TIME ON;\n\nSELECT\n    CustomerID,\n    SUM(Revenue) AS PaidRevenue\nFROM Orders\nWHERE Status = 'Paid'\nGROUP BY CustomerID;\n\nSET\nSTATISTICS IO OFF;\n\nSET\nSTATISTICS TIME OFF;",
+    "notes": [
+      "Một lần chạy ngắn trên dữ liệu nhỏ không chứng minh truy vấn tối ưu. So sánh nhiều lần với cùng dữ liệu và điều kiện cache."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-05",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Code lọc Paid và nhóm theo khách. Bảng kết quả cho biết phép tính đúng hay sai; phần Thông tin thực thi chứa các thông báo engine gửi về, trong đó có IO hoặc thời gian khi được cung cấp. Kết hợp các thông tin này với plan thay vì chỉ nhìn thời gian tải trang.",
+      "Trong lab, thời gian tạo sandbox và kết nối không phải thời gian của riêng SELECT, nên đồng hồ bên ngoài toàn bộ API không phù hợp để đánh giá rewrite. Với dữ liệu mẫu nhỏ, các khác biệt mili giây chưa có ý nghĩa. Một giả thuyết tốt là giảm số trang cần đọc cho cùng tập kết quả."
+    ],
+    "exercise": "Thêm bộ lọc khoảng ngày và ghi lại kết quả, logical reads, CPU, elapsed. Nêu giới hạn của phép đo trên bộ dữ liệu mẫu.",
+    "businessCase": {
+      "title": "Chứng minh một thay đổi SQL thật sự có ích",
+      "context": "Có hai phiên bản truy vấn đều trả đúng dữ liệu. Chỉ bấm chạy một lần rồi nhìn đồng hồ tải trang chưa đủ kết luận bản nào tốt hơn.",
+      "approach": "Quan sát logical reads, CPU, elapsed time và plan trong điều kiện đo tương đương. Tách thời gian tạo sandbox/kết nối khỏi thời gian của SELECT.",
+      "outcome": "Một so sánh có số đo và giới hạn rõ; không đưa ra kết luận hiệu năng từ dữ liệu mẫu rất nhỏ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-06-06",
+    "language": "sql",
+    "title": "6.6. Viết lại truy vấn để cải thiện hiệu suất",
+    "category": "Tối ưu truy vấn",
+    "intro": "Thay điều kiện YEAR(OrderDate)=2026 bằng khoảng ngày trực tiếp trên cột.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Thay điều kiện YEAR(OrderDate)=2026 bằng khoảng ngày trực tiếp trên cột. Hai cách cùng mục tiêu, nhưng khoảng ngày thường thuận lợi hơn cho index ngày.\n\nMột rewrite tốt phải giữ nguyên ngữ nghĩa trước khi bàn về tốc độ. Ví dụ YEAR(OrderDate)=2026 có thể viết thành OrderDate >= đầu năm và OrderDate < đầu năm sau. Cách sau không đặt hàm lên cột lọc và có thể thuận lợi cho tìm theo index, nhưng không đảm bảo engine luôn chọn Seek.\n\nCác phép biến đổi khác cũng cần chú ý ngữ nghĩa: đổi JOIN thành EXISTS khi chỉ cần biết có bản ghi khớp có thể tránh nhân dòng; thay NOT IN bằng NOT EXISTS cần hiểu cách NULL được xử lý; gom nhiều tổng có điều kiện có thể giảm lượt đọc. Không áp dụng các mẫu này máy móc cho mọi truy vấn."
+      }
+    ],
+    "example": "CREATE INDEX IX_Orders_DateRange ON Orders (OrderDate);\n\nSELECT\n    OrderID\nFROM Orders\nWHERE OrderDate >= '2026-01-01'\n    AND OrderDate < '2026-02-01';",
+    "notes": [
+      "Trước khi đo tốc độ, xác nhận hai truy vấn trả cùng kết quả, kể cả giá trị NULL và thời điểm biên."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-06-06",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ lọc trực tiếp một khoảng ngày. Đầu kỳ được giữ, đầu kỳ tiếp theo bị loại; nếu dữ liệu có giờ ở ngày cuối, chúng vẫn nằm trong kỳ. Đây là lý do không dùng một mốc cuối ngày đoán theo độ chính xác thời gian.",
+      "Để xác nhận hai cách viết tương đương, so sánh cả hai chiều bằng EXCEPT và kiểm tra thêm số lần lặp của các dòng nếu đầu ra không duy nhất. Hai tập giá trị giống nhau sau loại trùng chưa đủ chứng minh hai bảng có cùng số bản ghi. Sau đó mới đo IO và xem plan với cùng tham số."
+    ],
+    "exercise": "Viết bản lọc bằng hàm trên OrderDate và bản lọc bằng khoảng. Đối chiếu kết quả ở hai mốc biên rồi mới so sánh execution plan.",
+    "businessCase": {
+      "title": "Sửa bộ lọc ngày đang cản trở cách truy cập dữ liệu",
+      "context": "Báo cáo tháng 1/2026 lọc bằng các hàm trên OrderDate. Mục tiêu là giữ đúng kỳ nhưng viết điều kiện thuận lợi hơn cho index theo ngày.",
+      "approach": "Chuyển sang so sánh trực tiếp từ 01/01 đến trước 01/02. Đối chiếu cả mốc biên và tập kết quả trước khi đo IO hay đọc plan.",
+      "outcome": "Cùng tập đơn tháng 1, với điều kiện nửa mở có thể tận dụng lựa chọn truy cập phù hợp hơn."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-01",
+    "language": "sql",
+    "title": "7.1. Customer Segmentation – Phân khúc khách hàng",
+    "category": "SQL Business Analytics",
+    "intro": "Chia khách theo chi tiêu Paid trong quý I/2026.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Chia khách theo chi tiêu Paid trong quý I/2026. Tổng hợp về một dòng mỗi khách rồi dùng CASE gán nhãn theo ngưỡng đã chọn.\n\nPhân khúc là cách gán mỗi khách vào một nhóm có quy tắc để phục vụ một quyết định như chăm sóc, ưu đãi hoặc phân bổ nguồn lực. Trước khi viết CASE, xác định thời gian quan sát, trạng thái đơn được tính, đơn vị tiền và cách xử lý khách chưa có giao dịch. Phân khúc theo quý không phải nhãn vĩnh viễn của khách.\n\nTổng hợp về một dòng mỗi khách trước khi gán nhãn. Ngưỡng 2.000.000 trong ví dụ là ngưỡng minh họa, không phải chuẩn chung cho nhóm High. Có thể dùng phân vị để tạo nhóm tương đối, nhưng nhóm theo phân vị thay đổi theo tập khách và có thể gây hiểu nhầm khi so sánh giữa hai kỳ."
+      }
+    ],
+    "example": "WITH spend AS (\n    SELECT\n        CustomerID,\n        SUM(Revenue) AS PaidRevenue\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    c.CustomerID,\n    COALESCE(s.PaidRevenue, 0) AS PaidRevenue,\n    CASE\n        WHEN s.CustomerID IS NULL THEN 'No paid orders'\n        WHEN s.PaidRevenue >= 2000000 THEN 'High'\n        ELSE 'Standard'\n    END AS Segment\nFROM Customers c\n    LEFT JOIN spend s ON s.CustomerID = c.CustomerID\nORDER BY c.CustomerID;",
+    "notes": [
+      "Ngưỡng trong ví dụ chỉ để minh họa. Khách không có đơn và khách có chi tiêu bằng 0 là hai tình huống cần định nghĩa riêng."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-01",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "CTE spend tính tổng Paid trong quý I. LEFT JOIN từ Customers giữ cả người chưa mua. CASE kiểm tra không có dòng trong spend trước khi áp ngưỡng tiền, nên phân biệt được No paid orders với một khách có giao dịch nhưng tổng bằng 0.",
+      "Sau khi phân nhóm, kiểm tra mỗi CustomerID chỉ xuất hiện một lần, tổng khách các nhóm bằng tập master đang xét và tổng chi tiêu khớp phạm vi Paid phù hợp. Không dùng phân khúc để kết luận ưu đãi sẽ làm khách chi nhiều hơn; đó là một giả thuyết cần cách đo hiệu quả riêng."
+    ],
+    "exercise": "Bổ sung nhóm Medium từ 500.000 đến dưới 2.000.000. Báo số khách và tổng PaidRevenue của từng nhóm; giữ nhóm chưa mua riêng.",
+    "businessCase": {
+      "title": "Ưu tiên nhóm khách cần chăm sóc",
+      "context": "CRM cần chia khách chi tiêu cao, khách thông thường và khách chưa có đơn Paid trong quý để lên cách liên hệ khác nhau.",
+      "approach": "Tổng hợp Paid theo khách, LEFT JOIN vào tập khách rồi CASE gán nhãn. Ngưỡng 2 triệu chỉ là quy tắc minh họa, cần thống nhất theo nghiệp vụ.",
+      "outcome": "Mỗi khách có chi tiêu và Segment; không trộn chưa mua với giao dịch có tổng bằng 0."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-02",
+    "language": "sql",
+    "title": "7.2. RFM Analysis",
+    "category": "SQL Business Analytics",
+    "intro": "RFM gồm Recency: số ngày từ lần mua gần nhất, Frequency: số đơn, Monetary: tổng chi tiêu.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "RFM gồm Recency: số ngày từ lần mua gần nhất, Frequency: số đơn, Monetary: tổng chi tiêu. Ví dụ chốt tại 01/04/2026 và chỉ tính đơn Paid trước ngày chốt.\n\nRecency đo khoảng cách từ giao dịch gần nhất đến ngày chốt, nhỏ hơn thường là mới mua hơn. Frequency đếm số giao dịch trong cửa sổ quan sát; Monetary tổng tiền trong cùng cửa sổ. Ba chiều đo khía cạnh khác nhau: một khách vừa mua không nhất thiết mua thường xuyên hoặc chi nhiều.\n\nNếu chuyển thành điểm RFM, phải quy định chiều chấm: Recency thấp được điểm cao, còn Frequency/Monetary thường tăng điểm khi giá trị lớn. Các mức điểm có thể dựa trên ngưỡng nghiệp vụ hoặc phân vị, nhưng phải xử lý đồng hạng và nhóm chưa mua. Không gán Recency=0 cho khách không có giao dịch."
+      }
+    ],
+    "example": "SELECT\n    c.CustomerID,\n    DATEDIFF(day, MAX(o.OrderDate), CAST('2026-04-01' AS date)) AS RecencyDays,\n    COUNT(o.OrderID) AS Frequency,\n    COALESCE(SUM(o.Revenue), 0) AS Monetary\nFROM Customers c\n    LEFT JOIN Orders o ON o.CustomerID = c.CustomerID\n    AND o.Status = 'Paid'\n    AND o.OrderDate < '2026-04-01'\nGROUP BY c.CustomerID\nORDER BY c.CustomerID;",
+    "notes": [
+      "Giữ cố định ngày chốt khi đối chiếu. Khách chưa từng mua có Recency là NULL; không gán bằng 0."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-02",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ chốt ngày 01/04/2026 và lấy mọi đơn Paid trước mốc này, nên đây là cửa sổ lịch sử có dữ liệu, không riêng quý I. COUNT(OrderID) đếm đơn khớp và SUM tính chi tiêu; LEFT JOIN giữ khách chưa mua với Frequency 0 và Recency NULL.",
+      "Recency được tính bằng ranh giới ngày, không phải thời lượng chính xác theo giờ. Nếu thay ngày chốt bằng ngày hệ thống, kết quả thay đổi theo ngày chạy dù dữ liệu giao dịch giữ nguyên, nên khó tái lập. Khi so sánh nhiều kỳ, lưu ngày chốt và quy tắc phân nhóm cùng báo cáo."
+    ],
+    "exercise": "Giới hạn RFM trong 90 ngày trước ngày chốt. Giải thích nhóm khách nào đổi Frequency/Monetary và cách xử lý người không mua trong cửa sổ đó.",
+    "businessCase": {
+      "title": "Phân biệt khách từng chi nhiều với khách đang còn hoạt động",
+      "context": "Hai khách cùng chi tiêu cao nhưng một người vừa mua, người kia đã lâu không quay lại. Chỉ nhìn tổng tiền không đủ chọn cách chăm sóc.",
+      "approach": "Tính Recency, Frequency và Monetary tại một ngày chốt cố định. Đọc ba chiều cùng nhau trước khi thiết kế nhóm RFM hay chiến dịch.",
+      "outcome": "Bảng RFM có thể tái lập tại ngày chốt; người chưa mua giữ Recency NULL."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-03",
+    "language": "sql",
+    "title": "7.3. Cohort Analysis",
+    "category": "SQL Business Analytics",
+    "intro": "Gán mỗi khách vào tháng mua Paid đầu tiên.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Gán mỗi khách vào tháng mua Paid đầu tiên. Với từng cohort, đếm khách có mua ở tháng thứ 0, 1, 2... và chia cho số khách ban đầu của cohort.\n\nCohort gom khách theo một sự kiện khởi đầu chung; ở đây là tháng mua Paid đầu tiên quan sát được. Trục thời gian báo cáo là số tháng kể từ khởi đầu, không chỉ là tháng lịch. Nhờ đó có thể so sánh tháng thứ nhất của hai nhóm gia nhập ở hai thời điểm khác nhau.\n\nTạo một dòng mỗi khách-tháng có hoạt động trước khi đếm. Mẫu số là số khách ban đầu của cohort, còn tử số là số khách trong cohort có hoạt động ở tuổi tháng đang xét. Nếu dữ liệu chỉ bắt đầu gần đây, lần mua đầu thấy được có thể không phải lần mua đầu thật; cần ghi rõ giới hạn lịch sử."
+      }
+    ],
+    "example": "WITH activity AS (\n    SELECT DISTINCT\n        CustomerID,\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n),\nfirsts AS (\n    SELECT\n        CustomerID,\n        MIN(MonthStart) AS CohortMonth\n    FROM activity\n    GROUP BY CustomerID\n),\nsizes AS (\n    SELECT\n        CohortMonth,\n        COUNT(*) AS CohortSize\n    FROM firsts\n    GROUP BY CohortMonth\n)\nSELECT\n    f.CohortMonth,\n    DATEDIFF(month, f.CohortMonth, a.MonthStart) AS MonthNumber,\n    COUNT(*) AS ActiveCustomers,\n    s.CohortSize,\n    1.0 * COUNT(*) / s.CohortSize AS RetentionRate\nFROM firsts f\n    JOIN activity a ON a.CustomerID = f.CustomerID\n    JOIN sizes s ON s.CohortMonth = f.CohortMonth\nGROUP BY f.CohortMonth,\n    a.MonthStart,\n    s.CohortSize\nORDER BY f.CohortMonth,\n    MonthNumber;",
+    "notes": [
+      "Cohort mới chưa có đủ thời gian quan sát. Ô chưa đến kỳ không đồng nghĩa retention bằng 0."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-03",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "activity loại trùng khách-tháng; firsts lấy tháng đầu của từng khách; sizes đếm số khách ban đầu. SELECT cuối nối trở lại hoạt động và dùng DATEDIFF(month) để tính MonthNumber. Một khách có nhiều đơn cùng tháng vẫn chỉ đóng góp một lần cho ActiveCustomers.",
+      "MonthNumber=0 trong định nghĩa này có tỷ lệ 1 vì sự kiện mua đầu tiên cũng là hoạt động của tháng đó. Những tháng không có dòng trong kết quả chưa tự động mang giá trị 0. Cần lịch cohort-tháng để phân biệt kỳ đã quan sát nhưng không có hoạt động với kỳ tương lai chưa đủ dữ liệu."
+    ],
+    "exercise": "Tạo bảng kết quả có cột cohort, tuổi tháng 0/1/2 và tỷ lệ quay lại. Không điền 0 cho các kỳ mà cohort chưa đủ thời gian quan sát.",
+    "businessCase": {
+      "title": "So chất lượng các nhóm khách gia nhập khác thời điểm",
+      "context": "Nhóm tăng trưởng muốn biết khách mua lần đầu tháng 1 có quay lại tốt hơn nhóm tháng 2 hay không. Hai nhóm không có cùng thời gian để phát sinh đơn.",
+      "approach": "Gán cohort theo tháng mua Paid đầu quan sát được, rồi đo hoạt động theo tuổi tháng. So cùng MonthNumber và phân biệt kỳ chưa đủ quan sát với tỷ lệ 0.",
+      "outcome": "Số khách hoạt động và tỷ lệ trên quy mô ban đầu của từng cohort."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-04",
+    "language": "sql",
+    "title": "7.4. Retention & Churn Analysis",
+    "category": "SQL Business Analytics",
+    "intro": "Trong ví dụ này, retained là khách mua Paid ở tháng hiện tại và tháng kế tiếp; inactive là khách không quay lại ở tháng kế tiếp.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Trong ví dụ này, retained là khách mua Paid ở tháng hiện tại và tháng kế tiếp; inactive là khách không quay lại ở tháng kế tiếp. Mẫu số là khách đã mua ở tháng hiện tại.\n\nChốt định nghĩa active và nhịp thời gian trước: trong ví dụ, active là có ít nhất một đơn Paid trong tháng. Retention tháng kế tiếp lấy số khách active ở cả hai tháng chia cho số active tháng gốc. Mỗi khách chỉ được tính một lần mỗi tháng, dù có nhiều đơn.\n\nInactive-next-month là không mua ở đúng tháng kế tiếp, không phải bằng chứng khách đã rời bỏ vĩnh viễn. Với sản phẩm có chu kỳ mua dài, định nghĩa churn có thể cần khoảng không hoạt động 60 hoặc 90 ngày. Nhóm reactivated quay lại sau một kỳ vắng cũng cần phân biệt với nhóm retained liên tục."
+      }
+    ],
+    "example": "WITH activity AS (\n    SELECT DISTINCT\n        CustomerID,\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n)\nSELECT\n    a.MonthStart,\n    COUNT(*) AS ActiveCustomers,\n    COUNT(b.CustomerID) AS RetainedNextMonth,\n    COUNT(*) - COUNT(b.CustomerID) AS InactiveNextMonth,\n    1.0 * COUNT(b.CustomerID) / COUNT(*) AS RetentionRate\nFROM activity a\n    LEFT JOIN activity b ON b.CustomerID = a.CustomerID\n    AND b.MonthStart = DATEADD(month, 1, a.MonthStart)\nWHERE a.MonthStart < '2026-03-01'\nGROUP BY a.MonthStart\nORDER BY a.MonthStart;",
+    "notes": [
+      "Chỉ đánh giá tháng đã có đủ tháng kế tiếp. Không mua một tháng chưa đủ để kết luận khách rời bỏ vĩnh viễn."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-04",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "CTE activity chuẩn hóa về khách-tháng rồi tự nối với cùng CustomerID và MonthStart cộng một tháng. COUNT(b.CustomerID) chỉ đếm người có dòng khớp ở tháng kế tiếp; COUNT(*) là quy mô nhóm tháng gốc. Hiệu của hai số là nhóm không hoạt động trong tháng sau.",
+      "WHERE bỏ tháng cuối chưa có đủ kỳ kế tiếp theo mốc quan sát trong ví dụ. Với dữ liệu cập nhật hằng ngày, cần dùng ngày đóng sổ thực sự thay vì lấy MAX ngày giao dịch rồi mặc định tháng đã đầy đủ. Không lấy 1 trừ retention để gọi churn nếu hai chỉ số dùng cửa sổ hoặc tập khách khác nhau."
+    ],
+    "exercise": "Tách nhóm không mua tháng kế tiếp nhưng quay lại ở tháng thứ hai. Đặt tên chỉ số rõ để không trộn nó với retention liên tục.",
+    "businessCase": {
+      "title": "Đo khách quay lại ở tháng kế tiếp",
+      "context": "Nhóm vận hành muốn biết bao nhiêu khách mua trong một tháng có tiếp tục mua ở đúng tháng sau, để theo dõi khả năng duy trì hoạt động.",
+      "approach": "Chuẩn hóa về khách-tháng, tự nối cùng khách ở tháng kế tiếp rồi tính tỷ lệ. Chỉ đánh giá những tháng đã đủ dữ liệu quan sát.",
+      "outcome": "ActiveCustomers, RetainedNextMonth và RetentionRate; không gọi một tháng vắng mua là rời bỏ vĩnh viễn."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-05",
+    "language": "sql",
+    "title": "7.5. Funnel Analysis",
+    "category": "SQL Business Analytics",
+    "intro": "Funnel theo dõi người dùng đi từ xem trang đến thêm giỏ rồi mua hàng.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Funnel theo dõi người dùng đi từ xem trang đến thêm giỏ rồi mua hàng. Dữ liệu sự kiện nhỏ được khai báo ngay trong code; chỉ đếm hành động xảy ra đúng thứ tự.\n\nMột funnel có thứ tự cần ít nhất khóa người dùng, loại sự kiện và thời điểm. Đếm người dùng riêng biệt ở từng sự kiện là chưa đủ: một người purchase trước khi view không nên được coi là đã đi qua chuỗi view → cart → purchase. Cần nối từng bước với điều kiện thời gian sau bước trước.\n\nTỷ lệ chuyển đổi toàn funnel là số người hoàn thành chia số người vào bước đầu; tỷ lệ giữa hai bước dùng số người đạt bước trước làm mẫu số. Ngoài thứ tự, funnel thật còn cần cửa sổ thời gian, quy tắc theo phiên và cách xử lý nhiều lần đi qua. Ví dụ chỉ minh họa thứ tự trên một chuỗi thời gian đơn giản cho mỗi người."
+      }
+    ],
+    "example": "WITH events AS (\n    SELECT\n        *\n    FROM (\n            VALUES\n                (1, 'view', 1),\n                (1, 'cart', 2),\n                (1, 'purchase', 3),\n                (2, 'view', 1),\n                (2, 'cart', 2),\n                (3, 'view', 1),\n                (4, 'purchase', 1)\n        ) v (UserID, Stage, EventTime)\n),\nvisits AS (\n    SELECT\n        UserID,\n        MIN(EventTime) AS ViewedAt\n    FROM events\n    WHERE Stage = 'view'\n    GROUP BY UserID\n),\ncarts AS (\n    SELECT\n        v.UserID,\n        v.ViewedAt,\n        MIN(e.EventTime) AS CartAt\n    FROM visits v\n        LEFT JOIN events e ON e.UserID = v.UserID\n        AND e.Stage = 'cart'\n        AND e.EventTime > v.ViewedAt\n    GROUP BY v.UserID,\n        v.ViewedAt\n),\npurchases AS (\n    SELECT\n        c.UserID,\n        c.CartAt,\n        MIN(e.EventTime) AS PurchasedAt\n    FROM carts c\n        LEFT JOIN events e ON e.UserID = c.UserID\n        AND e.Stage = 'purchase'\n        AND e.EventTime > c.CartAt\n    GROUP BY c.UserID,\n        c.CartAt\n)\nSELECT\n    COUNT(*) AS ViewedUsers,\n    COUNT(CartAt) AS CartUsers,\n    COUNT(PurchasedAt) AS PurchasedUsers,\n    1.0 * COUNT(PurchasedAt) / NULLIF(COUNT(*), 0) AS ViewToPurchaseRate\nFROM purchases;",
+    "notes": [
+      "Mẫu số mỗi bước phải rõ ràng. Funnel thực tế còn cần cửa sổ chuyển đổi và cách gộp phiên; bảng đơn hàng riêng không đủ đo lượt xem."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-05",
+    "sqlServerTables": [],
+    "walkthrough": [
+      "events khai báo người 1 hoàn thành cả ba bước, người 2 dừng ở cart, người 3 chỉ view và người 4 purchase mà không có view. Các CTE lấy view đầu, cart sau view và purchase sau cart. Kết quả vì thế là 3 người xem, 2 thêm giỏ, 1 mua đúng chuỗi; view-to-purchase xấp xỉ 33,33%.",
+      "Người 4 không vào mẫu số vì thiếu bước đầu. Không lấy tổng số purchase event làm số người mua qua funnel: một người có thể phát nhiều event, và event có thể đến không đúng thứ tự. Khi dùng timestamp thật, cần một quy tắc phân định các sự kiện trùng thời điểm hoặc dùng mã thứ tự sự kiện."
+    ],
+    "exercise": "Thêm người view rồi purchase nhưng không cart, và người cart trước view. Dự đoán ba số đếm trước khi chạy lại.",
+    "businessCase": {
+      "title": "Tìm điểm rơi giữa xem hàng, thêm giỏ và mua",
+      "context": "Đội sản phẩm cần biết người dùng dừng ở bước nào. Đếm riêng lượt view, cart, purchase có thể tính cả những sự kiện không thuộc cùng một chuỗi chuyển đổi.",
+      "approach": "Theo dõi từng người và yêu cầu cart sau view, purchase sau cart. Code có bảng sự kiện nhỏ để kiểm tra thứ tự trực tiếp.",
+      "outcome": "3 người xem → 2 thêm giỏ → 1 mua đúng chuỗi; tỷ lệ toàn funnel khoảng 33,33%."
+    }
+  },
+  {
+    "id": "sql-da-advanced-07-06",
+    "language": "sql",
+    "title": "7.6. Revenue Growth và KPI Analysis",
+    "category": "SQL Business Analytics",
+    "intro": "Tổng hợp doanh thu theo tháng trước, rồi dùng LAG lấy kỳ trước để tính chênh lệch và tỷ lệ tăng trưởng.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Tổng hợp doanh thu theo tháng trước, rồi dùng LAG lấy kỳ trước để tính chênh lệch và tỷ lệ tăng trưởng. NULLIF tránh chia cho 0.\n\nMức tăng tuyệt đối bằng doanh thu kỳ này trừ kỳ trước. Tăng trưởng tương đối bằng chênh lệch đó chia doanh thu kỳ trước; nhân 100 nếu trình bày theo phần trăm. Kỳ trước bằng 0 làm tỷ lệ không xác định theo công thức này, không phải mặc định tăng 100%.\n\nHai kỳ phải có cùng định nghĩa doanh thu, trạng thái, đơn vị tiền và độ phủ thời gian. So tháng đang chạy với tháng đã hoàn tất có thể tạo cảm giác giảm giả. Khi thiếu một tháng, LAG trên các dòng hiện có so với kỳ quan sát trước, nên bổ sung lịch hoặc kiểm tra khoảng cách tháng trước khi gọi là MoM."
+      }
+    ],
+    "example": "WITH m AS (\n    SELECT\n        DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS MonthStart,\n        SUM(Revenue) AS Revenue\n    FROM Orders\n    WHERE Status = 'Paid'\n    GROUP BY DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1)\n),\np AS (\n    SELECT\n        *,\n        LAG(Revenue) OVER (\n            ORDER BY MonthStart\n        ) AS PreviousRevenue\n    FROM m\n)\nSELECT\n    MonthStart,\n    Revenue,\n    PreviousRevenue,\n    Revenue - PreviousRevenue AS Change,\n    1.0 * (Revenue - PreviousRevenue) / NULLIF(PreviousRevenue, 0) AS GrowthRate\nFROM p\nORDER BY MonthStart;",
+    "notes": [
+      "Phân biệt tăng tuyệt đối và tăng phần trăm. Nếu kỳ trước bằng 0, tỷ lệ chưa xác định; nếu thiếu tháng cần bổ sung lịch."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-07-06",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "Ví dụ tổng hợp doanh thu Paid về một dòng mỗi tháng trước khi tính LAG. Việc tổng hợp trước đảm bảo một độ trễ tương ứng với một dòng tháng, thay vì vô tình so các đơn hàng. PreviousRevenue của tháng đầu là NULL vì chưa có kỳ trước trong phạm vi truy vấn.",
+      "Đọc tăng trưởng cùng mức doanh thu nền: tăng từ 10 lên 20 và từ 1.000 lên 2.000 đều là 100% nhưng quy mô đóng góp khác nhau. Đối chiếu cả chênh lệch tiền, tỷ lệ và phạm vi khách/sản phẩm trước khi kết luận nguyên nhân tăng trưởng; tổng doanh thu một mình không giải thích được cơ chế."
+    ],
+    "exercise": "Thêm lịch để hiển thị tháng không có đơn bằng doanh thu 0 đã xác nhận, rồi tính tăng trưởng và chỉ rõ trường hợp mẫu số bằng 0.",
+    "businessCase": {
+      "title": "Báo cáo tăng trưởng mà không chỉ nhìn phần trăm",
+      "context": "Ban quản lý cần biết doanh thu tăng bao nhiêu tiền và bao nhiêu phần trăm so kỳ trước. Tăng từ nền nhỏ có thể trông rất lớn theo tỷ lệ.",
+      "approach": "Tổng hợp theo tháng, dùng LAG lấy kỳ trước rồi tính Change và GrowthRate. Đọc hai cột cùng nhau và kiểm tra tháng thiếu, kỳ chưa đầy đủ, mẫu số 0.",
+      "outcome": "Báo cáo có doanh thu hiện tại, kỳ trước, chênh lệch tuyệt đối và tỷ lệ có định nghĩa rõ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-08-01",
+    "language": "sql",
+    "title": "8.1. Phân tích doanh thu thương mại điện tử",
+    "category": "Business Case & Challenge",
+    "intro": "Câu hỏi: khu vực nào đóng góp doanh thu Paid cao nhất trong quý I/2026? Lọc đơn đúng kỳ, ghép khách để lấy vùng và đếm số đơn cùng doanh thu..",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Câu hỏi: khu vực nào đóng góp doanh thu Paid cao nhất trong quý I/2026? Lọc đơn đúng kỳ, ghép khách để lấy vùng và đếm số đơn cùng doanh thu.\n\nTrước khi truy vấn, chốt đầu ra: một dòng mỗi Region, có số đơn Paid, doanh thu Paid và giá trị trung bình mỗi đơn trong quý I/2026. Revenue nằm ở cấp đơn, nên lấy Orders làm bảng gốc; thông tin khách chỉ dùng để bổ sung vùng. Doanh thu ở đây theo trạng thái Paid, không tự điều chỉnh thêm Discount hoặc coi là một chuẩn kế toán đầy đủ.\n\nLEFT JOIN giữ đơn chưa khớp CustomerID với bảng chủ, rồi gán vùng Unknown để số tiền không biến mất khỏi báo cáo. Nếu dùng INNER JOIN, cần báo rõ doanh thu nào bị loại. Nếu JOIN OrderItems chỉ để bổ sung thông tin, một đơn có nhiều dòng chi tiết sẽ bị nhân lên trước khi SUM."
+      }
+    ],
+    "example": "SELECT\n    COALESCE(c.Region, 'Unknown') AS Region,\n    COUNT(*) AS PaidOrders,\n    SUM(o.Revenue) AS PaidRevenue,\n    AVG(CAST(o.Revenue AS decimal(18, 2))) AS AverageOrderValue\nFROM Orders o\n    LEFT JOIN Customers c ON c.CustomerID = o.CustomerID\nWHERE o.Status = 'Paid'\n    AND o.OrderDate >= '2026-01-01'\n    AND o.OrderDate < '2026-04-01'\nGROUP BY COALESCE(c.Region, 'Unknown')\nORDER BY PaidRevenue DESC,\n    Region;",
+    "notes": [
+      "Đơn không khớp khách được giữ trong nhóm Unknown. Không JOIN OrderItems rồi cộng lại Revenue ở đầu đơn."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-08-01",
+    "sqlServerTables": [
+      "Customers",
+      "Orders"
+    ],
+    "walkthrough": [
+      "WHERE chọn trạng thái và khoảng ngày nửa mở. GROUP BY vùng tạo đúng cấp đầu ra; COUNT(*) đếm đơn vì trước JOIN mỗi dòng là một đơn và Customers phải có khóa khách duy nhất. AVG chuyển Revenue sang decimal để trả giá trị trung bình phù hợp.",
+      "Kiểm tra ba điểm: tổng PaidRevenue của mọi vùng khớp tổng Orders cùng kỳ; tổng PaidOrders khớp số đơn cùng kỳ; nhóm Unknown phải được xem lại thay vì bỏ khỏi biểu đồ. Nếu Revenue có NULL, AVG và SUM bỏ qua ô đó trong khi COUNT(*) vẫn đếm đơn, nên cần thống nhất AOV lấy doanh thu chia mọi đơn hay chỉ các đơn có tiền hợp lệ."
+    ],
+    "exercise": "Tạo báo cáo theo tháng và vùng, thêm tỷ trọng doanh thu của vùng trong từng tháng. Kiểm chứng tổng tỷ trọng bằng 1 khi doanh thu tháng khác 0.",
+    "businessCase": {
+      "title": "Khu vực nào thực sự đóng góp doanh thu quý I?",
+      "context": "Bộ phận kinh doanh cần phân bổ nguồn lực theo vùng. Báo cáo phải giữ cả doanh thu của đơn chưa khớp khách để tổng không bị mất khi JOIN.",
+      "approach": "Lấy Orders Paid đúng quý làm gốc, LEFT JOIN thông tin vùng và gom Unknown riêng. Tính số đơn, doanh thu và AOV ở đúng cấp đơn.",
+      "outcome": "Tổng các vùng khớp tổng Paid cùng kỳ; có thể nhận diện phần doanh thu cần làm sạch thông tin khách."
+    }
+  },
+  {
+    "id": "sql-da-advanced-08-02",
+    "language": "sql",
+    "title": "8.2. Phân tích hành vi mua hàng",
+    "category": "Business Case & Challenge",
+    "intro": "Câu hỏi: khách mất bao nhiêu ngày để mua lần tiếp theo? LAG lấy ngày mua Paid trước của mỗi khách rồi DATEDIFF tính khoảng cách..",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Câu hỏi: khách mất bao nhiêu ngày để mua lần tiếp theo? LAG lấy ngày mua Paid trước của mỗi khách rồi DATEDIFF tính khoảng cách.\n\nKhoảng cách mua lại cần định nghĩa chuỗi sự kiện ở cấp khách. Ví dụ dùng đơn Paid làm một lần mua và sắp theo OrderDate, OrderID. Khách có k đơn sẽ có tối đa k-1 khoảng cách quan sát được, vì lần đầu không có mốc trước. Đây là thời gian giữa những lần mua đã thấy, không phải dự đoán ngày mua tương lai.\n\nTần suất mua trong dữ liệu có thể bị ảnh hưởng bởi đơn tách, hủy/hoàn, khóa khách trùng hoặc lịch sử bị cắt. Cần làm rõ nhiều đơn cùng ngày được coi là nhiều lần mua hay gộp thành một ngày mua. Không dùng kết quả từ khách thường xuyên để đại diện ngay cho cả nhóm chỉ mua một lần."
+      }
+    ],
+    "example": "WITH purchases AS (\n    SELECT\n        CustomerID,\n        OrderID,\n        OrderDate,\n        LAG(OrderDate) OVER (\n            PARTITION BY CustomerID\n            ORDER BY OrderDate,\n                OrderID\n        ) AS PreviousOrderDate\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n)\nSELECT\n    CustomerID,\n    OrderID,\n    OrderDate,\n    DATEDIFF(day, PreviousOrderDate, OrderDate) AS DaysSincePreviousOrder\nFROM purchases\nORDER BY CustomerID,\n    OrderDate,\n    OrderID;",
+    "notes": [
+      "Hai đơn cùng ngày có thể cách nhau 0 ngày. Bỏ dòng đầu khi tính trung bình khoảng cách, thay vì coi NULL là 0."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-08-02",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "CTE purchases lấy PreviousOrderDate bằng LAG. SELECT ngoài dùng DATEDIFF(day) để tạo DaysSincePreviousOrder; dòng đầu mỗi khách trả NULL. OrderID làm khóa phụ giúp thứ tự ổn định khi hai đơn có cùng ngày.",
+      "Muốn tính khoảng cách trung bình theo khách, loại các dòng chưa có kỳ trước hoặc để AVG bỏ NULL đúng mục đích; không đổi chúng thành 0. Nên báo thêm số khoảng cách và phân phối thay vì chỉ trung bình, vì một khoảng nghỉ rất dài có thể kéo kết quả lên cao. Nếu cần trung vị, phải chọn cách tính phù hợp và giải thích quy tắc."
+    ],
+    "exercise": "Gộp đơn thành một lần mua mỗi khách-ngày rồi tính lại khoảng cách. So sánh với cách đếm từng đơn và giải thích khách nào bị ảnh hưởng.",
+    "businessCase": {
+      "title": "Khách thường mất bao lâu để mua lần tiếp theo?",
+      "context": "CRM cần căn thời điểm nhắc mua lại theo lịch sử hành vi, thay vì gửi cùng một lịch cho tất cả khách.",
+      "approach": "Sắp các lần mua Paid trong từng khách, LAG ngày mua trước và tính khoảng cách. Quy định rõ đếm theo từng đơn hay gộp nhiều đơn cùng ngày.",
+      "outcome": "Khoảng cách giữa các lần mua đã quan sát; không coi khách một lần mua là có khoảng cách 0."
+    }
+  },
+  {
+    "id": "sql-da-advanced-08-03",
+    "language": "sql",
+    "title": "8.3. Phân tích hiệu suất sản phẩm",
+    "category": "Business Case & Challenge",
+    "intro": "Câu hỏi: sản phẩm nào bán nhiều và tạo doanh thu chi tiết cao nhất? Dùng Quantity × UnitPrice ở cấp dòng hàng, chỉ giữ các đơn Paid..",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Câu hỏi: sản phẩm nào bán nhiều và tạo doanh thu chi tiết cao nhất? Dùng Quantity × UnitPrice ở cấp dòng hàng, chỉ giữ các đơn Paid.\n\nChọn cấp đo theo dòng hàng: Units là tổng Quantity, ItemRevenue là tổng Quantity × UnitPrice, EstimatedGrossProfit là tổng Quantity × (UnitPrice - Cost). Đơn phải Paid để vào phạm vi. Không cộng Revenue đầu đơn sau JOIN chi tiết, vì cùng doanh thu sẽ xuất hiện ở nhiều sản phẩm.\n\nCột Cost trong bộ dữ liệu là chi phí hiện tại của sản phẩm, không đảm bảo chi phí tại ngày bán. Vì vậy chỉ số lợi nhuận là ước tính. Báo cáo thật có thể cần giá vốn lịch sử, phân bổ giảm giá, hoàn trả, vận chuyển và thuế. Khác biệt giữa ItemRevenue và Revenue đầu đơn phải được giải thích trước khi dùng làm KPI."
+      }
+    ],
+    "example": "SELECT\n    p.ProductID,\n    p.ProductName,\n    SUM(i.Quantity) AS Units,\n    SUM(i.Quantity * i.UnitPrice) AS ItemRevenue,\n    SUM(i.Quantity * (i.UnitPrice - p.Cost)) AS EstimatedGrossProfit\nFROM OrderItems i\n    JOIN Orders o ON o.OrderID = i.OrderID\n    JOIN Products p ON p.ProductID = i.ProductID\nWHERE o.Status = 'Paid'\nGROUP BY p.ProductID,\n    p.ProductName\nORDER BY ItemRevenue DESC,\n    p.ProductID;",
+    "notes": [
+      "Doanh thu chi tiết có thể khác Revenue đầu đơn do quy tắc giảm giá, hoàn trả hoặc dữ liệu. Cost ở đây là chi phí hiện tại, nên lợi nhuận chỉ là ước tính."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-08-03",
+    "sqlServerTables": [
+      "Products",
+      "Orders",
+      "OrderItems"
+    ],
+    "walkthrough": [
+      "JOIN OrderItems với Orders lấy trạng thái; JOIN Products lấy tên và Cost. GROUP BY ProductID, ProductName tạo một dòng mỗi sản phẩm. Sắp theo ItemRevenue giúp thấy sản phẩm đóng góp tiền nhiều nhất, khác với sản phẩm bán nhiều đơn vị nhất hoặc có biên lợi nhuận cao nhất.",
+      "Kiểm tra số dòng detail sau từng JOIN để phát hiện khóa Products hoặc Orders bị trùng. Dòng chi tiết không khớp master bị INNER JOIN loại; đừng coi tổng thấp hơn là do sản phẩm không bán. Với biên lợi nhuận, tính tổng lợi nhuận chia tổng doanh thu, không lấy trung bình đơn giản của các tỷ lệ dòng hàng."
+    ],
+    "exercise": "Thêm GrossMarginRate và thứ hạng doanh thu trong từng Category. Dùng NULLIF khi chia và ghi rõ đây là biên lợi nhuận ước tính.",
+    "businessCase": {
+      "title": "Sản phẩm bán nhiều có chắc đóng góp lợi nhuận tốt?",
+      "context": "Người phụ trách danh mục muốn so số lượng, doanh thu và lợi nhuận ước tính để tránh chỉ ưu tiên sản phẩm bán nhiều đơn vị.",
+      "approach": "Tính Quantity × UnitPrice ở dòng hàng thuộc đơn Paid, rồi tổng hợp theo sản phẩm. Dùng Cost hiện tại thì phải gọi lợi nhuận là ước tính.",
+      "outcome": "Units, ItemRevenue và EstimatedGrossProfit; không cộng Revenue đầu đơn sau JOIN chi tiết."
+    }
+  },
+  {
+    "id": "sql-da-advanced-08-04",
+    "language": "sql",
+    "title": "8.4. Phân tích khách hàng quay lại",
+    "category": "Business Case & Challenge",
+    "intro": "Câu hỏi: trong nhóm khách đã mua quý I/2026, bao nhiêu người có ít nhất hai đơn Paid trong quý? Tổng hợp số đơn mỗi khách rồi đếm nhóm mua lại..",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Câu hỏi: trong nhóm khách đã mua quý I/2026, bao nhiêu người có ít nhất hai đơn Paid trong quý? Tổng hợp số đơn mỗi khách rồi đếm nhóm mua lại.\n\nTrong bài này, buyer là CustomerID có ít nhất một đơn Paid trong quý I/2026; repeat buyer là người có ít nhất hai đơn Paid trong chính quý đó. RepeatBuyerRate bằng số repeat buyers chia số buyers. Đây là định nghĩa theo cửa sổ, không khẳng định người có một đơn trong quý là khách mới.\n\nMột khách đã mua năm trước nhưng chỉ mua một đơn trong quý sẽ không vào repeat buyers theo cách đo này, dù họ là khách quay lại theo định nghĩa lịch sử. Nếu câu hỏi là doanh thu từ khách cũ, cần xác định ngày mua đầu tiên trên lịch sử rộng hơn rồi phân loại từng đơn trong kỳ. Hai chỉ số phục vụ hai câu hỏi khác nhau."
+      }
+    ],
+    "example": "WITH buyers AS (\n    SELECT\n        CustomerID,\n        COUNT(*) AS PaidOrders\n    FROM Orders\n    WHERE Status = 'Paid'\n        AND CustomerID IS NOT NULL\n        AND OrderDate >= '2026-01-01'\n        AND OrderDate < '2026-04-01'\n    GROUP BY CustomerID\n)\nSELECT\n    COUNT(*) AS Buyers,\n    SUM(\n        CASE\n            WHEN PaidOrders >= 2 THEN 1\n            ELSE 0\n        END\n    ) AS RepeatBuyers,\n    1.0 * SUM(\n        CASE\n            WHEN PaidOrders >= 2 THEN 1\n            ELSE 0\n        END\n    ) / NULLIF(COUNT(*), 0) AS RepeatBuyerRate\nFROM buyers;",
+    "notes": [
+      "Đây là tỷ lệ mua lại trong quý, không phải retention cohort. Khách quay lại từ trước quý cần một định nghĩa khác."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-08-04",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "CTE buyers gom một dòng mỗi khách sau bộ lọc Paid, ngày và CustomerID không NULL. SELECT cuối đếm toàn bộ buyers và dùng CASE để đếm nhóm PaidOrders >= 2. NULLIF bảo vệ mẫu số khi kỳ không có khách mua.",
+      "Đối chiếu số repeat buyers với danh sách CustomerID có số đơn từ hai trở lên, không chỉ kiểm tra tỷ lệ. Tỷ lệ có thể tăng khi khách chỉ mua một lần giảm mạnh, dù số khách mua lại không tăng. Vì vậy đọc cùng Buyers, RepeatBuyers và quy mô doanh thu để tránh kết luận chiến dịch chăm sóc hiệu quả chỉ từ một tỷ lệ."
+    ],
+    "exercise": "Viết phiên bản khách cũ theo lịch sử: mua Paid trước đầu quý và có mua Paid trong quý. So sánh tập khách đó với repeat buyers trong quý.",
+    "businessCase": {
+      "title": "Tỷ lệ mua lại tăng có thật sự là tín hiệu tốt?",
+      "context": "Báo cáo cho thấy tỷ lệ khách mua từ hai đơn trong quý tăng. Có thể nhóm mua lại tốt hơn, nhưng cũng có thể số khách chỉ mua một lần đang giảm.",
+      "approach": "Báo cả Buyers, RepeatBuyers và tỷ lệ; giữ phạm vi Paid trong quý nhất quán. Phân biệt mua lại trong quý với khách cũ theo toàn bộ lịch sử.",
+      "outcome": "Nhìn được cả quy mô và tỷ lệ, tránh suy ra hiệu quả chăm sóc từ một phần trăm đơn lẻ."
+    }
+  },
+  {
+    "id": "sql-da-advanced-08-05",
+    "language": "sql",
+    "title": "8.5. Final SQL Challenge",
+    "category": "Business Case & Challenge",
+    "intro": "Lập báo cáo ba tháng đầu năm: doanh thu Paid, số đơn, số khách mua và tăng trưởng doanh thu so với tháng trước.",
+    "sections": [
+      {
+        "title": "Nội dung",
+        "text": "Lập báo cáo ba tháng đầu năm: doanh thu Paid, số đơn, số khách mua và tăng trưởng doanh thu so với tháng trước. Lịch tháng giúp tháng không có đơn vẫn xuất hiện.\n\nĐầu ra yêu cầu một dòng mỗi tháng trong quý I/2026, gồm số đơn Paid, số khách mua, doanh thu, chênh lệch tiền và tăng trưởng so tháng trước. Tạo calendar trước để tháng không có giao dịch vẫn có dòng. Xác định dữ liệu đã đóng sổ đủ cả ba tháng; nếu còn thiếu dữ liệu, không được gọi giá trị điền 0 là doanh thu 0 đã xác nhận.\n\nLEFT JOIN Orders vào từng khoảng tháng và đặt bộ lọc Paid trong điều kiện JOIN. Nếu chuyển Status=Paid xuống WHERE, các dòng tháng không có đơn sẽ bị loại, làm mất tác dụng của calendar. COUNT(OrderID) đếm đơn khớp, khác COUNT(*) vẫn đếm cả dòng giữ lại của tháng rỗng."
+      }
+    ],
+    "example": "WITH calendar AS (\n    SELECT\n        CAST(v.MonthStart AS date) AS MonthStart\n    FROM (\n            VALUES\n                ('2026-01-01'),\n                ('2026-02-01'),\n                ('2026-03-01')\n        ) v (MonthStart)\n),\nmonthly AS (\n    SELECT\n        c.MonthStart,\n        COUNT(o.OrderID) AS PaidOrders,\n        COUNT(DISTINCT o.CustomerID) AS Buyers,\n        COALESCE(SUM(o.Revenue), 0) AS Revenue\n    FROM calendar c\n        LEFT JOIN Orders o ON o.OrderDate >= c.MonthStart\n        AND o.OrderDate < DATEADD(month, 1, c.MonthStart)\n        AND o.Status = 'Paid'\n    GROUP BY c.MonthStart\n),\ncompared AS (\n    SELECT\n        *,\n        LAG(Revenue) OVER (\n            ORDER BY MonthStart\n        ) AS PreviousRevenue\n    FROM monthly\n)\nSELECT\n    MonthStart,\n    PaidOrders,\n    Buyers,\n    Revenue,\n    Revenue - PreviousRevenue AS RevenueChange,\n    1.0 * (Revenue - PreviousRevenue) / NULLIF(PreviousRevenue, 0) AS GrowthRate\nFROM compared\nORDER BY MonthStart;",
+    "notes": [
+      "Tự viết truy vấn trước khi xem code mẫu. Đối chiếu tổng doanh thu báo cáo với tổng Paid cùng kỳ và kiểm tra kỳ trước bằng 0."
+    ],
+    "stages": [],
+    "sqlServerLessonId": "sql-da-advanced-08-05",
+    "sqlServerTables": [
+      "Orders"
+    ],
+    "walkthrough": [
+      "monthly tổng hợp một dòng mỗi tháng, dùng COUNT(DISTINCT CustomerID) để một khách mua nhiều đơn vẫn chỉ được tính một lần. SUM Revenue được thay bằng 0 theo giả định lịch tháng đã đầy đủ. compared mới áp dụng LAG, nên chênh lệch được tính giữa các tháng liên tiếp trong calendar.",
+      "Tiêu chí nghiệm thu gồm: đúng ba dòng tháng; tổng Revenue khớp tổng Paid của quý; tổng PaidOrders khớp số đơn Paid của quý; tháng đầu không có tăng trưởng nếu chưa nạp tháng trước; mẫu số 0 trả NULL. Không cộng Buyers của ba tháng để gọi là số khách duy nhất toàn quý, vì một người có thể xuất hiện ở nhiều tháng."
+    ],
+    "exercise": "Tự viết trước khi xem code mẫu. Sau đó thêm AOV và tỷ lệ doanh thu từ khách cũ, kiểm chứng cấp dữ liệu để JOIN không làm thay đổi tổng PaidRevenue.",
+    "businessCase": {
+      "title": "Làm báo cáo tháng đủ dùng để nghiệm thu với doanh nghiệp",
+      "context": "Quản lý yêu cầu báo cáo quý I có ba tháng, số đơn Paid, khách mua, doanh thu và tăng trưởng. Một tháng không có đơn vẫn phải xuất hiện.",
+      "approach": "Tạo calendar, LEFT JOIN Orders với điều kiện Paid trong JOIN, tổng hợp theo tháng rồi mới LAG. Đối chiếu doanh thu và số đơn với nguồn cùng kỳ.",
+      "outcome": "Đúng ba dòng tháng, tổng tiền/số đơn khớp nguồn; không cộng Buyers theo tháng để gọi là số khách duy nhất cả quý."
+    }
+  }
+]

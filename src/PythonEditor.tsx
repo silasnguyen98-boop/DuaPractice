@@ -45,6 +45,7 @@ export default function PythonEditor({ value, onChange, onRun, readOnly = false,
       doc: initialValue.current,
       extensions: [
         basicSetup,
+        EditorView.lineWrapping,
         language === 'sql' ? sql({ dialect: SQLite, schema, upperCaseKeywords: true }) : python(),
         EditorState.readOnly.of(readOnly),
         indentUnit.of('    '),

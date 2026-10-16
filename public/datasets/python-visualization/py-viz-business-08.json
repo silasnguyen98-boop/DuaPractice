@@ -1,0 +1,17 @@
+{
+  "channels": [
+    "Search",
+    "Social",
+    "Email"
+  ],
+  "spend": [
+    100,
+    200,
+    50
+  ],
+  "revenue": [
+    400,
+    500,
+    200
+  ]
+}

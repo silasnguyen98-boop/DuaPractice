@@ -1,0 +1,17 @@
+{
+  "segments": [
+    "New",
+    "Returning",
+    "VIP"
+  ],
+  "revenue": [
+    1000,
+    2400,
+    3000
+  ],
+  "orders": [
+    20,
+    30,
+    15
+  ]
+}

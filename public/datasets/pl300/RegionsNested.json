@@ -1,0 +1,10 @@
+[
+  {
+    "Region": "North",
+    "Target": 300
+  },
+  {
+    "Region": "South",
+    "Target": 250
+  }
+]

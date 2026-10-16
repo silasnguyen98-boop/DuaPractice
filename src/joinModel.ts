@@ -16,5 +16,5 @@ export function buildJoinRows(kind: JoinKind): JoinedRow[] {
 }
 
 export function joinQuery(kind: JoinKind): string {
-  return `SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\n${kind === 'FULL' ? 'FULL OUTER' : kind} JOIN Prices AS b\nON a.ID = b.ID;`
+  return `SELECT a.ID, a.Product, b.ID, b.Price\nFROM Products AS a\n${kind === 'FULL' ? 'FULL OUTER' : kind} JOIN Prices AS b\n    ON a.ID = b.ID;`
 }

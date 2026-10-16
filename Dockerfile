@@ -14,3 +14,15 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1
 ENTRYPOINT []
 CMD ["nginx", "-g", "daemon off;"]
+
+FROM node:24-alpine AS auth
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && mkdir /data && chown node:node /data
+COPY server ./server
+USER node
+ENV PORT=3001 AUTH_DATABASE_PATH=/data/auth.sqlite
+EXPOSE 3001
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:3001/api/health || exit 1
+CMD ["node", "server/auth.mjs"]

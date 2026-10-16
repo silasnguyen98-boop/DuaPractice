@@ -1,0 +1,1117 @@
+[
+  {
+    "id": "py-intermediate-01-01",
+    "language": "python",
+    "title": "1.1. Mutable và immutable objects",
+    "category": "Chương 1. Nâng cao về cấu trúc dữ liệu",
+    "intro": "Mutable là đối tượng có thể thay đổi nội dung, như list và dict.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Mutable là đối tượng có thể thay đổi nội dung, như list và dict. Immutable như int, str và tuple không cho thay nội dung trực tiếp.\n\nPhép gán tạo liên kết từ tên đến đối tượng, không tự sao chép. Thay đổi một list được nhiều tên tham chiếu sẽ được nhìn thấy qua các tên đó; gán lại một tên tới số mới không thay số cũ."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "a và b cùng tham chiếu list, còn y += 1 gắn y với một giá trị số mới. Tuple có thể chứa list mutable dù chính tuple không đổi phần tử."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[1, 2, 3]\n10 11"
+      }
+    ],
+    "example": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nx = 10\ny = x\ny += 1\nprint(x, y)",
+    "notes": [
+      "a và b cùng tham chiếu list, còn y += 1 gắn y với một giá trị số mới. Tuple có thể chứa list mutable dù chính tuple không đổi phần tử."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-01-02",
+    "language": "python",
+    "title": "1.2. Shallow copy và deep copy",
+    "category": "Chương 1. Nâng cao về cấu trúc dữ liệu",
+    "intro": "Shallow copy sao chép lớp ngoài nhưng vẫn dùng chung đối tượng lồng bên trong.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Shallow copy sao chép lớp ngoài nhưng vẫn dùng chung đối tượng lồng bên trong. Deep copy thường sao chép đệ quy cấu trúc để các phần mutable bên trong độc lập.\n\nChọn mức sao chép theo dữ liệu và mục đích, không dùng deepcopy mặc định cho mọi trường hợp. Với đối tượng tùy chỉnh hoặc tài nguyên ngoài, sao chép có thể cần quy tắc riêng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "List ngoài shallow khác original nhưng list con đầu vẫn dùng chung; deep giữ [[1], [2]]."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[[1, 9], [2]]\n[[1], [2]]\nFalse"
+      }
+    ],
+    "example": "from copy import copy, deepcopy\noriginal = [[1], [2]]\nshallow = copy(original)\ndeep = deepcopy(original)\nshallow[0].append(9)\nprint(original)\nprint(deep)\nprint(shallow is original)",
+    "notes": [
+      "List ngoài shallow khác original nhưng list con đầu vẫn dùng chung; deep giữ [[1], [2]]."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-01-03",
+    "language": "python",
+    "title": "1.3. Nested data structures",
+    "category": "Chương 1. Nâng cao về cấu trúc dữ liệu",
+    "intro": "Cấu trúc lồng kết hợp list, dict và tuple để mô tả dữ liệu nhiều tầng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Cấu trúc lồng kết hợp list, dict và tuple để mô tả dữ liệu nhiều tầng. Đọc đường đi từ lớp ngoài đến lớp trong trước khi truy cập.\n\nDùng get cho khóa có thể thiếu và kiểm tra kiểu nếu dữ liệu đến từ nguồn ngoài. Đừng giả định mỗi bản ghi đều có cùng số phần tử hoặc đủ trường."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "students là list, mỗi phần tử là dict và scores là dict bên trong; hai bước truy cập chọn tên môn."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "An 8\nBinh 9"
+      }
+    ],
+    "example": "students = [{\"name\": \"An\", \"scores\": {\"python\": 8}}, {\"name\": \"Binh\", \"scores\": {\"python\": 9}}]\nfor student in students:\n    print(student[\"name\"], student[\"scores\"].get(\"python\", 0))",
+    "notes": [
+      "students là list, mỗi phần tử là dict và scores là dict bên trong; hai bước truy cập chọn tên môn."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-01-04",
+    "language": "python",
+    "title": "1.4. Comprehension nâng cao",
+    "category": "Chương 1. Nâng cao về cấu trúc dữ liệu",
+    "intro": "Comprehension tạo cấu trúc mới từ iterable bằng biểu thức và điều kiện.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Comprehension tạo cấu trúc mới từ iterable bằng biểu thức và điều kiện. Có thể tạo list, dict hoặc set; nhiều for lồng nhau được đọc theo thứ tự từ trái sang phải.\n\nNếu biểu thức quá dài hoặc có tác dụng phụ, vòng lặp thường sẽ dễ hiểu hơn. Comprehension không cần được dùng cho mọi phép biến đổi."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "for row chọn hàng trước, for value chọn từng giá trị trong hàng; điều kiện chỉ giữ số chẵn khi tạo dict."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[1, 2, 3, 4]\n{2: 4, 4: 16}"
+      }
+    ],
+    "example": "matrix = [[1, 2], [3, 4]]\nflat = [value for row in matrix for value in row]\nsquares = {n: n * n for n in flat if n % 2 == 0}\nprint(flat)\nprint(squares)",
+    "notes": [
+      "for row chọn hàng trước, for value chọn từng giá trị trong hàng; điều kiện chỉ giữ số chẵn khi tạo dict."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-01-05",
+    "language": "python",
+    "title": "1.5. Unpacking và mở rộng cấu trúc",
+    "category": "Chương 1. Nâng cao về cấu trúc dữ liệu",
+    "intro": "Unpacking tách các giá trị vào nhiều biến.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Unpacking tách các giá trị vào nhiều biến. Một biến có dấu * nhận các phần còn lại thành list.\n\nKhi gọi hàm, * mở iterable thành đối số vị trí và ** mở mapping thành đối số tên. Cú pháp tương tự có thể dùng khi xây dựng list/dict mới."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "*middle nhận [2, 3]. Trong dict literal, khóa viết sau ghi đè khóa trùng viết trước."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "1 [2, 3] 4\n{'language': 'python', 'level': 'intermediate'}\n[0, 2, 3, 5]"
+      }
+    ],
+    "example": "first, *middle, last = [1, 2, 3, 4]\nprint(first, middle, last)\nbase = {\"language\": \"python\"}\nconfig = {**base, \"level\": \"intermediate\"}\nprint(config)\nprint([0, *middle, 5])",
+    "notes": [
+      "*middle nhận [2, 3]. Trong dict literal, khóa viết sau ghi đè khóa trùng viết trước."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-02-01",
+    "language": "python",
+    "title": "2.1. *args và **kwargs",
+    "category": "Chương 2. Hàm nâng cao trong Python",
+    "intro": "*args gom các đối số vị trí dư thành tuple; **kwargs gom các đối số tên dư thành dict.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "*args gom các đối số vị trí dư thành tuple; **kwargs gom các đối số tên dư thành dict. Tên args/kwargs là quy ước, dấu * và ** mới quyết định hành vi.\n\nDùng khi hàm thực sự cần đầu vào linh hoạt. Với giao diện rõ ràng, các parameter có tên thường dễ đọc và kiểm tra hơn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "values là tuple các số; options chứa label. Khi gọi, *[4, 5] truyền hai argument riêng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Total: 6\nSum: 9"
+      }
+    ],
+    "example": "def summarize(*values, **options):\n    label = options.get(\"label\", \"Total\")\n    return f\"{label}: {sum(values)}\"\n\nprint(summarize(1, 2, 3))\nprint(summarize(*[4, 5], label=\"Sum\"))",
+    "notes": [
+      "values là tuple các số; options chứa label. Khi gọi, *[4, 5] truyền hai argument riêng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-02-02",
+    "language": "python",
+    "title": "2.2. Lambda functions",
+    "category": "Chương 2. Hàm nâng cao trong Python",
+    "intro": "Lambda tạo hàm nhỏ bằng một biểu thức.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Lambda tạo hàm nhỏ bằng một biểu thức. Nó thích hợp cho key hoặc callback đơn giản, không phù hợp cho logic nhiều bước.\n\nDùng def khi cần đặt tên rõ nghĩa, viết docstring hoặc nhiều câu lệnh. Lambda vẫn có scope giống các hàm thông thường."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Key lấy tuổi từ phần tử thứ hai của tuple để sắp xếp; sorted trả list mới."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "10\n[('Binh', 18), ('An', 20)]"
+      }
+    ],
+    "example": "double = lambda value: value * 2\nprint(double(5))\npeople = [(\"An\", 20), (\"Binh\", 18)]\nprint(sorted(people, key=lambda person: person[1]))",
+    "notes": [
+      "Key lấy tuổi từ phần tử thứ hai của tuple để sắp xếp; sorted trả list mới."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-02-03",
+    "language": "python",
+    "title": "2.3. map, filter và sorted",
+    "category": "Chương 2. Hàm nâng cao trong Python",
+    "intro": "map biến đổi từng phần tử, filter giữ phần tử có predicate đúng, sorted tạo list theo thứ tự.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "map biến đổi từng phần tử, filter giữ phần tử có predicate đúng, sorted tạo list theo thứ tự. Trong Python 3, map và filter trả iterator được tiêu thụ khi duyệt.\n\nList comprehension thường dễ đọc cho thao tác đơn giản. Với sorted, key xác định giá trị so sánh và reverse=True đảo thứ tự."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "list chuyển iterator thành dữ liệu có thể in; sorted không sửa values tại chỗ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[1, 4, 9, 16]\n[2, 4]\n[4, 3, 2, 1]"
+      }
+    ],
+    "example": "values = [1, 2, 3, 4]\nprint(list(map(lambda n: n * n, values)))\nprint(list(filter(lambda n: n % 2 == 0, values)))\nprint(sorted(values, reverse=True))",
+    "notes": [
+      "list chuyển iterator thành dữ liệu có thể in; sorted không sửa values tại chỗ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-02-04",
+    "language": "python",
+    "title": "2.4. Scope và closure",
+    "category": "Chương 2. Hàm nâng cao trong Python",
+    "intro": "Python tìm tên ở scope local, enclosing, global và built-in.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Python tìm tên ở scope local, enclosing, global và built-in. Closure là hàm giữ truy cập đến biến ở scope bao ngoài sau khi hàm ngoài trả về.\n\nnonlocal cho phép gán lại biến ở enclosing scope. Tránh phụ thuộc quá nhiều vào global; đầu vào rõ ràng giúp dễ kiểm thử."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hàm trả về giữ count của lần gọi make_counter đó; hai lần gọi tăng từ 1 tới 2."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "1\n2"
+      }
+    ],
+    "example": "def make_counter():\n    count = 0\n    def next_count():\n        nonlocal count\n        count += 1\n        return count\n    return next_count\n\ncounter = make_counter()\nprint(counter())\nprint(counter())",
+    "notes": [
+      "Hàm trả về giữ count của lần gọi make_counter đó; hai lần gọi tăng từ 1 tới 2."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-02-05",
+    "language": "python",
+    "title": "2.5. Giới thiệu decorator",
+    "category": "Chương 2. Hàm nâng cao trong Python",
+    "intro": "Decorator nhận một hàm và trả về hàm được bọc hoặc thay thế.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Decorator nhận một hàm và trả về hàm được bọc hoặc thay thế. @decorator tương đương gán function = decorator(function).\n\nDùng functools.wraps để giữ metadata của hàm gốc. Wrapper nên chuyển tiếp đối số và kết quả, tránh làm mất giá trị return."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "wrapper in Start rồi trả kết quả 5; wraps giữ tên add thay vì wrapper."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Start\n5\nadd"
+      }
+    ],
+    "example": "from functools import wraps\ndef announce(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(\"Start\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\nprint(add(2, 3))\nprint(add.__name__)",
+    "notes": [
+      "wrapper in Start rồi trả kết quả 5; wraps giữ tên add thay vì wrapper."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-01",
+    "language": "python",
+    "title": "3.1. Class và object",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "Class mô tả một kiểu đối tượng; gọi class tạo instance của kiểu đó.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Class mô tả một kiểu đối tượng; gọi class tạo instance của kiểu đó. Mỗi instance có thể có trạng thái riêng.\n\nOOP hữu ích khi dữ liệu và hành vi liên quan nên được tổ chức cùng nhau. Không cần dùng class cho một phép tính đơn giản có thể viết bằng hàm."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "a và b là hai instance khác nhau, nên thuộc tính name có thể mang hai giá trị khác nhau."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "An Binh\nFalse"
+      }
+    ],
+    "example": "class Student:\n    pass\n\na = Student()\nb = Student()\na.name = \"An\"\nb.name = \"Binh\"\nprint(a.name, b.name)\nprint(a is b)",
+    "notes": [
+      "a và b là hai instance khác nhau, nên thuộc tính name có thể mang hai giá trị khác nhau."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-02",
+    "language": "python",
+    "title": "3.2. Attribute và method",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "Attribute lưu trạng thái; method là hàm thuộc class xử lý trạng thái đó.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Attribute lưu trạng thái; method là hàm thuộc class xử lý trạng thái đó. Tham số self đại diện instance khi gọi method qua đối tượng.\n\nAttribute class được dùng chung nếu không bị instance ghi đè; attribute instance lưu riêng. Tránh list mutable ở cấp class nếu muốn mỗi instance có dữ liệu riêng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Khi gọi s.introduce(), Python truyền s vào self; name là thuộc tính instance."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "An - DataLab"
+      }
+    ],
+    "example": "class Student:\n    school = \"DataLab\"\n    def introduce(self):\n        return f\"{self.name} - {self.school}\"\n\ns = Student()\ns.name = \"An\"\nprint(s.introduce())",
+    "notes": [
+      "Khi gọi s.introduce(), Python truyền s vào self; name là thuộc tính instance."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-03",
+    "language": "python",
+    "title": "3.3. Khởi tạo với __init__",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "__init__ khởi tạo trạng thái sau khi instance được tạo.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "__init__ khởi tạo trạng thái sau khi instance được tạo. Các argument khi gọi class được chuyển đến phương thức này.\n\n__init__ không trả một đối tượng khác và nên trả None. Tạo các list hoặc dict riêng trong self để tránh chia sẻ ngoài ý muốn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "scores được tạo mới mỗi lần khởi tạo; thêm điểm cho a không thêm điểm cho b."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "An [8]\nBinh []"
+      }
+    ],
+    "example": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.scores = []\n\na = Student(\"An\")\nb = Student(\"Binh\")\na.scores.append(8)\nprint(a.name, a.scores)\nprint(b.name, b.scores)",
+    "notes": [
+      "scores được tạo mới mỗi lần khởi tạo; thêm điểm cho a không thêm điểm cho b."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-04",
+    "language": "python",
+    "title": "3.4. Encapsulation và property",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "Encapsulation giữ dữ liệu và quy tắc cập nhật cùng nhau.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Encapsulation giữ dữ liệu và quy tắc cập nhật cùng nhau. Python thường dùng _name như quy ước nội bộ và property để kiểm soát truy cập thuộc tính.\n\nĐây không phải rào chắn bảo mật. Double underscore dùng name mangling để tránh va chạm tên, không tạo dữ liệu không thể truy cập."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Đọc balance qua property và cập nhật qua deposit để giữ quy tắc số tiền dương."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "120"
+      }
+    ],
+    "example": "class Account:\n    def __init__(self, balance):\n        self._balance = balance\n    @property\n    def balance(self):\n        return self._balance\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Amount must be positive\")\n        self._balance += amount\n\na = Account(100)\na.deposit(20)\nprint(a.balance)",
+    "notes": [
+      "Đọc balance qua property và cập nhật qua deposit để giữ quy tắc số tiền dương."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-05",
+    "language": "python",
+    "title": "3.5. Inheritance và polymorphism",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "Inheritance cho class con tái sử dụng và mở rộng hành vi class cha.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Inheritance cho class con tái sử dụng và mở rộng hành vi class cha. Override định nghĩa lại method; super() giúp gọi hành vi của lớp theo thứ tự phân giải method.\n\nPolymorphism cho phép dùng cùng một thao tác với các kiểu có giao diện phù hợp. Ưu tiên quan hệ thực sự có ý nghĩa; composition thường tốt khi quan hệ là có-một."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Cùng lời gọi speak chọn method của từng kiểu; không cần if theo tên class."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "meow\nwoof"
+      }
+    ],
+    "example": "class Animal:\n    def speak(self):\n        return \"sound\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"meow\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\n\nfor animal in [Cat(), Dog()]:\n    print(animal.speak())",
+    "notes": [
+      "Cùng lời gọi speak chọn method của từng kiểu; không cần if theo tên class."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-03-06",
+    "language": "python",
+    "title": "3.6. Special methods",
+    "category": "Chương 3. Lập trình hướng đối tượng (OOP)",
+    "intro": "Special methods như __str__, __len__ và __iter__ kết nối đối tượng với cú pháp và hàm Python quen thuộc.\n\nGọi str(obj), len(obj) hoặc iter(obj) thay vì gọi trực tiếp các method đặc biệt trong code sử dụng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Special methods như __str__, __len__ và __iter__ kết nối đối tượng với cú pháp và hàm Python quen thuộc.\n\nGọi str(obj), len(obj) hoặc iter(obj) thay vì gọi trực tiếp các method đặc biệt trong code sử dụng. Mỗi method cần tuân thủ kiểu và ý nghĩa mà giao thức yêu cầu."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "__str__ phải trả chuỗi; __len__ trả số nguyên không âm theo số lượng phần tử."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Course: 2 lessons\n2"
+      }
+    ],
+    "example": "class Course:\n    def __init__(self, lessons):\n        self.lessons = lessons\n    def __len__(self):\n        return len(self.lessons)\n    def __str__(self):\n        return f\"Course: {len(self)} lessons\"\n\nc = Course([\"OOP\", \"Debugging\"])\nprint(c)\nprint(len(c))",
+    "notes": [
+      "__str__ phải trả chuỗi; __len__ trả số nguyên không âm theo số lượng phần tử."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-04-01",
+    "language": "python",
+    "title": "4.1. Exception và thông báo lỗi",
+    "category": "Chương 4. Xử lý lỗi và Debugging",
+    "intro": "Exception báo lỗi phát sinh trong quá trình chạy.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Exception báo lỗi phát sinh trong quá trình chạy. Traceback cho biết đường gọi và vị trí lỗi; dòng cuối cho loại lỗi và thông điệp.\n\nPhân biệt lỗi cú pháp với lỗi runtime. Đọc lỗi trước khi sửa: dữ liệu không chuyển được thành số thường là ValueError, còn khóa thiếu trong dict là KeyError."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Bắt đúng ValueError giúp xử lý dữ liệu sai mà không che lỗi lập trình không liên quan."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "12\nInvalid number: bad"
+      }
+    ],
+    "example": "values = [\"12\", \"bad\"]\nfor value in values:\n    try:\n        print(int(value))\n    except ValueError:\n        print(\"Invalid number:\", value)",
+    "notes": [
+      "Bắt đúng ValueError giúp xử lý dữ liệu sai mà không che lỗi lập trình không liên quan."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-04-02",
+    "language": "python",
+    "title": "4.2. try, except, else và finally",
+    "category": "Chương 4. Xử lý lỗi và Debugging",
+    "intro": "try chứa thao tác có thể lỗi; except xử lý loại lỗi phù hợp; else chạy khi try không phát sinh lỗi; finally chạy khi rời khối để dọn dẹp.\n\nGiữ try nhỏ và không bắt mọi lỗi rồi bỏ qua.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "try chứa thao tác có thể lỗi; except xử lý loại lỗi phù hợp; else chạy khi try không phát sinh lỗi; finally chạy khi rời khối để dọn dẹp.\n\nGiữ try nhỏ và không bắt mọi lỗi rồi bỏ qua. Với file, context manager with thường giúp quản lý đóng file tốt hơn tự viết finally."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "else chỉ chạy khi chuyển đổi thành công; finally vẫn chạy nếu đổi chuỗi thành dữ liệu sai."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Converted: 12\nFinished"
+      }
+    ],
+    "example": "try:\n    value = int(\"12\")\nexcept ValueError:\n    print(\"Invalid\")\nelse:\n    print(\"Converted:\", value)\nfinally:\n    print(\"Finished\")",
+    "notes": [
+      "else chỉ chạy khi chuyển đổi thành công; finally vẫn chạy nếu đổi chuỗi thành dữ liệu sai."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-04-03",
+    "language": "python",
+    "title": "4.3. Custom exception",
+    "category": "Chương 4. Xử lý lỗi và Debugging",
+    "intro": "Tạo exception riêng bằng cách kế thừa Exception để biểu diễn lỗi nghiệp vụ rõ ràng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Tạo exception riêng bằng cách kế thừa Exception để biểu diễn lỗi nghiệp vụ rõ ràng. raise phát sinh lỗi khi điều kiện đầu vào không thỏa.\n\nChỉ tạo loại riêng khi người gọi cần phân biệt lỗi này; dùng ValueError cho trường hợp đơn giản cũng hợp lý. Giữ thông điệp có ngữ cảnh hữu ích."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Caller bắt lỗi riêng để xử lý; hàm không tự in thông báo rồi trả kết quả giả."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Score must be between 0 and 10"
+      }
+    ],
+    "example": "class InvalidScoreError(Exception):\n    pass\n\ndef validate_score(score):\n    if not 0 <= score <= 10:\n        raise InvalidScoreError(\"Score must be between 0 and 10\")\n    return score\n\ntry:\n    validate_score(12)\nexcept InvalidScoreError as error:\n    print(str(error))",
+    "notes": [
+      "Caller bắt lỗi riêng để xử lý; hàm không tự in thông báo rồi trả kết quả giả."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-04-04",
+    "language": "python",
+    "title": "4.4. Debugging cơ bản",
+    "category": "Chương 4. Xử lý lỗi và Debugging",
+    "intro": "Debug bằng cách tái hiện lỗi trên đầu vào nhỏ, kiểm tra giả định và thu hẹp nơi kết quả sai xuất hiện.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Debug bằng cách tái hiện lỗi trên đầu vào nhỏ, kiểm tra giả định và thu hẹp nơi kết quả sai xuất hiện. Có thể tạm in trạng thái hoặc dùng debugger.\n\nbreakpoint() mở debugger tương tác khi chạy ở terminal phù hợp; không gọi trong ví dụ web vì không có phiên nhập tương tác. assert hỗ trợ kiểm tra giả định khi phát triển, không thay xác thực dữ liệu production."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Kiểm tra số phần tử trước phép chia giúp tìm lỗi; câu assert có thể bị tắt trong chế độ tối ưu nên không dùng làm hàng rào kiểm tra đầu vào."
+      },
+      {
+        "title": "Khi chạy trên máy riêng",
+        "text": "Trong terminal, thêm breakpoint() tại dòng muốn dừng. Dùng p để xem biến, n để bước tiếp và c để tiếp tục; bỏ breakpoint sau khi tìm được lỗi.",
+        "code": "python app.py"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Debug: count = 2\nCheck passed"
+      }
+    ],
+    "example": "def average(values):\n    if not values:\n        raise ValueError(\"Empty input\")\n    total = sum(values)\n    print(\"Debug: count =\", len(values))\n    return total / len(values)\n\nassert average([2, 4]) == 3\nprint(\"Check passed\")",
+    "notes": [
+      "Kiểm tra số phần tử trước phép chia giúp tìm lỗi; câu assert có thể bị tắt trong chế độ tối ưu nên không dùng làm hàng rào kiểm tra đầu vào."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-04-05",
+    "language": "python",
+    "title": "4.5. Logging",
+    "category": "Chương 4. Xử lý lỗi và Debugging",
+    "intro": "Logging ghi sự kiện theo mức DEBUG, INFO, WARNING, ERROR, CRITICAL.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Logging ghi sự kiện theo mức DEBUG, INFO, WARNING, ERROR, CRITICAL. Logger của module giúp kiểm soát đầu ra mà không rải print khắp chương trình.\n\nỨng dụng nên cấu hình handler ở điểm vào; thư viện dùng logger riêng. Không ghi token, mật khẩu hoặc dữ liệu nhạy cảm vào log."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "INFO lọc DEBUG nên dòng Hidden detail không hiện; tham số log được đưa vào thông điệp qua placeholder."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "INFO: Loaded 3 records\nWARNING: One record is missing a field"
+      }
+    ],
+    "example": "import logging\nimport sys\nlogger = logging.getLogger(\"intermediate_demo\")\nlogger.handlers.clear()\nhandler = logging.StreamHandler(sys.stdout)\nhandler.setFormatter(logging.Formatter(\"%(levelname)s: %(message)s\"))\nlogger.addHandler(handler)\nlogger.setLevel(logging.INFO)\nlogger.propagate = False\nlogger.debug(\"Hidden detail\")\nlogger.info(\"Loaded %s records\", 3)\nlogger.warning(\"One record is missing a field\")\nlogger.handlers.clear()",
+    "notes": [
+      "INFO lọc DEBUG nên dòng Hidden detail không hiện; tham số log được đưa vào thông điệp qua placeholder."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-05-01",
+    "language": "python",
+    "title": "5.1. Module và package",
+    "category": "Chương 5. Module và tổ chức chương trình",
+    "intro": "Module thường là một file .py chứa hàm, class hoặc hằng số.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Module thường là một file .py chứa hàm, class hoặc hằng số. Package tổ chức nhiều module dưới một tên chung; package thông thường có __init__.py.\n\nPython cũng có namespace package không cần __init__.py, nhưng khóa bắt đầu với cấu trúc thông thường. Import thực thi code cấp module lần đầu, nên tránh tác dụng phụ ngoài ý muốn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "math là module có sẵn; dùng math.sqrt giữ rõ nguồn của hàm."
+      },
+      {
+        "title": "Một package nhỏ",
+        "text": "Đặt hàm dùng lại trong helpers.py, giữ code chạy chương trình trong app.py.",
+        "code": "project/\n    app.py\n    tools/\n        __init__.py\n        helpers.py"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "5.0\nmath"
+      }
+    ],
+    "example": "import math\nprint(math.sqrt(25))\nprint(math.__name__)",
+    "notes": [
+      "math là module có sẵn; dùng math.sqrt giữ rõ nguồn của hàm."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-05-02",
+    "language": "python",
+    "title": "5.2. Import nâng cao",
+    "category": "Chương 5. Module và tổ chức chương trình",
+    "intro": "Có thể import module, lấy tên cụ thể hoặc dùng bí danh.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Có thể import module, lấy tên cụ thể hoặc dùng bí danh. Import tương đối trong package giúp biểu đạt module cùng nhóm.\n\nTránh import * vì khó biết một tên đến từ đâu. Code chạy trực tiếp và code import nên được tách bằng if __name__ == \"__main__\"."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Import động phù hợp khi tên module chỉ biết lúc chạy; không dùng tên nhập tùy tiện từ người dùng để import."
+      },
+      {
+        "title": "Điểm vào chương trình",
+        "text": "Trong module của bạn, phần bảo vệ này chỉ chạy khi file là điểm vào. Để chạy package, dùng python -m package.module.",
+        "code": "def main():\n    print(\"Start\")\n\nif __name__ == \"__main__\":\n    main()"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "6.0\n3"
+      }
+    ],
+    "example": "from math import sqrt as square_root\nfrom importlib import import_module\nmath_module = import_module(\"math\")\nprint(square_root(36))\nprint(math_module.floor(3.8))",
+    "notes": [
+      "Import động phù hợp khi tên module chỉ biết lúc chạy; không dùng tên nhập tùy tiện từ người dùng để import."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-05-03",
+    "language": "python",
+    "title": "5.3. Virtual environment",
+    "category": "Chương 5. Module và tổ chức chương trình",
+    "intro": "Virtual environment tách interpreter và thư viện của dự án khỏi môi trường khác trên máy.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Virtual environment tách interpreter và thư viện của dự án khỏi môi trường khác trên máy. Tạo bằng python -m venv .venv rồi kích hoạt theo hệ điều hành.\n\nViệc kích hoạt thay đường dẫn lệnh trong shell. Không tạo venv trong trình duyệt DataLab; ví dụ chạy chỉ minh họa thông tin interpreter hiện tại. Các lệnh dưới thực hiện trên máy riêng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Một môi trường cho mỗi dự án giúp tránh xung đột phiên bản; không đưa .venv vào Git."
+      },
+      {
+        "title": "Lệnh trên macOS/Linux",
+        "text": "Nếu lệnh python không có trên máy, dùng python3 tương ứng. Windows kích hoạt bằng .venv\\Scripts\\Activate.ps1 trong PowerShell.",
+        "code": "python -m venv .venv\nsource .venv/bin/activate\npython -m pip --version"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Interpreter configured: True"
+      }
+    ],
+    "example": "import sys\nprint(\"Interpreter configured:\", bool(sys.prefix))",
+    "notes": [
+      "Một môi trường cho mỗi dự án giúp tránh xung đột phiên bản; không đưa .venv vào Git."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-05-04",
+    "language": "python",
+    "title": "5.4. Quản lý thư viện với pip",
+    "category": "Chương 5. Module và tổ chức chương trình",
+    "intro": "pip cài và quản lý các distribution package cho môi trường Python.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "pip cài và quản lý các distribution package cho môi trường Python. Dùng python -m pip để gắn đúng interpreter đang chọn.\n\nPackage được cài và tên module import không luôn giống nhau. Ghi phiên bản phụ thuộc để tái tạo môi trường; kiểm tra tương thích trước khi nâng cấp. Trong DataLab, thư viện chạy web dùng Pyodide, không phải venv của máy bạn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mẫu chỉ dùng standard library; các lệnh cài pip phải chạy ở terminal máy riêng."
+      },
+      {
+        "title": "Lệnh quản lý môi trường",
+        "text": "Ví dụ cài thư viện rồi ghi snapshot môi trường. requirements.txt là một cách đơn giản, không tự khóa mọi đặc điểm hệ thống.",
+        "code": "python -m pip install requests\npython -m pip freeze > requirements.txt\npython -m pip install -r requirements.txt"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Python: 3\nMetadata API ready"
+      }
+    ],
+    "example": "from importlib.metadata import version\nimport sys\nprint(\"Python:\", sys.version_info.major)\nprint(\"Metadata API ready\")",
+    "notes": [
+      "Mẫu chỉ dùng standard library; các lệnh cài pip phải chạy ở terminal máy riêng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-05-05",
+    "language": "python",
+    "title": "5.5. Tổ chức cấu trúc project",
+    "category": "Chương 5. Module và tổ chức chương trình",
+    "intro": "Tách nghiệp vụ, điểm vào, dữ liệu và kiểm thử thành các khu vực rõ ràng.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Tách nghiệp vụ, điểm vào, dữ liệu và kiểm thử thành các khu vực rõ ràng. Hàm nghiệp vụ nên nhận đầu vào và trả kết quả để dùng lại trong CLI, web hoặc test.\n\nĐừng import module chỉ để chạy toàn bộ chương trình. Đặt test riêng và giữ cấu hình/secret ngoài mã nguồn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "total_amount không phụ thuộc giao diện; main quyết định cách hiển thị kết quả."
+      },
+      {
+        "title": "Cấu trúc gợi ý",
+        "text": "Đây là ví dụ tổ chức nhỏ; quy mô lớn có thể dùng src-layout và cấu hình package.",
+        "code": "project/\n    app.py\n    analysis/\n        __init__.py\n        totals.py\n    tests/\n        test_totals.py\n    requirements.txt"
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "30"
+      }
+    ],
+    "example": "def total_amount(amounts):\n    return sum(amounts)\n\ndef main():\n    print(total_amount([10, 20]))\n\nif __name__ == \"__main__\":\n    main()",
+    "notes": [
+      "total_amount không phụ thuộc giao diện; main quyết định cách hiển thị kết quả."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-06-01",
+    "language": "python",
+    "title": "6.1. File handling nâng cao",
+    "category": "Chương 6. Làm việc với file và dữ liệu",
+    "intro": "with open(...) tự đóng file khi rời khối kể cả có exception.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "with open(...) tự đóng file khi rời khối kể cả có exception. Chỉ định encoding cho văn bản và mode phù hợp: r đọc, w ghi đè, a thêm cuối, b dùng dữ liệu nhị phân.\n\nVí dụ tạo thư mục tạm trong môi trường chạy và dọn sau khi hoàn tất. Đường dẫn trên máy của bạn không tự xuất hiện trong Python trình duyệt."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mode w sẽ ghi đè nội dung cũ; a nối thêm. Thư mục tạm và file chỉ tồn tại trong thời gian context."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Python\nDataLab"
+      }
+    ],
+    "example": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"notes.txt\"\n    with path.open(\"w\", encoding=\"utf-8\") as file:\n        file.write(\"Python\\n\")\n    with path.open(\"a\", encoding=\"utf-8\") as file:\n        file.write(\"DataLab\\n\")\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        print(file.read().strip())",
+    "notes": [
+      "Mode w sẽ ghi đè nội dung cũ; a nối thêm. Thư mục tạm và file chỉ tồn tại trong thời gian context."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-06-02",
+    "language": "python",
+    "title": "6.2. CSV và JSON",
+    "category": "Chương 6. Làm việc với file và dữ liệu",
+    "intro": "CSV mô tả bảng theo dòng/cột; JSON mô tả object, array và các giá trị cơ bản.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "CSV mô tả bảng theo dòng/cột; JSON mô tả object, array và các giá trị cơ bản. Dùng csv và json để đọc đúng định dạng thay vì tự split mọi chuỗi.\n\nCSV thường đọc các trường thành string; chuyển kiểu theo schema. JSON không hỗ trợ mọi đối tượng Python và có quy tắc true/false/null khác cú pháp Python."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "DictReader giữ tên cột; ép score về int trước khi serialize để JSON ghi số thay vì chuỗi."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[{\"name\": \"An\", \"score\": 8}, {\"name\": \"Binh\", \"score\": 9}]\n8"
+      }
+    ],
+    "example": "import csv, json\nfrom io import StringIO\ntext = \"name,score\\nAn,8\\nBinh,9\\n\"\nrows = list(csv.DictReader(StringIO(text)))\nfor row in rows:\n    row[\"score\"] = int(row[\"score\"])\nencoded = json.dumps(rows, ensure_ascii=False)\nprint(encoded)\nprint(json.loads(encoded)[0][\"score\"])",
+    "notes": [
+      "DictReader giữ tên cột; ép score về int trước khi serialize để JSON ghi số thay vì chuỗi."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-06-03",
+    "language": "python",
+    "title": "6.3. Đường dẫn với pathlib",
+    "category": "Chương 6. Làm việc với file và dữ liệu",
+    "intro": "Path biểu diễn đường dẫn và cung cấp thao tác đọc/ghi, kiểm tra tồn tại và duyệt thư mục.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Path biểu diễn đường dẫn và cung cấp thao tác đọc/ghi, kiểm tra tồn tại và duyệt thư mục. Dùng toán tử / để kết hợp các thành phần đường dẫn.\n\nPhân biệt tên file, phần mở rộng và đường dẫn tuyệt đối. Không ghép dấu phân cách bằng tay nếu cần code chạy trên nhiều hệ điều hành."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Path không tự tạo file chỉ vì bạn tạo object; write_text mới ghi dữ liệu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "report.csv .csv\nTrue\nvalue\n10"
+      }
+    ],
+    "example": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"report.csv\"\n    path.write_text(\"value\\n10\\n\", encoding=\"utf-8\")\n    print(path.name, path.suffix)\n    print(path.exists())\n    print(path.read_text(encoding=\"utf-8\").strip())",
+    "notes": [
+      "Path không tự tạo file chỉ vì bạn tạo object; write_text mới ghi dữ liệu."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-06-04",
+    "language": "python",
+    "title": "6.4. Regular expressions cơ bản",
+    "category": "Chương 6. Làm việc với file và dữ liệu",
+    "intro": "Regex mô tả mẫu để tìm hoặc kiểm tra văn bản.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Regex mô tả mẫu để tìm hoặc kiểm tra văn bản. re.search tìm một vị trí khớp; re.fullmatch yêu cầu toàn chuỗi khớp; re.findall lấy các kết quả.\n\nDùng raw string cho pattern có backslash. Chọn mẫu vừa đủ; regex không phải công cụ phù hợp cho mọi định dạng lồng hoặc việc xác thực email hoàn chỉnh."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Mẫu số tìm cả mã đơn và giá tiền; regex không tự hiểu ý nghĩa từng số."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "['101', '250', '102', '80']\nTrue"
+      }
+    ],
+    "example": "import re\ntext = \"Order 101 costs 250, order 102 costs 80\"\nprint(re.findall(r\"\\d+\", text))\nprint(re.fullmatch(r\"[A-Z]{2}-\\d{3}\", \"AB-123\") is not None)",
+    "notes": [
+      "Mẫu số tìm cả mã đơn và giá tiền; regex không tự hiểu ý nghĩa từng số."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-06-05",
+    "language": "python",
+    "title": "6.5. Xử lý dữ liệu có cấu trúc",
+    "category": "Chương 6. Làm việc với file và dữ liệu",
+    "intro": "Một pipeline nên tách đọc dữ liệu, kiểm tra schema, chuyển kiểu và tổng hợp.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Một pipeline nên tách đọc dữ liệu, kiểm tra schema, chuyển kiểu và tổng hợp. Làm rõ chính sách với bản ghi lỗi: báo lỗi, loại hay giữ riêng.\n\nKiểm tra có trường bắt buộc và kiểu phù hợp trước khi tính. Đừng dùng giá trị mặc định 0 để che lỗi nếu thiếu có ý nghĩa khác."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Dòng 002 được báo riêng; chỉ dữ liệu đã chuyển kiểu hợp lệ góp vào tổng."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Total: 12\nInvalid IDs: ['002']"
+      }
+    ],
+    "example": "import json\nrecords = json.loads('[ {\"id\": \"001\", \"amount\": \"12\"}, {\"id\": \"002\", \"amount\": \"bad\"} ]')\nvalid = []\nerrors = []\nfor record in records:\n    try:\n        valid.append({\"id\": record[\"id\"], \"amount\": int(record[\"amount\"])})\n    except (KeyError, ValueError, TypeError):\n        errors.append(record.get(\"id\", \"unknown\"))\nprint(\"Total:\", sum(row[\"amount\"] for row in valid))\nprint(\"Invalid IDs:\", errors)",
+    "notes": [
+      "Dòng 002 được báo riêng; chỉ dữ liệu đã chuyển kiểu hợp lệ góp vào tổng."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-07-01",
+    "language": "python",
+    "title": "7.1. Iterable và iterator",
+    "category": "Chương 7. Iterator và generator",
+    "intro": "Iterable là đối tượng có thể được duyệt qua iter(); iterator giữ trạng thái và cung cấp giá trị tiếp theo bằng next().",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Iterable là đối tượng có thể được duyệt qua iter(); iterator giữ trạng thái và cung cấp giá trị tiếp theo bằng next(). List là iterable; iterator của nó có thể được tiêu thụ.\n\nMột iterable có thể tạo iterator mới để duyệt lại, nhưng chính iterator thường không tự quay về đầu. Hiểu sự khác biệt để tránh dữ liệu bỗng rỗng."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Iterator đã tiêu thụ hết nên lượt hai rỗng, trong khi list gốc vẫn còn dữ liệu."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "[10, 20]\n[]\n[10, 20]"
+      }
+    ],
+    "example": "values = [10, 20]\niterator = iter(values)\nprint(list(iterator))\nprint(list(iterator))\nprint(list(values))",
+    "notes": [
+      "Iterator đã tiêu thụ hết nên lượt hai rỗng, trong khi list gốc vẫn còn dữ liệu."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-07-02",
+    "language": "python",
+    "title": "7.2. iter() và next()",
+    "category": "Chương 7. Iterator và generator",
+    "intro": "iter tạo iterator; next lấy một giá trị.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "iter tạo iterator; next lấy một giá trị. Khi hết dữ liệu, next không có default sẽ raise StopIteration.\n\nCó thể truyền giá trị mặc định để nhận dấu hiệu kết thúc mà không phát sinh exception. for tự xử lý giao thức này trong quá trình duyệt."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Default done được trả khi iterator hết; dữ liệu này không được thêm vào iterable gốc."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "10\n20\ndone"
+      }
+    ],
+    "example": "iterator = iter([10, 20])\nprint(next(iterator))\nprint(next(iterator))\nprint(next(iterator, \"done\"))",
+    "notes": [
+      "Default done được trả khi iterator hết; dữ liệu này không được thêm vào iterable gốc."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-07-03",
+    "language": "python",
+    "title": "7.3. Generator với yield",
+    "category": "Chương 7. Iterator và generator",
+    "intro": "Hàm có yield tạo generator.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Hàm có yield tạo generator. Mỗi next chạy đến yield tiếp theo rồi tạm dừng và giữ trạng thái; phần thân không chạy toàn bộ ngay khi gọi hàm.\n\nGenerator xử lý theo yêu cầu nên hữu ích với chuỗi dài. Nó vẫn có thể giữ bộ nhớ qua biến local hoặc dữ liệu mà nó tham chiếu."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hai giá trị đầu là 0 và 1; list lấy phần còn lại [4, 9], không bắt đầu lại."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "0\n1\n[4, 9]"
+      }
+    ],
+    "example": "def squares(limit):\n    for number in range(limit):\n        yield number * number\n\ngenerator = squares(4)\nprint(next(generator))\nprint(next(generator))\nprint(list(generator))",
+    "notes": [
+      "Hai giá trị đầu là 0 và 1; list lấy phần còn lại [4, 9], không bắt đầu lại."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-07-04",
+    "language": "python",
+    "title": "7.4. Generator expression",
+    "category": "Chương 7. Iterator và generator",
+    "intro": "Generator expression dùng dấu ngoặc tròn để tạo chuỗi giá trị theo yêu cầu.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Generator expression dùng dấu ngoặc tròn để tạo chuỗi giá trị theo yêu cầu. List comprehension tạo sẵn list nên cần bộ nhớ cho toàn bộ kết quả.\n\nDùng generator cho sum hoặc thao tác duyệt một lần. Nếu cần random access, duyệt lại nhiều lần hoặc len, list có thể phù hợp hơn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "sum tiêu thụ generator; list(values) sau đó rỗng. Không đồng nhất lazy với không dùng bộ nhớ."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "30\n[]\n[0, 1, 4]"
+      }
+    ],
+    "example": "values = (n * n for n in range(5))\nprint(sum(values))\nprint(list(values))\nprint([n * n for n in range(3)])",
+    "notes": [
+      "sum tiêu thụ generator; list(values) sau đó rỗng. Không đồng nhất lazy với không dùng bộ nhớ."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-08-01",
+    "language": "python",
+    "title": "8.1. Clean code và PEP 8",
+    "category": "Chương 8. Viết code Python hiệu quả",
+    "intro": "Code dễ đọc dùng tên diễn tả ý nghĩa, hàm có nhiệm vụ rõ ràng và định dạng nhất quán.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Code dễ đọc dùng tên diễn tả ý nghĩa, hàm có nhiệm vụ rõ ràng và định dạng nhất quán. PEP 8 là hướng dẫn phong cách, không phải thước đo đúng sai thuật toán.\n\nDùng snake_case cho hàm/biến, PascalCase cho class và 4 dấu cách thụt lề. Ưu tiên quy ước của project và tránh tên khó phân biệt như l hoặc O."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Tên rõ nghĩa cho biết dữ liệu và nhiệm vụ; docstring mô tả hợp đồng thay vì lặp lại từng câu lệnh."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "60"
+      }
+    ],
+    "example": "def calculate_total(prices):\n    \"\"\"Return the sum of item prices.\"\"\"\n    return sum(prices)\n\nitem_prices = [10, 20, 30]\nprint(calculate_total(item_prices))",
+    "notes": [
+      "Tên rõ nghĩa cho biết dữ liệu và nhiệm vụ; docstring mô tả hợp đồng thay vì lặp lại từng câu lệnh."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-08-02",
+    "language": "python",
+    "title": "8.2. Type hints",
+    "category": "Chương 8. Viết code Python hiệu quả",
+    "intro": "Type hints ghi ý định kiểu đầu vào/đầu ra để người đọc, IDE và công cụ kiểm tra tĩnh hiểu code.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Type hints ghi ý định kiểu đầu vào/đầu ra để người đọc, IDE và công cụ kiểm tra tĩnh hiểu code. Python không tự kiểm tra annotation khi gọi hàm.\n\nGiữ runtime validation cho dữ liệu ngoài. Ví dụ dùng cú pháp list[int] trên Python 3.9+; annotation không biến str thành int."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Annotation là thông tin kiểu; kết quả vẫn được quyết định bởi code chạy trong hàm."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "6\nint"
+      }
+    ],
+    "example": "def total(values: list[int]) -> int:\n    return sum(values)\n\nprint(total([1, 2, 3]))\nprint(total.__annotations__[\"return\"].__name__)",
+    "notes": [
+      "Annotation là thông tin kiểu; kết quả vẫn được quyết định bởi code chạy trong hàm."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-08-03",
+    "language": "python",
+    "title": "8.3. List comprehension hay generator",
+    "category": "Chương 8. Viết code Python hiệu quả",
+    "intro": "List comprehension phù hợp khi cần lưu kết quả, truy cập index hoặc duyệt lại.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "List comprehension phù hợp khi cần lưu kết quả, truy cập index hoặc duyệt lại. Generator phù hợp khi chỉ cần xử lý một lượt.\n\nChọn theo cách sử dụng chứ không mặc định cú pháp ngắn hơn là nhanh hơn. Đừng nén logic khó hiểu vào một biểu thức."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "saved hỗ trợ index và len, còn stream được tiêu thụ bởi sum."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "4\n30\n5"
+      }
+    ],
+    "example": "numbers = range(5)\nsaved = [n * n for n in numbers]\nstream = (n * n for n in numbers)\nprint(saved[2])\nprint(sum(stream))\nprint(len(saved))",
+    "notes": [
+      "saved hỗ trợ index và len, còn stream được tiêu thụ bởi sum."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-08-04",
+    "language": "python",
+    "title": "8.4. Hiệu năng cơ bản",
+    "category": "Chương 8. Viết code Python hiệu quả",
+    "intro": "Bắt đầu bằng thuật toán và cấu trúc dữ liệu phù hợp, sau đó đo với đầu vào đại diện.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Bắt đầu bằng thuật toán và cấu trúc dữ liệu phù hợp, sau đó đo với đầu vào đại diện. timeit có thể đo một thao tác nhỏ, nhưng kết quả phụ thuộc máy, dữ liệu và cách chạy.\n\nKiểm tra thành viên trong set thường nhanh hơn quét list lớn nhờ hash lookup trung bình; tạo set cũng có chi phí. Không tối ưu trước khi biết điểm nghẽn."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hai cách cho cùng kết quả; ví dụ không tuyên bố một tỷ lệ tốc độ cố định."
+      },
+      {
+        "title": "Đo trên máy riêng",
+        "text": "Lệnh đo cùng một thao tác nhiều lượt. So sánh với workload thực và tính cả chi phí tạo cấu trúc nếu chỉ dùng một lần.",
+        "code": "python -m timeit -s \"values = set(range(1000))\" \"999 in values\""
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "True\nTrue\n1000"
+      }
+    ],
+    "example": "values = list(range(1000))\nlookup = set(values)\nprint(999 in values)\nprint(999 in lookup)\nprint(len(lookup))",
+    "notes": [
+      "Hai cách cho cùng kết quả; ví dụ không tuyên bố một tỷ lệ tốc độ cố định."
+    ],
+    "stages": []
+  },
+  {
+    "id": "py-intermediate-08-05",
+    "language": "python",
+    "title": "8.5. Unit testing với unittest",
+    "category": "Chương 8. Viết code Python hiệu quả",
+    "intro": "Unit test kiểm tra hành vi mong đợi của một phần code nhỏ.",
+    "sections": [
+      {
+        "title": "Hiểu khái niệm",
+        "text": "Unit test kiểm tra hành vi mong đợi của một phần code nhỏ. unittest.TestCase cung cấp assertEqual, assertTrue và assertRaises để diễn tả kết quả.\n\nChọn cả đầu vào bình thường, biên và lỗi. Test phải giúp phát hiện thay đổi hành vi, không chỉ sao chép cách hàm được viết. Ví dụ chạy suite không tương tác để phù hợp trình duyệt."
+      },
+      {
+        "title": "Đọc ví dụ từng bước",
+        "text": "Hai test xác nhận kết quả trung bình và hợp đồng lỗi khi list rỗng; không dùng unittest.main() để tránh tương tác với tham số của môi trường web."
+      },
+      {
+        "title": "Kết quả mẫu",
+        "text": "Đối chiếu với đầu ra khi chạy ví dụ.",
+        "code": "Tests: 2\nPassed: True"
+      }
+    ],
+    "example": "import unittest\nimport io\ndef average(values):\n    if not values:\n        raise ValueError(\"Empty input\")\n    return sum(values) / len(values)\n\nclass AverageTests(unittest.TestCase):\n    def test_average(self):\n        self.assertEqual(average([2, 4]), 3)\n    def test_empty(self):\n        with self.assertRaises(ValueError):\n            average([])\n\nstream = io.StringIO()\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(AverageTests)\nresult = unittest.TextTestRunner(stream=stream).run(suite)\nprint(\"Tests:\", result.testsRun)\nprint(\"Passed:\", result.wasSuccessful())",
+    "notes": [
+      "Hai test xác nhận kết quả trung bình và hợp đồng lỗi khi list rỗng; không dùng unittest.main() để tránh tương tác với tham số của môi trường web."
+    ],
+    "stages": []
+  }
+]
