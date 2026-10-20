@@ -5,7 +5,7 @@ Mở `/garden`, mục **Khu vườn của tôi** trong menu tài khoản hoặc 
 ## Cách chơi
 
 - Khởi đầu: 3 ô đất, 3 hạt cúc, 4 nước, 1 phân bón, 0 Coins.
-- Chọn hạt trong danh sách, gieo vào ô trống. Tưới tiêu tốn 1 nước, tăng 1 điểm lớn lên; bón tiêu tốn 1 phân, tăng 2 điểm. Cây không héo khi vắng mặt.
+- Bấm **Gieo hạt** ở một ô đất trống để mở pop-up chọn giống. Mỗi giống hiện hình hoa, số hạt còn lại, thời gian nở và Coins thu hoạch; chọn giống để gieo ngay vào đúng ô. Giống hết hạt hoặc chưa mở khóa không thể chọn. Tưới tiêu tốn 1 nước, tăng 1 điểm lớn lên; bón tiêu tốn 1 phân, tăng 2 điểm. Cây không héo khi vắng mặt.
 - Hoa đủ điểm có thể thu hoạch một lần. Cúc: 4 điểm / 18 Coins; hướng dương: 5 / 28; hồng: 6 / 42; lan: 7 / 65.
 - Mua hạt và đồ trang trí bằng Coins. Vật phẩm hiện trực tiếp trong cảnh vườn: hàng rào phía sau, chậu bên trái, đèn bên phải và bướm bay giữa vườn. Cửa hàng có thẻ xem trước và trạng thái đã đặt; danh sách sở hữu thu gọn dưới ô đất. Mở thêm đất giá 30 Coins, tăng 10 cho mỗi ô tiếp theo, tối đa 12 ô.
 
