@@ -17,8 +17,8 @@ export function GardenKeeperCharacter(){
 export function GardenKeeperButton({onClick,pending}:{onClick:()=>void;pending:number}){
  return <button className="garden-keeper-trigger" onClick={onClick} aria-label="Nói chuyện với Người giữ vườn" aria-haspopup="dialog"><span className="garden-keeper-bubble">Nhiệm vụ & nhật ký<span aria-hidden="true">{pending>0?'!':'✓'}</span></span><GardenKeeperCharacter/><span className="garden-keeper-name">Người giữ vườn</span></button>
 }
-export default function GardenKeeperDialog({garden,onClose}:{garden:GardenState;onClose:()=>void}){
- const [tab,setTab]=useState<'missions'|'journal'>('missions')
+export default function GardenKeeperDialog({garden,onClose,initialTab='missions'}:{garden:GardenState;onClose:()=>void;initialTab?:'missions'|'journal'}){
+ const [tab,setTab]=useState<'missions'|'journal'>(initialTab)
  const dialog=useRef<HTMLDialogElement>(null),missionsTab=useRef<HTMLButtonElement>(null),journalTab=useRef<HTMLButtonElement>(null)
  useEffect(()=>{
   const element=dialog.current,previous=document.activeElement as HTMLElement|null,overflow=document.body.style.overflow
