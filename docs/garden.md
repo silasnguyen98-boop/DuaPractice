@@ -64,3 +64,7 @@ Mốc ngày: 5 phút → 2 nước; 10 → 5 Coins; 20 → 1 phân; 30 → 1 h�
 ## Hướng hình ảnh
 
 Giao diện dùng bãi cỏ làm sân chơi, luống đất nổi thay cho thẻ cây, tài nguyên dạng túi đồ và thanh XP gọn. Nút tưới/bón/thu hoạch có màu và độ nổi riêng. Cửa hàng đứng trước nhiệm vụ trong cột phụ; trang trí nằm trong cảnh vườn. Kiểu game nằm trong `src/GardenGame.css`; hỗ trợ điện thoại và tùy chọn giảm chuyển động.
+
+## Người giữ vườn
+
+NPC đứng trong cảnh vườn. Bấm nhân vật để mở sổ tay có hai tab Nhiệm vụ và Nhật ký; các bảng này không còn chiếm cột bên cạnh. Sổ tay đọc cùng dữ liệu máy chủ đang có, cập nhật theo đồng bộ vườn; quà vẫn tự nhận, không cần bấm NPC để nhận. Nhật ký hiện toàn bộ tối đa 20 sự kiện đang được lưu, kèm giờ Việt Nam. Hỗ trợ bàn phím, Escape, trả focus về NPC và màn hình điện thoại.
