@@ -68,3 +68,7 @@ Giao diện dùng bãi cỏ làm sân chơi, luống đất nổi thay cho thẻ
 ## Người giữ vườn
 
 NPC đứng trong cảnh vườn. Bấm nhân vật để mở sổ tay có hai tab Nhiệm vụ và Nhật ký; các bảng này không còn chiếm cột bên cạnh. Sổ tay đọc cùng dữ liệu máy chủ đang có, cập nhật theo đồng bộ vườn; quà vẫn tự nhận, không cần bấm NPC để nhận. Nhật ký hiện toàn bộ tối đa 20 sự kiện đang được lưu, kèm giờ Việt Nam. Hỗ trợ bàn phím, Escape, trả focus về NPC và màn hình điện thoại.
+
+## Sân chơi tràn màn hình
+
+Trang Garden dùng toàn bộ chiều ngang trình duyệt, không có khung bo hoặc cột cửa hàng. HUD vật phẩm/XP gọn phía trên; cửa hàng và hướng dẫn mở bằng nút trong thanh công cụ. NPC vẫn ở trong cảnh. Khi hết hạt, pop-up chọn giống dẫn thẳng sang cửa hàng. Footer và menu chế độ học được ẩn riêng trên trang Garden để ưu tiên sân chơi; logo/tài khoản vẫn dùng để điều hướng. Trên điện thoại, ô đất xếp hai cột và cuộn dọc khi vườn lớn lên.

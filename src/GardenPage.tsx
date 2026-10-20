@@ -1,24 +1,26 @@
 import {useCallback,useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowUpRight,Check,Coins,Droplets,Flower2,Leaf,LockKeyhole,Plus,Shovel,Sparkles,Sprout} from 'lucide-react'
+import {ArrowLeft,ArrowUpRight,Check,Coins,Droplets,Flower2,Leaf,Plus,Shovel,Sparkles,Sprout,Store,HelpCircle} from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import {useAuth} from './authState'
 import type useLearningRoute from './useLearningRoute'
 import type {GardenState} from './gardenModel'
 import catalog from './gardenCatalog.json'
 import GardenFlower from './GardenFlower'
-import GardenDecoration from './GardenDecoration'
 import GardenScenery from './GardenScenery'
 import GardenSeedDialog from './GardenSeedDialog'
 import GardenKeeperDialog from './GardenKeeper'
+import GardenPanel from './GardenPanel'
+import GardenShop from './GardenShop'
 import './GardenPage.css'
 import './GardenGame.css'
+import './GardenFullscreen.css'
 export default function GardenPage({route}:{route:ReturnType<typeof useLearningRoute>}){
  const {user,loading,requestLogin}=useAuth()
  return <div className="app-shell general-shell garden-shell"><AppNavigation section="garden" trail="Khu vườn của tôi" language={route.language} onLanguage={route.setLanguage} onSection={route.setSection}/>{loading?<main className="garden-main"><p role="status">Đang mở khu vườn…</p></main>:user?<GardenSession key={user.id} name={user.name}/>:<main className="garden-main garden-guest"><Sprout size={52}/><h1>Một khu vườn của riêng bạn</h1><p>Học thêm một chút, vườn thêm một bông hoa.</p><button onClick={()=>requestLogin()}>Đăng nhập để bắt đầu</button></main>}</div>
 }
 function GardenSession({name}:{name:string}){
- const [garden,setGarden]=useState<GardenState|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[plantPlot,setPlantPlot]=useState<number|null>(null),[tab,setTab]=useState<'seeds'|'decorations'>('seeds')
- const [keeperOpen,setKeeperOpen]=useState(false)
+ const [garden,setGarden]=useState<GardenState|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[plantPlot,setPlantPlot]=useState<number|null>(null)
+ const [keeperOpen,setKeeperOpen]=useState(false),[shopOpen,setShopOpen]=useState(false),[guideOpen,setGuideOpen]=useState(false)
  const inFlight=useRef(false),alive=useRef(true)
  const [clock,setClock]=useState(Date.now)
  const [effect,setEffect]=useState<{plot:number;type:string;key:number}|null>(null)
@@ -43,8 +45,8 @@ function GardenSession({name}:{name:string}){
   }catch(failure){await load();if(alive.current)setError(failure instanceof Error?failure.message:'Kết nối gián đoạn. Tải lại vườn trước khi thử tiếp.');return false}
   finally{inFlight.current=false;if(alive.current)setBusy(false)}
  }
- return <main className="garden-main"><a className="garden-back" href="/profile"><ArrowLeft size={14}/>Hồ sơ của tôi</a><header className="garden-heading"><div><p className="garden-eyebrow">DUA GARDEN · GIEO TRI THỨC, GẶT NIỀM VUI</p><h1>Khu vườn của {name}</h1><p>Mỗi ngày học một chút, để những điều tốt đẹp lớn lên.</p></div><a href="/my-learning">Học để nuôi vườn <ArrowUpRight size={16}/></a></header>
- {error&&plantPlot===null&&<div className="garden-error" role="alert">{error} <button onClick={()=>void load()} disabled={busy}>Tải lại vườn</button></div>}
+ return <main className="garden-main garden-immersive"><a className="garden-back" href="/profile"><ArrowLeft size={14}/>Hồ sơ của tôi</a><header className="garden-heading"><div><p className="garden-eyebrow">DUA GARDEN · GIEO TRI THỨC, GẶT NIỀM VUI</p><h1>Khu vườn của {name}</h1><p>Mỗi ngày học một chút, để những điều tốt đẹp lớn lên.</p></div><a href="/my-learning">Học để nuôi vườn <ArrowUpRight size={16}/></a><div className="garden-world-tools"><button aria-label="Mở tiệm hạt và trang trí" aria-haspopup="dialog" onClick={()=>{setError('');setShopOpen(true)}}><Store size={18}/><span>Tiệm hạt & đồ xinh</span></button><button aria-label="Mở hướng dẫn chơi" aria-haspopup="dialog" onClick={()=>setGuideOpen(true)}><HelpCircle size={18}/><span>Cách chơi</span></button></div></header>
+ {error&&plantPlot===null&&!shopOpen&&<div className="garden-error" role="alert">{error} <button onClick={()=>void load()} disabled={busy}>Tải lại vườn</button></div>}
  {message&&<p className="garden-message" role="status"><Check size={16}/>{message}</p>}
  {!garden?<p role="status">{error?'Khu vườn đang chờ kết nối lại.':'Đang chuẩn bị khu vườn…'}</p>:<>
  <div className="garden-game-hud"><section className="garden-wallet" aria-label="Túi vật phẩm">{[{icon:Droplets,value:garden.water,label:'Nước tưới',color:'water'},{icon:Leaf,value:garden.fertilizer,label:'Phân bón',color:'fertilizer'},{icon:Sprout,value:Object.values(garden.seeds).reduce((a,b)=>a+b,0),label:'Hạt giống',color:'seeds'},{icon:Coins,value:garden.coins,label:'DUA Coins',color:'coins'}].map(item=><div className={`garden-resource ${item.color}`} key={item.label}><span><item.icon size={22}/></span><div><strong>{item.value}</strong><small>{item.label}</small></div></div>)}</section>
@@ -57,11 +59,12 @@ function GardenSession({name}:{name:string}){
  </div>
  <details className="garden-decoration-inventory" aria-label="Trang trí đang sở hữu"><summary><Sparkles size={14}/>{garden.decorations.length?`Đã trang trí · ${garden.decorations.length} vật phẩm`:'Góc vườn chờ một chút sắc màu'}</summary><div>{garden.decorations.length?garden.decorations.map(id=>{const item=catalog.decorations.find(d=>d.id===id);return item?<span key={id}>{item.name}</span>:null}):<p>Chọn món bạn thích ở tiệm. Đồ mua về sẽ được đặt vào cảnh vườn phía trên.</p>}</div></details>
  <div className="garden-plant-help"><Sprout size={16}/><p>Bấm <strong>Gieo hạt</strong> ở ô đất để chọn hạt trong túi.<small>Cây tự lớn khi bạn vắng mặt. Tưới và bón phân giúp hoa nở nhanh hơn.</small></p></div></section>
- <section className="garden-guide"><span className="garden-eyebrow">HỌC TẬP NUÔI DƯỠNG KHU VƯỜN</span><h2>Mỗi nỗ lực, một món quà</h2><div>{[{icon:Droplets,title:'Xong một bài học',detail:'+2 nước tưới cho mầm xanh'},{icon:Leaf,title:'Đúng bài thực hành',detail:'+1 phân bón, cây lớn nhanh hơn'},{icon:Sprout,title:'Ghé học mỗi ngày',detail:'+1 hạt cúc mỗi ngày điểm danh'},{icon:Flower2,title:'Hoàn thành một lớp',detail:'Mở khóa lan ánh trăng và +1 hạt'},{icon:Sparkles,title:'Streak 3 · 7 · 14 · 30 ngày',detail:'Nước, chậu gốm, hạt hồng và đèn sao'},{icon:Coins,title:'Thu hoạch hoa nở',detail:'Đổi Coins lấy hạt, đất và đồ trang trí'}].map(item=><article key={item.title}><item.icon size={19}/><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div><p className="garden-reward-note">Nước và phân nhận một lần cho mỗi bài; hoa hiếm một lần cho mỗi lớp; mỗi mốc streak nhận một lần. Giờ học chỉ tính trên trang bài học đang mở, có tương tác; tạm dừng khi rời tab hoặc không thao tác 90 giây. Bài học đã hoàn thành trước đây cũng được tính. DUA Coins chỉ dùng trong khu vườn.</p></section></div>
- <aside className="garden-sidebar"><section className="garden-shop" id="garden-shop"><span className="garden-eyebrow">THÊM SẮC CHO VƯỜN</span><h2>Tiệm hạt & đồ xinh</h2><div className="garden-shop-tabs" role="group" aria-label="Danh mục cửa hàng"><button aria-pressed={tab==='seeds'} onClick={()=>setTab('seeds')}>Hạt giống</button><button aria-pressed={tab==='decorations'} onClick={()=>setTab('decorations')}>Trang trí</button></div>{tab==='seeds'?catalog.flowers.map(f=>{const locked=f.rare&&!garden.unlocks.includes(f.id);return <article className="garden-shop-item" key={f.id}><div className="garden-shop-flower"><GardenFlower flower={f.id} growth={f.growth} max={f.growth}/></div><div><h3>{f.name}{f.rare&&<span>Hiếm</span>}</h3><p>{locked?'Hoàn thành một lớp để mở':`${Math.round(f.durationSeconds/60)} phút · thu ${f.coins} Coins`}</p><small>Trong túi: {garden.seeds[f.id]??0} hạt</small></div><button disabled={busy||locked||garden.coins<f.price} aria-label={`Mua hạt ${f.name}`} onClick={()=>void act({type:'buy-seed',flower:f.id},`Đã mua 1 hạt ${f.name}.`)}>{locked?<LockKeyhole size={14}/>:<><Coins size={12}/>{f.price}</>}</button></article>}):<div className="garden-decor-catalog">{catalog.decorations.map(d=>{const owned=garden.decorations.includes(d.id),exclusive=Boolean('rewardOnly' in d&&d.rewardOnly);return <article className={`garden-decor-card${owned?' is-owned':''}`} key={d.id}><div className={`garden-decor-preview preview-${d.id}`}><GardenDecoration id={d.id}/>{owned&&<span className="garden-decor-owned"><Check size={11}/>Đã đặt</span>}</div><h3>{d.name}</h3><p>{exclusive?'Kỷ niệm streak 30 ngày':d.id==='pot'?'Một chậu hoa ở lối vào':d.id==='fence'?'Hàng rào nép bên đồi cỏ':d.id==='butterfly'?'Cánh bướm bay giữa vườn':'Ánh đèn ấm bên góc nhỏ'}</p><button disabled={busy||owned||exclusive||garden.coins<d.price} aria-label={`Mua ${d.name}`} onClick={()=>void act({type:'buy-decoration',decoration:d.id},`Đã đặt ${d.name} vào vườn.`)}>{owned?<><Check size={13}/>Đang trang trí</>:exclusive?<><LockKeyhole size={12}/>Quà streak</>:<><Coins size={13}/>{d.price}<span>Chọn mua</span></>}</button></article>})}</div>}</section>
- </aside></div>
+</div>
+ </div>
  </>}
+ {garden&&shopOpen&&<GardenPanel title="Tiệm hạt & đồ xinh" onClose={()=>{if(!inFlight.current){setShopOpen(false);setError('')}}}><GardenShop garden={garden} busy={busy} error={error} onAction={act}/></GardenPanel>}
+ {guideOpen&&<GardenPanel title="Cách chơi DUA Garden" onClose={()=>setGuideOpen(false)}> <section className="garden-guide"><span className="garden-eyebrow">HỌC TẬP NUÔI DƯỠNG KHU VƯỜN</span><h2>Mỗi nỗ lực, một món quà</h2><div>{[{icon:Droplets,title:'Xong một bài học',detail:'+2 nước tưới cho mầm xanh'},{icon:Leaf,title:'Đúng bài thực hành',detail:'+1 phân bón, cây lớn nhanh hơn'},{icon:Sprout,title:'Ghé học mỗi ngày',detail:'+1 hạt cúc mỗi ngày điểm danh'},{icon:Flower2,title:'Hoàn thành một lớp',detail:'Mở khóa lan ánh trăng và +1 hạt'},{icon:Sparkles,title:'Streak 3 · 7 · 14 · 30 ngày',detail:'Nước, chậu gốm, hạt hồng và đèn sao'},{icon:Coins,title:'Thu hoạch hoa nở',detail:'Đổi Coins lấy hạt, đất và đồ trang trí'}].map(item=><article key={item.title}><item.icon size={19}/><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div><p className="garden-reward-note">Nước và phân nhận một lần cho mỗi bài; hoa hiếm một lần cho mỗi lớp; mỗi mốc streak nhận một lần. Giờ học chỉ tính trên trang bài học đang mở, có tương tác; tạm dừng khi rời tab hoặc không thao tác 90 giây. Bài học đã hoàn thành trước đây cũng được tính. DUA Coins chỉ dùng trong khu vườn.</p></section></GardenPanel>}
  {garden&&keeperOpen&&<GardenKeeperDialog garden={garden} onClose={()=>setKeeperOpen(false)}/>}
- {garden&&plantPlot!==null&&<GardenSeedDialog plot={plantPlot} garden={garden} busy={busy} error={error} onClose={()=>{if(!inFlight.current){setPlantPlot(null);setError('')}}} onPlant={flower=>{void (async()=>{if(await act({type:'plant',plot:plantPlot,flower},'Đã gieo hạt. Chăm sóc để đón bông hoa đầu tiên nhé!'))setPlantPlot(null)})()}}/>}
+ {garden&&plantPlot!==null&&<GardenSeedDialog plot={plantPlot} garden={garden} busy={busy} error={error} onClose={()=>{if(!inFlight.current){setPlantPlot(null);setError('')}}} onShop={()=>{setPlantPlot(null);setError('');setShopOpen(true)}} onPlant={flower=>{void (async()=>{if(await act({type:'plant',plot:plantPlot,flower},'Đã gieo hạt. Chăm sóc để đón bông hoa đầu tiên nhé!'))setPlantPlot(null)})()}}/>}
  </main>
 }

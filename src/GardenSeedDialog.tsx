@@ -5,7 +5,7 @@ import catalog from './gardenCatalog.json'
 import GardenFlower from './GardenFlower'
 import type {GardenState} from './gardenModel'
 import './GardenSeedDialog.css'
-export default function GardenSeedDialog({plot,garden,busy,error,onClose,onPlant}:{plot:number;garden:GardenState;busy:boolean;error:string;onClose:()=>void;onPlant:(flower:string)=>void}){
+export default function GardenSeedDialog({plot,garden,busy,error,onClose,onPlant,onShop}:{plot:number;garden:GardenState;busy:boolean;error:string;onClose:()=>void;onShop:()=>void;onPlant:(flower:string)=>void}){
  const dialog=useRef<HTMLDialogElement>(null)
  useEffect(()=>{
   const element=dialog.current,previous=document.activeElement as HTMLElement|null
@@ -19,6 +19,6 @@ export default function GardenSeedDialog({plot,garden,busy,error,onClose,onPlant
   <div className="garden-seed-dialog-body"><button className="garden-seed-close" aria-label="Đóng chọn hạt giống" disabled={busy} onClick={onClose}><X size={19}/></button><span className="garden-seed-kicker"><Sprout size={16}/>GIEO MỘT NIỀM VUI</span><h2 id="garden-seed-title">Chọn hạt cho ô đất {plot+1}</h2><p id="garden-seed-description">Chọn một hạt trong túi để gieo vào ô đất này.</p>
   {error&&<p className="garden-seed-error" role="alert">{error}</p>}
   <div className="garden-seed-options">{catalog.flowers.map(f=>{const count=garden.seeds[f.id]??0,locked=f.rare&&!garden.unlocks.includes(f.id);return <button key={f.id} className={`garden-seed-option${locked?' is-locked':''}`} disabled={busy||locked||count<1} aria-label={`Gieo ${f.name}, ${count} hạt${locked?', chưa mở khóa':''}`} onClick={()=>onPlant(f.id)}><span className="garden-seed-preview"><GardenFlower flower={f.id} growth={f.growth} max={f.growth}/><span className="garden-seed-count">{locked?<LockKeyhole size={13}/>:`${count} hạt`}</span></span><strong>{f.name}</strong><span className="garden-seed-info">{locked?'Hoàn thành một lớp để mở khóa':`${Math.round(f.durationSeconds/60)} phút để nở`}</span><span className="garden-seed-yield"><Coins size={12}/>{f.coins} DUA khi thu hoạch</span><span className="garden-seed-action">{locked?'Chưa mở khóa':count<1?'Đã hết hạt':busy?'Đang gieo…':'Gieo hạt này'}</span></button>})}</div>
-  <footer>{!available&&<p>Bạn chưa có hạt để gieo. Ghé tiệm để mua thêm nhé.</p>}<a href="#garden-shop" onClick={event=>{if(busy)event.preventDefault();else onClose()}} aria-disabled={busy||undefined}>Ghé tiệm hạt giống</a><small>Tưới và bón phân giúp hoa nở nhanh hơn.</small></footer></div>
+  <footer>{!available&&<p>Bạn chưa có hạt để gieo. Ghé tiệm để mua thêm nhé.</p>}<button className="garden-seed-shop-link" disabled={busy} onClick={onShop}>Ghé tiệm hạt giống</button><small>Tưới và bón phân giúp hoa nở nhanh hơn.</small></footer></div>
  </dialog>,document.body)
 }

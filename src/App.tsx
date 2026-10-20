@@ -19,7 +19,7 @@ export default function App() {
   return <><StudyGardenRewards route={route}/><AppContent route={route}/></>
 }
 function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
-  if (route.section === 'garden') return <Suspense fallback={<LoadingScreen/>}><GardenPage route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'garden') return <Suspense fallback={<LoadingScreen/>}><GardenPage route={route}/></Suspense>
   if (route.section === 'elearning') return <Suspense fallback={<LoadingScreen/>}><LearningProgressProvider><ElearningPage key={route.elearningCourse ?? 'catalog'} route={route}/></LearningProgressProvider><SiteFooter/></Suspense>
   if (route.section === 'resources') return <Suspense fallback={<LoadingScreen message="Đang mở tài nguyên…"/>}><ResourcesPage route={route}/><SiteFooter/></Suspense>
   if (route.theoryCourse==='product-analytics' || route.theoryCourse==='operations-analytics' || route.theoryCourse==='ecommerce-analytics' || route.theoryCourse==='banking-analytics' || route.theoryCourse==='financial-analytics' || route.theoryCourse==='domain-knowledge' || route.theoryCourse==='data-driven-marketing') return <Suspense fallback={<LoadingScreen/>}><CourseAccessGate route={route}><LearningProgressProvider><DomainKnowledgeCourse key={route.theoryCourse} route={route}/></LearningProgressProvider></CourseAccessGate><SiteFooter/></Suspense>
