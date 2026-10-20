@@ -1,0 +1,43 @@
+.classroom-reading .ai-docs-layout { display: block; padding: 24px 36px 48px; max-width: 1060px; margin: 0 auto; }
+.classroom-reading .thinking-article { padding: 28px 36px; border: 1px solid #e1e7e1; border-radius: 10px; background: #fff; }
+.classroom-reading .classroom-lesson-header { position: relative; padding: 0 100px 24px 0; border-bottom: 1px solid #e2e8e2; margin: 0 0 20px; }
+.classroom-reading .classroom-lesson-header h1 { margin: 10px 0 12px; font-size: 28px; line-height: 1.4; letter-spacing: -.4px; }
+.classroom-reading .thinking-lesson-meta { margin: 0; color: #6d7d72; font-size: 12px; line-height: 1.6; }
+.classroom-reading .classroom-lesson-header .ai-doc-lead { font-size: 15px; line-height: 1.8; margin: 0; color: #627067; }
+.classroom-lesson-state { position: absolute; right: 0; top: 0; padding: 6px 10px; border-radius: 5px; color: #28694d; background: #edf4ed; font-size: 11px; white-space: nowrap; }
+.classroom-outline-label { margin: 14px 0 10px; color: #6a7c6f; font-size: 11px; }
+.classroom-reading .sidebar-heading { margin-top: 0; font-size: 12px; padding-bottom: 16px; }
+.classroom-reading .knowledge-topic-nav { display: grid; gap: 0; }
+.classroom-reading .knowledge-topic-group { padding: 8px 0; }
+.classroom-reading .knowledge-group-toggle { font-size: 12px; min-height: 44px; padding: 8px 4px; }
+.classroom-reading .knowledge-group-items:not([hidden]) { display: grid; gap: 4px; margin-top: 6px; }
+.classroom-reading .knowledge-group-items[hidden] { display: none; }
+.classroom-reading .knowledge-group-items .knowledge-topic { display: block; width: 100%; min-width: 0; text-align: left; padding: 10px 12px; font-size: 12px; }
+.classroom-reading .topic-progress-label { display: block; font-size: 10px; margin-top: 4px; color: #7a8b7e; }
+.classroom-lesson-map { margin: 0 0 24px; border-bottom: 1px solid #e2e8e2; padding-bottom: 14px; }
+.classroom-lesson-map summary { cursor: pointer; color: #426f68; font-size: 12px; padding: 6px 0; }
+.classroom-lesson-map .thinking-toc { margin: 12px 0 0; padding: 12px 0; border: 0; gap: 10px 20px; }
+.classroom-reading .thinking-prose > h2 { font-size: 21px; margin-top: 30px; }
+.classroom-reading .lesson-progress-panel { margin-top: 32px; }
+.classroom-reading .ai-doc-pagination { margin-top: 20px; padding-top: 20px; }
+@media(max-width:1100px) { .classroom-reading .ai-docs-layout { padding: 22px 24px 40px; } .classroom-reading .thinking-article { padding: 24px; } }
+@media(max-width:850px) { .classroom-reading .ai-docs-layout { padding: 16px 14px 32px; } .classroom-reading .thinking-article { padding: 22px 18px; } .classroom-reading .classroom-lesson-header { padding-right: 0; padding-top: 32px; } .classroom-reading .classroom-lesson-header h1 { font-size: 25px; } .classroom-lesson-state { left: 0; right: auto; } .classroom-reading .ai-mobile-lesson-picker { padding: 14px 18px; } }
+.classroom-reading .main-area { min-width: 0; }
+.classroom-reading .ai-docs-layout { width: 100%; min-width: 0; box-sizing: border-box; }
+.classroom-reading .thinking-article { width: 100%; min-width: 0; box-sizing: border-box; }
+.classroom-goals { padding: 18px 20px; margin: 0 0 26px; background: #eff6ef; border-left: 3px solid #85af93; border-radius: 5px; }
+.classroom-goals h2 { margin: 0 0 10px; font-size: 14px; color: #254d39; }
+.classroom-goals ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.classroom-goals li { color: #4c6253; font-size: 13px; line-height: 1.7; }
+
+@media(max-width:600px) { .classroom-goals { padding: 16px; } }
+
+/* Growth lesson prose follows the same width as its introduction and examples. */
+.classroom-reading.thinking-growth .classroom-lesson-header { padding-right: 0; }
+.classroom-reading.thinking-growth .classroom-lesson-header h1 { max-width: none; padding-right: 100px; }
+.classroom-reading.thinking-growth .classroom-lesson-header .ai-doc-lead,
+.classroom-reading.thinking-growth .thinking-prose > p { max-width: none; width: auto; }
+.classroom-reading.thinking-growth .thinking-prose > p { line-height: 1.85; margin-bottom: 14px; }
+@media(max-width:850px) {
+ .classroom-reading.thinking-growth .classroom-lesson-header h1 { padding-right: 0; }
+}

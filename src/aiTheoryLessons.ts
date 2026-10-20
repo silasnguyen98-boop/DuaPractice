@@ -386,7 +386,7 @@ export const aiTheoryLessons: AiTheoryLesson[] = [
       },
       {
         "heading": "4. Nếu dùng AI để dự báo, thử với dữ liệu mới",
-        "body": "Nếu AI giúp dự báo doanh thu, hãy kiểm tra trên những tháng chưa dùng để xây cách dự báo. Ví dụ: dùng dữ liệu tháng 1–4 để dự báo tháng 5, rồi so dự báo với doanh thu thật tháng 5. Không đưa số thật tháng 5 vào trước rồi coi đó là dự báo đúng.\n\nSo thêm với cách đơn giản như “tháng sau bằng tháng trước” để biết cách mới có tốt hơn không.\n\nBài thử: lấy một bảng AI đã tạo và kiểm tra ba điểm: cách chọn dữ liệu, phép tính và nhận xét. Chúng cần khớp nhau trước khi đưa vào báo cáo."
+        "body": "Nếu AI giúp dự báo doanh thu, hãy kiểm tra trên những tháng chưa dùng để xây cách dự báo. Ví dụ: dùng dữ liệu tháng 1-4 để dự báo tháng 5, rồi so dự báo với doanh thu thật tháng 5. Không đưa số thật tháng 5 vào trước rồi coi đó là dự báo đúng.\n\nSo thêm với cách đơn giản như “tháng sau bằng tháng trước” để biết cách mới có tốt hơn không.\n\nBài thử: lấy một bảng AI đã tạo và kiểm tra ba điểm: cách chọn dữ liệu, phép tính và nhận xét. Chúng cần khớp nhau trước khi đưa vào báo cáo."
       }
     ]
   },

@@ -8,7 +8,15 @@ if (!email || !['guest', 'student', 'admin'].includes(role)) {
 
 const store = createStore(process.env.AUTH_DATABASE_PATH || './data/auth.sqlite')
 try {
-  const changes = store.setRole(email, role)
+  let changes
+  if(role==='student'){
+    const account=store.db.prepare('SELECT id FROM users WHERE lower(email)=lower(?)').get(email)
+    if(account){
+      const result=store.updateUserRole(account.id,role)
+      if(result.error)throw new Error(result.error)
+      changes=1
+    }else changes=0
+  }else changes=store.setRole(email,role)
   if (!changes) {
     console.error('No account found for that email.')
     process.exitCode = 1

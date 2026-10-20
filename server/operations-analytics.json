@@ -1,0 +1,1211 @@
+{
+  "title": "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst",
+  "domain": "Business Operations Analytics",
+  "subtitle": "Đo hiệu quả quy trình, phát hiện điểm nghẽn và sử dụng nguồn lực có căn cứ",
+  "description": "15 bài phân tích vận hành doanh nghiệp qua bộ phận hỗ trợ nội bộ Mầm: quy trình, năng suất, SLA, chất lượng, công suất và chi phí.",
+  "audience": "Người học Data Analyst; sinh viên Kinh tế, Quản trị kinh doanh, Hệ thống thông tin; người muốn làm Operations Data Analyst hoặc Business Operations Analyst.",
+  "objective": "Hiểu dữ liệu vận hành, KPI đặc thù; phân tích quy trình, khối lượng công việc, thời gian xử lý, chất lượng dịch vụ và hiệu quả sử dụng nguồn lực. Tập trung Business Operations, không đi sâu sản xuất, logistics hay chuỗi cung ứng.",
+  "tools": "Excel, SQL cơ bản; Power BI để xây báo cáo và dashboard. Python là phần mở rộng.",
+  "outcome": "Một dự án Operations Analytics gồm dữ liệu đã đối soát, KPI, dashboard và đề xuất tối ưu có giả định, chủ sở hữu và kế hoạch đánh giá.",
+  "lessons": [
+    {
+      "id": "operations-01",
+      "title": "Introduction to Operations Analytics",
+      "heading": "Tổng quan hoạt động vận hành doanh nghiệp, vai trò của Data Analyst, các bài toán phân tích phổ biến",
+      "intro": "Bộ phận hỗ trợ nội bộ của Mầm tiếp nhận yêu cầu mua sắm, cấp quyền và hỗ trợ hành chính. Sếp Dưa thấy nhóm đóng được 90 yêu cầu trong ngày; Dừa kiểm tra cả lượng việc mới và việc còn tồn.",
+      "goals": [
+        "Tổng quan hoạt động vận hành doanh nghiệp, vai trò của Data Analyst, các bài toán phân tích phổ biến.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Đóng được 90 yêu cầu rồi, hôm nay chắc nhẹ việc hơn?",
+        "answer": "Có 100 yêu cầu mới vào anh ạ. Nếu đầu ngày tồn 40 thì cuối ngày vẫn tăng lên 50, dù mọi người xử lý rất nhiều.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Business Operations Analytics phân tích cách công việc đi qua các bước, dùng thời gian và nguồn lực để tạo đầu ra. Bài toán thường là tồn tăng, xử lý chậm, sai sót, quá tải hoặc chi phí cao; không nhất thiết liên quan nhà máy hay kho vận.\n\nKhóa dùng bộ phận hỗ trợ nội bộ Mầm với dữ liệu biên soạn. DA hỗ trợ xác định mục tiêu, đo luồng việc và kiểm tra giải pháp cùng người vận hành, thay vì chỉ xếp hạng nhân viên bằng số việc đóng."
+        },
+        {
+          "title": "Đóng được nhiều yêu cầu nhưng việc tồn vẫn tăng",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: xác định một yêu cầu có mã duy nhất và đóng hoàn tất nghĩa là đầu ra được xác nhận. Ví dụ không có hủy hay mở lại trong ngày.\n\nBước 2: tồn cuối = 40 + 100 − 90 = 50. Throughput là 90 yêu cầu/ngày; lượng vào vượt lượng ra 10 nên tồn tăng 25% so đầu ngày.\n\nBước 3: xem tuổi việc tồn, loại yêu cầu, thời gian chờ và nguồn lực trước khi đề xuất tăng người. Không kết luận nhóm làm kém chỉ vì tồn tăng khi nhu cầu cũng tăng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đặt lượng vào, lượng ra và tồn cạnh nhau. Mục tiêu là cải thiện cả luồng việc và chất lượng, không chỉ tăng số việc đóng."
+        }
+      ],
+      "table": {
+        "caption": "Đóng được nhiều yêu cầu nhưng việc tồn vẫn tăng · Dữ liệu minh họa",
+        "columns": [
+          "Luồng yêu cầu trong ngày",
+          "Yêu cầu"
+        ],
+        "rows": [
+          [
+            "Tồn đầu ngày",
+            40
+          ],
+          [
+            "Tiếp nhận mới",
+            100
+          ],
+          [
+            "Đóng hoàn tất",
+            90
+          ],
+          [
+            "Tồn cuối ngày",
+            50
+          ]
+        ]
+      },
+      "pitfall": "Việc tồn là số dư tại một mốc; việc tiếp nhận và hoàn tất là luồng trong kỳ, không cộng lẫn các mốc.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tồn đầu và cuối ngày",
+        "unit": "yêu cầu",
+        "labels": [
+          "Đầu ngày",
+          "Cuối ngày"
+        ],
+        "values": [
+          40,
+          50
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-02",
+      "title": "Operations Data Fundamentals",
+      "heading": "Dữ liệu quy trình, tác vụ, nhân sự, thời gian, trạng thái xử lý, cấu trúc dữ liệu vận hành",
+      "intro": "Dừa nhận bảng yêu cầu, lịch sử trạng thái, phân công và lịch làm việc. Sếp Dưa muốn nối lại để đo thời gian và năng suất.",
+      "goals": [
+        "Dữ liệu quy trình, tác vụ, nhân sự, thời gian, trạng thái xử lý, cấu trúc dữ liệu vận hành.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Có 500 dòng lịch sử thì nhóm xử lý 500 việc đúng không?",
+        "answer": "Một yêu cầu đi qua nhiều trạng thái sẽ có nhiều dòng anh ạ. Em cần phân biệt mã yêu cầu, lần chuyển bước và thời gian người thực sự làm.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Dữ liệu vận hành gồm case/request, task, event, assignment, effort log và lịch nguồn lực. Case là một hồ sơ/yêu cầu; task là tác vụ bên trong; event là một mốc phát sinh. Mỗi bảng có grain và khóa riêng.\n\nChuyển người xử lý không tạo yêu cầu mới. Một yêu cầu có thể nhiều tác vụ, nhiều người và nhiều lần mở lại; cần quy tắc đếm hoàn tất duy nhất hay đợt xử lý. Phân biệt owner chịu trách nhiệm với người đã tham gia."
+        },
+        {
+          "title": "Một yêu cầu có nhiều lần chuyển trạng thái",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: R01 có ba sự kiện và hai effort log. JOIN trực tiếp theo request_id tạo sáu dòng, làm nhân thời gian làm việc.\n\nBước 2: tổng hợp effort riêng về yêu cầu, dựng khoảng trạng thái từ event đã sắp thứ tự, rồi ghép vào bảng một dòng/yêu cầu. Với hiệu suất nhân sự, giữ bảng riêng một dòng/người–ngày.\n\nBước 3: đối soát số yêu cầu DISTINCT, tổng effort và các mã không ghép được. Chốt ngày báo cáo và phiên bản lịch để có thể tái lập."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Data dictionary phải nêu grain, khóa, mốc thời gian và trạng thái trước khi xây KPI."
+        }
+      ],
+      "table": {
+        "caption": "Một yêu cầu có nhiều lần chuyển trạng thái · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn",
+          "Một dòng đại diện",
+          "Khóa"
+        ],
+        "rows": [
+          [
+            "requests",
+            "Một yêu cầu",
+            "request_id"
+          ],
+          [
+            "status_events",
+            "Một chuyển trạng thái",
+            "event_id"
+          ],
+          [
+            "effort_logs",
+            "Một đoạn thời gian làm việc",
+            "log_id"
+          ],
+          [
+            "capacity_calendar",
+            "Một người một ngày",
+            "staff_id + date"
+          ]
+        ]
+      },
+      "pitfall": "COUNT sự kiện không thay thế COUNT DISTINCT yêu cầu; cộng lịch nguồn lực sau JOIN sự kiện có thể nhân công suất.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Xác định case và task",
+          "Sắp thứ tự event",
+          "Tổng hợp effort và lịch",
+          "JOIN cùng grain và đối soát"
+        ],
+        "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
+      }
+    },
+    {
+      "id": "operations-03",
+      "title": "Operations Metrics & KPIs",
+      "heading": "Throughput, Lead Time, Cycle Time, SLA Compliance, Backlog, Utilization, Error Rate",
+      "intro": "Sếp Dưa muốn một bảng KPI cho bộ phận hỗ trợ. Dừa thống nhất tên gọi và mẫu số để tránh trộn việc đã xong với việc đến hạn.",
+      "goals": [
+        "Throughput, Lead Time, Cycle Time, SLA Compliance, Backlog, Utilization, Error Rate.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Đã xong 90 trên 100 việc đến hạn, SLA là 90% nhé?",
+        "answer": "Trong 90 việc xong có 10 việc xong trễ anh ạ. Nếu đo đúng hạn trên toàn bộ 100 việc đến hạn thì SLA là 80%.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Throughput là đầu ra hoàn tất trong kỳ; backlog là việc còn mở tại mốc chốt. Lead Time là thời gian từ tiếp nhận đến hoàn tất; Cycle Time trong khóa là từ bắt đầu xử lý đến hoàn tất, gồm chờ trong giai đoạn đó. Effort là thời gian thực làm, có thể khác hai khoảng trên.\n\nSLA Compliance cần chính sách hạn, lịch làm việc, quy tắc tạm dừng và mẫu số. Utilization trong bài = giờ trực tiếp xử lý / giờ khả dụng đã trừ nghỉ, họp theo quy tắc. Error/Rework Rate phải nêu đơn vị và cách xác nhận lỗi."
+        },
+        {
+          "title": "Mỗi KPI đang đo khối lượng, thời gian hay chất lượng?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: số hoàn tất trong ví dụ là 80 + 10 = 90; SLA theo cohort đến hạn = 80 / 100 = 80%, đã tính 10 việc chưa xong quá hạn là không đạt.\n\nBước 2: rework theo yêu cầu hoàn tất = 9 / 90 = 10%; utilization = 27 / 30 = 90%. Không lấy việc chưa kiểm tra chất lượng làm không lỗi nếu chính sách chưa cho phép.\n\nBước 3: với yêu cầu R01 tiếp nhận 09:00, bắt đầu 09:30, hoàn tất 10:00: lead = 60 phút, cycle = 30 phút. Nếu thực làm 20 phút và không làm song song thì tổng chờ = 40 phút; không gọi cycle là effort."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "KPI chỉ có ý nghĩa khi đi cùng định nghĩa, kỳ và mẫu số. Dừa giữ các góc nhìn khối lượng, thời gian, chất lượng riêng biệt."
+        }
+      ],
+      "table": {
+        "caption": "Mỗi KPI đang đo khối lượng, thời gian hay chất lượng? · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu trong ví dụ ngày",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Yêu cầu đến hạn",
+            100
+          ],
+          [
+            "Hoàn tất đúng hạn",
+            80
+          ],
+          [
+            "Hoàn tất trễ",
+            10
+          ],
+          [
+            "Còn mở quá hạn",
+            10
+          ],
+          [
+            "Yêu cầu hoàn tất có xử lý lại",
+            9
+          ],
+          [
+            "Giờ trực tiếp xử lý",
+            27
+          ],
+          [
+            "Giờ nhân sự khả dụng",
+            30
+          ]
+        ]
+      },
+      "pitfall": "SLA theo việc hoàn tất và SLA theo việc đến hạn là hai chỉ số khác nhau; ghi rõ để tránh che việc đang quá hạn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Đúng hạn và không đúng hạn trong cohort đến hạn",
+        "unit": "yêu cầu",
+        "labels": [
+          "Đúng hạn",
+          "Xong trễ",
+          "Còn mở quá hạn"
+        ],
+        "values": [
+          80,
+          10,
+          10
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-04",
+      "title": "Operations Data Preparation",
+      "heading": "Làm sạch dữ liệu, xử lý timestamp, tính thời gian xử lý, kết hợp nhiều bảng dữ liệu",
+      "intro": "Lịch sử R01 được xuất từ hai hệ thống với múi giờ khác nhau. Dừa kiểm tra timestamp và sự kiện trước khi tính thời gian xử lý.",
+      "goals": [
+        "Làm sạch dữ liệu, xử lý timestamp, tính thời gian xử lý, kết hợp nhiều bảng dữ liệu.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Cứ lấy thời gian đóng trừ thời gian mở là xong chứ em?",
+        "answer": "Em cần chuẩn hóa múi giờ và phân biệt giờ lịch với giờ làm việc anh ạ. Còn phải kiểm tra sự kiện trùng hoặc đến muộn.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Lưu timestamp gốc, timezone, thời điểm sự kiện thực và thời điểm nhập dữ liệu. Chuẩn hóa về cùng múi giờ trước khi sắp thứ tự; ngày báo cáo theo lịch nghiệp vụ. Event đến muộn cần quy tắc cập nhật lại báo cáo.\n\nKhoảng làm việc cần xử lý ca, nghỉ, cuối tuần, ngày lễ và tạm dừng được phê duyệt. Dữ liệu chưa đóng là chưa quan sát đủ thời gian hoàn tất, không tự điền ngày chốt làm ngày hoàn tất. Thời gian âm phải điều tra nguồn."
+        },
+        {
+          "title": "Chuẩn hóa thời gian trước khi trừ timestamp",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: xác nhận hai dòng 09:30 là cùng event_id bị xuất lặp, chỉ giữ một sự kiện. Không xóa hai sự kiện khác nhau chỉ vì cùng timestamp.\n\nBước 2: trong ngày làm việc, lead = 60 phút, cycle = 30 phút. Khoảng trước bắt đầu = 30 phút. Nếu log thực làm 20 phút tuần tự, chờ trong cycle = 10 phút.\n\nBước 3: với yêu cầu đi qua cuối tuần, dùng lịch đã duyệt nếu KPI tính giờ làm việc. Ghi rõ ngày chốt, sự kiện thiếu và cách xử lý mở lại; không sửa số âm thành 0 để làm báo cáo đẹp."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa chuẩn hóa nguồn và lịch trước khi đo thời gian. Yêu cầu thiếu mốc được đưa vào danh sách cần xử lý."
+        }
+      ],
+      "table": {
+        "caption": "Chuẩn hóa thời gian trước khi trừ timestamp · Dữ liệu minh họa",
+        "columns": [
+          "Sự kiện R01 cùng ngày sau chuẩn hóa",
+          "Giờ địa phương"
+        ],
+        "rows": [
+          [
+            "Tiếp nhận",
+            "09:00"
+          ],
+          [
+            "Bắt đầu xử lý",
+            "09:30"
+          ],
+          [
+            "Bắt đầu xử lý: bản xuất lặp",
+            "09:30"
+          ],
+          [
+            "Hoàn tất",
+            "10:00"
+          ]
+        ]
+      },
+      "pitfall": "Ngày đóng thiếu không có nghĩa thời gian xử lý bằng 0; tổng person-hour khi làm song song không thể trừ trực tiếp khỏi lead time để ra thời gian chờ.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Giữ timestamp gốc và timezone",
+          "Khử lặp theo khóa event",
+          "Áp lịch và quy tắc tạm dừng",
+          "Kiểm tra thời gian âm, thiếu và mở lại"
+        ],
+        "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
+      }
+    },
+    {
+      "id": "operations-05",
+      "title": "Process Performance Analytics",
+      "heading": "Phân tích hiệu suất từng bước, thời gian chờ, thời gian hoàn thành và tiến độ công việc",
+      "intro": "Nhóm Mầm xử lý một loại hồ sơ nội bộ qua tiếp nhận, phê duyệt và thực hiện. Dừa tách thời gian chờ khỏi thời gian làm của cùng tập yêu cầu.",
+      "goals": [
+        "Phân tích hiệu suất từng bước, thời gian chờ, thời gian hoàn thành và tiến độ công việc.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Bước thực hiện mất nhiều công nhất thì đó là bước gây chậm nhất?",
+        "answer": "Phê duyệt chỉ làm 5 phút nhưng chờ 90 phút anh ạ. Em sẽ xem cả hai phần trước khi chọn chỗ cải thiện.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Process Performance cần cùng tập hồ sơ đi qua các bước và định nghĩa thời gian từng bước. Trong quy trình tuần tự, tổng thời gian bước có thể cộng về thời gian toàn trình nếu không chồng lấn và không thiếu khoảng.\n\nSo trung vị, phân vị cao và phân bố để thấy độ lệch. Trung bình của các nhóm phải có trọng số; tổng trung vị từng bước không nhất thiết bằng trung vị toàn trình."
+        },
+        {
+          "title": "Yêu cầu chờ ở bước nào lâu nhất?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng thực làm = 30 phút; chờ = 130; lead trung bình = 160 phút theo giả định các khoảng đầy đủ, tuần tự. Tỷ trọng chờ = 130 / 160 = 81,25%.\n\nBước 2: bước phê duyệt chiếm 95 phút, trong đó chờ 90. Giảm 10 phút thực hiện sẽ giúp ít hơn kịch bản giảm 30 phút chờ phê duyệt, nếu các bước khác giữ nguyên. Đây là kịch bản, chưa chứng minh giải pháp đạt được.\n\nBước 3: kiểm tra lịch phê duyệt, hồ sơ thiếu thông tin và số lần chuyển lại. Thử quy tắc bổ sung thông tin hoặc khung phê duyệt phù hợp, đo cả thời gian lẫn chất lượng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa ưu tiên điều tra hàng chờ phê duyệt, không quy lỗi cho người phê duyệt chỉ từ số thời gian."
+        }
+      ],
+      "table": {
+        "caption": "Yêu cầu chờ ở bước nào lâu nhất? · Dữ liệu minh họa",
+        "columns": [
+          "Bước tuần tự: trung bình cùng 100 hồ sơ",
+          "Thực làm (phút)",
+          "Chờ (phút)"
+        ],
+        "rows": [
+          [
+            "Tiếp nhận",
+            5,
+            15
+          ],
+          [
+            "Phê duyệt",
+            5,
+            90
+          ],
+          [
+            "Thực hiện",
+            20,
+            25
+          ]
+        ]
+      },
+      "pitfall": "Không cộng trung vị từng bước để tuyên bố đó là trung vị lead time toàn trình.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thời gian chờ trung bình theo bước",
+        "unit": "phút",
+        "labels": [
+          "Tiếp nhận",
+          "Phê duyệt",
+          "Thực hiện"
+        ],
+        "values": [
+          15,
+          90,
+          25
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-06",
+      "title": "Bottleneck Analysis",
+      "heading": "Phát hiện điểm nghẽn, phân tích tình trạng ùn tắc, công việc tồn đọng và nguyên nhân chậm trễ",
+      "intro": "Sếp Dưa muốn thêm người ở bước tiếp nhận vì hồ sơ ùn. Dừa xem số vào và ra tại từng bước, đặc biệt hàng chờ phê duyệt.",
+      "goals": [
+        "Phát hiện điểm nghẽn, phân tích tình trạng ùn tắc, công việc tồn đọng và nguyên nhân chậm trễ.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Thêm người tiếp nhận thì hồ sơ hết tắc nhé?",
+        "answer": "Nếu phê duyệt chỉ ra được 80 việc mà vào 100, hàng chờ ở đó vẫn tăng anh ạ. Em sẽ kiểm tra năng lực và lý do chờ tại bước đó.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Bottleneck là nơi giới hạn dòng ra trong điều kiện cụ thể; cần xem công suất, tốc độ đến, rework và các ràng buộc. Hàng chờ lớn có thể do dồn lô, lỗi dữ liệu hoặc biến động tạm thời, chưa tự xác định một người là nguyên nhân.\n\nTheo dõi backlog từng bước cùng tuổi hồ sơ và luồng chuyển. Backlog đầu + vào − ra phải khớp cuối khi không có hủy, mở lại hay điều chỉnh; nếu có phải đưa các luồng đó vào cầu nối."
+        },
+        {
+          "title": "Hàng chờ phê duyệt tăng qua từng ngày",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: từng ngày tồn tăng 20; sau ba ngày từ 20 lên 80, khớp 20 + 300 − 240. Năng lực ra quan sát 80/ngày thấp hơn lượng vào 100/ngày.\n\nBước 2: ngay cả ngừng tăng lượng vào, tồn cũng chưa giảm nếu chỉ nâng đầu ra lên đúng 100/ngày. Muốn giảm tồn cần ra vượt vào trong một giai đoạn hoặc giảm việc phát sinh có nguyên nhân hợp lệ.\n\nBước 3: kiểm tra thiếu thông tin, chờ người có thẩm quyền, lịch gom lô và loại hồ sơ. Thử tăng khả năng phê duyệt đúng quyền hoặc giảm yêu cầu chuyển lại, không bỏ kiểm soát chỉ để tăng throughput."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa tập trung vào bước có bằng chứng mất cân bằng luồng, sau đó kiểm tra nguyên nhân thay vì tăng người ở mọi nơi."
+        }
+      ],
+      "table": {
+        "caption": "Hàng chờ phê duyệt tăng qua từng ngày · Dữ liệu minh họa",
+        "columns": [
+          "Ngày tại bước phê duyệt",
+          "Tồn đầu",
+          "Vào",
+          "Ra",
+          "Tồn cuối"
+        ],
+        "rows": [
+          [
+            "Ngày 1",
+            20,
+            100,
+            80,
+            40
+          ],
+          [
+            "Ngày 2",
+            40,
+            100,
+            80,
+            60
+          ],
+          [
+            "Ngày 3",
+            60,
+            100,
+            80,
+            80
+          ]
+        ]
+      },
+      "pitfall": "Tăng công suất bước trước có thể làm hàng chờ bước nghẽn lớn hơn mà không tăng đầu ra toàn trình.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tồn cuối ngày tại bước phê duyệt",
+        "unit": "yêu cầu",
+        "labels": [
+          "Ngày 1",
+          "Ngày 2",
+          "Ngày 3"
+        ],
+        "values": [
+          40,
+          60,
+          80
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-07",
+      "title": "Productivity & Efficiency Analytics",
+      "heading": "Phân tích năng suất nhân viên, bộ phận, ca làm việc và hiệu quả sử dụng thời gian",
+      "intro": "Nhóm A và B cùng đóng 45 yêu cầu. Sếp Dưa muốn so năng suất theo giờ để xếp hạng, nhưng Dừa thấy cơ cấu công việc khác nhau.",
+      "goals": [
+        "Phân tích năng suất nhân viên, bộ phận, ca làm việc và hiệu quả sử dụng thời gian.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "A xử lý cùng số việc với nửa số giờ, vậy A giỏi gấp đôi nhé?",
+        "answer": "A chủ yếu là yêu cầu chuẩn, B xử lý hồ sơ phức tạp anh ạ. Mình cần tách loại việc và chất lượng trước khi kết luận.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Productivity là đầu ra trên nguồn lực như yêu cầu/giờ hoặc yêu cầu/FTE trong kỳ. Efficiency so nguồn lực thực tế với mốc phù hợp; không tự coi một ngưỡng là chuẩn khi chưa đo điều kiện công việc.\n\nSo nhân sự cần cùng loại việc, độ khó, ca, quyền xử lý và chất lượng. Chuyển hồ sơ dễ cho một nhóm sẽ làm chỉ số số lượng đẹp hơn mà không chứng minh năng lực tốt hơn. Không khuyến khích đóng sớm rồi mở lại để tăng KPI."
+        },
+        {
+          "title": "Ai làm nhanh hơn khi công việc có độ khó khác nhau?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: năng suất thô A = 45 / 9 = 5 việc/giờ; B = 45 / 18 = 2,5. Toàn nhóm = 90 / 27 ≈ 3,33, không lấy trung bình 5 và 2,5.\n\nBước 2: bảng chưa tách đủ độ khó, chất lượng và mức hỗ trợ nên không kết luận A hiệu quả gấp đôi B. Cần so trong từng loại hoặc dùng quy đổi đã được kiểm định và công bố rõ.\n\nBước 3: theo dõi rework, SLA và phản hồi đầu ra cùng năng suất. Nếu thử phân công khác, xem hiệu quả toàn nhóm chứ không chỉ đổi nơi ghi nhận việc."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo năng suất thô kèm cơ cấu và giới hạn, chưa dùng nó để chấm điểm cá nhân."
+        }
+      ],
+      "table": {
+        "caption": "Ai làm nhanh hơn khi công việc có độ khó khác nhau? · Dữ liệu minh họa",
+        "columns": [
+          "Nhóm",
+          "Loại việc chính",
+          "Hoàn tất",
+          "Giờ trực tiếp"
+        ],
+        "rows": [
+          [
+            "A",
+            "Chuẩn",
+            45,
+            9
+          ],
+          [
+            "B",
+            "Phức tạp",
+            45,
+            18
+          ]
+        ]
+      },
+      "pitfall": "Nhiều việc đóng không đồng nghĩa nhiều giá trị; đầu ra cần đạt chất lượng và không bị đếm lại.",
+      "visual": {
+        "kind": "bars",
+        "title": "Năng suất thô, chưa điều chỉnh độ khó",
+        "unit": "yêu cầu/giờ",
+        "labels": [
+          "A",
+          "B",
+          "Toàn nhóm"
+        ],
+        "values": [
+          5,
+          2.5,
+          3.3333333333333335
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-08",
+      "title": "Workload & Capacity Analytics",
+      "heading": "Phân tích khối lượng công việc, năng lực xử lý, phân bổ nguồn lực và tình trạng quá tải",
+      "intro": "Nhóm Mầm có 5 người, mỗi người còn 6 giờ khả dụng sau các phần lịch đã loại. Sếp Dưa hỏi có thể nhận ổn định 100 yêu cầu mỗi ngày không.",
+      "goals": [
+        "Phân tích khối lượng công việc, năng lực xử lý, phân bổ nguồn lực và tình trạng quá tải.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Có 30 giờ, mỗi yêu cầu 18 phút là đủ 100 việc rồi nhỉ?",
+        "answer": "Đó là công suất lý thuyết nếu mọi giả định giữ nguyên anh ạ. Mình còn biến động, phối hợp và rework; cần chừa phần đệm theo chính sách của nhóm.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Workload đo nhu cầu bằng số việc và effort dự kiến, tách loại việc. Capacity dựa trên lịch nhân sự thực khả dụng, kỹ năng và quyền xử lý; không lấy toàn bộ giờ trả lương làm giờ xử lý.\n\nCông suất lý thuyết = giờ khả dụng / effort đơn vị khi cùng giả định và công việc đủ độc lập. Kế hoạch thực tế cần đệm cho biến động; tỷ lệ đệm là lựa chọn quản trị phải kiểm tra, không phải mức tối ưu chung cho mọi nhóm."
+        },
+        {
+          "title": "Nguồn lực hiện có có theo kịp lượng việc mới?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: giờ khả dụng = 5 × 6 = 30 giờ; công suất lý thuyết = 30 × 60 / 18 = 100 yêu cầu/ngày. Nếu dùng hết 100% thì chưa còn đệm theo mô hình.\n\nBước 2: với chính sách kế hoạch minh họa 80%, công suất đặt kế hoạch = 80 yêu cầu/ngày. So nhu cầu 100 thì thiếu 20, tương ứng 6 giờ xử lý theo effort giả định.\n\nBước 3: cân nhắc giảm rework, điều chỉnh lịch, đào tạo chéo hoặc bố trí thêm giờ đủ kỹ năng. Kiểm tra xem 18 phút đã gồm các phần nào để tránh trừ cùng khoản hai lần. Lượng đến dồn vào một giờ vẫn có thể gây trễ dù tổng ngày đủ."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đặt nhu cầu và công suất trên cùng đơn vị, kèm các giả định về thời gian và kỹ năng."
+        }
+      ],
+      "table": {
+        "caption": "Nguồn lực hiện có có theo kịp lượng việc mới? · Dữ liệu minh họa",
+        "columns": [
+          "Giả định ngày kế hoạch",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Nhân sự",
+            5
+          ],
+          [
+            "Giờ khả dụng mỗi người",
+            6
+          ],
+          [
+            "Effort bình quân/yêu cầu (phút)",
+            18
+          ],
+          [
+            "Tỷ lệ giờ dành cho việc kế hoạch",
+            0.8
+          ],
+          [
+            "Yêu cầu mới dự kiến",
+            100
+          ]
+        ]
+      },
+      "pitfall": "Utilization gần 100% không luôn là mục tiêu tốt khi có biến động; công suất tổng không bảo đảm công suất ở bước nghẽn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Nhu cầu so với công suất trong mô hình",
+        "unit": "yêu cầu/ngày",
+        "labels": [
+          "Lý thuyết",
+          "Đặt kế hoạch",
+          "Nhu cầu"
+        ],
+        "values": [
+          100,
+          80,
+          100
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-09",
+      "title": "Service Level Analytics",
+      "heading": "Phân tích SLA, tỷ lệ hoàn thành đúng hạn, thời gian phản hồi và tỷ lệ xử lý trễ",
+      "intro": "Báo cáo hoàn tất của Mầm trông khá tốt, nhưng còn nhiều việc đã quá hạn chưa đóng. Dừa chọn cohort đến hạn để không bỏ sót các việc này.",
+      "goals": [
+        "Phân tích SLA, tỷ lệ hoàn thành đúng hạn, thời gian phản hồi và tỷ lệ xử lý trễ.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "80 việc đúng hạn trên 90 việc xong là SLA gần 89%, ổn rồi?",
+        "answer": "Đó là tỷ lệ đúng hạn trong việc xong anh ạ. Với 100 việc đến hạn gồm 10 việc đang quá hạn, chỉ số theo cohort đến hạn là 80%.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "SLA là cam kết có quy tắc về mốc bắt đầu, thời hạn, lịch, tạm dừng, mức ưu tiên và điều kiện hoàn tất. Thời gian phản hồi đầu tiên khác thời gian giải quyết; phản hồi tự động không luôn được tính là phản hồi nghiệp vụ.\n\nĐịnh nghĩa cohort đến hạn, cohort tiếp nhận hoặc cohort hoàn tất trước khi tính. Mỗi cách trả lời câu hỏi khác; cần theo dõi cả tuổi việc mở để không che hồ sơ khó chưa xong."
+        },
+        {
+          "title": "SLA có tính cả yêu cầu đang quá hạn không?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: theo cohort đến hạn, SLA = 80 / 100 = 80%; tỷ lệ không đúng hạn 20%, trong đó một nửa đã xong trễ và một nửa còn mở.\n\nBước 2: theo cohort hoàn tất trong ví dụ, đúng hạn = 80 / 90 ≈ 88,89%. Không thay tên hai chỉ số để chọn kết quả đẹp hơn.\n\nBước 3: tách mức ưu tiên, loại việc và thời gian phản hồi đầu; không tính các việc chưa tới hạn là vi phạm. Nếu thay hạn phải lưu lý do/phê duyệt, không ghi đè hạn cũ rồi coi mọi việc là đúng hạn."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa giữ cả hai góc nhìn và công khai mẫu số; theo dõi riêng việc mở quá hạn để xử lý."
+        }
+      ],
+      "table": {
+        "caption": "SLA có tính cả yêu cầu đang quá hạn không? · Dữ liệu minh họa",
+        "columns": [
+          "100 yêu cầu đến hạn trong ngày",
+          "Yêu cầu"
+        ],
+        "rows": [
+          [
+            "Hoàn tất đúng hạn",
+            80
+          ],
+          [
+            "Hoàn tất trễ",
+            10
+          ],
+          [
+            "Còn mở và đã quá hạn",
+            10
+          ]
+        ]
+      },
+      "pitfall": "Không lấy thời điểm trả lời đầu tiên làm thời điểm giải quyết nếu SLA yêu cầu đầu ra hoàn chỉnh.",
+      "visual": {
+        "kind": "bars",
+        "title": "Kết quả trong cohort đến hạn",
+        "unit": "%",
+        "labels": [
+          "Đúng hạn",
+          "Xong trễ",
+          "Còn mở quá hạn"
+        ],
+        "values": [
+          80,
+          10,
+          10
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-10",
+      "title": "Quality & Error Analytics",
+      "heading": "Phân tích tỷ lệ lỗi, công việc phải xử lý lại, xu hướng lỗi và chất lượng đầu ra",
+      "intro": "Mầm kiểm tra chất lượng 90 yêu cầu hoàn tất. Có 9 yêu cầu cần làm lại, nhưng một yêu cầu có thể có nhiều lỗi và nhiều lần sửa.",
+      "goals": [
+        "Phân tích tỷ lệ lỗi, công việc phải xử lý lại, xu hướng lỗi và chất lượng đầu ra.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Có 12 lượt sửa thì tỷ lệ lỗi là 12 trên 90 nhé?",
+        "answer": "Nếu đo yêu cầu phải làm lại thì phải đếm 9 mã duy nhất anh ạ. Số lượt sửa là chỉ số khác.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Quality Analytics phân biệt defect (lỗi), defective case (hồ sơ có lỗi), rework event và effort sửa. Đếm theo hồ sơ, tác vụ hay lỗi cần nêu rõ; nhiều lỗi trong một hồ sơ không làm số hồ sơ lỗi tăng nhiều lần.\n\nFirst-pass yield trong ví dụ là hồ sơ hoàn tất đạt ngay lần đầu / hồ sơ được kiểm tra. Cần thời gian quan sát và cơ chế phát hiện lỗi tương thích; kiểm tra ít hơn không chứng minh chất lượng tăng."
+        },
+        {
+          "title": "Một hồ sơ lỗi nhiều lần được đếm thế nào?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: rework theo yêu cầu = 9 / 90 = 10%; first-pass yield = 81 / 90 = 90%. Hai tập loại trừ nhau theo định nghĩa kiểm tra trong ví dụ.\n\nBước 2: nếu 9 hồ sơ có 12 lượt sửa, lượt sửa/hoàn tất = 12 / 90 ≈ 0,133 lượt/yêu cầu, khác tỷ lệ 10% yêu cầu phải sửa. Theo dõi riêng 2,7 giờ effort sửa để lượng hóa tải.\n\nBước 3: tách lỗi thiếu thông tin, mapping, hướng dẫn và bước kiểm tra; xem lỗi nghiêm trọng thay vì chỉ tổng số. Khi thử cải thiện, đo cả tỷ lệ phát hiện và quy mô kiểm tra để tránh sai lệch."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng mã yêu cầu và lịch sử lỗi để tách tần suất, mức độ và công sức sửa."
+        }
+      ],
+      "table": {
+        "caption": "Một hồ sơ lỗi nhiều lần được đếm thế nào? · Dữ liệu minh họa",
+        "columns": [
+          "Kết quả kiểm tra cùng 90 yêu cầu",
+          "Yêu cầu"
+        ],
+        "rows": [
+          [
+            "Đạt ngay lần đầu",
+            81
+          ],
+          [
+            "Có xử lý lại",
+            9
+          ]
+        ]
+      },
+      "pitfall": "Mở lại do khách đổi yêu cầu không tự là lỗi đầu ra; cần quy tắc phân loại nguyên nhân.",
+      "visual": {
+        "kind": "bars",
+        "title": "Đạt lần đầu và phải xử lý lại",
+        "unit": "yêu cầu",
+        "labels": [
+          "Đạt lần đầu",
+          "Làm lại"
+        ],
+        "values": [
+          81,
+          9
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-11",
+      "title": "Operational Cost Analytics",
+      "heading": "Phân tích chi phí vận hành, chi phí trên mỗi tác vụ và hiệu quả sử dụng nguồn lực",
+      "intro": "Sếp Dưa muốn giảm chi phí xử lý tại Mầm. Dừa tính chi phí trên đầu ra đạt yêu cầu, đồng thời kiểm tra phần chi phí nào thực sự thay đổi khi cải tiến.",
+      "goals": [
+        "Phân tích chi phí vận hành, chi phí trên mỗi tác vụ và hiệu quả sử dụng nguồn lực.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Giảm được 10% giờ sửa thì tiết kiệm ngay 10% ngân sách nhé?",
+        "answer": "Giờ được giải phóng chưa chắc làm tiền lương phải trả giảm ngay anh ạ. Em sẽ tách công suất giải phóng khỏi chi phí tiền mặt tránh được.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Operational Cost gồm nhân sự, phần mềm và chi phí dùng chung theo phạm vi đã chọn. Cost per task = tổng chi phí trong phạm vi / đầu ra tương ứng. Giữ cùng kỳ và không đếm rework như đầu ra mới để giảm giả chi phí đơn vị.\n\nPhân bổ chi phí có thể theo effort hoặc tiêu thức được duyệt; chi phí phân bổ khác chi phí tăng thêm và chi phí tránh được. Cải tiến có thể tạo năng lực phục vụ thay vì giảm ngay số tiền chi."
+        },
+        {
+          "title": "Mỗi yêu cầu hoàn tất tốn bao nhiêu?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng chi phí = 9 triệu; với 90 yêu cầu hoàn tất, chi phí bình quân = 100.000đ/yêu cầu. Chưa dùng mẫu số 100 yêu cầu mới vào vì không cùng đầu ra hoàn tất.\n\nBước 2: nếu 27 giờ effort trong đó 2,7 giờ sửa, tỷ trọng effort sửa = 10%. Theo phân bổ đều chi phí nhân sự 6 triệu trên effort thì 0,6 triệu gắn với sửa; đây là chi phí phân bổ, không phải khoản chắc chắn cắt được.\n\nBước 3: thử giảm sửa nhưng giữ chất lượng, đo giờ giải phóng và số việc có thể phục vụ thêm. Chỉ ghi tiết kiệm tiền mặt khi có khoản chi thực giảm, không đếm cả lợi ích tăng công suất và cắt cùng nguồn chi hai lần."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo chi phí đơn vị cùng chất lượng, SLA và phần lợi ích có thể thực hiện được."
+        }
+      ],
+      "table": {
+        "caption": "Mỗi yêu cầu hoàn tất tốn bao nhiêu? · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục trong ngày minh họa",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Nhân sự trong phạm vi",
+            6
+          ],
+          [
+            "Phần mềm",
+            1
+          ],
+          [
+            "Chi phí chung được phân bổ",
+            2
+          ]
+        ]
+      },
+      "pitfall": "Giảm chi phí bằng cách chuyển việc sang nhóm khác không bảo đảm giảm chi phí toàn quy trình.",
+      "visual": {
+        "kind": "bars",
+        "title": "Cơ cấu chi phí xử lý",
+        "unit": "triệu đồng",
+        "labels": [
+          "Nhân sự",
+          "Phần mềm",
+          "Dùng chung"
+        ],
+        "values": [
+          6,
+          1,
+          2
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-12",
+      "title": "Operational Trend & Forecasting",
+      "heading": "Phân tích xu hướng khối lượng công việc, giờ cao điểm và dự báo nhu cầu xử lý",
+      "intro": "Mầm có bốn tuần số yêu cầu mới tăng dần. Sếp Dưa muốn dùng mức tăng gần nhất để cam kết công suất tháng tới.",
+      "goals": [
+        "Phân tích xu hướng khối lượng công việc, giờ cao điểm và dự báo nhu cầu xử lý.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "experiment",
+        "question": "Mỗi tuần tăng 50 việc thì tuần tới chắc là 650 nhé?",
+        "answer": "Đó là một kịch bản xu hướng anh ạ. Em sẽ đặt mốc naive và kiểm tra cả cơ cấu theo ngày, theo giờ trước khi chốt lịch.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Operational Trend tách lượng vào, lượng ra, tồn và tuổi việc theo thời gian. Theo giờ cao điểm cần biết lịch làm việc và sự kiện dồn nhập dữ liệu; không nhầm thời điểm tải file với thời điểm yêu cầu thực phát sinh.\n\nDự báo bắt đầu bằng mốc đơn giản như naive hoặc trung bình trượt. Đánh giá theo thời gian, chỉ dùng thông tin đã có ở mốc dự báo. Nhu cầu theo số việc còn phải quy đổi effort theo loại trước khi lập lịch nguồn lực."
+        },
+        {
+          "title": "Lượng việc tăng là xu hướng hay chỉ một đợt cao điểm?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tại cuối tuần 4, naive dự báo tuần 5 = 600; trung bình ba tuần gần nhất = 550; kéo xu hướng +50 cho 650. Bốn tuần chưa đủ khẳng định mùa vụ.\n\nBước 2: backtest naive cho tuần 2–4 có sai số tuyệt đối 50 mỗi tuần, MAE = 50. Trung bình ba tuần dự báo tuần 4 bằng 500 từ tuần 1–3, sai số 100; mới có một điểm ngoài mẫu nên chưa kết luận phương pháp nào luôn tốt hơn.\n\nBước 3: dùng kịch bản 550/600/650 yêu cầu với effort giả định 18 phút để có nhu cầu 165/180/195 giờ. So lịch nguồn lực theo đúng tuần và kỹ năng; dồn tải trong một ngày vẫn cần xử lý riêng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đưa kịch bản cùng sai số, chưa hứa mức dự báo là chắc chắn hoặc gọi dải kịch bản là khoảng tin cậy."
+        }
+      ],
+      "table": {
+        "caption": "Lượng việc tăng là xu hướng hay chỉ một đợt cao điểm? · Dữ liệu minh họa",
+        "columns": [
+          "Tuần",
+          "Yêu cầu mới"
+        ],
+        "rows": [
+          [
+            "Tuần 1",
+            450
+          ],
+          [
+            "Tuần 2",
+            500
+          ],
+          [
+            "Tuần 3",
+            550
+          ],
+          [
+            "Tuần 4",
+            600
+          ]
+        ]
+      },
+      "pitfall": "Không dùng dữ liệu tương lai để làm đẹp kết quả backtest; dự báo lượng việc khác dự báo giờ công.",
+      "visual": {
+        "kind": "bars",
+        "title": "Nhu cầu giờ xử lý theo kịch bản tuần tới",
+        "unit": "giờ",
+        "labels": [
+          "550 việc",
+          "600 việc",
+          "650 việc"
+        ],
+        "values": [
+          165,
+          180,
+          195
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-13",
+      "title": "Root Cause Analysis",
+      "heading": "Pareto Analysis, 5 Whys, phân tích nguyên nhân và đánh giá các yếu tố ảnh hưởng",
+      "intro": "Nhóm Mầm ghi nhận 20 yêu cầu trễ và chọn một nguyên nhân chính sau rà soát cho mỗi yêu cầu. Dừa dùng Pareto để chọn việc điều tra trước.",
+      "goals": [
+        "Pareto Analysis, 5 Whys, phân tích nguyên nhân và đánh giá các yếu tố ảnh hưởng.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Thiếu thông tin đứng đầu, vậy khách gửi yêu cầu là nguyên nhân hết nhé?",
+        "answer": "Nhãn đó mới mô tả tình trạng anh ạ. Mình cần kiểm tra form, hướng dẫn và đường chuyển thông tin trước khi kết luận nguyên nhân gốc.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Pareto xếp số vụ theo nhóm để chọn ưu tiên. Một hồ sơ có nhiều yếu tố; muốn cộng thành tổng số hồ sơ phải quy định một nguyên nhân chính hoặc báo rõ đếm nhiều nhãn.\n\n5 Whys là cách hỏi sâu hơn và ghi giả thuyết, không phải bằng chứng tự đủ. Kiểm tra log, quan sát quy trình và phản hồi để xác nhận chuỗi nguyên nhân. Yếu tố đi cùng trễ chưa chắc là nguyên nhân tạo trễ."
+        },
+        {
+          "title": "Tìm nguyên nhân bằng chứng thay vì đoán từ biểu đồ",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng 20; tỷ trọng tích lũy = 50%, 80%, 95%, 100%. Hai nhóm đầu chiếm 80% số vụ trễ trong mẫu, không mặc định 80% thời gian mất hoặc chi phí.\n\nBước 2: hỏi vì sao thiếu thông tin: form có trường bắt buộc rõ không, hướng dẫn có ví dụ không, dữ liệu bị mất khi chuyển hệ thống không? Mỗi câu cần nguồn kiểm chứng, không dùng chuỗi phỏng đoán để quy trách nhiệm.\n\nBước 3: nếu log và quan sát cho thấy trường cần thiết bị bỏ sót, thử form rõ hơn với phạm vi kiểm soát. Đo tỷ lệ thiếu, lead time, bỏ dở và chất lượng; không ép khách điền nhiều trường không phục vụ quyết định."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng Pareto để chọn nơi đào sâu, rồi kiểm tra giả thuyết bằng dữ liệu và phép thử phù hợp."
+        }
+      ],
+      "table": {
+        "caption": "Tìm nguyên nhân bằng chứng thay vì đoán từ biểu đồ · Dữ liệu minh họa",
+        "columns": [
+          "Nguyên nhân chính sau rà soát",
+          "Yêu cầu trễ"
+        ],
+        "rows": [
+          [
+            "Thiếu thông tin ban đầu",
+            10
+          ],
+          [
+            "Chờ phê duyệt",
+            6
+          ],
+          [
+            "Lỗi hệ thống",
+            3
+          ],
+          [
+            "Khác",
+            1
+          ]
+        ]
+      },
+      "pitfall": "Số vụ nhiều không tự đồng nghĩa tác động lớn nhất; cần xem mức độ, thời gian và chi phí.",
+      "visual": {
+        "kind": "bars",
+        "title": "Nguyên nhân chính của 20 yêu cầu trễ",
+        "unit": "yêu cầu",
+        "labels": [
+          "Thiếu thông tin",
+          "Chờ phê duyệt",
+          "Lỗi hệ thống",
+          "Khác"
+        ],
+        "values": [
+          10,
+          6,
+          3,
+          1
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    },
+    {
+      "id": "operations-14",
+      "title": "Operations Dashboard & Reporting",
+      "heading": "Thiết kế KPI Dashboard, báo cáo vận hành bằng Power BI, Data Storytelling",
+      "intro": "Sếp Dưa muốn xem luồng việc, thời gian, SLA và chất lượng trên Power BI. Dừa tách số dư việc mở khỏi số việc hoàn tất trong kỳ.",
+      "goals": [
+        "Thiết kế KPI Dashboard, báo cáo vận hành bằng Power BI, Data Storytelling.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Chỉ lấy bảng đóng xong cho dashboard gọn nhé?",
+        "answer": "Như vậy sẽ mất việc mở quá hạn anh ạ. Em sẽ giữ cả snapshot backlog và lịch sử xử lý, với measure dùng đúng ngày.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Mô hình tách fact yêu cầu, event/effort, snapshot backlog, chất lượng và lịch công suất. Dùng bảng ngày và dimensions loại việc, nhóm, ưu tiên; tránh JOIN sự kiện làm nhân giờ khả dụng hoặc chi phí.\n\nNgày nhận, hoàn tất và đến hạn có vai trò khác nhau. Backlog tại ngày là snapshot; throughput theo ngày hoàn tất; SLA theo cohort đã chọn. Measure tỷ lệ dùng tổng tử/tổng mẫu trong ngữ cảnh lọc và không tự biến dữ liệu thiếu thành 0."
+        },
+        {
+          "title": "Dashboard vận hành cần hiện cả việc chưa hoàn tất",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: trang Tổng quan cho lượng vào/ra/tồn; trang Quy trình cho chờ và bottleneck; trang SLA & chất lượng cho việc trễ, làm lại; trang Nguồn lực cho tải, capacity và chi phí.\n\nBước 2: đối soát 40 + 100 − 90 = 50; SLA 80/100; rework 9/90; utilization 27/30. Bộ lọc loại việc phải áp tương thích vào tử/mẫu; lịch công suất chỉ phân bổ theo quy tắc, không tự nhân cho mọi loại việc.\n\nBước 3: ghi ngày chốt, lịch, quy tắc tạm dừng, nguồn và thời điểm tải. Đặt đường truy vết đến mã hồ sơ để người vận hành kiểm tra, với quyền truy cập phù hợp và không công khai thông tin cá nhân."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dashboard cần hỗ trợ điều tra và quyết định, không chỉ hiển thị tỷ lệ trung bình của các nhóm."
+        }
+      ],
+      "table": {
+        "caption": "Dashboard vận hành cần hiện cả việc chưa hoàn tất · Dữ liệu minh họa",
+        "columns": [
+          "KPI ngày minh họa",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Tiếp nhận mới",
+            "100 yêu cầu"
+          ],
+          [
+            "Hoàn tất",
+            "90 yêu cầu"
+          ],
+          [
+            "Tồn cuối ngày",
+            "50 yêu cầu"
+          ],
+          [
+            "SLA cohort đến hạn",
+            "80%"
+          ],
+          [
+            "Rework trên yêu cầu hoàn tất",
+            "10%"
+          ],
+          [
+            "Utilization theo giờ khả dụng",
+            "90%"
+          ],
+          [
+            "Chi phí/hoàn tất",
+            "100.000đ"
+          ]
+        ]
+      },
+      "pitfall": "Không cộng backlog nhiều ngày thành backlog cuối kỳ; không lấy trung bình tỷ lệ SLA các nhóm có quy mô khác nhau.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Luồng vào, ra và tồn",
+          "Thời gian, bước nghẽn",
+          "SLA, chất lượng và việc mở",
+          "Nguồn lực, chi phí và đối soát"
+        ],
+        "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
+      }
+    },
+    {
+      "id": "operations-15",
+      "title": "Operations Analytics Case Study",
+      "heading": "Phân tích dữ liệu vận hành hoàn chỉnh, phát hiện vấn đề và đề xuất giải pháp tối ưu",
+      "intro": "Mầm muốn giảm tồn mà vẫn giữ SLA và chất lượng. Dừa tổng hợp luồng việc, rework và nguồn lực để chọn một phương án thử có thể đánh giá.",
+      "goals": [
+        "Phân tích dữ liệu vận hành hoàn chỉnh, phát hiện vấn đề và đề xuất giải pháp tối ưu.",
+        "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Thấy tồn tăng, tuyển thêm một người là xong nhé?",
+        "answer": "Có thể cần thêm năng lực nhưng em muốn kiểm tra cả bước phê duyệt và giờ làm lại anh ạ. Mỗi phương án phải xem tăng đầu ra thực được bao nhiêu.",
+        "description": "Sếp Dưa và Dừa phân tích quy trình hỗ trợ nội bộ Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Case tổng hợp cần nối luồng việc với thời gian, nguồn lực, chất lượng và chi phí. Định nghĩa thành công có thể là giảm tồn quá hạn, nâng SLA và giữ chất lượng trong giới hạn nguồn lực, không chỉ tăng utilization.\n\nCác số cải thiện là kịch bản cần kiểm chứng. Thay đổi một bước có thể chuyển tải sang bước khác; công suất được giải phóng ở kỹ năng không phải nút nghẽn chưa chắc tăng được đầu ra toàn trình."
+        },
+        {
+          "title": "Tối ưu trước hay tuyển thêm người ngay?",
+          "text": "Bảng dưới đây là dữ liệu được biên soạn để giải tình huống. Các ví dụ quy trình, cửa sổ và giả định được nêu riêng; không phải số liệu của một doanh nghiệp thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: hiện lượng vào vượt ra 10 việc/ngày; giữ nguyên điều kiện thì tồn tiếp tục tăng. Utilization 90% chưa nói năng lực ở từng bước; cần xem lịch phê duyệt và loại việc.\n\nBước 2: nếu giảm được 1,35 giờ sửa mỗi ngày mà không giảm chất lượng, với 18 phút cho một yêu cầu bổ sung thì có thể giải phóng tương đương 4,5 yêu cầu/ngày theo bình quân. Đây là năng lực lý thuyết, chưa bảo đảm throughput tăng 4,5 vì còn nút nghẽn và phân công.\n\nBước 3: ngay cả kịch bản đầu ra tăng lên 94,5 thì vẫn dưới 100 việc mới, tồn còn tăng 5,5/ngày theo mức bình quân. Không hứa chỉ sửa form là xử lý hết tồn. Thử giảm thiếu thông tin, điều chỉnh lịch phê duyệt và xem nhu cầu năng lực bổ sung đúng kỹ năng.\n\nBước 4: bàn giao data dictionary, xử lý event/timestamp, SQL/Excel đối soát, dashboard và đề xuất hai trang. Chốt phạm vi thử, người phụ trách, thời gian đủ theo dõi, tiêu chí throughput/SLA/rework và cách kiểm tra tồn quá hạn trước khi mở rộng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đề xuất thử thay đổi có bằng chứng và tính phần thiếu còn lại, thay vì hứa tối ưu sẽ thay thế mọi nhu cầu nguồn lực."
+        }
+      ],
+      "table": {
+        "caption": "Tối ưu trước hay tuyển thêm người ngay? · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu ngày cơ sở",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Tồn đầu",
+            40
+          ],
+          [
+            "Yêu cầu mới",
+            100
+          ],
+          [
+            "Hoàn tất",
+            90
+          ],
+          [
+            "Tồn cuối",
+            50
+          ],
+          [
+            "Giờ khả dụng",
+            30
+          ],
+          [
+            "Giờ trực tiếp",
+            27
+          ],
+          [
+            "Trong giờ trực tiếp: xử lý lại",
+            2.7
+          ],
+          [
+            "SLA cohort đến hạn (%)",
+            80
+          ]
+        ]
+      },
+      "pitfall": "Giờ giải phóng, tiền tiết kiệm và đầu ra tăng thêm là các lợi ích khác nhau; không cộng chúng như thể độc lập.",
+      "visual": {
+        "kind": "bars",
+        "title": "Lượng vào và đầu ra bình quân trong kịch bản",
+        "unit": "yêu cầu/ngày",
+        "labels": [
+          "Lượng vào",
+          "Đầu ra cơ sở",
+          "Kịch bản đầu ra"
+        ],
+        "values": [
+          100,
+          90,
+          94.5
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Operations Data Preparation",
+      "requirement": "Dựng dữ liệu yêu cầu từ event, effort và lịch, xử lý thiếu mốc và mở lại.",
+      "deliverable": "Data dictionary, dữ liệu sạch, lịch và nhật ký đối soát."
+    },
+    {
+      "title": "Process & Bottleneck",
+      "requirement": "Phân tích thời gian bước, hàng chờ và tuổi việc tồn.",
+      "deliverable": "Cầu nối vào/ra/tồn, biểu đồ và giả thuyết cần kiểm tra."
+    },
+    {
+      "title": "Productivity & Capacity",
+      "requirement": "So workload và năng lực theo loại việc, kỹ năng và lịch.",
+      "deliverable": "Bảng năng suất có bối cảnh, kế hoạch nguồn lực và giả định."
+    },
+    {
+      "title": "SLA & Quality",
+      "requirement": "Tính đúng hạn, phản hồi, rework và chất lượng theo cohort.",
+      "deliverable": "KPI có mẫu số, việc mở quá hạn và phân tích nguyên nhân."
+    },
+    {
+      "title": "Cost & Forecasting",
+      "requirement": "Tính chi phí đầu ra và dự báo nhu cầu theo thời gian.",
+      "deliverable": "Chi phí đơn vị, backtest và kịch bản giờ công."
+    },
+    {
+      "title": "Operations Dashboard",
+      "requirement": "Thiết kế báo cáo Power BI phục vụ quyết định.",
+      "deliverable": "Các trang Tổng quan, Quy trình, SLA & chất lượng, Nguồn lực."
+    },
+    {
+      "title": "Final Project",
+      "requirement": "Phát hiện vấn đề và đề xuất thử cải tiến quy trình.",
+      "deliverable": "Dữ liệu, SQL/Excel, dashboard và đề xuất tối đa hai trang."
+    }
+  ]
+}

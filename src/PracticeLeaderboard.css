@@ -1,0 +1,23 @@
+.theory-course-context .practice-ranking-trigger { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid #17684b; border-radius: 7px; background: #19765c; color: #fff; font: inherit; font-size: 12px; font-weight: 650; box-shadow: 0 2px 5px #174f3320; cursor: pointer; }
+.practice-ranking-dialog { width: 560px; max-width: calc(100vw - 28px); max-height: 85dvh; padding: 22px; border: 1px solid #dce7df; border-radius: 14px; color: #2b4134; background: #fff; box-shadow: 0 20px 80px #173a2826; overflow-y: auto; }
+.practice-ranking-dialog::backdrop { background: #10291c70; }
+.practice-ranking-dialog header { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.practice-ranking-dialog h2 { display: flex; align-items: center; gap: 8px; font-size: 19px; margin: 0; }
+.practice-ranking-dialog header p { margin: 7px 0 0; color: #728078; font-size: 13px; }
+.practice-ranking-dialog button { cursor: pointer; border: 1px solid #dce7df; border-radius: 6px; padding: 6px; background: #f3f8f4; color: #24714e; }
+.practice-ranking-note { font-size: 12px; line-height: 1.8; color: #78857c; margin: 20px 0 12px; }
+.practice-ranking-table { overflow-x: auto; }
+.practice-ranking-dialog table { border-collapse: collapse; width: 100%; font-size: 12px; table-layout: fixed; }
+.practice-ranking-dialog th, .practice-ranking-dialog td { text-align: left; padding: 10px 7px; border-bottom: 1px solid #eaf0eb; overflow-wrap: anywhere; }
+.practice-ranking-dialog th:nth-child(2) { width: 45%; }
+.practice-ranking-dialog thead th { color: #7b887f; font-weight: 500; }
+.practice-ranking-dialog tbody th { font-weight: 550; }
+.practice-ranking-you { background: #edf7ef; }
+.practice-ranking-you small { display: inline-block; margin-left: 6px; color: #25815a; font-size: 10px; }
+.practice-ranking-position { margin-top: 20px; padding: 12px; border: 1px solid #dceade; border-radius: 8px; }
+.practice-ranking-position h3 { margin: 0 0 10px; font-size: 14px; }
+.practice-ranking-position p, .practice-ranking-empty { font-size: 12px; line-height: 1.8; color: #748178; }
+.practice-ranking-dialog :is(button):focus-visible, .practice-ranking-trigger:focus-visible { outline: 2px solid #26835b; outline-offset: 3px; }
+@media(max-width:600px) { .practice-ranking-dialog { padding: 16px; } .practice-ranking-dialog h2 { font-size: 17px; } }
+
+.theory-course-context .practice-ranking-trigger:hover { background: #125b46; }

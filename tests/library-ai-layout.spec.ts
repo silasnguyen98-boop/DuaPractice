@@ -1,0 +1,16 @@
+import { test, expect } from '@playwright/test'
+for (const width of [1440, 390]) test(`AI cards use normal library sizing at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 1000 })
+  await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: null } }))
+  await page.route('**/api/learning/courses', route => route.fulfill({ json: { courses: [] } }))
+  await page.goto('/theory')
+  const tools = page.locator('.library-tools')
+  const ai = page.locator('.library-advanced')
+  await expect(tools.getByRole('heading', { name: 'Python cho Data Analyst (Nâng cao)', exact: true })).toBeVisible()
+  await expect(ai.locator('.theory-course-item')).toHaveCount(2)
+  await expect(ai).not.toContainText('Python cho Data Analyst')
+  const toolCard = await tools.locator('.theory-course-item').first().boundingBox()
+  const aiCard = await ai.locator('.theory-course-item').first().boundingBox()
+  expect(aiCard!.width).toBeCloseTo(toolCard!.width, 0)
+  expect(await ai.evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true)
+})

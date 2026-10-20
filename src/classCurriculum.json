@@ -1,0 +1,137 @@
+[
+  {
+    "phase": "Buổi 1",
+    "title": "Làm quen với PBI",
+    "topics": [
+      "Hiểu giao diện và hệ sinh thái Power BI",
+      "Kết nối và import dữ liệu cơ bản",
+      "Thực hành tạo biểu đồ đầu tiên"
+    ]
+  },
+  {
+    "phase": "Buổi 2",
+    "title": "Làm sạch dữ liệu",
+    "topics": [
+      "Làm quen Power Query",
+      "Xử lý dữ liệu Excel/CSV cơ bản",
+      "Hiểu quy trình chuẩn hóa dữ liệu trước khi visualize"
+    ]
+  },
+  {
+    "phase": "Buổi 3",
+    "title": "Thiết kế biểu đồ trực quan",
+    "topics": [
+      "Hiểu ý nghĩa từng loại biểu đồ",
+      "Thiết kế bố cục dashboard cơ bản",
+      "Thực hành kéo thả nhiều chart khác nhau"
+    ]
+  },
+  {
+    "phase": "Buổi 4",
+    "title": "Tổng hợp dữ liệu",
+    "topics": [
+      "Làm quen công thức DAX cơ bản",
+      "Tạo các chỉ số tính toán mới",
+      "Hiểu logic measure và calculated column"
+    ]
+  },
+  {
+    "phase": "Buổi 5",
+    "title": "Merge & Append",
+    "topics": [
+      "Hiểu cách nối và gộp dữ liệu",
+      "Xử lý nhiều file dữ liệu cùng lúc",
+      "Thực hành Merge & Append trong Power Query"
+    ]
+  },
+  {
+    "phase": "Buổi 6",
+    "title": "Sơ đô quan hệ",
+    "topics": [
+      "Hiểu mô hình dữ liệu trong Power BI",
+      "Thiết kế quan hệ giữa các bảng",
+      "Chuyển file raw thành data model chuẩn"
+    ]
+  },
+  {
+    "phase": "Buổi 7",
+    "title": "Giải case thực chiến",
+    "topics": [
+      "Thực hành xử lý dữ liệu thô từ file excel Coffee shop",
+      "Xử lý và làm sạch dữ liệu thông qua các công cụ kéo Power Query",
+      "Tự động hoá quy trình xử lý dữ liệu"
+    ]
+  },
+  {
+    "phase": "Buổi 8",
+    "title": "Giải case thực chiến",
+    "topics": [
+      "Hiểu cách đọc và phân tích dashboard Coffee shop",
+      "Thực hành filter và drill down dữ liệu",
+      "Phân tích dữ liệu theo nhiều góc nhìn"
+    ]
+  },
+  {
+    "phase": "Buổi 9",
+    "title": "Làm quen SQL",
+    "topics": [
+      "Làm quen DBeaver và môi trường SQL",
+      "Viết câu lệnh SELECT cơ bản",
+      "Query dữ liệu từ database"
+    ]
+  },
+  {
+    "phase": "Buổi 10",
+    "title": "Điều kiện lọc",
+    "topics": [
+      "Sử dụng WHERE và điều kiện lọc",
+      "Tạo cột tính toán cơ bản",
+      "Kết hợp nhiều điều kiện dữ liệu"
+    ]
+  },
+  {
+    "phase": "Buổi 11",
+    "title": "Tính toán trên hàng",
+    "topics": [
+      "Sử dụng hàm xử lý dữ liệu",
+      "Tạo cột mới từ dữ liệu có sẵn",
+      "Thực hành CASE WHEN và function cơ bản"
+    ]
+  },
+  {
+    "phase": "Buổi 12",
+    "title": "Tổng hợp dữ liệu",
+    "topics": [
+      "Hiểu cách hoạt động của GROUP BY",
+      "Tính tổng hợp dữ liệu theo nhóm",
+      "Thực hành các hàm SUM, COUNT, AVG"
+    ]
+  },
+  {
+    "phase": "Buổi 13",
+    "title": "Đồ án cuối khóa",
+    "topics": [
+      "Chữa bài và review dashboard",
+      "Góp ý hướng cải thiện bài làm",
+      "Hướng dẫn trình bày final project"
+    ]
+  },
+  {
+    "phase": "Buổi 14",
+    "title": "Đồ án cuối khóa",
+    "topics": [
+      "Review logic phân tích dữ liệu",
+      "Góp ý storytelling và insight",
+      "Công bố kết quả và đánh giá"
+    ]
+  },
+  {
+    "phase": "Buổi 15",
+    "title": "Đồ án cuối khóa",
+    "topics": [
+      "Tổng kết kiến thức toàn khóa",
+      "Review định hướng học tiếp theo",
+      "Chia sẻ kinh nghiệm làm dự án thực tế"
+    ]
+  }
+]

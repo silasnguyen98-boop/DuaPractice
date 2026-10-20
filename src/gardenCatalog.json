@@ -1,0 +1,14 @@
+{
+  "flowers": [
+    {"id":"daisy","name":"Cúc họa mi","color":"#fff9df","center":"#e9b844","growth":4,"price":8,"coins":18,"rare":false},
+    {"id":"sunflower","name":"Hướng dương","color":"#ffc845","center":"#795137","growth":5,"price":14,"coins":28,"rare":false},
+    {"id":"rose","name":"Hồng ban mai","color":"#f291a7","center":"#ce557b","growth":6,"price":22,"coins":42,"rare":false},
+    {"id":"orchid","name":"Lan ánh trăng","color":"#c5adf2","center":"#f8dd8b","growth":7,"price":30,"coins":65,"rare":true}
+  ],
+  "decorations": [
+    {"id":"pot","name":"Chậu gốm giữ lửa","price":40,"symbol":"🏺"},
+    {"id":"fence","name":"Hàng rào trắng","price":30,"symbol":"🏡"},
+    {"id":"butterfly","name":"Bướm ghé vườn","price":25,"symbol":"🦋"},
+    {"id":"lantern","name":"Đèn vườn nhỏ","price":35,"symbol":"🏮"}
+  ]
+}

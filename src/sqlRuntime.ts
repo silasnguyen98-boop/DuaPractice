@@ -52,7 +52,9 @@ export async function executeSql(code: string, lesson: SqlLesson, check: boolean
     try {
       const actual = queryDatabase(actualDb, code)
       const expected = queryDatabase(expectedDb, lesson.answer)
-      return { label: fixture.label, passed: sameResult(actual, expected, Boolean(lesson.ordered)) }
+      const passed=sameResult(actual,expected,Boolean(lesson.ordered))
+      const feedback=passed?undefined:JSON.stringify(actual.columns)!==JSON.stringify(expected.columns)?`Cần các cột theo thứ tự: ${expected.columns.join(', ')}. Bạn đang trả về: ${actual.columns.join(', ')}.`:actual.values.length!==expected.values.length?`Kết quả cần ${expected.values.length} dòng trên bộ dữ liệu này; truy vấn của bạn trả ${actual.values.length} dòng. Kiểm tra điều kiện lọc và cách nối hoặc nhóm dữ liệu.`:lesson.ordered?'Số cột và số dòng đã khớp. Kiểm tra giá trị và thứ tự sắp xếp theo đề.':'Số cột và số dòng đã khớp, nhưng dữ liệu bên trong chưa đúng. Kiểm tra điều kiện lọc và phép tính.'
+      return {label:fixture.label,passed,...(feedback?{error:feedback}:{})}
     } catch (error) {
       return { label: fixture.label, passed: false, error: error instanceof Error ? error.message : String(error) }
     } finally { actualDb.close(); expectedDb.close() }

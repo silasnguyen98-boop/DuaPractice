@@ -1,0 +1,1164 @@
+{
+  "title": "E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst",
+  "domain": "E-commerce Analytics cho Data Analyst",
+  "subtitle": "Từ đơn hàng, khách hàng và hành trình mua đến vận hành và hiệu quả kinh doanh",
+  "description": "14 bài E-commerce Analytics qua shop áo thun Mầm: dữ liệu nguồn, KPI, khách hàng, sản phẩm, funnel, giỏ hàng, vận hành và đóng góp.",
+  "audience": "Người học Data Analyst muốn ứng dụng Excel, SQL và Power BI vào thương mại điện tử.",
+  "objective": "Hiểu grain dữ liệu thương mại điện tử, đối soát đơn và tiền, tính KPI đúng mẫu số, phân tích sản phẩm, khách, chuyển đổi, vận hành và hiệu quả; đề xuất có bằng chứng.",
+  "tools": "Excel hoặc Google Sheets, SQL, Power BI; Python là phần mở rộng.",
+  "outcome": "Một dự án E-commerce Analytics gồm data dictionary, dữ liệu sạch, KPI, dashboard và đề xuất kinh doanh có kế hoạch đánh giá.",
+  "lessons": [
+    {
+      "id": "ecommerce-01",
+      "title": "Introduction to E-commerce Analytics",
+      "heading": "Tổng quan thương mại điện tử, mô hình kinh doanh, vai trò của Data Analyst",
+      "intro": "Mầm có nhiều đơn áo thun hơn tháng trước. Sếp Dưa muốn tăng quảng cáo, còn Dừa kiểm tra giá trị đơn, hoàn tiền và chi phí trước khi đề xuất.",
+      "goals": [
+        "Tổng quan thương mại điện tử, mô hình kinh doanh, vai trò của Data Analyst.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Đơn tăng rồi, tăng quảng cáo luôn nhé?",
+        "answer": "Em sẽ kiểm tra doanh thu thuần, đơn hoàn và phần tiền còn lại sau chi phí anh ạ. Nhiều đơn hơn chưa chắc hiệu quả hơn.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Thương mại điện tử có thể là shop bán trực tiếp trên website, bán trên sàn hoặc nền tảng kết nối người mua với người bán. Với shop bán áo Mầm, doanh thu bán hàng khác tổng giá trị giao dịch của một sàn.\n\nDA cần chốt câu hỏi quyết định, cửa sổ thời gian, trạng thái đơn và nguồn dữ liệu. Một hành trình gồm xem sản phẩm, đặt mua, thanh toán, giao nhận và có thể đổi trả; mỗi bước có ngày và hệ thống ghi nhận riêng."
+        },
+        {
+          "title": "Doanh số tăng nhưng shop có thực sự bán tốt hơn?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: số đơn tăng (1.000 − 900) / 900 ≈ 11,11%; doanh thu thuần tăng (280 − 270) / 270 ≈ 3,70%. Hai tốc độ khác nhau.\n\nBước 2: doanh thu thuần trên đơn thanh toán từ 300.000đ xuống 280.000đ. Cần kiểm tra chiết khấu, cơ cấu sản phẩm và hoàn tiền, không vội quy nguyên nhân cho quảng cáo.\n\nBước 3: xem thêm đóng góp sau giá vốn, phí và vận chuyển. Quyết định mở rộng phải gắn lợi ích, nguồn lực và kế hoạch đo lại."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa chưa đề xuất tăng chi chỉ vì nhiều đơn. Cô đặt doanh thu thuần và chi phí cạnh số đơn để xác định việc cần kiểm tra."
+        }
+      ],
+      "table": {
+        "caption": "Doanh số tăng nhưng shop có thực sự bán tốt hơn? · Dữ liệu minh họa",
+        "columns": [
+          "Kỳ",
+          "Đơn đã thanh toán",
+          "Doanh thu thuần hàng hóa (triệu)"
+        ],
+        "rows": [
+          [
+            "Tháng trước",
+            900,
+            270
+          ],
+          [
+            "Tháng này",
+            1000,
+            280
+          ]
+        ]
+      },
+      "pitfall": "Đơn tạo mới, đơn thanh toán và đơn giao thành công không cùng một tập.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu thuần trên đơn đã thanh toán",
+        "unit": "nghìn đồng",
+        "labels": [
+          "Tháng trước",
+          "Tháng này"
+        ],
+        "values": [
+          300,
+          280
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-02",
+      "title": "E-commerce Data Fundamentals",
+      "heading": "Cấu trúc dữ liệu Customer, Product, Order, Order Item, Payment, Session",
+      "intro": "Dừa nhận các bảng customer, product, order, order_item, payment và session. Sếp Dưa muốn ghép chúng để tính doanh thu theo nguồn truy cập.",
+      "goals": [
+        "Cấu trúc dữ liệu Customer, Product, Order, Order Item, Payment, Session.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "JOIN tất cả theo order_id là xong chứ em?",
+        "answer": "Một đơn có nhiều sản phẩm và nhiều lần thanh toán anh ạ. JOIN trực tiếp hai bảng chi tiết sẽ nhân dòng.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Customer ghi người mua; Product/Variant ghi mẫu, màu, kích cỡ; Order ghi đơn; Order Item ghi từng dòng hàng; Payment ghi lần thu hoặc hoàn tiền; Session ghi phiên truy cập. Cần xác định grain và khóa của từng bảng.\n\nMột khách có nhiều phiên và nhiều đơn. Nguồn truy cập phải được gán theo quy tắc có cửa sổ và định danh, không JOIN ngày đặt với mọi phiên cùng ngày. Đơn khách vãng lai có thể chưa có customer_id hợp nhất."
+        },
+        {
+          "title": "Một đơn có hai áo và hai lần thanh toán",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: hai dòng hàng JOIN hai lần thu tiền tạo bốn dòng; tổng giá trị hàng và tiền đều có thể bị nhân đôi thành 1,2 triệu.\n\nBước 2: tổng hợp order_item và payment riêng về order_id, đối soát mỗi bên 600.000đ rồi JOIN với orders. Không dùng tiền thu làm doanh thu mà bỏ qua trạng thái giao/hoàn và chính sách ghi nhận.\n\nBước 3: gán nguồn truy cập bằng quy tắc attribution đã thống nhất; đơn chưa gán được giữ nhóm chưa xác định. Kiểm tra tổng tiền và số đơn trước/sau JOIN."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Grain, khóa và ngày nghiệp vụ phải được ghi trong data dictionary trước khi phân tích."
+        }
+      ],
+      "table": {
+        "caption": "Một đơn có hai áo và hai lần thanh toán · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn",
+          "Grain",
+          "Dữ liệu ví dụ"
+        ],
+        "rows": [
+          [
+            "order_item",
+            "Một dòng hàng của đơn",
+            "O01 có 2 dòng, tổng 600.000đ"
+          ],
+          [
+            "payment",
+            "Một lần thu tiền",
+            "O01 có 2 lần thu, tổng 600.000đ"
+          ],
+          [
+            "orders",
+            "Một đơn",
+            "O01 của khách C01"
+          ],
+          [
+            "sessions",
+            "Một phiên",
+            "C01 có thể có nhiều phiên"
+          ]
+        ]
+      },
+      "pitfall": "COUNT dòng hàng không phải số đơn; COUNT payment không phải số khách.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và đối soát",
+        "steps": [
+          "Xác định khóa và grain",
+          "Tổng hợp từng fact theo đơn",
+          "Gán phiên theo quy tắc",
+          "JOIN và đối soát tổng"
+        ],
+        "note": "Giữ cùng định nghĩa và nguồn đối soát ở từng bước."
+      }
+    },
+    {
+      "id": "ecommerce-03",
+      "title": "E-commerce Metrics & KPIs",
+      "heading": "GMV, Net Revenue, AOV, Conversion Rate, Refund Rate, Repeat Purchase Rate",
+      "intro": "Sếp Dưa thấy báo cáo Mầm có 330 triệu GMV nhưng chỉ 280 triệu doanh thu thuần hàng hóa. Dừa giải thích định nghĩa trước khi tính tỷ lệ.",
+      "goals": [
+        "GMV, Net Revenue, AOV, Conversion Rate, Refund Rate, Repeat Purchase Rate.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "GMV 330 triệu thì lấy đó làm doanh thu shop nhé?",
+        "answer": "GMV trong bài là giá trị hàng trước giảm giá và hoàn tiền anh ạ. Doanh thu thuần phải trừ đúng các khoản, còn thuế và phí giao hàng được tách riêng.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "GMV không có một quy ước duy nhất ở mọi nền tảng. Trong khóa: giá trị hàng của đơn đã thanh toán trước giảm giá và hoàn, không gồm đơn hủy trước thanh toán, thuế và phí vận chuyển. Net Revenue hàng hóa trong ví dụ = GMV − giảm giá − hoàn tiền hàng sau giảm giá; đây là định nghĩa quản trị cần đối chiếu chính sách doanh nghiệp.\n\nAOV có thể dùng doanh thu ở nhiều phạm vi; bài này phân biệt AOV sau giảm giá, trước hoàn với doanh thu thuần/đơn. Conversion Rate theo phiên = phiên có mua / tổng phiên; Refund Rate theo đơn khác theo tiền. Repeat Purchase Rate cần tập khách và cửa sổ rõ."
+        },
+        {
+          "title": "Tính KPI mà không trộn GMV với doanh thu thuần",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: doanh thu trước hoàn = 330 − 30 = 300 triệu; doanh thu thuần = 300 − 20 = 280 triệu. AOV sau giảm giá trước hoàn = 300.000đ; doanh thu thuần/đơn = 280.000đ. Không trừ hoàn tiền 20 triệu thêm lần nữa.\n\nBước 2: conversion theo phiên = 900 / 20.000 = 4,5%, không dùng 1.000 đơn thay 900 phiên mua. Refund Rate theo đơn = 80 / 1.000 = 8%; theo tiền = 20 / 300 ≈ 6,67%. Một đơn có thể chỉ hoàn một phần.\n\nBước 3: tỷ lệ khách mua ít nhất hai lần trong kỳ = 150 / 800 = 18,75%. Chỉ số này khác retention cohort mua đầu; mỗi chỉ số cần ghi rõ cửa sổ và ngày chốt."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đặt định nghĩa cạnh KPI. Hai báo cáo có số khác nhau có thể do phạm vi, ngày và trạng thái khác, chưa chắc có báo cáo sai."
+        }
+      ],
+      "table": {
+        "caption": "Tính KPI mà không trộn GMV với doanh thu thuần · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu của cùng cohort đơn, chờ đủ 30 ngày",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "GMV hàng hóa (triệu)",
+            330
+          ],
+          [
+            "Giảm giá (triệu)",
+            30
+          ],
+          [
+            "Hoàn tiền hàng sau giảm giá (triệu)",
+            20
+          ],
+          [
+            "Đơn đã thanh toán",
+            1000
+          ],
+          [
+            "Đơn có ít nhất một lần hoàn",
+            80
+          ],
+          [
+            "Phiên trong kỳ",
+            20000
+          ],
+          [
+            "Phiên có ít nhất một đơn thanh toán",
+            900
+          ],
+          [
+            "Khách mua trong kỳ",
+            800
+          ],
+          [
+            "Khách có ít nhất hai đơn trong kỳ",
+            150
+          ]
+        ]
+      },
+      "pitfall": "Không coi số sự kiện purchase là số đơn hợp lệ nếu chưa khử lặp theo mã đơn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Các bước từ GMV đến doanh thu thuần",
+        "unit": "triệu đồng",
+        "labels": [
+          "GMV",
+          "Sau giảm giá",
+          "Sau hoàn tiền"
+        ],
+        "values": [
+          330,
+          300,
+          280
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-04",
+      "title": "E-commerce Data Preparation",
+      "heading": "Làm sạch dữ liệu, xử lý đơn hàng trùng lặp, trạng thái đơn hàng, kết hợp nhiều bảng",
+      "intro": "File xuất đơn Mầm có một mã xuất hiện hai lần, một đơn hủy chưa thanh toán và một đơn hoàn một phần. Dừa cần tạo tập đơn phân tích có thể truy vết.",
+      "goals": [
+        "Làm sạch dữ liệu, xử lý đơn hàng trùng lặp, trạng thái đơn hàng, kết hợp nhiều bảng.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Đơn hoàn thì xóa luôn khỏi file nhé?",
+        "answer": "Hoàn một phần vẫn còn doanh thu anh ạ. Em giữ đơn và nối các lần hoàn để tính phần thực còn lại.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Lưu nguồn gốc, chuẩn hóa múi giờ, tiền tệ, mã biến thể và mã đơn. Xác định file là snapshot trạng thái mới nhất hay lịch sử sự kiện trước khi khử lặp. Một mã đơn xuất hiện nhiều lần có thể là các lần cập nhật hợp lệ.\n\nHoàn tiền phải gắn refund_id và dòng hàng khi có thể; không tự nhân số hoàn cấp đơn xuống mọi dòng sản phẩm. Đơn hủy, thất bại thanh toán, thu thành công và hoàn có cách xử lý khác nhau."
+        },
+        {
+          "title": "Loại đơn xuất lặp nhưng giữ lịch sử trạng thái",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: xác nhận O01 là bản xuất lặp cùng phiên bản, giữ một dòng. Loại O02 khỏi tập đơn thanh toán, vẫn giữ lịch sử để phân tích hủy.\n\nBước 2: có hai đơn thanh toán, tiền hàng sau giảm = 700 nghìn, hoàn = 100 nghìn, doanh thu thuần = 600 nghìn. O03 còn 300 nghìn sau hoàn, không xóa cả đơn.\n\nBước 3: tổng hợp nhiều lần hoàn theo đơn rồi đối soát, kiểm tra không trừ cùng refund_id hai lần. Ghi rõ dùng ngày hoàn thực tế hay trả về cohort ngày mua khi so báo cáo."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dữ liệu sạch gồm lịch sử và bảng phân tích có quy tắc rõ, không phải chỉ một file đã xóa các dòng khó xử lý."
+        }
+      ],
+      "table": {
+        "caption": "Loại đơn xuất lặp nhưng giữ lịch sử trạng thái · Dữ liệu minh họa",
+        "columns": [
+          "Mã đơn",
+          "Trạng thái",
+          "Tiền hàng sau giảm (nghìn)",
+          "Hoàn (nghìn)"
+        ],
+        "rows": [
+          [
+            "O01",
+            "Đã thanh toán",
+            300,
+            0
+          ],
+          [
+            "O01",
+            "Bản xuất lặp cùng phiên bản",
+            300,
+            0
+          ],
+          [
+            "O02",
+            "Hủy trước thanh toán",
+            200,
+            0
+          ],
+          [
+            "O03",
+            "Đã thanh toán, hoàn một phần",
+            400,
+            100
+          ]
+        ]
+      },
+      "pitfall": "Không xóa lặp chỉ theo order_id nếu file đang chứa nhiều dòng hàng hoặc lịch sử trạng thái.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và đối soát",
+        "steps": [
+          "Giữ bản gốc",
+          "Xác nhận grain và phiên bản",
+          "Phân loại hủy, thu và hoàn",
+          "Đối soát tiền trước/sau"
+        ],
+        "note": "Giữ cùng định nghĩa và nguồn đối soát ở từng bước."
+      }
+    },
+    {
+      "id": "ecommerce-05",
+      "title": "Sales & Revenue Analytics",
+      "heading": "Phân tích doanh thu, số lượng đơn hàng, tăng trưởng theo thời gian và danh mục",
+      "intro": "Doanh thu thuần Mầm tăng 10 triệu. Dừa tách theo danh mục để xem tăng trưởng đến từ đâu và nhóm nào đang giảm.",
+      "goals": [
+        "Phân tích doanh thu, số lượng đơn hàng, tăng trưởng theo thời gian và danh mục.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Tổng tăng rồi, chắc mọi nhóm sản phẩm đều tốt hơn?",
+        "answer": "Áo cơ bản tăng 20 triệu nhưng áo in giảm 10 triệu anh ạ. Mình cần xem từng nhóm và nguyên nhân.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Sales Analytics tách số đơn, sản lượng, giá bán thực nhận, doanh thu và thời gian. Khi theo danh mục, đơn có thể chứa nhiều nhóm; doanh thu dòng hàng cộng được, số đơn từng nhóm có thể trùng nhau.\n\nChọn cùng trạng thái, kỳ và cách ghi nhận hoàn tiền. Tăng doanh thu có thể do lượng, giá thuần hoặc cơ cấu; đối chiếu tồn kho, khuyến mại và lượt truy cập trước khi diễn giải nguyên nhân."
+        },
+        {
+          "title": "Danh mục nào tạo phần tăng doanh thu?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng từ 270 lên 280 triệu, tăng 10 triệu, tương ứng 3,70%. Áo cơ bản +20; áo in −10; phụ kiện không đổi. Các phần cộng khớp +10.\n\nBước 2: cơ cấu tháng này là 170 / 280 ≈ 60,71%, 28,57%, 10,71%. Đây là doanh thu dòng hàng sau phân bổ giảm giá và hoàn, không phải tỷ trọng số đơn.\n\nBước 3: kiểm tra số lượng và giá thuần, đặc biệt mẫu/kích cỡ hết hàng ở áo in. Chưa kết luận nhu cầu giảm chỉ từ doanh thu thấp hơn."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa khoanh vùng áo in để kiểm tra, đồng thời tìm hiểu điều gì giúp áo cơ bản tăng."
+        }
+      ],
+      "table": {
+        "caption": "Danh mục nào tạo phần tăng doanh thu? · Dữ liệu minh họa",
+        "columns": [
+          "Danh mục",
+          "Tháng trước (triệu)",
+          "Tháng này (triệu)"
+        ],
+        "rows": [
+          [
+            "Áo cơ bản",
+            150,
+            170
+          ],
+          [
+            "Áo in",
+            90,
+            80
+          ],
+          [
+            "Phụ kiện",
+            30,
+            30
+          ]
+        ]
+      },
+      "pitfall": "Không cộng số đơn theo danh mục thành tổng đơn nếu một đơn chứa nhiều danh mục.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu thuần theo danh mục tháng này",
+        "unit": "triệu đồng",
+        "labels": [
+          "Áo cơ bản",
+          "Áo in",
+          "Phụ kiện"
+        ],
+        "values": [
+          170,
+          80,
+          30
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-06",
+      "title": "Product Performance Analytics",
+      "heading": "Phân tích sản phẩm bán chạy, sản phẩm kém hiệu quả, cơ cấu doanh thu, Pareto Analysis",
+      "intro": "Mầm muốn chọn sản phẩm để tăng hiển thị. Dừa xếp doanh thu theo SKU rồi xem thêm hoàn tiền và đóng góp.",
+      "goals": [
+        "Phân tích sản phẩm bán chạy, sản phẩm kém hiệu quả, cơ cấu doanh thu, Pareto Analysis.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "SKU đứng đầu doanh thu thì đẩy quảng cáo mạnh nhất nhé?",
+        "answer": "Em còn cần biên đóng góp, hoàn trả và tồn kho kích cỡ anh ạ. Doanh thu lớn chưa chắc tạo nhiều lợi nhuận.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Product Performance nên ở cấp SKU/biến thể khi màu, kích cỡ ảnh hưởng tồn kho. Theo dõi số lượng thuần, doanh thu, hoàn tiền, tồn và đóng góp. Phân biệt bán ít vì kém nhu cầu với bán ít vì hết hàng.\n\nPareto Analysis xếp doanh thu giảm dần và tính tỷ trọng tích lũy để thấy tập trung. Quy tắc 80/20 là cách quan sát, không phải kết quả phải ép dữ liệu đạt được."
+        },
+        {
+          "title": "Sản phẩm bán chạy có phải đáng ưu tiên nhất?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng 280 triệu. Tỷ trọng tích lũy lần lượt ≈ 35,71%; 64,29%; 89,29%; 96,43%; 100%. Hai trên năm SKU tạo 64,29%, chưa phải 80%.\n\nBước 2: cần ba SKU để vượt 80%, tức 60% số SKU trong ví dụ. Không tự viết “20% sản phẩm tạo 80% doanh thu” khi bảng không cho thấy điều đó.\n\nBước 3: xem đóng góp sau phí, độ sẵn hàng từng kích cỡ và tỷ lệ hoàn cùng cohort để chọn sản phẩm nên mở rộng. Tránh dồn tiền vào SKU đang thiếu hàng hoặc hoàn cao."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Pareto giúp tập trung điều tra; quyết định ưu tiên cần thêm lợi nhuận và khả năng đáp ứng."
+        }
+      ],
+      "table": {
+        "caption": "Sản phẩm bán chạy có phải đáng ưu tiên nhất? · Dữ liệu minh họa",
+        "columns": [
+          "SKU",
+          "Doanh thu thuần (triệu)"
+        ],
+        "rows": [
+          [
+            "Áo basic trắng",
+            100
+          ],
+          [
+            "Áo in",
+            80
+          ],
+          [
+            "Áo basic đen",
+            70
+          ],
+          [
+            "Túi vải",
+            20
+          ],
+          [
+            "Tất",
+            10
+          ]
+        ]
+      },
+      "pitfall": "Không đánh giá SKU chỉ bằng doanh thu, hoặc gộp mọi kích cỡ làm mất dấu thiếu hàng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu tập trung theo SKU",
+        "unit": "triệu đồng",
+        "labels": [
+          "Basic trắng",
+          "Áo in",
+          "Basic đen",
+          "Túi vải",
+          "Tất"
+        ],
+        "values": [
+          100,
+          80,
+          70,
+          20,
+          10
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-07",
+      "title": "Customer Segmentation Analysis",
+      "heading": "Phân khúc khách hàng bằng RFM, phân tích nhóm khách hàng theo giá trị mua sắm",
+      "intro": "Mầm chuẩn bị chăm sóc khách cũ. Dừa so lần mua gần nhất, tần suất và giá trị mua thay vì chỉ xếp hạng tổng chi tiêu.",
+      "goals": [
+        "Phân khúc khách hàng bằng RFM, phân tích nhóm khách hàng theo giá trị mua sắm.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Khách B từng chi nhiều nhất, gửi ưu đãi giống A nhé?",
+        "answer": "B đã bốn tháng chưa mua, còn A mới mua tuần trước anh ạ. Em sẽ tách thông điệp và kiểm tra nhu cầu.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "RFM dùng Recency (ngày từ lần mua gần nhất), Frequency (số đơn) và Monetary (giá trị mua trong cửa sổ). Chốt ngày phân tích, dùng đơn đủ điều kiện và doanh thu sau giảm/hoàn theo cùng quy tắc.\n\nChấm điểm theo phân bố hoặc ngưỡng nghiệp vụ rõ ràng. Không dùng đơn tương lai để phân nhóm quá khứ; khách mới có F thấp chưa tự động là khách kém chất lượng."
+        },
+        {
+          "title": "Khách mua nhiều nhưng đã lâu không quay lại",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: A vừa mua, B mua nhiều nhưng đã lâu, C mới mua một lần. Ba chiều mô tả khác nhau, không chọn chỉ M rồi gọi là phân khúc đầy đủ.\n\nBước 2: thử giới thiệu mẫu phù hợp với A, tìm hiểu lý do lâu không mua ở B, hướng dẫn đổi kích cỡ và chăm sóc đơn đầu cho C. Đây là giả thuyết hành động, không khẳng định động cơ từ RFM.\n\nBước 3: đo mua lại và đóng góp sau ưu đãi trên nhóm đủ điều kiện nhận tin, có nhóm so sánh phù hợp. Không đưa thông tin nhận diện cá nhân vào bản chia sẻ."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng RFM để chọn câu hỏi và hành động cần thử, không gắn nhãn giá trị vĩnh viễn cho khách."
+        }
+      ],
+      "table": {
+        "caption": "Khách mua nhiều nhưng đã lâu không quay lại · Dữ liệu minh họa",
+        "columns": [
+          "Khách tại ngày chốt",
+          "R (ngày)",
+          "F (đơn 12 tháng)",
+          "M (triệu)"
+        ],
+        "rows": [
+          [
+            "A",
+            7,
+            5,
+            2
+          ],
+          [
+            "B",
+            120,
+            6,
+            3
+          ],
+          [
+            "C",
+            3,
+            1,
+            0.3
+          ]
+        ]
+      },
+      "pitfall": "Ngưỡng điểm từ ba khách minh họa không đủ đại diện để áp cho toàn bộ shop.",
+      "visual": {
+        "kind": "bars",
+        "title": "Số ngày từ lần mua gần nhất",
+        "unit": "ngày",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "values": [
+          7,
+          120,
+          3
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-08",
+      "title": "Customer Retention & Cohort Analysis",
+      "heading": "Repeat Purchase, Retention, Churn, Cohort Analysis",
+      "intro": "Mầm muốn biết khách mới có mua lại. Dừa dựng cohort theo tháng mua đầu thay vì trộn khách cũ và mới vào một tỷ lệ.",
+      "goals": [
+        "Repeat Purchase, Retention, Churn, Cohort Analysis.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "cohort",
+        "question": "Nhóm tháng 3 chưa mua lại tháng thứ hai, tính 0% luôn nhé?",
+        "answer": "Chốt cuối tháng 3 thì nhóm này chưa có tháng thứ hai để quan sát anh ạ. Ô đó phải để chưa đủ thời gian.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Cohort dựa trên tháng mua đủ điều kiện đầu tiên. Retention tháng n = khách cohort có mua ở tháng n / số khách ban đầu. Repeat Purchase Rate trong cửa sổ khác tỷ lệ quay lại ở riêng một tháng.\n\nTrong bán lẻ không hợp đồng, không mua một tháng chưa có nghĩa đã rời bỏ. Churn cần ngưỡng không hoạt động phù hợp chu kỳ sản phẩm; phải phân biệt không mua với chưa đủ thời gian theo dõi."
+        },
+        {
+          "title": "Khách mua lần đầu có quay lại vào tháng sau?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: M0 là tháng mua đầu, M1 là tháng lịch tiếp theo. Nhóm tháng 1 có 30 người mua ở tháng 2, 20 người mua ở tháng 3 nên retention M1 = 30%, M2 = 20%.\n\nBước 2: 30 và 20 người có thể trùng nhau. Chưa có giao của hai tập thì không cộng thành 50 người mua lại duy nhất. Repeat trong cả cửa sổ cần đếm DISTINCT khách có lần mua thứ hai.\n\nBước 3: so M1 của hai nhóm đã đủ tuổi: 30% và 25%. Cần kiểm tra kênh, ưu đãi, mùa vụ và loại áo; không kết luận chăm sóc khách yếu hơn chỉ từ chênh lệch quan sát."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Ma trận cohort giữ cùng độ tuổi để so và để trống các ô chưa quan sát được."
+        }
+      ],
+      "table": {
+        "caption": "Khách mua lần đầu có quay lại vào tháng sau? · Dữ liệu minh họa",
+        "columns": [
+          "Cohort tại cuối tháng 3",
+          "Khách đầu",
+          "M0",
+          "M1",
+          "M2"
+        ],
+        "rows": [
+          [
+            "Tháng 1",
+            100,
+            "100%",
+            "30%",
+            "20%"
+          ],
+          [
+            "Tháng 2",
+            80,
+            "100%",
+            "25%",
+            "Chưa đủ thời gian"
+          ],
+          [
+            "Tháng 3",
+            120,
+            "100%",
+            "Chưa đủ thời gian",
+            "Chưa đủ thời gian"
+          ]
+        ]
+      },
+      "pitfall": "Không dùng toàn bộ khách mua tháng này làm tử số retention của cohort tháng trước.",
+      "visual": {
+        "kind": "bars",
+        "title": "Retention ở M1 của cohort đủ tuổi",
+        "unit": "%",
+        "labels": [
+          "Tháng 1",
+          "Tháng 2"
+        ],
+        "values": [
+          30,
+          25
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-09",
+      "title": "Conversion Funnel Analytics",
+      "heading": "Phân tích hành trình View Product → Add to Cart → Checkout → Purchase",
+      "intro": "Mầm ghi nhận nhiều người xem áo nhưng ít người mua. Dừa kiểm tra hành trình xem sản phẩm, thêm giỏ, bắt đầu thanh toán và mua thành công.",
+      "goals": [
+        "Phân tích hành trình View Product → Add to Cart → Checkout → Purchase.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Rơi nhiều nhất trước thêm giỏ, sửa bước đó trước nhé?",
+        "answer": "Em sẽ xem tỷ lệ, lỗi và khả năng cải thiện từng bước anh ạ. Số rơi lớn chưa đủ để chọn việc tạo thêm đơn tốt nhất.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Funnel cần đơn vị đếm, cửa sổ và thứ tự bước. Ví dụ dùng cùng nhóm người đi đúng thứ tự trong bảy ngày; lượt lặp được loại ở từng bước. Các tập lồng nhau mới tính drop-off bằng 1 − tỷ lệ đi tiếp.\n\nSự kiện website phải đối soát với hệ thống đơn thanh toán, có mã đơn để khử gửi lặp. Purchase event không tự bảo đảm thanh toán hợp lệ hoặc không bị hoàn sau đó."
+        },
+        {
+          "title": "Khách rời hành trình ở bước nào?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tỷ lệ bước = 300 / 1.000 = 30%; 150 / 300 = 50%; 60 / 150 = 40%. Toàn phễu = 6%. Đây là funnel người, khác conversion theo phiên ở bài KPI.\n\nBước 2: nếu thêm giỏ tăng lên 350 và hai bước sau giữ nguyên, sẽ có 70 người mua. Nếu giữ 150 checkout và mua tăng lên 50%, sẽ có 75 người. Đây là kịch bản, chưa phải dự báo tác động.\n\nBước 3: kiểm tra lỗi thanh toán, phí giao hàng xuất hiện muộn, thiếu kích cỡ và tốc độ trang; tách thiết bị. Thử một thay đổi có giả thuyết rõ và đo cả đơn, hoàn tiền, đóng góp."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa ưu tiên dựa trên cơ hội, bằng chứng và công sức. Chưa gán nguyên nhân rời trang cho mọi khách."
+        }
+      ],
+      "table": {
+        "caption": "Khách rời hành trình ở bước nào? · Dữ liệu minh họa",
+        "columns": [
+          "Bước trong cùng cohort 7 ngày",
+          "Người duy nhất"
+        ],
+        "rows": [
+          [
+            "View Product",
+            1000
+          ],
+          [
+            "Add to Cart",
+            300
+          ],
+          [
+            "Checkout",
+            150
+          ],
+          [
+            "Purchase đã đối soát",
+            60
+          ]
+        ]
+      },
+      "pitfall": "Không chia số sự kiện mua cho số người xem rồi gọi đó là conversion người dùng.",
+      "visual": {
+        "kind": "funnel",
+        "title": "Hành trình mua áo trong bảy ngày",
+        "unit": "người",
+        "labels": [
+          "Xem sản phẩm",
+          "Thêm giỏ",
+          "Checkout",
+          "Mua"
+        ],
+        "values": [
+          1000,
+          300,
+          150,
+          60
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-10",
+      "title": "Shopping Basket Analysis",
+      "heading": "Basket Size, Product Affinity, Cross-selling, Market Basket Analysis cơ bản",
+      "intro": "Mầm muốn gợi ý mua kèm. Dừa kiểm tra các giỏ đã thanh toán, đếm mỗi sản phẩm một lần trong mỗi giỏ để tìm quan hệ mua cùng.",
+      "goals": [
+        "Basket Size, Product Affinity, Cross-selling, Market Basket Analysis cơ bản.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Có 30 giỏ mua cả áo và túi, vậy cứ thêm túi là tăng doanh thu nhé?",
+        "answer": "Đó mới là quan hệ quan sát anh ạ. Em sẽ tính tỷ lệ nền và thử gợi ý có nhóm so sánh trước khi khẳng định tác động.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Basket Size có thể là số đơn vị hoặc số SKU khác nhau/đơn; phải chọn rõ. Với market basket, support(A,B) = giỏ có cả A và B / tổng giỏ; confidence(A→B) = giỏ có cả hai / giỏ có A; lift = confidence / tỷ lệ giỏ có B.\n\nQuy tắc theo giỏ dùng sự có mặt, không nhân theo số lượng từng món. Gộp các dòng cùng SKU trong đơn, chọn cùng tập đơn, loại giỏ hủy và nêu cách xử lý hoàn. Lift cao với rất ít giỏ cần thận trọng."
+        },
+        {
+          "title": "Sản phẩm nào thường được mua cùng áo?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: support(A,B) = 30%; confidence(A→B) = 30 / 50 = 60%; confidence(B→A) = 30 / 40 = 75%. Hai chiều không giống nhau.\n\nBước 2: tỷ lệ nền B = 40%; lift(A→B) = 60% / 40% = 1,5. Có A đi cùng B nhiều hơn mức nền trong mẫu, chưa chứng minh gợi ý B làm tăng mua. Bảng này chưa đủ tổng số món để tính Basket Size.\n\nBước 3: thử gợi ý túi phù hợp bên cạnh áo, theo dõi tỷ lệ mua kèm, tổng đóng góp, trải nghiệm và hoàn. Không giảm giá mạnh chỉ vì confidence cao."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng giỏ hàng để chọn một giả thuyết bán kèm, sau đó kiểm tra bằng thử nghiệm phù hợp."
+        }
+      ],
+      "table": {
+        "caption": "Sản phẩm nào thường được mua cùng áo? · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu trên 100 giỏ đã thanh toán",
+          "Giỏ"
+        ],
+        "rows": [
+          [
+            "Có áo thun A",
+            50
+          ],
+          [
+            "Có túi B",
+            40
+          ],
+          [
+            "Có cả A và B",
+            30
+          ],
+          [
+            "Tổng giỏ",
+            100
+          ]
+        ]
+      },
+      "pitfall": "Confidence cao có thể do B vốn rất phổ biến; cần xem support, lift và quy mô mẫu.",
+      "visual": {
+        "kind": "bars",
+        "title": "Confidence phụ thuộc chiều gợi ý",
+        "unit": "%",
+        "labels": [
+          "Áo → túi",
+          "Túi → áo"
+        ],
+        "values": [
+          60,
+          75
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-11",
+      "title": "Order Fulfillment & Returns Analytics",
+      "heading": "Phân tích thời gian xử lý đơn hàng, giao hàng, hủy đơn, hoàn trả và hoàn tiền",
+      "intro": "Mầm nhận phản ánh giao áo chậm. Dừa theo dõi trạng thái đơn và ngày xử lý để biết vấn đề nằm ở chuẩn bị hàng, vận chuyển hay hoàn trả.",
+      "goals": [
+        "Phân tích thời gian xử lý đơn hàng, giao hàng, hủy đơn, hoàn trả và hoàn tiền.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Cứ có yêu cầu trả hàng là tính đã hoàn tiền rồi nhé?",
+        "answer": "Yêu cầu, nhận hàng trả và hoàn tiền có thể khác ngày anh ạ. Em sẽ báo riêng từng mốc và chờ đủ thời gian theo dõi.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Order Fulfillment gồm xác nhận, đóng gói, bàn giao vận chuyển và giao nhận. Đo thời gian theo mốc rõ, múi giờ và lịch ngày làm việc hay ngày lịch. Trung vị và phân vị giúp thấy độ trễ mà trung bình che đi.\n\nHủy trước thanh toán, hủy sau thanh toán, trả hàng và hoàn tiền không đồng nhất. Cohort đơn cần đủ tuổi để so tỷ lệ giao/hoàn, tránh coi đơn đang vận chuyển là giao thất bại hoặc cohort mới là ít hoàn."
+        },
+        {
+          "title": "Đơn giao chậm, trả hàng và hoàn tiền là ba mốc khác nhau",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: 900 + 50 + 50 = 1.000 là ba trạng thái giao nhận loại trừ nhau ở ngày chốt. Tỷ lệ đã giao là 90% tính trên đơn thanh toán, nhưng 50 đang vận chuyển chưa thể gắn nhãn thất bại.\n\nBước 2: yêu cầu trả / đơn đã giao = 90 / 900 = 10%. Hoàn tiền / đơn thanh toán = 80 / 1.000 = 8%. Hai tập không nhất thiết trùng; một phần hoàn có thể đến từ đơn hủy hoặc hoàn không cần nhận hàng.\n\nBước 3: lấy created_at, packed_at, handed_over_at và delivered_at để tính thời gian; không suy ra số ngày giao từ bảng tổng này. Tách hãng vận chuyển, vùng, kích cỡ và lý do trả, rồi đối soát mã đơn/refund."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo số đơn, thời gian và trạng thái riêng. Theo dõi lý do trả giúp chọn việc cải thiện cụ thể."
+        }
+      ],
+      "table": {
+        "caption": "Đơn giao chậm, trả hàng và hoàn tiền là ba mốc khác nhau · Dữ liệu minh họa",
+        "columns": [
+          "Trạng thái sau cửa sổ theo dõi của 1.000 đơn thanh toán",
+          "Đơn"
+        ],
+        "rows": [
+          [
+            "Đã giao",
+            900
+          ],
+          [
+            "Hủy sau thanh toán",
+            50
+          ],
+          [
+            "Đang vận chuyển",
+            50
+          ],
+          [
+            "Trong 900 đơn giao: có yêu cầu trả",
+            90
+          ],
+          [
+            "Trong 1.000 đơn: đã có hoàn tiền",
+            80
+          ]
+        ]
+      },
+      "pitfall": "Các dòng yêu cầu trả và hoàn tiền là tập con/chồng lấn, không cộng với ba trạng thái đầu thành tổng đơn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Ba trạng thái giao nhận tại ngày chốt",
+        "unit": "đơn",
+        "labels": [
+          "Đã giao",
+          "Hủy sau thanh toán",
+          "Đang vận chuyển"
+        ],
+        "values": [
+          900,
+          50,
+          50
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-12",
+      "title": "E-commerce Profitability Analysis",
+      "heading": "Chiết khấu, phí sàn, chi phí vận chuyển, lợi nhuận và hiệu quả theo sản phẩm",
+      "intro": "Sếp Dưa muốn tăng bán trên sàn vì nhiều đơn. Dừa tách chiết khấu, phí và phần vận chuyển shop chịu để tính đóng góp.",
+      "goals": [
+        "Chiết khấu, phí sàn, chi phí vận chuyển, lợi nhuận và hiệu quả theo sản phẩm.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Thu 280 triệu thì trừ mỗi giá mua áo là ra lãi nhé?",
+        "answer": "Còn phí sàn, thanh toán, vận chuyển và xử lý hoàn anh ạ. Em sẽ tính đóng góp trước rồi ghi rõ phần chi phí chung chưa trừ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Profitability cần tách giá bán, giảm giá, hoàn tiền, giá vốn, phí nền tảng/thanh toán, trợ phí giao hàng và chi phí xử lý trả. Phân bổ phí cấp đơn xuống dòng hàng bằng quy tắc rõ nếu so theo sản phẩm.\n\nDoanh thu thuần đã trừ giảm giá và hoàn thì không trừ lại. Giá vốn cần xét hàng trả có nhập lại kho hay mất giá; phí sàn có thể được hoàn một phần theo giao dịch, không mặc định mọi phí đều bằng tỷ lệ doanh thu thuần."
+        },
+        {
+          "title": "Doanh thu sau hoàn còn lại bao nhiêu sau phí?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: đóng góp trước chi phí chung = 280 − 168 − 28 − 18 − 6 = 60 triệu; biên đóng góp = 60 / 280 ≈ 21,43%. Không trừ giảm giá 30 và hoàn 20 triệu lần nữa vì đã nằm trong doanh thu thuần.\n\nBước 2: sau 45 triệu chi phí chung và marketing, còn 15 triệu trong phạm vi mô hình; chưa có lãi vay và thuế nên không gọi là lợi nhuận sau thuế.\n\nBước 3: so sản phẩm theo đóng góp, thêm chi phí biến đổi của ưu đãi mới và giới hạn tồn kho. Không áp biên bình quân hiện tại cho mọi đơn tăng thêm nếu cơ cấu và phí thay đổi."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đưa đóng góp và chi phí vào quyết định mở rộng. Doanh thu lớn chưa đủ bảo đảm lợi nhuận."
+        }
+      ],
+      "table": {
+        "caption": "Doanh thu sau hoàn còn lại bao nhiêu sau phí? · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục tháng sau đối soát",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Doanh thu thuần hàng hóa",
+            280
+          ],
+          [
+            "Giá vốn sau điều chỉnh hàng trả",
+            168
+          ],
+          [
+            "Phí sàn và thanh toán thực tế ròng",
+            28
+          ],
+          [
+            "Vận chuyển shop chịu",
+            18
+          ],
+          [
+            "Xử lý trả hàng",
+            6
+          ],
+          [
+            "Chi phí cố định và marketing chưa phân bổ",
+            45
+          ]
+        ]
+      },
+      "pitfall": "Phí nền tảng không phải lúc nào cũng hoàn đầy đủ khi khách trả hàng; đối soát dữ liệu phí thực tế.",
+      "visual": {
+        "kind": "bars",
+        "title": "Từ doanh thu đến phần còn lại trong mô hình",
+        "unit": "triệu đồng",
+        "labels": [
+          "Doanh thu thuần",
+          "Đóng góp",
+          "Sau chi phí chung"
+        ],
+        "values": [
+          280,
+          60,
+          15
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    },
+    {
+      "id": "ecommerce-13",
+      "title": "E-commerce Dashboard & Reporting",
+      "heading": "Xây dựng Dashboard bằng Power BI, thiết kế KPI và trực quan hóa",
+      "intro": "Mầm có nhiều báo cáo từ website, sàn và kho. Dừa gom thành dashboard Power BI giúp Sếp Dưa xem tăng trưởng, hành trình mua và hiệu quả sau chi phí.",
+      "goals": [
+        "Xây dựng Dashboard bằng Power BI, thiết kế KPI và trực quan hóa.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Thêm thật nhiều biểu đồ cho đủ dữ liệu nhé?",
+        "answer": "Em sẽ tổ chức theo câu hỏi: bán được bao nhiêu, khách dừng ở đâu, sản phẩm nào có đóng góp và vận hành cần sửa gì anh ạ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Mô hình tách orders, order_items, payments/refunds, sessions/events và fulfillment theo grain. Dùng dimensions ngày, khách, sản phẩm, kênh phù hợp; tránh nối hai fact trực tiếp gây nhân doanh thu.\n\nMeasure tỷ lệ dùng tổng tử/tổng mẫu trong ngữ cảnh lọc. Ngày mua, ngày thanh toán, ngày giao và ngày hoàn là các vai trò ngày khác nhau. Chọn rõ báo cáo hoạt động theo ngày hay cohort đơn gốc; không trộn hai cách mà bỏ nhãn."
+        },
+        {
+          "title": "Dashboard shop cần trả lời việc gì trước?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: trang Tổng quan cho doanh thu, đơn, conversion và đóng góp; trang Sản phẩm & khách cho SKU/RFM/cohort; trang Funnel & vận hành cho rơi bước, giao và trả.\n\nBước 2: đối soát tổng đơn bằng DISTINCT order_id; doanh thu 280, đóng góp 60 triệu. Refund Rate theo đơn giữ tử số đơn hoàn và mẫu số đơn cùng cohort đã đủ tuổi. Lọc sản phẩm mà refund thiếu dòng hàng thì ghi giới hạn, không tự chia tiền hoàn đều.\n\nBước 3: ghi nguồn, lần cập nhật, ngày chốt và định nghĩa. Có bảng kiểm tra đơn chưa gán nguồn, đơn thiếu giá vốn và lỗi tracking; số chưa đủ dữ liệu không tự hiện 0."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dashboard giúp đi từ KPI đến bảng nguồn và việc cần làm, thay vì chỉ tạo nhiều trang biểu đồ."
+        }
+      ],
+      "table": {
+        "caption": "Dashboard shop cần trả lời việc gì trước? · Dữ liệu minh họa",
+        "columns": [
+          "KPI tháng minh họa",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "GMV hàng hóa",
+            "330 triệu"
+          ],
+          [
+            "Doanh thu thuần hàng hóa",
+            "280 triệu"
+          ],
+          [
+            "Đơn đã thanh toán",
+            "1.000"
+          ],
+          [
+            "Conversion theo phiên",
+            "4,5%"
+          ],
+          [
+            "Refund theo đơn, đủ cửa sổ",
+            "8%"
+          ],
+          [
+            "Đóng góp trước chi phí chung",
+            "60 triệu"
+          ]
+        ]
+      },
+      "pitfall": "Không lấy trung bình AOV hoặc conversion của các kênh; dùng đúng tổng và mẫu số sau khi xử lý giao nhau.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và đối soát",
+        "steps": [
+          "Tổng quan và định nghĩa",
+          "Sản phẩm, khách và cohort",
+          "Funnel, giao và trả",
+          "Đối soát đơn, tiền và chi phí"
+        ],
+        "note": "Giữ cùng định nghĩa và nguồn đối soát ở từng bước."
+      }
+    },
+    {
+      "id": "ecommerce-14",
+      "title": "E-commerce Analytics Case Study",
+      "heading": "Phân tích bộ dữ liệu E-commerce hoàn chỉnh và đề xuất giải pháp kinh doanh",
+      "intro": "Mầm có doanh thu tăng nhưng hiệu quả khác nhau theo danh mục. Dừa tổng hợp doanh thu, đóng góp và lý do hoàn để chọn một việc nên thử trước.",
+      "goals": [
+        "Phân tích bộ dữ liệu E-commerce hoàn chỉnh và đề xuất giải pháp kinh doanh.",
+        "Đối soát số liệu, tái lập phép tính và đề xuất có giới hạn bằng chứng."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Áo in có ít đóng góp, bỏ luôn danh mục này nhé?",
+        "answer": "Em sẽ xem chi phí và lý do hoàn trước anh ạ. Có thể sửa thông tin kích cỡ hoặc cách giao hàng; chưa đủ để quyết định bỏ sản phẩm.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun online của Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Case tổng hợp đi từ brief đến dữ liệu sạch, KPI, funnel, sản phẩm, khách hàng và vận hành. Chọn một vấn đề chính có bằng chứng và hành động kiểm chứng được, thay vì liệt kê mọi chỉ số.\n\nTách kết quả quan sát với tác động kỳ vọng. Cần thời gian theo dõi đủ cho thanh toán, giao hàng và hoàn tiền; lợi ích từ một thay đổi không được mặc định bằng toàn bộ doanh thu của nhóm được tác động."
+        },
+        {
+          "title": "Nên sửa đâu trước khi tăng quảng cáo?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để giải tình huống. Số liệu được biên soạn cho bài học; các ví dụ nhỏ và cohort có phạm vi riêng được nêu trong lời giải."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng doanh thu 280 và đóng góp 60 triệu khớp báo cáo tháng. Biên đóng góp áo cơ bản = 45 / 170 ≈ 26,47%; áo in = 10%; phụ kiện ≈ 23,33%. Áo in tạo 28,57% doanh thu nhưng chỉ 13,33% đóng góp.\n\nBước 2: cần tách giá vốn, giảm giá, phí và trả hàng của áo in, xem size và lý do trả. Bảng hiện tại chưa chứng minh lỗi kích cỡ là nguyên nhân; đó là giả thuyết cần kiểm tra.\n\nBước 3: nếu có bằng chứng khách chọn sai cỡ, thử cải thiện bảng kích cỡ với nhóm so sánh phù hợp. Chỉ số chính có thể là đóng góp trên người đủ điều kiện, cùng theo dõi conversion, hoàn do sai cỡ và thời gian giao; chờ đủ cửa sổ hoàn trước khi chốt. Chưa tăng mạnh quảng cáo khi vận hành và hiệu quả chưa rõ.\n\nBước 4: bàn giao data dictionary, xử lý đơn/payment/refund, SQL/Excel đối soát, dashboard và đề xuất hai trang nêu dữ liệu, giả thuyết, điều kiện triển khai và kỳ đánh giá."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa chọn một vấn đề đáng điều tra và một phép thử có thể đánh giá. Mở rộng ngân sách chỉ sau khi xem kết quả và giới hạn thực tế."
+        }
+      ],
+      "table": {
+        "caption": "Nên sửa đâu trước khi tăng quảng cáo? · Dữ liệu minh họa",
+        "columns": [
+          "Danh mục",
+          "Doanh thu thuần (triệu)",
+          "Đóng góp trước chung (triệu)"
+        ],
+        "rows": [
+          [
+            "Áo cơ bản",
+            170,
+            45
+          ],
+          [
+            "Áo in",
+            80,
+            8
+          ],
+          [
+            "Phụ kiện",
+            30,
+            7
+          ]
+        ]
+      },
+      "pitfall": "Biên đóng góp thấp không tự chỉ ra nguyên nhân hoặc chứng minh nên dừng danh mục ngay.",
+      "visual": {
+        "kind": "bars",
+        "title": "Biên đóng góp theo danh mục",
+        "unit": "%",
+        "labels": [
+          "Áo cơ bản",
+          "Áo in",
+          "Phụ kiện"
+        ],
+        "values": [
+          26.47058823529412,
+          10,
+          23.333333333333332
+        ],
+        "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kết quả quan sát chưa chứng minh nguyên nhân."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "title": "E-commerce Data Preparation",
+      "requirement": "Làm sạch orders, order_items, payments và refunds; đối soát số đơn và tiền.",
+      "deliverable": "Data dictionary, dữ liệu sạch và nhật ký xử lý."
+    },
+    {
+      "title": "Sales & Product Performance",
+      "requirement": "Tách tăng trưởng, cơ cấu SKU và Pareto; kiểm tra tồn và hoàn.",
+      "deliverable": "Bảng KPI và đề xuất ưu tiên có căn cứ."
+    },
+    {
+      "title": "Customer & Cohort",
+      "requirement": "Tính RFM và retention cùng cửa sổ quan sát.",
+      "deliverable": "Bảng khách, cohort và hành động chăm sóc phù hợp."
+    },
+    {
+      "title": "Funnel & Basket",
+      "requirement": "Đọc phễu và tính support, confidence, lift cho giỏ hàng.",
+      "deliverable": "Bảng tính, giới hạn suy luận và giả thuyết thử nghiệm."
+    },
+    {
+      "title": "Fulfillment & Profitability",
+      "requirement": "Phân biệt giao, trả, hoàn và đối soát đóng góp sau phí.",
+      "deliverable": "Bảng vận hành, chi phí và đóng góp theo sản phẩm."
+    },
+    {
+      "title": "E-commerce Dashboard",
+      "requirement": "Thiết kế mô hình và dashboard Power BI.",
+      "deliverable": "Các trang Tổng quan, Sản phẩm & khách, Funnel & vận hành."
+    },
+    {
+      "title": "Final Project",
+      "requirement": "Tổng hợp dữ liệu và đề xuất một thay đổi có thể đo lại.",
+      "deliverable": "Dữ liệu, SQL/Excel, dashboard và đề xuất tối đa hai trang."
+    }
+  ]
+}

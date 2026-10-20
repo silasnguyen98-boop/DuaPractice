@@ -1,0 +1,8 @@
+.applied-math-main .math-reading { display: block; max-width: 780px; margin: 30px 0; padding: 0; background: transparent; border: 0; border-radius: 0; }
+.applied-math-main .math-reading > h2 { font-size: 23px; line-height: 1.5; margin: 30px 0 20px; color: #2a3d36; }
+.applied-math-main .math-reading > p { font-size: 15px; line-height: 1.95; color: #48544b; max-width: 740px; margin: 0 0 20px; }
+.applied-math-main .math-reading .math-concept-formula { padding: 18px 20px; background: #eef3eb; border-left: 3px solid #79967e; overflow-wrap: anywhere; }
+.applied-math-main .math-reading .math-comparison-table { width: 100%; margin: 24px 0; }
+.applied-math-main .math-reading .thinking-character-story { margin: 20px 0 28px; }
+.applied-math-main .math-practice { margin-top: 38px; }
+@media(max-width:700px) { .applied-math-main .math-reading > h2 { font-size: 21px; } .applied-math-main .math-reading > p { font-size: 14px; } }

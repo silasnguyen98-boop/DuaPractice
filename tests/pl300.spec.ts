@@ -34,7 +34,7 @@ test('every PL-300 lesson renders steps, expected results, Microsoft sources wit
     await expect(page.locator('article h1')).toHaveText(lesson.title)
     await expect(page.locator('#pl300-steps li').first()).toBeVisible()
     await expect(page.locator('#pl300-expected')).toContainText(lesson.expected)
-    await expect(page.locator('.pl300-sources a')).toHaveCount(lesson.sources.length)
+    await expect(page.locator('.pl300-sources')).toHaveCount(0)
     for (const source of lesson.sources) expect(source.url).toMatch(/^https:\/\/learn.microsoft.com\//)
     await expect(page.locator('.pl300-quiz, #pl300-practice')).toHaveCount(0)
     if (lesson.code) await expect(page.locator('.pl300-code')).toContainText(lesson.code.text)

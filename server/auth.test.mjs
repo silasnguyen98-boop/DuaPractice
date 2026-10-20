@@ -1,3 +1,4 @@
+import {requiresProAccount} from './pro-only-courses.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -74,6 +75,7 @@ test('login persists a stable user, rotates sessions and returns to the original
     assert.equal((await fetch(f.base + '/api/auth/check?action=practice', { headers: { Cookie: cookie } })).status, 403)
     assert.equal((await fetch(f.base + '/api/auth/check?action=basic-practice', { headers: { Cookie: cookie } })).status, 204)
     for (const course of ['practice/python', 'practice/sql', 'theory/sql-advanced', 'practice/python-thinking', 'practice/python-data-analyst', 'practice/sql-advanced']) {
+      if(requiresProAccount(course)){assert.throws(()=>f.store.enroll(session.user.id,course),/PRO_REQUIRED/);continue}
       f.store.enroll(session.user.id, course)
       const response = await fetch(f.base + '/api/learning/progress', {
         method: 'PUT', headers: { Origin: origin, 'Content-Type': 'application/json', Cookie: cookie },
@@ -309,28 +311,27 @@ test('user listings paginate without skipping accounts', () => {
   } finally { store.close() }
 })
 
-test('HackerRank access requires a matching email regardless of role and fails closed', async () => {
-  let enrolled = false, broken = false
-  const f = await fixture(fakeProvider, true, async email => { if (broken) throw new Error('upstream'); return enrolled && email === identity.email })
+test('HackerRank access requires an approved enrollment regardless of role', async () => {
+  const f = await fixture(fakeProvider)
   try {
     const signed = f.store.signIn(identity, 60000)
     const headers = { Cookie: '__Host-datalab_session=' + signed.sessionToken, Origin: origin, 'Content-Type': 'application/json' }
+    const course = 'certification/hackerrank-sql'
+    f.store.setRole(identity.email,'student')
+    f.store.enroll(signed.user.id,course)
     const check = () => fetch(f.base + '/api/auth/check?action=hackerrank-guide', { headers })
     for (const role of ['guest', 'student', 'admin']) {
       f.store.setRole(identity.email, role)
-      enrolled = false
-      assert.equal((await check()).status, 403)
-      assert.equal((await (await fetch(f.base + '/api/auth/session', { headers })).json()).user.hackerRankAccess, false)
-      enrolled = true
-      assert.equal((await check()).status, 204)
-      assert.equal((await (await fetch(f.base + '/api/auth/session', { headers })).json()).user.hackerRankAccess, true)
-      const allowed = await fetch(f.base + '/api/auth/access', { method: 'POST', headers, body: JSON.stringify({ action: 'hackerrank-guide' }) })
-      assert.equal(allowed.status, 200)
+      f.store.reviewEnrollment(course,signed.user.id,'pending',signed.user.id)
+      assert.equal((await check()).status,403)
+      assert.equal((await (await fetch(f.base+'/api/auth/session',{headers})).json()).user.hackerRankAccess,false)
+      if(role==='guest'){assert.equal(f.store.reviewEnrollment(course,signed.user.id,'approved',signed.user.id),false);continue}
+      f.store.reviewEnrollment(course,signed.user.id,'approved',signed.user.id)
+      assert.equal((await check()).status,204)
+      const allowed=await fetch(f.base+'/api/auth/access',{method:'POST',headers,body:JSON.stringify({action:'hackerrank-guide',course})})
+      assert.equal(allowed.status,200)
     }
-    broken = true
-    assert.equal((await check()).status, 503)
-    assert.equal((await (await fetch(f.base + '/api/auth/session', { headers })).json()).user.hackerRankAccess, false)
     f.store.logout(signed.sessionToken)
-    assert.equal((await check()).status, 401)
-  } finally { await f.stop() }
+    assert.equal((await check()).status,401)
+  } finally {await f.stop()}
 })

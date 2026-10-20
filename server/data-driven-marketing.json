@@ -1,0 +1,1083 @@
+{
+  "title": "Nền tảng phân tích dữ liệu cho dân Marketing",
+  "domain": "Marketing",
+  "subtitle": "Cùng Sếp Dưa và Dừa đi từ câu hỏi Marketing đến quyết định có căn cứ",
+  "description": "13 bài học qua câu chuyện của shop áo thun Mầm: đọc bảng số, hiểu chỉ số, xem minh họa và cùng phân tích từng quyết định Marketing.",
+  "audience": "Sinh viên Marketing, Content Marketer, Digital Marketer, Marketing Executive và người muốn học cách sử dụng dữ liệu trong công việc Marketing.",
+  "objective": "Biết đặt câu hỏi, kiểm tra dữ liệu, tính đúng chỉ số, phân biệt quan sát với giả thuyết và đề xuất hành động có giới hạn bằng chứng. Mỗi bài có mục tiêu, đối thoại, bảng số giả lập, minh họa và lời giải từng bước.",
+  "tools": "Excel hoặc Google Sheets để tính và báo cáo; làm quen cách đọc dữ liệu từ nền tảng quảng cáo và GA4. Không yêu cầu SQL, Python hoặc Power BI.",
+  "outcome": "Một bảng tính KPI, báo cáo chiến dịch một trang và bản đề xuất tối ưu có bằng chứng, giả định và kế hoạch theo dõi.",
+  "lessons": [
+    {
+      "id": "ddm-01",
+      "title": "Data-Driven Marketing - Bắt đầu từ quyết định",
+      "heading": "Chuyển yêu cầu “Marketing phải tốt hơn” thành một quyết định cụ thể.; Phân biệt chỉ số thu hút chú ý với kết quả kinh doanh.",
+      "intro": "Mầm đang chạy hai bài quảng cáo bán áo thun. Một bài được nhiều lượt thích hơn, nên Sếp Dưa muốn tăng ngân sách cho bài đó. Dừa hỏi: “Bài nào mang lại nhiều khách mua áo hơn anh?” Để trả lời, cả nhóm xem lại số khách đặt hàng và thanh toán từ từng bài.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Phân tích dữ liệu trong Marketing bắt đầu bằng một việc cần quyết định: tiếp tục nội dung nào, sửa bước nào, chi thêm ở đâu. Nếu chưa biết quyết định đó, mình rất dễ chọn con số đẹp nhất để kể. Dữ liệu có ích khi giúp thu hẹp lựa chọn và giải thích vì sao lựa chọn ấy phù hợp mục tiêu.\n\nMầm bán áo thun online. Khách xem mẫu áo, chọn màu và kích cỡ rồi gửi thông tin đặt hàng. Nhân viên xác nhận mẫu còn hàng, địa chỉ giao và cách thanh toán. Trong các bài học, “đặt hàng” là gửi form mua áo; “yêu cầu đặt hàng hợp lệ” là thông tin không trùng và có thể liên hệ; “khách đã thanh toán” là người đã trả tiền mua áo. Nhóm muốn bán được áo, không chỉ thu thập thông tin liên hệ. Vì vậy, yêu cầu đặt hàng hợp lệ và số khách đã thanh toán gần mục tiêu hơn lượt thích. Reach và lượt nhấp vẫn hữu ích để hiểu quá trình, nhưng không thay thế kết quả cuối.\n\nTrước khi mở bảng tính, Dừa ghi bốn dòng: quyết định cần đưa ra, kết quả mong muốn, kỳ đánh giá và điều kiện để đổi quyết định. Cách làm này giúp cuộc họp tập trung vào câu hỏi thay vì tranh nhau chọn biểu đồ."
+        },
+        {
+          "title": "So sánh hai bài quảng bá: bài nào mang lại nhiều khách đã thanh toán hơn?",
+          "text": "Bảng dưới đây so sánh lượt thích, yêu cầu đặt hàng hợp lệ và khách đã thanh toán từ hai bài quảng bá áo thun của Mầm. Mục tiêu là chọn bài nên tiếp tục đầu tư để có thêm khách đã thanh toán.\n\nHai bài cùng chạy bảy ngày, cùng chi 1 triệu đồng, dẫn đến cùng trang giới thiệu áo thun. Mỗi người chỉ được tính một lần ở cột thanh toán; số yêu cầu đặt hàng đã bỏ thông tin trùng và liên hệ không hợp lệ. Đây là ví dụ giả lập để tập chọn thước đo, chưa phải thử nghiệm ngẫu nhiên."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: dùng khách đã thanh toán làm chỉ số chính vì mục tiêu là bán được áo thun. Bước 2: tính chi phí/khách đã thanh toán: A = 1.000.000 / 6 ≈ 166.667đ; B = 1.000.000 / 10 = 100.000đ. B đang có kết quả quan sát tốt hơn theo tiêu chí này.\n\nBước 3: đặt câu hỏi vì sao. B có thể giúp người xem hiểu chất vải và cách chọn kích cỡ rõ hơn; cũng có thể tiếp cận tệp đã quan tâm sẵn. Bảng chưa phân biệt được hai khả năng. Nhóm giữ ngân sách trong giới hạn hiện tại, thử thêm nội dung hướng dẫn và theo dõi cùng kỳ trước khi mở rộng.\n\nCâu đề xuất đầy đủ là: “Ưu tiên thử thêm nội dung hướng dẫn để có thêm khách mua áo với chi phí hợp lý; đối chiếu chất lượng người đặt hàng và số áo còn trong kho.” Đó là một hành động có mục đích, không chỉ một nhận xét B tốt hơn A."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Sếp Dưa chưa tăng tiền cho video nhiều lượt thích. Nhóm chọn một câu hỏi rõ hơn: nội dung nào giúp có thêm khách mua áo? Từ bài này, mọi bảng của Mầm đều cần gắn với một quyết định cụ thể."
+        }
+      ],
+      "goals": [
+        "Chuyển yêu cầu “Marketing phải tốt hơn” thành một quyết định cụ thể.",
+        "Phân biệt chỉ số thu hút chú ý với kết quả kinh doanh."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Bài A được thích gấp năm lần. Anh cho A thắng luôn nhé?",
+        "answer": "Nếu mình cần khách đã thanh toán thì B đang gần mục tiêu hơn anh ạ: 10 người thay vì 6. Em sẽ kiểm tra hai bài có cùng thời gian theo dõi và cùng quy tắc ghi nhận trước khi đề xuất tăng chi.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Data-Driven Marketing - Bắt đầu từ quyết định",
+        "columns": [
+          "Nội dung",
+          "Lượt thích",
+          "Yêu cầu yêu cầu đặt hàng hợp lệ",
+          "Khách đã thanh toán",
+          "Chi quảng cáo"
+        ],
+        "rows": [
+          [
+            "A · Video vui",
+            500,
+            30,
+            6,
+            "1.000.000đ"
+          ],
+          [
+            "B · Hướng dẫn chọn kích cỡ áo",
+            100,
+            25,
+            10,
+            "1.000.000đ"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Nếu đo khách đã thanh toán, thứ tự thay đổi",
+        "unit": "người",
+        "labels": [
+          "A · Video vui",
+          "B · Hướng dẫn"
+        ],
+        "values": [
+          6,
+          10
+        ],
+        "note": "B ít lượt thích hơn nhưng có nhiều khách đã thanh toán hơn trong cùng kỳ quan sát.",
+        "kind": "bars"
+      },
+      "pitfall": "Đổi thước đo sau khi đã nhìn kết quả sẽ khiến bài nào cũng có thể được gọi là thắng. Thống nhất tiêu chí trước, đồng thời giữ chỉ số phụ để giải thích."
+    },
+    {
+      "id": "ddm-02",
+      "title": "Marketing Mindset - Tách quan sát khỏi suy đoán",
+      "heading": "Viết câu hỏi có chỉ số, mốc so sánh và phạm vi.; Tách dữ liệu, chỉ số, giả thuyết và insight có thể hành động.",
+      "intro": "Tuần sau, đặt hàng giảm từ 200 xuống 160. Sếp Dưa bảo nội dung đã “hết hấp dẫn”. Dừa chưa sửa toàn bộ thông điệp; cô tách kết quả theo thiết bị để xem phần giảm nằm ở đâu.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Data là những quan sát được ghi nhận, chẳng hạn một lần gửi form thành công. Metric là cách tổng hợp có định nghĩa, như số yêu cầu đặt hàng hợp lệ trong tuần. So sánh metric với mốc phù hợp giúp nhận ra thay đổi. Insight cần đi thêm một bước: phát hiện ấy làm mình hiểu vấn đề thế nào và nên kiểm tra hoặc hành động gì.\n\n“Đặt hàng giảm 20%” mô tả kết quả, chưa giải thích nguyên nhân. Câu hỏi tốt hơn là: đặt hàng giảm ở thiết bị nào, từ lúc nào, trong khi lượng truy cập và nguồn khách thay đổi ra sao? Câu hỏi có phạm vi giúp tìm đúng dữ liệu.\n\nDừa chia ghi chú thành ba cột: đã quan sát, đang nghi ngờ, cần kiểm tra. Giữ ba cột tách nhau giúp nhóm không biến một ý kiến nghe hợp lý thành kết luận đã được chứng minh."
+        },
+        {
+          "title": "Đặt hàng giảm ở đâu: máy tính hay điện thoại?",
+          "text": "Bảng dưới đây ghi số phiên truy cập và số yêu cầu đặt hàng trên máy tính (Desktop) và điện thoại (Mobile) trong hai tuần. Ta sẽ so sánh từng thiết bị để xác định phần giảm đặt hàng nằm ở đâu. Một phiên là một lượt truy cập, không nhất thiết là một người khác nhau.\n\nCả hai tuần có cùng cách tính phiên và đặt hàng. Nhật ký sản phẩm ghi nhận form mới xuất hiện đầu tuần 2. Bảng dùng tỷ lệ đặt hàng/phiên để chẩn đoán; không suy ra số người duy nhất từ số phiên."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tính tổng, 80 + 120 = 200 và 80 + 80 = 160; mức thay đổi là (160 − 200) / 200 = −20%. Bước 2: tách thiết bị. Desktop giữ tỷ lệ 80 / 1.000 = 8%; mobile giảm từ 120 / 2.000 = 6% xuống 80 / 2.000 = 4%, tức giảm 2 điểm phần trăm.\n\nBước 3: tìm giả thuyết cạnh tranh. Form mới có thể khó dùng trên mobile; nguồn truy cập mobile có thể kém phù hợp hơn; hoặc sự kiện gửi form bị mất. Dừa đối chiếu dữ liệu form ở hệ thống nhận đặt hàng, thử lỗi trên điện thoại và xem cơ cấu nguồn đến.\n\nPhát hiện hữu ích là “ưu tiên kiểm tra trải nghiệm và đo lường trên mobile vì toàn bộ mức giảm quan sát nằm ở đây”. Nó đã chỉ ra nơi nên điều tra. Câu “form mới làm mất 40 yêu cầu đặt hàng” đi quá xa vì chưa loại trừ các khả năng khác."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm chưa thay toàn bộ nội dung. Họ kiểm tra mobile trước, vì dữ liệu đã khoanh vùng được vấn đề. Một insight tốt có thể chỉ rõ việc cần kiểm tra tiếp, dù chưa có kết luận về nguyên nhân."
+        }
+      ],
+      "goals": [
+        "Viết câu hỏi có chỉ số, mốc so sánh và phạm vi.",
+        "Tách dữ liệu, chỉ số, giả thuyết và insight có thể hành động."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Đặt hàng tụt 20%, chắc khách chán mình rồi?",
+        "answer": "Phần giảm nằm ở mobile anh ạ. Lượt vào trang của nhóm đó không đổi, nhưng chưa đủ để nói khách chán hay form lỗi. Em sẽ kiểm tra lần sửa form và thử gửi trên điện thoại trước.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Marketing Mindset - Tách quan sát khỏi suy đoán",
+        "columns": [
+          "Thiết bị",
+          "Phiên tuần 1",
+          "Đặt hàng tuần 1",
+          "Phiên tuần 2",
+          "Đặt hàng tuần 2"
+        ],
+        "rows": [
+          [
+            "Desktop",
+            1000,
+            80,
+            1000,
+            80
+          ],
+          [
+            "Mobile",
+            2000,
+            120,
+            2000,
+            80
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Phần giảm tập trung ở mobile",
+        "unit": "đặt hàng giảm",
+        "labels": [
+          "Desktop",
+          "Mobile"
+        ],
+        "values": [
+          0,
+          40
+        ],
+        "note": "Desktop giữ nguyên 80 đặt hàng; mobile giảm 40. Tổng giảm 40/200 = 20%.",
+        "kind": "bars"
+      },
+      "pitfall": "Giảm từ 6% xuống 4% là giảm 2 điểm phần trăm, tương đương giảm tương đối khoảng 33,3%; hai cách diễn đạt trả lời hai câu hỏi khác nhau."
+    },
+    {
+      "id": "ddm-03",
+      "title": "Marketing Metrics - Đọc đúng tử số và mẫu số",
+      "heading": "Tính CTR, CPC, CPM, CPA và ROAS kèm đơn vị.; Tổng hợp tỷ lệ bằng tổng tử số và tổng mẫu số.",
+      "intro": "Mầm nhận hai dòng báo cáo quảng cáo. Mẫu A có CTR 10%, mẫu B chỉ 2%. Sếp Dưa định báo cả chiến dịch đạt CTR 6%. Dừa lấy bút khoanh hai mẫu số: 100 và 900 lượt hiển thị.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Impression là số lần hiển thị; reach mô tả số người được tiếp cận theo cách nền tảng xác định. Một người có thể nhìn quảng cáo nhiều lần, nên hai chỉ số không hoán đổi. CTR cần ghi rõ loại click: trong bài này chỉ dùng click vào liên kết, không dùng mọi tương tác với quảng cáo.\n\nCTR = link clicks / impressions × 100%; CPC = chi quảng cáo / link clicks; CPM = chi quảng cáo / impressions × 1.000. CPA = chi quảng cáo / số hành động mục tiêu. Chữ A trong CPA phải được giải thích: đặt hàng, khách đủ điều kiện hay đơn trả tiền?\n\nROAS = doanh thu được quy gán / chi quảng cáo. ROAS 3 nghĩa là một đồng quảng cáo đi cùng ba đồng doanh thu quy gán, chưa có nghĩa lãi hai đồng. Nếu mẫu số bằng 0, ghi chưa tính được thay vì tạo một tỷ lệ vô nghĩa."
+        },
+        {
+          "title": "So sánh hai mẫu quảng cáo bằng lượt nhấp, đơn hàng và doanh thu",
+          "text": "Bảng dưới đây cho biết kết quả của hai mẫu quảng cáo. Ta sẽ dùng số lượt hiển thị, lượt nhấp, đơn hàng và chi phí để tính tỷ lệ, thay vì chỉ nhìn mẫu nào có con số lớn hơn.\n\nHai mẫu cùng kỳ, cùng định nghĩa link click. Dữ liệu đơn đã loại đơn hủy; doanh thu quy gán chỉ dùng để minh họa ROAS, chưa có dữ liệu giá vốn."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: cộng các đại lượng cùng đơn vị: chi ads 56.000đ, 28 link clicks, 1.000 impressions, 3 đơn và 168.000đ doanh thu quy gán. Bước 2: tính CTR tổng 2,8%, CPC = 56.000 / 28 = 2.000đ/click và CPM = 56.000đ/1.000 lần hiển thị.\n\nBước 3: tính CPA theo đơn = 56.000 / 3 ≈ 18.667đ/đơn; ROAS = 168.000 / 56.000 = 3. Cùng dữ liệu nhưng nếu dùng đặt hàng làm hành động mục tiêu, CPA sẽ có mẫu số khác. Báo cáo cần viết đầy đủ tên chỉ số.\n\nTrong Sheets, nếu B là impressions và C là clicks, CTR một dòng là =C2/B2 rồi định dạng phần trăm; tỷ lệ tổng là =SUM(C2:C3)/SUM(B2:B3). Nếu nhân thêm 100 rồi lại định dạng phần trăm, kết quả sẽ lớn gấp 100 lần. Với chiến dịch nhỏ như ví dụ này, tỷ lệ còn dễ biến động; chưa nên quyết định chỉ từ một đơn chênh lệch."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Báo cáo được sửa thành CTR 2,8%, kèm tổng 1.000 impressions và 28 link clicks. Sếp Dưa có một con số đúng phạm vi thay vì một tỷ lệ trung bình dễ gây hiểu nhầm."
+        }
+      ],
+      "goals": [
+        "Tính CTR, CPC, CPM, CPA và ROAS kèm đơn vị.",
+        "Tổng hợp tỷ lệ bằng tổng tử số và tổng mẫu số."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Một mẫu 10%, một mẫu 2%. Trung bình 6%, dễ mà em?",
+        "answer": "Mẫu B có lượng hiển thị gấp chín lần A anh ạ. Cả chiến dịch có 28 click trên 1.000 lần hiển thị, nên CTR tổng là 2,8%. Lấy trung bình hai tỷ lệ sẽ cho A trọng số quá lớn.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Marketing Metrics - Đọc đúng tử số và mẫu số",
+        "columns": [
+          "Mẫu",
+          "Impressions",
+          "Link clicks",
+          "Chi ads",
+          "Đơn trả tiền",
+          "Doanh thu quy gán"
+        ],
+        "rows": [
+          [
+            "A",
+            100,
+            10,
+            "20.000đ",
+            1,
+            "60.000đ"
+          ],
+          [
+            "B",
+            900,
+            18,
+            "36.000đ",
+            2,
+            "108.000đ"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "CTR từng mẫu: luôn đọc kèm lượng hiển thị",
+        "unit": "%",
+        "labels": [
+          "A · 100 impressions",
+          "B · 900 impressions",
+          "Tổng · 1.000 impressions"
+        ],
+        "values": [
+          10,
+          2,
+          2.8
+        ],
+        "note": "CTR tổng = (10 + 18) / (100 + 900) × 100%, không phải (10% + 2%) / 2.",
+        "kind": "bars"
+      },
+      "pitfall": "Tỷ lệ cao có thể đến từ mẫu rất nhỏ. Đọc số đếm, mẫu số và kỳ đo cạnh tỷ lệ; reach của hai quảng cáo cũng không mặc nhiên cộng thành số người duy nhất."
+    },
+    {
+      "id": "ddm-04",
+      "title": "Thu thập dữ liệu - Theo dấu một lượt đặt hàng",
+      "heading": "Lập kế hoạch đo từ hành vi đến nguồn dữ liệu đối chiếu.; Dùng UTM nhất quán và phát hiện sự kiện gửi form bị đếm trùng.",
+      "intro": "Báo cáo quảng cáo ghi 120 conversion nhưng Mầm chỉ có 80 yêu cầu đặt hàng hợp lệ. Sếp Dưa hỏi Sales đã làm mất khách ở đâu. Dừa thử gửi một form, tải lại trang cảm ơn và thấy bộ đếm tăng thêm lần nữa.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Trước khi thu thập, cần định nghĩa hành vi. “Bấm nút đặt hàng” khác “gửi thành công”, và cả hai đều khác “yêu cầu đặt hàng hợp lệ”. Nếu dùng tên conversion cho cả ba, các nhóm có thể nói cùng một từ nhưng đếm những việc khác nhau.\n\nMột kế hoạch đo cần có: câu hỏi kinh doanh, hành vi, tên sự kiện, thời điểm phát sinh, nguồn đối chiếu và người phụ trách kiểm tra. UTM gắn nhãn nguồn chiến dịch cho đường dẫn; nó giúp nhận biết nguồn truy cập nhưng không tự xác nhận khách đã trả tiền.\n\nMầm thống nhất source=newsletter, medium=email, campaign=tshirt_launch cho email ra mắt. Cùng một chiến dịch dùng một quy ước viết tên. Không đưa email hay số điện thoại vào URL. Việc thiết lập tag cần được thử với người phụ trách website trước khi nhóm tin vào báo cáo."
+        },
+        {
+          "title": "Đối chiếu số yêu cầu đặt hàng từ quảng cáo đến hệ thống nhận form",
+          "text": "Bảng dưới đây theo dõi số bản ghi qua từng bước thu thập và kiểm tra dữ liệu đặt hàng của Mầm. Ta cần biết số nào là lượt ghi nhận ban đầu và số nào còn lại sau khi loại thông tin trùng hoặc không hợp lệ.\n\nĐây là chuỗi đối soát giả lập trong một tuần. Mỗi dòng sau là một tập con của dòng trước; 20 dòng liên hệ trùng/không hợp lệ chỉ được loại một lần. Hệ thống đặt hàng là nguồn xác nhận việc gửi form thành công."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: gửi một đặt hàng thử với link https://example.com/tshirts?utm_source=newsletter&utm_medium=email&utm_campaign=tshirt_launch. Kiểm tra link mở đúng trang và các nhãn vẫn còn sau chuyển hướng. Đây là URL minh họa, không phải địa chỉ hệ thống của Mầm.\n\nBước 2: kiểm tra sự kiện chỉ được phát khi hệ thống xác nhận gửi thành công; thử cả gửi lỗi, bấm hai lần và tải lại trang cảm ơn. Dừa ghi kết quả mong đợi và kết quả thực tế để người phụ trách sửa đúng tình huống.\n\nBước 3: đối soát 120 lượt sự kiện với 100 mã đặt hàng khác nhau, sau đó lọc còn 80 hợp lệ. Báo cáo giữ cả ba số với nhãn đúng. Chênh lệch không được tự động gọi là khách bị thất thoát, vì đơn vị đếm đã khác ngay từ đầu. Kết quả đối soát cũng chưa bảo đảm dữ liệu hoàn hảo: còn cần xem sự kiện bị thiếu và người dùng không được ghi nhận."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm sửa điều kiện phát sự kiện và thêm bảng đối soát định kỳ. Sales được đánh giá trên yêu cầu đặt hàng hợp lệ nhận được, thay vì một bộ đếm sự kiện chưa kiểm tra."
+        }
+      ],
+      "goals": [
+        "Lập kế hoạch đo từ hành vi đến nguồn dữ liệu đối chiếu.",
+        "Dùng UTM nhất quán và phát hiện sự kiện gửi form bị đếm trùng."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Báo cáo có 120 khách mà Sales chỉ nhận 80. Ai làm rơi 40 khách của anh?",
+        "answer": "120 là lượt sự kiện anh ạ, chưa phải 120 khách. Có 20 lượt phát lại khi tải trang, rồi còn đặt hàng trùng và không hợp lệ. Em sẽ đối chiếu theo mã đặt hàng trước khi đánh giá Sales.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Thu thập dữ liệu - Theo dấu một lượt đặt hàng",
+        "columns": [
+          "Bước đối soát",
+          "Số lượng",
+          "Ý nghĩa"
+        ],
+        "rows": [
+          [
+            "Sự kiện ghi nhận",
+            120,
+            "Có thể phát sinh nhiều lần"
+          ],
+          [
+            "Mã đặt hàng khác nhau",
+            100,
+            "Đã bỏ 20 sự kiện phát lại"
+          ],
+          [
+            "Yêu cầu yêu cầu đặt hàng hợp lệ",
+            80,
+            "Bỏ thêm 20 liên hệ trùng/không hợp lệ"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Từ đường dẫn đến kết quả được xác nhận",
+        "steps": [
+          "Link có UTM",
+          "Gửi form thành công",
+          "Đối chiếu mã đặt hàng",
+          "Xác nhận hợp lệ"
+        ],
+        "note": "UTM trả lời khách đến từ đâu; hệ thống đặt hàng xác nhận khách đã làm gì.",
+        "kind": "flow"
+      },
+      "pitfall": "Gắn UTM không sửa được sự kiện đếm trùng. Không cố làm hai hệ thống bằng nhau bằng cách xóa số; phải giải thích khác biệt về định nghĩa và cách ghi nhận."
+    },
+    {
+      "id": "ddm-05",
+      "title": "Social Media - Nội dung hay với ai, để làm gì?",
+      "heading": "So sánh nội dung trong cùng điều kiện theo dõi.; Chọn nội dung theo kết quả mục tiêu thay vì một bảng xếp hạng tương tác.",
+      "intro": "Video phối đồ theo nhạc của Mầm được nhiều lượt thích. Bài hướng dẫn chọn kích cỡ áo trông kém sôi động nhưng kéo người đặt hàng. Sếp Dưa muốn dừng bài hướng dẫn vì “không viral”. Dừa đặt hai mục tiêu cạnh nhau.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Nội dung có thể làm những việc khác nhau: giúp người mới biết đến thương hiệu, giải thích sản phẩm hoặc thúc đẩy đặt hàng. Một thước đo duy nhất khó đánh giá công bằng tất cả vai trò. Trước khi xếp hạng, ghi mục tiêu và hành động tiếp theo người đọc cần thực hiện.\n\nBảng nội dung nên có nền tảng, định dạng, chủ đề, ngày đăng, thời gian theo dõi và phân biệt có quảng cáo hay không. So bài được theo dõi bảy ngày với bài mới đăng vài giờ sẽ tạo lợi thế cho bài cũ. So video thanh toán với bài chữ tự nhiên cũng có nhiều yếu tố khác nhau ngoài chất lượng nội dung.\n\nTrong ví dụ, engagement rate theo reach = tổng tương tác / reach. Đây là một quy ước rõ ràng của bài học; khi đọc báo cáo thật phải kiểm tra thành phần tương tác và mẫu số. Tỷ lệ tương tác không phải tỷ lệ đặt hàng."
+        },
+        {
+          "title": "So sánh hai nội dung: nhiều tương tác hay nhiều đặt hàng?",
+          "text": "Bảng dưới đây so sánh kết quả của hai nội dung không chạy quảng cáo trên mạng xã hội. Ta sẽ xem nội dung thu hút tương tác có đồng thời mang lại đặt hàng hay không.\n\nHai nội dung organic trên cùng nền tảng được theo dõi bảy ngày. Yêu cầu yêu cầu đặt hàng hợp lệ được nối với link nội dung trong mô hình theo dõi giả lập; chưa chứng minh nội dung tạo ra tác động tăng thêm."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tính tương tác/reach: video 500 / 10.000 = 5%, bài hướng dẫn 100 / 2.000 = 5%. Không có bài nào vượt trội theo tỷ lệ này. Bước 2: xem link clicks và đặt hàng: video có 4 / 100 = 4% đặt hàng trên click, bài hướng dẫn có 12 / 80 = 15%.\n\nBước 3: diễn giải có giới hạn. Người đọc bài hướng dẫn có thể đang tìm kích cỡ phù hợp và đã có ý định mua áo. Ta chưa biết đó là tác dụng của chủ đề, định dạng hay tệp được phân phối. Hai bài khác nhau không phải một A/B test chỉ thay duy nhất thông điệp.\n\nDừa đề xuất giữ một phần nội dung tiếp cận, đồng thời làm thêm bài hướng dẫn gắn lời mời đặt hàng rõ ràng. Theo dõi cùng cửa sổ bảy ngày, cùng định nghĩa đặt hàng. Quyết định xuất phát từ nhiệm vụ của từng nội dung, không từ mong muốn tất cả đều có thật nhiều lượt thích."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Bài hướng dẫn được giữ lại để phục vụ người đang cân nhắc. Video vui vẫn có vai trò thu hút chú ý, nhưng nhóm sẽ kiểm tra bước chuyển từ chú ý sang tìm hiểu thay vì chỉ ăn mừng tương tác."
+        }
+      ],
+      "goals": [
+        "So sánh nội dung trong cùng điều kiện theo dõi.",
+        "Chọn nội dung theo kết quả mục tiêu thay vì một bảng xếp hạng tương tác."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Video vui có 500 tương tác. Bài hướng dẫn chỉ có 100, bỏ thôi?",
+        "answer": "Nếu cần người đặt hàng thì bài hướng dẫn đem về 12, video vui chỉ 4 anh ạ. Video vẫn có thể làm nhiệm vụ tiếp cận; mình nên thử nối nó với nội dung giải thích thay vì bắt mọi bài làm cùng một việc.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Social Media - Nội dung hay với ai, để làm gì?",
+        "columns": [
+          "Nội dung",
+          "Reach",
+          "Tương tác",
+          "Link clicks",
+          "Yêu cầu yêu cầu đặt hàng hợp lệ"
+        ],
+        "rows": [
+          [
+            "Video vui",
+            10000,
+            500,
+            100,
+            4
+          ],
+          [
+            "Hướng dẫn chọn kích cỡ áo",
+            2000,
+            100,
+            80,
+            12
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Đổi thước đo, đọc lại cùng một bảng dữ liệu",
+        "unit": "đặt hàng",
+        "labels": [
+          "Video vui",
+          "Hướng dẫn chọn kích cỡ áo"
+        ],
+        "values": [
+          4,
+          12
+        ],
+        "note": "500/10.000 và 100/2.000 đều là 5%. Tỷ lệ giống nhau không có nghĩa hai bài làm cùng một việc.",
+        "kind": "bars",
+        "views": [
+          {
+            "label": "Tương tác",
+            "unit": "tương tác",
+            "values": [
+              500,
+              100
+            ],
+            "note": "Video vui có nhiều tương tác hơn. Đây chưa phải số người đặt hàng."
+          },
+          {
+            "label": "Yêu cầu yêu cầu đặt hàng hợp lệ",
+            "unit": "đặt hàng",
+            "values": [
+              4,
+              12
+            ],
+            "note": "Khi mục tiêu là đặt hàng, bài hướng dẫn đang đem lại nhiều kết quả hơn trong kỳ quan sát."
+          }
+        ]
+      },
+      "pitfall": "Không cộng reach các bài để gọi là tổng người duy nhất vì cùng một người có thể xem nhiều bài. Không so tỷ lệ có mẫu số khác nhau giữa nền tảng."
+    },
+    {
+      "id": "ddm-06",
+      "title": "Quảng cáo - Lead rẻ có thực sự hiệu quả?",
+      "heading": "Đối chiếu lead với chất lượng khách sau thời gian theo dõi bằng nhau.; Đọc chi phí theo từng bước thay vì chọn kênh bằng CPL thấp.",
+      "intro": "Hai nhóm quảng cáo cùng tiêu một triệu đồng. Kênh A đem về 20 lead, kênh B chỉ 10. Sếp Dưa muốn chuyển toàn bộ tiền sang A. Sales gửi thêm cột “lead đủ điều kiện”, và thứ tự hiệu quả đổi chiều.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Lead là một liên hệ có thể tiếp tục chăm sóc. Lead đủ điều kiện cần có quy tắc cụ thể; ở Mầm, đó là người liên hệ được, có nhu cầu mua áo thun, ngân sách phù hợp và địa chỉ trong khu vực giao hàng. Một người điền form chưa đồng nghĩa có thể trở thành khách đã thanh toán.\n\nBáo cáo quảng cáo cần đi qua chuỗi chi phí → tiếp cận → click → lead → lead đủ điều kiện → khách đã thanh toán. Mỗi bước giúp giải thích nơi đang mất hiệu quả. CPL thấp có thể tốt cho số lượng nhưng chưa tốt cho kết quả kinh doanh.\n\nTrước khi so, giữ cùng kỳ, cùng quy tắc xác nhận và cùng thời gian chờ kết quả. Lead mới thu sáng nay chưa được Sales gọi không thể bị xem là kém chất lượng so với lead đã chăm sóc một tuần. Cũng không cộng conversion của các nền tảng thành khách duy nhất khi chưa đối chiếu trùng."
+        },
+        {
+          "title": "So sánh hai kênh quảng cáo theo chất lượng khách hàng tiềm năng",
+          "text": "Bảng dưới đây so sánh chi phí và số khách hàng tiềm năng (lead) từ hai kênh quảng cáo. Ta sẽ tính cả chi phí cho mỗi lead và chi phí cho mỗi lead đủ điều kiện để xem kênh rẻ hơn có thực sự đáng ưu tiên.\n\nHai nhóm lead đã được theo dõi đủ bảy ngày, cùng một đội Sales và cùng quy tắc. Mỗi người chỉ thuộc một kênh sau đối soát; số liệu chưa có khách đã thanh toán."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: CPL của A = 1.000.000 / 20 = 50.000đ, B = 100.000đ. Bước 2: tỷ lệ lead đủ điều kiện A = 4 / 20 = 20%, B = 5 / 10 = 50%. Bước 3: chia cùng chi phí cho kết quả gần mục tiêu hơn: A 250.000đ và B 200.000đ/lead đủ điều kiện.\n\nNếu mục tiêu hiện tại là tìm khách có nhu cầu mua áo trong giới hạn ngân sách, B đáng được thử thêm. Tuy nhiên chênh lệch 4 và 5 lead là mẫu nhỏ, và chi phí có thể đổi khi tăng quy mô. Không thể giả định tăng gấp đôi tiền sẽ tăng gấp đôi kết quả.\n\nNhóm đề xuất một đợt thử có trần chi rõ ràng, giữ A làm mốc quan sát và chờ đủ thời gian chăm sóc trước khi đánh giá. Báo cáo tiếp tục theo dõi khách đã thanh toán; nếu lead đủ điều kiện của B không chuyển thành khách, lợi thế hiện tại cần được xem lại."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm dừng kế hoạch chuyển hết ngân sách sang A. Họ bổ sung chất lượng lead vào báo cáo và thử tăng B có giới hạn, thay vì chọn kênh theo giá một form."
+        }
+      ],
+      "goals": [
+        "Đối chiếu lead với chất lượng khách sau thời gian theo dõi bằng nhau.",
+        "Đọc chi phí theo từng bước thay vì chọn kênh bằng CPL thấp."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "A kiếm lead nửa giá B. Anh chuyển hết tiền sang A nhé?",
+        "answer": "A có nhiều lead nhưng chỉ 4 đủ điều kiện, B có 5 anh ạ. Chi phí trên lead đủ điều kiện là 250.000đ ở A và 200.000đ ở B. Mình thử dịch chuyển một phần nhỏ, rồi kiểm tra kết quả thanh toán và chất lượng.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Quảng cáo - Lead rẻ có thực sự hiệu quả?",
+        "columns": [
+          "Kênh",
+          "Chi ads",
+          "Lead",
+          "Lead đủ điều kiện",
+          "Ngày theo dõi"
+        ],
+        "rows": [
+          [
+            "A",
+            "1.000.000đ",
+            20,
+            4,
+            7
+          ],
+          [
+            "B",
+            "1.000.000đ",
+            10,
+            5,
+            7
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Đổi thước đo, đọc lại cùng một bảng dữ liệu",
+        "unit": "đồng/lead đủ điều kiện",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "values": [
+          250000,
+          200000
+        ],
+        "note": "Giá trị thấp hơn tốt hơn theo thước đo chi phí này; chưa có doanh thu để kết luận lợi nhuận.",
+        "kind": "bars",
+        "views": [
+          {
+            "label": "Chi phí/lead",
+            "unit": "đồng/lead",
+            "values": [
+              50000,
+              100000
+            ],
+            "note": "Theo lead, A rẻ hơn. Chưa xét việc liên hệ có phù hợp hay không."
+          },
+          {
+            "label": "Chi phí/lead đủ điều kiện",
+            "unit": "đồng/lead đủ điều kiện",
+            "values": [
+              250000,
+              200000
+            ],
+            "note": "Theo lead đủ điều kiện, B rẻ hơn. Chưa có doanh thu để kết luận lợi nhuận."
+          }
+        ]
+      },
+      "pitfall": "Một định nghĩa “đủ điều kiện” thay đổi giữa hai kênh sẽ làm so sánh mất ý nghĩa. Phải kiểm tra cả cách Sales gắn nhãn, không chỉ dữ liệu nền tảng."
+    },
+    {
+      "id": "ddm-07",
+      "title": "Website & Landing Page - Người đến rồi mắc ở đâu?",
+      "heading": "Phân biệt người dùng, phiên và sự kiện gửi form.; Khoanh vùng điểm cần kiểm tra bằng thiết bị và tỷ lệ theo phiên.",
+      "intro": "Trang giới thiệu áo thun có 1.000 phiên trong tuần nhưng chỉ 50 phiên có yêu cầu đặt hàng hợp lệ. Sếp Dưa muốn viết lại tiêu đề. Dừa mở báo cáo thiết bị: mobile chiếm phần lớn phiên và có tỷ lệ đặt hàng thấp hơn.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Users mô tả người dùng theo cách hệ thống nhận diện; sessions là các phiên truy cập. Một người có thể trở lại nhiều lần, tạo nhiều phiên và nhiều lượt xem trang. Vì vậy, 1.000 phiên không có nghĩa 1.000 người khác nhau. Khi tính tỷ lệ, giữ nguyên đơn vị tử số và mẫu số đã chọn.\n\nTrong bài này, tỷ lệ đặt hàng theo phiên = số phiên có ít nhất một yêu cầu đặt hàng hợp lệ / số phiên. Nếu một phiên gửi form hai lần thì tử số vẫn chỉ tính một phiên. Đây là định nghĩa phục vụ bài học; không mặc nhiên lấy tổng sự kiện chia cho phiên rồi gọi là tỷ lệ phiên chuyển đổi.\n\nVới GA4, engagement rate là phần phiên được phân loại có tương tác, còn bounce rate là phần còn lại. Hai chỉ số hỗ trợ đọc hành vi theo thiết lập của hệ thống. Phiên có tương tác không đồng nghĩa đã đặt hàng hay hài lòng; để đánh giá mục tiêu vẫn phải xem hành động cụ thể."
+        },
+        {
+          "title": "Kiểm tra bước đặt hàng trên máy tính và điện thoại",
+          "text": "Bảng dưới đây ghi lại các bước từ truy cập trang đến đặt hàng theo thiết bị. Ta sẽ tính tỷ lệ đặt hàng trên số phiên truy cập để tìm nhóm cần kiểm tra trước.\n\nPhiên có đặt hàng là tập con của phiên cùng thiết bị, cùng tuần. Các sự kiện và đặt hàng đã đối soát. Hai thiết bị có thể bao gồm cùng một người, nên bảng không cộng thành tổng người duy nhất."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng engagement rate = 600 / 1.000 = 60%, bounce rate = 40%. Hai tỷ lệ này chưa chỉ ra vì sao người xem không đặt hàng. Bước 2: tỷ lệ phiên có đặt hàng desktop = 10%, mobile = 3,75%; mobile đem lại 30 yêu cầu đặt hàng, nhiều hơn desktop về số tuyệt đối nhưng thấp hơn về tỷ lệ.\n\nBước 3: ưu tiên điều tra mobile vì nhóm này chiếm 80% phiên. Dừa thử tải trang qua mạng di động, xem nút đặt hàng, kiểm tra lỗi form và xem nguồn khách mobile có khác desktop không. Cần tách vấn đề trải nghiệm khỏi khác biệt nhu cầu khách.\n\nNếu chỉ dùng 10% của desktop làm kịch bản giả định, 800 phiên mobile có thể tương ứng 80 phiên đặt hàng thay vì 30. Khoảng 50 là chênh lệch theo kịch bản tham chiếu, không phải 50 khách chắc chắn có thể lấy lại. Không đưa nó vào dự báo cam kết trước khi có kiểm chứng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm kiểm tra trải nghiệm mobile trước khi sửa toàn bộ thông điệp. Báo cáo ghi đúng đơn vị “phiên có đặt hàng” để cả Marketing và đội website hiểu cùng một kết quả."
+        }
+      ],
+      "goals": [
+        "Phân biệt người dùng, phiên và sự kiện gửi form.",
+        "Khoanh vùng điểm cần kiểm tra bằng thiết bị và tỷ lệ theo phiên."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Mobile đặt hàng thấp, chắc tiêu đề chưa đủ mạnh?",
+        "answer": "Có thể anh ạ, nhưng cũng có thể nút hoặc form khó dùng. Em kiểm tra gửi form trên điện thoại và nguồn truy cập trước, vì thay tiêu đề sẽ không sửa được một nút đang bị che.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Website & Landing Page - Người đến rồi mắc ở đâu?",
+        "columns": [
+          "Thiết bị",
+          "Phiên",
+          "Phiên có tương tác",
+          "Phiên có yêu cầu đặt hàng hợp lệ"
+        ],
+        "rows": [
+          [
+            "Desktop",
+            200,
+            140,
+            20
+          ],
+          [
+            "Mobile",
+            800,
+            460,
+            30
+          ],
+          [
+            "Tổng",
+            1000,
+            600,
+            50
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Tỷ lệ phiên có đặt hàng theo thiết bị",
+        "unit": "%",
+        "labels": [
+          "Desktop",
+          "Mobile"
+        ],
+        "values": [
+          10,
+          3.75
+        ],
+        "note": "Desktop: 20/200. Mobile: 30/800. Tổng: 50/1.000 = 5%, không phải trung bình hai tỷ lệ.",
+        "kind": "bars"
+      },
+      "pitfall": "Không gọi tất cả phiên không đặt hàng là bounce. Một phiên có thể tương tác nhiều nhưng chưa gửi form; lượt tương tác và chuyển đổi là hai câu hỏi khác nhau."
+    },
+    {
+      "id": "ddm-08",
+      "title": "Customer Journey & Funnel - Đọc từng bước của hành trình",
+      "heading": "Tính tỷ lệ qua bước và tỷ lệ toàn phễu trên cùng nhóm người.; Chọn bước cải thiện bằng tác động khả thi và bằng chứng.",
+      "intro": "Mầm có 1.000 người xem trang, nhưng chỉ 80 người gửi form thành công. Sếp Dưa nhìn 800 người chưa mở form và đòi làm nút to hơn. Dừa chỉ ra rằng nhóm đã mở form cũng đang bỏ đi khá nhiều.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Customer journey kể trải nghiệm: người xem biết đến Mầm từ đâu, còn băn khoăn gì, tiếp xúc với ai rồi quyết định ra sao. Funnel chọn một chuỗi hành vi có thể đo để xác định người rời đi ở bước nào. Funnel giúp đặt câu hỏi; hành trình và phản hồi giúp hiểu thêm lý do.\n\nMột phễu đúng cần cùng nhóm người, cùng đơn vị đếm và cùng cửa sổ theo dõi. Trong ví dụ, một người được đếm tối đa một lần mỗi bước và các bước xảy ra theo thứ tự trong bảy ngày. Không ghép tổng lượt xem tháng này với mọi đặt hàng của tháng trước.\n\nTỷ lệ qua bước lấy số ở bước sau chia cho số đủ điều kiện ở bước trước. Tỷ lệ toàn phễu lấy kết quả cuối chia đầu phễu. Hai tỷ lệ có mẫu số khác nhau nên không thể thay thế nhau khi diễn giải."
+        },
+        {
+          "title": "Theo dõi 1.000 người từ xem trang đến gửi đặt hàng",
+          "text": "Bảng dưới đây cho biết có bao nhiêu người đi tiếp qua từng bước đặt hàng. Ta sẽ so sánh hai bước liên tiếp để tìm nơi nhiều người dừng lại.\n\nMột nhóm 1.000 người được theo dõi bảy ngày. Người mở form thuộc nhóm xem trang; người gửi thành công thuộc nhóm đã mở form. Bảng giả lập đã loại lần mở hoặc gửi lặp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: mở form / xem trang = 200 / 1.000 = 20%; gửi / mở = 80 / 200 = 40%; toàn phễu = 80 / 1.000 = 8%. Có 800 người chưa mở form và 120 người mở nhưng chưa gửi thành công.\n\nBước 2: lập kịch bản để so phương án. Nếu tỷ lệ mở tăng từ 20% lên 25% và tỷ lệ gửi giữ 40%, kết quả là 1.000 × 25% × 40% = 100 người, thêm 20. Nếu giữ 200 lượt mở và tỷ lệ gửi tăng lên 50%, kết quả cũng là 100. Đây là tính toán giả định, chưa nói phương án nào đạt được dễ hơn.\n\nBước 3: xem bằng chứng và công sức. Log lỗi, thử dùng trên điện thoại và phản hồi người đặt hàng giúp quyết định có nên ưu tiên sửa form. Nhóm chọn một thay đổi trước, giữ cách đo nhất quán và kiểm tra cả chất lượng đặt hàng sau sửa, tránh làm form dễ gửi nhưng thu toàn thông tin không dùng được."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm dùng phễu để tìm nơi cần kiểm tra, rồi dựa vào lỗi và trải nghiệm thật để chọn việc sửa. Cột rơi rụng lớn nhất không tự động quyết định ưu tiên."
+        }
+      ],
+      "goals": [
+        "Tính tỷ lệ qua bước và tỷ lệ toàn phễu trên cùng nhóm người.",
+        "Chọn bước cải thiện bằng tác động khả thi và bằng chứng."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Rơi 800 người trước form, mình sửa chỗ đó trước cho nhiều?",
+        "answer": "Cần xem sửa được gì anh ạ. Trong 200 người đã mở form, chỉ 80 gửi thành công. Nếu có lỗi nhập liệu dễ sửa ở đây, tác động có thể rõ hơn việc cố thuyết phục tất cả người chỉ ghé xem.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Customer Journey & Funnel - Đọc từng bước của hành trình",
+        "columns": [
+          "Bước",
+          "Người duy nhất",
+          "Tỷ lệ từ bước trước"
+        ],
+        "rows": [
+          [
+            "Xem trang",
+            1000,
+            "—"
+          ],
+          [
+            "Mở form",
+            200,
+            "20%"
+          ],
+          [
+            "Gửi form thành công",
+            80,
+            "40%"
+          ]
+        ]
+      },
+      "visual": {
+        "kind": "funnel",
+        "title": "Từ 1.000 người xem đến 80 người gửi form",
+        "unit": "người",
+        "labels": [
+          "Xem trang",
+          "Mở form",
+          "Gửi thành công"
+        ],
+        "values": [
+          1000,
+          200,
+          80
+        ],
+        "note": "Tỷ lệ toàn phễu là 8%. Mỗi mức là tập con của mức trước trong cùng cửa sổ bảy ngày."
+      },
+      "pitfall": "Số lỗi không phải một bước bắt buộc trong phễu. Người gặp lỗi vẫn có thể sửa rồi gửi thành công; không trừ số lỗi khỏi số người gửi một cách máy móc."
+    },
+    {
+      "id": "ddm-09",
+      "title": "Customer Insight - Từ nhóm hành vi đến điều cần kiểm tra",
+      "heading": "Phân nhóm bằng quy tắc rõ ràng và hành vi có thể quan sát.; Kết hợp dữ liệu với phản hồi để đề xuất thông điệp phù hợp.",
+      "intro": "Mầm muốn gửi cùng một mã giảm giá cho mọi người đã đọc trang giới thiệu áo thun. Dừa nhận ra có nhóm đọc chính sách giao hàng nhiều lần, nhóm chỉ đọc hướng dẫn và nhóm đã bắt đầu đặt hàng. Cùng chưa thanh toán, nhưng điều họ cần có thể khác nhau.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Segmentation là chia khách thành các nhóm có quy tắc và mục đích sử dụng. Một phân nhóm tốt cần trả lời được: ai thuộc nhóm, nhóm lớn bao nhiêu, hành vi khác nhau ở đâu và mình sẽ thay đổi điều gì khi biết họ thuộc nhóm đó. Tạo rất nhiều nhóm nhưng gửi cùng một thông điệp không giúp ích nhiều.\n\nHành vi chưa phải động cơ. Xem trang giao hàng nhiều lần có thể là đang kiểm tra khu vực nhận hàng, chia sẻ với bạn, hoặc chỉ mở lại tab. Muốn hiểu lý do, cần thêm phản hồi tự nguyện, trao đổi với bộ phận tư vấn hoặc thử thay đổi thông tin.\n\nTrong bài này, Mầm chỉ dùng dữ liệu cần thiết và các nhóm loại trừ nhau theo một thứ tự ưu tiên rõ ràng. Điều này giúp cộng quy mô không bị trùng và giúp người vận hành biết gửi nội dung cho ai."
+        },
+        {
+          "title": "So sánh các nhóm khách theo hành vi và phản hồi",
+          "text": "Bảng dưới đây chia người xem thành các nhóm theo hành vi trên trang, kèm phản hồi đã thu thập. Ta sẽ dùng những khác biệt này để đặt giả thuyết về nhu cầu và trở ngại của khách.\n\nNhóm được chốt cuối tuần theo thứ tự: đã bắt đầu form trước, rồi xem chính sách giao hàng từ hai lần trở lên, còn lại là chỉ đọc hướng dẫn. Đếm người duy nhất. Bảng phản hồi tự nguyện chỉ là dấu hiệu định hướng, không đại diện mặc nhiên cho toàn bộ khách."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tính tỷ lệ khách thanh toán: 20 / 100 = 20%, 10 / 200 = 5%, 6 / 300 = 2%. Nhóm bắt đầu form có tỷ lệ cao, nhưng không thể ép mọi người mở form rồi kỳ vọng ai cũng đạt 20%: người vốn có nhu cầu cao dễ tự chọn vào nhóm này.\n\nBước 2: ghép hành vi với phản hồi. Với nhóm xem chính sách giao hàng, giả thuyết là phí vận chuyển hoặc thông tin khu vực giao hàng chưa rõ. Dừa bổ sung mục hỏi đáp về phí và khu vực giao hàng, rồi thử dẫn khách đến phần thông tin này, thay vì khẳng định khách chỉ muốn giá rẻ.\n\nBước 3: đo kết quả trên những người đủ điều kiện nhận thông điệp, theo dõi cả đặt hàng, thanh toán và phản hồi không muốn nhận. Khi thử, cần giữ nhóm so sánh phù hợp để biết thay đổi có ích hơn cách cũ không. Phân nhóm hữu ích vì làm rõ một hành động, không vì bảng có nhiều màu."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Mầm chưa giảm giá đại trà. Nhóm thử giải đáp băn khoăn riêng cho từng nhóm, đồng thời coi “băn khoăn về giao hàng” là giả thuyết cần kiểm tra thay vì sự thật đã biết."
+        }
+      ],
+      "goals": [
+        "Phân nhóm bằng quy tắc rõ ràng và hành vi có thể quan sát.",
+        "Kết hợp dữ liệu với phản hồi để đề xuất thông điệp phù hợp."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Khách cứ xem rồi đi, gửi mã giảm giá hết cho nhanh em?",
+        "answer": "Nhóm xem chính sách giao hàng nhiều lần có thể chưa rõ phí vận chuyển hoặc cửa hàng có giao đến chỗ mình không anh ạ. Em sẽ hỏi về băn khoăn của họ và thử giải thích rõ hai thông tin này trước khi dùng ưu đãi cho mọi người.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Customer Insight - Từ nhóm hành vi đến điều cần kiểm tra",
+        "columns": [
+          "Nhóm loại trừ nhau",
+          "Người",
+          "Mua áo và thanh toán trong 7 ngày sau",
+          "Phản hồi minh họa"
+        ],
+        "rows": [
+          [
+            "Đã bắt đầu form",
+            100,
+            20,
+            "Chưa rõ phương thức thanh toán"
+          ],
+          [
+            "Xem chính sách giao hàng nhiều lần",
+            200,
+            10,
+            "Chưa rõ phí giao hàng đến địa chỉ của mình"
+          ],
+          [
+            "Chỉ đọc hướng dẫn",
+            300,
+            6,
+            "Chưa biết chọn cỡ M hay L"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Tỷ lệ khách thanh toán quan sát theo nhóm",
+        "unit": "%",
+        "labels": [
+          "Bắt đầu form",
+          "Xem chính sách giao hàng nhiều lần",
+          "Chỉ đọc hướng dẫn"
+        ],
+        "values": [
+          20,
+          5,
+          2
+        ],
+        "note": "Các nhóm ở các mức cân nhắc khác nhau. Chênh lệch không chứng minh hành vi xem form gây ra thanh toán.",
+        "kind": "bars"
+      },
+      "pitfall": "Không gắn nhãn tính cách hay nhu cầu chắc chắn chỉ từ vài lượt xem. Tránh các nhóm chồng lấn không có quy tắc ưu tiên vì một người có thể nhận nhiều thông điệp trái nhau."
+    },
+    {
+      "id": "ddm-10",
+      "title": "Ngân sách & ROI - Doanh thu đẹp, tiền còn lại bao nhiêu?",
+      "heading": "Phân biệt ROAS với phần đóng góp sau chi phí Marketing.; Tính điểm hòa vốn theo giả định biên đóng góp và phạm vi chi phí.",
+      "intro": "Chiến dịch của Mầm báo ROAS 3. Sếp Dưa muốn ăn mừng “một đồng thành ba đồng”. Dừa đặt thêm giá vốn và chi phí nội dung lên bàn: ba đồng doanh thu chưa phải ba đồng có thể tiêu tiếp.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Doanh thu là số tiền bán hàng theo quy ước đã thống nhất. Đóng góp trước Marketing là doanh thu trừ các chi phí biến đổi được đưa vào phạm vi tính, chẳng hạn giá vốn và chi phí phục vụ đơn. Khi đã có phần đóng góp, mới xem nó có đủ bù chi Marketing không.\n\nROAS chỉ lấy doanh thu quy gán chia cho chi quảng cáo. Một phép tính ROI cần nêu rõ phần lợi ích và phạm vi chi phí. Trong bài này, ta tính kịch bản: (đóng góp tăng thêm trước Marketing − tổng chi Marketing) / tổng chi Marketing. Chưa đo được phần tăng thêm thì phải ghi đây là kịch bản có giả định.\n\nDoanh thu được gắn cho quảng cáo không tự động là doanh thu chỉ xuất hiện nhờ quảng cáo. Khách có thể đã định mua từ trước. Vì thế, bảng tài chính mô phỏng giúp kiểm tra tính hợp lý của kế hoạch, chưa thay thế đánh giá tác động thực."
+        },
+        {
+          "title": "Tính số tiền còn lại sau chi phí Marketing",
+          "text": "Bảng dưới đây trình bày doanh thu và các khoản chi phí của Mầm. Ta sẽ tính từng bước từ doanh thu đến phần tiền còn lại, rồi xem dữ liệu đã đủ để đánh giá hiệu quả đầu tư Marketing hay chưa.\n\nĐơn vị triệu đồng. Giả định doanh thu thuần sau hoàn/hủy là 30 triệu; biên đóng góp trước Marketing 40%. Bài học chưa có bằng chứng phần doanh thu tăng thêm, nên không gọi kết quả này là ROI thực đã được xác nhận."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ROAS = 30 / 10 = 3. Bước 2: đóng góp trước Marketing = 30 × 40% = 12 triệu. Nếu chỉ xét ads, còn 2 triệu; nếu phạm vi Marketing gồm cả 2 triệu nội dung, còn 0. ROI theo giả định và phạm vi này = (12 − 12) / 12 = 0%.\n\nBước 3: tính ngưỡng kịch bản hòa vốn. Giữ biên 40%, tổng chi Marketing 12 triệu thì doanh thu tăng thêm cần là 12 / 40% = 30 triệu. Nếu chỉ 80% doanh thu quy gán thực sự là tăng thêm, đóng góp tương ứng là 30 × 80% × 40% = 9,6 triệu, chưa đủ bù 12 triệu.\n\nNhóm đối chiếu biên đóng góp và chi phí với người phụ trách tài chính trước khi tăng ngân sách. Ngưỡng hòa vốn có thể đổi khi giá bán, ưu đãi hoặc chi phí phục vụ đổi. Một bảng tính rõ giả định giúp cuộc họp thấy kế hoạch nhạy với điều gì, thay vì coi ROAS cao là giấy phép tăng chi."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Mầm hoãn tăng chi cho đến khi xác nhận biên và chi phí đủ phạm vi. ROAS 3 được giữ như chỉ số quảng cáo; kết luận về tiền còn lại phải dựa vào một bảng tính riêng với giả định rõ ràng."
+        }
+      ],
+      "goals": [
+        "Phân biệt ROAS với phần đóng góp sau chi phí Marketing.",
+        "Tính điểm hòa vốn theo giả định biên đóng góp và phạm vi chi phí."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "ROAS 3 là lãi gấp đôi rồi chứ Dừa?",
+        "answer": "30 triệu là doanh thu quy gán anh ạ. Nếu biên đóng góp trước Marketing là 40%, chỉ còn 12 triệu. Chi ads 10 triệu và nội dung 2 triệu thì vừa hòa vốn theo giả định toàn bộ doanh thu ấy là tăng thêm.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Ngân sách & ROI - Doanh thu đẹp, tiền còn lại bao nhiêu?",
+        "columns": [
+          "Khoản mục",
+          "Triệu đồng",
+          "Cách tính"
+        ],
+        "rows": [
+          [
+            "Doanh thu quy gán",
+            30,
+            "Theo mô hình báo cáo"
+          ],
+          [
+            "Chi phí biến đổi",
+            18,
+            "30 × 60%"
+          ],
+          [
+            "Đóng góp trước Marketing",
+            12,
+            "30 − 18"
+          ],
+          [
+            "Chi ads",
+            10,
+            "Thực chi"
+          ],
+          [
+            "Chi nội dung",
+            2,
+            "Trong phạm vi chiến dịch"
+          ],
+          [
+            "Còn lại theo giả định",
+            0,
+            "12 − 10 − 2"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Một đồng doanh thu chưa phải một đồng lợi nhuận",
+        "unit": "triệu đồng",
+        "labels": [
+          "Doanh thu",
+          "Đóng góp trước MKT",
+          "Tổng chi MKT",
+          "Còn lại"
+        ],
+        "values": [
+          30,
+          12,
+          12,
+          0
+        ],
+        "note": "Các cột mô tả các khoản khác nhau, không cộng chúng với nhau. Kịch bản giả định doanh thu quy gán đều là tăng thêm.",
+        "kind": "bars"
+      },
+      "pitfall": "Không trộn doanh thu trước hoàn/hủy với biên đóng góp sau hoàn/hủy. Không so ROI giữa hai báo cáo khi phạm vi chi phí và cách xác định phần tăng thêm khác nhau."
+    },
+    {
+      "id": "ddm-11",
+      "title": "Ra quyết định - Chọn một việc để thử cho rõ",
+      "heading": "Ưu tiên thay đổi bằng bằng chứng, tác động và công sức.; Viết kế hoạch thử có chỉ số chính, giới hạn và điều kiện đánh giá.",
+      "intro": "Cuộc họp của Mầm có ba đề xuất: đổi logo, tăng ngân sách và sửa form mobile. Ai cũng có lý. Dừa hỏi mỗi phương án đang dựa vào quan sát nào và mình sẽ biết nó có ích bằng cách nào.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Một quyết định có căn cứ không nhất thiết chờ mọi thứ chắc chắn. Nó cần nói rõ phần đã biết, phần còn chưa biết và một cách học tiếp với mức chi phí chấp nhận được. Khi có thể, chọn thay đổi có cơ chế hợp lý và kiểm chứng được kết quả.\n\nƯu tiên không chỉ là việc dễ nhất hay lợi ích kỳ vọng lớn nhất. Cần cân nhắc bằng chứng liên quan, mức tác động có thể đạt, công sức, phụ thuộc kỹ thuật và việc kết quả có đọc được hay không. Điểm số chỉ giúp thảo luận; không biến ước lượng chủ quan thành sự thật.\n\nMột kế hoạch thử cần nêu ai đủ điều kiện, thay đổi gì, chỉ số chính, chỉ số bảo vệ, thời gian và quy tắc quyết định. Giữ quy tắc từ đầu giúp tránh dừng ở thời điểm biểu đồ vừa đẹp hoặc đổi mục tiêu để nhận chiến thắng."
+        },
+        {
+          "title": "Chọn việc nên thử trước dựa trên bằng chứng và công sức",
+          "text": "Bảng dưới đây đặt các phương án cải thiện cạnh nhau, cùng bằng chứng hiện có và công sức dự kiến. Ta sẽ dùng bảng để chọn một việc có thể thử và đo kết quả rõ ràng.\n\nĐây là bảng ưu tiên giả lập. Bằng chứng là những gì nhóm đã thu thập, công sức là ước lượng nội bộ. Không có điểm tổng được tạo ra để khiến một phương án trông chính xác giả tạo."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tái hiện lỗi. Nếu form thực sự không gửi được trên một số điện thoại, nhóm sửa lỗi rồi kiểm tra lại chức năng. So trước/sau giúp giám sát nhưng chưa tự chứng minh toàn bộ mức tăng là do bản sửa vì traffic và thời điểm có thể khác.\n\nBước 2: với hai cách trình bày form đều hoạt động tốt, có thể lên kế hoạch A/B: phân người đủ điều kiện ngẫu nhiên vào A hoặc B, một người giữ cùng phiên bản, đo tỷ lệ gửi thành công trên người mở form. Chỉ số bảo vệ là tỷ lệ yêu cầu đặt hàng hợp lệ và lỗi. Người phụ trách phân tích cần tính cỡ mẫu trước; “chạy bảy ngày” một mình không bảo đảm đủ dữ liệu.\n\nBước 3: quy định đọc kết quả sau cửa sổ đã chốt, kiểm tra tracking và chờ xác nhận chất lượng. Nếu chênh lệch còn bất định, báo chưa đủ bằng chứng thay vì chọn phiên bản có phần trăm nhỉnh hơn. Đề xuất tốt có cả điều kiện để thay đổi ý kiến."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Nhóm chọn kiểm tra form trước vì có bằng chứng cụ thể. Mỗi thay đổi tiếp theo đều có người theo dõi và tiêu chí đánh giá, giúp kết quả dù tốt hay chưa rõ vẫn đem lại thông tin cho quyết định sau."
+        }
+      ],
+      "goals": [
+        "Ưu tiên thay đổi bằng bằng chứng, tác động và công sức.",
+        "Viết kế hoạch thử có chỉ số chính, giới hạn và điều kiện đánh giá."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Hay đổi logo, tăng ads rồi sửa form cùng lúc cho nhanh?",
+        "answer": "Nếu kết quả tốt lên mình sẽ khó biết việc nào có ích anh ạ. Form mobile có dấu hiệu lỗi cụ thể, nên em đề xuất kiểm tra và thử sửa nó trước. Lỗi làm khách không gửi được thì sửa cho tất cả, không giữ lỗi để làm đối chứng.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Ra quyết định - Chọn một việc để thử cho rõ",
+        "columns": [
+          "Phương án",
+          "Bằng chứng hiện có",
+          "Công sức dự kiến",
+          "Điều còn thiếu"
+        ],
+        "rows": [
+          [
+            "Đổi logo",
+            "Ý kiến trong cuộc họp",
+            "3 ngày",
+            "Chưa có dấu hiệu logo gây mất đặt hàng"
+          ],
+          [
+            "Tăng ads",
+            "Có thêm reach, chất lượng chưa rõ",
+            "1 ngày thiết lập",
+            "Chưa rõ kết quả ở ngân sách cao hơn"
+          ],
+          [
+            "Cải thiện form",
+            "Phản hồi khó nhập trên mobile",
+            "1–2 ngày",
+            "Cần tái hiện lỗi và kiểm tra dữ liệu"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Một quyết định có thể kiểm tra lại",
+        "steps": [
+          "Tái hiện vấn đề",
+          "Chốt thay đổi và thước đo",
+          "Triển khai có giới hạn",
+          "Đọc kết quả đủ kỳ"
+        ],
+        "note": "Nếu là lỗi chặn chức năng, ưu tiên khắc phục; thử nghiệm so sánh phù hợp với các phương án đều sử dụng được.",
+        "kind": "flow"
+      },
+      "pitfall": "Không cố thử nhiều phương án rồi chỉ báo phương án đẹp nhất. Thử quá ít người hoặc nhìn kết quả liên tục rồi dừng đúng lúc có lợi dễ dẫn đến quyết định thiếu chắc chắn."
+    },
+    {
+      "id": "ddm-12",
+      "title": "Marketing Reporting - Từ bảng số đến cuộc họp có quyết định",
+      "heading": "Viết báo cáo theo kết quả, diễn giải, giới hạn và hành động.; Tách số lượng với hiệu suất để giải thích thay đổi.",
+      "intro": "Sếp Dưa nhận báo cáo mười biểu đồ nhưng vẫn hỏi “tuần tới làm gì?”. Dừa rút lại thành một trang. Đặt hàng tăng, nhưng chi phí tăng nhanh hơn: cả hai sự thật cần xuất hiện cùng lúc.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Báo cáo phục vụ người đọc và quyết định của họ. Người quản lý cần thấy kết quả so với mục tiêu, điều thay đổi đáng chú ý và hành động cần duyệt. Người vận hành cần thêm phân đoạn hoặc dữ liệu chẩn đoán. Đưa mọi bảng lên đầu sẽ che mất câu hỏi chính.\n\nMột báo cáo một trang có thể gồm bốn phần: kết quả, diễn giải, giới hạn dữ liệu và đề xuất. Kết quả nói điều đã xảy ra; diễn giải nối các quan sát nhưng không khẳng định quá mức; giới hạn cho biết mức có thể tin; đề xuất nêu việc cần làm và cách theo dõi.\n\nChọn mốc so phù hợp: cùng số ngày, cùng cách tính và cùng độ trễ xác nhận. Luôn ghi đơn vị, kỳ báo cáo và nguồn. Khi tỷ lệ thay đổi, đưa cả số đếm để người đọc nhận ra đó là tăng nhờ chi nhiều hơn hay hiệu suất tốt hơn."
+        },
+        {
+          "title": "So sánh kết quả hai tuần để chuẩn bị báo cáo Marketing",
+          "text": "Bảng dưới đây tổng hợp kết quả Marketing trong hai tuần. Ta sẽ xác định chỉ số nào thay đổi, phần nào cần giải thích và cuộc họp nên chốt hành động gì.\n\nHai tuần đều bảy ngày, cùng định nghĩa lead hợp lệ và đã chờ đủ thời gian xác nhận. Chưa có kết quả thanh toán, nên không dùng bảng này để kết luận hiệu quả doanh thu."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: viết kết quả đầy đủ: “Tuần này có 60 lead hợp lệ, tăng 20 lead (+50%); chi ads tăng từ 2 lên 4 triệu (+100%).” Bước 2: tính hiệu suất: 2 triệu / 40 = 50.000đ và 4 triệu / 60 ≈ 66.667đ/lead.\n\nBước 3: tách quan sát với diễn giải. “Chi tăng nhanh hơn lead” là điều thấy được. “Tệp khách đã bão hòa” mới là giả thuyết; còn có thể do kênh phân phối thay đổi hoặc nội dung khác. Báo cáo nên nêu việc sẽ kiểm tra ở cấp kênh và chất lượng, không chọn một lý do cho đủ câu chuyện.\n\nBước 4: đề xuất: “Giữ trần chi hiện tại, chưa tăng tiếp; đối chiếu lead đủ điều kiện theo kênh và tìm phần tăng chi không tạo kết quả tương xứng. Người phụ trách cập nhật sau khi đủ kỳ chăm sóc.” Báo cáo như vậy giúp duyệt một hành động, thay vì chỉ khen hoặc chê con số tổng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Bản báo cáo một trang nêu cả tăng trưởng số lượng lẫn suy giảm hiệu suất. Cuộc họp kết thúc bằng việc cần kiểm tra và giới hạn chi, thay vì tranh luận xem tuần này có được gọi là thành công không."
+        }
+      ],
+      "goals": [
+        "Viết báo cáo theo kết quả, diễn giải, giới hạn và hành động.",
+        "Tách số lượng với hiệu suất để giải thích thay đổi."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Lead tăng 50%, anh gửi chữ “bứt phá” được chưa?",
+        "answer": "Mình có thể báo tăng số lượng anh ạ, nhưng tiền ads tăng 100%, chi phí mỗi lead cũng tăng. Em sẽ ghi cả hai để mình quyết định mức chi tiếp theo cho đúng.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Marketing Reporting - Từ bảng số đến cuộc họp có quyết định",
+        "columns": [
+          "Chỉ số",
+          "Tuần trước",
+          "Tuần này",
+          "Thay đổi"
+        ],
+        "rows": [
+          [
+            "Chi ads",
+            "2.000.000đ",
+            "4.000.000đ",
+            "+100%"
+          ],
+          [
+            "Lead hợp lệ",
+            40,
+            60,
+            "+50%"
+          ],
+          [
+            "Chi phí/lead",
+            "50.000đ",
+            "≈66.667đ",
+            "≈+33,3%"
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Có thêm lead, nhưng mỗi lead tốn hơn",
+        "unit": "đồng/lead",
+        "labels": [
+          "Tuần trước",
+          "Tuần này"
+        ],
+        "values": [
+          50000,
+          66666.67
+        ],
+        "note": "CPL tính từ thực chi / lead hợp lệ. Biểu đồ bắt đầu từ 0; báo cáo cũng giữ số lượng 40 → 60.",
+        "kind": "bars"
+      },
+      "pitfall": "Không chỉ trình bày phần trăm tăng mà giấu mức chi. Không dùng trục cắt khiến chênh lệch trông lớn hơn thực tế; không đưa số làm tròn trở lại công thức gốc."
+    },
+    {
+      "id": "ddm-13",
+      "title": "Case tổng hợp - Đề xuất ngân sách cho Mầm",
+      "heading": "Đi qua mục tiêu, kiểm tra dữ liệu, tính KPI và đưa đề xuất có điều kiện.; Viết một kết luận giữ đúng giới hạn dữ liệu khi chưa có doanh thu.",
+      "intro": "Sau một đợt quảng bá áo thun, Mầm có báo cáo hai kênh A và B. Tuần tới còn ngân sách nhưng số áo có sẵn và khả năng xử lý đơn hàng đều có hạn. Sếp Dưa muốn chọn ngay kênh thắng; Dừa dùng lại toàn bộ cách đọc đã học để đề xuất một đợt thử có kiểm soát.",
+      "sections": [
+        {
+          "title": "Hiểu bản chất trước khi tính",
+          "text": "Mục tiêu cuộc họp là tìm thêm người có nhu cầu phù hợp trong giới hạn chi, sau đó theo dõi thanh toán. Nhóm hiện có lead đủ điều kiện, chưa có doanh thu hoàn chỉnh. Vì vậy chỉ có thể dùng chi phí/lead đủ điều kiện làm thước đo gần mục tiêu, đồng thời ghi rõ đây chưa phải kết quả cuối.\n\nTrước khi tính, Dừa xác nhận: cùng bảy ngày chạy, mỗi lead đã có thêm bảy ngày chăm sóc, cùng quy tắc đủ điều kiện, chi phí cùng loại và dữ liệu đã loại trùng giữa kênh. Impressions và clicks dùng cùng định nghĩa. Nếu không đạt các điều kiện ấy, phải chỉnh phạm vi so sánh trước.\n\nCác bài trước đã chỉ ra mỗi chỉ số kể một đoạn khác nhau. CTR nói về click từ hiển thị; tỷ lệ đủ điều kiện nói về chất lượng sau form; chi phí theo kết quả nối cả hai với nguồn lực. Không lấy một cột để thay cho cả hành trình."
+        },
+        {
+          "title": "So sánh các kênh trước khi đề xuất ngân sách cho Mầm",
+          "text": "Bảng dưới đây tổng hợp chi phí và kết quả thu hút khách hàng tiềm năng của từng kênh. Ta sẽ so sánh số lead đủ điều kiện và chi phí để đề xuất cách phân bổ ngân sách, kèm những thông tin còn cần kiểm tra.\n\nSố liệu hoàn toàn giả lập. Lead đủ điều kiện là tập con của lead ở mỗi kênh. Không có dữ liệu đơn trả tiền, giá vốn hay phần tăng thêm. Đây là case có lời giải để học cách lập luận, không đòi người học tự tìm dữ liệu mới hiểu bài."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1 — Thu hút: CTR A = 2.000 / 100.000 = 2%; B = 1.500 / 50.000 = 3%. CPC A = 2.500đ, B ≈ 3.333đ. B có tỷ lệ click cao hơn nhưng mỗi click vẫn đắt hơn vì giá phân phối khác. Không suy từ CTR cao sang CPC thấp.\n\nBước 2 — Form và chất lượng: tỷ lệ lead/click A = 100 / 2.000 = 5%, B = 60 / 1.500 = 4%. CPL A = 50.000đ, B ≈ 83.333đ. Nhưng tỷ lệ đủ điều kiện A = 20%, B = 40%; chi phí/lead đủ điều kiện A = 250.000đ, B ≈ 208.333đ. Khi chuyển thước đo từ form sang chất lượng, thứ tự đổi.\n\nBước 3 — Quyết định: giữ một phần A để tiếp tục quan sát, cấp cho B một đợt thử nhỏ trong trần chi được duyệt; đối chiếu cả lead đủ điều kiện lẫn khách đã thanh toán sau cùng thời gian chăm sóc. Ví dụ dùng thêm tối đa 1 triệu cho B là một giới hạn vận hành, không phải cỡ mẫu đủ để chứng minh thắng. Không hứa cùng mức chi phí khi mở rộng.\n\nBước 4 — Viết lời đề xuất: “B đang tốt hơn theo chi phí/lead đủ điều kiện trong kỳ đã quan sát; thử mở rộng có giới hạn, theo dõi chất lượng và thanh toán trước khi tăng tiếp. Chưa kết luận ROI vì thiếu doanh thu, chi phí phục vụ và phần tăng thêm.” Từng mệnh đề đều chỉ ra điều đã biết, hành động và giới hạn."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Cuộc họp kết thúc bằng một quyết định có điều kiện thay vì một bảng xếp hạng. Người học đã đi từ câu hỏi kinh doanh đến dữ liệu, phép tính, giải thích, minh họa và kế hoạch kiểm tra tiếp — đó là công việc phân tích trong Marketing."
+        }
+      ],
+      "goals": [
+        "Đi qua mục tiêu, kiểm tra dữ liệu, tính KPI và đưa đề xuất có điều kiện.",
+        "Viết một kết luận giữ đúng giới hạn dữ liệu khi chưa có doanh thu."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "A có 100 lead, B có 60. Chốt A thắng cho anh kịp họp?",
+        "answer": "A nhiều lead hơn, nhưng B có 24 lead đủ điều kiện so với 20 ở A, cùng chi 5 triệu anh ạ. Em đề xuất thử thêm B có trần chi và chờ kết quả thanh toán. Chưa có doanh thu thì mình chưa gọi kênh nào sinh lời hơn.",
+        "description": "Sếp Dưa và Dừa cùng đọc dữ liệu Marketing của Mầm"
+      },
+      "table": {
+        "caption": "Dữ liệu giả lập · Case tổng hợp - Đề xuất ngân sách cho Mầm",
+        "columns": [
+          "Kênh",
+          "Chi ads",
+          "Impressions",
+          "Link clicks",
+          "Lead",
+          "Lead đủ điều kiện"
+        ],
+        "rows": [
+          [
+            "A",
+            "5.000.000đ",
+            100000,
+            2000,
+            100,
+            20
+          ],
+          [
+            "B",
+            "5.000.000đ",
+            50000,
+            1500,
+            60,
+            24
+          ]
+        ]
+      },
+      "visual": {
+        "title": "Kết quả gần mục tiêu hơn: lead đủ điều kiện",
+        "unit": "lead đủ điều kiện",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "values": [
+          20,
+          24
+        ],
+        "note": "A tạo nhiều form hơn, B có nhiều lead đủ điều kiện hơn ở cùng mức chi. Cần theo dõi tiếp khách đã thanh toán.",
+        "kind": "bars"
+      },
+      "pitfall": "Không gọi B thắng tuyệt đối và không tính ROAS hoặc ROI khi chưa có doanh thu. Chênh lệch quan sát giữa hai kênh không phải một thử nghiệm ngẫu nhiên về tác động của kênh."
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Bảng KPI Marketing",
+      "requirement": "Chọn mục tiêu, tính CTR, CPC, CPM, CPA và ROAS từ dữ liệu giả lập.",
+      "deliverable": "Bảng Excel/Sheets có công thức, mẫu số, đơn vị và định nghĩa chỉ số."
+    },
+    {
+      "title": "Kế hoạch đo & UTM",
+      "requirement": "Thiết kế bảng sự kiện cần đo và quy ước UTM cho một chiến dịch.",
+      "deliverable": "Bảng kế hoạch đo, đường dẫn thử và checklist kiểm tra ghi nhận."
+    },
+    {
+      "title": "Báo cáo nội dung & funnel",
+      "requirement": "So sánh nội dung theo mục tiêu và tìm một bước cần cải thiện trong funnel.",
+      "deliverable": "Bảng so sánh nhất quán, funnel và một giả thuyết cần kiểm tra."
+    },
+    {
+      "title": "Marketing Case Study",
+      "requirement": "Đọc lời giải chương 13, rồi thử viết đề xuất khác có căn cứ từ cùng bảng dữ liệu.",
+      "deliverable": "Bảng tính KPI, báo cáo một trang và kế hoạch hành động có tiêu chí đánh giá."
+    }
+  ]
+}

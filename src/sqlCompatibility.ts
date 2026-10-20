@@ -62,7 +62,7 @@ export function normalizePracticeSql(sql: string): string {
 function isoDate(value: SqlValue): Date | null {
   if (value === null) return null
   const text = String(value)
-  if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(text)) throw new Error('Ngày trong lab dùng YYYY-MM-DD, năm 1000–9999.')
+  if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(text)) throw new Error('Ngày trong lab dùng YYYY-MM-DD, năm 1000-9999.')
   const date = new Date(text + 'T00:00:00.000Z')
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== text) throw new Error('Ngày không hợp lệ.')
   return date
@@ -108,7 +108,7 @@ export function registerPracticeFunctions(db: Database) {
       const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()
       d.setUTCDate(Math.min(day, last))
     }
-    if (d.getUTCFullYear() < 1000 || d.getUTCFullYear() > 9999) throw new Error('Ngày kết quả vượt phạm vi năm 1000–9999.')
+    if (d.getUTCFullYear() < 1000 || d.getUTCFullYear() > 9999) throw new Error('Ngày kết quả vượt phạm vi năm 1000-9999.')
     return d.toISOString().slice(0, 10)
   })
   db.create_function('DATEDIFF', (part: SqlValue, start: SqlValue, end: SqlValue) => {

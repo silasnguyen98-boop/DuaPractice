@@ -1,3 +1,14 @@
+import elearningCatalog from './elearningCatalog.json'
+import {productAnalyticsCourse,productAnalyticsTitle,productAnalyticsLessons} from './productAnalyticsCatalog'
+import {operationsAnalyticsCourse,operationsAnalyticsTitle,operationsAnalyticsLessons} from './operationsAnalyticsCatalog'
+import {ecommerceAnalyticsCourse,ecommerceAnalyticsTitle,ecommerceAnalyticsLessons} from './ecommerceAnalyticsCatalog'
+import {bankingAnalyticsCourse,bankingAnalyticsTitle,bankingAnalyticsLessons} from './bankingAnalyticsCatalog'
+import {financialAnalyticsCourse,financialAnalyticsTitle,financialAnalyticsLessons} from './financialAnalyticsCatalog'
+import {dataDrivenMarketingCourse,dataDrivenMarketingTitle,dataDrivenMarketingLessons} from './dataDrivenMarketingCatalog'
+import {domainKnowledgeCourse,domainKnowledgeTitle,domainKnowledgeLessons} from './domainKnowledgeCatalog'
+import { growthLessons } from './growthLessons'
+import { dataDrivenLessons } from './dataDrivenLessons'
+import hackerRankLessons from './hackerRankTutorialData.json'
 import {appliedMathCourseLessons} from './appliedMathLessons'
 import {appliedMathTitle} from './appliedMathCurriculum'
 import { sqlAnalystAdvancedTopics, sqlAnalystAdvancedTitle } from './sqlAnalystAdvancedTopics'
@@ -22,12 +33,23 @@ import { mindsetLessons } from './mindsetLessons'
 import { visualizationTopics } from './dataVisualizationLessons'
 type LearningCourse = { id: string; title: string; kind: string; lessons: { id: string; title: string }[]; path?: string }
 export const learningCourses: LearningCourse[] = [
+  {id:productAnalyticsCourse,title:productAnalyticsTitle,kind:'Lý thuyết',lessons:productAnalyticsLessons},
+  {id:operationsAnalyticsCourse,title:operationsAnalyticsTitle,kind:'Lý thuyết',lessons:operationsAnalyticsLessons},
+  {id:ecommerceAnalyticsCourse,title:ecommerceAnalyticsTitle,kind:'Lý thuyết',lessons:ecommerceAnalyticsLessons},
+  {id:bankingAnalyticsCourse,title:bankingAnalyticsTitle,kind:'Lý thuyết',lessons:bankingAnalyticsLessons},
+  {id:financialAnalyticsCourse,title:financialAnalyticsTitle,kind:'Lý thuyết',lessons:financialAnalyticsLessons},
+  {id:dataDrivenMarketingCourse,title:dataDrivenMarketingTitle,kind:'Lý thuyết',lessons:dataDrivenMarketingLessons},
+  {id:domainKnowledgeCourse,title:domainKnowledgeTitle,kind:'Lý thuyết',lessons:domainKnowledgeLessons},
+  { id: 'theory/growth-analytics', title: courseTitles['growth-analytics'], kind: 'Lý thuyết', lessons: growthLessons },
+  { id: 'theory/data-driven', title: courseTitles['data-driven'], kind: 'Lý thuyết', lessons: dataDrivenLessons },
   {id:'theory/applied-math',title:appliedMathTitle,kind:'Lý thuyết',lessons:appliedMathCourseLessons},
   { id: 'theory/sql-advanced', title: sqlAnalystAdvancedTitle, kind: 'Lý thuyết', lessons: sqlAnalystAdvancedTopics },
   { id: 'theory/python-data-analyst-advanced', title: pythonAnalystAdvancedTitle, kind: 'Lý thuyết', lessons: pythonAnalystAdvancedTopics },
   { id: 'theory/python-data-analyst-intermediate', title: pythonAnalystIntermediateTitle, kind: 'Lý thuyết', lessons: pythonAnalystIntermediateTopics },
   { id: 'theory/python-intermediate', title: pythonIntermediateTitle, kind: 'Lý thuyết', lessons: pythonIntermediateTopics },
   { id: 'theory/python-data-analyst', title: pythonAnalystTitle, kind: 'Lý thuyết', lessons: pythonAnalystTopics },
+  {id:'certification/hackerrank-sql',title:'HackerRank SQL (Cơ bản)',kind:'Hướng dẫn chứng chỉ',lessons:hackerRankLessons.filter(lesson=>lesson.round==='basic'),path:'/certification/sql/guide/hackerrank-sql'},
+  {id:'certification/hackerrank-sql-advanced',title:'HackerRank SQL (Nâng cao)',kind:'Hướng dẫn chứng chỉ',lessons:hackerRankLessons.filter(lesson=>lesson.round==='intermediate'),path:'/certification/sql/guide/hackerrank-sql-advanced'},
   { id: 'certification/power-bi', title: 'PL-300 · Power BI', kind: 'Hướng dẫn chứng chỉ', lessons: pl300Catalog, path: '/certification/power-bi/guide/power-bi' },
   { id: 'practice/python', title: 'Python cơ bản', kind: 'Thực hành', lessons },
   { id: 'practice/python-data-analyst', title: 'Python cho Data Analyst', kind: 'Thực hành', lessons: pythonDataAnalystLessons },
@@ -42,4 +64,5 @@ export const learningCourses: LearningCourse[] = [
   { id: 'theory/machine-learning', title: courseTitles['machine-learning'], kind: 'Lý thuyết', lessons: mlLessons },
   { id: 'theory/data-mindset', title: courseTitles['data-mindset'], kind: 'Lý thuyết', lessons: mindsetLessons },
   { id: 'theory/ai', title: courseTitles['ai'], kind: 'Lý thuyết', lessons: aiTheoryLessons },
+  ...elearningCatalog.map(course => ({id:course.id,title:course.title,kind:'E-learning',path:course.path,lessons:course.lessons})),
 ]

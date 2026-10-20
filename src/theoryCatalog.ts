@@ -1,25 +1,41 @@
+import {productAnalyticsTitle} from './productAnalyticsCatalog'
+import {operationsAnalyticsTitle} from './operationsAnalyticsCatalog'
+import {ecommerceAnalyticsTitle} from './ecommerceAnalyticsCatalog'
+import {bankingAnalyticsTitle} from './bankingAnalyticsCatalog'
+import {financialAnalyticsTitle} from './financialAnalyticsCatalog'
+import {dataDrivenMarketingTitle} from './dataDrivenMarketingCatalog'
+import {domainKnowledgeTitle} from './domainKnowledgeCatalog'
 import { courseTitles } from './courseTitles'
 import { learningCourses } from './learningCourses'
 import { lessons } from './lessons'
 import type { LearningRoute } from './routeModel'
 export type CatalogSubject = LearningRoute['language']
-export type CatalogGroup = 'mindset' | 'tools' | 'practice' | 'cases' | 'advanced'
+export type CatalogGroup = 'data-literacy' | 'domain' | 'mindset' | 'tools' | 'practice' | 'cases' | 'advanced' | 'certification'
 export type CatalogCard = {graphic?: import('./CourseCoverGraphic').GraphicKind | null; id: string; title: string; description: string; subject: CatalogSubject; tag: string; group: CatalogGroup; level: string; cover: string; course: string; lessons: { id: string; title: string }[]; path: string; membersOnly: boolean }
 const course = (id: string) => learningCourses.find(item => item.id === id)!
 function create(id: string, title: string, description: string, subject: CatalogSubject, tag: string, group: CatalogGroup, level: string, cover: string, source: string, subset?: (lesson: { id: string; title: string }) => boolean): CatalogCard {
   const item = course(source)
-  return { id, title: (source === 'theory/applied-math' || source === 'theory/sql-advanced' || source === 'theory/python-data-analyst' || source === 'theory/python-intermediate' || source === 'theory/python-data-analyst-intermediate' || source === 'theory/python-data-analyst-advanced') ? item.title : group === 'cases' || group === 'practice' ? title : courseTitles[subject], description, subject, tag, group, level, cover, course: source, lessons: subset ? item.lessons.filter(subset) : item.lessons, path: item.path ?? `/${source}`, membersOnly: source.startsWith('practice/') || source.startsWith('certification/') }
+  return { id, title: (source === 'theory/product-analytics' || source === 'theory/operations-analytics' || source === 'theory/ecommerce-analytics' || source === 'theory/banking-analytics' || source === 'theory/financial-analytics' || source === 'theory/data-driven-marketing' || source === 'theory/domain-knowledge' || source === 'theory/applied-math' || source === 'theory/sql-advanced' || source === 'theory/python-data-analyst' || source === 'theory/python-intermediate' || source === 'theory/python-data-analyst-intermediate' || source === 'theory/python-data-analyst-advanced') ? item.title : group === 'cases' || group === 'practice' ? title : courseTitles[subject], description, subject, tag, group, level, cover, course: source, lessons: subset ? item.lessons.filter(subset) : item.lessons, path: item.path ?? `/${source}`, membersOnly: source.startsWith('practice/') || source.startsWith('certification/') }
 }
 export const theoryCatalog: CatalogCard[] = [
+  create('data-driven-marketing',dataDrivenMarketingTitle,'Nền tảng Marketing dựa trên dữ liệu: đọc hiểu chỉ số, đánh giá chiến dịch và ra quyết định có căn cứ.','da101','Marketing','data-literacy','Cơ bản','mindset','theory/data-driven-marketing'),
+  create('domain-knowledge',domainKnowledgeTitle,'Hiểu nghiệp vụ các ngành để đặt câu hỏi, chọn KPI và đưa ra đề xuất kinh doanh. Bắt đầu với Marketing Data Analytics.','da101','Marketing','domain','Trung cấp','foundation','theory/domain-knowledge'),
+  create('financial-analytics',financialAnalyticsTitle,'Phân tích doanh thu, chi phí, lợi nhuận, ngân sách và dòng tiền; xây báo cáo tài chính có thể đối soát.','da101','Finance','domain','Trung cấp','dashboard','theory/financial-analytics'),
+  create('banking-analytics',bankingAnalyticsTitle,'Phân tích khách hàng, tiền gửi, tín dụng, giao dịch, rủi ro và hiệu quả chi nhánh ngân hàng.','da101','Banking','domain','Trung cấp','dashboard','theory/banking-analytics'),
+  create('ecommerce-analytics',ecommerceAnalyticsTitle,'Phân tích đơn hàng, doanh thu, sản phẩm, khách hàng, chuyển đổi, giao nhận và hiệu quả thương mại điện tử.','da101','E-commerce','domain','Trung cấp','dashboard','theory/ecommerce-analytics'),
+  create('operations-analytics',operationsAnalyticsTitle,'Phân tích quy trình, năng suất, SLA, khối lượng công việc, chất lượng và hiệu quả sử dụng nguồn lực doanh nghiệp.','da101','Operations','domain','Trung cấp','dashboard','theory/operations-analytics'),
+  create('product-analytics',productAnalyticsTitle,'Phân tích hành vi, onboarding, activation, engagement, feature adoption, retention và thử nghiệm cải tiến sản phẩm số.','da101','Digital Product','domain','Trung cấp','dashboard','theory/product-analytics'),
+  create('growth-analytics', 'Growth Analytics - Phân tích dữ liệu tăng trưởng', 'Hiểu hành vi khách hàng, tìm điểm nghẽn và cải thiện tăng trưởng.', 'growth-analytics', 'Growth Analytics', 'mindset', 'Cơ bản', 'statistics', 'theory/growth-analytics'),
+  create('data-driven', 'Data-Driven cho người mới bắt đầu', 'Đọc số liệu, tìm nguyên nhân và ra quyết định có căn cứ.', 'data-driven', 'Data-Driven', 'mindset', 'Cơ bản', 'mindset', 'theory/data-driven'),
   create('applied-math','Toán ứng dụng cho Phân tích dữ liệu','Tính tỷ lệ, đọc tăng trưởng và so sánh dữ liệu trong công việc.','statistics','Toán ứng dụng','mindset','Cơ bản','statistics','theory/applied-math'),
-  create('da101', 'DA101 – Nhập môn Data', 'Hiểu nghề phân tích dữ liệu và cách đi từ câu hỏi đến kết luận.', 'da101', 'DA101', 'mindset', 'Cơ bản', 'foundation', 'theory/da101'),
+  create('da101', 'DA101 - Nhập môn Data', 'Hiểu nghề phân tích dữ liệu và cách đi từ câu hỏi đến kết luận.', 'da101', 'DA101', 'mindset', 'Cơ bản', 'foundation', 'theory/da101'),
   create('mindset', 'Data Mindset', 'Đặt câu hỏi sắc hơn, kiểm tra bằng chứng và tránh kết luận vội.', 'data-mindset', 'Tư duy dữ liệu', 'mindset', 'Cơ bản', 'mindset', 'theory/data-mindset'),
   create('statistics', 'Xác suất & thống kê', 'Hiểu biến động, kiểm chứng giả thuyết và đọc dữ liệu có căn cứ.', 'statistics', 'Statistics', 'mindset', 'Cơ bản', 'statistics', 'theory/statistics'),
   create('sheets', 'Google Sheets cho Data', 'Làm sạch dữ liệu, dùng công thức và tổng hợp báo cáo trên Sheets.', 'google-sheets', 'Google Sheets', 'tools', 'Cơ bản', 'sheets', 'theory/google-sheets'),
   create('sql', 'SQL cho Data Analyst (Cơ bản)', 'Truy vấn, kết hợp bảng và tính chỉ số để trả lời câu hỏi dữ liệu.', 'sql', 'SQL', 'tools', 'Cơ bản', 'sql', 'theory/sql'),
   create('sql-advanced-theory', 'SQL cho Data Analyst (Nâng cao)', 'Viết truy vấn phức tạp, tối ưu SQL và xử lý bài toán phân tích.', 'sql', 'SQL Server', 'tools', 'Nâng cao', 'sql', 'theory/sql-advanced'),
   create('python', 'Lập trình python (cơ bản)', 'Nắm nền tảng Python và tự viết những chương trình đầu tiên.', 'python', 'Python', 'tools', 'Cơ bản', 'python', 'theory/python'),
-  create('python-analyst-advanced', 'Python cho Data Analyst (Nâng cao)', 'Xử lý dữ liệu lớn, xây luồng phân tích và tự động hóa báo cáo.', 'python', 'Python', 'advanced', 'Nâng cao', 'python', 'theory/python-data-analyst-advanced'),
+  create('python-analyst-advanced', 'Python cho Data Analyst (Nâng cao)', 'Xử lý dữ liệu lớn, xây luồng phân tích và tự động hóa báo cáo.', 'python', 'Python', 'tools', 'Nâng cao', 'python', 'theory/python-data-analyst-advanced'),
   create('python-analyst-intermediate', 'Python cho Data Analyst (Trung cấp)', 'Xử lý dữ liệu phức tạp và phân tích chuỗi thời gian với pandas.', 'python', 'Python', 'tools', 'Trung cấp', 'python', 'theory/python-data-analyst-intermediate'),
   create('python-intermediate', 'Lập trình Python (Trung cấp)', 'Tổ chức code, xử lý lỗi và xây chương trình Python dễ bảo trì.', 'python', 'Python', 'tools', 'Trung cấp', 'python', 'theory/python-intermediate'),
   create('python-analyst-basic', 'Python cho Dân Data Analyst (Cơ bản)', 'Dùng NumPy và pandas để làm sạch, khám phá và phân tích dữ liệu.', 'python', 'Python', 'tools', 'Cơ bản', 'python', 'theory/python-data-analyst'),

@@ -1,6 +1,14 @@
 const offset = 7 * 3600000
 export function rankingPeriod(period = 'all', now = Date.now()) {
   if (period === 'all') return { start: 0, end: 8640000000000000 }
+  if (period === 'previous-week') {
+    const current = rankingPeriod('week', now)
+    return { start: current.start - 7 * 86400000, end: current.start }
+  }
+  if (period === 'previous-month') {
+    const current = rankingPeriod('month', now)
+    return rankingPeriod('month', current.start - 1)
+  }
   if (!['week', 'month', 'year'].includes(period)) throw new Error('INVALID_PERIOD')
   const date = new Date(now + offset)
   const year = date.getUTCFullYear(), month = date.getUTCMonth(), day = date.getUTCDate()

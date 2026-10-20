@@ -1,0 +1,42 @@
+/* One course frame across theory, practice and certificate guides. */
+.unified-classroom[data-course] .app-shell:has(> .sidebar) { grid-template-columns: 280px minmax(0,1fr); background: #f7f9f6; }
+.unified-classroom[data-course] .sidebar { display: flex; flex-direction: column; width: 280px; box-sizing: border-box; padding: 16px; background: #f8faf7; overflow: hidden; }
+.unified-classroom[data-course] .sidebar > :is(.brand,.sidebar-heading,.course-progress,.sidebar-bottom,.classroom-course-cover,.classroom-outline-label) { display: none; }
+.unified-classroom[data-course] .sidebar .tutorial-outline { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+.unified-classroom[data-course] .sidebar .knowledge-topic-nav,.unified-classroom[data-course] .sidebar .lesson-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; max-height: none; }
+.unified-classroom[data-course] .knowledge-topic-nav { display: grid; align-content: start; }
+.unified-classroom[data-course] .knowledge-group-items:not([hidden]) { display: grid; }
+.unified-classroom[data-course] .knowledge-group-items[hidden] { display: none; }
+.unified-classroom[data-course] .knowledge-topic { text-align: left; width: 100%; box-sizing: border-box; }
+.unified-course-summary { display: block; flex-shrink: 0; min-width: 0; }
+.unified-course-cover { position: relative; overflow: hidden; padding: 16px; border-radius: 8px; background: #173f32; color: #fff; }
+.unified-course-cover > span { position: relative; font-size: 10px; color: #c1ddcd; }
+.unified-course-cover > h2 { position: relative; font-size: 17px; line-height: 1.5; color: #fff; margin: 10px 0 0; max-width: 208px; }
+.unified-course-cover .course-cover-graphic { position: absolute; width: 74px; height: 74px; right: -14px; bottom: -12px; opacity: .2; }
+.unified-classroom[data-course] .unified-course-summary .course-study-bar { display: flex; flex-wrap: wrap; gap: 10px; border: 1px solid #dfe7df; border-radius: 7px; padding: 14px 12px; margin-top: 12px; background: #fff; }
+.unified-course-summary .course-study-progress { flex-basis: calc(100% - 36px); }
+.unified-course-summary .course-study-progress > div { display: block; font-size: 11px; }
+.unified-course-summary .course-study-progress strong,.unified-course-summary .course-study-progress span { display: block; }
+.unified-course-summary .course-study-percent { display: block; font-size: 12px; }
+.unified-course-summary .course-study-bar nav { margin: 0; width: 100%; }
+.unified-course-summary .course-study-bar nav a { padding: 0; border: 0; background: transparent; text-decoration: underline; font-size: 11px; }
+.unified-curriculum-label { margin: 18px 2px 10px; color: #738176; font-size: 11px; }
+.unified-classroom[data-course] :is(.main-area > .course-study-bar,.main-area > .course-introduction-shortcut) { display: none; }
+.unified-classroom[data-course] :is(.classroom-rail,.classroom-lesson-map,.thinking-toc,.sheets-toc,.ai-doc-toc,.ai-mobile-toc,.article-navigation,.math-program) { display: none; }
+.unified-classroom[data-course] .ai-docs-layout { display: block; width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding: 24px 32px 48px; box-sizing: border-box; }
+.unified-classroom[data-course] .ai-doc-article { width: 100%; min-width: 0; box-sizing: border-box; padding: 28px 32px; border: 1px solid #e0e7e0; border-radius: 8px; background: #fff; }
+.unified-classroom[data-course] .ai-doc-header { padding-bottom: 20px; border-bottom: 1px solid #e1e7df; margin-bottom: 24px; }
+.unified-classroom[data-course] .ai-doc-header h1 { font-size: 28px; line-height: 1.4; }
+.unified-classroom[data-course] .ai-doc-breadcrumb { display: none; }
+.unified-classroom[data-course] .knowledge-main { display: block; min-width: 0; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px 48px; }
+.unified-classroom[data-course] .knowledge-article { box-sizing: border-box; width: 100%; min-width: 0; padding: 28px 32px; border: 1px solid #e0e7e0; border-radius: 8px; background: #fff; }
+.unified-classroom[data-course] .applied-math-main { box-sizing: border-box; width: calc(100% - 64px); max-width: 1036px; margin: 24px auto 48px; padding: 28px 32px; border: 1px solid #e0e7e0; border-radius: 8px; background: #fff; }
+@media(max-width:850px) {
+ .unified-classroom[data-course] .app-shell:has(> .sidebar) { grid-template-columns: minmax(0,1fr); }
+ .unified-classroom[data-course] .sidebar { display: none; }
+ .unified-classroom[data-course] .main-area > .course-study-bar { display: flex; }
+ .unified-classroom[data-course] :is(.ai-docs-layout,.knowledge-main) { padding: 18px 14px 36px; }
+ .unified-classroom[data-course] :is(.ai-doc-article,.knowledge-article) { padding: 22px 18px; }
+ .unified-classroom[data-course] .ai-doc-header h1 { font-size: 25px; }
+ .unified-classroom[data-course] .applied-math-main { width: calc(100% - 28px); padding: 22px 18px; margin: 18px auto 36px; }
+}

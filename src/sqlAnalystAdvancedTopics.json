@@ -420,7 +420,7 @@
     "exercise": "Thêm Pending vào PIVOT. Sau đó viết lại UNPIVOT bằng CROSS APPLY VALUES và so sánh số dòng có Revenue NULL.",
     "businessCase": {
       "title": "Đổi hình dạng bảng cho báo cáo và biểu đồ",
-      "context": "Báo cáo cần mỗi trạng thái đơn thành một cột doanh thu; trong khi biểu đồ theo quý lại cần đưa Q1–Q4 từ các cột về dạng dòng.",
+      "context": "Báo cáo cần mỗi trạng thái đơn thành một cột doanh thu; trong khi biểu đồ theo quý lại cần đưa Q1-Q4 từ các cột về dạng dòng.",
       "approach": "Dùng `PIVOT` cho bảng tổng theo trạng thái và `UNPIVOT` cho bảng quý. Hai truy vấn trong bài minh họa hai nhu cầu riêng, không phải một phép đảo khôi phục dữ liệu gốc.",
       "outcome": "Biết chọn dạng rộng hay dạng dài, và nhận ra ô NULL có thể biến mất khi UNPIVOT."
     }
@@ -751,7 +751,7 @@
     "businessCase": {
       "title": "Điều khiển tác vụ chạy theo từng đợt",
       "context": "Một quy trình cần xử lý lần lượt các đợt và ghi nhận lượt đã chạy; số lượt phụ thuộc điều kiện dừng, không chỉ một SELECT trả bảng.",
-      "approach": "Dùng WHILE cùng biến đếm và bước cập nhật rõ ràng. Code sinh dãy 1–5 để quan sát cơ chế; khi áp dụng, thay thao tác ghi số bằng công việc của mỗi đợt.",
+      "approach": "Dùng WHILE cùng biến đếm và bước cập nhật rõ ràng. Code sinh dãy 1-5 để quan sát cơ chế; khi áp dụng, thay thao tác ghi số bằng công việc của mỗi đợt.",
       "outcome": "Hiểu luồng lặp, điều kiện dừng và vị trí tăng biến; cân nhắc giải pháp theo tập trước khi lặp từng dòng."
     }
   },
@@ -1155,7 +1155,7 @@
   {
     "id": "sql-da-advanced-07-01",
     "language": "sql",
-    "title": "7.1. Customer Segmentation – Phân khúc khách hàng",
+    "title": "7.1. Customer Segmentation - Phân khúc khách hàng",
     "category": "SQL Business Analytics",
     "intro": "Chia khách theo chi tiêu Paid trong quý I/2026.",
     "sections": [

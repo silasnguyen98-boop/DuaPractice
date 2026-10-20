@@ -1,0 +1,34 @@
+.practice-workspace-shell { background: #f4f7f3; }
+.practice-workspace-shell .main-area { min-width: 0; background: #f4f7f3; }
+.practice-workspace-shell .learning-overview { margin: 20px 26px 0; padding: 22px 24px; border: 1px solid #dbe7dd; border-radius: 14px; background: linear-gradient(110deg,#e8f3eb,#f9fbf6); gap: 16px; }
+.practice-workspace-shell .learning-overview h2 { color: #204a36; font-size: 25px; margin: 7px 0; }
+.practice-workspace-shell .learning-overview p { color: #6a8071; font-size: 13px; line-height: 1.7; }
+.practice-workspace-shell .learning-overview .track-summary { background: #fff; border: 1px solid #cddfd0; border-radius: 20px; color: #26724e; padding: 8px 12px; font-weight: 600; }
+.practice-workspace-shell .workspace { padding: 24px 26px 32px; gap: 22px; align-items: start; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.practice-workspace-shell .lesson-panel { min-width: 0; padding: 24px; border: 1px solid #e0e8dd; border-radius: 14px; background: #fff; box-shadow: 0 3px 16px #234e3010; }
+.practice-workspace-shell .lesson-panel h1 { font-size: clamp(24px,2.1vw,34px); line-height: 1.25; letter-spacing: -.7px; margin: 16px 0; color: #253e2e; }
+.practice-workspace-shell .lesson-meta { gap: 12px; }
+.practice-workspace-shell .lesson-badges { margin-bottom: 20px; }
+.practice-workspace-shell .lesson-badges span { padding: 4px 8px; border-radius: 5px; font-size: 11px; }
+.practice-workspace-shell .challenge-block { padding: 18px; border: 1px solid #e8ece2; border-radius: 10px; background: #fafbf7; margin: 18px 0; }
+.practice-workspace-shell .challenge-block h3 { font-size: 16px; margin-top: 14px; }
+.practice-workspace-shell .challenge-block p, .practice-workspace-shell .lesson-intro { font-size: 13px; line-height: 1.85; color: #52665a; }
+.practice-workspace-shell .block-heading h2 { font-size: 13px; color: #386348; }
+.practice-workspace-shell .dataset-block { border-radius: 10px; border-color: #dce8df; overflow: hidden; margin-top: 18px; }
+.practice-workspace-shell .dataset-heading { background: #eaf4ed; padding: 12px 14px; }
+.practice-workspace-shell .dataset-block th { background: #f3f7f1; }
+.practice-workspace-shell .dataset-block :is(td,th) { padding: 12px 14px; font-size: 12px; }
+.practice-workspace-shell .hint-button { margin-top: 18px; border-radius: 7px; }
+.practice-workspace-shell .lesson-nav { margin-top: 24px; padding-top: 18px; }
+.practice-workspace-shell .lab-panel { min-width: 0; border: 1px solid #cbded1; border-radius: 14px; box-shadow: 0 5px 22px #224b3412; }
+.practice-workspace-shell .editor-toolbar { background: #e9f2ec; padding-top: 5px; }
+.practice-workspace-shell .file-tab { color: #28513d; font-weight: 600; }
+.practice-workspace-shell .editor-area .cm-editor { min-height: 300px; }
+.practice-workspace-shell .editor-controls { padding: 14px; background: #f8fbf8; }
+.practice-workspace-shell .output-header { background: #eef5ef; }
+.practice-workspace-shell .output-content { min-height: 110px; }
+.practice-workspace-shell .progress-sync-status[role=alert] { margin: 16px 26px 0; padding: 12px 16px; background: #fff7ed; border: 1px solid #f0d7b8; border-radius: 8px; }
+@media(max-width:1100px) { .practice-workspace-shell .workspace { grid-template-columns: minmax(0,1fr); } .practice-workspace-shell .lab-panel { position: static; max-height: none; } }
+@media(max-width:620px) { .practice-workspace-shell .learning-overview { margin: 14px 12px 0; padding: 16px; } .practice-workspace-shell .learning-overview h2 { font-size: 21px; } .practice-workspace-shell .workspace { padding: 16px 12px 24px; gap: 16px; } .practice-workspace-shell .lesson-panel { padding: 18px; } .practice-workspace-shell .challenge-block { padding: 14px; } .practice-workspace-shell .dataset-heading { flex-wrap: wrap; gap: 5px; } }
+.practice-workspace-shell .learning-overview { width: calc(100% - 52px); }
+@media(max-width:620px) { .practice-workspace-shell .learning-overview { width: calc(100% - 24px); } }

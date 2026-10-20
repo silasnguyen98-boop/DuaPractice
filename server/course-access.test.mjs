@@ -1,3 +1,4 @@
+import {isAdminOnlyCourse} from './admin-only-courses.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
@@ -35,8 +36,14 @@ test('open enrollment, pending approval, rejection and course-specific execution
   assert.equal(publicInfo.courses.find(c=>c.id==='theory/sql').title,'SQL đã cập nhật')
   store.updateTheoryCourse('sql',metadata,admin.user.id)
   const catalog=await(await fetch(base+'/api/learning/courses')).json()
-  assert.equal(catalog.courses.length,21)
-  for(const c of catalog.courses) assert.equal(c.mode,((c.id.startsWith('practice/')&&!['practice/sql','practice/python'].includes(c.id))||c.id.startsWith('certification/'))?'approval':'open')
+  const expectedCatalog=JSON.parse(readFileSync(new URL('./course-catalog.json',import.meta.url)))
+  assert.equal(catalog.courses.length,expectedCatalog.filter(c=>!isAdminOnlyCourse(c.id)).length)
+  for(const c of catalog.courses) assert.equal(c.mode,expectedCatalog.find(item=>item.id===c.id).mode)
+  for(const course of ['theory/data-driven','theory/growth-analytics']) {
+    assert.equal(catalog.courses.find(c=>c.id===course).mode,'approval')
+    assert.equal((await(await enroll(course)).json()).enrollment.status,'pending')
+    assert.equal((await access(course)).status,403)
+  }
   const price=(pricing,priceVnd,person=admin)=>call('/api/admin/course-policy',{course:'theory/sql',pricing,priceVnd},person,'PATCH')
   assert.equal((await price('paid',500000,guest)).status,403)
   for(const value of [0,-1,1.5,'500000',1000000001]) assert.equal((await price('paid',value)).status,400)

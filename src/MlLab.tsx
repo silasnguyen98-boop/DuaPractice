@@ -49,7 +49,6 @@ export default function MlLab({onLanguage,onSection}: {onLanguage:(language:Lear
         </section>)}
         <section className="ai-doc-section" id="ml-visual"><h2>Khám phá trực quan</h2><MlVisual key={activeId} lesson={index}/></section>
         <section className="ai-doc-section" id="ml-worked"><h2>{lesson.worked.title}</h2><ol className="stat-worked-steps">{lesson.worked.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
-        <section className="ai-doc-section sheets-sources"><h2>Tài liệu đọc thêm</h2><ul>{lesson.sources.map(source=><li key={source.url}><a href={source.url} target={source.url.startsWith('/')?undefined:'_blank'} rel="noreferrer">{source.title}</a></li>)}</ul></section>
         <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(mlLessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{mlLessons[index-1]?.title??'Bắt đầu Machine Learning'}</span></button><button disabled={index===mlLessons.length-1} onClick={()=>select(mlLessons[index+1].id)}><span><small>Bài tiếp</small>{mlLessons[index+1]?.title??'Hoàn thành Machine Learning'}</span><ArrowRight size={16}/></button></nav>
       <TheoryProgress course="theory/machine-learning" lesson={activeId} /></article></div>
     </main>

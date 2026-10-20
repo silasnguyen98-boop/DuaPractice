@@ -1,0 +1,13 @@
+# E-commerce Data Analytics
+
+Khóa `theory/ecommerce-analytics` thuộc Domain Knowledge cho Data Analyst, đủ 14 chương theo đề cương: giới thiệu, dữ liệu, KPI, chuẩn bị dữ liệu, doanh thu, sản phẩm/Pareto, RFM, retention/cohort, funnel, giỏ hàng, giao/hoàn trả, profitability, Power BI và case tổng hợp. Có 7 bài thực hành/đồ án mở rộng.
+
+Dùng shop áo thun Mầm với số liệu biên soạn và cách trình bày Growth Analytics: mục tiêu, giải thích nghiệp vụ, Sếp Dưa–Dừa, bảng CSV tải từ nội dung API, biểu đồ/sơ đồ, lời giải và kết luận. Quyền chỉ admin như các khóa Domain Knowledge hiện có. API `/api/admin/ecommerce-analytics` kiểm tra phiên và role. Nội dung đầy đủ tại `server/ecommerce-analytics.json`, bundle chỉ có metadata ở `src/ecommerceAnalyticsCatalog.ts`; 14 ID `ecommerce-01`…`ecommerce-14` và tiến độ độc lập.
+
+Phạm vi chung minh họa: 1.000 đơn thanh toán, GMV hàng hóa trước giảm/hoàn 330 triệu, giảm 30, hoàn tiền hàng sau giảm 20, doanh thu thuần 280. Không gồm thuế/phí vận chuyển; GMV không được coi là quy ước chung mọi nền tảng. AOV sau giảm trước hoàn 300 nghìn khác doanh thu thuần/đơn 280 nghìn. 900 phiên mua trên 20.000 phiên, conversion 4,5%; 80 đơn có hoàn nên refund theo đơn 8%, theo tiền 6,67%. Tách cohort theo ngày mua với hoạt động theo ngày hoàn thực tế. Ví dụ raw-data, giỏ và funnel người là các mẫu độc lập có cửa sổ riêng.
+
+Danh mục có doanh thu 170/80/30 triệu và đóng góp 45/8/7, tổng 280/60. SKU 100/80/70/20/10 sắp giảm dần, cộng khớp danh mục; không ép Pareto 80/20. Giá vốn 168, phí 28, vận chuyển 18, xử lý trả 6, đóng góp 60; trừ chung/marketing 45 còn 15, chưa là lợi nhuận sau thuế. Phễu người 1.000 → 300 → 150 → 60 khác conversion phiên. Market basket: 100 giỏ, A 50, B 40, cả hai 30, support 30%, confidence A→B 60%, B→A 75%, lift 1,5; không suy ra tác động nhân quả.
+
+Nguồn biên tập: [Shopify — Sales reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) đối chiếu phân biệt gross/net, giảm giá, hoàn và ngày báo cáo; [Google Analytics — Ecommerce metrics](https://support.google.com/analytics/answer/13428834?hl=en) và [Purchase journey](https://support.google.com/analytics/answer/13128171?co=GENIE.Platform%3DDesktop&hl=en-GB) đối chiếu cấp sự kiện/sản phẩm/người. Các KPI trong bài nêu quy ước riêng, không mặc định tương đương mọi nền tảng. Không hiển thị mục tài liệu tham khảo trong trang khóa.
+
+Kiểm tra: `server/ecommerce-analytics-content.test.mjs` kiểm tra số liệu/công thức; `server/domain-knowledge.test.mjs` kiểm tra quyền và tiến độ; `tests/marketing-classroom.spec.ts -g ecommerce-analytics` kiểm tra 14 bài trên desktop/mobile.

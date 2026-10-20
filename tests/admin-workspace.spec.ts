@@ -35,7 +35,7 @@ for(const width of [1440,390])test(`admin manages both libraries and records act
  await setup(page);await page.setViewportSize({width,height:1000})
  await page.goto('/admin')
  const nav=page.getByRole('navigation',{name:'Chức năng quản trị'})
- await expect(nav.getByRole('link')).toHaveCount(5)
+ await expect(nav.getByRole('link')).toHaveCount(8)
  await expect(nav.getByText('Nội dung học',{exact:true})).toHaveCount(0)
  await expect(page.locator('.admin-stats')).toContainText('Chờ duyệt')
  await page.screenshot({path:`/tmp/admin-v2-overview-${width}.png`,fullPage:true})

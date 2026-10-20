@@ -3,6 +3,9 @@ import { sqlLessons, sqlTracks } from '../src/sqlLessons'
 import { practiceCatalog } from '../src/practiceCatalog'
 import { getSqlFixtures } from '../src/sqlDatasets'
 async function setup(page: Page, progress: object[] = []) {
+  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[{id:'practice/sql',title:'SQL Cơ bản',kind:'Thực hành',path:'/practice/sql',mode:'open',pricing:'free'}]}}))
+  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[{course:'practice/sql',status:'approved',enrolledAt:1}]}}))
+  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],unreadCount:0,total:0}}))
   await page.route('**/api/auth/session', route => route.fulfill({json:{configured:true,user:{id:'sql-basic-student',name:'Học viên',email:'student@example.test',role:'student'}}}))
   await page.route('**/api/auth/access', route => route.fulfill({json:{allowed:true}}))
   await page.route('**/api/learning/progress', route => route.fulfill({json:{progress}}))

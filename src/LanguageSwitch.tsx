@@ -2,6 +2,8 @@ import { Code2, Database, ChartNoAxesCombined, Sparkles, Sheet, BookOpen, BrainC
 import RouteLink from './RouteLink'
 import { routePath, type LearningRoute } from './routeModel'
 const subjects = [
+  { id: 'growth-analytics', label: 'Growth Analytics', icon: ChartNoAxesCombined },
+  { id: 'data-driven', label: 'Data-Driven', icon: Compass },
   { id: 'da101', label: 'DA101', icon: BookOpen },
   { id: 'data-mindset', label: 'Data Mindset', icon: Compass },
   { id: 'sql', label: 'SQL', icon: Database },

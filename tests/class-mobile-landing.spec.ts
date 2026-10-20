@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test'
+import classCatalog from '../server/class-catalog.json' with {type:'json'}
+for(const width of [320,390,430])test(`class ad landing is readable and usable at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'})
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:null}}))
+ await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:classCatalog.map(course=>({...course,offerActive:true,priceVnd:course.earlyPriceVnd,participantCount:0,participantAvatars:[]}))}}))
+ await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],unreadCount:0,total:0}}))
+ await page.goto('/courses?utm_source=facebook')
+ await expect(page.getByRole('heading',{name:'Bình Dân học Data',exact:true})).toBeInViewport()
+ await expect(page.getByRole('link',{name:'Chọn lớp và ghi danh',exact:true})).toBeInViewport()
+ const menu=page.getByRole('button',{name:'Menu',exact:true});await expect(menu).toHaveAttribute('aria-expanded','false')
+ expect(await page.locator('.class-landing-navigation').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(90)
+ const bar=page.getByRole('complementary',{name:'Học phí và ghi danh lớp đang chọn'})
+ await expect(bar).toBeInViewport();await expect(bar).toContainText('3.900.000 VNĐ')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:`/tmp/class-mobile-ad-${width}.png`,fullPage:false})
+ await page.getByRole('tab',{name:/Tháng 12\/2026/}).click();await expect(bar).toContainText('2.900.000 VNĐ')
+ expect(new URL(page.url()).searchParams.get('utm_source')).toBe('facebook')
+ await bar.getByRole('button',{name:'Xem & ghi danh'}).click()
+ const enroll=page.locator('.cohort-footer .course-enrollment-button');await expect(enroll).toBeFocused();await expect(enroll).toBeInViewport()
+ await page.getByRole('button',{name:/^Xem lộ trình/}).click();const dialog=page.getByRole('dialog',{name:'Lớp DA10 · Tháng 12/2026',exact:true});await expect(dialog).toBeVisible();await page.keyboard.press('Escape')
+ await menu.click();await expect(menu).toHaveAttribute('aria-expanded','true')
+ await expect(page.getByRole('navigation',{name:'Chọn chế độ học'}).getByRole('link',{name:'Tự học',exact:true})).toBeInViewport()
+ await menu.click();await expect(menu).toHaveAttribute('aria-expanded','false')
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
+ const dock=await bar.boundingBox()
+ for(const link of await page.locator('.site-footer a').all()){
+  const footerLink=await link.boundingBox()
+  expect(footerLink && dock && footerLink.y+footerLink.height<=dock.y).toBe(true)
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})

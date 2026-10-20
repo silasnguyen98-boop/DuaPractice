@@ -310,7 +310,7 @@ export const mlLessons: MlLesson[] = [
     "id": "ml-04",
     "category": "Chuẩn bị dữ liệu cho ML",
     "title": "Feature và Target: Chuyển bài toán kinh doanh thành bài toán ML",
-    "intro": "Một bảng ML đúng phải mô tả rõ mỗi dòng, thông tin có trước thời điểm dự đoán và kết quả tương lai cần học. Bài này xây trực tiếp bảng churn ở cấp khách–ngày chốt.",
+    "intro": "Một bảng ML đúng phải mô tả rõ mỗi dòng, thông tin có trước thời điểm dự đoán và kết quả tương lai cần học. Bài này xây trực tiếp bảng churn ở cấp khách-ngày chốt.",
     "goals": [
       "Viết feature, target và cửa sổ thời gian thành quy tắc cụ thể.",
       "Phân biệt thời điểm sự kiện với thời điểm thông tin sẵn có."
@@ -507,11 +507,11 @@ export const mlLessons: MlLesson[] = [
       },
       {
         "title": "Overfitting là học cả nhiễu của train",
-        "text": "Một cây sâu có thể chia đến mỗi lá chứa một dòng và đạt train accuracy 100%. Điều đó không có nghĩa mọi dòng mới rơi vào lá sẽ cùng nhãn. Noise, mẫu nhỏ và mô hình quá linh hoạt tạo chênh lệch train–validation.\n\nUnderfitting thường biểu hiện cả train lẫn validation kém do cấu trúc quá đơn giản hoặc feature chưa đủ. Learning curve so score khi tăng số mẫu train giúp phân biệt thiếu dữ liệu với mô hình còn thiên lệch mạnh. Một lần chia không đủ để kết luận nguyên nhân."
+        "text": "Một cây sâu có thể chia đến mỗi lá chứa một dòng và đạt train accuracy 100%. Điều đó không có nghĩa mọi dòng mới rơi vào lá sẽ cùng nhãn. Noise, mẫu nhỏ và mô hình quá linh hoạt tạo chênh lệch train-validation.\n\nUnderfitting thường biểu hiện cả train lẫn validation kém do cấu trúc quá đơn giản hoặc feature chưa đủ. Learning curve so score khi tăng số mẫu train giúp phân biệt thiếu dữ liệu với mô hình còn thiên lệch mạnh. Một lần chia không đủ để kết luận nguyên nhân."
       },
       {
         "title": "K-fold cross-validation luân phiên như thế nào?",
-        "text": "Với 5 fold, lượt 1 giữ fold 1 làm validation, fit trên 2–5; lượt 2 giữ fold 2, fit trên 1,3,4,5; tiếp tục đủ 5 lượt. Lấy trung bình và độ biến động các score để so cấu hình.\n\nToàn bộ preprocessing phải được fit lại trong từng lượt. StratifiedKFold giữ tỷ lệ lớp gần tương tự giữa fold cho classification, nhưng không xử lý phụ thuộc thời gian hoặc cùng khách ở nhiều dòng. Nếu dùng CV để tuning, test cuối vẫn phải được giữ riêng.",
+        "text": "Với 5 fold, lượt 1 giữ fold 1 làm validation, fit trên 2-5; lượt 2 giữ fold 2, fit trên 1,3,4,5; tiếp tục đủ 5 lượt. Lấy trung bình và độ biến động các score để so cấu hình.\n\nToàn bộ preprocessing phải được fit lại trong từng lượt. StratifiedKFold giữ tỷ lệ lớp gần tương tự giữa fold cho classification, nhưng không xử lý phụ thuộc thời gian hoặc cùng khách ở nhiều dòng. Nếu dùng CV để tuning, test cuối vẫn phải được giữ riêng.",
         "table": {
           "caption": "Ví dụ 3 fold cho quan sát độc lập",
           "columns": [
@@ -550,7 +550,7 @@ export const mlLessons: MlLesson[] = [
     "worked": {
       "title": "Một thiết kế kiểm tra theo thời gian",
       "steps": [
-        "Các snapshot train nằm ở tháng 1–3; nhãn 30 ngày của chúng đã hoàn tất trước khi dùng.",
+        "Các snapshot train nằm ở tháng 1-3; nhãn 30 ngày của chúng đã hoàn tất trước khi dùng.",
         "Snapshot validation ở tháng 5; dùng để so mô hình và chọn ngưỡng.",
         "Chốt quy trình rồi đánh giá snapshot test tháng 7 sau khi đã đủ nhãn.",
         "Không dùng kết quả test để chỉnh pipeline; các khoảng tháng trống giúp tách cửa sổ trong ví dụ này."
@@ -1000,7 +1000,7 @@ export const mlLessons: MlLesson[] = [
       },
       {
         "title": "ROC-AUC đo xếp hạng, không đo một danh sách gọi",
-        "text": "ROC vẽ TPR=recall theo FPR=FP/(FP+TN) khi quét threshold. AUC có thể hiểu là xác suất một điểm dương được xếp cao hơn một điểm âm, với cặp hòa được tính nửa điểm.\n\nVí dụ hai khách churn có score 0,9 và 0,7; hai khách không churn có score 0,8 và 0,4. Trong 4 cặp dương–âm, có 3 cặp được xếp đúng: AUC=0,75. AUC không cho biết precision ở ngưỡng vận hành. Khi lớp dương hiếm, hãy xem thêm đường precision–recall và tỷ lệ lớp dương; average precision và diện tích PR bằng nội suy hình thang không phải luôn cùng một số."
+        "text": "ROC vẽ TPR=recall theo FPR=FP/(FP+TN) khi quét threshold. AUC có thể hiểu là xác suất một điểm dương được xếp cao hơn một điểm âm, với cặp hòa được tính nửa điểm.\n\nVí dụ hai khách churn có score 0,9 và 0,7; hai khách không churn có score 0,8 và 0,4. Trong 4 cặp dương-âm, có 3 cặp được xếp đúng: AUC=0,75. AUC không cho biết precision ở ngưỡng vận hành. Khi lớp dương hiếm, hãy xem thêm đường precision-recall và tỷ lệ lớp dương; average precision và diện tích PR bằng nội suy hình thang không phải luôn cùng một số."
       },
       {
         "title": "Xếp hạng tốt chưa có nghĩa xác suất đúng",

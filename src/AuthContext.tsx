@@ -1,6 +1,7 @@
+import AccountTierBadge from './AccountTierBadge'
 import { courseForPath } from './courseAccess'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, BookOpen, ShieldCheck, LogIn, LogOut, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Sprout, ShieldCheck, LogIn, LogOut, X } from 'lucide-react'
 import { actionLabels, type ProtectedAction } from './authPolicy'
 import { AuthContext, useAuth, type User } from './authState'
 export function GoogleSignIn() {
@@ -39,6 +40,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       setUser(null); setConfigured(false); setError('Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại.')
     } finally { if (version === requestVersion.current) setLoading(false) }
   }, [])
+  useEffect(()=>{
+    if(user?.role!=='student'||!user.proExpiresAt)return
+    const timer=window.setTimeout(()=>void refresh(),Math.min(2147483647,Math.max(0,user.proExpiresAt-Date.now())+100))
+    return()=>clearTimeout(timer)
+  },[user,refresh])
   useEffect(() => {
     if (typeof BroadcastChannel === 'undefined') return
     const channel = new BroadcastChannel('datalab-auth')
@@ -73,7 +79,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   }, [reason])
   const requireAccess = async (action: ProtectedAction) => {
     try {
-      const response = await fetch('/api/auth/access', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, course: action === 'hackerrank-guide' ? undefined : courseForPath(window.location.pathname)?.id }) })
+      const response = await fetch('/api/auth/access', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, course: courseForPath(window.location.pathname)?.id }) })
       if (response.ok) return true
       if (response.status === 401) { requestVersion.current++; setUser(null); setError(''); setReason(action) }
       else if (response.status === 403) { const result = await response.json() as { role?: string; course?: string }; if (result.course) { window.dispatchEvent(new Event('datalab-enrollment-changed')); return false }; if (result.role === 'guest') setUser(current => current ? { ...current, role: 'guest' } : current); setError(''); setReason(action) }
@@ -95,5 +101,5 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 export function AccountButton() {
   const { user, loading, requestLogin, logout } = useAuth()
   if (!user) return <button className="auth-nav-login" disabled={loading} onClick={() => requestLogin()}><LogIn size={16}/><span>{loading ? 'Đang tải…' : 'Đăng nhập'}</span></button>
-  return <details className="auth-account"><summary aria-label="Menu tài khoản"><span className="auth-avatar">{user.name.slice(0, 1).toUpperCase()}</span><span className="auth-account-name">{user.name}</span></summary><div className="auth-account-menu"><strong>{user.name}</strong><span>{user.email}</span><a href="/my-learning"><BookOpen size={15}/>Việc học của tôi</a>{user.role === 'admin' && <a href="/admin"><ShieldCheck size={15}/>Trang admin</a>}<button onClick={() => void logout()}><LogOut size={15}/>Đăng xuất</button></div></details>
+  return <details className="auth-account"><summary aria-label="Menu tài khoản"><span className="auth-avatar">{user.name.slice(0, 1).toUpperCase()}</span><span className="auth-account-name"><span className="auth-account-display-name">{user.name}</span> <AccountTierBadge role={user.role}/></span></summary><div className="auth-account-menu"><strong>{user.name} <AccountTierBadge role={user.role}/></strong><span>{user.email}</span><a href="/garden"><Sprout size={15}/>Khu vườn của tôi</a><a href="/profile"><ShieldCheck size={15}/>Hồ sơ của tôi</a><a href="/my-learning"><BookOpen size={15}/>Việc học của tôi</a>{user.role === 'admin' && <a href="/admin"><ShieldCheck size={15}/>Trang admin</a>}<button onClick={() => void logout()}><LogOut size={15}/>Đăng xuất</button></div></details>
 }

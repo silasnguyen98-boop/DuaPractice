@@ -384,7 +384,7 @@
   },
   {
     "id": "sql-da-advanced-07-01",
-    "title": "Customer Segmentation – Phân khúc khách hàng",
+    "title": "Customer Segmentation - Phân khúc khách hàng",
     "tables": [
       "Customers",
       "Orders"

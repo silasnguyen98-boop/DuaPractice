@@ -1,0 +1,6 @@
+﻿Phần,Hành vi,Một cách đo
+Acquisition,Đăng ký lần đầu,Số đăng ký mới
+Activation,Hoàn tất bài đầu,Tỷ lệ trong 7 ngày
+Retention,Học tuần kế tiếp,Tỷ lệ cohort quay lại
+Referral,Bạn được mời kích hoạt,Số người được mời kích hoạt
+Revenue,Mua gói học,"Khách trả tiền, doanh thu thuần"

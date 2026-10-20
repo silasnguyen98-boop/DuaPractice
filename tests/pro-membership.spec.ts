@@ -1,0 +1,55 @@
+import {test,expect} from '@playwright/test'
+for(const width of [1440,390])test(`admin grants dated Pro and renews legacy membership at ${width}px`,async({page})=>{
+ const users=[{id:'new',name:'Học viên mới',email:'new@example.test',role:'guest',disabled:0,last_login_at:Date.now(),proGrantedAt:null as number|null,proExpiresAt:null as number|null,proDurationMonths:null as number|null},{id:'legacy',name:'Pro cũ',email:'legacy@example.test',role:'student',disabled:0,last_login_at:Date.now(),proGrantedAt:null,proExpiresAt:null,proDurationMonths:null}]
+ const saved:{role:string;durationMonths:number}[]=[]
+ await page.setViewportSize({width,height:1000})
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'admin',name:'Admin',email:'admin@example.test',role:'admin'}}}))
+ await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],unreadCount:0,total:0,page:1,pageSize:20}}))
+ await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
+ await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
+ await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
+ await page.route('**/api/admin/overview',r=>r.fulfill({json:{counts:{guest:1,student:1,admin:1}}}))
+ await page.route('**/api/admin/activity?**',r=>r.fulfill({json:{events:[],total:0,pageSize:30}}))
+ await page.route('**/api/admin/users?**',r=>r.fulfill({json:{users,total:2,page:1,pageSize:50}}))
+ await page.route('**/api/admin/users/*/role',r=>{
+  const body=r.request().postDataJSON();saved.push(body)
+  const target=users.find(u=>r.request().url().includes(`/users/${u.id}/`))!
+  Object.assign(target,{role:body.role,proGrantedAt:Date.now(),proExpiresAt:Date.now()+body.durationMonths*30*86400000,proDurationMonths:body.durationMonths})
+  return r.fulfill({json:{user:target}})
+ })
+ await page.goto('/admin?tab=users')
+ const legacy=page.locator('tr').filter({has:page.getByText('legacy@example.test',{exact:true})})
+ await expect(legacy).toContainText('Chưa thiết lập thời hạn')
+ await expect(legacy.getByRole('button',{name:'Lưu role của legacy@example.test'})).toBeDisabled()
+ await page.getByLabel('Role của new@example.test',{exact:true}).selectOption('student')
+ await expect(page.getByLabel('Thời hạn Pro của new@example.test').locator('option')).toHaveText(['1 tháng','3 tháng','6 tháng','1 năm'])
+ await page.getByLabel('Thời hạn Pro của new@example.test').selectOption('3')
+ await page.getByRole('button',{name:'Lưu role của new@example.test',exact:true}).click()
+ await expect(page.locator('.admin-notice')).toContainText('Đã cấp Pro cho new@example.test đến')
+ expect(saved[0]).toEqual({role:'student',durationMonths:3})
+ const fresh=page.locator('tr').filter({has:page.getByText('new@example.test',{exact:true})})
+ await expect(fresh).toContainText('Thời hạn: 3 tháng')
+ await expect(fresh).toContainText('Cấp lúc:')
+ await expect(fresh).toContainText('Hết hạn:')
+ await legacy.getByLabel('Thời hạn Pro của legacy@example.test').selectOption('12')
+ await legacy.getByRole('button',{name:'Lưu role của legacy@example.test',exact:true}).click()
+ await expect(page.locator('.admin-notice')).toContainText('Đã cấp Pro cho legacy@example.test đến')
+ expect(saved[1]).toEqual({role:'student',durationMonths:12})
+ await expect(legacy).toContainText('Hết hạn:')
+ await page.screenshot({path:`/tmp/pro-membership-admin-${width}.png`,fullPage:true})
+})
+test('an open page refreshes Pro privileges when the grant expires',async({page})=>{
+ let expires=0
+ await page.route('**/api/auth/session',r=>{
+  if(!expires)expires=Date.now()+5000
+  return r.fulfill({json:{configured:true,user:{id:'expiry',name:'An',email:'expiry@example.test',role:Date.now()<expires?'student':'guest',proGrantedAt:expires-5000,proExpiresAt:expires}}})
+ })
+ await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],unreadCount:0,total:0,page:1,pageSize:20}}))
+ await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
+ await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
+ await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
+ await page.goto('/elearning')
+ const sql=page.locator('.elearning-course-card').filter({has:page.getByRole('heading',{name:'SQL vỡ lòng',exact:true})})
+ await expect(sql.getByRole('button',{name:'Ghi danh: SQL vỡ lòng',exact:true})).toBeVisible()
+ await expect(sql.getByRole('button',{name:'Nâng cấp: SQL vỡ lòng',exact:true})).toBeVisible()
+})

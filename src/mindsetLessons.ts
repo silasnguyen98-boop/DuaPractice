@@ -470,7 +470,7 @@ export const mindsetLessons: MindsetLesson[] = [
       },
       {
         "title": "Nếu chưa thử nghiệm được thì nói đúng mức bằng chứng",
-        "text": "So theo thời gian hay nhóm tương đồng có thể giúp điều tra, nhưng cần giả định nhận diện riêng và kiểm tra thay đổi đồng thời. Không gọi mọi chênh lệch trước–sau là tác động.\n\nĐề xuất hợp lý lúc này là pilot có giới hạn và guardrail, hoặc thu thập thêm dữ liệu. Trình bày rõ “mối liên hệ quan sát được” thay vì viết “mở app tạo doanh thu”."
+        "text": "So theo thời gian hay nhóm tương đồng có thể giúp điều tra, nhưng cần giả định nhận diện riêng và kiểm tra thay đổi đồng thời. Không gọi mọi chênh lệch trước-sau là tác động.\n\nĐề xuất hợp lý lúc này là pilot có giới hạn và guardrail, hoặc thu thập thêm dữ liệu. Trình bày rõ “mối liên hệ quan sát được” thay vì viết “mở app tạo doanh thu”."
       }
     ],
     "flow": [

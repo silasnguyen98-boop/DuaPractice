@@ -80,6 +80,8 @@
 .admin-learner-courses strong { font-size: 14px; line-height: 1.6; }
 .admin-learner-courses p, .admin-learner-courses a { font-size: 12px; color: #71806a; line-height: 1.8; }
 .admin-learner-courses progress { width: 100%; height: 6px; accent-color: #69835c; display: block; margin: 14px 0; }
+.admin-pending-course-filter { display: grid; gap: 8px; margin: 20px 0; font-size: 13px; color: #46583d; }
+.admin-pending-course-filter select { width: 100%; max-width: 620px; min-width: 0; padding: 11px 12px; border: 1px solid #dce5dc; border-radius: 7px; background: white; font: inherit; color: inherit; }
 .admin-workspace :is(button,a,input,select,textarea):focus-visible { outline: 2px solid #6c8c5e; outline-offset: 3px; }
 @media(max-width:1250px) {
  .admin-workspace .admin-main { padding: 28px 24px; }
@@ -110,3 +112,25 @@
  .admin-learner-courses article > div { flex-wrap: wrap; }
  .admin-panel-heading { flex-wrap: wrap; }
 }
+
+.admin-review-actions .enrollment-delete{color:#b44b41;border-color:#e8c7c1;background:#fff8f6}.admin-review-actions .enrollment-delete:hover:not(:disabled){background:#fbe9e5}
+
+.admin-user-growth { margin: 24px 0; }
+.admin-user-growth .admin-panel-heading { flex-wrap: wrap; gap: 16px; }
+.admin-growth-period { display: flex; gap: 4px; padding: 4px; background: #f1f4ee; border-radius: 8px; }
+.admin-growth-period button { border: 0; border-radius: 6px; padding: 8px 16px; background: transparent; color: #52634e; cursor: pointer; }
+.admin-growth-period button[aria-pressed=true] { background: #fff; color: #2d5739; box-shadow: 0 1px 4px #24372c18; font-weight: 650; }
+.admin-growth-legend { display: flex; gap: 28px; margin: 20px 0 8px; }
+.admin-growth-legend span { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.admin-growth-legend i { width: 18px; height: 3px; border-radius: 2px; }
+.admin-growth-plot { overflow-x: auto; }
+.admin-growth-plot svg { display: block; width: 100%; min-width: 520px; }
+.admin-growth-plot text { fill: #687563; font-size: 12px; }
+.admin-growth-note { color: #687563; font-size: 12px; line-height: 1.7; }
+.admin-growth-tooltip { filter: drop-shadow(0 3px 6px #24372c18); }
+.admin-growth-plot .admin-growth-tooltip text { fill: #24372c; }
+.admin-growth-plot rect[role=button] { cursor: crosshair; }
+.admin-growth-plot rect[role=button]:focus-visible { outline: 2px solid #347857; outline-offset: -2px; }
+.admin-pro-membership { display: grid; gap: 7px; min-width: 205px; }
+.admin-pro-membership small { color: #627166; font-size: 11px; line-height: 1.6; }
+.admin-pro-membership select { max-width: 100%; }

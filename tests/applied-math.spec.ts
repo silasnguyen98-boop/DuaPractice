@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {appliedMathLessons} from '../src/appliedMathLessons'
+import {appliedMathReading} from '../src/appliedMathReading'
+import {appliedMathDepth} from '../src/appliedMathDepth'
 import {appliedMathCurriculum} from '../src/appliedMathCurriculum'
 import {parseRoute,routePath} from '../src/routeModel'
 import {mockEnrolledLearner} from './enrolled-fixture'
@@ -21,7 +23,7 @@ for(const width of [1440,390])test(`math answers validate and save only correct 
  await expect(page.getByRole('heading',{name:'Phân số và số thập phân',exact:true})).toBeVisible()
  await expect(page.locator('.math-concept')).toContainText('Phân số biểu diễn một phần của tổng')
  await expect(page.locator('.math-application')).toContainText('kế hoạch đào tạo')
- await expect.poll(()=>page.locator('.math-lesson-illustration img').evaluate((img:HTMLImageElement)=>img.complete && img.naturalWidth>0)).toBe(true)
+ await expect(page.locator('.thinking-character-drawing')).toBeVisible()
  await page.getByLabel('Kết quả của bạn',{exact:true}).fill('0')
  await page.getByRole('button',{name:'Kiểm tra',exact:true}).click()
  await expect(page.getByRole('status')).toContainText('Chưa đúng')
@@ -91,8 +93,8 @@ for(const width of [1440,390])test(`scale comparison explains count versus frequ
  await page.goto('/theory/applied-math?lesson=math-12-3')
  await expect(page.getByRole('heading',{name:'So sánh công bằng khi dữ liệu có quy mô khác nhau',exact:true})).toBeVisible()
  await expect(page.locator('.math-subtitle')).toContainText('nhiều sự cố hơn')
- await page.locator('.math-lesson-illustration').scrollIntoViewIfNeeded()
- await expect.poll(()=>page.locator('.math-lesson-illustration img').evaluate((img:HTMLImageElement)=>img.complete && img.naturalWidth>0)).toBe(true)
+ await page.locator('.thinking-character-story').scrollIntoViewIfNeeded()
+ await expect(page.locator('.thinking-character-drawing')).toBeVisible()
  const table=page.getByRole('table',{name:'Số liệu giả lập của hai nhóm vận hành'})
  await expect(table.getByRole('row').last().getByRole('cell').last()).toHaveText('?')
  const practice=page.getByRole('region',{name:'Bài tập thực hành'})
@@ -110,4 +112,37 @@ for(const width of [1440,390])test(`scale comparison explains count versus frequ
  await expect(practice.locator('.math-solution')).toContainText('mức độ nghiêm trọng')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:`/tmp/math-scale-comparison-${width}.png`,fullPage:true})
+})
+
+for(const width of [1440,390])test(`all 36 math lessons retain calculation and case completion at ${width}px`,async({page})=>{
+ test.setTimeout(180000)
+ await page.route('**/api/notifications?**',r=>r.fulfill({json:{items:[],unreadCount:0}}))
+ await mockEnrolledLearner(page);await page.setViewportSize({width,height:1000})
+ const saved: {lesson:string}[]=[]
+ await page.route('**/api/learning/progress',r=>{
+  if(r.request().method()==='PUT'){saved.push(r.request().postDataJSON());return r.fulfill({json:{ok:true}})}
+  return r.fulfill({json:{progress:[]}})
+ })
+ await page.goto('/theory/applied-math?lesson=math-01-1')
+ for(const [i,lesson] of appliedMathLessons.entries()){
+  if(i)await page.getByRole('button',{name:'Bài tiếp →',exact:true}).click()
+  await expect(page.locator('.thinking-character-story')).toContainText(appliedMathReading[lesson.id].question)
+  for(const paragraph of appliedMathReading[lesson.id].paragraphs)await expect(page.locator('.math-concept')).toContainText(paragraph)
+  await expect(page.locator('.math-solution')).toHaveCount(0)
+  const input=page.locator('#math-answer'),submit=page.getByRole('button',{name:'Kiểm tra',exact:true})
+  await input.fill(String(lesson.answer+123));await submit.click()
+  expect(saved).toHaveLength(i)
+  await input.fill(String(lesson.answer));await submit.click()
+  await expect(page.locator('.math-feedback [role=status]')).toContainText('Chính xác')
+  if(i%3===2){
+   expect(saved).toHaveLength(i)
+   const depth=appliedMathDepth[Math.floor(i/3)]
+   await page.locator('#math-case-answer').fill(String(depth.answer))
+   await page.locator('.math-case-choice input').nth(depth.correctChoice).check()
+   await page.getByRole('button',{name:'Kiểm tra tình huống',exact:true}).click()
+  }
+  await expect.poll(()=>saved.length).toBe(i+1)
+  expect(saved[i].lesson).toBe(lesson.id)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }
 })

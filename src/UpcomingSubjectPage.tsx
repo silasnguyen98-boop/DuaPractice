@@ -12,13 +12,13 @@ const powerBiCourses = [
     title: 'Power BI vỡ lòng',
     category: 'CĂN BẢN',
     description: 'Nền tảng để học cách kết nối dữ liệu, làm sạch, tạo model và dựng báo cáo đơn giản.',
-    href: 'https://duadata.net/elearning?course=power-bi',
+    href: '/elearning/power-bi',
   },
   {
     title: 'Power BI UI/UX - Nghệ thuật kể chuyện bằng dữ liệu',
     category: 'THIẾT KẾ DASHBOARD',
     description: 'Học cách thiết kế dashboard, bố cục trực quan và truyền tải insight bằng storytelling dữ liệu.',
-    href: 'https://duadata.net/elearning?course=power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu',
+    href: '/elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu',
   },
   {
     title: 'Bình dân học Data',
@@ -108,7 +108,7 @@ export default function UpcomingSubjectPage({ section, language, onLanguage, onS
             <div className="bi-section-heading"><div><p className="bi-eyebrow">CHỌN ĐIỂM BẮT ĐẦU</p><h2 id="bi-paths-title">Một mục tiêu. Một lộ trình phù hợp.</h2></div><span>03 hướng học cùng DuaData</span></div>
             <div className="powerbi-grid">
               {powerBiCourses.map((course, index) => (
-                <a key={course.title} className="powerbi-card" href={course.href} target="_blank" rel="noopener noreferrer">
+                <a key={course.title} className="powerbi-card" href={course.href} target={course.href.startsWith('/elearning/') ? undefined : '_blank'} rel="noopener noreferrer">
                   <div className="bi-course-art"><span className="bi-course-index">0{index + 1} / LỘ TRÌNH</span><DashboardPreview variant={index} /></div>
                   <div className="bi-course-body">
                     <span className="powerbi-card-category">{course.category}</span>

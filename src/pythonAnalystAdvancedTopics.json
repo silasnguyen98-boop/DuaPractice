@@ -39,7 +39,7 @@
       },
       {
         "title": "Đọc ví dụ từng bước",
-        "text": "Downcast phù hợp vì miền 1–3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
+        "text": "Downcast phù hợp vì miền 1-3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
       },
       {
         "title": "Kết quả mẫu",
@@ -49,7 +49,7 @@
     ],
     "example": "import pandas as pd\ns = pd.Series([1,2,3], dtype=\"int64\")\nsmall = pd.to_numeric(s, downcast=\"integer\")\nprint(s.dtype.name, small.dtype.name)\nprint(bool(s.eq(small).all()))\nprint(small.memory_usage(index=False) < s.memory_usage(index=False))",
     "notes": [
-      "Downcast phù hợp vì miền 1–3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
+      "Downcast phù hợp vì miền 1-3 nhỏ; dữ liệu mới vượt miền cần được đánh giá lại."
     ],
     "stages": []
   },
@@ -558,7 +558,7 @@
     "sections": [
       {
         "title": "Hiểu khái niệm",
-        "text": "Kiểm tra nhiều giả thuyết tăng xác suất phát hiện giả. Bonferroni/Holm kiểm soát family-wise error; Benjamini–Hochberg kiểm soát false discovery rate theo điều kiện phương pháp.\n\nChọn family và phương pháp trước khi xem kết quả. Điều chỉnh p không khắc phục thiết kế lấy mẫu kém."
+        "text": "Kiểm tra nhiều giả thuyết tăng xác suất phát hiện giả. Bonferroni/Holm kiểm soát family-wise error; Benjamini-Hochberg kiểm soát false discovery rate theo điều kiện phương pháp.\n\nChọn family và phương pháp trước khi xem kết quả. Điều chỉnh p không khắc phục thiết kế lấy mẫu kém."
       },
       {
         "title": "Đọc ví dụ từng bước",
@@ -964,11 +964,11 @@
     "language": "python",
     "title": "7.3. Logistic regression",
     "category": "Chương 7. Phân tích đa biến và mô hình thống kê",
-    "intro": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0–1.",
+    "intro": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0-1.",
     "sections": [
       {
         "title": "Hiểu khái niệm",
-        "text": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0–1. Hệ số không trực tiếp là thay đổi xác suất cố định.\n\nKiểm tra event count, separation, calibration và threshold theo chi phí quyết định. Không dùng accuracy đơn lẻ cho lớp hiếm."
+        "text": "Logistic regression mô hình hóa log-odds của biến nhị phân và trả xác suất trong khoảng 0-1. Hệ số không trực tiếp là thay đổi xác suất cố định.\n\nKiểm tra event count, separation, calibration và threshold theo chi phí quyết định. Không dùng accuracy đơn lẻ cho lớp hiếm."
       },
       {
         "title": "Đọc ví dụ từng bước",

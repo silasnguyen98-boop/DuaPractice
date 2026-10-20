@@ -145,7 +145,7 @@ export const statisticsContent: Record<string, StatisticsContent> = {
       ],
       "conclusion": "Phép tính chạy được không đảm bảo phép tính có ý nghĩa."
     },
-    "exercise": "Mức hài lòng 1–5 và số sản phẩm trong đơn đều là số nguyên. Có cùng thang đo không?",
+    "exercise": "Mức hài lòng 1-5 và số sản phẩm trong đơn đều là số nguyên. Có cùng thang đo không?",
     "answer": "Không. Mức hài lòng thường là ordinal; số sản phẩm là dữ liệu đếm ratio với 0 có nghĩa không có sản phẩm.",
     "source": {
       "title": "Đọc thêm · OpenStax · Introductory Statistics",
@@ -563,7 +563,7 @@ export const statisticsContent: Record<string, StatisticsContent> = {
         "title": "Welch t-test",
         "math": "t=\\frac{\\bar{x}_A-\\bar{x}_B}{\\sqrt{s_A^2/n_A+s_B^2/n_B}}",
         "reading": "Chênh lệch mean chia SE của chênh lệch hai nhóm.",
-        "symbols": "sA²,sB²: variance mẫu; nA,nB: cỡ mẫu; bậc tự do dùng Welch–Satterthwaite.",
+        "symbols": "sA²,sB²: variance mẫu; nA,nB: cỡ mẫu; bậc tự do dùng Welch-Satterthwaite.",
         "condition": "Hai nhóm độc lập; điều kiện phân phối/large-sample thích hợp."
       },
       {

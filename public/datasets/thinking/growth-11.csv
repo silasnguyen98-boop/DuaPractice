@@ -1,0 +1,5 @@
+﻿Đại lượng,Giá trị,Cách đọc
+Users,100,Danh tính duy nhất theo quy tắc hệ thống
+Sessions,150,Một user có nhiều phiên
+Page views,450,Một phiên có nhiều lượt xem
+New Users,60,Nhóm đã nằm trong Users

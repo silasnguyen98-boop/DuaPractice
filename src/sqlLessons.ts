@@ -6,62 +6,62 @@ export const sqlTracks = [
   {
     "id": "select",
     "title": "SELECT & FROM",
-    "description": "Chọn cột, DISTINCT, TOP và alias. TOP lấy số dòng đầu sau ORDER BY; thêm khóa phụ khi có đồng hạng."
+    "description": "Bắt đầu với việc đọc bảng, chọn các cột cần xem và đặt tên cho kết quả."
   },
   {
     "id": "where",
     "title": "WHERE & Operators",
-    "description": "So sánh, AND, OR, NOT, IN và BETWEEN. BETWEEN bao gồm hai đầu; NULL không so sánh bằng toán tử =."
+    "description": "Lọc dữ liệu theo điều kiện: so sánh số, chữ, khoảng giá và ngày tháng."
   },
   {
     "id": "like-null",
     "title": "LIKE & NULL",
-    "description": "LIKE với % và _, IS NULL và IS NOT NULL. Chuỗi rỗng khác NULL; LIKE theo quy tắc ASCII mặc định của engine."
+    "description": "Tìm theo mẫu chữ và nhận biết dữ liệu còn thiếu (NULL)."
   },
   {
     "id": "order",
     "title": "ORDER BY",
-    "description": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định."
+    "description": "Sắp xếp kết quả từ nhỏ đến lớn, lớn đến nhỏ hoặc theo nhiều tiêu chí."
   },
   {
     "id": "strings",
     "title": "String Functions",
-    "description": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng."
+    "description": "Cắt, ghép và làm sạch dữ liệu chữ như tên, email và số điện thoại."
   },
   {
     "id": "numeric-date",
     "title": "Numeric & Date Functions",
-    "description": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn."
+    "description": "Tính toán với số và làm việc với ngày đặt hàng, tháng, năm."
   },
   {
     "id": "case-null",
     "title": "CASE WHEN & NULL Handling",
-    "description": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL."
+    "description": "Phân loại dữ liệu theo từng trường hợp và xử lý giá trị còn thiếu."
   },
   {
     "id": "aggregate",
     "title": "Aggregate Functions",
-    "description": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát."
+    "description": "Đếm số dòng, tính tổng, trung bình, giá trị nhỏ nhất và lớn nhất."
   },
   {
     "id": "group-having",
     "title": "GROUP BY & HAVING",
-    "description": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng."
+    "description": "Chia dữ liệu thành nhóm, tính toán từng nhóm và lọc nhóm theo kết quả."
   },
   {
     "id": "join",
     "title": "JOIN Fundamentals",
-    "description": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát."
+    "description": "Nối các bảng theo cột mã để lấy thông tin liên quan từ nhiều nơi."
   },
   {
     "id": "subquery",
     "title": "Subquery Basics",
-    "description": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN."
+    "description": "Giải một câu hỏi nhỏ trước, rồi dùng kết quả đó để giải câu hỏi chính."
   },
   {
     "id": "mixed",
     "title": "Mixed SQL Practice",
-    "description": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản."
+    "description": "Kết hợp các kỹ năng đã học để giải từng bước một bài toán thực tế."
   }
 ]
 export const sqlLessons: SqlLesson[] = data

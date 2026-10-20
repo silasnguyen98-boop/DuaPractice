@@ -1,19 +1,50 @@
+import {useLayoutEffect, useRef, useState} from 'react'
+import PracticeLeaderboard from './PracticeLeaderboard'
+import CourseStudyBar from './CourseStudyBar'
 import { useCourseEnrollment } from './courseEnrollmentState'
 import enrollmentCatalog from '../server/course-catalog.json'
+import {courseIntroductions} from './courseIntroductions'
+import './CourseIntroduction.css'
 import CourseEnrollmentButton from './CourseEnrollmentButton'
 import { courseTitles } from './courseTitles'
-import { ArrowUpRight, BookOpen } from 'lucide-react'
+import { ArrowRight, BookOpen, Menu, Crown } from 'lucide-react'
 import type { LearningRoute } from './routeModel'
 import { AccountButton } from './AuthContext'
+import NotificationBell from './NotificationBell'
+import DuaCoinBalance from './DuaCoinBalance'
 import LearningSectionSwitch from './LearningSectionSwitch'
-export default function AppNavigation({ language, section, onSection, disabled = false, practiceTitle, theoryTitle, hideEnrollment = false }: {
+import RouteLink from './RouteLink'
+import { useAuth } from './authState'
+export default function AppNavigation({ language, section, onSection, disabled = false, practiceTitle, theoryTitle, hideEnrollment = false, hideIntroduction = false }: {
   language: LearningRoute['language']; section: LearningRoute['section']
   onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void
-  hideEnrollment?: boolean; disabled?: boolean; trail: string; practiceTitle?: string; theoryTitle?: string
+  hideIntroduction?: boolean; hideEnrollment?: boolean; disabled?: boolean; trail: string; practiceTitle?: string; theoryTitle?: string
 }) {
-  const { courses } = useCourseEnrollment()
+  const { user } = useAuth()
+  const hasPro = user?.role === 'admin' || (user?.role === 'student' && (user.proExpiresAt == null || user.proExpiresAt > Date.now()))
+  const membershipLabel = hasPro ? 'Gói Pro của bạn' : 'Nâng cấp'
+  const header = useRef<HTMLElement>(null)
+  const [mobileMenuOpen,setMobileMenuOpen]=useState(false)
+  useLayoutEffect(() => {
+    const element = header.current, shell = element?.closest<HTMLElement>('.app-shell')
+    if (!element || !shell) return
+    const previous = shell.style.paddingTop
+    const measure = () => {
+      shell.style.paddingTop = getComputedStyle(element).position === 'fixed' ? `${element.getBoundingClientRect().height}px` : previous
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(element); measure()
+    return () => {observer.disconnect(); shell.style.paddingTop = previous}
+  }, [])
+  const { courses, enrollments } = useCourseEnrollment()
   const pathname = window.location.pathname.replace(/\/$/, '')
   const baseCourse = enrollmentCatalog.find(course => course.path === pathname || `/${course.id}` === pathname)
   const enrollmentCourse = courses.find(course=>course.id===baseCourse?.id) ?? baseCourse
-  return <><header className="app-navigation"><div className="navigation-primary"><a className="navigation-brand" href="/" aria-label="DataLab — Một sản phẩm của DUA Edu, trang chủ"><span className="navigation-brand-icon"><BookOpen size={20} /></span><span className="navigation-brand-copy"><span className="navigation-product-name">data<span>lab</span></span><span className="navigation-brand-owner">Một sản phẩm của <strong>DUA <span>Edu</span></strong></span></span></a><LearningSectionSwitch language={language} section={section} onSwitch={onSection} disabled={disabled} /><a href="https://duadata.net/s/HLwdoCNCMr" className="navigation-courses">Học với mentor<ArrowUpRight size={16} /></a><AccountButton /></div>{(section === 'knowledge' || section === 'practice') && <div className="theory-course-context"><a href={section === 'practice' ? '/practice' : '/theory'}>{section === 'practice' ? 'Thư viện thực hành' : 'Thư viện học tập'}</a><span aria-hidden="true">/</span><strong>{section === 'practice' ? practiceTitle ?? `Thực hành ${language === 'sql' ? 'SQL' : 'Python'}` : enrollmentCourse?.title ?? theoryTitle ?? courseTitles[language]}</strong></div>}</header>{enrollmentCourse && !hideEnrollment && <div className="course-enrollment-bar"><span>Nội dung lớp học chỉ mở sau khi ghi danh và có quyền học.</span><CourseEnrollmentButton key={enrollmentCourse.id} course={enrollmentCourse.id} title={enrollmentCourse.title}/></div>}</>
+  const introductionSearch=new URLSearchParams(window.location.search)
+  if(baseCourse?.id==='theory/applied-math'){introductionSearch.delete('intro');introductionSearch.set('lesson','math-introduction')}
+  else introductionSearch.set('intro','1')
+  const introductionHref=pathname+'?'+introductionSearch.toString()
+  const hasIntroduction=Boolean(baseCourse && (courseIntroductions[baseCourse.id] || baseCourse.id==='theory/applied-math'))
+  const enrolled=Boolean(enrollments.some(e=>e.course===baseCourse?.id && e.status==='approved'))
+  return <><header ref={header} className={`app-navigation${section === 'courses' ? ' class-landing-navigation' : ''}${mobileMenuOpen ? ' is-menu-open' : ''}`}><div className="navigation-primary"><a className="navigation-brand" href="/" aria-label="DataLab — Một sản phẩm của DUA Edu, trang chủ"><span className="navigation-brand-icon"><BookOpen size={20} /></span><span className="navigation-brand-copy"><span className="navigation-product-name">data<span>lab</span></span><span className="navigation-brand-owner">Một sản phẩm của <strong>DUA <span>Edu</span></strong></span></span></a>{section === 'courses' && <button className="class-mobile-menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="class-mobile-menu" onClick={()=>setMobileMenuOpen(value=>!value)}><Menu size={18}/>Menu</button>}<LearningSectionSwitch language={language} section={section} onSwitch={onSection} disabled={disabled} /><RouteLink href="/courses" active={section === 'courses'} className="navigation-courses" disabled={disabled} onNavigate={() => onSection('courses')}>Lớp học Zoom<ArrowRight size={16} /></RouteLink><div className="navigation-account-actions"><RouteLink href={hasPro ? "/profile#profile-membership-title" : "/upgrade"} ariaLabel={membershipLabel} active={section === (hasPro ? 'profile' : 'upgrade')} className="navigation-upgrade-link" disabled={disabled} onNavigate={() => onSection(hasPro ? 'profile' : 'upgrade')}><Crown size={17}/><span>{membershipLabel}</span></RouteLink><DuaCoinBalance disabled={disabled}/><NotificationBell/><AccountButton /></div></div>{(section === 'knowledge' || section === 'practice') && <div className="theory-course-context"><a href={section === 'practice' ? '/practice' : '/theory'}>{section === 'practice' ? 'Thư viện thực hành' : 'Thư viện học tập'}</a><span aria-hidden="true">/</span><strong>{section === 'practice' ? practiceTitle ?? `Thực hành ${language === 'sql' ? 'SQL' : 'Python'}` : enrollmentCourse?.title ?? theoryTitle ?? courseTitles[language]}</strong>{section === 'practice' && enrollmentCourse?.id.startsWith('practice/') && <PracticeLeaderboard key={enrollmentCourse.id} course={enrollmentCourse.id} title={practiceTitle ?? enrollmentCourse.title}/>}</div>}</header>{enrollmentCourse && !hideEnrollment && (enrolled ? <CourseStudyBar course={enrollmentCourse.id} introductionHref={hasIntroduction && !hideIntroduction?introductionHref:undefined}/> : <div className="course-enrollment-bar"><span>Nội dung lớp học chỉ mở sau khi ghi danh và có quyền học.</span><CourseEnrollmentButton key={enrollmentCourse.id} course={enrollmentCourse.id} title={enrollmentCourse.title}/></div>)}{baseCourse && !enrolled && !hideEnrollment && !hideIntroduction && (courseIntroductions[baseCourse.id] || baseCourse.id==='theory/applied-math') && <nav className="course-introduction-shortcut" aria-label="Giới thiệu lớp"><a href={introductionHref}>Lời mở đầu</a></nav>}</>
 }

@@ -4,7 +4,7 @@ import { useId, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, BookOpen, Check, Compass, Flag, GitBranch, X } from 'lucide-react'
 import { useAuth } from './authState'
 import AppNavigation from './AppNavigation'
-import { roadmapExtensions, roadmapStages } from './roadmapContent'
+import { roadmapExtensions, roadmapStages, type RoadmapStage, type RoadmapTopic } from './roadmapContent'
 import type { LearningRoute } from './routeModel'
 
 const storageKey = 'duadata-roadmap-progress-v1'
@@ -14,22 +14,31 @@ function readProgress(userId: string): string[] {
 export default function RoadmapPage({ language, onLanguage, onSection }: { language: LearningRoute['language']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
   const { user } = useAuth()
   const { entries } = useLearningProgress()
-  function courseProgress(language: LearningRoute['language']) {
-    const courses = learningCourses.filter(course => course.id.endsWith('/' + language) || (language === 'python' && course.id === 'practice/python-data-analyst'))
+  function stageCourses(stage: RoadmapStage) {
+    return stage.courses.flatMap(id => {
+      const course = learningCourses.find(item => item.id === id)
+      return course ? [course] : []
+    })
+  }
+  function courseProgress(stage: RoadmapStage) {
+    const courses = stageCourses(stage)
     const total = courses.reduce((sum, course) => sum + course.lessons.length, 0)
     const done = courses.reduce((sum, course) => sum + course.lessons.filter(lesson => entries.some(entry => entry.course === course.id && entry.lesson === lesson.id && entry.completed)).length, 0)
-    return total ? `${done}/${total} bài ${language === 'sql' ? 'SQL' : language === 'python' ? 'Python' : 'liên quan'} hoàn thành` : 'Chưa có bài học được theo dõi'
+    return `${done}/${total} bài trong chặng hoàn thành`
   }
   const userId = user?.id || 'guest'
   const [completed, setCompleted] = useState(() => readProgress(userId))
-  const [selected, setSelected] = useState<{ stage: number; topic?: { title: string; detail: string } }>({ stage: 0 })
+  const [selected, setSelected] = useState<{ stage: number; topic?: RoadmapTopic }>({ stage: 0 })
   const [saveError, setSaveError] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const headingId = useId()
   const descriptionId = useId()
   const stage = roadmapStages[selected.stage]
+  const topicContent = selected.topic?.content
+  const topicCourse = topicContent ? learningCourses.find(course => course.id === topicContent.course) : undefined
+  const topicLesson = topicCourse?.lessons.find(lesson => lesson.id === topicContent?.lesson)
   const count = roadmapStages.filter(item=>completed.includes(item.id)).length
-  function open(stageIndex: number, topic?: { title: string; detail: string }) { setSelected({ stage: stageIndex, topic }); dialog.current?.showModal() }
+  function open(stageIndex: number, topic?: RoadmapTopic) { setSelected({ stage: stageIndex, topic }); dialog.current?.showModal() }
   function toggle(id: string) {
     const next = completed.includes(id) ? completed.filter(item=>item!==id) : [...completed,id]
     setCompleted(next)
@@ -44,13 +53,13 @@ export default function RoadmapPage({ language, onLanguage, onSection }: { langu
         <div className="rm-origin"><Compass size={17}/> BẮT ĐẦU TỪ ĐÂY</div>
         {roadmapStages.map((item,index)=><section key={item.id} className={`rm-stage ${completed.includes(item.id)?'rm-stage-done':''}`} aria-labelledby={`rm-stage-${item.id}`}>
           <div className="rm-branch rm-branch-left"><h3>{item.groups[0].title}</h3><div>{item.groups[0].topics.map(topic=><button key={topic.title} onClick={()=>open(index,topic)}>{topic.title}<ArrowRight size={12}/></button>)}</div></div>
-          <div className="rm-stage-center"><button className="rm-node" onClick={()=>open(index)} aria-label={`Chặng ${index+1}: ${item.title}${completed.includes(item.id)?', đã hoàn thành':''}`}><span className="rm-node-number">{completed.includes(item.id)?<Check size={18}/>:String(index+1).padStart(2,'0')}</span><span id={`rm-stage-${item.id}`} className="rm-node-title">{item.title}</span><span className="rm-node-subtitle">{item.subtitle}</span>{user && <small className="rm-course-progress">{courseProgress(item.language)}</small>}<span className="rm-node-link">Xem mục tiêu <ArrowRight size={12}/></span></button></div>
+          <div className="rm-stage-center"><button className="rm-node" onClick={()=>open(index)} aria-label={`Chặng ${index+1}: ${item.title}${completed.includes(item.id)?', đã hoàn thành':''}`}><span className="rm-node-number">{completed.includes(item.id)?<Check size={18}/>:String(index+1).padStart(2,'0')}</span><span id={`rm-stage-${item.id}`} className="rm-node-title">{item.title}</span><span className="rm-node-subtitle">{item.subtitle}</span>{user && <small className="rm-course-progress">{courseProgress(item)}</small>}<span className="rm-node-link">Xem mục tiêu & {item.courses.length} lớp học <ArrowRight size={12}/></span></button></div>
           <div className="rm-branch rm-branch-right"><h3>{item.groups[1].title}</h3><div>{item.groups[1].topics.map(topic=><button key={topic.title} onClick={()=>open(index,topic)}>{topic.title}<ArrowRight size={12}/></button>)}</div></div>
         </section>)}
         <div className="rm-destination"><Flag size={20}/><strong>Sẵn sàng với dự án DA của riêng bạn</strong><span>Tiếp tục luyện tập, nhận phản hồi và cải thiện.</span></div>
       </section>
       <section className="rm-extensions" aria-labelledby="rm-extensions-title"><p className="rm-eyebrow"><GitBranch size={14}/> CHỌN THEO ĐỊNH HƯỚNG CÔNG VIỆC</p><h2 id="rm-extensions-title">Những nhánh có thể đi tiếp</h2><p>Sau khi vững nền tảng, chọn một hướng phù hợp với bài toán bạn muốn giải quyết.</p><div>{roadmapExtensions.map(item=><article key={item.title}><GitBranch size={19}/><h3>{item.title}</h3><p>{item.text}</p>{item.href&&<a href={item.href}>Khám phá bài học <ArrowRight size={14}/></a>}</article>)}</div></section>
     </main>
-    <dialog className="domain-dialog rm-dialog" ref={dialog} aria-labelledby={headingId} aria-describedby={descriptionId} onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close()}}><button className="domain-dialog-close" aria-label="Đóng chi tiết lộ trình" onClick={()=>dialog.current?.close()}><X size={20}/></button><p className="rm-eyebrow">CHẶNG {String(selected.stage+1).padStart(2,'0')} · {stage.title}</p><h2 id={headingId}>{selected.topic?.title??stage.title}</h2><p id={descriptionId}>{selected.topic?.detail??stage.subtitle}</p><div className="rm-dialog-goal"><strong>Mục tiêu của chặng</strong><p>{stage.outcome}</p></div><div className="rm-dialog-practice"><strong>Thử sức với một bài thực hành</strong><p>{stage.exercise}</p></div><a className="rm-dialog-learn" href={`/theory/${stage.language}`}><BookOpen size={16}/>{stage.language==='power-bi'?'Xem lộ trình học Power BI':'Mở bài học liên quan'}<ArrowRight size={16}/></a><button className={`rm-complete ${completed.includes(stage.id)?'is-complete':''}`} aria-pressed={completed.includes(stage.id)} onClick={()=>toggle(stage.id)}><Check size={16}/>{completed.includes(stage.id)?'Đã hoàn thành chặng · Bấm để bỏ đánh dấu':'Đánh dấu hoàn thành chặng'}</button></dialog>
+    <dialog className="domain-dialog rm-dialog" ref={dialog} aria-labelledby={headingId} aria-describedby={descriptionId} onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close()}}><button className="domain-dialog-close" aria-label="Đóng chi tiết lộ trình" onClick={()=>dialog.current?.close()}><X size={20}/></button><p className="rm-eyebrow">CHẶNG {String(selected.stage+1).padStart(2,'0')} · {stage.title}</p><h2 id={headingId}>{selected.topic?.title??stage.title}</h2><p id={descriptionId}>{selected.topic?.detail??stage.subtitle}</p>{selected.topic ? topicCourse && topicLesson ? <section className="rm-course-list" aria-label="Bài học liên quan"><h3>Bài học liên quan</h3><a className="rm-course-link" href={`${topicCourse.path ?? `/${topicCourse.id}`}?lesson=${encodeURIComponent(topicLesson.id)}`}><BookOpen size={16}/><span><strong>{topicLesson.title}</strong><small>{topicCourse.title}</small></span><ArrowRight size={16}/></a></section> : <div className="rm-topic-updating" role="status"><strong>Đang cập nhật</strong><p>Bài học cho nội dung này đang được bổ sung.</p></div> : <><div className="rm-dialog-goal"><strong>Mục tiêu của chặng</strong><p>{stage.outcome}</p></div><div className="rm-dialog-practice"><strong>Thử sức với một bài thực hành</strong><p>{stage.exercise}</p></div><section className="rm-course-list" aria-label="Lớp học trong chặng"><h3>Lớp học trong chặng</h3><p>Học theo thứ tự dưới đây, kết hợp bài học với thực hành.</p>{stageCourses(stage).map((course, index) => <a key={course.id} className="rm-course-link" href={course.path ?? `/${course.id}`}><BookOpen size={16}/><span><strong>{index + 1}. {course.title}</strong><small>{course.kind} · {course.lessons.length} bài{user ? ` · ${course.lessons.filter(lesson => entries.some(entry => entry.course === course.id && entry.lesson === lesson.id && entry.completed)).length} hoàn thành` : ''}</small></span><ArrowRight size={16}/></a>)}</section><button className={`rm-complete ${completed.includes(stage.id)?'is-complete':''}`} aria-pressed={completed.includes(stage.id)} onClick={()=>toggle(stage.id)}><Check size={16}/>{completed.includes(stage.id)?'Đã hoàn thành chặng · Bấm để bỏ đánh dấu':'Đánh dấu hoàn thành chặng'}</button></>}</dialog>
   </div>
 }

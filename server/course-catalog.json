@@ -1,5 +1,68 @@
 [
   {
+    "id": "theory/product-analytics",
+    "title": "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/product-analytics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/operations-analytics",
+    "title": "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/operations-analytics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/ecommerce-analytics",
+    "title": "E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/ecommerce-analytics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/banking-analytics",
+    "title": "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/banking-analytics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/financial-analytics",
+    "title": "Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/financial-analytics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/data-driven-marketing",
+    "title": "Nền tảng phân tích dữ liệu cho dân Marketing",
+    "kind": "Lý thuyết",
+    "path": "/theory/data-driven-marketing",
+    "mode": "open"
+  },
+  {
+    "id": "theory/domain-knowledge",
+    "title": "Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/domain-knowledge",
+    "mode": "open"
+  },
+  {
+    "id": "theory/growth-analytics",
+    "title": "Growth Analytics - Phân tích dữ liệu tăng trưởng",
+    "kind": "Lý thuyết",
+    "path": "/theory/growth-analytics",
+    "mode": "approval"
+  },
+  {
+    "id": "theory/data-driven",
+    "title": "Data-Driven cho người mới bắt đầu",
+    "kind": "Lý thuyết",
+    "path": "/theory/data-driven",
+    "mode": "approval"
+  },
+  {
     "id": "theory/applied-math",
     "title": "Toán ứng dụng cho Phân tích dữ liệu",
     "kind": "Lý thuyết",
@@ -11,14 +74,16 @@
     "title": "SQL cho Data Analyst (Nâng cao)",
     "kind": "Lý thuyết",
     "path": "/theory/sql-advanced",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/python-data-analyst-advanced",
     "title": "Python cho Data Analyst (Nâng cao)",
     "kind": "Lý thuyết",
     "path": "/theory/python-data-analyst-advanced",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/python-data-analyst-intermediate",
@@ -32,7 +97,8 @@
     "title": "Lập trình Python (Trung cấp)",
     "kind": "Lý thuyết",
     "path": "/theory/python-intermediate",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/python-data-analyst",
@@ -42,11 +108,28 @@
     "mode": "open"
   },
   {
+    "id": "certification/hackerrank-sql",
+    "title": "HackerRank SQL (Cơ bản)",
+    "kind": "Hướng dẫn chứng chỉ",
+    "path": "/certification/sql/guide/hackerrank-sql",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "certification/hackerrank-sql-advanced",
+    "title": "HackerRank SQL (Nâng cao)",
+    "kind": "Hướng dẫn chứng chỉ",
+    "path": "/certification/sql/guide/hackerrank-sql-advanced",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
     "id": "certification/power-bi",
     "title": "PL-300 · Power BI",
     "kind": "Hướng dẫn chứng chỉ",
     "path": "/certification/power-bi/guide/power-bi",
-    "mode": "approval"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "practice/python",
@@ -60,21 +143,24 @@
     "title": "Python cho Data Analyst",
     "kind": "Thực hành",
     "path": "/practice/python-data-analyst",
-    "mode": "approval"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "practice/python-thinking",
     "title": "150 bài tập luyện tư duy với Python",
     "kind": "Thực hành",
     "path": "/practice/python-thinking",
-    "mode": "approval"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "practice/python-visualization",
     "title": "Trực quan hóa dữ liệu bằng Python",
     "kind": "Thực hành",
     "path": "/practice/python-visualization",
-    "mode": "approval"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "practice/sql",
@@ -88,7 +174,8 @@
     "title": "SQL nâng cao",
     "kind": "Thực hành",
     "path": "/practice/sql-advanced",
-    "mode": "approval"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/python",
@@ -106,7 +193,7 @@
   },
   {
     "id": "theory/da101",
-    "title": "DA101 – Nhập môn Data",
+    "title": "DA101 - Nhập môn Data",
     "kind": "Lý thuyết",
     "path": "/theory/da101",
     "mode": "open"
@@ -145,5 +232,74 @@
     "kind": "Lý thuyết",
     "path": "/theory/ai",
     "mode": "open"
+  },
+  {
+    "id": "elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu",
+    "title": "Power BI UI/UX - Nghệ thuật kể chuyện bằng dữ liệu",
+    "kind": "E-learning",
+    "path": "/elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "elearning/nen-tang-sql-cho-nguoi-moi-bat-dau",
+    "title": "SQL vỡ lòng",
+    "kind": "E-learning",
+    "path": "/elearning/nen-tang-sql-cho-nguoi-moi-bat-dau",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "elearning/power-bi",
+    "title": "Power BI vỡ lòng",
+    "kind": "E-learning",
+    "path": "/elearning/power-bi",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "classes/binh-dan-hoc-data",
+    "title": "Lớp DA08 · Tháng 10/2026",
+    "kind": "Học theo lớp",
+    "path": "/courses#binh-dan-hoc-data",
+    "mode": "approval",
+    "scheduleLabel": "Tháng 10/2026",
+    "timeLabel": "20:00 - 22:00",
+    "pricing": "paid",
+    "priceVnd": 5000000,
+    "originalPriceVnd": 5000000,
+    "earlyPriceVnd": 3900000,
+    "discountBefore": "2026-10-25",
+    "startDate": "2026-10-22"
+  },
+  {
+    "id": "classes/binh-dan-hoc-data-2026-11",
+    "title": "Lớp DA09 · Tháng 11/2026",
+    "kind": "Học theo lớp",
+    "path": "/courses#binh-dan-hoc-data-2026-11",
+    "mode": "approval",
+    "pricing": "paid",
+    "priceVnd": 5000000,
+    "originalPriceVnd": 5000000,
+    "earlyPriceVnd": 3500000,
+    "discountBefore": "2026-11-15",
+    "scheduleLabel": "Tháng 11/2026",
+    "timeLabel": "Lịch học chi tiết sẽ được thông báo",
+    "startDate": "2026-11-22"
+  },
+  {
+    "id": "classes/binh-dan-hoc-data-2026-12",
+    "title": "Lớp DA10 · Tháng 12/2026",
+    "kind": "Học theo lớp",
+    "path": "/courses#binh-dan-hoc-data-2026-12",
+    "mode": "approval",
+    "pricing": "paid",
+    "priceVnd": 5000000,
+    "originalPriceVnd": 5000000,
+    "earlyPriceVnd": 2900000,
+    "discountBefore": "2026-12-15",
+    "scheduleLabel": "Tháng 12/2026",
+    "timeLabel": "Lịch học chi tiết sẽ được thông báo",
+    "startDate": "2026-12-22"
   }
 ]

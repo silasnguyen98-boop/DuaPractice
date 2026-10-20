@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Bot, ChartColumn, FileSpreadsheet, Sparkles } from 'lucide-react'
+import { Bot, ChartColumn, FileSpreadsheet, Sparkles } from 'lucide-react'
 
 const tools = [
   { name: 'Claude', icon: Bot, tag: 'Tệp → phân tích → báo cáo', description: 'Đọc dữ liệu, hỗ trợ làm sạch, phân tích thống kê và tạo biểu đồ hoặc tệp báo cáo.', example: 'Đưa bảng doanh thu và yêu cầu tính riêng từng kênh, kèm các bước tính và nhận xét.', check: 'Kiểm tra bộ lọc, đơn vị và số liệu trong tệp kết quả.', url: 'https://www.anthropic.com/news/create-files' },
@@ -30,7 +30,6 @@ export default function AiToolsExplorer() {
         <tr><th scope="row">Copilot trong Excel</th><td>Hỗ trợ công thức, hỏi đáp dữ liệu và khám phá xu hướng trong tệp Excel.</td><td>Người thường xuyên tổng hợp và phân tích bằng Excel.</td><td>Kiểm tra cấu trúc bảng, phạm vi tính và điều kiện sử dụng Copilot của tài khoản.</td></tr>
       </tbody>
     </table></div>
-    <p className="ai-doc-small">Nguồn chính thức: <a href="https://help.openai.com/en/articles/8437071-advanced-data-analysis" target="_blank" rel="noopener noreferrer">ChatGPT</a>, <a href="https://www.anthropic.com/news/create-files" target="_blank" rel="noopener noreferrer">Claude</a>, <a href="https://blog.google/products-and-platforms/products/workspace/gemini-google-sheets-state-of-the-art/" target="_blank" rel="noopener noreferrer">Gemini trong Sheets</a>, <a href="https://support.microsoft.com/en-us/excel/get-direct-answers-to-your-data-analysis-questions" target="_blank" rel="noopener noreferrer">Copilot trong Excel</a>.</p>
     <h2>Bạn muốn AI hỗ trợ việc gì?</h2>
     <div className="ai-visual-switch" role="group" aria-label="Chọn tình huống phân tích">{scenarios.map((item, index) => <button key={item.label} aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.label}</button>)}</div>
     <div className="ai-tool-recommendation" aria-live="polite"><strong>Có thể bắt đầu với: {scenario.picks.join(', ')}</strong><p>{scenario.reason}</p></div>
@@ -38,7 +37,6 @@ export default function AiToolsExplorer() {
       <div className="ai-tool-heading"><tool.icon size={22} aria-hidden="true" /><h3>{tool.name}</h3></div>
       <span className="ai-tool-tag">{tool.tag}</span><p>{tool.description}</p>
       <details><summary>Xem ví dụ & cách kiểm tra</summary><p><strong>Ví dụ:</strong> {tool.example}</p><p><strong>Đối chiếu:</strong> {tool.check}</p></details>
-      <a href={tool.url} target="_blank" rel="noopener noreferrer">Tài liệu chính thức<ArrowUpRight size={14} /></a>
     </article>)}</div>
     <p className="ai-doc-small">Tham khảo tính năng ngày 07/10/2026. Khả năng sử dụng tùy gói và cấu hình tài khoản. Các tình huống trên là gợi ý thực hành, không phải xếp hạng công cụ.</p>
   </section>

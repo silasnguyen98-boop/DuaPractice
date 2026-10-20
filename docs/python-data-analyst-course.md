@@ -58,3 +58,9 @@ npm run lint
 Script Python chạy toàn bộ đáp án/kiểm thử, kiểm tra code khởi đầu chưa được chấp nhận và đối chiếu độc lập KPI, cleaning, merge. Playwright kiểm tra route, danh mục, tiến độ tách biệt, giao diện 1440px/390px, và chạy bài Excel/cleaning/retention/scatter qua Pyodide thực.
 
 Nguồn tham chiếu cú pháp: [pandas — 10 minutes](https://pandas.pydata.org/docs/user_guide/10min.html), [Missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html), [Merge, join, concatenate](https://pandas.pydata.org/docs/user_guide/merging.html). [Pyodide — Loading packages](https://pyodide.org/en/stable/usage/loading-packages.html). KPI là định nghĩa cụ thể của các bài tập này.
+
+## Quyền học Python cho Data Analyst (Nâng cao)
+
+`theory/python-data-analyst-advanced` dành riêng cho Pro (`student`) và Admin, không phải lớp miễn phí. Chính sách mặc định: `mode=approval`, `pricing=members`; tài khoản Pro/Admin ghi danh được học ngay như các lớp tự học Pro khác. API ghi danh, kiểm tra quyền và lưu tiến độ đều kiểm tra loại tài khoản. Danh sách lớp và trang học chặn tài khoản Free kể cả khi còn ghi danh approved cũ. Danh mục hạn chế nằm trong `server/pro-only-courses.json`.
+
+Kiểm thử: `node --test server/python-advanced-pro.test.mjs` (Node 24) và `npx playwright test tests/pro-enrollment.spec.ts --workers=1`. Build cả web/auth. Khi chuyển chính sách production, sao lưu SQLite trước và chỉ xóa ghi danh Free của đúng lớp; giữ tiến độ và ghi danh Pro/Admin.

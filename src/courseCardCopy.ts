@@ -1,5 +1,8 @@
 // Refresh previous default descriptions without replacing custom admin copy.
 const previousDescriptions: Record<string,string> = {
+  "Đo lường thu hút, chuyển đổi, giữ chân và doanh thu; tìm điểm nghẽn và tối ưu tăng trưởng. 8 chương · 24 bài · Không yêu cầu lập trình.": "Hiểu hành vi khách hàng, tìm điểm nghẽn và cải thiện tăng trưởng.",
+  "Từ yêu cầu tư duy dữ liệu trong JD đến cách đọc chỉ số, phân tích vấn đề và ra quyết định. 7 chương · 21 bài · Không yêu cầu đầu vào.": "Đọc số liệu, tìm nguyên nhân và ra quyết định có căn cứ.",
+
   "1 bài giới thiệu và 36 bài trong 12 nhóm, kèm 12 tình huống nhiều bước: phân tích cơ cấu, tăng trưởng, chuẩn hóa, phân rã chênh lệch và kiểm tra kết luận.": "Tính tỷ lệ, đọc tăng trưởng và so sánh dữ liệu trong công việc.",
   "Hiểu vai trò Data Analyst, KPI và quy trình phân tích.": "Hiểu nghề phân tích dữ liệu và cách đi từ câu hỏi đến kết luận.",
   "Đặt câu hỏi, đọc bằng chứng và đưa ra quyết định.": "Đặt câu hỏi sắc hơn, kiểm tra bằng chứng và tránh kết luận vội.",

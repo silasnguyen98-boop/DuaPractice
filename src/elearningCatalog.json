@@ -1,0 +1,527 @@
+[
+  {
+    "id": "elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu",
+    "slug": "power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu",
+    "title": "Power BI UI/UX - Nghệ thuật kể chuyện bằng dữ liệu",
+    "description": "Thiết kế dashboard Power BI, bố cục trực quan và kể chuyện bằng dữ liệu.",
+    "instructor": "Dứa Data",
+    "subject": "power-bi",
+    "path": "/elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu",
+    "lessons": [
+      {
+        "id": "9042d275-64c1-4a36-99a1-b37c1861ef7e",
+        "title": "Lời mở đầu"
+      },
+      {
+        "id": "4666abdd-a408-45ae-97b9-3bc984ad812e",
+        "title": "Tổng kết đầu ra khóa học"
+      },
+      {
+        "id": "3bb838f5-ae32-4810-81f0-baa192b75836",
+        "title": "Tài liệu kèm theo 👇( Dưới phần mô tả) 👇"
+      },
+      {
+        "id": "329e5d40-5921-498f-90ee-23674ff4f7e8",
+        "title": "Tại sao UI đóng vai trò quan trọng trong Power BI Dashboard"
+      },
+      {
+        "id": "14d02d4a-0dd9-4179-88fe-3512967bc8fc",
+        "title": "Tại sao UX đóng vai trò quan trọng trong Power BI Dashboard"
+      },
+      {
+        "id": "27961794-8967-4245-aa7e-c35ea791c2d1",
+        "title": "Nguyên tắc 1: Tư duy thiết kế hướng người dùng"
+      },
+      {
+        "id": "b8eb2a99-10d8-4173-8e4a-a1b844a2dd8a",
+        "title": "Nguyên tắc 2: Nguyên tắc chọn biểu đồ"
+      },
+      {
+        "id": "f210cbf1-12d7-4256-9c8d-16ebd2735d70",
+        "title": "Nguyên tắc 3: Nguyên tắc chọn màu sắc"
+      },
+      {
+        "id": "0eb6d249-1cb5-4647-9d3c-e218e13ff83e",
+        "title": "Bố cục và Khoảng trắng trong Dashboard"
+      },
+      {
+        "id": "9cc3c752-7ea5-4bcc-bff8-e33804df88a2",
+        "title": "Giới thiệu chương"
+      },
+      {
+        "id": "0e7f4fb3-4764-40bd-8c92-b2a99b9b8822",
+        "title": "Thiết kế background Home Page"
+      },
+      {
+        "id": "4cc24a88-b1f4-4f3f-a300-84e65f6c07d4",
+        "title": "Thiết kế background Report Page"
+      },
+      {
+        "id": "e6976335-93df-42af-b336-11bf0179e03c",
+        "title": "Thiết kế background Help Page"
+      },
+      {
+        "id": "f2f20cfc-cad7-4ed4-9aa4-e2bde3e3dc2e",
+        "title": "Sử dụng power query để import dữ liệu vào báo cáo"
+      },
+      {
+        "id": "a9b0af3f-e7d1-43be-9fb9-14377ed18827",
+        "title": "Thiết kế thanh Header Report Page"
+      },
+      {
+        "id": "ea7a6d51-ae06-44a6-bd97-b938b1d2677d",
+        "title": "Thiết kế thanh điều hướng Navigaion Report Page"
+      },
+      {
+        "id": "3a482f96-2f96-4862-8b30-f28f838f0211",
+        "title": "Tạo card visual Report Page"
+      },
+      {
+        "id": "6691b619-85a6-4a61-9c1a-200405d7cd0c",
+        "title": "Tạo biểu đồ đường Sales by Period"
+      },
+      {
+        "id": "dee53f28-2aa1-46e8-b70e-37c98f94ca73",
+        "title": "Tạo biểu đồ tròn Sales by Segment"
+      },
+      {
+        "id": "7b622b27-ce5e-4ed6-a02a-7a9eecb1f50a",
+        "title": "Tạo biểu đồ cột Sales by Category"
+      },
+      {
+        "id": "8ab2b37a-64d5-4e07-b287-e2635e2220ae",
+        "title": "Tạo bảng dữ liệu Top 10 Products by Sales"
+      },
+      {
+        "id": "0e491a22-c1a7-4dd7-b0e0-e872e4769d70",
+        "title": "Thiết lập Visual Interaction"
+      },
+      {
+        "id": "eee83fd2-0334-4384-a3ab-4a962741b625",
+        "title": "Tạo Profit View và Order View"
+      },
+      {
+        "id": "25082021-dcf2-439b-bf52-dd2af3d8f61e",
+        "title": "Tạo Bookmark và tích hợp vào thanh Navigation"
+      },
+      {
+        "id": "57a74436-e9b9-443b-8375-2e3f3bade11f",
+        "title": "Thiết kế Home Report P1"
+      },
+      {
+        "id": "41fa012e-d13c-493e-b916-d241844da88b",
+        "title": "Thiết kế Home Report P2"
+      },
+      {
+        "id": "818b093c-9850-474d-ab81-6d5cc2bc4c3d",
+        "title": "Thiết kế Help Report"
+      }
+    ],
+    "moduleCount": 4,
+    "durationMinutes": 0,
+    "image": "/images/elearning/power-bi-ui-ux-nghe-thuat-ke-chuyen-bang-du-lieu.png",
+    "enrollmentRequirement": "Hoàn thành đồ án cuối khóa lớp Bình Dân học Data."
+  },
+  {
+    "id": "elearning/nen-tang-sql-cho-nguoi-moi-bat-dau",
+    "slug": "nen-tang-sql-cho-nguoi-moi-bat-dau",
+    "title": "SQL vỡ lòng",
+    "description": "Bắt đầu với SQL, truy vấn dữ liệu và xây dựng nền tảng phân tích.",
+    "instructor": "Đội Ngũ DUA Edu",
+    "subject": "sql",
+    "path": "/elearning/nen-tang-sql-cho-nguoi-moi-bat-dau",
+    "lessons": [
+      {
+        "id": "bffea6f3-7081-4b07-9b2b-22d18453d7a9",
+        "title": "Giới thiệu chương trình học"
+      },
+      {
+        "id": "343c49e3-e0ea-4238-8b11-a8561f884d51",
+        "title": "Tài liệu ( dưới phần mô tả )  👇"
+      },
+      {
+        "id": "a835ff4e-a367-4739-ba12-0ceb370dafb5",
+        "title": "Tạo CSDL và thêm mới dữ liệu"
+      },
+      {
+        "id": "cb9335e6-aea4-41b9-a412-ad0810f1e03d",
+        "title": "Bài 1: Bảng dữ liệu và SQL syntax"
+      },
+      {
+        "id": "1e6dd7c4-fd10-4bff-8ce8-8130a27c47d5",
+        "title": "Bài 2: Câu lệnh Select và Alias"
+      },
+      {
+        "id": "d9520832-9ea0-4536-ba53-16b5601c66d3",
+        "title": "Bài 3: Top + Order by + Distinct"
+      },
+      {
+        "id": "7ba7592a-015f-4506-93c2-06dc461832fe",
+        "title": "Bài 4: Câu lệnh tạo bảng và các loại dữ liệu cơ bản của bảng"
+      },
+      {
+        "id": "cb552026-d13b-4d6e-a6c9-751778827723",
+        "title": "Bài 5: Câu lệnh INSERT INTO để thêm dữ liệu vào bảng"
+      },
+      {
+        "id": "7e5842a0-0844-4380-980a-8a0ccda7f42c",
+        "title": "Bài 6: Cập nhật dữ liệu và xóa dữ liệu trong SQL"
+      },
+      {
+        "id": "33ed9c66-6b3b-4fcf-a016-09b1a8a2b6d3",
+        "title": "Bài 1: Mệnh đề WHERE"
+      },
+      {
+        "id": "7d521d70-b465-4fb3-b3cd-7a2daed769bc",
+        "title": "Bài 2: Các biểu thức toán học"
+      },
+      {
+        "id": "ba545ab5-cce7-4841-80e3-65e8ad490804",
+        "title": "Bài 3: Câu lệnh SELECT kết hợp điều kiện ( AND & OR & NOT)"
+      },
+      {
+        "id": "f2858041-41f9-4dd9-884a-23d62782dc5a",
+        "title": "Bài 4: Câu lệnh SELECT kết hợp điều kiện ( IN & BETWEEN)"
+      },
+      {
+        "id": "554dfd4e-fffd-4b6c-8adc-611e5ab688ef",
+        "title": "Bài 5: Từ khóa LIKE"
+      },
+      {
+        "id": "08ac035a-6679-4b8e-a48f-5ab46b026092",
+        "title": "Bài 6: Các hàm xử lý chuỗi cơ bản"
+      },
+      {
+        "id": "e3596507-ee83-4a59-ab84-3e36b6e511a0",
+        "title": "Bài 7: Các hàm xử lý chuỗi cơ bản 2"
+      },
+      {
+        "id": "7a12a6c7-49fb-4e44-b15a-843b26f8d8e3",
+        "title": "Bài 8: Các hàm xử lý thời gian"
+      },
+      {
+        "id": "30d008c1-344b-4885-846d-e649cda2c84e",
+        "title": "Bài 9: Kiểu dữ liệu NULL"
+      },
+      {
+        "id": "94ea57fa-1ab5-4ece-b748-3df3c9cad094",
+        "title": "Bài 10: Sử dụng CASE WHEN để nhóm kết quả trong câu truy vấn"
+      },
+      {
+        "id": "42a5a346-5007-44ba-848d-7ba73fd86e45",
+        "title": "Bài 1: Các Aggregate Function cơ bản"
+      },
+      {
+        "id": "56190ff7-4aae-4f63-8fe9-088d562c1a05",
+        "title": "Bài 2: Hiểu nguyên lý và cách sử dụng Group By"
+      },
+      {
+        "id": "8d1d619f-5142-411f-98a1-69dab2b09993",
+        "title": "Bài 3: Group by"
+      },
+      {
+        "id": "989a17fc-925d-4b04-8665-f5ebb644a40e",
+        "title": "Bài 4: Thực hành với Group by"
+      },
+      {
+        "id": "55008cb8-6153-4067-acfb-7a8f52ca45a6",
+        "title": "Bài 5: HAVING – Lọc nhóm dữ liệu sau khi Group By"
+      },
+      {
+        "id": "9f8a65b8-1f6e-48b9-9209-7f9776df4035",
+        "title": "Bài 6: SQL Thực Sự Chạy Như Thế Nào?"
+      },
+      {
+        "id": "385203fe-0a63-4e85-9333-d3080e448c38",
+        "title": "Bài 1: UNION – Gộp dữ liệu theo chiều dọc"
+      },
+      {
+        "id": "48b62c5e-fc1a-4248-ac6e-7491bed46fa7",
+        "title": "Bài 2: Tổng quan về JOIN"
+      },
+      {
+        "id": "1afbe535-cad3-4c23-a1c6-8a4964525ec2",
+        "title": "Bài 3: INNER JOIN lý thuyết"
+      },
+      {
+        "id": "251e230b-50b2-4af8-9ae5-57f653b161b0",
+        "title": "Bài 4: INNER JOIN thực hành"
+      },
+      {
+        "id": "3df64232-dad9-4616-96e0-b1af09ab12cc",
+        "title": "Bài 5: LEFT JOIN lý thuyết"
+      },
+      {
+        "id": "9ed33752-42e9-4fde-b5fa-cff47a427489",
+        "title": "Bài 6: LEFT JOIN thực hành"
+      },
+      {
+        "id": "bfb20bbe-daf1-419a-b1fa-0a8845f9f739",
+        "title": "Bài 7: FULL JOIN"
+      },
+      {
+        "id": "6f9e27e8-c1c2-48b0-9c71-9539a9aadff6",
+        "title": "Bài 1: Subquery – Truy vấn lồng"
+      },
+      {
+        "id": "a6c92e00-c10e-4048-bf12-05d1384a4e55",
+        "title": "Bài 2: Subquery – thực hành"
+      },
+      {
+        "id": "b7b84374-f55b-40b3-92bc-bcccbafdfd2b",
+        "title": "Bài 3: CTE (Common Table Expression)"
+      },
+      {
+        "id": "62c6b92e-e494-4c97-8bd0-e38be89cba5c",
+        "title": "Bài 4: So sánh CTE và TOP + ORDER BY"
+      },
+      {
+        "id": "79e77fab-f3a2-4a97-a9d5-6174d358d14d",
+        "title": "Bài 5: Window Function : RANK, DENSE_RANK, ROW NUMBER"
+      },
+      {
+        "id": "39d2648f-8fd3-4f26-b1ed-c45cf01b2abe",
+        "title": "Bài 6: Window Function nâng cao: PARTITION BY"
+      },
+      {
+        "id": "3cb2dd29-fc5d-4792-9966-34deb9f0fc0d",
+        "title": "Bài 7: Tối ưu câu lệnh SQL"
+      },
+      {
+        "id": "f1319251-3f5a-41ae-87dd-f04112347e32",
+        "title": "Bài 8: VIEW – Bảng ảo trong SQL"
+      },
+      {
+        "id": "540168f0-9a9f-4976-b3e8-040ee7d5c70d",
+        "title": "Bài 1: Bài tập thực hành"
+      },
+      {
+        "id": "f423a411-e07e-410e-9a89-2527b8f60d75",
+        "title": "Bài 1: Dự án cuối khóa"
+      },
+      {
+        "id": "f394e5ff-8c63-4742-b11a-fdda1759f924",
+        "title": "Tổng kết"
+      }
+    ],
+    "moduleCount": 11,
+    "durationMinutes": 0,
+    "image": "/images/elearning/nen-tang-sql-cho-nguoi-moi-bat-dau.png",
+    "enrollmentRequirement": ""
+  },
+  {
+    "id": "elearning/power-bi",
+    "slug": "power-bi",
+    "title": "Power BI vỡ lòng",
+    "description": "Kết nối và làm sạch dữ liệu, xây dựng mô hình và tạo báo cáo với Power BI.",
+    "instructor": "Đội Ngũ DUA Edu",
+    "subject": "power-bi",
+    "path": "/elearning/power-bi",
+    "lessons": [
+      {
+        "id": "e642d3d3-e807-4844-9770-59f452ae73c6",
+        "title": "Bài 1: Tài liệu kèm theo khoá học"
+      },
+      {
+        "id": "696c25a2-c14c-4b26-a48c-baea93d6fa1a",
+        "title": "Bài 1: Lời nói đầu"
+      },
+      {
+        "id": "57eb3ff6-6937-4ee0-95a9-8a119436c7cf",
+        "title": "Bài 2: Giới thiệu cơ bản về giao diện của Power BI"
+      },
+      {
+        "id": "46ba7afa-9d92-4dfe-81f6-7965b3069cad",
+        "title": "Bài 3: Workflow quy trình làm việc với Power BI Desktop"
+      },
+      {
+        "id": "5287d51a-5ec4-4fd5-b9a0-306f591aa89c",
+        "title": "Bài 1: Load dữ liệu mẫu"
+      },
+      {
+        "id": "1016a255-6241-4524-9b0c-c19d27bcfad3",
+        "title": "Bài 2: Làm quen với giao diện Power Querry Editor"
+      },
+      {
+        "id": "f70c56a2-a5bb-4334-aaa2-c1a03d6aac53",
+        "title": "Bài 3: Xoá dòng và xử lý tiêu đề của bảng"
+      },
+      {
+        "id": "c0c86a10-ec5b-4230-a834-7c6521abe8a1",
+        "title": "Bài 4: Loại bỏ dòng dữ liệu lỗi"
+      },
+      {
+        "id": "0c6ff79e-e3f3-4ba2-a996-4d45701e813f",
+        "title": "Bài 5: Append Query"
+      },
+      {
+        "id": "a18be537-045e-4b01-992d-4b120e70b7ac",
+        "title": "Bài 6: Replace Values"
+      },
+      {
+        "id": "447c4d64-2230-4cdf-8550-ddebbe1739d2",
+        "title": "Bài 7: Xử lý kiểu dữ liệu"
+      },
+      {
+        "id": "f901dae9-cf0d-4424-9690-ccc9ceae78d0",
+        "title": "Bài 8: Xử lý dữ liệu với unpivot"
+      },
+      {
+        "id": "9c5071e4-9464-4e7d-a99c-18e556918375",
+        "title": "Bài 1: Kiến thức cơ bản về Fact và Dimension"
+      },
+      {
+        "id": "9e9d02d5-6586-40be-a4ef-85c66ac7f079",
+        "title": "Bài 2: Kiến thức cơ bản về Dim và Fact"
+      },
+      {
+        "id": "861dc0c2-eb65-4912-8b97-40692a83c083",
+        "title": "Bài 3: Các loại Fact"
+      },
+      {
+        "id": "731e5926-5c39-4831-9d91-2f50ea97eb59",
+        "title": "Bài 4: Cấu trúc bảng Fact"
+      },
+      {
+        "id": "c8041214-c2d2-4abc-a863-b7a256b8f107",
+        "title": "Bài 5: Information Grain"
+      },
+      {
+        "id": "1a6111df-43a8-4a4c-8dd3-eea4a52734b7",
+        "title": "Bài 6: Nhân bản và tham chiếu query"
+      },
+      {
+        "id": "7603ed5b-630c-4d2d-9220-7f6f0d0a6f50",
+        "title": "Bài 1: Tạo query tham chiếu và thiết lập dimension"
+      },
+      {
+        "id": "fd5836c1-8e84-4392-8305-e0f5bb0658b1",
+        "title": "Bài 2: Hoàn thiện bảng dKhachhang"
+      },
+      {
+        "id": "a892b695-4b01-4c3f-b056-c14bc98e7d45",
+        "title": "Bài 3: Hoàn thành bảng dSanpham"
+      },
+      {
+        "id": "52f7dc5c-2bd7-4802-ba44-17d32287144b",
+        "title": "Bài 4: Hoàn thiện bảng dChanel"
+      },
+      {
+        "id": "d0b40a66-de65-4f94-a4f4-924573da8e0b",
+        "title": "Bài 5: Tạo liên kết giữa bảng Fact_sales với bảng dKhachhang"
+      },
+      {
+        "id": "99abec7c-9ea6-4799-b5e9-2a65c9d7b637",
+        "title": "Bài 6: Tạo liên kết giữa bảng Fact_sales với bảng dSanpham"
+      },
+      {
+        "id": "632676ed-e9a5-4f27-b1e1-785d691b9377",
+        "title": "Bài 7: Tạo liên kết giữa bảng Fact_sales với bảng dChanel"
+      },
+      {
+        "id": "1126b85f-5736-4e6f-97d8-e4e4ec28afe5",
+        "title": "Bài 8: Các loại JOIN"
+      },
+      {
+        "id": "44f317b8-9498-40d0-83df-02a1c92517b9",
+        "title": "Bài 9: Khái niêm Cardinary trong Power BI"
+      },
+      {
+        "id": "e4a89ab6-53d4-46ad-b73a-0472d21465ef",
+        "title": "Bài 10: Quan hệ và Star Schema"
+      },
+      {
+        "id": "becbc1c4-41e6-457d-91e4-03772ae4155b",
+        "title": "Bài 11: Enable Load"
+      },
+      {
+        "id": "b4380759-2e78-4e7e-8ab1-fde6f8ee244c",
+        "title": "Bài 1: Giới thiệu về ngôn ngữ DAX"
+      },
+      {
+        "id": "a8dc549a-16ea-4821-9165-5ce69a9f851e",
+        "title": "Bài 2: So sánh Measure và Caculated Column"
+      },
+      {
+        "id": "a4caf875-6247-49ab-b919-e167fc264806",
+        "title": "Bài 3: Tạo Calculated Column đầu tiên"
+      },
+      {
+        "id": "79c71272-244c-42c8-8386-1a0b5a216fa2",
+        "title": "Bài 4: Tạo Measures cơ bản"
+      },
+      {
+        "id": "03e49d55-6930-4b7b-994f-65d2909af486",
+        "title": "Bài 5: Tạo bảng DATATABLE"
+      },
+      {
+        "id": "40d80d14-1274-4d64-a7de-aa2d1dfa698c",
+        "title": "Bài 6: Tạo bảng Date Table"
+      },
+      {
+        "id": "9d4b9455-3f55-45c6-9e83-7c2c5d076693",
+        "title": "Bài 7: Tạo liên kết giữa bảng Fact_sales với bảng Date Table"
+      },
+      {
+        "id": "98714584-249e-4229-b8f5-91e38948ab73",
+        "title": "Bài 8: Các hàm thông dụng trong Power BI"
+      },
+      {
+        "id": "69a2f630-91ba-4521-9948-4ee81d39fae9",
+        "title": "Bài 9: Hàm SUMX"
+      },
+      {
+        "id": "8cfd6e82-2211-4410-910f-2ff82bff0423",
+        "title": "Bài 10: Hàm CALCULATE"
+      },
+      {
+        "id": "600d2cc3-1d56-499f-ad9e-e8fd6787827c",
+        "title": "Bài 11: Hàm DIVIDE"
+      },
+      {
+        "id": "177c4377-80a0-4347-ac05-f785921c6107",
+        "title": "Bài 12: Viết Measure gọn hơn với VAR"
+      },
+      {
+        "id": "27316d7b-c113-4c31-a0ec-8a6acb372da0",
+        "title": "Bài 1: Giới thiệu về Dashboard trong Case Study"
+      },
+      {
+        "id": "22d97fee-f0b6-4974-b1de-dd116da42c03",
+        "title": "Bài 2: Tổng số đơn hàng & tổng số khách hàng"
+      },
+      {
+        "id": "aab6520e-752b-45d6-8a9d-c6f9bd1cbd99",
+        "title": "Bài 3: Tổng doanh thu"
+      },
+      {
+        "id": "367c3731-3d41-4353-b779-b60dbff2e1eb",
+        "title": "Bài 4: Tổng chi phí"
+      },
+      {
+        "id": "bd2c6731-74be-4d29-84d2-8a71af45f0fa",
+        "title": "Bài 5: Tổng lợi nhuận"
+      },
+      {
+        "id": "92a1e3e7-f887-4cdc-bd50-fb9cd250198e",
+        "title": "Bài 6: Tạo biểu đồ cơ cấu doanh thu theo loại sản phẩm"
+      },
+      {
+        "id": "8417ac5a-3303-4b4e-8cbf-1fb01204d0c5",
+        "title": "Bài 7: Hiệu quả kinh doanh theo loại hàng"
+      },
+      {
+        "id": "ba522618-7906-4f2a-b9ba-d24c61eb647d",
+        "title": "Bài 8: Cơ cấu doanh thu theo vùng miền & top 5 sản phẩm có doanh thu cao nhất"
+      },
+      {
+        "id": "f8ad6094-571e-471b-9c12-bdd353af9054",
+        "title": "Bài 9: Biến động doanh thu, chi phí, lợi nhuận theo tháng & doanh thu theo phương thức thanh toán"
+      }
+    ],
+    "moduleCount": 8,
+    "durationMinutes": 0,
+    "image": "/images/elearning/power-bi.png",
+    "enrollmentRequirement": ""
+  }
+]

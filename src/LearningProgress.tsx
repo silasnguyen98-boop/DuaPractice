@@ -27,17 +27,27 @@ function ProgressSession({ userId, student, children }: { userId?: string; stude
     if (!userId || saving.current || !alive.current) return
     saving.current = true
     setStatus('Đang đồng bộ...')
+    const failed = new Set<string>()
+    let reason = ''
     try {
-      while (pending.current.size) {
+      while ([...pending.current.keys()].some(key => !failed.has(key))) {
         for (const [key, value] of pending.current) {
           if (!alive.current) return
-          const response = await fetch('/api/learning/progress', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...value, code: value.code ?? undefined }) })
-          if (!response.ok) throw new Error('sync')
-          if (pending.current.get(key) === value) pending.current.delete(key)
-          backup()
+          if (failed.has(key)) continue
+          try {
+            const response = await fetch('/api/learning/progress', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...value, code: value.code ?? undefined }) })
+            if (!response.ok) {
+              reason = response.status === 401 ? 'Phiên đăng nhập đã hết hạn.' : response.status === 403 ? 'Có bản nháp thuộc lớp chưa được cấp quyền học.' : response.status === 400 ? 'Có bản nháp chưa được hệ thống chấp nhận.' : 'Kết nối hoặc dịch vụ đang gián đoạn.'
+              failed.add(key)
+              continue
+            }
+            if (pending.current.get(key) === value) pending.current.delete(key)
+            backup()
+            window.dispatchEvent(new Event('datalab-progress-saved'))
+          } catch {failed.add(key); reason = 'Không kết nối được máy chủ.'}
         }
       }
-      if (alive.current && !pending.current.size) setStatus('Đã đồng bộ theo tài khoản')
+      if (alive.current) setStatus(pending.current.size ? `Chưa đồng bộ được một số bản nháp. ${reason} Bản nháp vẫn được giữ trên thiết bị này.` : 'Đã đồng bộ theo tài khoản')
     } catch { if (alive.current) setStatus('Chưa đồng bộ được. Bản nháp được giữ trên thiết bị này.') }
     finally { saving.current = false }
   }, [userId, backup])

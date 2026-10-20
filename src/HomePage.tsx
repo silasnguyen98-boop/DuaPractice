@@ -1,3 +1,4 @@
+import SiteFooter from './SiteFooter'
 import { ArrowRight, BookOpen, Code2, Award, Map, Layers, Compass, Sparkles } from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import type useLearningRoute from './useLearningRoute'
@@ -26,7 +27,7 @@ export default function HomePage({ route }: { route: ReturnType<typeof useLearni
       </section>
       <section className="home-explore"><div className="home-section-heading"><p className="home-kicker">HỌC THEO CÁCH CỦA BẠN</p><h2>Một nơi để hiểu, làm và tiến bộ.</h2><p>Chọn điểm bắt đầu phù hợp với mục tiêu của bạn.</p></div><div className="home-cards">{destinations.map(({href, icon: Icon, number, title, text, label}) => <a className="home-card" href={href} key={href}><div className="home-card-top"><Icon size={24} /><span>{number}</span></div><h3>{title}</h3><p>{text}</p><span className="home-card-link">{label}<ArrowRight size={17} /></span></a>)}</div></section>
       <section className="home-roadmap"><div className="home-roadmap-icon"><Map size={30} /></div><div><p className="home-kicker">ĐI TỪNG BƯỚC, ĐI XA HƠN</p><h2>Chưa biết bắt đầu từ đâu?</h2><p>Khám phá lộ trình học để kết nối kiến thức với mục tiêu của bạn.</p></div><a href="/roadmap">Xem lộ trình<ArrowRight size={18} /></a></section>
-      <footer className="home-footer"><span><strong>data<span>lab</span></strong> · Một sản phẩm của DUA Edu</span><a href="/my-learning">Việc học của tôi<ArrowRight size={14} /></a></footer>
+      <SiteFooter/>
     </main>
   </div>
 }

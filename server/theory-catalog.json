@@ -1,5 +1,122 @@
 [
   {
+    "id": "data-driven-marketing",
+    "title": "Nền tảng phân tích dữ liệu cho dân Marketing",
+    "description": "Nền tảng Marketing dựa trên dữ liệu: đọc hiểu chỉ số, đánh giá chiến dịch và ra quyết định có căn cứ.",
+    "level": "Cơ bản",
+    "tag": "Marketing",
+    "course": "theory/data-driven-marketing",
+    "group": "data-literacy",
+    "subject": "da101",
+    "cover": "mindset",
+    "sortOrder": 0,
+    "visible": true
+  },
+  {
+    "id": "domain-knowledge",
+    "title": "Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst",
+    "description": "Hiểu nghiệp vụ các ngành để đặt câu hỏi, chọn KPI và đưa ra đề xuất kinh doanh. Bắt đầu với Marketing Data Analytics.",
+    "level": "Trung cấp",
+    "tag": "Marketing",
+    "course": "theory/domain-knowledge",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "foundation",
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
+    "id": "financial-analytics",
+    "title": "Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst",
+    "description": "Phân tích doanh thu, chi phí, lợi nhuận, ngân sách và dòng tiền; xây báo cáo tài chính có thể đối soát.",
+    "level": "Trung cấp",
+    "tag": "Finance",
+    "course": "theory/financial-analytics",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "dashboard",
+    "sortOrder": 2,
+    "visible": true
+  },
+  {
+    "id": "banking-analytics",
+    "title": "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst",
+    "description": "Phân tích khách hàng, tiền gửi, tín dụng, giao dịch, rủi ro và hiệu quả chi nhánh ngân hàng.",
+    "level": "Trung cấp",
+    "tag": "Banking",
+    "course": "theory/banking-analytics",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "dashboard",
+    "sortOrder": 3,
+    "visible": true
+  },
+  {
+    "id": "ecommerce-analytics",
+    "title": "E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst",
+    "description": "Phân tích đơn hàng, doanh thu, sản phẩm, khách hàng, chuyển đổi, giao nhận và hiệu quả thương mại điện tử.",
+    "level": "Trung cấp",
+    "tag": "E-commerce",
+    "course": "theory/ecommerce-analytics",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "dashboard",
+    "sortOrder": 4,
+    "visible": true
+  },
+  {
+    "id": "operations-analytics",
+    "title": "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst",
+    "description": "Phân tích quy trình, năng suất, SLA, khối lượng công việc, chất lượng và hiệu quả sử dụng nguồn lực doanh nghiệp.",
+    "level": "Trung cấp",
+    "tag": "Operations",
+    "course": "theory/operations-analytics",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "dashboard",
+    "sortOrder": 5,
+    "visible": true
+  },
+  {
+    "id": "product-analytics",
+    "title": "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst",
+    "description": "Phân tích hành vi, onboarding, activation, engagement, feature adoption, retention và thử nghiệm cải tiến sản phẩm số.",
+    "level": "Trung cấp",
+    "tag": "Digital Product",
+    "course": "theory/product-analytics",
+    "group": "domain",
+    "subject": "da101",
+    "cover": "dashboard",
+    "sortOrder": 6,
+    "visible": true
+  },
+  {
+    "id": "growth-analytics",
+    "title": "Growth Analytics - Phân tích dữ liệu tăng trưởng",
+    "description": "Hiểu hành vi khách hàng, tìm điểm nghẽn và cải thiện tăng trưởng.",
+    "level": "Cơ bản",
+    "tag": "Growth Analytics",
+    "course": "theory/growth-analytics",
+    "group": "mindset",
+    "subject": "growth-analytics",
+    "cover": "statistics",
+    "sortOrder": 7,
+    "visible": true
+  },
+  {
+    "id": "data-driven",
+    "title": "Data-Driven cho người mới bắt đầu",
+    "description": "Đọc số liệu, tìm nguyên nhân và ra quyết định có căn cứ.",
+    "level": "Cơ bản",
+    "tag": "Data-Driven",
+    "course": "theory/data-driven",
+    "group": "mindset",
+    "subject": "data-driven",
+    "cover": "mindset",
+    "sortOrder": 8,
+    "visible": true
+  },
+  {
     "id": "applied-math",
     "title": "Toán ứng dụng cho Phân tích dữ liệu",
     "description": "Tính tỷ lệ, đọc tăng trưởng và so sánh dữ liệu trong công việc.",
@@ -9,12 +126,12 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 0,
+    "sortOrder": 9,
     "visible": true
   },
   {
     "id": "da101",
-    "title": "DA101 – Nhập môn Data",
+    "title": "DA101 - Nhập môn Data",
     "description": "Hiểu nghề phân tích dữ liệu và cách đi từ câu hỏi đến kết luận.",
     "level": "Cơ bản",
     "tag": "DA101",
@@ -22,7 +139,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "foundation",
-    "sortOrder": 1,
+    "sortOrder": 10,
     "visible": true
   },
   {
@@ -35,7 +152,7 @@
     "group": "mindset",
     "subject": "data-mindset",
     "cover": "mindset",
-    "sortOrder": 2,
+    "sortOrder": 11,
     "visible": true
   },
   {
@@ -48,7 +165,7 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 3,
+    "sortOrder": 12,
     "visible": true
   },
   {
@@ -61,7 +178,7 @@
     "group": "tools",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 4,
+    "sortOrder": 13,
     "visible": true
   },
   {
@@ -74,7 +191,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 5,
+    "sortOrder": 14,
     "visible": true
   },
   {
@@ -87,7 +204,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 6,
+    "sortOrder": 15,
     "visible": true
   },
   {
@@ -100,7 +217,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 7,
+    "sortOrder": 16,
     "visible": true
   },
   {
@@ -110,10 +227,10 @@
     "level": "Nâng cao",
     "tag": "Python",
     "course": "theory/python-data-analyst-advanced",
-    "group": "advanced",
+    "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 8,
+    "sortOrder": 17,
     "visible": true
   },
   {
@@ -126,7 +243,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 9,
+    "sortOrder": 18,
     "visible": true
   },
   {
@@ -139,7 +256,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 10,
+    "sortOrder": 19,
     "visible": true
   },
   {
@@ -152,7 +269,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 11,
+    "sortOrder": 20,
     "visible": true
   },
   {
@@ -165,7 +282,7 @@
     "group": "cases",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 12,
+    "sortOrder": 21,
     "visible": true
   },
   {
@@ -178,7 +295,7 @@
     "group": "cases",
     "subject": "power-bi",
     "cover": "powerbi",
-    "sortOrder": 13,
+    "sortOrder": 22,
     "visible": true
   },
   {
@@ -191,7 +308,7 @@
     "group": "advanced",
     "subject": "machine-learning",
     "cover": "ml",
-    "sortOrder": 14,
+    "sortOrder": 23,
     "visible": true
   },
   {
@@ -204,7 +321,7 @@
     "group": "advanced",
     "subject": "ai",
     "cover": "ai",
-    "sortOrder": 15,
+    "sortOrder": 24,
     "visible": true
   }
 ]

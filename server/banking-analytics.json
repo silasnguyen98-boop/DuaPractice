@@ -1,0 +1,1153 @@
+{
+  "title": "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst",
+  "domain": "Banking Analytics cho Data Analyst",
+  "subtitle": "Hiểu nghiệp vụ ngân hàng qua dữ liệu khách hàng, huy động, tín dụng, giao dịch và rủi ro",
+  "description": "14 bài Banking Data Analytics có tình huống, đối thoại, bảng dữ liệu, minh họa và lời giải từng bước.",
+  "audience": "Người học Data Analyst muốn hiểu nghiệp vụ ngân hàng và xây báo cáo bằng Excel, SQL, Power BI.",
+  "objective": "Hiểu cấu trúc dữ liệu ngân hàng, tính KPI đúng phạm vi, phân tích khách hàng, tiền gửi, dư nợ, rủi ro cơ bản, giao dịch và chi nhánh; đề xuất có căn cứ và giới hạn rõ ràng.",
+  "tools": "Excel hoặc Google Sheets, SQL, Power BI; Python là phần mở rộng.",
+  "outcome": "Một dự án Banking Analytics gồm data dictionary, quy trình xử lý, KPI đối soát được, dashboard và đề xuất nghiệp vụ.",
+  "lessons": [
+    {
+      "id": "banking-01",
+      "title": "Introduction to Banking Analytics",
+      "heading": "Tổng quan ngành ngân hàng, các hoạt động chính, vai trò của Data Analyst",
+      "intro": "Sếp Dưa thấy báo cáo cho vay tháng này tăng. Dừa kiểm tra cả tiền gửi và chất lượng tín dụng trước khi đề xuất chỉ tiêu tháng tới.",
+      "goals": [
+        "Tổng quan ngành ngân hàng, các hoạt động chính, vai trò của Data Analyst.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Dư nợ tăng 100 tỷ rồi, tháng tới cứ tăng mạnh tiếp nhé?",
+        "answer": "Em cần xem tăng từ sản phẩm nào, nguồn tiền gửi và chất lượng khoản vay anh ạ. Dư nợ lớn hơn chưa tự nói lên lợi nhuận hay rủi ro.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Ngân hàng huy động tiền gửi, cho vay, cung cấp thanh toán và nhiều dịch vụ khác. Thu nhập có thể đến từ chênh lệch lãi và phí; rủi ro bao gồm tín dụng, thanh khoản, thị trường và vận hành. DA kết nối câu hỏi kinh doanh với dữ liệu có thể đối soát.\n\nKhóa dùng ngân hàng minh họa An Tín và số liệu biên soạn, không phải báo cáo một ngân hàng có thật. Trước mỗi phân tích cần chốt ngày dữ liệu, tập khách, sản phẩm, đơn vị và định nghĩa chỉ số cùng bộ phận nghiệp vụ."
+        },
+        {
+          "title": "Dư nợ tăng có đồng nghĩa ngân hàng hoạt động tốt hơn?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tiền gửi tăng 100 / 900 ≈ 11,11%; dư nợ tăng 100 / 700 ≈ 14,29%. Đây là so sánh số dư cuối kỳ, không phải lượng giải ngân trong tháng.\n\nBước 2: NPL ratio từ 14 / 700 = 2% lên 24 / 800 = 3%. Nợ xấu tăng nhanh hơn dư nợ; cần phân tích chuyển nhóm, thu hồi và xóa nợ để giải thích.\n\nBước 3: tách sản phẩm, chi nhánh, khách và lứa giải ngân. Không gọi tăng trưởng là tốt nếu chưa xem khả năng trả nợ, chi phí vốn và giới hạn vận hành."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đề xuất theo dõi đồng thời quy mô, thu nhập và rủi ro. Một chỉ số tăng chưa đủ để quyết định mở rộng."
+        }
+      ],
+      "table": {
+        "caption": "Dư nợ tăng có đồng nghĩa ngân hàng hoạt động tốt hơn? · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu tại ngày chốt",
+          "Tháng trước (tỷ)",
+          "Tháng này (tỷ)"
+        ],
+        "rows": [
+          [
+            "Tiền gửi khách hàng",
+            900,
+            1000
+          ],
+          [
+            "Dư nợ gốc",
+            700,
+            800
+          ],
+          [
+            "Dư nợ được gắn cờ NPL",
+            14,
+            24
+          ]
+        ]
+      },
+      "pitfall": "Dư nợ là số dư tại ngày chốt, không phải doanh thu của ngân hàng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tỷ lệ NPL theo ngày chốt",
+        "unit": "%",
+        "labels": [
+          "Tháng trước",
+          "Tháng này"
+        ],
+        "values": [
+          2,
+          3
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-02",
+      "title": "Banking Data Fundamentals",
+      "heading": "Dữ liệu khách hàng, tài khoản, giao dịch, tiền gửi, khoản vay; cấu trúc dữ liệu ngân hàng",
+      "intro": "Dừa nhận bảng khách hàng, tài khoản, giao dịch và khoản vay. Sếp Dưa muốn nối tất cả thành một bảng để đếm khách và cộng số dư.",
+      "goals": [
+        "Dữ liệu khách hàng, tài khoản, giao dịch, tiền gửi, khoản vay; cấu trúc dữ liệu ngân hàng.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "JOIN theo mã khách là ra báo cáo ngay chứ em?",
+        "answer": "Một khách có thể có nhiều tài khoản và nhiều khoản vay. Nếu JOIN các bảng chi tiết cùng lúc, số dư sẽ bị nhân anh ạ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "customer_id là định danh khách hàng; account_id là tài khoản; loan_id là khoản vay; transaction_id là giao dịch nghiệp vụ. Một khách có thể có nhiều mã nguồn cần ánh xạ về một định danh được duyệt.\n\nBảng giao dịch ghi sự kiện; bảng số dư ghi snapshot theo ngày. Tài khoản đồng sở hữu cần bảng liên kết và quy tắc phân bổ, không tự nhân toàn bộ số dư cho từng chủ. Không dùng trực tiếp thông tin định danh cá nhân trong bài tập."
+        },
+        {
+          "title": "Một khách có nhiều tài khoản và nhiều khoản vay",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: một khách có hai tài khoản với 100 và 200 triệu, hai khoản vay với 50 và 80 triệu. JOIN hai danh sách theo khách tạo bốn dòng; tổng tiền gửi bị nhân thành 600 triệu và dư nợ thành 260 triệu.\n\nBước 2: chọn cùng ngày, tổng hợp tài khoản về khách thành 300 triệu và khoản vay về khách thành 130 triệu trước khi JOIN. Với giao dịch, tổng hợp theo đúng cửa sổ thời gian.\n\nBước 3: kiểm tra số khách duy nhất, tổng số dư và số bản ghi không có mapping trước/sau. Snapshot khác ngày không được nối như thể cùng ngày."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Data dictionary phải ghi grain, khóa, ngày chốt và quy tắc ánh xạ khách trước khi xây dashboard."
+        }
+      ],
+      "table": {
+        "caption": "Một khách có nhiều tài khoản và nhiều khoản vay · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn",
+          "Grain",
+          "Khóa"
+        ],
+        "rows": [
+          [
+            "customers",
+            "Một khách đã hợp nhất",
+            "customer_id"
+          ],
+          [
+            "account_daily",
+            "Một tài khoản một ngày",
+            "account_id + date"
+          ],
+          [
+            "loan_daily",
+            "Một khoản vay một ngày",
+            "loan_id + date"
+          ],
+          [
+            "transactions",
+            "Một giao dịch nghiệp vụ",
+            "transaction_id"
+          ]
+        ]
+      },
+      "pitfall": "COUNT tài khoản không thay thế COUNT DISTINCT khách hàng.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Chọn ngày chốt",
+          "Kiểm tra khóa và mapping khách",
+          "Tổng hợp từng nguồn cùng grain",
+          "JOIN và đối soát số dư"
+        ],
+        "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
+      }
+    },
+    {
+      "id": "banking-03",
+      "title": "Banking Metrics & KPIs",
+      "heading": "CASA, LDR, NIM, NPL Ratio, Cost-to-Income Ratio, ROA, ROE",
+      "intro": "Sếp Dưa nhận một bảng có CASA, LDR và NIM nhưng chưa biết chỉ số nào là số dư cuối tháng, chỉ số nào đo thu nhập trong tháng. Dừa chuẩn hóa cách đọc.",
+      "goals": [
+        "CASA, LDR, NIM, NPL Ratio, Cost-to-Income Ratio, ROA, ROE.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "NIM tháng là 0,33%, sao báo cáo khác ghi 4%?",
+        "answer": "Có thể một bên là tỷ lệ tháng, bên kia đã quy đổi năm anh ạ. Em sẽ ghi rõ kỳ và cách quy đổi trước khi so.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "CASA = tiền gửi không kỳ hạn / tổng tiền gửi theo phạm vi đã chọn. LDR quản trị trong bài = dư nợ gốc / tiền gửi khách hàng; đây không phải khẳng định cách tính tỷ lệ pháp định. NPL ratio = dư nợ gốc được phân loại NPL / tổng dư nợ gốc cùng phạm vi.\n\nNIM = thu nhập lãi thuần / tài sản sinh lãi bình quân; CIR = chi phí hoạt động / tổng thu nhập hoạt động theo định nghĩa đã thống nhất. ROA, ROE dùng lợi nhuận sau thuế chia tài sản, vốn chủ bình quân tương ứng. Phải nêu kỳ và phạm vi chi phí, tránh trộn số dư cuối kỳ với bình quân."
+        },
+        {
+          "title": "Đọc bộ KPI ngân hàng với cùng kỳ và mẫu số",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: CASA = 300 / 1.000 = 30%; LDR quản trị = 800 / 1.000 = 80%; NPL ratio = 24 / 800 = 3%. Không gọi 80% là kết luận đạt hay vi phạm giới hạn pháp lý.\n\nBước 2: lãi thuần = 8 − 3 = 5 tỷ; NIM tháng = 5 / 1.500 ≈ 0,3333%. Nếu quy đổi đơn giản nhân 12 thì NIM năm hóa = 4%; thực tế phải theo quy ước ngày và kỳ của báo cáo. CIR = 3,5 / 7 = 50%.\n\nBước 3: ROA tháng = 1,8 / 1.800 = 0,1%; ROE tháng = 1,8 / 150 = 1,2%. Năm hóa đơn giản lần lượt 1,2% và 14,4%, không phải kết quả thực tế cả năm. Không áp một ngưỡng tốt/xấu chung cho mọi ngân hàng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa bổ sung công thức, đơn vị, ngày chốt và kỳ thu nhập ngay cạnh KPI. Các tỷ lệ chỉ so sánh được khi định nghĩa tương thích."
+        }
+      ],
+      "table": {
+        "caption": "Đọc bộ KPI ngân hàng với cùng kỳ và mẫu số · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu",
+          "Tỷ đồng"
+        ],
+        "rows": [
+          [
+            "Tiền gửi không kỳ hạn",
+            300
+          ],
+          [
+            "Tiền gửi khách hàng",
+            1000
+          ],
+          [
+            "Dư nợ gốc",
+            800
+          ],
+          [
+            "Dư nợ NPL",
+            24
+          ],
+          [
+            "Thu nhập lãi trong tháng",
+            8
+          ],
+          [
+            "Chi phí lãi trong tháng",
+            3
+          ],
+          [
+            "Tài sản sinh lãi bình quân",
+            1500
+          ],
+          [
+            "Thu nhập hoạt động",
+            7
+          ],
+          [
+            "Chi phí hoạt động",
+            3.5
+          ],
+          [
+            "Lợi nhuận sau thuế",
+            1.8
+          ],
+          [
+            "Tài sản bình quân",
+            1800
+          ],
+          [
+            "Vốn chủ bình quân",
+            150
+          ]
+        ]
+      },
+      "pitfall": "Không nhầm NIM với lãi suất cho vay hoặc lấy trung bình NIM các chi nhánh không có trọng số.",
+      "visual": {
+        "kind": "bars",
+        "title": "Ba tỷ lệ số dư tại ngày chốt",
+        "unit": "%",
+        "labels": [
+          "CASA",
+          "LDR quản trị",
+          "NPL"
+        ],
+        "values": [
+          30,
+          80,
+          3
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-04",
+      "title": "Banking Data Preparation",
+      "heading": "Làm sạch dữ liệu, chuẩn hóa mã khách hàng, xử lý dữ liệu giao dịch và kết hợp bảng",
+      "intro": "File giao dịch có mã khách 00123 bị Excel đổi thành 123. Một giao dịch xuất hiện hai lần do tải lại file; một giao dịch bị đảo sau khi ghi nhận.",
+      "goals": [
+        "Làm sạch dữ liệu, chuẩn hóa mã khách hàng, xử lý dữ liệu giao dịch và kết hợp bảng.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Em xóa hết số âm và dòng trùng là sạch rồi nhỉ?",
+        "answer": "Số âm có thể là hoàn hoặc đảo giao dịch anh ạ. Em sẽ giữ mã khách dạng chữ và xem liên kết giữa giao dịch gốc với giao dịch đảo.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Định danh cần lưu dạng chuỗi khi có số 0 đầu. Dùng bảng mapping được quản trị để hợp nhất CIF/mã khách, không tự bỏ số 0 rồi gộp người. Chuẩn hóa múi giờ, tiền tệ, ngày giá trị và trạng thái.\n\nPhân biệt giao dịch nghiệp vụ với các dòng hạch toán Nợ/Có. Một giao dịch có thể tạo nhiều bút toán; số dòng ledger không bằng số giao dịch khách thực hiện. Lưu nguồn và quy tắc xử lý để tái lập."
+        },
+        {
+          "title": "Chuẩn hóa mã khách và loại giao dịch xuất lặp",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: kiểm tra T01 trùng cùng khóa và bản xuất, giữ một giao dịch 10 triệu. Nếu hai dòng là hai bút toán khác nhau thì không được loại theo quy tắc này.\n\nBước 2: T02 và T03 triệt tiêu giá trị ròng 5 − 5 = 0. Theo chỉ tiêu giao dịch khách hoàn tất cuối kỳ trong ví dụ, cặp đã đảo không được tính là giao dịch thành công còn hiệu lực. Còn một giao dịch, giá trị 10 triệu.\n\nBước 3: vẫn giữ lịch sử gốc/đảo cho đối soát kế toán. Khi tính khối lượng xử lý hệ thống, có thể cần cả giao dịch gốc và đảo; phải đổi tên và định nghĩa chỉ tiêu."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dữ liệu phân tích và lịch sử kế toán phục vụ mục tiêu khác nhau nhưng phải truy ngược được về cùng nguồn."
+        }
+      ],
+      "table": {
+        "caption": "Chuẩn hóa mã khách và loại giao dịch xuất lặp · Dữ liệu minh họa",
+        "columns": [
+          "Mã giao dịch",
+          "Trạng thái",
+          "Giá trị (triệu)",
+          "Quy tắc"
+        ],
+        "rows": [
+          [
+            "T01",
+            "Thành công",
+            10,
+            "Giữ một lần"
+          ],
+          [
+            "T01",
+            "Bản xuất lặp",
+            10,
+            "Loại sau xác nhận"
+          ],
+          [
+            "T02",
+            "Gốc sau đó bị đảo",
+            5,
+            "Liên kết T03"
+          ],
+          [
+            "T03",
+            "Đảo T02",
+            -5,
+            "Giữ quan hệ đảo"
+          ]
+        ]
+      },
+      "pitfall": "Không xóa mọi số âm hoặc mọi dòng cùng transaction_id mà chưa hiểu grain.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Giữ mã khách dạng chuỗi",
+          "Xác nhận grain và khóa",
+          "Xử lý lặp, trạng thái, đảo",
+          "Đối soát số lượng và giá trị"
+        ],
+        "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
+      }
+    },
+    {
+      "id": "banking-05",
+      "title": "Customer Analytics",
+      "heading": "Phân khúc khách hàng, hành vi sử dụng sản phẩm, giá trị khách hàng",
+      "intro": "An Tín muốn tăng sử dụng tài khoản thanh toán. Dừa chia khách theo hoạt động gần đây và quan hệ sản phẩm, thay vì gửi cùng một ưu đãi cho mọi người.",
+      "goals": [
+        "Phân khúc khách hàng, hành vi sử dụng sản phẩm, giá trị khách hàng.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Khách có số dư thấp thì ít giá trị, bỏ qua nhóm đó nhé?",
+        "answer": "Một số khách nhận lương có số dư cuối ngày thấp nhưng giao dịch đều anh ạ. Em sẽ xem thêm tần suất, thu nhập và chi phí phục vụ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Customer Analytics cần xác định khách hàng làm đơn vị phân tích, không phải tài khoản. Có thể phân nhóm theo tiền gửi bình quân, giao dịch, sản phẩm, thời gian quan hệ và nhu cầu được phép sử dụng.\n\nGiá trị khách không bằng tổng số tiền chuyển khoản. Cần xem thu nhập lãi sau chi phí vốn, phí ròng, chi phí phục vụ và rủi ro. Ngưỡng phân khúc là quy tắc nội bộ cần nêu rõ, không suy ra khả năng trả nợ từ một hành vi riêng lẻ."
+        },
+        {
+          "title": "Nhóm khách nào cần cách chăm sóc khác nhau?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: nhóm được gán theo thứ tự ưu tiên nhận lương, rồi tiền gửi kỳ hạn, rồi còn lại. Tổng 1.000 khách, 660 có giao dịch thành công; tỷ lệ hoạt động = 66%.\n\nBước 2: tỷ lệ theo nhóm = 90%, 40%, 60%. Nhóm tiền gửi kỳ hạn ít giao dịch thanh toán chưa có nghĩa sắp rời bỏ: mục đích sử dụng khác nhóm nhận lương.\n\nBước 3: xem hành vi và phản hồi phù hợp nhu cầu từng nhóm; thử nội dung hướng dẫn với nhóm cần thanh toán, theo dõi kết quả và phản hồi. Không tự gắn nhãn khách kém chất lượng từ ít giao dịch."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa tách mục tiêu chăm sóc theo nhu cầu thay vì đánh đồng hoạt động thanh toán với toàn bộ giá trị quan hệ."
+        }
+      ],
+      "table": {
+        "caption": "Nhóm khách nào cần cách chăm sóc khác nhau? · Dữ liệu minh họa",
+        "columns": [
+          "Nhóm loại trừ nhau trong ví dụ",
+          "Khách",
+          "Có giao dịch thành công 30 ngày"
+        ],
+        "rows": [
+          [
+            "Nhận lương định kỳ",
+            400,
+            360
+          ],
+          [
+            "Có tiền gửi kỳ hạn, không thuộc nhóm trên",
+            300,
+            120
+          ],
+          [
+            "Còn lại",
+            300,
+            180
+          ]
+        ]
+      },
+      "pitfall": "Phân khúc có thể chồng lấn nếu không có thứ tự ưu tiên; tổng nhóm khi đó không bằng tổng khách.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tỷ lệ hoạt động trong 30 ngày theo nhóm",
+        "unit": "%",
+        "labels": [
+          "Nhận lương",
+          "Tiền gửi kỳ hạn",
+          "Còn lại"
+        ],
+        "values": [
+          90,
+          40,
+          60
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-06",
+      "title": "Deposit Analytics",
+      "heading": "Phân tích tiền gửi, CASA, tiền gửi có kỳ hạn, tăng trưởng huy động và cơ cấu nguồn vốn",
+      "intro": "Tiền gửi khách hàng An Tín tăng 100 tỷ trong tháng. Sếp Dưa muốn biết phần tăng đến từ tài khoản không kỳ hạn hay tiền gửi kỳ hạn.",
+      "goals": [
+        "Phân tích tiền gửi, CASA, tiền gửi có kỳ hạn, tăng trưởng huy động và cơ cấu nguồn vốn.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Tăng 100 tỷ tiền gửi, CASA chắc tăng mạnh rồi?",
+        "answer": "Tiền gửi không kỳ hạn tăng 50 tỷ, kỳ hạn cũng tăng 50 tỷ anh ạ. Em sẽ tính cả số dư và tỷ trọng.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Phân tích tiền gửi gồm số dư tại ngày chốt, bình quân theo ngày, dòng vào/ra, kỳ hạn, lãi suất và mức tập trung người gửi tiền. Không cộng các snapshot ngày thành số dư tháng.\n\nCASA phản ánh cơ cấu tiền gửi theo định nghĩa sản phẩm. Tỷ trọng cao không tự bảo đảm nguồn vốn ổn định: cần xem hành vi rút, biến động ngày, nhóm khách lớn và chi phí vốn. Tái tục tiền gửi có thể làm phát sinh bản ghi mới nhưng không phải toàn bộ là vốn mới."
+        },
+        {
+          "title": "Tiền gửi tăng từ đâu và cơ cấu vốn có thay đổi không?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng từ 900 lên 1.000 tỷ, tăng 11,11%. Không kỳ hạn tăng 50, kỳ hạn tăng 50 tỷ. CASA từ 250 / 900 ≈ 27,78% lên 30%, tăng khoảng 2,22 điểm phần trăm.\n\nBước 2: nếu dòng vào tiền gửi trong kỳ là 140 tỷ và dòng ra 40 tỷ, số dư cuối = 900 + 140 − 40 = 1.000 tỷ trong giả định không có điều chỉnh khác. Chuyển từ không kỳ hạn sang kỳ hạn không làm tăng tổng tiền gửi.\n\nBước 3: xem lịch đáo hạn, chi phí lãi và tỷ trọng khách lớn. Nếu tiền chỉ vào ngày chốt rồi rút đầu tháng sau, số dư cuối kỳ có thể không phản ánh nguồn vốn bình quân."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo cả tăng trưởng, CASA và độ ổn định của số dư theo thời gian; không đánh giá huy động chỉ từ một ngày."
+        }
+      ],
+      "table": {
+        "caption": "Tiền gửi tăng từ đâu và cơ cấu vốn có thay đổi không? · Dữ liệu minh họa",
+        "columns": [
+          "Loại tiền gửi",
+          "Đầu tháng (tỷ)",
+          "Cuối tháng (tỷ)"
+        ],
+        "rows": [
+          [
+            "Không kỳ hạn",
+            250,
+            300
+          ],
+          [
+            "Có kỳ hạn",
+            650,
+            700
+          ]
+        ]
+      },
+      "pitfall": "Tiền gửi khách hàng là nghĩa vụ của ngân hàng; không ghi thành doanh thu.",
+      "visual": {
+        "kind": "bars",
+        "title": "CASA đầu và cuối tháng",
+        "unit": "%",
+        "labels": [
+          "Đầu tháng",
+          "Cuối tháng"
+        ],
+        "values": [
+          27.77777777777778,
+          30
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-07",
+      "title": "Loan Portfolio Analytics",
+      "heading": "Phân tích dư nợ theo sản phẩm, khách hàng, chi nhánh, ngành nghề và kỳ hạn",
+      "intro": "Dừa phân tích 800 tỷ dư nợ gốc của An Tín theo sản phẩm. Sếp Dưa muốn biết sản phẩm lớn nhất có đồng thời là nơi rủi ro tập trung nhất không.",
+      "goals": [
+        "Phân tích dư nợ theo sản phẩm, khách hàng, chi nhánh, ngành nghề và kỳ hạn.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Vay nhà lớn nhất thì rủi ro nhất đúng không em?",
+        "answer": "Cần xem cả số dư rủi ro và tỷ lệ anh ạ. Một nhóm nhỏ có thể có tỷ lệ nợ xấu cao hơn nhưng số tiền rủi ro thấp hơn.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Dư nợ được phân tích theo sản phẩm, khách, chi nhánh, ngành và kỳ hạn. Cần chọn gross principal hay giá trị sau dự phòng và giữ định nghĩa nhất quán. Hạn mức được duyệt, giải ngân và dư nợ là các đại lượng khác nhau.\n\nSố dư cuối = đầu + giải ngân − thu gốc − xóa nợ ± điều chỉnh trong mô hình đơn giản. Với khách có nhiều khoản vay, không đếm số khoản thay cho số khách; khi chia theo nhiều chiều phải kiểm tra không phân bổ trùng."
+        },
+        {
+          "title": "Danh mục cho vay đang tập trung vào đâu?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tỷ trọng danh mục lần lượt = 50%, 30%, 20%; tổng dư nợ 800 và NPL 24 tỷ.\n\nBước 2: NPL ratio vay nhà = 2%, tiêu dùng = 5%, SME = 2,5%. Tiêu dùng chiếm 30% dư nợ nhưng 50% dư nợ NPL. NPL toàn danh mục = 24 / 800 = 3%, không lấy trung bình 2%, 5%, 2,5%.\n\nBước 3: phân tích theo tháng giải ngân, tuổi khoản vay, kỳ hạn và chi nhánh trước khi điều chỉnh chính sách. Danh mục mới có thể chưa đủ thời gian bộc lộ rủi ro."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa ưu tiên điều tra tín dụng tiêu dùng bằng dữ liệu cohort và chuyển nhóm, chưa quy nguyên nhân cho tên sản phẩm."
+        }
+      ],
+      "table": {
+        "caption": "Danh mục cho vay đang tập trung vào đâu? · Dữ liệu minh họa",
+        "columns": [
+          "Sản phẩm",
+          "Dư nợ gốc (tỷ)",
+          "Dư nợ NPL (tỷ)"
+        ],
+        "rows": [
+          [
+            "Vay nhà",
+            400,
+            8
+          ],
+          [
+            "Tiêu dùng",
+            240,
+            12
+          ],
+          [
+            "SME",
+            160,
+            4
+          ]
+        ]
+      },
+      "pitfall": "Không cộng dư nợ của cùng khoản vay ở nhiều ngày để tính quy mô tại ngày chốt.",
+      "visual": {
+        "kind": "bars",
+        "title": "NPL ratio theo sản phẩm",
+        "unit": "%",
+        "labels": [
+          "Vay nhà",
+          "Tiêu dùng",
+          "SME"
+        ],
+        "values": [
+          2,
+          5,
+          2.5
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-08",
+      "title": "Credit Risk Analytics",
+      "heading": "PD, Delinquency Rate, Overdue Loans, phân nhóm nợ, phân tích rủi ro tín dụng cơ bản",
+      "intro": "Sếp Dưa muốn dùng tỷ lệ khoản vay quá hạn làm xác suất vỡ nợ cho mọi khách. Dừa tách tình trạng hiện tại khỏi dự báo rủi ro tương lai.",
+      "goals": [
+        "PD, Delinquency Rate, Overdue Loans, phân nhóm nợ, phân tích rủi ro tín dụng cơ bản.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Có 3% dư nợ từ 90 ngày, lấy PD bằng 3% cho tất cả nhé?",
+        "answer": "Đó là tỷ lệ số dư trong một nhóm tại ngày chốt anh ạ. PD cần định nghĩa vỡ nợ, cửa sổ tương lai và dữ liệu theo dõi phù hợp.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "DPD là số ngày quá hạn theo lịch thanh toán và quy tắc của nguồn. Delinquency rate có thể theo số khoản, khách hoặc số dư; cần nêu ngưỡng ngày. NPL dùng cờ phân loại được bộ phận rủi ro xác nhận, không chỉ một phép cắt DPD.\n\nPD là xác suất vỡ nợ trong một chân trời đã nêu; LGD là tỷ lệ tổn thất khi vỡ nợ; EAD là mức phơi nhiễm tại vỡ nợ. Ví dụ EL = PD × LGD × EAD là minh họa đơn giản, không phải mô hình dự phòng đầy đủ. Các bucket DPD dưới đây là nhóm phân tích, không phải năm nhóm nợ pháp định."
+        },
+        {
+          "title": "Quá hạn, NPL và PD khác nhau thế nào?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng = 800 tỷ; tỷ lệ dư nợ DPD từ 1 ngày = 100 / 800 = 12,5%; từ 30 ngày = 60 / 800 = 7,5%; từ 90 ngày = 24 / 800 = 3%. Đây là tỷ lệ theo số dư, không phải theo số khách.\n\nBước 2: trong mẫu này nguồn rủi ro đã gắn cờ NPL đúng 24 tỷ, nhưng ở dữ liệu thực tế cờ NPL có thể khác bucket từ 90 ngày do các tiêu chí bổ sung. Cần đối soát thay vì tự thay cờ bằng DPD.\n\nBước 3: với khoản giả định EAD = 100 triệu, PD 12 tháng = 2%, LGD = 40%, tổn thất kỳ vọng đơn giản = 0,02 × 0,4 × 100 = 0,8 triệu. Không suy ra PD này từ bảng snapshot; chưa xét kịch bản, chiết khấu hay kỳ hạn để tính dự phòng kế toán."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo riêng quá hạn quan sát, phân loại NPL và tham số rủi ro kỳ vọng. Muốn ước lượng PD phải có cohort, nhãn tương lai và kiểm định."
+        }
+      ],
+      "table": {
+        "caption": "Quá hạn, NPL và PD khác nhau thế nào? · Dữ liệu minh họa",
+        "columns": [
+          "Nhóm DPD tại ngày chốt",
+          "Dư nợ gốc (tỷ)"
+        ],
+        "rows": [
+          [
+            "Chưa quá hạn",
+            700
+          ],
+          [
+            "1–29 ngày",
+            40
+          ],
+          [
+            "30–89 ngày",
+            36
+          ],
+          [
+            "Từ 90 ngày",
+            24
+          ]
+        ]
+      },
+      "pitfall": "Không đồng nhất NPL, vỡ nợ và quá hạn; không gán phân nhóm pháp lý từ bucket minh họa.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dư nợ theo số ngày quá hạn",
+        "unit": "tỷ đồng",
+        "labels": [
+          "Chưa quá hạn",
+          "1–29",
+          "30–89",
+          "Từ 90"
+        ],
+        "values": [
+          700,
+          40,
+          36,
+          24
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-09",
+      "title": "Banking Transaction Analytics",
+      "heading": "Phân tích số lượng, giá trị, tần suất giao dịch và hành vi giao dịch khách hàng",
+      "intro": "An Tín ghi nhận nhiều bút toán Nợ/Có cho cùng một lần chuyển tiền. Dừa xây báo cáo theo giao dịch nghiệp vụ đã hoàn tất, tách riêng giá trị và tần suất.",
+      "goals": [
+        "Phân tích số lượng, giá trị, tần suất giao dịch và hành vi giao dịch khách hàng.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "File có gấp đôi số dòng, giao dịch tăng gấp đôi đúng không?",
+        "answer": "Có thể đó là hai vế hạch toán của cùng giao dịch anh ạ. Em sẽ dùng mã giao dịch nghiệp vụ và trạng thái cuối.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Transaction Analytics cần quy tắc về giao dịch thành công, đảo, thất bại và chuyển nội bộ. Đếm sự kiện khách thực hiện bằng khóa nghiệp vụ đã khử lặp, không đếm mọi dòng sổ cái. Giá trị chuyển tiền không phải thu nhập phí.\n\nVới chuyển nội bộ, báo cáo toàn ngân hàng cần quy tắc đếm một giao dịch; báo cáo hoạt động tài khoản có thể ghi cả hai phía nhưng phải đặt tên khác. So sánh kênh cần cùng kỳ, cùng loại nghiệp vụ và cùng tiền tệ."
+        },
+        {
+          "title": "Đếm giao dịch khách hàng mà không đếm đôi bút toán",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ứng dụng chiếm 9.000 / 10.000 = 90% số giao dịch, nhưng chỉ 90 / 140 ≈ 64,29% giá trị. Giá trị bình quân là 10 triệu/giao dịch ở ứng dụng, 50 triệu ở quầy.\n\nBước 2: tần suất theo khách trong kênh = 9.000 / 500 = 18 và 1.000 / 200 = 5 giao dịch. Cùng một khách có thể dùng cả hai kênh nên không cộng 500 và 200 thành khách duy nhất toàn ngân hàng.\n\nBước 3: kiểm tra loại giao dịch, hạn mức và tập khách trước khi kết luận kênh hiệu quả hơn. Muốn đánh giá chi phí cần thêm chi phí phục vụ, lỗi và thời gian xử lý."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo số lượng, giá trị và khách duy nhất riêng biệt. Mỗi chỉ số mô tả một mặt của hành vi."
+        }
+      ],
+      "table": {
+        "caption": "Đếm giao dịch khách hàng mà không đếm đôi bút toán · Dữ liệu minh họa",
+        "columns": [
+          "Kênh trong 30 ngày",
+          "Giao dịch hoàn tất",
+          "Giá trị (tỷ)",
+          "Khách duy nhất"
+        ],
+        "rows": [
+          [
+            "Ứng dụng",
+            9000,
+            90,
+            500
+          ],
+          [
+            "Quầy",
+            1000,
+            50,
+            200
+          ]
+        ]
+      },
+      "pitfall": "Không dùng tổng giá trị giao dịch để suy ra doanh thu hoặc lợi nhuận ngân hàng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tỷ trọng theo kênh phụ thuộc thước đo",
+        "unit": "%",
+        "labels": [
+          "Ứng dụng: số lượng",
+          "Ứng dụng: giá trị",
+          "Quầy: số lượng",
+          "Quầy: giá trị"
+        ],
+        "values": [
+          90,
+          64.28571428571429,
+          10,
+          35.714285714285715
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-10",
+      "title": "Banking Product Analytics",
+      "heading": "Phân tích mức độ sử dụng sản phẩm, Cross-selling, Product Penetration",
+      "intro": "An Tín muốn tăng bán chéo. Dừa phân biệt khách sở hữu sản phẩm với khách thật sự sử dụng và khách phù hợp để được giới thiệu sản phẩm.",
+      "goals": [
+        "Phân tích mức độ sử dụng sản phẩm, Cross-selling, Product Penetration.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Khách chưa có thẻ thì gửi lời mời cho tất cả nhé?",
+        "answer": "Em sẽ xem điều kiện, nhu cầu và khách có muốn nhận thông tin không anh ạ. Tỷ lệ sở hữu thấp chưa tự nói mọi người cần thêm thẻ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Product Penetration = khách có hoặc dùng sản phẩm / tập khách đủ điều kiện theo định nghĩa. Cross-selling đo thêm quan hệ sản phẩm; cần làm rõ đếm sản phẩm sở hữu, còn hiệu lực hay có sử dụng.\n\nCác sản phẩm có thể chồng lấn trên cùng khách. Tỷ lệ riêng từng sản phẩm không cộng thành tỷ lệ bao phủ; để biết khách dùng ít nhất một sản phẩm cần hợp nhất định danh. Chỉ giới thiệu sản phẩm theo điều kiện và nhu cầu phù hợp."
+        },
+        {
+          "title": "Có tài khoản không đồng nghĩa đang dùng sản phẩm",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: penetration sở hữu tài khoản = 60%, thẻ còn hiệu lực = 30%. Khách có ít nhất một trong hai = 600 + 300 − 200 = 700, tức 70%.\n\nBước 2: trong khách có thẻ, tỷ lệ đã dùng 30 ngày = 180 / 300 = 60%. Nếu mục tiêu là kích hoạt sử dụng, mẫu số là 300; nếu là penetration sử dụng trong tập đủ điều kiện, tỷ lệ = 180 / 1.000 = 18%.\n\nBước 3: tách nhóm cần hướng dẫn sử dụng khỏi nhóm chưa có nhu cầu. Theo dõi kích hoạt, sử dụng, phí, phản hồi và rủi ro; không tối ưu số sản phẩm mở nhưng bỏ không."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa chọn chỉ số theo hành động: tăng sở hữu phù hợp hay tăng sử dụng. Báo cáo ghi rõ mẫu số và định nghĩa sản phẩm."
+        }
+      ],
+      "table": {
+        "caption": "Có tài khoản không đồng nghĩa đang dùng sản phẩm · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu trong 1.000 khách đủ điều kiện",
+          "Khách"
+        ],
+        "rows": [
+          [
+            "Có tài khoản thanh toán",
+            600
+          ],
+          [
+            "Có thẻ còn hiệu lực",
+            300
+          ],
+          [
+            "Có cả tài khoản và thẻ",
+            200
+          ],
+          [
+            "Có thẻ và đã giao dịch trong 30 ngày",
+            180
+          ]
+        ]
+      },
+      "pitfall": "Không cộng tỷ lệ penetration của các sản phẩm chồng lấn để thành tỷ lệ khách được phục vụ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Sở hữu và sử dụng thẻ trong tập khách đủ điều kiện",
+        "unit": "%",
+        "labels": [
+          "Thẻ còn hiệu lực",
+          "Thẻ có sử dụng 30 ngày"
+        ],
+        "values": [
+          30,
+          18
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-11",
+      "title": "Branch Performance Analytics",
+      "heading": "Phân tích hiệu quả chi nhánh, tăng trưởng huy động, tín dụng và năng suất kinh doanh",
+      "intro": "Sếp Dưa thấy chi nhánh A huy động nhiều hơn B. Dừa đặt thêm quy mô nhân sự và chất lượng tín dụng vào cùng bảng so sánh.",
+      "goals": [
+        "Phân tích hiệu quả chi nhánh, tăng trưởng huy động, tín dụng và năng suất kinh doanh.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "A có 600 tỷ tiền gửi, cho A đứng đầu bảng luôn nhé?",
+        "answer": "A có nhiều nhân sự hơn anh ạ. Em sẽ xem cả năng suất và nợ xấu, chứ không chỉ số dư tuyệt đối.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Hiệu quả chi nhánh cần xem tăng trưởng, thu nhập, chất lượng danh mục, chi phí và năng lực phục vụ. Chuẩn hóa kỳ, cách gán khách/khoản vay và FTE (nhân sự quy đổi toàn thời gian). Chuyển khách giữa chi nhánh không phải tăng trưởng khách toàn ngân hàng.\n\nLợi nhuận chi nhánh thường chịu cơ chế giá vốn nội bộ và phân bổ chi phí; không lấy lãi thu khách trừ lãi trả khách tại quầy làm lợi nhuận đầy đủ. So các chi nhánh khác thị trường và sản phẩm cần thêm bối cảnh."
+        },
+        {
+          "title": "Chi nhánh lớn có nhất thiết hiệu quả hơn?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: A có tiền gửi/FTE = 600 / 20 = 30 tỷ, dư nợ/FTE = 24 tỷ; B lần lượt 40 và 32 tỷ. B cao hơn theo hai chỉ số quy mô trên nhân sự.\n\nBước 2: NPL A = 9,6 / 480 = 2%; B = 14,4 / 320 = 4,5%. Toàn ngân hàng = 24 / 800 = 3%; không trung bình hai tỷ lệ.\n\nBước 3: B có năng suất số dư cao hơn nhưng rủi ro quan sát cũng cao hơn. Xem tuổi danh mục, cơ cấu sản phẩm, công tác thu hồi và chi phí trước khi xếp hạng tổng hợp hoặc giao tăng trưởng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo nhiều chiều có giải thích, không tạo một điểm tổng giả chính xác để chọn chi nhánh thắng."
+        }
+      ],
+      "table": {
+        "caption": "Chi nhánh lớn có nhất thiết hiệu quả hơn? · Dữ liệu minh họa",
+        "columns": [
+          "Chi nhánh",
+          "Tiền gửi (tỷ)",
+          "Dư nợ (tỷ)",
+          "NPL (tỷ)",
+          "FTE"
+        ],
+        "rows": [
+          [
+            "A",
+            600,
+            480,
+            9.6,
+            20
+          ],
+          [
+            "B",
+            400,
+            320,
+            14.4,
+            10
+          ]
+        ]
+      },
+      "pitfall": "Năng suất số dư cao không tự chứng minh lợi nhuận cao hoặc chất lượng phục vụ tốt.",
+      "visual": {
+        "kind": "bars",
+        "title": "NPL ratio theo chi nhánh",
+        "unit": "%",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "values": [
+          2,
+          4.5
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-12",
+      "title": "Customer Retention Analytics",
+      "heading": "Phân tích khách hàng ngừng hoạt động, tỷ lệ duy trì và dấu hiệu rời bỏ",
+      "intro": "An Tín có khách không dùng tài khoản thanh toán tháng này nhưng vẫn giữ tiền gửi kỳ hạn. Dừa cần định nghĩa rõ duy trì hoạt động trước khi tính churn.",
+      "goals": [
+        "Phân tích khách hàng ngừng hoạt động, tỷ lệ duy trì và dấu hiệu rời bỏ.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "cohort",
+        "question": "Không giao dịch 30 ngày thì gắn nhãn rời bỏ hết nhé?",
+        "answer": "Đó mới là không hoạt động thanh toán theo quy tắc này anh ạ. Khách còn tiền gửi hay khoản vay có thể vẫn giữ quan hệ với ngân hàng.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Retention cần xác định cohort, hành vi và thời gian. Có thể đo khách hoạt động thanh toán tháng trước tiếp tục hoạt động tháng này; không trộn khách mới vào tử số của tập khách cũ.\n\nInactivity là thiếu hoạt động theo định nghĩa, khác đóng tài khoản hoặc chấm dứt mọi quan hệ. Dấu hiệu rời bỏ cần kiểm tra theo vòng đời sản phẩm, mùa vụ và lỗi ghi nhận; không kết luận động cơ từ một lần giảm giao dịch."
+        },
+        {
+          "title": "Không giao dịch tháng này có phải đã rời bỏ?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: cohort là 700 khách có ít nhất một giao dịch thanh toán hoàn tất tháng trước. Retention thanh toán tháng này = 560 / 700 = 80%; inactivity = 140 / 700 = 20%.\n\nBước 2: 80 trong 140 khách không hoạt động vẫn có tiền gửi kỳ hạn. Chưa có dữ liệu đóng quan hệ nên không báo churn toàn ngân hàng là 20%.\n\nBước 3: xem cohort theo tháng bắt đầu, tách tuổi khách và loại sản phẩm; chỉ so các ô đủ thời gian quan sát. Nếu thử chăm sóc, giữ nhóm so sánh phù hợp và đo hoạt động quay lại, phản hồi, chất lượng dịch vụ."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng nhãn “duy trì hoạt động thanh toán” và nêu mẫu số. Ngừng một hành vi chưa phải chấm dứt mọi quan hệ."
+        }
+      ],
+      "table": {
+        "caption": "Không giao dịch tháng này có phải đã rời bỏ? · Dữ liệu minh họa",
+        "columns": [
+          "Trạng thái của 700 khách hoạt động tháng trước",
+          "Khách"
+        ],
+        "rows": [
+          [
+            "Vẫn hoạt động thanh toán tháng này",
+            560
+          ],
+          [
+            "Không hoạt động thanh toán nhưng còn tiền gửi kỳ hạn",
+            80
+          ],
+          [
+            "Không hoạt động thanh toán, nhóm còn lại",
+            60
+          ]
+        ]
+      },
+      "pitfall": "Không tính retention bằng khách hoạt động tháng này chia khách tháng trước nếu tử số gồm cả khách mới.",
+      "visual": {
+        "kind": "bars",
+        "title": "Trạng thái của cohort tháng trước",
+        "unit": "%",
+        "labels": [
+          "Còn hoạt động",
+          "Không hoạt động: còn kỳ hạn",
+          "Không hoạt động: còn lại"
+        ],
+        "values": [
+          80,
+          11.428571428571429,
+          8.571428571428571
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    },
+    {
+      "id": "banking-13",
+      "title": "Banking Dashboard & Reporting",
+      "heading": "Thiết kế dashboard và báo cáo nghiệp vụ ngân hàng bằng Power BI",
+      "intro": "Sếp Dưa cần xem huy động, tín dụng, khách và rủi ro trên Power BI. Dừa thiết kế trang tổng quan có thể truy xuống các bảng đối soát.",
+      "goals": [
+        "Thiết kế dashboard và báo cáo nghiệp vụ ngân hàng bằng Power BI.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Kéo hết số dư ngày vào SUM rồi làm KPI tháng nhé?",
+        "answer": "Số dư cuối tháng phải chọn snapshot ngày chốt anh ạ. Cộng tất cả ngày sẽ phóng đại quy mô.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Mô hình tách fact snapshot tài khoản, khoản vay, giao dịch và thu nhập, liên kết với ngày, khách, sản phẩm, chi nhánh. Không JOIN trực tiếp các fact khác grain làm nhân số dư. Có mapping hiệu lực theo thời gian để tránh gán sai chi nhánh lịch sử.\n\nMeasure tỷ lệ dùng tổng tử / tổng mẫu trong ngữ cảnh lọc. Snapshot cuối kỳ khác bình quân ngày; NIM cần tài sản sinh lãi bình quân và lãi thuần cùng kỳ. DIVIDE xử lý mẫu số 0; không tự biến dữ liệu thiếu thành 0."
+        },
+        {
+          "title": "Dashboard ngân hàng cần giữ đúng grain và ngày chốt",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: trang Tổng quan cho quy mô, cơ cấu, thu nhập và rủi ro. Trang Huy động & tín dụng giải thích sản phẩm/chi nhánh; trang Khách & giao dịch giải thích sử dụng; trang Rủi ro đi vào quá hạn và cohort.\n\nBước 2: kiểm tra toàn ngân hàng có tiền gửi 1.000, dư nợ 800, NPL 24 tỷ; CASA 30% và NPL 3%. Bộ lọc chi nhánh phải thay cả tử và mẫu tương thích, không chỉ lọc tử số.\n\nBước 3: ghi ngày chốt, kỳ thu nhập, thời điểm tải và định nghĩa cạnh KPI. Không hiển thị thông tin nhận diện nhạy cảm trong trang chia sẻ; quyền truy cập theo nhiệm vụ cần được thực thi ở nguồn và báo cáo."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dashboard phải hỗ trợ đối soát và giải thích quyết định, không chỉ hiện số đẹp. Mỗi KPI cần định nghĩa và đường truy vết."
+        }
+      ],
+      "table": {
+        "caption": "Dashboard ngân hàng cần giữ đúng grain và ngày chốt · Dữ liệu minh họa",
+        "columns": [
+          "KPI tại kỳ được chọn",
+          "Giá trị",
+          "Nguồn"
+        ],
+        "rows": [
+          [
+            "Tiền gửi cuối kỳ",
+            "1.000 tỷ",
+            "account_daily"
+          ],
+          [
+            "Dư nợ cuối kỳ",
+            "800 tỷ",
+            "loan_daily"
+          ],
+          [
+            "CASA",
+            "30%",
+            "mapping sản phẩm + account_daily"
+          ],
+          [
+            "NPL ratio",
+            "3%",
+            "loan_daily + cờ rủi ro"
+          ],
+          [
+            "Giao dịch hoàn tất",
+            "10.000",
+            "transactions"
+          ],
+          [
+            "NIM năm hóa đơn giản",
+            "4%",
+            "lãi tháng + tài sản sinh lãi bình quân"
+          ]
+        ]
+      },
+      "pitfall": "Không lấy trung bình tỷ lệ CASA hoặc NPL của chi nhánh; dùng tổng tử chia tổng mẫu.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Tổng quan và ngày chốt",
+          "Huy động, tín dụng và thu nhập",
+          "Khách, giao dịch và rủi ro",
+          "Đối soát, quyền và định nghĩa"
+        ],
+        "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
+      }
+    },
+    {
+      "id": "banking-14",
+      "title": "Banking Analytics Case Study",
+      "heading": "Phân tích dữ liệu ngân hàng tổng hợp, xác định vấn đề và đề xuất giải pháp",
+      "intro": "An Tín muốn tăng quy mô nhưng giữ chất lượng tín dụng. Dừa tổng hợp dữ liệu hai chi nhánh để đề xuất việc cần làm trước khi tăng chỉ tiêu.",
+      "goals": [
+        "Phân tích dữ liệu ngân hàng tổng hợp, xác định vấn đề và đề xuất giải pháp.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "B có dư nợ trên nhân sự cao hơn, tăng chỉ tiêu gấp đôi cho B nhé?",
+        "answer": "B đồng thời có NPL 4,5% và tỷ lệ khách hoạt động thấp hơn A anh ạ. Em sẽ phân tích nguyên nhân trước khi đề xuất tăng mạnh.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Case tổng hợp cần nối dữ liệu khách, tài khoản, giao dịch, khoản vay và cờ rủi ro bằng grain và ngày phù hợp. Tách quy mô, sử dụng, thu nhập và chất lượng tài sản; không gộp chúng thành một câu “hiệu quả tốt”.\n\nHành động phải gắn điều kiện đánh giá và chủ sở hữu nghiệp vụ. Chính sách cấp tín dụng, phân loại nợ và giới hạn thanh khoản cần do bộ phận có thẩm quyền xác nhận; bảng minh họa không tự tạo quy tắc phê duyệt cho vay."
+        },
+        {
+          "title": "Giao chỉ tiêu tăng trưởng cho A hay B?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: đối soát tiền gửi = 1.000, dư nợ = 800, NPL = 24 tỷ, khách = 1.000 và hoạt động = 660. Giả định mỗi khách được gán một chi nhánh chính tại ngày chốt; không đếm trùng giữa A và B.\n\nBước 2: LDR quản trị cả hai = 80%. A có NPL 2%, hoạt động 420 / 600 = 70%, dư nợ/FTE 24 tỷ. B có NPL 4,5%, hoạt động 60%, dư nợ/FTE 32 tỷ. Không đủ dữ liệu chi phí vốn, dự phòng và phân bổ để kết luận lợi nhuận chi nhánh.\n\nBước 3: ưu tiên kiểm tra cohort giải ngân và chuyển nhóm ở B, tách tín dụng tiêu dùng, xem lịch thu hồi và cơ cấu khách. Thử cải thiện thanh toán theo nhu cầu khách; không dùng ít giao dịch làm lý do từ chối tín dụng. Chưa tăng gấp đôi chỉ tiêu chỉ từ năng suất số dư.\n\nBước 4: bàn giao data dictionary, quy trình làm sạch, SQL/Excel tính KPI, dashboard và đề xuất hai trang. Nêu ai kiểm tra nguyên nhân, kỳ cập nhật, cách đánh giá chất lượng danh mục mới và điều kiện mở rộng được phê duyệt."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đề xuất kiểm tra rủi ro và cơ hội phục vụ khách trước khi giao tăng trưởng. Báo cáo phân biệt điều đã biết, giả thuyết và dữ liệu còn thiếu."
+        }
+      ],
+      "table": {
+        "caption": "Giao chỉ tiêu tăng trưởng cho A hay B? · Dữ liệu minh họa",
+        "columns": [
+          "Chi nhánh",
+          "Tiền gửi (tỷ)",
+          "Dư nợ (tỷ)",
+          "NPL (tỷ)",
+          "Khách",
+          "Hoạt động 30 ngày",
+          "FTE"
+        ],
+        "rows": [
+          [
+            "A",
+            600,
+            480,
+            9.6,
+            600,
+            420,
+            20
+          ],
+          [
+            "B",
+            400,
+            320,
+            14.4,
+            400,
+            240,
+            10
+          ]
+        ]
+      },
+      "pitfall": "Các tỷ lệ quan sát không chứng minh nguyên nhân hoặc thay thế mô hình chấm điểm và quy trình phê duyệt tín dụng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tỷ lệ khách có giao dịch 30 ngày",
+        "unit": "%",
+        "labels": [
+          "A",
+          "B",
+          "Toàn ngân hàng"
+        ],
+        "values": [
+          70,
+          60,
+          66
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Banking Data Preparation",
+      "requirement": "Chuẩn hóa định danh, grain, snapshot và giao dịch đảo.",
+      "deliverable": "Data dictionary, mapping và nhật ký đối soát."
+    },
+    {
+      "title": "Deposit & Loan Portfolio",
+      "requirement": "Phân tích huy động, CASA, dư nợ và mức tập trung.",
+      "deliverable": "Bảng KPI theo ngày, sản phẩm, chi nhánh; cầu nối tăng trưởng."
+    },
+    {
+      "title": "Credit Risk Basics",
+      "requirement": "Phân tích bucket DPD, cờ NPL và minh họa EL với PD/LGD/EAD cho trước.",
+      "deliverable": "Bảng tính có định nghĩa, giới hạn và kiểm tra không trùng số dư."
+    },
+    {
+      "title": "Customer & Product Analytics",
+      "requirement": "Đo sử dụng sản phẩm, penetration và cohort hoạt động.",
+      "deliverable": "Bảng khách đã hợp nhất, mẫu số đủ điều kiện và đề xuất phù hợp nhu cầu."
+    },
+    {
+      "title": "Branch Performance",
+      "requirement": "So sánh năng suất, quy mô và chất lượng tín dụng.",
+      "deliverable": "Bảng nhiều chiều và các nguyên nhân cần kiểm tra."
+    },
+    {
+      "title": "Banking Dashboard",
+      "requirement": "Thiết kế báo cáo Power BI từ các fact khác grain.",
+      "deliverable": "Các trang Tổng quan, Huy động & tín dụng, Khách & giao dịch, Rủi ro."
+    },
+    {
+      "title": "Final Project",
+      "requirement": "Phân tích tổng hợp và đề xuất kế hoạch tăng trưởng có điều kiện.",
+      "deliverable": "Dữ liệu minh họa, SQL/Excel, dashboard và đề xuất tối đa hai trang."
+    }
+  ]
+}

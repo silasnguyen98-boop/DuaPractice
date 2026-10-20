@@ -18,7 +18,7 @@ const concepts: [string,string][] = [
  ['Tăng trưởng lũy kế đo mức thay đổi chung qua nhiều kỳ. Mỗi tỷ lệ được đổi thành hệ số rồi nhân liên tiếp; ở đây r được viết dưới dạng thập phân.','Tăng trưởng lũy kế = [(1 + r₁) × (1 + r₂) × … − 1] × 100%'],
  ['CAGR là tốc độ tăng trưởng bình quân năm theo cách nhân dồn. Nó cho biết cần tăng đều bao nhiêu mỗi năm để đi từ giá trị đầu đến giá trị cuối sau n năm.','CAGR = [(giá trị cuối ÷ giá trị đầu)^(1/n) − 1] × 100%'],
  ['Chỉ số gốc 100 quy giá trị của kỳ gốc thành 100 để đọc mức thay đổi. Chỉ số 110 nghĩa là cao hơn kỳ gốc 10%, không phải tăng 110%.','Chỉ số = giá trị hiện tại ÷ giá trị kỳ gốc × 100'],
- ['Min-Max Scaling là phép đổi thang đo bằng giá trị nhỏ nhất và lớn nhất. Các giá trị trong khoảng min–max được đưa về khoảng 0–1 khi max lớn hơn min.','Giá trị chuẩn hóa = (x − min) ÷ (max − min)'],
+ ['Min-Max Scaling là phép đổi thang đo bằng giá trị nhỏ nhất và lớn nhất. Các giá trị trong khoảng min-max được đưa về khoảng 0-1 khi max lớn hơn min.','Giá trị chuẩn hóa = (x − min) ÷ (max − min)'],
  ['Z-score cho biết một giá trị nằm trên hay dưới trung bình bao nhiêu độ lệch chuẩn. Z dương là trên trung bình, Z âm là dưới trung bình; độ lệch chuẩn phải lớn hơn 0.','Z = (x − trung bình) ÷ độ lệch chuẩn'],
  ['Tìm giá trị chưa biết là dùng quan hệ giữa các đại lượng để suy ra phần còn thiếu. Cần thực hiện cùng một phép biến đổi ở hai vế để giữ đẳng thức.','Nếu doanh thu = giá × số lượng thì số lượng = doanh thu ÷ giá'],
  ['Biến đổi công thức là sắp xếp lại một đẳng thức để đưa đại lượng cần tìm về một vế. Đơn vị và dạng phần trăm/thập phân phải nhất quán khi thay số.','Nếu biên lợi nhuận = lợi nhuận ÷ doanh thu thì lợi nhuận = doanh thu × biên lợi nhuận'],

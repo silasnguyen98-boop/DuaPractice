@@ -1,0 +1,1243 @@
+{
+  "title": "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst",
+  "domain": "Digital Product Analytics",
+  "subtitle": "Hiểu hành vi, đo giá trị sử dụng và đánh giá cải tiến sản phẩm số",
+  "description": "16 bài Product Analytics qua ứng dụng quản lý việc Mầm, trọng tâm onboarding, activation, engagement, feature adoption, retention và funnel.",
+  "audience": "Người học Data Analyst; sinh viên Công nghệ thông tin, Hệ thống thông tin, Kinh tế và người muốn làm Product Data Analyst.",
+  "objective": "Hiểu dữ liệu sản phẩm, KPI đặc thù, phân tích hành vi người dùng, activation, engagement, retention, feature adoption và đánh giá hiệu quả cải tiến. Ứng dụng cho website, di động, SaaS, EdTech, FinTech và sản phẩm công nghệ.",
+  "tools": "Excel và SQL cơ bản; Power BI hoặc công cụ Product Analytics để xây báo cáo. Python là phần mở rộng.",
+  "outcome": "Một dự án Product Analytics gồm tracking plan, dữ liệu đã đối soát, KPI/cohort, dashboard và đề xuất cải tiến có kế hoạch đánh giá.",
+  "lessons": [
+    {
+      "id": "product-01",
+      "title": "Introduction to Product Analytics",
+      "heading": "Tổng quan Product Analytics, vòng đời sản phẩm số, vai trò của Product Data Analyst",
+      "intro": "Ứng dụng Mầm giúp người dùng tạo danh sách việc và theo dõi việc đã làm. Sếp Dưa thấy 1.000 tài khoản mới; Dừa kiểm tra có bao nhiêu người thực sự tạo danh sách rồi hoàn thành một việc.",
+      "goals": [
+        "Tổng quan Product Analytics, vòng đời sản phẩm số, vai trò của Product Data Analyst.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có 1.000 tài khoản mới rồi, sản phẩm đang tốt lên đúng không?",
+        "answer": "Mình mới biết người dùng đã đăng ký anh ạ. Em sẽ xem họ có làm được việc đầu tiên và còn quay lại không.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Digital Product Analytics dùng dữ liệu hành vi để hỗ trợ quyết định phát triển website, ứng dụng, SaaS, EdTech hoặc FinTech. DA làm cùng Product, Design, Engineering và Growth để hiểu người dùng, phát hiện vấn đề và đánh giá thay đổi.\n\nKhóa dùng ứng dụng quản lý việc Mầm với dữ liệu biên soạn. Vòng đời gồm thu hút, onboarding, nhận giá trị, sử dụng lặp lại và có thể trả phí. Một giai đoạn tốt không tự bảo đảm giai đoạn sau; số click hoặc tài khoản mới chưa đủ chứng minh giá trị."
+        },
+        {
+          "title": "Người đăng ký tăng nhưng họ đã nhận được giá trị chưa?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: định nghĩa activation của ví dụ là tạo danh sách rồi hoàn thành một việc trong bảy ngày từ đăng ký, dựa trên sự kiện thành công. Có 400 / 1.000 = 40% đạt định nghĩa này.\n\nBước 2: xem các bước trước và dữ liệu lỗi. 200 người dừng giữa đăng ký và onboarding, 200 giữa onboarding và tạo danh sách, 200 giữa tạo danh sách và hoàn thành việc. Số người rơi bằng nhau nhưng tỷ lệ từng bước khác nhau.\n\nBước 3: chọn vấn đề có bằng chứng từ hành vi và phản hồi, rồi thử cải tiến. Activation này là giả thuyết về nhận giá trị; cần xem quan hệ với quay lại và nghiên cứu người dùng, không coi đó là chuẩn cho mọi sản phẩm."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đi từ số đăng ký tới hành động có ý nghĩa, rồi kiểm tra người dùng có quay lại. Product Analytics giúp quyết định thay đổi gì và đo lại ra sao."
+        }
+      ],
+      "table": {
+        "caption": "Người đăng ký tăng nhưng họ đã nhận được giá trị chưa? · Dữ liệu minh họa",
+        "columns": [
+          "Cohort người mới đã đủ 7 ngày quan sát",
+          "Người"
+        ],
+        "rows": [
+          [
+            "Đăng ký thành công",
+            1000
+          ],
+          [
+            "Hoàn thành onboarding",
+            800
+          ],
+          [
+            "Tạo danh sách đầu tiên",
+            600
+          ],
+          [
+            "Hoàn thành một việc sau khi tạo danh sách",
+            400
+          ]
+        ]
+      },
+      "pitfall": "Tối ưu số sự kiện có thể chỉ làm tăng click; cần gắn chỉ số với giá trị người dùng và chất lượng trải nghiệm.",
+      "visual": {
+        "kind": "bars",
+        "title": "Từ đăng ký đến nhận giá trị đầu tiên",
+        "unit": "người",
+        "labels": [
+          "Đăng ký",
+          "Onboarding",
+          "Tạo danh sách",
+          "Hoàn thành việc"
+        ],
+        "values": [
+          1000,
+          800,
+          600,
+          400
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-02",
+      "title": "Product Data Fundamentals",
+      "heading": "User, Session, Event, Event Properties, User Properties và cấu trúc dữ liệu sản phẩm",
+      "intro": "Dừa nhận bảng người dùng, sự kiện, phiên và thông tin gói. Sếp Dưa muốn ghép chúng để xem tính năng nào được sử dụng nhiều nhất.",
+      "goals": [
+        "User, Session, Event, Event Properties, User Properties và cấu trúc dữ liệu sản phẩm.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Có 10.000 sự kiện thì sản phẩm có 10.000 người dùng nhé?",
+        "answer": "Một người có thể tạo nhiều sự kiện trong nhiều phiên anh ạ. Em sẽ thống nhất định danh rồi đếm người duy nhất.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "User là đơn vị nhận diện đã thống nhất; Session là nhóm sự kiện theo quy tắc; Event là hành động có tên, timestamp và khóa chống lặp. Event Properties mô tả lần thực hiện, như feature_name, result, app_version; User Properties mô tả người dùng như ngày đăng ký hoặc gói.\n\nThuộc tính có thể đổi theo thời gian: gói hiện tại không luôn là gói tại lúc sự kiện phát sinh. Định danh ẩn danh trước đăng nhập cần mapping được kiểm soát để tránh đếm đôi hoặc gộp nhầm hai người. Dữ liệu dùng trong lớp không chứa thông tin cá nhân thật."
+        },
+        {
+          "title": "Một người dùng có nhiều phiên và nhiều sự kiện",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: U01 có hai phiên và sáu sự kiện, vẫn chỉ là một người. Khi đếm feature adoption dùng DISTINCT user_id đủ điều kiện, không dùng số dòng event.\n\nBước 2: JOIN sự kiện với lịch sử gói bằng user_id và khoảng hiệu lực tại event_time. JOIN chỉ theo user_id có thể nhân dòng hoặc gắn tất cả hành vi quá khứ vào gói hiện tại.\n\nBước 3: đối soát số người, phiên, event và các mã chưa định danh được. Ghi rõ cách xử lý khách ẩn danh, thiết bị và tài khoản dùng chung; không tự coi cookie là một người thật tuyệt đối."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Data dictionary và tracking plan cần được thống nhất trước khi phân tích hành vi."
+        }
+      ],
+      "table": {
+        "caption": "Một người dùng có nhiều phiên và nhiều sự kiện · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn",
+          "Grain",
+          "Khóa / thuộc tính"
+        ],
+        "rows": [
+          [
+            "users",
+            "Một người đã hợp nhất",
+            "user_id, signup_at"
+          ],
+          [
+            "events",
+            "Một hành động",
+            "event_id, user_id, event_time, result"
+          ],
+          [
+            "sessions",
+            "Một phiên theo quy tắc",
+            "session_id, user_id, start_at"
+          ],
+          [
+            "user_property_history",
+            "Một phiên bản thuộc tính",
+            "user_id, effective_from, effective_to"
+          ]
+        ]
+      },
+      "pitfall": "User, session và event là ba cấp độ khác nhau; không thay mẫu số giữa chúng mà giữ tên KPI.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Chốt định danh và grain",
+          "Định nghĩa event và properties",
+          "Ghép thuộc tính đúng hiệu lực",
+          "Đối soát người, phiên và sự kiện"
+        ],
+        "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
+      }
+    },
+    {
+      "id": "product-03",
+      "title": "Product Metrics & KPIs",
+      "heading": "DAU, WAU, MAU, Stickiness, Activation Rate, Retention Rate, Churn Rate",
+      "intro": "Sếp Dưa xem báo cáo Mầm có DAU 200 và MAU 800. Dừa bổ sung cửa sổ, hành động được tính là active và các KPI vòng đời khác.",
+      "goals": [
+        "DAU, WAU, MAU, Stickiness, Activation Rate, Retention Rate, Churn Rate.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "DAU chia MAU bằng 25%, vậy 25% khách quay lại hàng ngày nhé?",
+        "answer": "Đó là tỷ lệ của ngày chọn với cửa sổ 30 ngày anh ạ, chưa phải mọi người quay lại mỗi ngày hay retention của một cohort.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Trong ví dụ, active là có ít nhất một sự kiện thành công thuộc tập hành động cốt lõi đã chọn, như tạo/hoàn thành việc hoặc đặt nhắc việc; không chỉ mở ứng dụng. DAU là người active trong ngày, WAU trong bảy ngày, MAU trong 30 ngày kết thúc cùng ngày chốt.\n\nStickiness ở đây là DAU ngày chọn / MAU 30 ngày, khác trung bình DAU/MAU của cả tháng. Activation và retention có cohort và cửa sổ riêng; churn/inactivity cần định nghĩa sản phẩm, không tự bằng 1 − D7 retention."
+        },
+        {
+          "title": "DAU, activation và retention đang đo điều gì?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: stickiness ngày chọn = 200 / 800 = 25%; WAU/MAU = 500 / 800 = 62,5%. Đây là các tập người duy nhất lồng trong cùng cửa sổ kết thúc, không cộng DAU của bảy ngày thành WAU.\n\nBước 2: activation của cohort đăng ký = 400 / 1.000 = 40%. MAU toàn sản phẩm và cohort đăng ký không cùng tập nên không dùng 800 làm mẫu số activation.\n\nBước 3: để đọc retention cần ngày bắt đầu và hành động quay lại; để đọc churn cần cửa sổ ngừng hoạt động hoặc hủy thuê bao. Không dùng một ngưỡng stickiness để xếp tốt/xấu cho sản phẩm có chu kỳ sử dụng khác nhau."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đặt tên, sự kiện, cửa sổ và tập người cạnh từng KPI để có thể so và tái lập."
+        }
+      ],
+      "table": {
+        "caption": "DAU, activation và retention đang đo điều gì? · Dữ liệu minh họa",
+        "columns": [
+          "KPI và phạm vi",
+          "Người"
+        ],
+        "rows": [
+          [
+            "DAU ngày chốt",
+            200
+          ],
+          [
+            "WAU 7 ngày đến mốc chốt",
+            500
+          ],
+          [
+            "MAU 30 ngày đến mốc chốt",
+            800
+          ],
+          [
+            "Người đăng ký trong cohort đủ 7 ngày",
+            1000
+          ],
+          [
+            "Đạt activation trong cohort",
+            400
+          ]
+        ]
+      },
+      "pitfall": "Không cộng các tập unique qua ngày hoặc kênh rồi gọi là người duy nhất toàn kỳ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Người hoạt động theo ba cửa sổ cùng mốc chốt",
+        "unit": "người",
+        "labels": [
+          "DAU",
+          "WAU",
+          "MAU"
+        ],
+        "values": [
+          200,
+          500,
+          800
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-04",
+      "title": "Product Data Preparation",
+      "heading": "Làm sạch Event Data, xử lý Timestamp, trùng lặp Event, Sessionization và kết hợp dữ liệu",
+      "intro": "Ứng dụng Mầm gửi lại một event khi mạng chập chờn. Dừa còn thấy timestamp từ hai múi giờ và cần dựng phiên trước khi phân tích hành trình.",
+      "goals": [
+        "Làm sạch Event Data, xử lý Timestamp, trùng lặp Event, Sessionization và kết hợp dữ liệu.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Cứ mỗi lần mở app là một phiên và giữ mọi event gửi lên nhé?",
+        "answer": "Em sẽ khử lặp theo event_id và thống nhất quy tắc phiên anh ạ. Mạng gửi lại không có nghĩa người dùng làm thêm lần nữa.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Event schema cần event_id, user_id hoặc anonymous_id, event_time, received_at, event_name, result và properties đã định kiểu. Phân biệt thời điểm hành động với thời điểm máy chủ nhận; giữ nguồn và app_version để kiểm tra thay đổi tracking.\n\nSessionization trong bài bắt đầu phiên mới khi khoảng không hoạt động lớn hơn 30 phút, theo từng người đã hợp nhất. Đây là quy ước minh họa, không mặc định mọi nền tảng có cùng cách tính hoặc cắt phiên lúc đổi ngày. Event thiếu/đến muộn cần quy tắc cập nhật."
+        },
+        {
+          "title": "Làm sạch event và dựng phiên có quy tắc",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: giữ một E01 sau khi xác nhận bản gửi lặp, còn ba event nghiệp vụ. Không xóa event khác ID chỉ vì cùng tên và timestamp.\n\nBước 2: từ 09:00 đến 09:10 cách 10 phút nên cùng phiên; từ 09:10 đến 10:00 cách 50 phút nên tạo phiên mới. Có hai phiên theo quy tắc hơn 30 phút không hoạt động.\n\nBước 3: kiểm tra timezone, thứ tự event và kết quả thành công với nguồn backend. Giữ event lỗi để chẩn đoán nhưng không đếm thành công trong activation. So sánh schema trước/sau phát hành để phát hiện mất tracking."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa bàn giao tập event có thể truy vết và phiên có định nghĩa rõ; số event giảm sau khử lặp không phải người dùng ít hoạt động hơn."
+        }
+      ],
+      "table": {
+        "caption": "Làm sạch event và dựng phiên có quy tắc · Dữ liệu minh họa",
+        "columns": [
+          "Event của U01 sau chuẩn hóa cùng ngày",
+          "Giờ",
+          "Ghi chú"
+        ],
+        "rows": [
+          [
+            "E01 · task_created",
+            "09:00",
+            "Thành công"
+          ],
+          [
+            "E01 · task_created",
+            "09:00",
+            "Gửi lặp cùng event_id"
+          ],
+          [
+            "E02 · task_completed",
+            "09:10",
+            "Thành công"
+          ],
+          [
+            "E03 · task_created",
+            "10:00",
+            "Thành công"
+          ]
+        ]
+      },
+      "pitfall": "Không dùng received_at thay event_time mà không nêu lý do; event đến muộn có thể làm thay đổi hành trình đã báo trước đó.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Kiểm tra schema và timezone",
+          "Khử gửi lặp theo event_id",
+          "Sắp thứ tự theo người",
+          "Dựng phiên và kiểm tra backend"
+        ],
+        "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
+      }
+    },
+    {
+      "id": "product-05",
+      "title": "User Behavior Analytics",
+      "heading": "Phân tích hành vi, tần suất sử dụng, User Journey và hành động phổ biến",
+      "intro": "Dừa quan sát cohort người mới Mầm để hiểu họ dùng mẫu có sẵn hay tự tạo danh sách. Sếp Dưa muốn chỉ giữ lại hành trình phổ biến nhất.",
+      "goals": [
+        "Phân tích hành vi, tần suất sử dụng, User Journey và hành động phổ biến.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Phần lớn dùng mẫu, bỏ cách tự tạo cho gọn nhé?",
+        "answer": "Em cần xem ai chọn từng cách và họ có hoàn thành việc không anh ạ. Hành trình ít người dùng có thể vẫn quan trọng cho một nhu cầu riêng.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "User Behavior Analytics xem chuỗi hành động theo thứ tự, tần suất và bối cảnh. Journey không chỉ là danh sách event phổ biến; một người có thể đi nhiều đường và quay lại bước trước.\n\nKhi đếm hành trình loại trừ nhau, cần quy tắc chọn lần đầu hoặc phân loại rõ. Nếu dùng properties để phân tích, xác nhận đã được thu đúng lúc và không dùng thông tin tương lai để mô tả lựa chọn ban đầu."
+        },
+        {
+          "title": "Người dùng thường đi theo hành trình nào?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: gán theo đường đầu tiên, tổng 1.000 người và 400 người đạt hành động cuối. Tỷ lệ hoàn thành việc theo nhóm = 50%, 30%, 10%.\n\nBước 2: nhóm chọn mẫu có tỷ lệ cao hơn nhưng có thể khác về nhu cầu, thiết bị hoặc nguồn đến. Không kết luận chọn mẫu gây ra activation cao hơn chỉ từ bảng này.\n\nBước 3: xem thời gian, lỗi và phản hồi ở mỗi đường; giữ các trường hợp hoàn thành theo cách khác. Nếu có giả thuyết mẫu giảm công sức bắt đầu, thiết kế thử nghiệm phù hợp thay vì xóa đường ít phổ biến ngay."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng journey để đặt câu hỏi về nhu cầu và trở ngại, không dùng độ phổ biến để tự quyết định bỏ tính năng."
+        }
+      ],
+      "table": {
+        "caption": "Người dùng thường đi theo hành trình nào? · Dữ liệu minh họa",
+        "columns": [
+          "Hành trình đầu của cùng 1.000 người mới",
+          "Người",
+          "Hoàn thành việc trong 7 ngày"
+        ],
+        "rows": [
+          [
+            "Chọn mẫu trước khi tạo danh sách",
+            600,
+            300
+          ],
+          [
+            "Tự tạo danh sách trước",
+            300,
+            90
+          ],
+          [
+            "Chưa đi vào hai đường trên",
+            100,
+            10
+          ]
+        ]
+      },
+      "pitfall": "Hành động trước và sau trong log chưa chứng minh quan hệ nhân quả.",
+      "visual": {
+        "kind": "bars",
+        "title": "Hoàn thành việc trong 7 ngày theo đường đầu tiên",
+        "unit": "%",
+        "labels": [
+          "Chọn mẫu",
+          "Tự tạo",
+          "Đường khác/chưa chọn"
+        ],
+        "values": [
+          50,
+          30,
+          10
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-06",
+      "title": "User Acquisition & Activation",
+      "heading": "Phân tích người dùng mới, Onboarding Funnel, Activation Rate, Time to Value",
+      "intro": "Mầm có hai nguồn người mới. Sếp Dưa muốn tăng tiền cho nguồn quảng cáo vì mang lại nhiều đăng ký hơn tìm kiếm tự nhiên.",
+      "goals": [
+        "Phân tích người dùng mới, Onboarding Funnel, Activation Rate, Time to Value.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Quảng cáo đem 600 người, ưu tiên hơn nguồn tự nhiên 400 người nhé?",
+        "answer": "Nguồn tự nhiên có 220 người đạt activation, quảng cáo có 180 anh ạ. Em sẽ xem chất lượng và chi phí, không chỉ số đăng ký.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Acquisition cần nguồn người mới và quy tắc attribution; Activation cần hành động nhận giá trị và cửa sổ từ đăng ký. Cohort mới chưa đủ bảy ngày không được so như đã quan sát đủ.\n\nTime to Value trong bài là thời gian từ đăng ký đến lần đầu tạo danh sách rồi hoàn thành việc, theo định nghĩa activation. Thời gian trong nhóm đã đạt không đại diện cho người chưa đạt; muốn đánh giá đầy đủ cần theo dõi cả tỷ lệ và dữ liệu chưa quan sát kết quả."
+        },
+        {
+          "title": "Kênh có nhiều đăng ký có mang lại nhiều người được kích hoạt?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: activation quảng cáo = 180 / 600 = 30%; tự nhiên = 220 / 400 = 55%; toàn cohort = 400 / 1.000 = 40%, không trung bình 30% và 55%.\n\nBước 2: kiểm tra thông điệp, thiết bị, nhu cầu và tracking theo nguồn. Chưa có chi phí nên không tính cost per activated user hay kết luận nguồn nào nên nhận ngân sách cụ thể.\n\nBước 3: với mẫu nhỏ riêng gồm năm người đã activation sau 5, 10, 20, 30, 55 phút, median TTV là 20 phút. Phải ghi rõ chỉ là nhóm đạt; không điền 0 cho người chưa activation. Dùng onboarding funnel để tìm bước cần thử cải thiện."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa so số đăng ký với tỷ lệ activation và thời gian đến giá trị, kèm chi phí khi có đủ dữ liệu."
+        }
+      ],
+      "table": {
+        "caption": "Kênh có nhiều đăng ký có mang lại nhiều người được kích hoạt? · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn trong cùng cohort đủ 7 ngày",
+          "Đăng ký",
+          "Activation"
+        ],
+        "rows": [
+          [
+            "Quảng cáo",
+            600,
+            180
+          ],
+          [
+            "Tự nhiên",
+            400,
+            220
+          ]
+        ]
+      },
+      "pitfall": "Activation là giả thuyết về giá trị ban đầu, cần kiểm tra với nghiên cứu người dùng và hành vi quay lại.",
+      "visual": {
+        "kind": "bars",
+        "title": "Activation theo nguồn",
+        "unit": "%",
+        "labels": [
+          "Quảng cáo",
+          "Tự nhiên"
+        ],
+        "values": [
+          30,
+          55
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-07",
+      "title": "Product Engagement Analytics",
+      "heading": "DAU/WAU/MAU, Session Frequency, Usage Frequency, mức độ tương tác với sản phẩm",
+      "intro": "Mầm có 500 người thực hiện hành động cốt lõi trong bảy ngày. Dừa xem tần suất cùng mục đích sử dụng để tránh nhầm nhiều lần mở app với giá trị.",
+      "goals": [
+        "DAU/WAU/MAU, Session Frequency, Usage Frequency, mức độ tương tác với sản phẩm.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Tăng số phiên càng nhiều càng tốt đúng không em?",
+        "answer": "Không hẳn anh ạ. Người dùng có thể mở nhiều lần vì chưa làm xong việc hoặc gặp lỗi; mình cần xem kết quả và trải nghiệm.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Engagement gồm số người hoạt động, số ngày sử dụng, phiên và tần suất hành động có ý nghĩa. Phải định nghĩa active và cửa sổ; một người có thể xuất hiện nhiều ngày nhưng chỉ đếm một lần trong WAU.\n\nSession Frequency = phiên / người trong cùng tập; Usage Frequency cần tên hành động và mẫu số. Bình quân có thể che nhóm sử dụng nhiều và nhóm ít dùng; xem phân bố, mục đích và nhịp sử dụng phù hợp sản phẩm."
+        },
+        {
+          "title": "Nhiều phiên có nghĩa người dùng tương tác tốt hơn?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: bình quân 1.500 / 500 = 3 phiên có hoạt động/người; 3.000 / 500 = 6 hành động/người. Đây không phải số ngày dùng và không cho biết mọi người đều có tần suất như nhau.\n\nBước 2: cần log theo người–ngày để tính phân bố số ngày active hoặc thời gian giữa lần dùng. Bảng tổng chưa đủ để kết luận sản phẩm thành thói quen hằng ngày.\n\nBước 3: phân tích thêm hoàn thành việc, lỗi, notification và nhu cầu. Một cải tiến giúp người dùng làm xong nhanh hơn có thể giảm phiên nhưng vẫn tăng giá trị; không đánh giá chỉ theo thời gian ở app."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng engagement như nhiều góc nhìn về sử dụng có ích, không cố tối đa mọi số tương tác."
+        }
+      ],
+      "table": {
+        "caption": "Nhiều phiên có nghĩa người dùng tương tác tốt hơn? · Dữ liệu minh họa",
+        "columns": [
+          "Trong 7 ngày, cùng tập active",
+          "Số lượng"
+        ],
+        "rows": [
+          [
+            "Người active duy nhất",
+            500
+          ],
+          [
+            "Phiên có hành động cốt lõi thành công",
+            1500
+          ],
+          [
+            "Hành động cốt lõi thành công",
+            3000
+          ]
+        ]
+      },
+      "pitfall": "Không dùng tổng event chia WAU rồi gọi là số phiên/người.",
+      "visual": {
+        "kind": "bars",
+        "title": "Bình quân hoạt động trên người trong 7 ngày",
+        "unit": "lần/người",
+        "labels": [
+          "Phiên có hoạt động",
+          "Hành động cốt lõi"
+        ],
+        "values": [
+          3,
+          6
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-08",
+      "title": "Feature Adoption Analytics",
+      "heading": "Feature Usage, Feature Adoption Rate, Frequency, phân tích mức độ sử dụng tính năng",
+      "intro": "Mầm phát hành tính năng nhắc việc cho một tập người đủ điều kiện. Sếp Dưa muốn tính adoption bằng tổng người dùng, nhưng Dừa kiểm tra ai có quyền dùng và ai đã nhìn thấy tính năng.",
+      "goals": [
+        "Feature Usage, Feature Adoption Rate, Frequency, phân tích mức độ sử dụng tính năng.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Có 180 người dùng tính năng, chia toàn bộ người đăng ký nhé?",
+        "answer": "Em sẽ dùng mẫu số đủ điều kiện trong cùng cửa sổ anh ạ. Người chưa có quyền dùng không thể được coi là đã từ chối tính năng.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Feature Usage là lượt hoặc người sử dụng; Feature Adoption cần hành động thành công và tập đủ điều kiện. Exposure là đã nhìn thấy, không đồng nhất với được phép sử dụng. Người dùng có thể khám phá tính năng qua nhiều đường nên quan hệ exposure phải được kiểm tra.\n\nNgoài lần đầu, xem sử dụng lặp lại, tần suất và kết quả công việc. Feature adoption tăng chưa chắc giúp retention: cần phân biệt tự chọn của người có nhu cầu cao với tác động của tính năng."
+        },
+        {
+          "title": "Tính năng nhắc việc có thật sự được dùng?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: adoption trên tập đủ điều kiện = 180 / 500 = 36%. Trong ví dụ mọi người dùng tính năng đều thuộc nhóm đã thấy giới thiệu; conversion sau exposure = 180 / 300 = 60%. Đây là hai mẫu số khác nhau.\n\nBước 2: dùng lại ngày khác trong cohort đã dùng = 100 / 180 ≈ 55,56%. Cần chờ đủ cửa sổ quan sát cho mỗi người; không đếm hai event liên tiếp cùng lần cài nhắc là dùng lại.\n\nBước 3: xem khả năng khám phá, lỗi quyền truy cập, thời gian đặt và kết quả nhận nhắc. Nếu thử giới thiệu khác, đo cả công việc hoàn thành và phản hồi notification, không chỉ lượt nhấn."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa tách đủ điều kiện, exposure, dùng thành công và dùng lại để tìm đúng bước cần cải thiện."
+        }
+      ],
+      "table": {
+        "caption": "Tính năng nhắc việc có thật sự được dùng? · Dữ liệu minh họa",
+        "columns": [
+          "Cohort đủ điều kiện theo dõi 7 ngày",
+          "Người"
+        ],
+        "rows": [
+          [
+            "Đủ điều kiện sử dụng",
+            500
+          ],
+          [
+            "Đã thấy giới thiệu tính năng",
+            300
+          ],
+          [
+            "Đặt nhắc việc thành công",
+            180
+          ],
+          [
+            "Trong nhóm đã dùng: dùng lại ngày khác",
+            100
+          ]
+        ]
+      },
+      "pitfall": "Không coi click vào icon là đã adoption nếu thao tác không hoàn tất.",
+      "visual": {
+        "kind": "bars",
+        "title": "Từ đủ điều kiện đến sử dụng tính năng",
+        "unit": "người",
+        "labels": [
+          "Đủ điều kiện",
+          "Đã thấy",
+          "Dùng thành công",
+          "Dùng lại"
+        ],
+        "values": [
+          500,
+          300,
+          180,
+          100
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-09",
+      "title": "Product Funnel Analysis",
+      "heading": "Conversion Funnel, Drop-off Rate, Step Conversion, xác định điểm nghẽn",
+      "intro": "Dừa dựng onboarding funnel của Mầm từ đăng ký đến hoàn thành việc đầu tiên. Sếp Dưa muốn sửa bước mất nhiều người nhất.",
+      "goals": [
+        "Conversion Funnel, Drop-off Rate, Step Conversion, xác định điểm nghẽn.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "funnel",
+        "question": "Mỗi bước mất 200 người thì ưu tiên bước nào cũng như nhau nhé?",
+        "answer": "Tỷ lệ rơi tăng dần anh ạ. Mình còn cần xem lỗi, công sức và khả năng cải thiện từng bước.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Funnel cần tập người bắt đầu, thứ tự bước, cửa sổ chuyển đổi và hành động thành công. Ví dụ dùng cohort 1.000 đăng ký, theo đúng thứ tự trong bảy ngày; khử event lặp và đếm mỗi người một lần ở mỗi bước.\n\nStep Conversion là người qua bước sau / người đủ điều kiện ở bước trước. Drop-off = 1 − step conversion khi hai tập lồng nhau. Funnel mở và funnel bắt buộc bước đầu trả lời câu hỏi khác nhau; phải nêu quy tắc."
+        },
+        {
+          "title": "Bước nào làm người mới chưa tới activation?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: conversion từng bước = 80%, 75%, khoảng 66,67%; drop-off lần lượt 20%, 25%, 33,33%. Toàn funnel = 40%.\n\nBước 2: nếu tăng bước cuối từ 400/600 lên 75% và giữ các bước trước thì có 450 người activation, thêm 50. Nếu onboarding lên 85% và hai tỷ lệ sau giữ nguyên thì được 425. Đây là kịch bản giả định, không phải dự báo chắc chắn.\n\nBước 3: xem lỗi, nội dung hướng dẫn, tải trang và tính dễ hiểu của việc đầu; tách thiết bị và phiên bản app. Chọn một thay đổi có bằng chứng, đo activation và retention sau thay đổi thay vì chỉ tăng số người đi qua màn hình."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa so tỷ lệ, bằng chứng và công sức để chọn bước thử; không quyết định chỉ từ số người mất."
+        }
+      ],
+      "table": {
+        "caption": "Bước nào làm người mới chưa tới activation? · Dữ liệu minh họa",
+        "columns": [
+          "Bước đúng thứ tự trong 7 ngày",
+          "Người"
+        ],
+        "rows": [
+          [
+            "Đăng ký",
+            1000
+          ],
+          [
+            "Xong onboarding",
+            800
+          ],
+          [
+            "Tạo danh sách",
+            600
+          ],
+          [
+            "Hoàn thành một việc",
+            400
+          ]
+        ]
+      },
+      "pitfall": "Bỏ một bước có thể làm funnel nhìn tốt hơn nhưng giảm chất lượng activation; giữ định nghĩa kết quả có ý nghĩa.",
+      "visual": {
+        "kind": "funnel",
+        "title": "Onboarding funnel của cohort người mới",
+        "unit": "người",
+        "labels": [
+          "Đăng ký",
+          "Onboarding",
+          "Tạo danh sách",
+          "Hoàn thành việc"
+        ],
+        "values": [
+          1000,
+          800,
+          600,
+          400
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-10",
+      "title": "User Retention & Cohort Analysis",
+      "heading": "D1/D7/D30 Retention, Cohort Analysis, Retention Curve, hành vi quay lại",
+      "intro": "Mầm muốn biết người dùng có tiếp tục sử dụng sau đăng ký. Dừa chọn sự kiện quay lại và cách tính ngày trước khi dựng cohort.",
+      "goals": [
+        "D1/D7/D30 Retention, Cohort Analysis, Retention Curve, hành vi quay lại.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "cohort",
+        "question": "D7 là mọi người quay lại trong bảy ngày đầu đúng không?",
+        "answer": "Trong báo cáo này D7 là có hoạt động cốt lõi đúng ngày lịch thứ bảy sau đăng ký anh ạ. Cách tính trong bảy ngày là một chỉ số khác.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Retention cần starting event, return event, định danh và cửa sổ. Trong bài, cohort theo ngày đăng ký; quay lại là hành động cốt lõi thành công; Dn dùng ngày lịch tại timezone thống nhất, không phải đúng n × 24 giờ.\n\nExact-day retention khác quay lại trong một khoảng hoặc vào ngày n trở đi. Chỉ tính những cohort đã đủ tuổi tại ngày chốt; ô chưa đủ quan sát không phải 0%. Với sản phẩm có chu kỳ tuần, retention theo tuần có thể phù hợp hơn ngày."
+        },
+        {
+          "title": "D1, D7, D30 có cùng nghĩa “quay lại” không?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: D1 = 300 / 1.000 = 30%; D7 = 20%; D30 = 12%. Đây là cùng cohort đăng ký, không chỉ nhóm đã activation.\n\nBước 2: người quay lại D7 không nhất thiết đã quay lại D1. Exact-day retention cũng không bắt buộc giảm đều mọi ngày; ba điểm ví dụ giảm không tạo quy luật phải ép đường cong thực tế.\n\nBước 3: không cộng 300 + 200 + 120 để lấy số người quay lại duy nhất. So cohort cùng tuổi, tách nguồn và thiết bị; báo kích thước cohort và sự kiện để tránh kết luận từ nhóm quá nhỏ."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa nêu rõ “đúng ngày” và giữ đủ thời gian quan sát. Muốn hiểu duy trì dài hơn cần cohort và nghiên cứu nhu cầu phù hợp."
+        }
+      ],
+      "table": {
+        "caption": "D1, D7, D30 có cùng nghĩa “quay lại” không? · Dữ liệu minh họa",
+        "columns": [
+          "Cohort 1.000 người đã đủ D30",
+          "Người quay lại đúng ngày"
+        ],
+        "rows": [
+          [
+            "D1",
+            300
+          ],
+          [
+            "D7",
+            200
+          ],
+          [
+            "D30",
+            120
+          ]
+        ]
+      },
+      "pitfall": "Không lấy D30 của cohort mới 10 ngày để so với cohort đủ 30 ngày; không dùng 1 − D7 như churn cả sản phẩm.",
+      "visual": {
+        "kind": "bars",
+        "title": "Exact-day retention của cùng cohort",
+        "unit": "%",
+        "labels": [
+          "D1",
+          "D7",
+          "D30"
+        ],
+        "values": [
+          30,
+          20,
+          12
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-11",
+      "title": "User Churn Analysis",
+      "heading": "Churn Rate, Inactive Users, phân tích dấu hiệu và các yếu tố liên quan đến rời bỏ",
+      "intro": "Mầm có người dùng giảm hoạt động. Sếp Dưa muốn gọi toàn bộ người không dùng tuần này là churn; Dừa kiểm tra cửa sổ và loại quan hệ.",
+      "goals": [
+        "Churn Rate, Inactive Users, phân tích dấu hiệu và các yếu tố liên quan đến rời bỏ.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "500 người dùng tuần trước còn 350 tuần này, churn là 30% nhé?",
+        "answer": "Đó là mất hoạt động tuần kế tiếp theo định nghĩa này anh ạ. Chưa chắc họ rời hẳn sản phẩm hoặc hủy gói trả phí.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Churn hành vi cần ngưỡng không hoạt động phù hợp nhịp sử dụng; churn thuê bao cần trạng thái hủy/hết hạn theo chính sách. Inactive, hủy gói và không quay lại đúng một ngày không cùng nghĩa.\n\nDấu hiệu giảm tần suất, lỗi hoặc ít dùng tính năng chỉ là yếu tố liên quan cần kiểm tra. Phân tích dự báo phải lấy thuộc tính trước mốc dự báo, không dùng sự kiện xảy ra sau nhãn rời bỏ."
+        },
+        {
+          "title": "Không hoạt động một tuần có phải đã rời bỏ?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: retention hoạt động tuần kế tiếp = 350 / 500 = 70%; inactivity tuần = 150 / 500 = 30%. Tử số không gồm người mới tuần này.\n\nBước 2: chưa có trạng thái thuê bao hoặc đủ 30 ngày không hoạt động, nên không gọi 150 người là hủy gói hoặc churn 30 ngày. Nếu chọn ngưỡng 30 ngày, cần quan sát đủ theo quy tắc đó.\n\nBước 3: xem lỗi, thay đổi nhu cầu, loại việc và phản hồi trước khi thử chăm sóc. Đo quay lại, kết quả công việc và phản hồi, không gửi nhắc dồn dập chỉ để tạo event active."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo đúng loại ngừng hoạt động đang đo và tránh biến một tuần im lặng thành kết luận rời bỏ vĩnh viễn."
+        }
+      ],
+      "table": {
+        "caption": "Không hoạt động một tuần có phải đã rời bỏ? · Dữ liệu minh họa",
+        "columns": [
+          "Trạng thái của 500 người active tuần trước",
+          "Người"
+        ],
+        "rows": [
+          [
+            "Tiếp tục active tuần này",
+            350
+          ],
+          [
+            "Không active tuần này",
+            150
+          ]
+        ]
+      },
+      "pitfall": "Không trộn khách mới vào tử số rồi gọi là retention của nhóm cũ; không suy ra nguyên nhân chỉ từ một dấu hiệu.",
+      "visual": {
+        "kind": "bars",
+        "title": "Giữ hoạt động tuần kế tiếp trong cùng cohort",
+        "unit": "%",
+        "labels": [
+          "Còn active",
+          "Không active tuần"
+        ],
+        "values": [
+          70,
+          30
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-12",
+      "title": "User Segmentation Analysis",
+      "heading": "Phân nhóm người dùng theo hành vi, mức độ hoạt động, thuộc tính và đặc điểm sử dụng",
+      "intro": "Mầm muốn cá nhân hóa hướng dẫn. Dừa phân nhóm theo số ngày sử dụng cốt lõi trong 30 ngày vừa qua, rồi theo dõi hành vi tuần kế tiếp.",
+      "goals": [
+        "Phân nhóm người dùng theo hành vi, mức độ hoạt động, thuộc tính và đặc điểm sử dụng.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Nhóm dùng nhiều quay lại cao hơn, ép mọi người vào nhóm đó nhé?",
+        "answer": "Nhóm đó có thể vốn có nhu cầu cao hơn anh ạ. Em sẽ tìm nhu cầu và trở ngại của từng nhóm, không coi tăng event là cách tự tạo retention.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Segmentation có thể theo thuộc tính, mức độ hoạt động, tuổi người dùng và loại công việc. Các nhóm cần quy tắc, cửa sổ và mục đích hành động rõ; dùng thuộc tính tại mốc chốt thay vì thông tin tương lai.\n\nNhóm hành vi có thể phản ánh mức nhu cầu sẵn có. Chênh retention giữa nhóm không chứng minh hành vi phân nhóm là nguyên nhân; nếu muốn đánh giá thay đổi cần thiết kế so sánh phù hợp."
+        },
+        {
+          "title": "Nhóm ít dùng có cần cùng một lời nhắc với nhóm dùng đều?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ba nhóm loại trừ nhau, tổng 800 người active trong 30 ngày. Retention tuần kế tiếp theo nhóm = 80%, 60%, 30%; tổng = 430 / 800 = 53,75%.\n\nBước 2: đây là cohort và cửa sổ riêng, khác 500 WAU của ví dụ inactivity. Không trộn các mẫu số. Cần xem tuổi người dùng, nguồn và loại nhu cầu trước khi giải thích chênh lệch.\n\nBước 3: nhóm mới ít dùng có thể cần hướng dẫn việc đầu, nhóm dùng đều có thể cần thao tác nhanh hơn. Thử nội dung phù hợp, đo kết quả công việc, duy trì và phản hồi thay vì chỉ đẩy số ngày mở app."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa phân nhóm để chọn hỗ trợ phù hợp, không gắn nhãn tốt/xấu cố định cho người dùng."
+        }
+      ],
+      "table": {
+        "caption": "Nhóm ít dùng có cần cùng một lời nhắc với nhóm dùng đều? · Dữ liệu minh họa",
+        "columns": [
+          "Nhóm tại mốc chốt 30 ngày",
+          "Người",
+          "Active tuần kế tiếp"
+        ],
+        "rows": [
+          [
+            "Dùng từ 10 ngày trở lên",
+            200,
+            160
+          ],
+          [
+            "Dùng 3–9 ngày",
+            300,
+            180
+          ],
+          [
+            "Dùng 1–2 ngày",
+            300,
+            90
+          ]
+        ]
+      },
+      "pitfall": "Không dùng mức hoạt động của tuần tương lai để phân nhóm ở mốc quá khứ rồi đánh giá retention.",
+      "visual": {
+        "kind": "bars",
+        "title": "Active tuần kế tiếp theo nhóm hành vi",
+        "unit": "%",
+        "labels": [
+          "Từ 10 ngày",
+          "3–9 ngày",
+          "1–2 ngày"
+        ],
+        "values": [
+          80,
+          60,
+          30
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-13",
+      "title": "Product Experimentation",
+      "heading": "A/B Testing, Hypothesis Testing, thiết kế thử nghiệm và phân tích kết quả",
+      "intro": "Mầm thử onboarding A hiện tại và B có mẫu danh sách rõ hơn. Sếp Dưa muốn chốt phiên bản B ngay khi thấy tỷ lệ cao hơn.",
+      "goals": [
+        "A/B Testing, Hypothesis Testing, thiết kế thử nghiệm và phân tích kết quả.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "experiment",
+        "question": "B là 44%, A có 40%, cho B thắng nhé?",
+        "answer": "Chênh 4 điểm phần trăm nhưng còn độ bất định anh ạ. Em sẽ kiểm tra phân nhóm và điều kiện thử trước.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Thử nghiệm bắt đầu bằng giả thuyết, đơn vị phân ngẫu nhiên, tập đủ điều kiện, metric chính, guardrail, thời lượng/cỡ mẫu và quy tắc dừng. Giữ phân nhóm ổn định theo người; với sản phẩm cộng tác cần xem khả năng người cùng workspace ảnh hưởng nhau.\n\nTrong ví dụ mỗi người dùng không gian cá nhân độc lập. Chỉ số chính là activation trong bảy ngày; guardrail gồm lỗi thao tác, thời gian hoàn thành và retention sau đó. Không chỉ nhìn tỷ lệ chênh mà bỏ chất lượng tracking, phân nhóm và bất định."
+        },
+        {
+          "title": "Mẫu hướng dẫn mới có làm tăng activation?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: A = 40%, B = 44%; chênh tuyệt đối = 4 điểm phần trăm, tương đối = 10%. Giả định phân nhóm ngẫu nhiên, độc lập, theo một lần đánh giá đã định trước.\n\nBước 2: sai số chuẩn xấp xỉ sqrt(0,4 × 0,6 / 1.000 + 0,44 × 0,56 / 1.000) ≈ 0,02205. Khoảng 95% xấp xỉ cho B − A là −0,32 đến 8,32 điểm phần trăm, còn chứa 0; chưa đủ để khẳng định cải thiện theo cách đánh giá này.\n\nBước 3: kiểm tra logging, cân bằng phân nhóm, lỗi và chờ đủ retention guardrail. Không kéo dài chỉ để tìm kết quả đẹp hoặc dừng sớm ngoài kế hoạch; cân nhắc mức cải thiện có ý nghĩa kinh doanh và chi phí triển khai."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo kết quả quan sát, bất định và giới hạn thiết kế trước khi đề xuất áp dụng."
+        }
+      ],
+      "table": {
+        "caption": "Mẫu hướng dẫn mới có làm tăng activation? · Dữ liệu minh họa",
+        "columns": [
+          "Phiên bản, mỗi nhóm đã đủ 7 ngày",
+          "Người phân nhóm",
+          "Activation"
+        ],
+        "rows": [
+          [
+            "A · Hiện tại",
+            1000,
+            400
+          ],
+          [
+            "B · Mẫu rõ hơn",
+            1000,
+            440
+          ]
+        ]
+      },
+      "pitfall": "Ý nghĩa thống kê không thay thế ý nghĩa sản phẩm; nhiều chỉ số hoặc nhiều lần nhìn cần kế hoạch xử lý phù hợp.",
+      "visual": {
+        "kind": "bars",
+        "title": "Activation quan sát trong thử nghiệm",
+        "unit": "%",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "values": [
+          40,
+          44
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-14",
+      "title": "Product Performance & Monetization",
+      "heading": "Free-to-Paid Conversion, ARPU, Subscription Analysis, Revenue per User",
+      "intro": "Mầm có gói miễn phí và trả phí. Dừa tách chuyển đổi sang trả tiền, doanh thu trên người dùng và số thuê bao để tránh dùng lẫn.",
+      "goals": [
+        "Free-to-Paid Conversion, ARPU, Subscription Analysis, Revenue per User.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "16 triệu chia 80 người trả phí là ARPU nhé?",
+        "answer": "Đó là doanh thu trên người trả phí trong phạm vi này anh ạ. ARPU nếu dùng toàn bộ 800 người active thì là mẫu số khác.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Free-to-Paid Conversion cần cohort miễn phí đủ điều kiện, cửa sổ và định nghĩa trả phí thực. ARPU trong bài = doanh thu thuần của kỳ / người active duy nhất cùng kỳ; ARPPU = doanh thu đó / người trả phí trong kỳ. Quy ước khác cần ghi rõ.\n\nSubscription Analysis tách người, tài khoản/workspace và thuê bao; theo dõi đầu kỳ, mới, quay lại, hủy và cuối kỳ bằng quy tắc không đếm đôi. MRR chuẩn hóa doanh thu định kỳ theo tháng, khác tiền thu và doanh thu được ghi nhận trong kỳ; gói năm cần phân bổ thời gian theo chính sách."
+        },
+        {
+          "title": "Người dùng trả phí và doanh thu có cùng mẫu số không?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ARPU active = 16.000.000 / 800 = 20.000đ; ARPPU = 16.000.000 / 80 = 200.000đ. Không suy ra lợi nhuận khi chưa có chi phí phục vụ, hoàn tiền và chi phí thu hút trong cùng phạm vi.\n\nBước 2: free-to-paid 30 ngày = 50 / 500 = 10%. 50 người nâng cấp của cohort khác toàn bộ 80 người trả phí trong tháng, có thể gồm người cũ; không lấy hai số đó thay nhau.\n\nBước 3: ví dụ sổ thuê bao riêng có 80 đầu kỳ + 20 mới + 5 quay lại − 15 hủy có hiệu lực = 90 cuối kỳ, giả định không có biến động khác. Muốn tính MRR cần giá, chu kỳ và thời điểm hiệu lực; bảng hiện tại chưa đủ để tính, không gọi 16 triệu là MRR."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo rõ conversion cohort, ARPU, ARPPU và biến động thuê bao riêng biệt, chưa đồng nhất thu tiền với doanh thu định kỳ."
+        }
+      ],
+      "table": {
+        "caption": "Người dùng trả phí và doanh thu có cùng mẫu số không? · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu, phạm vi ghi rõ",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Người active trong tháng",
+            800
+          ],
+          [
+            "Người có trả phí trong tháng",
+            80
+          ],
+          [
+            "Doanh thu thuần gắn cùng tập active (triệu)",
+            16
+          ],
+          [
+            "Cohort miễn phí đủ 30 ngày",
+            500
+          ],
+          [
+            "Trong cohort: nâng cấp và trả thành công",
+            50
+          ]
+        ]
+      },
+      "pitfall": "Người dùng khác workspace trả phí; không lấy số seats và số tài khoản thanh toán làm cùng một mẫu số.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu thuần trên hai mẫu số trong tháng",
+        "unit": "nghìn đồng",
+        "labels": [
+          "ARPU active",
+          "ARPPU"
+        ],
+        "values": [
+          20,
+          200
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    },
+    {
+      "id": "product-15",
+      "title": "Product Dashboard & Reporting",
+      "heading": "Xây dựng Product KPI Dashboard, trực quan hóa và trình bày insight",
+      "intro": "Sếp Dưa muốn xem acquisition, activation, engagement và retention cùng nhau trên Power BI. Dừa giữ mỗi KPI một định nghĩa và bảng nguồn đúng cấp độ.",
+      "goals": [
+        "Xây dựng Product KPI Dashboard, trực quan hóa và trình bày insight.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Gom mọi KPI vào một tháng rồi cộng theo ngày là xong nhé?",
+        "answer": "Người dùng có thể lặp qua ngày, còn retention phải theo tuổi cohort anh ạ. Em sẽ tách event time, ngày đăng ký và ngày quan sát.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Mô hình tách fact events, users/cohorts, sessions, feature exposure, experiments và subscription/revenue theo grain. Dùng dimensions ngày, nền tảng, phiên bản, nguồn và tính năng phù hợp; tránh JOIN sự kiện làm nhân doanh thu hoặc số người.\n\nKPI unique và cohort thường không cộng được qua ngày. Measure tỷ lệ dùng tổng tử/tổng mẫu đúng tập đủ điều kiện; cohort chưa đủ tuổi để trống. Thuộc tính lịch sử cần hiệu lực theo thời gian, không gắn tất cả event quá khứ với gói hiện tại."
+        },
+        {
+          "title": "Dashboard sản phẩm cần giữ đúng cohort và cửa sổ",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: trang Tổng quan cho mục tiêu và KPI; trang Onboarding & funnel cho nhận giá trị; trang Engagement & feature cho sử dụng; trang Cohort & monetization cho quay lại và trả phí. Mỗi KPI ghi cửa sổ và tập người.\n\nBước 2: đối soát người duy nhất từ nguồn, event thành công với backend, số thanh toán với billing. Không SUM DAU thành MAU; không trung bình retention của cohort khác quy mô mà bỏ trọng số và độ trưởng thành.\n\nBước 3: ghi lần cập nhật, schema version, timezone, quy tắc active/retention và chất lượng tracking. Dữ liệu người dùng trong trang chia sẻ phải theo quyền và mục đích; không đưa nội dung riêng tư của công việc vào log phân tích."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dashboard phải giúp truy từ câu hỏi tới hành vi và quyết định thử, không chỉ trưng nhiều event."
+        }
+      ],
+      "table": {
+        "caption": "Dashboard sản phẩm cần giữ đúng cohort và cửa sổ · Dữ liệu minh họa",
+        "columns": [
+          "KPI trong ví dụ và phạm vi",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "DAU ngày chốt / MAU 30 ngày",
+            "200 / 800 = 25%"
+          ],
+          [
+            "Activation cohort đủ 7 ngày",
+            "400 / 1.000 = 40%"
+          ],
+          [
+            "Feature adoption đủ điều kiện",
+            "180 / 500 = 36%"
+          ],
+          [
+            "D7 exact-day cohort đủ tuổi",
+            "200 / 1.000 = 20%"
+          ],
+          [
+            "ARPU active tháng",
+            "20.000đ"
+          ]
+        ]
+      },
+      "pitfall": "Bộ lọc tính năng, gói hoặc thiết bị không luôn áp được giống nhau cho mọi mẫu số; cần chỉ rõ giới hạn.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra và phân tích",
+        "steps": [
+          "Mục tiêu và định nghĩa KPI",
+          "Onboarding, activation và funnel",
+          "Engagement, feature và cohort",
+          "Thử nghiệm, trả phí và đối soát"
+        ],
+        "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
+      }
+    },
+    {
+      "id": "product-16",
+      "title": "Product Analytics Case Study",
+      "heading": "Phân tích dữ liệu sản phẩm hoàn chỉnh và đề xuất cải tiến",
+      "intro": "Mầm có nhiều người mới nhưng chỉ 40% đạt activation. Dừa tổng hợp nguồn đến và funnel để đề xuất một thay đổi có thể kiểm tra.",
+      "goals": [
+        "Phân tích dữ liệu sản phẩm hoàn chỉnh và đề xuất cải tiến.",
+        "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Cứ mua thêm lượt đăng ký thì người dùng nhận giá trị sẽ tăng đủ nhé?",
+        "answer": "Có thể tăng số lượng nhưng chưa giải quyết chỗ người mới đang vướng anh ạ. Em sẽ kiểm tra bước hoàn thành việc đầu rồi thử cải thiện.",
+        "description": "Sếp Dưa và Dừa phân tích hành vi người dùng ứng dụng quản lý việc Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Case tổng hợp bắt đầu từ quyết định sản phẩm, tracking đáng tin và định nghĩa kết quả có ích. Kết hợp nguồn đến, onboarding, hành vi, feature, retention và monetization nhưng chọn một vấn đề trọng tâm.\n\nTách quan sát, giả thuyết và tác động kỳ vọng; không dùng tương quan feature–retention để tuyên bố nhân quả. Bổ sung phản hồi người dùng và kiểm tra lỗi trước khi thiết kế thay đổi."
+        },
+        {
+          "title": "Ưu tiên cải tiến onboarding hay đẩy thêm đăng ký?",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Cohort, cửa sổ và tập đủ điều kiện được nêu theo từng ví dụ; không trộn các mẫu số khác phạm vi."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tổng các bước = 1.000 → 800 → 600 → 400, khớp funnel. Activation theo nguồn = 30% và 55%; bước cuối = 180/300 = 60% với quảng cáo, 220/300 ≈ 73,33% với tự nhiên. Nguồn có thể khác nhu cầu và thiết bị nên chưa kết luận nguyên nhân.\n\nBước 2: kiểm tra event thành công, lỗi, hành trình và phản hồi người chưa hoàn thành việc đầu. Giả thuyết có thể là mẫu nhiệm vụ chưa rõ, nhưng bảng chưa đủ để xác nhận; không ép người dùng bấm hoàn thành việc giả để đạt KPI.\n\nBước 3: nếu có bằng chứng phù hợp, thử hướng dẫn việc đầu rõ hơn. Metric chính là activation thật trong bảy ngày; guardrail gồm lỗi, phản hồi và D7 retention đúng quy tắc, chờ đủ tuổi cho người đăng ký cuối thử nghiệm. Với workspace cộng tác phải chọn đơn vị phân nhóm tránh ảnh hưởng chéo.\n\nBước 4: bàn giao tracking plan, data dictionary, xử lý định danh/event/session, SQL/Excel KPI, dashboard và đề xuất hai trang. Nêu tiêu chí quyết định, độ bất định và dữ liệu còn thiếu trước khi mở rộng."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa ưu tiên một thay đổi có giả thuyết kiểm chứng được, gắn giá trị người dùng với activation và quay lại thay vì chỉ tăng đăng ký."
+        }
+      ],
+      "table": {
+        "caption": "Ưu tiên cải tiến onboarding hay đẩy thêm đăng ký? · Dữ liệu minh họa",
+        "columns": [
+          "Nguồn trong cohort đủ 7 ngày",
+          "Đăng ký",
+          "Xong onboarding",
+          "Tạo danh sách",
+          "Activation"
+        ],
+        "rows": [
+          [
+            "Quảng cáo",
+            600,
+            450,
+            300,
+            180
+          ],
+          [
+            "Tự nhiên",
+            400,
+            350,
+            300,
+            220
+          ]
+        ]
+      },
+      "pitfall": "Kịch bản tăng conversion không bảo đảm retention hay doanh thu tăng cùng tỷ lệ; cần đo các giai đoạn sau.",
+      "visual": {
+        "kind": "bars",
+        "title": "Activation theo nguồn của case tổng hợp",
+        "unit": "%",
+        "labels": [
+          "Quảng cáo",
+          "Tự nhiên",
+          "Toàn cohort"
+        ],
+        "values": [
+          30,
+          55,
+          40
+        ],
+        "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Product Data Preparation",
+      "requirement": "Thiết kế tracking plan, xử lý event, định danh và sessionization.",
+      "deliverable": "Schema, data dictionary và nhật ký đối soát."
+    },
+    {
+      "title": "Onboarding & Activation",
+      "requirement": "Phân tích người mới, funnel, activation và time to value.",
+      "deliverable": "Bảng cohort và giả thuyết cải thiện giá trị ban đầu."
+    },
+    {
+      "title": "Engagement & Feature Adoption",
+      "requirement": "Đo người active, tần suất, exposure và sử dụng tính năng.",
+      "deliverable": "KPI có mẫu số đủ điều kiện và kết quả công việc."
+    },
+    {
+      "title": "Retention & Churn",
+      "requirement": "Dựng cohort exact-day và phân biệt inactivity với churn.",
+      "deliverable": "D1/D7/D30, độ trưởng thành và hành động cần kiểm tra."
+    },
+    {
+      "title": "Product Experimentation",
+      "requirement": "Thiết kế và đọc A/B test sản phẩm.",
+      "deliverable": "Giả thuyết, đơn vị ngẫu nhiên, metric/guardrail và bất định."
+    },
+    {
+      "title": "Monetization & Dashboard",
+      "requirement": "Tính conversion trả phí, ARPU và xây báo cáo Power BI.",
+      "deliverable": "KPI, đối soát billing và các trang dashboard."
+    },
+    {
+      "title": "Final Project",
+      "requirement": "Phân tích sản phẩm và đề xuất một thay đổi có thể kiểm chứng.",
+      "deliverable": "Dữ liệu, SQL/Excel, dashboard và đề xuất tối đa hai trang."
+    }
+  ]
+}

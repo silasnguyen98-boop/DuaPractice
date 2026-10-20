@@ -1,0 +1,1 @@
+export type GardenState={water:number;fertilizer:number;coins:number;seeds:Record<string,number>;plots:({flower:string;growth:number}|null)[];decorations:string[];unlocks:string[];harvested:number;history:{event:string;label:string;at:number}[];version:number}

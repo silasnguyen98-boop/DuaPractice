@@ -61,7 +61,11 @@ test('API authenticates enrollment, enforces origin and validates courses; only 
     assert.equal((await enroll({course:'theory/sql'},{...headers(one.sessionToken),'Sec-Fetch-Site':'cross-site'})).status,403)
     for (const body of [null,{}, {course:'unknown'}, {course:{id:'theory/sql'}}]) assert.equal((await enroll(body)).status,400)
     assert.equal((await fetch(base+'/api/learning/enrollments',{method:'PUT',headers:headers(one.sessionToken),body:'broken'})).status,400)
-    for (const course of catalog) assert.equal((await enroll({course:course.id,userId:two.user.id})).status,200)
+    for (const course of catalog) assert.equal((await enroll({course:course.id,userId:two.user.id,...(course.id.startsWith('classes/')?{zaloPhone:'0912345678'}:{})})).status,200)
+    const classCourse = 'classes/binh-dan-hoc-data'
+    assert.equal((await enroll({course:classCourse,zaloPhone:'0912345678',availability:'unknown'})).status,400)
+    assert.equal((await enroll({course:classCourse,zaloPhone:'0912345678',availability:'Thứ 2 + Thứ 5'})).status,200)
+    assert.equal(store.enrolledLearners(classCourse).learners[0].availability,'Thứ 2 + Thứ 5')
     const first = await (await enroll({course:'theory/sql'})).json()
     const repeat = await (await enroll({course:'theory/sql'})).json()
     assert.deepEqual(first, repeat)
@@ -115,4 +119,22 @@ test('public participant totals count approved people only and expose no roster'
     store.reviewEnrollment('theory/sql',a.user.id,'rejected',a.user.id)
     assert.equal(await count(),1)
   } finally { await new Promise(resolve=>server.close(resolve));store.close() }
+})
+
+test('class availability persists without changing enrollment status or leaking into public participants', () => {
+ const dir=mkdtempSync(join(tmpdir(),'class-availability-'))
+ let store=createStore(join(dir,'auth.sqlite'))
+ try {
+  const {user}=store.signIn({sub:'availability',email:'availability@test.local',email_verified:true},60000)
+  const course='classes/binh-dan-hoc-data'
+  const first=store.enroll(user.id,course,'0912345678','Tất cả buổi tối!')
+  store.enroll(user.id,course,'0912345678')
+  store.close();store=createStore(join(dir,'auth.sqlite'))
+  const learner=store.enrolledLearners(course).learners[0]
+  assert.equal(learner.availability,'Tất cả buổi tối!')
+  assert.equal(store.pendingEnrollments().requests.find(item=>item.id===user.id)?.availability,'Tất cả buổi tối!')
+  assert.equal(learner.status,first.status)
+  assert.equal(learner.enrolledAt,first.enrolledAt)
+  assert.equal(JSON.stringify(store.enrollmentCounts()).includes('Tất cả buổi tối!'),false)
+ } finally {store.close();rmSync(dir,{recursive:true,force:true})}
 })

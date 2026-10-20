@@ -1,0 +1,1127 @@
+{
+  "title": "Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst",
+  "domain": "Financial Analytics cho Data Analyst",
+  "subtitle": "Từ doanh thu, chi phí và công nợ đến lợi nhuận, dòng tiền và quyết định có căn cứ",
+  "description": "13 bài Financial Data Analytics qua tình huống shop áo thun Mầm, có bảng dữ liệu, minh họa và lời giải từng bước.",
+  "audience": "Người học Data Analyst muốn hiểu nghiệp vụ Finance để phân tích và xây báo cáo bằng Excel, SQL và Power BI.",
+  "objective": "Hiểu nguồn dữ liệu tài chính, đối soát số liệu, tính KPI, phân tích doanh thu–chi phí–lợi nhuận, ngân sách và dòng tiền; xây dự báo cơ bản và đề xuất có giả định rõ ràng.",
+  "tools": "Excel hoặc Google Sheets, SQL và Power BI; Python là phần mở rộng.",
+  "outcome": "Một dự án phân tích tài chính gồm data dictionary, dữ liệu đã xử lý, KPI đối soát được, dashboard và đề xuất kinh doanh có kịch bản.",
+  "lessons": [
+    {
+      "id": "finance-01",
+      "title": "Introduction to Financial Analytics",
+      "heading": "Tổng quan Financial Analytics, vai trò của Data Analyst trong Finance",
+      "intro": "Mầm bán được nhiều áo trong tháng. Báo cáo ghi lãi 28 triệu đồng, nhưng tài khoản ngân hàng chỉ tăng 3 triệu. Sếp Dưa nhờ Dừa kiểm tra trước khi đặt thêm hàng.",
+      "goals": [
+        "Tổng quan Financial Analytics, vai trò của Data Analyst trong Finance.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Lãi 28 triệu mà tài khoản chỉ tăng 3 triệu, báo cáo sai à em?",
+        "answer": "Chưa chắc anh ạ. Có doanh thu chưa thu tiền, hàng tồn kho và khoản mua thiết bị. Em sẽ đối soát lợi nhuận với dòng tiền.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Financial Analytics hỗ trợ những quyết định như nhập thêm hàng, điều chỉnh giá, kiểm soát chi phí và giữ đủ tiền trả nhà cung cấp. DA cần hỏi rõ quyết định, kỳ báo cáo, đơn vị tiền và người xác nhận số liệu.\n\nLợi nhuận được ghi nhận theo doanh thu và chi phí của kỳ; thu chi tiền dựa trên lúc tiền thực sự vào hoặc ra. Hai góc nhìn có liên quan nhưng không đồng nhất."
+        },
+        {
+          "title": "Có lãi nhưng tiền trong tài khoản tăng rất ít",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: chốt câu hỏi là có đủ tiền nhập thêm hàng mà vẫn trả đúng hạn không. Lãi 28 triệu chưa trả lời được câu hỏi này.\n\nBước 2: tiền tăng = 8 − 20 + 15 = 3 triệu; tiền cuối kỳ = 50 + 3 = 53 triệu. Dòng tiền kinh doanh là 8 triệu, không phải 28 triệu lợi nhuận.\n\nBước 3: xem lịch thu công nợ và các khoản phải trả sắp đến hạn trước khi cam kết đơn nhập hàng mới. Các bài sau sẽ lần lượt giải thích nguồn của lợi nhuận và dòng tiền."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Bắt đầu phân tích từ quyết định và đối soát số liệu. Dừa không dùng lợi nhuận thay cho tiền có thể chi."
+        }
+      ],
+      "table": {
+        "caption": "Có lãi nhưng tiền trong tài khoản tăng rất ít · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu tháng",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Lợi nhuận sau thuế",
+            28
+          ],
+          [
+            "Dòng tiền kinh doanh",
+            8
+          ],
+          [
+            "Chi mua thiết bị",
+            20
+          ],
+          [
+            "Tiền vay nhận thêm",
+            15
+          ],
+          [
+            "Tiền đầu kỳ",
+            50
+          ],
+          [
+            "Tiền cuối kỳ",
+            53
+          ]
+        ]
+      },
+      "pitfall": "Lãi, tiền và doanh thu là ba khái niệm khác nhau; cần ghi rõ kỳ và nguồn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tiền đầu và cuối tháng",
+        "unit": "triệu đồng",
+        "labels": [
+          "Đầu kỳ",
+          "Cuối kỳ"
+        ],
+        "values": [
+          50,
+          53
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-02",
+      "title": "Understanding Financial Data",
+      "heading": "Dữ liệu giao dịch, doanh thu, chi phí, công nợ, ngân sách và báo cáo tài chính",
+      "intro": "Dừa nhận file đơn hàng, hóa đơn, thu tiền và ngân sách của Mầm. Một đơn xuất hiện ở nhiều file, nhưng mỗi dòng lại mang ý nghĩa khác nhau.",
+      "goals": [
+        "Dữ liệu giao dịch, doanh thu, chi phí, công nợ, ngân sách và báo cáo tài chính.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Anh gửi hết file rồi, nối theo mã đơn là ra doanh thu đúng không?",
+        "answer": "Một đơn có thể có nhiều dòng sản phẩm và nhiều lần thu tiền anh ạ. Em cần xác định một dòng là gì trước khi JOIN.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Dữ liệu tài chính gồm giao dịch bán hàng, dòng hóa đơn, chi phí, bút toán sổ cái, công nợ, ngân sách và thu chi tiền. Mỗi nguồn có cấp độ quan sát, thời điểm ghi nhận và trạng thái riêng.\n\nNgày đặt, ngày giao, ngày ghi nhận doanh thu và ngày thu tiền có thể khác nhau. Cần thống nhất với Finance chính sách ghi nhận; không mặc định cứ có đơn đặt là có doanh thu."
+        },
+        {
+          "title": "Một đơn áo xuất hiện trong những bảng nào?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: hóa đơn I01 có hai dòng áo; khách trả hai lần. JOIN trực tiếp hai dòng hóa đơn với hai dòng thu sẽ ra bốn dòng và làm nhân số tiền.\n\nBước 2: tổng hợp từng nguồn về cùng invoice_id trước khi so doanh thu và thu tiền; công nợ có thể còn lại sau khi trừ tiền đã thu và các điều chỉnh được duyệt.\n\nBước 3: doanh thu đối soát với sổ cái theo tài khoản và kỳ; tiền đối soát với sao kê; ngân sách so ở cùng tháng–khoản mục–bộ phận. Không JOIN ngân sách tháng vào từng đơn rồi cộng lặp."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Data dictionary phải nêu grain, khóa, ngày nghiệp vụ, trạng thái, tiền tệ và nguồn đối chiếu cho mỗi bảng."
+        }
+      ],
+      "table": {
+        "caption": "Một đơn áo xuất hiện trong những bảng nào? · Dữ liệu minh họa",
+        "columns": [
+          "Bảng",
+          "Một dòng đại diện",
+          "Khóa ví dụ"
+        ],
+        "rows": [
+          [
+            "invoice_lines",
+            "Một sản phẩm trên hóa đơn",
+            "invoice_id + line_no"
+          ],
+          [
+            "receipts",
+            "Một lần thu tiền",
+            "receipt_id"
+          ],
+          [
+            "ledger",
+            "Một dòng bút toán",
+            "journal_id + line_no"
+          ],
+          [
+            "budget",
+            "Tháng + khoản mục + bộ phận",
+            "month + account + department"
+          ]
+        ]
+      },
+      "pitfall": "Không cộng số dư cuối tháng của nhiều tháng thành doanh thu hoặc dòng tiền.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và kiểm tra",
+        "steps": [
+          "Xác định grain và khóa",
+          "Chọn ngày và trạng thái",
+          "Tổng hợp cùng cấp độ",
+          "Đối soát nguồn tài chính"
+        ],
+        "note": "Mỗi bước cần kết quả đối soát trước khi chuyển sang kết luận."
+      }
+    },
+    {
+      "id": "finance-03",
+      "title": "Financial Metrics & KPIs",
+      "heading": "Revenue, Gross Profit, Net Profit, Profit Margin, EBITDA, ROA, ROE",
+      "intro": "Sếp Dưa thấy doanh thu tháng của Mầm đạt 300 triệu. Dừa lập bảng kết quả kinh doanh để giải thích shop còn lại bao nhiêu sau các chi phí.",
+      "goals": [
+        "Revenue, Gross Profit, Net Profit, Profit Margin, EBITDA, ROA, ROE.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Doanh thu 300 triệu, sao lãi chỉ có 28 triệu?",
+        "answer": "Mình còn giá vốn, chi phí hoạt động, lãi vay và thuế anh ạ. Em sẽ tính từng tầng để thấy phần tiền bị trừ ở đâu.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Doanh thu thuần loại giảm giá, hoàn trả và thuế thu hộ theo chính sách đã thống nhất. Lãi gộp = doanh thu thuần − giá vốn; biên lãi gộp = lãi gộp / doanh thu thuần. EBIT là lợi nhuận trước lãi vay và thuế; lợi nhuận ròng là phần sau các khoản đó.\n\nTrong ví dụ đơn giản chỉ có hoạt động bán áo, EBITDA = EBIT + khấu hao và phân bổ. Đây là chỉ số bổ sung cần nêu cách tính, không thay thế tiền từ kinh doanh. ROA = lợi nhuận ròng / tài sản bình quân; ROE = lợi nhuận ròng / vốn chủ bình quân, dùng cùng kỳ."
+        },
+        {
+          "title": "Từ 300 triệu doanh thu đến 28 triệu lợi nhuận",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: lãi gộp = 300 − 180 = 120 triệu; biên gộp = 40%. EBIT = 120 − 80 = 40 triệu. EBITDA = 40 + 10 = 50 triệu; không trừ khấu hao thêm lần nữa.\n\nBước 2: lợi nhuận ròng = 40 − 5 − 7 = 28 triệu; biên ròng = 28 / 300 ≈ 9,33%. Thuế 7 triệu là giả định dữ liệu bài học, không phải phép áp một thuế suất chung.\n\nBước 3: tài sản bình quân = (300 + 363) / 2 = 331,5 triệu; ROA tháng ≈ 8,45%. Vốn chủ bình quân = 164 triệu; ROE tháng ≈ 17,07%. Đây là tỷ lệ của một tháng, chưa quy đổi năm; không so trực tiếp với tỷ lệ cả năm."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Mỗi KPI cần công thức, phạm vi và kỳ đo. Doanh thu, EBITDA và lợi nhuận ròng trả lời những câu hỏi khác nhau."
+        }
+      ],
+      "table": {
+        "caption": "Từ 300 triệu doanh thu đến 28 triệu lợi nhuận · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Doanh thu thuần",
+            300
+          ],
+          [
+            "Giá vốn",
+            180
+          ],
+          [
+            "Chi phí hoạt động gồm khấu hao",
+            80
+          ],
+          [
+            "Khấu hao trong chi phí hoạt động",
+            10
+          ],
+          [
+            "Lãi vay",
+            5
+          ],
+          [
+            "Thuế thu nhập trong ví dụ",
+            7
+          ],
+          [
+            "Tài sản đầu kỳ",
+            300
+          ],
+          [
+            "Tài sản cuối kỳ",
+            363
+          ],
+          [
+            "Vốn chủ đầu kỳ",
+            150
+          ],
+          [
+            "Vốn chủ cuối kỳ",
+            178
+          ]
+        ]
+      },
+      "pitfall": "Không lấy trung bình các biên lợi nhuận mà bỏ qua quy mô doanh thu; không coi EBITDA là tiền mặt.",
+      "visual": {
+        "kind": "bars",
+        "title": "Các tầng lợi nhuận của Mầm",
+        "unit": "triệu đồng",
+        "labels": [
+          "Lãi gộp",
+          "EBITDA",
+          "EBIT",
+          "Lãi ròng"
+        ],
+        "values": [
+          120,
+          50,
+          40,
+          28
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-04",
+      "title": "Financial Data Preparation",
+      "heading": "Làm sạch, chuẩn hóa và kết hợp dữ liệu tài chính từ nhiều nguồn",
+      "intro": "File bán áo của Mầm có mã hóa đơn bị lặp do xuất file hai lần, một đơn hủy và số tiền ghi bằng hai kiểu định dạng. Dừa cần giữ dấu vết xử lý.",
+      "goals": [
+        "Làm sạch, chuẩn hóa và kết hợp dữ liệu tài chính từ nhiều nguồn.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "detective",
+        "question": "Xóa dòng giống nhau là xong chưa em?",
+        "answer": "Em phải xem khóa gồm mã hóa đơn và số dòng trước. Hai áo trong một hóa đơn có thể có cùng giá nhưng vẫn là hai dòng hợp lệ.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Lưu dữ liệu gốc, xác định khóa nghiệp vụ rồi mới xử lý lặp, thiếu và sai kiểu. Chuẩn hóa ngày, dấu phân cách số, đơn vị đồng/nghìn/triệu và tiền tệ trước khi tổng hợp.\n\nTách doanh thu, VAT và khoản giảm trừ. Khi có nhiều tiền tệ, lưu nguyên tệ và quy tắc quy đổi được Finance duyệt. Bút toán đảo có thể là điều chỉnh hợp lệ; không tự xóa số âm."
+        },
+        {
+          "title": "Chuẩn hóa một file có đơn hủy và dòng xuất lặp",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: kiểm tra I01-1 thực sự là bản xuất lặp, giữ một dòng và ghi lý do. I02-1 hủy trước ghi nhận nên không thuộc doanh thu của kỳ.\n\nBước 2: tổng thô = 30 + 30 + 20 + 15 = 95 triệu; tổng dùng phân tích = 30 + 15 = 45 triệu. Chênh 50 triệu được giải thích bằng 30 triệu lặp và 20 triệu hủy.\n\nBước 3: đối soát 45 triệu với nguồn kế toán cho đúng tập hóa đơn. Nếu khác, lập danh sách mã lệch; không sửa tổng thủ công cho khớp. Với JOIN, kiểm tra số dòng và tổng tiền trước/sau."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dữ liệu sạch phải tái lập được từ dữ liệu gốc, kèm nhật ký lỗi và kết quả đối soát."
+        }
+      ],
+      "table": {
+        "caption": "Chuẩn hóa một file có đơn hủy và dòng xuất lặp · Dữ liệu minh họa",
+        "columns": [
+          "Khóa dòng",
+          "Trạng thái",
+          "Giá trị thuần (triệu)",
+          "Xử lý"
+        ],
+        "rows": [
+          [
+            "I01-1",
+            "Đã ghi nhận",
+            30,
+            "Giữ"
+          ],
+          [
+            "I01-1",
+            "Bản xuất lặp",
+            30,
+            "Loại sau xác nhận"
+          ],
+          [
+            "I02-1",
+            "Hủy trước ghi nhận",
+            20,
+            "Không tính doanh thu"
+          ],
+          [
+            "I03-1",
+            "Đã ghi nhận",
+            15,
+            "Giữ"
+          ]
+        ]
+      },
+      "pitfall": "Số 0 khác dữ liệu thiếu; không tự điền 0 cho chi phí chưa được cập nhật.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và kiểm tra",
+        "steps": [
+          "Lưu file gốc",
+          "Kiểm tra khóa và trạng thái",
+          "Chuẩn hóa đơn vị và mapping",
+          "Đối soát tổng và lưu nhật ký"
+        ],
+        "note": "Mỗi bước cần kết quả đối soát trước khi chuyển sang kết luận."
+      }
+    },
+    {
+      "id": "finance-05",
+      "title": "Revenue Analytics",
+      "heading": "Phân tích doanh thu theo thời gian, sản phẩm, chi nhánh, khách hàng",
+      "intro": "Doanh thu áo thun của Mầm tăng từ 250 lên 300 triệu. Sếp Dưa muốn biết tăng trưởng đến từ số lượng hay giá bán thực nhận.",
+      "goals": [
+        "Phân tích doanh thu theo thời gian, sản phẩm, chi nhánh, khách hàng.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Doanh thu tăng 20%, chắc khách mua nhiều hơn 20% nhỉ?",
+        "answer": "Số áo tăng từ 1.000 lên 1.100 thôi anh ạ. Giá bán thuần bình quân cũng tăng; em sẽ tách hai phần.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Phân tích doanh thu có thể tách theo kỳ, sản phẩm, chi nhánh và khách hàng. Trước khi so sánh, giữ cùng trạng thái ghi nhận, tiền tệ và xử lý hoàn trả. Tăng trưởng = (kỳ này − kỳ trước) / kỳ trước; kỳ gốc bằng 0 cần cách diễn giải riêng.\n\nVới một sản phẩm, doanh thu = số lượng × giá thuần bình quân. Nhiều sản phẩm còn có thay đổi cơ cấu bán; không gọi mọi thay đổi giá bình quân là tăng bảng giá."
+        },
+        {
+          "title": "Doanh thu tăng vì bán nhiều hơn hay vì giá cao hơn?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: doanh thu tăng 50 triệu, tương ứng 20%; số lượng tăng 10%. Giá thuần bình quân từ 250.000đ lên 300.000.000 / 1.100 ≈ 272.727đ/áo.\n\nBước 2: phân rã theo thứ tự lượng trước, giá sau: tác động lượng = (1.100 − 1.000) × 250.000 = 25 triệu; tác động giá/cơ cấu = 1.100 × (272.727,27 − 250.000) = 25 triệu. Dùng số chưa làm tròn để đối soát tổng 50 triệu.\n\nBước 3: xem chi tiết mẫu áo, mức giảm giá và hoàn trả. Cách phân rã khác có thể chia phần tương tác khác nhau; ghi rõ quy ước để người đọc tái lập."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Doanh thu tăng không chỉ nhờ bán thêm áo. Dừa kiểm tra giá thuần và cơ cấu trước khi đề xuất nhập thêm hàng."
+        }
+      ],
+      "table": {
+        "caption": "Doanh thu tăng vì bán nhiều hơn hay vì giá cao hơn? · Dữ liệu minh họa",
+        "columns": [
+          "Kỳ",
+          "Áo bán thuần",
+          "Doanh thu thuần (triệu)"
+        ],
+        "rows": [
+          [
+            "Tháng trước",
+            1000,
+            250
+          ],
+          [
+            "Tháng này",
+            1100,
+            300
+          ]
+        ]
+      },
+      "pitfall": "Không suy ra quan hệ nhân quả từ doanh thu tăng sau thay đổi giá hoặc quảng cáo.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu thuần theo tháng",
+        "unit": "triệu đồng",
+        "labels": [
+          "Tháng trước",
+          "Tháng này"
+        ],
+        "values": [
+          250,
+          300
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-06",
+      "title": "Cost & Expense Analytics",
+      "heading": "Phân tích chi phí, cơ cấu chi phí, Fixed Cost, Variable Cost",
+      "intro": "Mầm cân nhắc nhận thêm đơn số lượng lớn. Dừa tách chi phí thay đổi theo số áo với chi phí shop vẫn phải trả hàng tháng.",
+      "goals": [
+        "Phân tích chi phí, cơ cấu chi phí, Fixed Cost, Variable Cost.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Chia mọi chi phí cho số áo rồi dùng cho đơn mới được không?",
+        "answer": "Chi phí bình quân có cả tiền thuê cố định anh ạ. Quyết định nhận thêm đơn cần xem chi phí tăng thêm và giới hạn công suất.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Fixed Cost tương đối ổn định trong một phạm vi công suất và thời gian, như thuê kho. Variable Cost thay đổi theo sản lượng, như giá mua áo và đóng gói. Một số khoản hỗn hợp hoặc tăng theo bậc cần tách giả định.\n\nGiá vốn và chi phí hoạt động là phân loại theo báo cáo; cố định và biến đổi là cách nhìn theo hành vi chi phí. Hai cách phân loại không đồng nhất."
+        },
+        {
+          "title": "Bán thêm áo sẽ phát sinh thêm những chi phí nào?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: biến phí = 150.000 + 30.000 = 180.000đ/áo; số dư đảm phí = 300.000 − 180.000 = 120.000đ/áo. Mô hình này là tình huống quyết định riêng, không phải tái phân loại toàn bộ báo cáo tháng ở bài KPI.\n\nBước 2: thêm 100 áo cùng giá bán sẽ tạo 12 triệu đảm phí nếu chi phí cố định không đổi và shop còn năng lực. Nếu phải thuê ca mới hoặc tăng chi phí vận chuyển, cần đưa phần tăng thêm vào.\n\nBước 3: kiểm tra tồn kho kích cỡ, điều kiện thanh toán và chiết khấu đơn lớn. Đảm phí dương chưa bảo đảm đủ tiền ứng vốn hoặc không làm mất đơn giá cao hơn."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa dùng chi phí tăng thêm để đánh giá đơn mới và giữ riêng giả định về công suất."
+        }
+      ],
+      "table": {
+        "caption": "Bán thêm áo sẽ phát sinh thêm những chi phí nào? · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục trong mô hình hòa vốn",
+          "Chi phí"
+        ],
+        "rows": [
+          [
+            "Giá bán thuần một áo",
+            "300.000đ"
+          ],
+          [
+            "Giá vốn biến đổi một áo",
+            "150.000đ"
+          ],
+          [
+            "Đóng gói, thanh toán, giao hàng shop chịu",
+            "30.000đ/áo"
+          ],
+          [
+            "Chi phí cố định tháng",
+            "60 triệu đồng"
+          ]
+        ]
+      },
+      "pitfall": "Không coi chi phí cố định là bất biến ở mọi quy mô; chi phí phân bổ không luôn là chi phí tránh được.",
+      "visual": {
+        "kind": "bars",
+        "title": "Giá bán và biến phí trên mỗi áo",
+        "unit": "nghìn đồng",
+        "labels": [
+          "Giá bán",
+          "Biến phí",
+          "Đảm phí"
+        ],
+        "values": [
+          300,
+          180,
+          120
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-07",
+      "title": "Profitability Analysis",
+      "heading": "Phân tích lợi nhuận, biên lợi nhuận, điểm hòa vốn và các yếu tố ảnh hưởng",
+      "intro": "Mầm dự định bán một mẫu áo mới. Sếp Dưa cần biết tối thiểu bao nhiêu áo để bù được chi phí cố định của tháng.",
+      "goals": [
+        "Phân tích lợi nhuận, biên lợi nhuận, điểm hòa vốn và các yếu tố ảnh hưởng.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Bán 400 áo là đủ trả 60 triệu chi phí cố định chưa?",
+        "answer": "Mỗi áo chỉ góp 120 nghìn sau biến phí, nên 400 áo mới tạo 48 triệu anh ạ. Điểm hòa vốn là 500 áo.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Biên lợi nhuận cho biết tỷ lệ lợi nhuận trên doanh thu; số dư đảm phí cho biết phần còn lại sau biến phí để trang trải chi phí cố định. Điểm hòa vốn theo lượng = chi phí cố định / đảm phí mỗi đơn vị, khi đảm phí dương.\n\nMô hình giả định giá bán, biến phí đơn vị và chi phí cố định ổn định trong phạm vi phân tích. Nhiều sản phẩm cần giả định cơ cấu bán; thay đổi cơ cấu có thể đổi điểm hòa vốn."
+        },
+        {
+          "title": "Bán bao nhiêu áo thì hòa vốn?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: dùng mô hình giá 300.000đ, biến phí 180.000đ và cố định 60 triệu. Hòa vốn = 60.000.000 / 120.000 = 500 áo; doanh thu hòa vốn = 150 triệu.\n\nBước 2: lợi nhuận hoạt động ở 400 áo = 120 − 72 − 60 = −12 triệu; 500 áo = 0; 600 áo = 12 triệu. Chưa tính lãi vay và thuế trong mô hình này.\n\nBước 3: nếu dự kiến 600 áo thì biên an toàn theo lượng = (600 − 500) / 600 ≈ 16,67%. Kiểm tra thêm kịch bản giảm giá hoặc tăng biến phí trước khi đặt sản xuất."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "500 áo là ngưỡng hòa vốn của các giả định hiện tại, không phải cam kết sẽ bán được. Dừa đưa thêm kịch bản để thấy rủi ro."
+        }
+      ],
+      "table": {
+        "caption": "Bán bao nhiêu áo thì hòa vốn? · Dữ liệu minh họa",
+        "columns": [
+          "Kịch bản",
+          "Số áo",
+          "Doanh thu (triệu)",
+          "Biến phí (triệu)",
+          "Cố định (triệu)"
+        ],
+        "rows": [
+          [
+            "Thấp",
+            400,
+            120,
+            72,
+            60
+          ],
+          [
+            "Hòa vốn",
+            500,
+            150,
+            90,
+            60
+          ],
+          [
+            "Cao",
+            600,
+            180,
+            108,
+            60
+          ]
+        ]
+      },
+      "pitfall": "Nếu đảm phí không dương, tăng số lượng không tạo điểm hòa vốn hữu hạn theo mô hình này.",
+      "visual": {
+        "kind": "bars",
+        "title": "Doanh thu so với tổng chi phí ở từng mức bán",
+        "unit": "triệu đồng",
+        "labels": [
+          "400 áo: doanh thu",
+          "400 áo: chi phí",
+          "500 áo: doanh thu",
+          "500 áo: chi phí",
+          "600 áo: doanh thu",
+          "600 áo: chi phí"
+        ],
+        "values": [
+          120,
+          132,
+          150,
+          150,
+          180,
+          168
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-08",
+      "title": "Financial Statement Analysis",
+      "heading": "Phân tích báo cáo kết quả kinh doanh, bảng cân đối kế toán và báo cáo lưu chuyển tiền tệ",
+      "intro": "Dừa đặt báo cáo lãi lỗ, bảng cân đối và báo cáo lưu chuyển tiền của Mầm cạnh nhau. Sếp Dưa muốn biết chúng có khớp nhau không.",
+      "goals": [
+        "Phân tích báo cáo kết quả kinh doanh, bảng cân đối kế toán và báo cáo lưu chuyển tiền tệ.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Lãi nằm ở báo cáo kết quả kinh doanh rồi, sao còn phải xem hai báo cáo kia?",
+        "answer": "Bảng cân đối cho thấy tiền, hàng và công nợ ở ngày chốt; lưu chuyển cho biết tiền thay đổi thế nào trong kỳ anh ạ.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Báo cáo kết quả kinh doanh phản ánh doanh thu và chi phí trong một kỳ. Bảng cân đối là số dư tại một ngày: tài sản = nợ phải trả + vốn chủ sở hữu. Báo cáo lưu chuyển trình bày biến động tiền trong kỳ theo hoạt động kinh doanh, đầu tư và tài trợ.\n\nVí dụ dưới đây là báo cáo quản trị rút gọn, không phải bộ biểu mẫu pháp định đầy đủ. Đối soát lợi nhuận giữ lại cần xét chia cổ tức, góp vốn và các điều chỉnh khác; tình huống này giả định không có các khoản đó."
+        },
+        {
+          "title": "Đọc ba báo cáo của cùng một tháng",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tài sản đầu kỳ = 50 + 60 + 80 + 110 = 300 triệu; nợ và vốn = 50 + 100 + 150 = 300. Cuối kỳ tài sản = 53 + 100 + 90 + 120 = 363; nợ và vốn = 70 + 115 + 178 = 363.\n\nBước 2: vốn chủ tăng 28 triệu, bằng lợi nhuận ròng trong giả định không góp/rút vốn hay điều chỉnh khác. Tài sản cố định thuần = 110 + 20 mua mới − 10 khấu hao = 120 triệu.\n\nBước 3: tiền tăng 3 triệu khớp 8 triệu kinh doanh − 20 triệu đầu tư + 15 triệu vay thêm. Phải thu và tồn kho tăng giúp giải thích vì sao lãi chưa biến hết thành tiền."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Ba báo cáo liên kết qua lợi nhuận, biến động số dư và tiền. Cân bằng bảng cân đối là điều kiện cần, không bảo đảm mọi nghiệp vụ đã được ghi nhận đúng."
+        }
+      ],
+      "table": {
+        "caption": "Đọc ba báo cáo của cùng một tháng · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục",
+          "Đầu kỳ (triệu)",
+          "Cuối kỳ (triệu)"
+        ],
+        "rows": [
+          [
+            "Tiền",
+            50,
+            53
+          ],
+          [
+            "Phải thu khách hàng",
+            60,
+            100
+          ],
+          [
+            "Tồn kho",
+            80,
+            90
+          ],
+          [
+            "Tài sản cố định thuần",
+            110,
+            120
+          ],
+          [
+            "Phải trả nhà cung cấp",
+            50,
+            70
+          ],
+          [
+            "Vay",
+            100,
+            115
+          ],
+          [
+            "Vốn chủ sở hữu",
+            150,
+            178
+          ]
+        ]
+      },
+      "pitfall": "Không cộng số dư tài sản ở nhiều ngày rồi gọi đó là tài sản cuối kỳ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tài sản và nợ cộng vốn tại ngày chốt",
+        "unit": "triệu đồng",
+        "labels": [
+          "Tài sản đầu",
+          "Nợ + vốn đầu",
+          "Tài sản cuối",
+          "Nợ + vốn cuối"
+        ],
+        "values": [
+          300,
+          300,
+          363,
+          363
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-09",
+      "title": "Budget Variance Analysis",
+      "heading": "So sánh Actual vs Budget, phân tích chênh lệch và nguyên nhân",
+      "intro": "Mầm đạt doanh thu cao hơn kế hoạch nhưng lợi nhuận hoạt động thấp hơn. Dừa lập cầu nối từ ngân sách đến thực tế thay vì chỉ đánh dấu mọi số tăng là tốt.",
+      "goals": [
+        "So sánh Actual vs Budget, phân tích chênh lệch và nguyên nhân.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "compare",
+        "question": "Doanh thu vượt kế hoạch mà sao EBIT lại hụt?",
+        "answer": "Giá vốn và chi phí hoạt động tăng nhiều hơn phần doanh thu tăng anh ạ. Em sẽ tách phần tác động lên EBIT.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Budget là kế hoạch được duyệt; Actual là số thực tế đã chốt. So sánh cùng kỳ, đơn vị, khoản mục và cơ cấu tổ chức. Chênh lệch = Actual − Budget; với doanh thu và chi phí, cùng dấu dương có ý nghĩa khác nhau.\n\nChênh lệch số tiền chưa giải thích nguyên nhân. Chi phí tăng có thể do lượng bán tăng, đơn giá đầu vào tăng hoặc thay đổi cơ cấu; cần dữ liệu chi tiết để kiểm tra."
+        },
+        {
+          "title": "Lợi nhuận thấp hơn ngân sách vì đâu?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ngân sách EBIT = 280 − 160 − 70 = 50 triệu; thực tế = 300 − 180 − 80 = 40 triệu. Chênh EBIT = −10 triệu, tương ứng −20% so ngân sách.\n\nBước 2: cầu nối = +20 doanh thu − 20 giá vốn − 10 chi phí hoạt động = −10 triệu. Các thành phần khớp tổng chênh EBIT.\n\nBước 3: so biến phí theo sản lượng thực tế với ngân sách linh hoạt, kiểm tra giá mua và cơ cấu áo. Chưa gọi toàn bộ phần vượt giá vốn là lãng phí khi chưa điều chỉnh sản lượng. Nếu Budget bằng 0, không tính phần trăm chênh lệch."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo số tiền, tỷ lệ và tác động lên lợi nhuận, rồi gắn từng giả thuyết với dữ liệu cần kiểm tra."
+        }
+      ],
+      "table": {
+        "caption": "Lợi nhuận thấp hơn ngân sách vì đâu? · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục",
+          "Budget (triệu)",
+          "Actual (triệu)"
+        ],
+        "rows": [
+          [
+            "Doanh thu",
+            280,
+            300
+          ],
+          [
+            "Giá vốn",
+            160,
+            180
+          ],
+          [
+            "Chi phí hoạt động",
+            70,
+            80
+          ],
+          [
+            "EBIT",
+            50,
+            40
+          ]
+        ]
+      },
+      "pitfall": "Chi phí thấp hơn ngân sách có thể do hoãn ghi nhận hoặc giảm sản lượng, chưa chắc là tiết kiệm.",
+      "visual": {
+        "kind": "bars",
+        "title": "EBIT kế hoạch và thực tế",
+        "unit": "triệu đồng",
+        "labels": [
+          "Budget",
+          "Actual"
+        ],
+        "values": [
+          50,
+          40
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-10",
+      "title": "Cash Flow Analytics",
+      "heading": "Phân tích dòng tiền, các khoản phải thu/phải trả, chu kỳ chuyển đổi tiền mặt",
+      "intro": "Mầm có lãi nhưng vẫn cần quản lý lịch thu và trả. Dừa dùng phải thu, tồn kho và phải trả để giải thích chu kỳ tiền.",
+      "goals": [
+        "Phân tích dòng tiền, các khoản phải thu/phải trả, chu kỳ chuyển đổi tiền mặt.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "cohort",
+        "question": "Có 100 triệu phải thu cuối tháng thì coi như đủ tiền trả nhà cung cấp chưa?",
+        "answer": "Cần xem khách trả khi nào và nợ nào quá hạn anh ạ. Phải thu là quyền thu tiền, chưa phải tiền đã có trong tài khoản.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Dòng tiền dựa trên thu chi thực tế. Phải thu cần theo dõi ngày đến hạn và tuổi nợ; phải trả cần lịch thanh toán. Chu kỳ chuyển đổi tiền mặt CCC = DSO + DIO − DPO, với định nghĩa và kỳ đo thống nhất.\n\nTrong mô hình tháng 30 ngày này: DSO = phải thu bình quân / doanh thu bán chịu × 30; DIO = tồn kho bình quân / giá vốn × 30; DPO = phải trả thương mại bình quân / mua chịu × 30. Giả định toàn bộ doanh thu và mua hàng là bán/mua chịu; mua hàng kỳ này = giá vốn + tăng tồn kho."
+        },
+        {
+          "title": "Tiền đang nằm ở công nợ hay hàng tồn?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: dòng tiền kinh doanh gián tiếp = 28 + 10 − 40 − 10 + 20 = 8 triệu. Giả định chỉ có các điều chỉnh này, lãi vay và thuế được chi trong kỳ và phân loại kinh doanh trong mô hình quản trị.\n\nBước 2: từ bài bảng cân đối, phải thu bình quân = 80, tồn kho = 85, phải trả = 60 triệu. DSO = 80 / 300 × 30 = 8 ngày; DIO = 85 / 180 × 30 ≈ 14,17; DPO = 60 / 190 × 30 ≈ 9,47. CCC ≈ 12,69 ngày. Một số báo cáo dùng giá vốn thay mua chịu cho DPO; phải ghi rõ để tránh so khác định nghĩa.\n\nBước 3: tiền trực tiếp khớp: thu khách 300 − 40 = 260; trả nhà cung cấp 190 − 20 = 170; chi hoạt động không khấu hao 70, lãi vay 5 và thuế 7. Tiền kinh doanh = 260 − 170 − 70 − 5 − 7 = 8 triệu. Xem tuổi nợ trước khi đề xuất thu hồi, không kéo dài nợ nhà cung cấp vô điều kiện."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa theo dõi cả số dư, ngày đến hạn và tiền thực thu. Rút ngắn CCC cần phù hợp chính sách tín dụng và khả năng cung ứng."
+        }
+      ],
+      "table": {
+        "caption": "Tiền đang nằm ở công nợ hay hàng tồn? · Dữ liệu minh họa",
+        "columns": [
+          "Khoản mục tháng",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Lợi nhuận ròng",
+            28
+          ],
+          [
+            "Khấu hao",
+            10
+          ],
+          [
+            "Tăng phải thu",
+            40
+          ],
+          [
+            "Tăng tồn kho",
+            10
+          ],
+          [
+            "Tăng phải trả",
+            20
+          ],
+          [
+            "Doanh thu bán chịu",
+            300
+          ],
+          [
+            "Giá vốn",
+            180
+          ],
+          [
+            "Mua chịu",
+            190
+          ]
+        ]
+      },
+      "pitfall": "Không dùng doanh thu tổng cho DSO nếu chỉ một phần là bán chịu mà không nêu giả định; không nhầm CCC với số dư tiền.",
+      "visual": {
+        "kind": "bars",
+        "title": "Các thành phần chu kỳ tiền mặt",
+        "unit": "ngày",
+        "labels": [
+          "DSO",
+          "DIO",
+          "DPO",
+          "CCC"
+        ],
+        "values": [
+          8,
+          14.166666666666666,
+          9.473684210526315,
+          12.69298245614035
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-11",
+      "title": "Financial Forecasting",
+      "heading": "Dự báo doanh thu, chi phí và lợi nhuận bằng phương pháp cơ bản",
+      "intro": "Mầm mới có ba tháng doanh thu để lập kế hoạch tháng tới. Sếp Dưa hỏi có thể lấy tăng trưởng gần nhất làm dự báo chắc chắn không.",
+      "goals": [
+        "Dự báo doanh thu, chi phí và lợi nhuận bằng phương pháp cơ bản.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "experiment",
+        "question": "Mỗi tháng tăng 30 triệu, tháng tới chắc đạt 330 triệu nhé?",
+        "answer": "Đó là một kịch bản xu hướng anh ạ. Em sẽ so với mốc dự báo đơn giản và thử trên kỳ đã biết trước.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Dự báo cần tách dữ liệu đã biết tại lúc lập kế hoạch khỏi kết quả tương lai. Có thể bắt đầu bằng naive (lấy kỳ gần nhất), trung bình trượt và kịch bản theo sản lượng × giá. Chọn mốc đơn giản để so phương pháp phức tạp.\n\nĐánh giá theo thứ tự thời gian, không chia ngẫu nhiên như dữ liệu độc lập. MAE là trung bình sai số tuyệt đối; không xem sai số trên tập đã dùng huấn luyện là khả năng dự báo tương lai."
+        },
+        {
+          "title": "Dự báo tháng tới với dữ liệu còn ít",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: tại cuối tháng 3, naive cho tháng 4 = 300 triệu; trung bình trượt ba tháng = (240 + 270 + 300) / 3 = 270 triệu; kéo xu hướng +30 cho 330 triệu. Dữ liệu chưa đủ để khẳng định mùa vụ hay xu hướng bền vững.\n\nBước 2: backtest naive: dự báo tháng 2 bằng 240, sai số 30; tháng 3 bằng 270, sai số 30; MAE = 30 triệu. Trung bình trượt ba tháng chưa có kỳ ngoài mẫu để kiểm tra trên tập này.\n\nBước 3: đặt kịch bản doanh thu 270/300/330 triệu. Với biên gộp giả định 40% và chi hoạt động 80 triệu, EBIT lần lượt = 28/40/52 triệu. Chưa gồm lãi vay và thuế; cần bổ sung kế hoạch thu chi vì lợi nhuận dự báo không phải tiền dự báo."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa bàn giao nhiều kịch bản kèm giả định và kiểm tra lại khi có dữ liệu mới. Khoảng kịch bản không được gọi là khoảng tin cậy thống kê."
+        }
+      ],
+      "table": {
+        "caption": "Dự báo tháng tới với dữ liệu còn ít · Dữ liệu minh họa",
+        "columns": [
+          "Tháng",
+          "Doanh thu (triệu)"
+        ],
+        "rows": [
+          [
+            "Tháng 1",
+            240
+          ],
+          [
+            "Tháng 2",
+            270
+          ],
+          [
+            "Tháng 3",
+            300
+          ]
+        ]
+      },
+      "pitfall": "Không dùng thông tin phát sinh sau ngày dự báo để đánh giá ngược như thể đã biết từ trước.",
+      "visual": {
+        "kind": "bars",
+        "title": "EBIT theo ba kịch bản doanh thu",
+        "unit": "triệu đồng",
+        "labels": [
+          "Doanh thu 270",
+          "Doanh thu 300",
+          "Doanh thu 330"
+        ],
+        "values": [
+          28,
+          40,
+          52
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    },
+    {
+      "id": "finance-12",
+      "title": "Financial Dashboard & Reporting",
+      "heading": "Xây dựng báo cáo quản trị tài chính bằng Power BI",
+      "intro": "Sếp Dưa cần xem doanh thu, lợi nhuận và tiền của Mầm trên một báo cáo Power BI. Dừa tổ chức trang tổng quan và các trang giải thích phía sau.",
+      "goals": [
+        "Xây dựng báo cáo quản trị tài chính bằng Power BI.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "present",
+        "question": "Đưa hết tài khoản kế toán lên trang đầu cho đầy đủ nhé?",
+        "answer": "Em sẽ để doanh thu, biên lợi nhuận, chênh ngân sách và tiền lên đầu. Các tài khoản chi tiết nằm ở trang đối soát để người xem biết cần quyết định gì.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Mô hình Power BI nên tách fact doanh thu/chi phí, số dư, ngân sách và tiền theo grain phù hợp; dùng bảng ngày, tài khoản và đơn vị kinh doanh có khóa rõ. Tránh quan hệ nhiều–nhiều làm nhân số hoặc ngân sách lặp theo giao dịch.\n\nMeasure tỷ lệ lấy tổng tử chia tổng mẫu trong ngữ cảnh lọc. Ví dụ Gross Margin = DIVIDE([Gross Profit], [Revenue]); khi chưa tính được thì để trống, không tự biến thành 0%. Số dư cuối kỳ cần logic snapshot, không SUM qua nhiều tháng."
+        },
+        {
+          "title": "Dashboard tài chính phải đối soát được",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: trang Tổng quan trả lời đạt kế hoạch chưa và có áp lực tiền không. Trang Kết quả kinh doanh giải thích doanh thu, chi phí và biên; trang Vốn lưu động giải thích công nợ, tồn kho và thu chi.\n\nBước 2: kiểm tra toàn kỳ ra doanh thu 300, lãi gộp 120, biên 40%, EBIT 40, lãi ròng 28, tiền cuối 53 triệu. Kiểm thử bộ lọc tháng và sản phẩm; ngân sách không có cấp sản phẩm thì không tự phân bổ nếu chưa có quy tắc.\n\nBước 3: đặt nhãn đơn vị, ngày chốt, lần cập nhật, phạm vi nguồn và trạng thái số liệu. Có đường đi từ KPI xuống bảng đối soát; nêu ai chịu trách nhiệm xử lý khi lệch."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dashboard phục vụ điều hành và truy vết. Một biểu đồ đẹp không thay thế định nghĩa KPI hoặc kiểm tra tổng."
+        }
+      ],
+      "table": {
+        "caption": "Dashboard tài chính phải đối soát được · Dữ liệu minh họa",
+        "columns": [
+          "KPI tổng quan tháng",
+          "Giá trị"
+        ],
+        "rows": [
+          [
+            "Doanh thu thuần",
+            "300 triệu"
+          ],
+          [
+            "Biên lãi gộp",
+            "40%"
+          ],
+          [
+            "Lợi nhuận ròng",
+            "28 triệu"
+          ],
+          [
+            "EBIT chênh ngân sách",
+            "−10 triệu"
+          ],
+          [
+            "Dòng tiền kinh doanh",
+            "8 triệu"
+          ],
+          [
+            "Tiền cuối kỳ",
+            "53 triệu"
+          ]
+        ]
+      },
+      "pitfall": "Không trung bình cộng biên lợi nhuận của các nhóm; không để bộ lọc làm biến mất các khoản chi phí chung mà vẫn gọi là lợi nhuận toàn shop.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình phân tích và kiểm tra",
+        "steps": [
+          "Tổng quan quyết định",
+          "Lãi lỗ và ngân sách",
+          "Công nợ và dòng tiền",
+          "Đối soát và định nghĩa KPI"
+        ],
+        "note": "Mỗi bước cần kết quả đối soát trước khi chuyển sang kết luận."
+      }
+    },
+    {
+      "id": "finance-13",
+      "title": "Financial Analytics Case Study",
+      "heading": "Phân tích dữ liệu tài chính doanh nghiệp và đề xuất giải pháp",
+      "intro": "Mầm muốn nhập thêm mẫu áo bán chạy. Dừa tổng hợp kết quả kinh doanh và lịch thu chi sắp tới để đề xuất quy mô nhập phù hợp.",
+      "goals": [
+        "Phân tích dữ liệu tài chính doanh nghiệp và đề xuất giải pháp.",
+        "Đọc bảng nguồn, tái lập phép tính và nêu giới hạn của kết luận."
+      ],
+      "story": {
+        "scene": "decision",
+        "question": "Có 53 triệu tiền cuối tháng, anh chốt đơn nhập thêm 40 triệu nhé?",
+        "answer": "Trong kỳ tới còn phải trả 70 triệu đã cam kết anh ạ. Em sẽ tính cả khoản chắc chắn thu được và mức tiền dự phòng trước khi đề xuất.",
+        "description": "Sếp Dưa và Dừa phân tích tài chính shop áo thun Mầm"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Case tài chính cần đi từ dữ liệu nguồn đến một quyết định cụ thể. Đối soát P&L, số dư và dòng tiền; tách khoản đã cam kết khỏi khoản dự kiến. Hành động có thể thay đổi lợi nhuận, tồn kho, công nợ và tiền ở các thời điểm khác nhau.\n\nGiới hạn tiền là ràng buộc vận hành, không chỉ là chỉ số báo cáo. Đề xuất nên có kịch bản cơ sở, tình huống thu chậm, điều kiện phê duyệt và kế hoạch cập nhật."
+        },
+        {
+          "title": "Có nên nhập thêm áo khi doanh thu đang tăng?",
+          "text": "Bảng dưới đây cung cấp dữ liệu để cùng giải tình huống. Số liệu được biên soạn cho bài học; đơn vị và phạm vi được ghi trong từng bảng. Ví dụ là mô hình quản trị rút gọn, không thay cho chính sách ghi nhận của doanh nghiệp."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: xác nhận báo cáo tháng: doanh thu 300, giá vốn 180, chi hoạt động 80, EBIT 40, lãi ròng 28 triệu; tiền cuối 53. Đây là nền để đọc lịch kỳ tới, không cộng lại doanh thu thành khoản thu.\n\nBước 2: trước đơn nhập mới, tiền dự kiến cuối kỳ = 53 + 60 − 70 = 43 triệu. Giữ dự phòng 30 triệu thì dư địa chi thêm chỉ 13 triệu. Nếu trả ngay 40 triệu, tiền còn 3 triệu và thấp hơn ngưỡng nội bộ.\n\nBước 3: nếu chỉ thu được 45 triệu thì tiền trước đơn mới = 28 triệu, đã dưới ngưỡng dự phòng. Chưa chốt ngay cả phương án chi 13 triệu; cần xác nhận thời điểm thu và ngày đến hạn từng khoản.\n\nBước 4: đề xuất chia đợt nhập, đàm phán thời hạn thanh toán và ưu tiên kích cỡ có vòng quay tốt, chỉ triển khai sau khi xác nhận lịch tiền. Bàn giao data dictionary, quy trình làm sạch, bảng KPI, dashboard và bản đề xuất có kịch bản; không tự coi khoản vay mới là doanh thu."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đề xuất theo giới hạn tiền và bằng chứng nhu cầu, thay vì dùng doanh thu tăng hoặc lãi kế toán làm lý do nhập hàng ngay."
+        }
+      ],
+      "table": {
+        "caption": "Có nên nhập thêm áo khi doanh thu đang tăng? · Dữ liệu minh họa",
+        "columns": [
+          "Lịch tiền kỳ tới trước đơn nhập mới",
+          "Triệu đồng"
+        ],
+        "rows": [
+          [
+            "Tiền đầu kỳ",
+            53
+          ],
+          [
+            "Dự kiến thu khách",
+            60
+          ],
+          [
+            "Các khoản phải trả đã cam kết",
+            70
+          ],
+          [
+            "Mức tiền dự phòng nội bộ",
+            30
+          ],
+          [
+            "Đơn nhập mới đề nghị trả ngay",
+            40
+          ]
+        ]
+      },
+      "pitfall": "13 triệu chỉ là dư địa của kịch bản cơ sở tại mốc cuối kỳ; lịch thu chi trong kỳ có thể khiến tiền thiếu sớm hơn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tiền cuối kỳ dự kiến theo lựa chọn",
+        "unit": "triệu đồng",
+        "labels": [
+          "Chưa nhập mới",
+          "Trả ngay 40 triệu",
+          "Ngưỡng dự phòng"
+        ],
+        "values": [
+          43,
+          3,
+          30
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và các giả định trong lời giải."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Financial Data Preparation",
+      "requirement": "Chuẩn hóa giao dịch và mapping tài khoản, đối soát doanh thu và thu tiền.",
+      "deliverable": "Dữ liệu sạch, data dictionary và nhật ký lỗi."
+    },
+    {
+      "title": "Revenue & Profitability",
+      "requirement": "Phân tích doanh thu, chi phí và điểm hòa vốn theo giả định rõ ràng.",
+      "deliverable": "Bảng tính có công thức, biên lợi nhuận và kịch bản."
+    },
+    {
+      "title": "Budget Variance",
+      "requirement": "Phân rã chênh lệch EBIT từ Budget đến Actual.",
+      "deliverable": "Bảng cầu nối và danh sách nguyên nhân cần kiểm tra."
+    },
+    {
+      "title": "Cash Flow & Working Capital",
+      "requirement": "Đối soát tiền và tính chu kỳ tiền mặt theo cùng kỳ.",
+      "deliverable": "Lịch thu chi, tuổi nợ và các kịch bản thu chậm."
+    },
+    {
+      "title": "Financial Forecasting",
+      "requirement": "So sánh mốc naive với phương pháp cơ bản, đánh giá theo thời gian.",
+      "deliverable": "Dự báo có giả định, backtest và kịch bản."
+    },
+    {
+      "title": "Financial Dashboard",
+      "requirement": "Thiết kế báo cáo quản trị Power BI.",
+      "deliverable": "Các trang Tổng quan, Lãi lỗ & ngân sách, Vốn lưu động & tiền."
+    },
+    {
+      "title": "Final Project",
+      "requirement": "Phân tích tài chính và đề xuất kế hoạch nhập hàng có giới hạn tiền.",
+      "deliverable": "Dữ liệu, SQL/Excel, dashboard và đề xuất tối đa hai trang."
+    }
+  ]
+}

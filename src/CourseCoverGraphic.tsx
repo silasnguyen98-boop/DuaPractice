@@ -1,7 +1,7 @@
 export type GraphicKind = 'math' | 'foundation' | 'mindset' | 'statistics' | 'sheets' | 'sql' | 'python' | 'python-data' | 'workflow' | 'case' | 'dashboard' | 'ml' | 'ai' | 'visualization'
 
 /** Small editorial doodles: rounded ink strokes and a few quiet color fills. */
-export default function CourseCoverGraphic({kind}:{kind:GraphicKind}) {
+export default function CourseCoverGraphic({kind,certification = false}:{kind:GraphicKind;certification?:boolean}) {
  return <svg className="course-cover-graphic" viewBox="0 0 160 160" fill="none" aria-hidden="true" focusable="false">
   <path d="M24 116C8 82 21 31 65 25c42-6 77 18 75 59-2 39-35 57-72 49" fill="#f0eadb" stroke="none"/>
   <g stroke="#364a3a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -115,6 +115,12 @@ export default function CourseCoverGraphic({kind}:{kind:GraphicKind}) {
     <circle cx="58" cy="101" r="3" fill="#d9a18a"/><circle cx="91" cy="100" r="3" fill="#e9c88e"/>
     <path d="m132 49 7-3m-5 17 9 1M18 30l-4-6" stroke="#a17c47"/>
    </>}
+   {certification && <g>
+    <path d="m113 124-4 23 12-6 10 7 2-24" fill="#d6e2cf"/>
+    <path d="m119 102 8 3 8-1 3 8 5 6-4 7-2 8-9 1-7 4-6-5-8-3 1-9-2-7 7-5Z" fill="#e9c88e"/>
+    <circle cx="124" cy="120" r="10" fill="#fffdf6"/>
+    <path d="m119 120 4 4 7-9"/>
+   </g>}
   </g>
  </svg>
 }

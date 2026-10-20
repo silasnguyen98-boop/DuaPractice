@@ -1,0 +1,10 @@
+.marketing-flow{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:step}
+.marketing-flow li{position:relative;display:flex;flex-direction:column;gap:12px;background:#fffdf9;border:1px solid #ccd9d8;border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-width:0;overflow-wrap:anywhere}
+.marketing-flow li>span{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;background:var(--thinking-accent);color:white;font-size:12px}
+.marketing-flow li:not(:last-child)::after{content:'→';position:absolute;right:-11px;top:28px;z-index:1;color:var(--thinking-accent);background:var(--thinking-soft)}
+.marketing-bar-row{margin:18px 0;min-width:0}.marketing-bar-row strong{font-variant-numeric:tabular-nums}.marketing-bar-row small{display:block;margin-top:6px}
+.marketing-visual .thinking-funnel-heading{flex-wrap:wrap;gap:6px 16px}.marketing-visual .thinking-funnel-track>div{min-height:12px}.marketing-visual .thinking-chart-controls{display:flex;flex-wrap:wrap;gap:8px}.marketing-visual .thinking-chart-controls button[aria-pressed=true]{background:var(--thinking-accent);color:white}
+.marketing-download{border:0;background:transparent;color:var(--thinking-accent);display:flex;align-items:center;gap:6px;font:inherit;font-size:12px;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.marketing-download:focus-visible{outline:2px solid var(--thinking-accent);outline-offset:4px}
+@media(max-width:650px){.marketing-flow{grid-template-columns:1fr}.marketing-flow li{flex-direction:row;align-items:center}.marketing-flow li>span{flex-shrink:0}.marketing-flow li:not(:last-child)::after{content:'↓';right:22px;top:auto;bottom:-16px}.marketing-visual .thinking-funnel-heading{font-size:12px}}
+.marketing-classroom .thinking-prose>p{overflow-wrap:anywhere}

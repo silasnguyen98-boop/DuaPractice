@@ -27,6 +27,8 @@ services:
       context: .
       target: auth
     image: dua-datalab-auth:production
+    environment:
+      ZOOM_ENROLLMENT_MAIL_ENABLED: "false"
     env_file:
       - .env.auth.local
       - .env.sql.local

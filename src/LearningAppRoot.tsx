@@ -1,3 +1,4 @@
+import CourseSidebarSummary from './CourseSidebarSummary'
 import AppliedMathLab from './AppliedMathLab'
 import { useCourseEnrollment } from './courseEnrollmentState'
 import { courseForPath } from './courseAccess'
@@ -9,12 +10,12 @@ import { pythonVisualizationLessons, pythonVisualizationTracks } from './pythonV
 import { pythonThinkingLessons, pythonThinkingTracks } from './pythonThinkingLessons'
 const LeaderboardPage = lazy(() => import('./LeaderboardPage'))
 const TheoryLibrary = lazy(() => import('./TheoryLibrary'))
+const ProfilePage = lazy(() => import('./ProfilePage'))
 const MyLearningPage = lazy(() => import('./MyLearningPage'))
 import { useLearningProgress, initialLesson } from './LearningProgress'
 import LoadingScreen from './LoadingScreen'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
-  ArrowDownToLine,
   ArrowLeft,
   ArrowRight,
   BookOpen,
@@ -32,6 +33,7 @@ import {
   X,
 } from 'lucide-react'
 import './App.css'
+import './PracticeWorkspace.css'
 import PythonEditor from './PythonEditor'
 import AppNavigation from './AppNavigation'
 import useLearningRoute from './useLearningRoute'
@@ -42,6 +44,8 @@ import { useAuth } from './authState'
 import { canUseAction, routeAccess } from './authPolicy'
 import SheetsLab from './SheetsLab'
 const Da101Lab = lazy(() => import('./Da101Lab'))
+const GrowthLab = lazy(() => import('./GrowthLab'))
+const DataDrivenLab = lazy(() => import('./DataDrivenLab'))
 const MindsetLab = lazy(() => import('./MindsetLab'))
 const MlLab = lazy(() => import('./MlLab'))
 const StatisticsLab = lazy(() => import('./StatisticsLab'))
@@ -268,14 +272,17 @@ __lab_json.dumps(__lab_images)
   if (section === 'library') return <Suspense fallback={<LoadingScreen message="Đang mở thư viện học tập..."/>}><TheoryLibrary key="theory-library" language={language} onLanguage={setLanguage} onSection={setSection}/></Suspense>
 
   if (section === 'knowledge' && route.theoryCourse === 'applied-math') return <AppliedMathLab onLanguage={setLanguage} onSection={setSection}/>
+  if (section === 'profile') return <Suspense fallback={<LoadingScreen/>}><ProfilePage language={language} onLanguage={setLanguage} onSection={setSection}/></Suspense>
   if (section === 'my-learning') return <Suspense fallback={<LoadingScreen message="Đang mở việc học của bạn..."/>}><MyLearningPage language={language} onLanguage={setLanguage} onSection={setSection} /></Suspense>
 
-  if (section === 'roadmap' || section === 'community' || section === 'courses') return <GeneralPage section={section} language={language} onLanguage={setLanguage} onSection={setSection} />
+  if (section === 'upgrade' || section === 'roadmap' || section === 'community' || section === 'courses') return <GeneralPage section={section} language={language} onLanguage={setLanguage} onSection={setSection} />
 
   if (section === 'certification') return <CertificationPage guide={guide} onGuide={setGuide} language={language} onLanguage={setLanguage} onSection={setSection} />
 
   if (language === 'ai') return <Suspense fallback={<LoadingScreen message="Đang mở bài học AI..."/>}><AiLab section={section} onLanguage={setLanguage} onSection={setSection} /></Suspense>
 
+  if (language === 'growth-analytics') return <Suspense fallback={<LoadingScreen message="Đang mở Growth Analytics..."/>}><GrowthLab onLanguage={setLanguage} onSection={setSection} /></Suspense>
+  if (language === 'data-driven') return <Suspense fallback={<LoadingScreen message="Đang mở lớp Data-Driven..."/>}><DataDrivenLab onLanguage={setLanguage} onSection={setSection} /></Suspense>
   if (language === 'data-mindset') return <Suspense fallback={<LoadingScreen message="Đang mở kiến thức Data Mindset..."/>}><MindsetLab onLanguage={setLanguage} onSection={setSection} /></Suspense>
 
   if (language === 'machine-learning') return <Suspense fallback={<LoadingScreen message="Đang mở bài học Machine Learning..."/>}><MlLab onLanguage={setLanguage} onSection={setSection} /></Suspense>
@@ -298,8 +305,8 @@ __lab_json.dumps(__lab_images)
   if (language === 'sql') return <Suspense fallback={<LoadingScreen message="Đang mở khu vực luyện SQL..."/>}><SqlLab advanced={route.practiceCourse === 'sql-advanced'} onLanguage={setLanguage} onSection={setSection} /></Suspense>
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+    <div className="app-shell practice-workspace-shell">
+      <aside className="sidebar"><CourseSidebarSummary/>
         <a className="brand" href="#home" aria-label="DataLab, trang chủ">
           <span className="brand-mark"><ChartNoAxesCombined size={19} strokeWidth={2.2} /></span>
           <span className="brand-name">data<span>lab</span></span>
@@ -338,7 +345,7 @@ __lab_json.dumps(__lab_images)
           <nav className="track-lesson-mobile" aria-label="Bài trong phần đang chọn">{trackLessons.map((item) => <LessonLink key={item.id} lesson={item} active={item.id === activeId} completed={completed.includes(item.id)} disabled={busy !== null} onClick={() => changeLesson(item.id)} />)}</nav>
         </div>
 
-        <div className="progress-sync-status" role="status">{syncStatus}{syncStatus.startsWith('Chưa') && <button onClick={retrySync}>Thử đồng bộ lại</button>}</div><div className={`workspace${visualization ? ' visualization-workspace' : ''}`}>
+        {syncStatus.startsWith('Chưa') && <div className="progress-sync-status" role="alert">{syncStatus}<button onClick={retrySync}>Thử đồng bộ lại</button></div>}<div className={`workspace${visualization ? ' visualization-workspace' : ''}`}>
           <section className="lesson-panel">
             <div className="lesson-meta"><span className="eyebrow">BÀI {lesson.number} <i /> {lesson.duration.toUpperCase()}</span><span className="lesson-count">{lesson.number} <span>/ {String(lessons.length).padStart(2, '0')}</span></span></div>
             <h1>{lesson.title}</h1>
@@ -391,7 +398,6 @@ __lab_json.dumps(__lab_images)
             {testResults?.some((result) => result.error) && <details className="test-errors"><summary>Chi tiết lỗi kiểm thử</summary>{testResults.filter((result) => result.error).map((result) => <pre key={result.label}>{result.label}: {result.error}</pre>)}</details>}
 
             {testResults && outputError && <pre className="output-content output-error" role="alert">{output}</pre>}
-            <div className="lab-footnote"><ArrowDownToLine size={13} /><span>Code và tiến độ được đồng bộ theo tài khoản.</span></div>
           </section>
         </div>
 

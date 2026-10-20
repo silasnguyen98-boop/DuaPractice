@@ -1,3 +1,4 @@
+import CourseSidebarSummary from './CourseSidebarSummary'
 import { useLearningProgress } from './LearningProgress'
 import { useId, useState } from 'react'
 import RouteLink from './RouteLink'
@@ -17,7 +18,7 @@ export default function KnowledgeTopicNav({ topics, selected, onSelect, hrefForT
     setState({ selectedId: selected.id, expanded: { ...state.expanded, [selected.category]: true } })
   }
   const expanded = state.expanded
-  return <nav className="knowledge-topic-nav" aria-label="Chủ đề kiến thức">{categories.map((category, index) => {
+  return <><CourseSidebarSummary/><nav className="knowledge-topic-nav" aria-label="Chủ đề kiến thức">{categories.map((category, index) => {
     const titles: Record<string, string> = {
       'Nền tảng · SQL cho DA': 'Nền tảng SQL',
       'Tổng hợp · KPI & báo cáo': 'Tổng hợp & KPI',
@@ -31,5 +32,5 @@ export default function KnowledgeTopicNav({ topics, selected, onSelect, hrefForT
     const open = Boolean(expanded[category])
     const panelId = `${prefix}-group-${index}`
     return <section className={selected.category === category ? 'knowledge-topic-group current-group' : 'knowledge-topic-group'} key={category}><button className="knowledge-group-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setState(current => ({ ...current, expanded: { ...current.expanded, [category]: !current.expanded[category] } }))}><span title={category}>{title}</span><small>{items.length} bài</small><ChevronDown size={16} className={open ? 'group-chevron expanded' : 'group-chevron'} aria-hidden="true" /></button><div className="knowledge-group-items" id={panelId} hidden={!open}>{items.map(item => hrefForTopic ? <RouteLink key={item.id} href={hrefForTopic(item.id)} active={selected.id === item.id} className={selected.id === item.id ? 'knowledge-topic selected' : 'knowledge-topic'} onNavigate={() => onSelect(item.id)}>{item.title}{(course.startsWith('theory/') || course === 'certification/power-bi') && <small className="topic-progress-label">{stateLabel(item.id)}</small>}</RouteLink> : <button key={item.id} className={selected.id === item.id ? 'knowledge-topic selected' : 'knowledge-topic'} aria-current={selected.id === item.id ? 'page' : undefined} onClick={() => onSelect(item.id)}>{item.title}{(course.startsWith('theory/') || course === 'certification/power-bi') && <small className="topic-progress-label">{stateLabel(item.id)}</small>}</button>)}</div></section>
-  })}</nav>
+  })}</nav></>
 }

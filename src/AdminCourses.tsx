@@ -6,7 +6,7 @@ import {useCourseEnrollment} from './courseEnrollmentState'
 import {useAuth} from './authState'
 import CourseCoverGraphic,{type GraphicKind} from './CourseCoverGraphic'
 import LoadingScreen from './LoadingScreen'
-const groups={mindset:'Học tư duy',tools:'Học công cụ',cases:'Giải case',advanced:'AI & Machine Learning'}
+const groups={'data-literacy':'Tư duy dữ liệu theo nghề nghiệp',domain:'Domain Knowledge cho Data Analyst',mindset:'Học tư duy',tools:'Học công cụ',cases:'Giải case',advanced:'AI & Machine Learning'}
 const graphics:Record<GraphicKind,string>={math:'Máy tính',foundation:'Nhập môn Data',mindset:'Kính lúp',statistics:'Thống kê',sheets:'Bảng tính',sql:'Cơ sở dữ liệu',python:'Lập trình', 'python-data':'Phân tích Python',workflow:'Luồng dữ liệu',case:'Hồ sơ phân tích',dashboard:'Dashboard',ml:'Mạng mô hình',ai:'Trợ lý AI',visualization:'Biểu đồ'}
 export default function AdminCourses({reload,onChanged}:{reload:number;onChanged?:()=>void}) {
  const {refresh}=useAuth()
