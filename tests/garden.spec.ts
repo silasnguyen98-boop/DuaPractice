@@ -119,7 +119,7 @@ test('garden shows offline growth, level progress and automatically awarded miss
 
 test('owned decorations are placed in the landscape and shop previews fit desktop and mobile',async({page})=>{
  const controls=await setup(page)
- const state=initial();state.decorations=['pot','fence','butterfly','lantern','starlight'];controls.setState(state)
+ const state=initial();state.decorations=['pot','fence','butterfly','lantern','starlight'];state.plots=[{flower:'daisy',growth:4},{flower:'sunflower',growth:5},{flower:'rose',growth:2}];controls.setState(state)
  await page.goto('/garden')
  const scene=page.getByRole('group',{name:'Cảnh khu vườn'})
  await expect(scene.getByRole('img',{name:'Chậu gốm giữ lửa',exact:true})).toBeVisible()
@@ -129,6 +129,7 @@ test('owned decorations are placed in the landscape and shop previews fit deskto
  await page.getByRole('button',{name:'Trang trí',exact:true}).click()
  await expect(page.locator('.garden-decor-card.is-owned')).toHaveCount(5)
  await expect(page.getByRole('button',{name:'Mua Chậu gốm giữ lửa'})).toBeDisabled()
+ await page.addStyleTag({content:'.app-navigation { visibility: hidden !important; }'})
  await page.locator('.garden-land').screenshot({path:'/tmp/garden-decor-landscape-desktop.png'})
  await page.locator('.garden-shop').screenshot({path:'/tmp/garden-decor-shop-desktop.png'})
  await page.setViewportSize({width:390,height:844})

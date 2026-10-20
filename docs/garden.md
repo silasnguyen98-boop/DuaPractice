@@ -60,3 +60,7 @@ Nhiệm vụ tự nhận thưởng theo lần hoàn thành đầu tiên của b�
 Trình duyệt gửi nhịp mỗi 15 giây trên trang bài học, tạm dừng khi mất focus, ẩn tab hoặc không có tương tác 90 giây. Thời gian được cộng dồn trên `garden_study_days` qua nhiều phiên, tách ngày theo UTC+7. Hệ thống giới hạn thời gian và chống cộng trùng; tín hiệu tương tác trình duyệt không phải bằng chứng xác minh người học đang chú ý hay công cụ chống bot tuyệt đối.
 
 Mốc ngày: 5 phút → 2 nước; 10 → 5 Coins; 20 → 1 phân; 30 → 1 hạt hướng dương; 60 → gói 2 nước, 1 phân, 1 hạt hồng. Mỗi mốc một lần mỗi ngày. Thông báo nhỏ trên trang học dẫn về vườn, tự ẩn sau 8 giây.
+
+## Hướng hình ảnh
+
+Giao diện dùng bãi cỏ làm sân chơi, luống đất nổi thay cho thẻ cây, tài nguyên dạng túi đồ và thanh XP gọn. Nút tưới/bón/thu hoạch có màu và độ nổi riêng. Cửa hàng đứng trước nhiệm vụ trong cột phụ; trang trí nằm trong cảnh vườn. Kiểu game nằm trong `src/GardenGame.css`; hỗ trợ điện thoại và tùy chọn giảm chuyển động.
