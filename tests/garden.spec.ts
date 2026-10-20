@@ -93,3 +93,26 @@ test('DUA balance is visible outside garden, refreshes on focus and links back t
  await expect(page).toHaveURL(/\/garden$/)
  await expect(page.locator('.navigation-dua-coins strong')).toHaveText('24')
 })
+
+test('garden shows offline growth, level progress and automatically awarded missions',async({page})=>{
+ const controls=await setup(page)
+ const state=initial()
+ state.xp=135;state.level=2;state.study={day:'2026-10-21',seconds:840,nextMinutes:20}
+ state.missions=[{id:'daily:theory',name:'Một bài lý thuyết hôm nay',value:1,goal:1,prize:'+2 nước',period:'daily',done:true},{id:'weekly:practice',name:'Năm bài thực hành tuần này',value:2,goal:5,prize:'+2 phân bón',period:'weekly',done:false}]
+ state.plots[0]={flower:'daisy',growth:2,care:0,plantedAt:Date.now()-150000,readyAt:Date.now()+150000}
+ controls.setState(state)
+ await page.goto('/garden')
+ await expect(page.getByRole('heading',{name:'Cấp 2'})).toBeVisible()
+ await expect(page.getByLabel('Cấp độ khu vườn')).toContainText('14 phút')
+ await expect(page.locator('.garden-missions .is-done')).toContainText('Đã nhận')
+ await expect(page.getByLabel('Ô đất 1', {exact:true})).toContainText('Nở sau')
+ await page.getByRole('button',{name:'Trang trí',exact:true}).click()
+ await expect(page.getByRole('button',{name:'Mua Đèn sao bền bỉ'})).toBeDisabled()
+ const matured={...state,version:2,plots:[{...state.plots[0]!,growth:4},null,null]}
+ controls.setState(matured)
+ await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+ await expect(page.getByRole('button',{name:'Thu hoạch +18'})).toBeVisible()
+ await page.setViewportSize({width:390,height:844})
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:'/tmp/garden-progression-mobile.png',fullPage:true})
+})

@@ -52,13 +52,13 @@ test('daily, lesson, exercise, course and streak rewards are idempotent and igno
   const seedCount=g.seeds.daisy
   g=store.garden(id);assert.equal(g.seeds.daisy,seedCount)
   store.saveProgress(id,{course:'practice/python',lesson:'unknown-garden-lesson',completed:true})
-  assert.equal(store.garden(id).water,4)
+  assert.equal(store.garden(id).water,6)
   const course=Object.keys(catalog).find(c=>c.startsWith('practice/')&&catalog[c].length)
   const lesson=catalog[course][0]
-  store.saveProgress(id,{course,lesson,completed:false});assert.equal(store.garden(id).water,4)
+  store.saveProgress(id,{course,lesson,completed:false});assert.equal(store.garden(id).water,6)
   store.saveProgress(id,{course,lesson,completed:true})
   store.saveProgress(id,{course,lesson,completed:true})
-  g=store.garden(id);assert.equal(g.water,6);assert.equal(g.fertilizer,2)
+  g=store.garden(id);assert.equal(g.water,8);assert.equal(g.fertilizer,2)
   for(const lesson of catalog[course])store.saveProgress(id,{course,lesson,completed:true})
   g=store.garden(id);assert.deepEqual(g.unlocks,['orchid']);assert.equal(g.seeds.orchid,1)
   assert.equal(store.garden(id).seeds.orchid,1)

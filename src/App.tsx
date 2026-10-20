@@ -1,3 +1,4 @@
+import StudyGardenRewards from './StudyGardenRewards'
 import SiteFooter from './SiteFooter'
 import CourseAccessGate from './CourseAccessGate'
 import CourseIntroduction from './CourseIntroduction'
@@ -15,6 +16,9 @@ const ResourcesPage = lazy(() => import('./ResourcesPage'))
 const LearningAppRoot = lazy(() => import('./LearningAppRoot'))
 export default function App() {
   const route = useLearningRoute()
+  return <><StudyGardenRewards route={route}/><AppContent route={route}/></>
+}
+function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
   if (route.section === 'garden') return <Suspense fallback={<LoadingScreen/>}><GardenPage route={route}/><SiteFooter/></Suspense>
   if (route.section === 'elearning') return <Suspense fallback={<LoadingScreen/>}><LearningProgressProvider><ElearningPage key={route.elearningCourse ?? 'catalog'} route={route}/></LearningProgressProvider><SiteFooter/></Suspense>
   if (route.section === 'resources') return <Suspense fallback={<LoadingScreen message="Đang mở tài nguyên…"/>}><ResourcesPage route={route}/><SiteFooter/></Suspense>

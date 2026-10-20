@@ -203,6 +203,7 @@ export function createStore(path) {
   return {
     garden(userId) {return garden.sync(userId)},
     gardenAction(userId,body) {return garden.action(userId,body)},
+    gardenStudy(userId,body) {return garden.study(userId,body)},
     communityPostExists(id){return Boolean(db.prepare('SELECT 1 FROM community_posts p JOIN users u ON u.id=p.user_id WHERE p.id=? AND u.disabled=0').get(id))},
     communityReactions(id,userId=null){return {likeCount:db.prepare('SELECT COUNT(*) AS n FROM community_likes l JOIN users u ON u.id=l.user_id WHERE l.post_id=? AND u.disabled=0').get(id).n,liked:Boolean(userId && db.prepare('SELECT 1 FROM community_likes WHERE post_id=? AND user_id=?').get(id,userId)),commentCount:db.prepare('SELECT COUNT(*) AS n FROM community_comments c JOIN users u ON u.id=c.user_id WHERE c.post_id=? AND u.disabled=0').get(id).n}},
     setCommunityLike(id,userId,liked){

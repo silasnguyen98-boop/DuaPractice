@@ -124,6 +124,15 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         try{return json(response,201,{id:store.createCommunityPost(user.id,content,store.resolveCommunityMentions(content,body.mentions))})}
         catch(error){if(error.message==='POST_TOO_FAST') return json(response,429,{error:'Bạn vui lòng đợi 30 giây trước khi đăng tiếp.'});throw error}
       }
+      if(request.method==='POST' && url.pathname==='/api/learning/garden/study'){
+        const user=store.session(jar[sessionName])
+        if(!user)return json(response,401,{error:'Vui lòng đăng nhập.'})
+        if(request.headers.origin!==origin || (request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site'])))return json(response,403,{error:'Yêu cầu không hợp lệ.'})
+        let body
+        try{body=await readJson(request,2000)}catch{return json(response,400,{error:'Dữ liệu không hợp lệ.'})}
+        if(!body || typeof body.course!=='string' || !enrollmentCourses.has(body.course) || !store.hasCourseAccess(user,body.course) || (isAdminOnlyCourse(body.course)&&user.role!=='admin') || (requiresProAccount(body.course)&&!allowedRoles.has(user.role)))return json(response,403,{error:'Bạn chưa có quyền học lớp này.'})
+        try{return json(response,200,store.gardenStudy(user.id,body))}catch(error){return json(response,400,{error:error.message})}
+      }
       if (url.pathname === '/api/learning/garden' && ['GET','POST'].includes(request.method)) {
         const user=store.session(jar[sessionName])
         if(!user)return json(response,401,{error:'Vui lòng đăng nhập để chăm sóc khu vườn.'})

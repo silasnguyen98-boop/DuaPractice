@@ -35,6 +35,28 @@ DUA Coins chỉ là điểm dùng trong game. Không có quy đổi tiền.
 - `buy-decoration`: `decoration`.
 - `expand`.
 
-Máy chủ tính chi phí, kiểm tra hạt, vật tư, tiến độ và mở khóa. Giao dịch SQLite bảo đảm thưởng/chi tiêu được lưu nguyên vẹn. `garden_rewards` có khóa `(user_id,event)` chống nhận trùng. `gardens` lưu trạng thái kèm phiên bản chống gửi lặp hoặc ghi đè từ tab cũ. Không thay đổi phiên bản khi đọc mà không có phần thưởng mới. Giao diện tải lại dữ liệu sau lỗi trước khi cho thao tác tiếp.
+Máy chủ tính chi phí, kiểm tra hạt, vật tư, tiến độ và mở khóa. Giao dịch SQLite bảo đảm thưởng/chi tiêu được lưu nguyên vẹn. `garden_rewards` có khóa `(user_id,event)` chống nhận trùng. `gardens` lưu trạng thái kèm phiên bản chống gửi lặp hoặc ghi đè từ tab cũ. Không thay đổi phiên bản khi đọc mà không có thay đổi trạng thái (quà, nhiệm vụ, tiến độ cây hoặc thời gian học). Giao diện tải lại dữ liệu sau lỗi trước khi cho thao tác tiếp.
 
 Catalog hoa và giá: `src/gardenCatalog.json`. Logic: `server/garden.mjs`. Không cần chạy migration thủ công; bảng được tạo khi máy chủ khởi động.
+
+## Cây tự lớn, cấp độ và nhiệm vụ
+
+Hoa tự lớn theo giờ máy chủ: cúc 5 phút, hướng dương 10 phút, hồng 20 phút, lan 45 phút. Nước và phân tăng thêm tiến độ để thu hoạch sớm. Hoa cũ được giữ nguyên tiến độ, thời gian tự lớn bắt đầu từ lần đồng bộ đầu tiên sau nâng cấp. Không có cơ chế héo hoặc mất cây. `plantedAt`, `care`, `readyAt` lưu trên máy chủ; đồng hồ trình duyệt chỉ dùng hiển thị thời gian còn lại. Trang vườn tải lại trạng thái mỗi 15 giây khi đang hiển thị.
+
+XP: mỗi bài hợp lệ 10; bài thực hành thêm 10; mỗi lớp hoàn thành 50; mỗi hoa thu hoạch 15; mỗi ngày đã nhận quà đăng nhập 5. 100 XP lên một cấp. Tiến độ cũ được tính XP, không phát lại thưởng bài học. Mỗi cấp từ cấp 2 tặng 2 nước và 1 hạt hướng dương, có ledger chống nhận trùng. Các cách mở đất cũ vẫn hoạt động.
+
+Mốc streak bổ sung: 3 ngày tặng 2 nước; 14 ngày tặng 2 hạt hồng; 30 ngày tặng đèn sao bền bỉ, không bán trong cửa hàng. Mốc 7 ngày giữ chậu gốm đang có.
+
+Nhiệm vụ tự nhận thưởng theo lần hoàn thành đầu tiên của bài (`completed_at`), không tính thời điểm chỉ sửa bản nháp:
+
+- Hôm nay: 1 bài lý thuyết → 2 nước; 2 bài thực hành → 1 hạt hồng; học 30 phút → 10 Coins.
+- Tuần này: 5 bài thực hành → 2 phân; học 180 phút → 2 hạt hồng.
+- Ngày tính UTC+7; tuần bắt đầu thứ Hai. Hoàn thành bài cũ không tự hoàn tất nhiệm vụ ngày mới.
+
+## Giờ học có tương tác
+
+`POST /api/learning/garden/study` nhận `{course,active,session?}`. Yêu cầu đăng nhập, đúng origin, quyền ghi danh và quyền Pro/Admin nếu lớp yêu cầu. Không nhận thời lượng hoặc timestamp từ client. Nhịp đầu tạo phiên; nhịp sau cộng chênh lệch giờ máy chủ, tối đa 30 giây mỗi nhịp, bỏ khoảng đứt quá 45 giây. Một tài khoản chỉ có một phiên đang được ghi nhận; nhịp từ phiên cũ không ghi đè phiên mới. Phản hồi trả `session`, `garden` và quà giờ học/nhiệm vụ mới nhận.
+
+Trình duyệt gửi nhịp mỗi 15 giây trên trang bài học, tạm dừng khi mất focus, ẩn tab hoặc không có tương tác 90 giây. Thời gian được cộng dồn trên `garden_study_days` qua nhiều phiên, tách ngày theo UTC+7. Hệ thống giới hạn thời gian và chống cộng trùng; tín hiệu tương tác trình duyệt không phải bằng chứng xác minh người học đang chú ý hay công cụ chống bot tuyệt đối.
+
+Mốc ngày: 5 phút → 2 nước; 10 → 5 Coins; 20 → 1 phân; 30 → 1 hạt hướng dương; 60 → gói 2 nước, 1 phân, 1 hạt hồng. Mỗi mốc một lần mỗi ngày. Thông báo nhỏ trên trang học dẫn về vườn, tự ẩn sau 8 giây.

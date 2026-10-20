@@ -1,21 +1,41 @@
 import {readFileSync} from 'node:fs'
+import {randomUUID} from 'node:crypto'
+import {applyGardenProgression,gardenLevel,dayAt} from './garden-progression.mjs'
 export const gardenCatalog=JSON.parse(readFileSync(new URL('../src/gardenCatalog.json',import.meta.url),'utf8'))
-const dayAt=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
 export function createGarden(db,catalog) {
  db.exec(`CREATE TABLE IF NOT EXISTS gardens(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,state TEXT NOT NULL);
- CREATE TABLE IF NOT EXISTS garden_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,event TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,event));`)
+ CREATE TABLE IF NOT EXISTS garden_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,event TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,event));
+ CREATE TABLE IF NOT EXISTS garden_study_days(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,day TEXT NOT NULL,seconds REAL NOT NULL DEFAULT 0,PRIMARY KEY(user_id,day));
+ CREATE TABLE IF NOT EXISTS garden_study_presence(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,session TEXT NOT NULL,course TEXT NOT NULL,last_at INTEGER NOT NULL,active INTEGER NOT NULL);`)
  function initial(){return {water:4,fertilizer:1,coins:0,seeds:{daisy:3,sunflower:0,rose:0,orchid:0},plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
- function transact(userId,operation) {
+ function transact(userId,operation,now=Date.now()) {
   db.exec('BEGIN IMMEDIATE')
   try {
    const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
    const state=row?JSON.parse(row.state):initial()
    const result=operation(state)
-   if(!row || JSON.stringify(state)!==row.state)state.version++
-   db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))
+   gardenLevel(state)
+   for(let level=2;level<=state.level;level++){
+    if(!db.prepare('INSERT OR IGNORE INTO garden_rewards(user_id,event,created_at) VALUES(?,?,?)').run(userId,`level:${level}`,now).changes)continue
+    state.water+=2;state.seeds.sunflower++
+    state.history.unshift({event:`level:${level}`,label:`Lên cấp ${level} · +2 nước, +1 hạt hướng dương`,at:now});state.history=state.history.slice(0,20)
+   }
+   const changed=!row || JSON.stringify(state)!==row.state
+   if(changed)state.version++
+   if(changed)db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))
    db.exec('COMMIT')
    return result??state
   }catch(error){db.exec('ROLLBACK');throw error}
+ }
+ function advance(state,now){
+  for(const plant of state.plots){
+   if(!plant)continue
+   const flower=gardenCatalog.flowers.find(f=>f.id===plant.flower)
+   if(!Number.isFinite(plant.plantedAt)){plant.plantedAt=now;plant.care=plant.growth}
+   const elapsed=Math.max(0,now-plant.plantedAt)
+   plant.growth=Math.min(flower.growth,(plant.care??0)+Math.floor(elapsed/(flower.durationSeconds*1000)*flower.growth))
+   plant.readyAt=plant.plantedAt+Math.max(0,flower.growth-(plant.care??0))/flower.growth*flower.durationSeconds*1000
+  }
  }
  function sync(userId,now=Date.now()) {
   return transact(userId,state=>{
@@ -35,12 +55,15 @@ export function createGarden(db,catalog) {
     if(p.course.startsWith('practice/'))reward(`exercise:${p.course}:${p.lesson}`,'Vượt qua bài thực hành · +1 phân bón',()=>state.fertilizer++)
    }
    for(const [course,lessons] of Object.entries(catalog))if(lessons.length && lessons.every(lesson=>entries.some(p=>p.course===course&&p.lesson===lesson)))reward(`course:${course}`,'Hoàn thành lớp · mở khóa lan ánh trăng và +1 hạt',()=>{if(!state.unlocks.includes('orchid'))state.unlocks.push('orchid');state.seeds.orchid++})
-  })
+   applyGardenProgression(db,userId,state,entries,now,reward,longest)
+   advance(state,now)
+  },now)
  }
- function action(userId,body) {
+ function action(userId,body,now=Date.now()) {
   if(!body || typeof body!=='object')throw new Error('Thao tác không hợp lệ.')
   return transact(userId,state=>{
    if(!Number.isSafeInteger(body.version)||body.version!==state.version)throw new Error('Khu vườn đã thay đổi. Hãy thử lại với dữ liệu mới nhất.')
+   advance(state,now)
    const flower=gardenCatalog.flowers.find(f=>f.id===body.flower)
    if(['plant','water','fertilize','harvest'].includes(body.type)) {
     if(!Number.isInteger(body.plot)||body.plot<0||body.plot>=state.plots.length)throw new Error('Ô đất không hợp lệ.')
@@ -49,18 +72,18 @@ export function createGarden(db,catalog) {
      if(plant)throw new Error('Ô đất đã có cây.')
      if(!flower || (flower.rare&&!state.unlocks.includes(flower.id)))throw new Error('Loài hoa chưa được mở khóa.')
      if(!(state.seeds[flower.id]>0))throw new Error('Bạn đã hết hạt giống này.')
-     state.seeds[flower.id]--;state.plots[body.plot]={flower:flower.id,growth:0}
+     state.seeds[flower.id]--;state.plots[body.plot]={flower:flower.id,growth:0,care:0,plantedAt:now,readyAt:now+flower.durationSeconds*1000}
     }else{
      if(!plant)throw new Error('Hãy gieo hạt trước nhé.')
      const species=gardenCatalog.flowers.find(f=>f.id===plant.flower)
      if(body.type==='harvest'){
       if(plant.growth<species.growth)throw new Error('Hoa chưa nở để thu hoạch.')
-      state.coins+=species.coins;state.harvested++;state.plots[body.plot]=null
+      state.coins+=species.coins;state.harvested++;state.xp=(state.xp??0)+15;state.plots[body.plot]=null
      }else{
       if(plant.growth>=species.growth)throw new Error('Hoa đã nở. Bạn có thể thu hoạch!')
       const resource=body.type==='water'?'water':'fertilizer'
       if(state[resource]<1)throw new Error(body.type==='water'?'Hết nước rồi. Hoàn thành bài học để nhận thêm nhé.':'Hết phân bón. Làm đúng bài thực hành để nhận thêm nhé.')
-      state[resource]--;plant.growth=Math.min(species.growth,plant.growth+(body.type==='water'?1:2))
+      state[resource]--;plant.care=(plant.care??0)+(body.type==='water'?1:2);advance(state,now)
      }
     }
    }else if(body.type==='buy-seed'){
@@ -74,11 +97,37 @@ export function createGarden(db,catalog) {
     state.coins-=cost;state.plots.push(null)
    }else if(body.type==='buy-decoration'){
     const decoration=gardenCatalog.decorations.find(d=>d.id===body.decoration)
-    if(!decoration||state.decorations.includes(decoration.id))throw new Error('Vật phẩm không hợp lệ hoặc đã sở hữu.')
+    if(!decoration||decoration.rewardOnly||state.decorations.includes(decoration.id))throw new Error('Vật phẩm không hợp lệ hoặc đã sở hữu.')
     if(state.coins<decoration.price)throw new Error('Chưa đủ DUA Coins.')
     state.coins-=decoration.price;state.decorations.push(decoration.id)
    }else throw new Error('Thao tác không hợp lệ.')
-  })
+  },now)
  }
- return {sync,action}
+ function study(userId,body,now=Date.now()) {
+  if(!body || typeof body.course!=='string' || !catalog[body.course]?.length || typeof body.active!=='boolean' || (body.session!==undefined && (typeof body.session!=='string'||body.session.length>64)))throw new Error('Phiên học không hợp lệ.')
+  const today=dayAt(now)
+  let session=body.session
+  const current=db.prepare('SELECT session FROM garden_study_presence WHERE user_id=?').get(userId)
+  if((body.session && current && current.session!==body.session) || (!body.session && !body.active))return {session:null,garden:sync(userId,now),rewards:[]}
+  const before=new Set(db.prepare('SELECT event FROM garden_rewards WHERE user_id=?').all(userId).map(row=>row.event))
+  db.exec('BEGIN IMMEDIATE')
+  try{
+   const previous=db.prepare('SELECT * FROM garden_study_presence WHERE user_id=?').get(userId)
+   const same=previous && previous.session===session && previous.course===body.course
+   const elapsed=previous?now-previous.last_at:0
+   if(same && elapsed>=0 && elapsed<=45000 && previous.active && body.active){
+    // Credit only real server elapsed time in the current Vietnam day, at most 30s per heartbeat.
+    const midnight=Date.parse(`${today}T00:00:00+07:00`)
+    const seconds=Math.min(elapsed,30000,Math.max(0,now-midnight))/1000
+    db.prepare('INSERT INTO garden_study_days(user_id,day,seconds) VALUES(?,?,?) ON CONFLICT(user_id,day) DO UPDATE SET seconds=seconds+excluded.seconds').run(userId,today,seconds)
+   }
+   if(!same)session=randomUUID()
+   db.prepare('INSERT INTO garden_study_presence(user_id,session,course,last_at,active) VALUES(?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET session=excluded.session,course=excluded.course,last_at=MAX(last_at,excluded.last_at),active=excluded.active').run(userId,session,body.course,now,body.active?1:0)
+   db.exec('COMMIT')
+  }catch(error){db.exec('ROLLBACK');throw error}
+  const garden=sync(userId,now)
+  const rewards=garden.history.filter(item=>!before.has(item.event)&&(item.event.startsWith('study:')||item.event.startsWith('mission:')))
+  return {session,garden,rewards}
+ }
+ return {sync,action,study}
 }
