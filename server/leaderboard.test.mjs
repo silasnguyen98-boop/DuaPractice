@@ -8,7 +8,7 @@ function student(store, sub, name = sub, role = 'student') {
   return signed
 }
 const complete = (store, user, course, lesson) => store.saveProgress(user.user.id, { course, lesson, completed: true, code: 'private draft' })
-test('learning counts remain valid while DUA ranks share ties across all account roles', () => {
+test('ranking counts valid practice once, includes learning for all account roles, filters subjects and shares tied ranks', () => {
   const store = createStore(':memory:')
   try {
     const a = student(store, 'a'), b = student(store, 'b'), c = student(store, 'c')
@@ -27,15 +27,15 @@ test('learning counts remain valid while DUA ranks share ties across all account
     store.saveProgress(a.user.id, { course: 'practice/sql', lesson: 'sql-basic-aggregate-02', completed: false })
     const board = store.leaderboard(a.user.id)
     assert.equal(board.total, 5)
-    assert.deepEqual(board.entries.map(row => row.rank), [1, 1, 1, 1, 1])
-    assert.equal(board.currentUser.points, 0)
+    assert.deepEqual(board.entries.map(row => row.rank), [1, 1, 3, 3, 3])
+    assert.equal(board.currentUser.points, 60)
     assert.equal(board.currentUser.completed, 4)
     assert.equal(board.currentUser.sqlCompleted, 1)
     assert.equal(board.currentUser.pythonCompleted, 1)
-    assert.equal(store.leaderboard(a.user.id, 'sql').currentUser.rank, 1)
-    assert.equal(store.leaderboard(a.user.id, 'python').currentUser.points, 0)
-    assert.equal(store.leaderboard(admin.user.id).currentUser.points, 0)
-    assert.equal(store.leaderboard(guest.user.id).currentUser.points, 0)
+    assert.equal(store.leaderboard(a.user.id, 'sql').currentUser.rank, 2)
+    assert.equal(store.leaderboard(a.user.id, 'python').currentUser.points, 20)
+    assert.equal(store.leaderboard(admin.user.id).currentUser.points, 20)
+    assert.equal(store.leaderboard(guest.user.id).currentUser.points, 20)
     const serialized = JSON.stringify(board)
     for (const privateValue of [a.user.email, a.user.id, 'private draft', 'sessionToken']) assert.equal(serialized.includes(privateValue), false)
   } finally { store.close() }
@@ -47,7 +47,6 @@ test('current learner rank is returned even beyond the top 100', () => {
       const person = student(store, `top-${i}`)
       complete(store, person, 'practice/sql', 'sql-basic-select-01')
       complete(store, person, 'practice/sql', 'sql-basic-order-02')
-      store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(person.user.id,'earned',18,Date.now())
     }
     const last = student(store, 'last')
     complete(store, last, 'practice/sql', 'sql-basic-select-01')
@@ -77,21 +76,21 @@ test('leaderboard API requires a valid session and rejects invalid filters', asy
   } finally { await new Promise(resolve => server.close(resolve)); store.close() }
 })
 
-test('learning completions do not grant DUA ranking points by themselves', () => {
+test('a learner can rank with learning completions alone, with no repeated XP', () => {
   const store = createStore(':memory:')
   try {
     const learner = student(store, 'reading-only')
     complete(store, learner, 'theory/python', 'py-zero-01-01')
     complete(store, learner, 'theory/python', 'py-zero-01-01')
     const board = store.leaderboard(learner.user.id)
-    assert.equal(board.currentUser.points, 0)
+    assert.equal(board.currentUser.points, 10)
     assert.equal(board.currentUser.rank, 1)
     assert.equal(board.currentUser.completed, 1)
     assert.equal(store.leaderboard(learner.user.id, 'sql').currentUser.points, 0)
   } finally { store.close() }
 })
 
-test('top ten includes real accounts with zero DUA', () => {
+test('top ten includes real accounts with zero XP', () => {
   const store = createStore(':memory:')
   try {
     for (let i = 0; i < 12; i++) student(store, `zero-${i}`)
@@ -112,14 +111,14 @@ test('Data Analyst exercises count as Python and keep course progress separate',
     complete(store, learner, 'practice/python-data-analyst', 'fake-lesson')
     const board = store.leaderboard(learner.user.id, 'python')
     assert.equal(board.currentUser.pythonCompleted, 2)
-    assert.equal(board.currentUser.points, 0)
+    assert.equal(board.currentUser.points, 40)
     assert.equal(store.leaderboard(learner.user.id, 'sql').currentUser.points, 0)
     assert.equal(store.progress(learner.user.id).filter(entry => entry.lesson === 'py-da-metrics-08').length, 1)
   } finally { store.close() }
 })
 
 
-test('thinking lessons add Python completion credit once and ignore unknown lessons', () => {
+test('thinking lessons add Python XP once and ignore unknown lessons', () => {
   const store = createStore(':memory:')
   try {
     const learner = student(store, 'python-thinking')
@@ -129,14 +128,14 @@ test('thinking lessons add Python completion credit once and ignore unknown less
     complete(store, learner, 'practice/python-thinking', 'fake-lesson')
     const board = store.leaderboard(learner.user.id, 'python')
     assert.equal(board.currentUser.pythonCompleted, 2)
-    assert.equal(board.currentUser.points, 0)
-    assert.equal(store.leaderboard(learner.user.id, 'all').currentUser.points, 0)
+    assert.equal(board.currentUser.points, 40)
+    assert.equal(store.leaderboard(learner.user.id, 'all').currentUser.points, 40)
     assert.equal(store.leaderboard(learner.user.id, 'sql').currentUser.points, 0)
   } finally { store.close() }
 })
 
 
-test('visualization counts Python completion credit once and preserves other course scores', () => {
+test('visualization counts Python XP once and preserves other course scores', () => {
   const store=createStore(':memory:')
   try {
     const learner=student(store,'python-visualization')
@@ -146,8 +145,8 @@ test('visualization counts Python completion credit once and preserves other cou
     complete(store,learner,'practice/python-visualization','fake-lesson')
     const board=store.leaderboard(learner.user.id,'python')
     assert.equal(board.currentUser.pythonCompleted,2)
-    assert.equal(board.currentUser.points,0)
-    assert.equal(store.leaderboard(learner.user.id,'all').currentUser.points,0)
+    assert.equal(board.currentUser.points,40)
+    assert.equal(store.leaderboard(learner.user.id,'all').currentUser.points,40)
     assert.equal(store.leaderboard(learner.user.id,'sql').currentUser.points,0)
   } finally { store.close() }
 })
@@ -162,13 +161,13 @@ test('replaced SQL lessons do not count toward the new curriculum and historical
     complete(store,learner,'practice/sql','sql-basic-join-05')
     const board=store.leaderboard(learner.user.id,'sql')
     assert.equal(board.currentUser.sqlCompleted,2)
-    assert.equal(board.currentUser.points,0)
+    assert.equal(board.currentUser.points,40)
     assert.ok(store.progress(learner.user.id).some(entry=>entry.lesson==='sql-select'))
   } finally { store.close() }
 })
 
 
-test('advanced SQL adds SQL completion credit once and stays distinct from basic SQL', () => {
+test('advanced SQL adds SQL XP once and stays distinct from basic SQL', () => {
   const store=createStore(':memory:')
   try {
     const learner=student(store,'advanced-sql')
@@ -177,12 +176,12 @@ test('advanced SQL adds SQL completion credit once and stays distinct from basic
     complete(store,learner,'practice/sql-advanced','sql-adv-procedures-01')
     complete(store,learner,'practice/sql-advanced','fake-lesson')
     assert.equal(store.leaderboard(learner.user.id,'sql').currentUser.sqlCompleted,2)
-    assert.equal(store.leaderboard(learner.user.id,'sql').currentUser.points,0)
+    assert.equal(store.leaderboard(learner.user.id,'sql').currentUser.points,40)
     assert.equal(store.leaderboard(learner.user.id,'python').currentUser.points,0)
   } finally {store.close()}
 })
 
-test('analyst theory contributes completion credit once and keeps foundation progress separate', () => {
+test('analyst theory contributes XP once and keeps foundation progress separate', () => {
   const store = createStore(':memory:')
   try {
     const learner = student(store, 'analyst-theory')
@@ -190,12 +189,12 @@ test('analyst theory contributes completion credit once and keeps foundation pro
     complete(store, learner, 'theory/python-data-analyst', 'py-da-basic-01-01')
     complete(store, learner, 'theory/python-data-analyst', 'py-da-basic-01-01')
     complete(store, learner, 'theory/python-data-analyst', 'unknown-lesson')
-    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 0)
+    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 20)
     assert.equal(store.leaderboard(learner.user.id).currentUser.completed, 2)
   } finally { store.close() }
 })
 
-test('intermediate theory has independent completion credit and completion counts only once', () => {
+test('intermediate theory has independent XP and completion counts only once', () => {
   const store = createStore(':memory:')
   try {
     const learner = student(store, 'intermediate')
@@ -203,12 +202,12 @@ test('intermediate theory has independent completion credit and completion count
     complete(store, learner, 'theory/python-intermediate', 'py-intermediate-01-01')
     complete(store, learner, 'theory/python-intermediate', 'py-intermediate-01-01')
     complete(store, learner, 'theory/python-intermediate', 'unknown')
-    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 0)
+    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 20)
     assert.equal(store.leaderboard(learner.user.id).currentUser.completed, 2)
   } finally { store.close() }
 })
 
-test('analyst intermediate theory contributes completion credit once with independent course history', () => {
+test('analyst intermediate theory contributes XP once with independent course history', () => {
   const store = createStore(':memory:')
   try {
     const learner = student(store, 'analyst-intermediate')
@@ -216,7 +215,7 @@ test('analyst intermediate theory contributes completion credit once with indepe
     complete(store, learner, 'theory/python-data-analyst-intermediate', 'py-da-intermediate-01-01')
     complete(store, learner, 'theory/python-data-analyst-intermediate', 'py-da-intermediate-01-01')
     complete(store, learner, 'theory/python-data-analyst-intermediate', 'unknown')
-    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 0)
+    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 20)
     assert.equal(store.leaderboard(learner.user.id).currentUser.completed, 2)
   } finally { store.close() }
 })
@@ -229,7 +228,7 @@ test('advanced analyst theory counts valid completion once and stays separate fr
     complete(store, learner, 'theory/python-data-analyst-advanced', 'py-da-advanced-01-01')
     complete(store, learner, 'theory/python-data-analyst-advanced', 'py-da-advanced-01-01')
     complete(store, learner, 'theory/python-data-analyst-advanced', 'unknown')
-    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 0)
+    assert.equal(store.leaderboard(learner.user.id).currentUser.points, 20)
     assert.equal(store.leaderboard(learner.user.id).currentUser.completed, 2)
   } finally { store.close() }
 })

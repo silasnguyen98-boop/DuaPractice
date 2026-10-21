@@ -20,7 +20,7 @@ test('animals spend DUA, persist separately from flowers, preserve earned rankin
   assert.equal(state.coins,60);assert.equal(state.animals.chicken,2)
   assert.throws(()=>act(store,owner.id,{type:'buy-animal',animal:'cow'}),/Chưa đủ/)
   assert.throws(()=>act(store,owner.id,{type:'buy-animal',animal:'dragon'}),/không hợp lệ/)
-  assert.equal(store.leaderboard(owner.id).currentUser.points,150)
+  assert.equal(store.leaderboard(owner.id).currentUser.points,0)
   assert.equal(store.garden(owner.id).plots.length,3)
   assert.deepEqual(store.garden(other.id).animals,{})
   store.close();store=createStore(path)

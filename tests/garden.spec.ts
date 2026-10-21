@@ -319,3 +319,19 @@ test('a full herd remains in the same garden while browsing 64 flower plots',asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  }
 })
+
+test('the chibi garden fills the viewport width at desktop and phone sizes',async({page})=>{
+ await setup(page)
+ await page.goto('/garden')
+ for(const width of [1920,1440,768,390,360]){
+  await page.setViewportSize({width,height:1000})
+  for(const selector of ['.garden-chibi-world','.garden-field','.garden-yard']){
+   const box=await page.locator(selector).boundingBox()
+   expect(box!.x).toBeLessThanOrEqual(1)
+   expect(Math.abs(box!.width-width)).toBeLessThanOrEqual(2)
+  }
+  const beds=await page.locator('.garden-tile').evaluateAll(nodes=>nodes.map(node=>({left:node.getBoundingClientRect().left,right:node.getBoundingClientRect().right})))
+  for(const bed of beds){expect(bed.left).toBeGreaterThanOrEqual(0);expect(bed.right).toBeLessThanOrEqual(width)}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }
+})

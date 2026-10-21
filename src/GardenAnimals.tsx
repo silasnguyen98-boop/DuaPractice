@@ -38,7 +38,7 @@ export default function GardenAnimals({garden,yard,paused}:Props){
    lastSize=size;animations.forEach(animation=>animation.cancel());animations=[]
    layer.querySelectorAll<HTMLElement>('.garden-roamer').forEach((node,index)=>{
     const species=node.dataset.species??'chicken',lane=lanes[index%lanes.length]
-    const margin=compact?36:48,left=margin+(index%3)*5,right=bounds.width-margin-(index%4)*5
+    const edge=compact?36:48,margin=ground.closest('.garden-chibi-world')?Math.max(edge,bounds.width*(index%lanes.length===lanes.length-1?.22:.12)):edge,left=margin+(index%3)*5,right=bounds.width-margin-(index%4)*5
     const y=lane+(index%3-1)*3,duration=(speed[species]??30000)+(index%4)*2300
     const at=(x:number)=>`translate3d(${x}px,${y}px,0)`
     const motion=node.animate([{transform:at(left),offset:0},{transform:at(left),offset:.07},{transform:at((left+right)/2),offset:.29},{transform:at((left+right)/2),offset:.35},{transform:at(right),offset:.52},{transform:at(right),offset:.6},{transform:at(left),offset:1}],{duration,iterations:Infinity,easing:'linear'})

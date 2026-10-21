@@ -14,7 +14,7 @@ test('flowers grow offline by server time, care accelerates them and old plants 
   assert.equal(next.plots[0].growth,3);assert.equal(next.plots[0].readyAt,now+150000)
   assert.throws(()=>engine.action(id,{type:'harvest',plot:0,version:next.version},now+149000),/chưa nở/)
   next=engine.action(id,{type:'harvest',plot:0,version:next.version},now+150000)
-  assert.equal(next.coins,18);assert.equal(next.xp,15)
+  assert.equal(next.coins,18);assert.equal(next.xp,0)
   next.plots[1]={flower:'rose',growth:3}
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(next),id)
   next=engine.sync(id,now+200000)
@@ -54,7 +54,7 @@ test('daily missions reward only actual completions, weekly milestones reset and
   assert.equal(g.missions.find(m=>m.id.endsWith(':theory')).done,true)
   assert.equal(g.missions.filter(m=>m.done).length,3)
   assert.equal(g.seeds.rose,1);assert.equal(g.fertilizer,8)
-  assert.equal(g.xp,210);assert.equal(g.level,3)
+  assert.equal(g.xp,110);assert.equal(g.level,2)
   const repeat=engine.sync(id,now);assert.equal(repeat.seeds.rose,1)
   g=engine.sync(id,now+86400000)
   assert.equal(g.missions.filter(m=>m.period==='daily'&&m.done).length,0)
@@ -105,6 +105,7 @@ test('study API requires enrollment, rejects foreign origins and never accepts c
 test('streak milestones and level-up gifts persist once, with exclusive decoration unavailable in shop',()=>{
  const {store,id,engine}=setup()
  try{
+  for(let n=1;n<=5;n++)store.db.prepare('INSERT INTO learning_progress(user_id,course,lesson,completed,updated_at,completed_at) VALUES(?,?,?,?,?,?)').run(id,'practice/test',`solve-${n}`,1,now,now-7*86400000)
   for(let i=29;i>=0;i--)store.attendance(id,now-i*86400000)
   let g=engine.sync(id,now)
   assert.ok(g.decorations.includes('starlight'));assert.ok(g.decorations.includes('pot'))

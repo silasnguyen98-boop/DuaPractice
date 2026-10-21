@@ -1,3 +1,4 @@
+import {experienceRules} from './experience.mjs'
 import {createGarden} from './garden.mjs'
 import {proExpiry,proDurations} from './pro-membership.mjs'
 import {requiresProAccount} from './pro-only-courses.mjs'
@@ -604,11 +605,11 @@ export function createStore(path) {
         WHERE u.disabled=0 AND p.course=? AND p.lesson IN (SELECT value FROM json_each(?))
         GROUP BY u.id
       ), ranked AS (
-        SELECT *,completed*10 AS points,RANK() OVER (ORDER BY completed DESC) AS rank,
+        SELECT *,completed*${experienceRules.practice} AS points,RANK() OVER (ORDER BY completed DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY completed DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
       ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(course,JSON.stringify(lessons),currentUserId)
       const present = row => ({rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
-      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:10}
+      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:experienceRules.practice}
     },
     leaderboard(currentUserId, subject = 'all', period = 'all', now = Date.now()) {
       const { start, end } = rankingPeriod(period, now)
@@ -616,29 +617,24 @@ export function createStore(path) {
       const rows = db.prepare(`WITH eligible AS MATERIALIZED (
         SELECT p.* FROM learning_progress p
         WHERE p.course || ':' || p.lesson IN (SELECT value FROM json_each(?)) AND p.completed = 1 AND p.completed_at >= ? AND p.completed_at < ? AND (? = 'all' OR p.course = 'practice/' || ? OR (? = 'sql' AND p.course = 'practice/sql-advanced') OR (? = 'python' AND p.course IN ('practice/python-data-analyst', 'practice/python-thinking', 'practice/python-visualization')))
-      ), learning AS (
-        SELECT user_id,COUNT(*) AS completed,
-          SUM(CASE WHEN course IN ('practice/sql','practice/sql-advanced') THEN 1 ELSE 0 END) AS sqlCompleted,
-          SUM(CASE WHEN course IN ('practice/python','practice/python-data-analyst','practice/python-thinking','practice/python-visualization') THEN 1 ELSE 0 END) AS pythonCompleted
-        FROM eligible GROUP BY user_id
-      ), coins AS (
-        SELECT user_id,SUM(amount) AS points FROM garden_coin_events
-        WHERE amount>0 AND created_at>=? AND created_at<? GROUP BY user_id
       ), scores AS (
-        SELECT u.id,u.name,u.image,COALESCE(c.points,0) AS points,
-          COALESCE(l.completed,0) AS completed,COALESCE(l.sqlCompleted,0) AS sqlCompleted,COALESCE(l.pythonCompleted,0) AS pythonCompleted
-        FROM users u LEFT JOIN coins c ON c.user_id=u.id LEFT JOIN learning l ON l.user_id=u.id
-        WHERE (? NOT IN ('previous-week','previous-month') OR COALESCE(c.points,0)>0)
+        SELECT u.id,u.name,u.image,COUNT(p.lesson) AS completed,
+          COALESCE(SUM(CASE WHEN p.lesson IS NULL THEN 0 WHEN p.course LIKE 'practice/%' THEN ? ELSE ? END),0) AS points,
+          SUM(CASE WHEN p.course IN ('practice/sql','practice/sql-advanced') THEN 1 ELSE 0 END) AS sqlCompleted,
+          SUM(CASE WHEN p.course IN ('practice/python','practice/python-data-analyst','practice/python-thinking','practice/python-visualization') THEN 1 ELSE 0 END) AS pythonCompleted
+        FROM users u LEFT JOIN eligible p ON p.user_id=u.id GROUP BY u.id
+        HAVING (? NOT IN ('previous-week','previous-month') OR COUNT(p.lesson)>0)
+      ), levels AS (
+        SELECT *,1+CAST(points/? AS INTEGER) AS level FROM scores
       ), ranked AS (
-        SELECT *, RANK() OVER (ORDER BY points DESC) AS rank,
-          ROW_NUMBER() OVER (ORDER BY points DESC, name, id) AS position, COUNT(*) OVER () AS total
-        FROM scores
-      ) SELECT * FROM ranked WHERE position <= ? OR id = ? ORDER BY position`).all(JSON.stringify(rankingLessons), start, end, subject, subject, subject, subject, start, end, period, limit, currentUserId)
-      const present = row => ({ rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, completed: row.completed,
+        SELECT *,RANK() OVER (ORDER BY level DESC,points DESC) AS rank,
+          ROW_NUMBER() OVER (ORDER BY level DESC,points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM levels
+      ) SELECT * FROM ranked WHERE position<=? OR id=? ORDER BY position`).all(JSON.stringify(rankingLessons),start,end,subject,subject,subject,subject,experienceRules.practice,experienceRules.knowledge,period,experienceRules.perLevel,limit,currentUserId)
+      const present = row => ({ rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
         sqlCompleted: row.sqlCompleted, pythonCompleted: row.pythonCompleted, isCurrentUser: row.id === currentUserId })
       return { entries: rows.filter(row => row.position <= limit).map(present),
         currentUser: rows.find(row => row.id === currentUserId) ? present(rows.find(row => row.id === currentUserId)) : null,
-        total: rows[0]?.total ?? 0, subject, period, periodStart: start, periodEnd: end, metric: 'dua-earned', unit: 'DUA' }
+        total: rows[0]?.total ?? 0, subject, period, periodStart: start, periodEnd: end, metric:'level-xp',unit:'XP',experienceRules }
     },
     listUsers(search = '', page = 1) {
       this.expireProMemberships()

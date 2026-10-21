@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
+import {lessonXP} from './experience.mjs'
 import {applyGardenProgression,gardenLevel,dayAt} from './garden-progression.mjs'
 export const gardenCatalog=JSON.parse(readFileSync(new URL('../src/gardenCatalog.json',import.meta.url),'utf8'))
 export function createGarden(db,catalog) {
@@ -25,6 +26,7 @@ export function createGarden(db,catalog) {
    const beforeCoins=state.coins
    db.prepare('INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,0)').run(userId,'opening',beforeCoins)
    const result=operation(state)
+   state.xp=db.prepare('SELECT course,lesson FROM learning_progress WHERE user_id=? AND completed=1').all(userId).filter(p=>catalog[p.course]?.includes(p.lesson)).reduce((sum,p)=>sum+lessonXP(p.course),0)
    gardenLevel(state)
    for(let level=2;level<=state.level;level++){
     if(!db.prepare('INSERT OR IGNORE INTO garden_rewards(user_id,event,created_at) VALUES(?,?,?)').run(userId,`level:${level}`,now).changes)continue
@@ -91,7 +93,7 @@ export function createGarden(db,catalog) {
      const species=gardenCatalog.flowers.find(f=>f.id===plant.flower)
      if(body.type==='harvest'){
       if(plant.growth<species.growth)throw new Error('Hoa chưa nở để thu hoạch.')
-      state.coins+=species.coins;state.harvested++;state.xp=(state.xp??0)+15;state.plots[body.plot]=null
+      state.coins+=species.coins;state.harvested++;state.plots[body.plot]=null
      }else{
       if(plant.growth>=species.growth)throw new Error('Hoa đã nở. Bạn có thể thu hoạch!')
       const resource=body.type==='water'?'water':'fertilizer'

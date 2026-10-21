@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
-const entries = Array.from({ length: 12 }, (_, index) => ({ rank: index + 1, name: `Học viên ${index + 1}`, points: 120 - index * 10, completed: 12 - index, sqlCompleted: 12 - index, pythonCompleted: 0, isCurrentUser: false }))
-const current = { rank: 25, name: 'Bình', points: 10, completed: 1, sqlCompleted: 1, pythonCompleted: 0, isCurrentUser: true }
+const entries = Array.from({ length: 12 }, (_, index) => ({ level:1+Math.floor((120-index*10)/100), rank: index + 1, name: `Học viên ${index + 1}`, points: 120 - index * 10, completed: 12 - index, sqlCompleted: 12 - index, pythonCompleted: 0, isCurrentUser: false }))
+const current = { level:1, rank: 25, name: 'Bình', points: 10, completed: 1, sqlCompleted: 1, pythonCompleted: 0, isCurrentUser: true }
 async function auth(page: Page, signedIn = true) {
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: signedIn ? { id: 'viewer', name: 'Bình', email: 'binh@example.test', role: 'student' } : null } }))
   await page.route('**/api/learning/courses', r => r.fulfill({json:{courses:[]}}))
@@ -18,7 +18,7 @@ for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–
   await page.getByRole('link', { name: 'BXH', exact: true }).click()
   await expect(page).toHaveURL('/leaderboard')
   await expect(page.locator('.leaderboard-podium-card')).toHaveCount(3)
-  await expect(page.getByRole('columnheader',{name:'Điểm DUA',exact:true})).toHaveCount(2)
+  await expect(page.getByRole('columnheader',{name:'XP',exact:true})).toHaveCount(2)
   await expect(page.getByRole('region', { name: 'Top 3' })).toBeVisible()
   await expect(page.locator('.leaderboard-podium-section h2, .podium-rank')).toHaveCount(0)
   const first = await page.locator('.podium-1').boundingBox()
@@ -38,7 +38,7 @@ for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–
   await expect(mine).toContainText('10')
   await expect(page.getByRole('navigation', { name: 'Môn thực hành' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Quy tắc xếp hạng', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('Mua hạt giống, mở đất hoặc trang trí không trừ điểm xếp hạng')
+  await expect(page.getByRole('dialog')).toContainText('Level cao hơn đứng trước. Nếu cùng Level, người có XP cao hơn xếp trên.')
   await page.getByRole('button', { name: 'Đã hiểu' }).click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -66,7 +66,7 @@ test('top ten remains above personal position when only one learner has points',
   await page.route('**/api/learning/leaderboard?subject=all*', route => route.fulfill({ json: { entries: [entries[0]], currentUser: current, total: 1, pointsPerLesson: 10 } }))
   await page.goto('/leaderboard')
   await expect(page.locator('.leaderboard-podium-card')).toHaveCount(3)
-  await expect(page.getByRole('columnheader',{name:'Điểm DUA',exact:true})).toHaveCount(2)
+  await expect(page.getByRole('columnheader',{name:'XP',exact:true})).toHaveCount(2)
   await expect(page.locator('.leaderboard-top-ten tbody tr')).toHaveCount(7)
   await expect(page.locator('.leaderboard-vacant')).toHaveCount(9)
   await expect(page.locator('.leaderboard-position')).toContainText('Bình')
@@ -75,19 +75,19 @@ test('top ten remains above personal position when only one learner has points',
   expect(top!.y + top!.height).toBeLessThanOrEqual(mine!.y)
 })
 
-test('period filters refresh both top ten and personal DUA', async ({ page }) => {
-  await auth(page)
-  await page.route('**/api/learning/leaderboard?*', route => {
-    const period = new URL(route.request().url()).searchParams.get('period')!
-    const points = { all: 40, week: 10, month: 20, year: 30 }[period]!
-    return route.fulfill({ json: { entries: [{ ...current, rank: 1, points }], currentUser: { ...current, rank: 1, points }, total: 1, pointsPerLesson: 10 } })
-  })
-  await page.goto('/leaderboard')
-  for (const [label, score] of [['Tuần', 10], ['Tháng', 20], ['Năm', 30], ['Tổng', 40]] as const) {
-    await page.getByRole('button', { name: label, exact: true }).click()
-    await expect(page.locator('.leaderboard-position tbody td:last-child')).toHaveText(String(score))
-    await expect(page.locator('.podium-1 .podium-xp')).toContainText(String(score))
-  }
+test('the board presents Level first and XP within the same level',async({page})=>{
+ await auth(page)
+ const people=[{...current,name:'An',rank:1,level:2,points:190},{...current,name:'Bình',rank:2,level:2,points:110}]
+ await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries:people,currentUser:people[1],total:2}}))
+ await page.goto('/leaderboard')
+ await expect(page.locator('.podium-1')).toContainText('Level 2')
+ await expect(page.locator('.podium-1 .podium-xp')).toContainText('190')
+ await expect(page.locator('.podium-2 .podium-xp')).toContainText('110')
+ await expect(page.getByRole('columnheader',{name:'Level',exact:true})).toHaveCount(2)
+ await expect(page.locator('.leaderboard-position tbody td').nth(1)).toHaveText('2')
+ await expect(page.locator('.leaderboard-position tbody td').last()).toHaveText('110')
+ await expect(page.locator('.leaderboard-currencies')).toContainText('Tiền trong game')
+ await expect(page.locator('.leaderboard-periods')).toHaveCount(0)
 })
 
 test('top three use Google avatars and fall back when an image fails', async ({ page }) => {
@@ -103,7 +103,7 @@ test('top three use Google avatars and fall back when an image fails', async ({ 
 })
 
 
-test('DUA ranking refreshes after a garden change or returning to the page',async({page})=>{
+test('XP ranking refreshes after learning progress or returning to the page',async({page})=>{
  await auth(page)
  let points=18
  await page.route('**/api/learning/leaderboard?*',route=>route.fulfill({json:{entries:[{...current,rank:1,points}],currentUser:{...current,rank:1,points},total:1}}))
@@ -111,7 +111,7 @@ test('DUA ranking refreshes after a garden change or returning to the page',asyn
  const score=page.locator('.leaderboard-position tbody td:last-child')
  await expect(score).toHaveText('18')
  points=36
- await page.evaluate(()=>window.dispatchEvent(new CustomEvent('datalab-garden-changed')))
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('datalab-progress-saved')))
  await expect(score).toHaveText('36')
  points=54
  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))

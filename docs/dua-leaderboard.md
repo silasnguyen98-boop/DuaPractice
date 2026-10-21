@@ -1,12 +1,12 @@
-# DUA leaderboard
+# Level, XP and DUA
 
-The overall `/leaderboard` ranks by total earned DUA Coins, rather than lesson XP. Garden level XP and classroom practice leaderboards retain their own progress metrics.
+The overall `/leaderboard` now ranks learning progress by **Level descending, then total XP descending**. Equal Level/XP share a rank; name and ID stabilize display order. The viewer is returned even outside the top 100.
 
-- Harvest and study/mission coin rewards add ranking points.
-- Buying seeds, decorations or land spends wallet coins without reducing earned ranking points.
-- Calendar periods sum positive coin movements in `[start, end)` using Vietnam time. Previous week/month show ten scorers and the viewer's own position; ties share a rank.
-- The signed `garden_coin_events` ledger is written in the same transaction as the garden state, so rejected or repeated requests cannot add points.
-- Existing gardens receive one opening ledger entry, dated `0`, using their existing wallet balance. This preserves a baseline in the all-time board without inventing historical earning dates. Coins spent before this ledger existed cannot be recovered from the old state and are not estimated.
-- API points use `metric: "dua-earned"` and `unit: "DUA"`. Completion counts remain informational; subject filters apply to those counts, while DUA is account-wide.
+- Knowledge/certification lesson: 10 XP.
+- Practice exercise: 20 XP.
+- Each valid completed course/lesson pair counts once. Unknown or retired catalog IDs and incomplete lessons do not count; repeating a lesson does not add XP.
+- Level is `1 + floor(total XP / 100)`. Garden uses the same rules and learning history. The page shows the whole learning journey, without weekly Level resets.
+- DUA is game currency earned in Garden and spent on seeds, land, decorations and animals. Wallet balances and coin movement records are retained; DUA, harvests, attendance and purchases do not affect learning ranks or XP.
+- Existing valid completions are counted automatically. Historical garden XP that included game bonuses is recalculated from learning history; existing currency, items and already-issued gifts are not removed.
 
-Deploy the web and auth images together. The auth process creates the additive ledger table and idempotent opening entries on startup. Garden data remains in the existing auth volume.
+`src/experienceRules.json` is shared by the browser and backend. The auth Docker image must include it. API fields include `level`, `xp`, backward-compatible `points` (same XP), `metric: "level-xp"`, and `unit: "XP"`. Existing API period/subject filters still restrict eligible lesson history; the primary page requests the all-time board. Class practice boards use 20 XP per completed exercise.

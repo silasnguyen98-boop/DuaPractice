@@ -1,3 +1,4 @@
+import {lessonXP,levelFromXP} from './experience.mjs'
 const dayAt=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
 export {dayAt}
 export function weekAt(now){const day=dayAt(now),date=new Date(`${day}T00:00:00Z`);date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);return date.toISOString().slice(0,10)}
@@ -29,9 +30,7 @@ export function applyGardenProgression(db,userId,state,entries,now,reward,longes
  for(const mission of missions)if(mission.value>=mission.goal)reward(`mission:${mission.id}`,`${mission.name} · ${mission.prize}`,mission.apply)
  state.missions=missions.map(({apply:_apply,...mission})=>({...mission,value:Math.min(mission.value,mission.goal),done:mission.value>=mission.goal}))
  state.study={day:today,seconds,nextMinutes:[5,10,20,30,60].find(minutes=>seconds<minutes*60)??null}
- // XP recognizes old progress without issuing old learning rewards again.
- const days=db.prepare("SELECT COUNT(*) AS count FROM garden_rewards WHERE user_id=? AND event LIKE 'login:%'").get(userId).count
- const courses=db.prepare("SELECT COUNT(*) AS count FROM garden_rewards WHERE user_id=? AND event LIKE 'course:%'").get(userId).count
- state.xp=entries.length*10+entries.filter(p=>p.course.startsWith('practice/')).length*10+courses*50+state.harvested*15+days*5
+ // Experience comes only from valid completed lessons; game currency is separate.
+ state.xp=entries.reduce((sum,entry)=>sum+lessonXP(entry.course),0)
 }
-export function gardenLevel(state){state.level=1+Math.floor((state.xp??0)/100)}
+export function gardenLevel(state){state.level=levelFromXP(state.xp)}
