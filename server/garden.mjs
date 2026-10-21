@@ -15,12 +15,13 @@ export function createGarden(db,catalog) {
   CREATE INDEX IF NOT EXISTS garden_coin_events_time ON garden_coin_events(created_at,user_id);
   INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at)
    SELECT user_id,'opening',COALESCE(json_extract(state,'$.coins'),0),0 FROM gardens;`)
- function initial(){return {water:4,fertilizer:1,coins:0,seeds:{daisy:3,sunflower:0,rose:0,orchid:0},plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
+ function initial(){return {water:4,fertilizer:1,coins:0,animals:{},seeds:{daisy:3,sunflower:0,rose:0,orchid:0},plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
  function transact(userId,operation,now=Date.now()) {
   db.exec('BEGIN IMMEDIATE')
   try {
    const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
    const state=row?JSON.parse(row.state):initial()
+   state.animals??={}
    const beforeCoins=state.coins
    db.prepare('INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,0)').run(userId,'opening',beforeCoins)
    const result=operation(state)
@@ -103,10 +104,16 @@ export function createGarden(db,catalog) {
     if(state.coins<flower.price)throw new Error('Chưa đủ DUA Coins.')
     state.coins-=flower.price;state.seeds[flower.id]++
    }else if(body.type==='expand'){
-    if(state.plots.length>=12)throw new Error('Khu vườn đã có đủ 12 ô đất.')
+    if(state.plots.length>=gardenCatalog.settings.maxPlots)throw new Error(`Khu vườn đã có đủ ${gardenCatalog.settings.maxPlots} ô đất.`)
     const cost=30+(state.plots.length-3)*10
     if(state.coins<cost)throw new Error('Chưa đủ DUA Coins để mở đất.')
     state.coins-=cost;state.plots.push(null)
+   }else if(body.type==='buy-animal'){
+    const animal=gardenCatalog.animals.find(item=>item.id===body.animal)
+    if(!animal)throw new Error('Động vật không hợp lệ.')
+    if(Object.values(state.animals).reduce((sum,count)=>sum+count,0)>=gardenCatalog.settings.maxAnimals)throw new Error('Khu động vật đã đủ chỗ.')
+    if(state.coins<animal.price)throw new Error('Chưa đủ DUA Coins để đón bạn mới.')
+    state.coins-=animal.price;state.animals[animal.id]=(state.animals[animal.id]??0)+1
    }else if(body.type==='buy-decoration'){
     const decoration=gardenCatalog.decorations.find(d=>d.id===body.decoration)
     if(!decoration||decoration.rewardOnly||state.decorations.includes(decoration.id))throw new Error('Vật phẩm không hợp lệ hoặc đã sở hữu.')

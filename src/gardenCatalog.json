@@ -77,5 +77,32 @@
       "rewardOnly": true,
       "symbol": "⭐"
     }
+  ],
+  "settings": {
+    "maxPlots": 64,
+    "plotsPerArea": 8,
+    "maxAnimals": 16
+  },
+  "animals": [
+    {
+      "id": "chicken",
+      "name": "Gà mái",
+      "price": 45
+    },
+    {
+      "id": "rabbit",
+      "name": "Thỏ trắng",
+      "price": 60
+    },
+    {
+      "id": "duck",
+      "name": "Vịt con",
+      "price": 70
+    },
+    {
+      "id": "cow",
+      "name": "Bò sữa",
+      "price": 180
+    }
   ]
 }

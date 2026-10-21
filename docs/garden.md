@@ -7,7 +7,7 @@ Mở `/garden`, mục **Khu vườn của tôi** trong menu tài khoản hoặc 
 - Khởi đầu: 3 ô đất, 3 hạt cúc, 4 nước, 1 phân bón, 0 Coins.
 - Bấm **Gieo hạt** ở một ô đất trống để mở pop-up chọn giống. Mỗi giống hiện hình hoa, số hạt còn lại, thời gian nở và Coins thu hoạch; chọn giống để gieo ngay vào đúng ô. Giống hết hạt hoặc chưa mở khóa không thể chọn. Tưới tiêu tốn 1 nước, tăng 1 điểm lớn lên; bón tiêu tốn 1 phân, tăng 2 điểm. Cây không héo khi vắng mặt.
 - Hoa đủ điểm có thể thu hoạch một lần. Cúc: 4 điểm / 18 Coins; hướng dương: 5 / 28; hồng: 6 / 42; lan: 7 / 65.
-- Mua hạt và đồ trang trí bằng Coins. Vật phẩm hiện trực tiếp trong cảnh vườn: hàng rào phía sau, chậu bên trái, đèn bên phải và bướm bay giữa vườn. Cửa hàng có thẻ xem trước và trạng thái đã đặt; danh sách sở hữu thu gọn dưới ô đất. Mở thêm đất giá 30 Coins, tăng 10 cho mỗi ô tiếp theo, tối đa 12 ô.
+- Mua hạt, đồ trang trí và động vật bằng Coins. Trang trí nằm ở dải cảnh cuối khu trồng, danh sách sở hữu nằm trong Kho đồ. Mở thêm đất giá 30 Coins, tăng 10 cho mỗi ô tiếp theo, tối đa 64 ô.
 
 ## Phần thưởng
 
@@ -63,7 +63,7 @@ Mốc ngày: 5 phút → 2 nước; 10 → 5 Coins; 20 → 1 phân; 30 → 1 h�
 
 ## Hướng hình ảnh
 
-Giao diện dùng bãi cỏ làm sân chơi, luống đất nổi thay cho thẻ cây, tài nguyên dạng túi đồ và thanh XP gọn. Nút tưới/bón/thu hoạch có màu và độ nổi riêng. Cửa hàng đứng trước nhiệm vụ trong cột phụ; trang trí nằm trong cảnh vườn. Kiểu game nằm trong `src/GardenGame.css`; hỗ trợ điện thoại và tùy chọn giảm chuyển động.
+Tranh minh họa chỉ nằm ở đầu trang; khu thao tác dùng nền cỏ nhẹ, không có dock hay nút nổi che ô trồng. Hạt, mầm và hoa có chân nằm trong luống đất. Bấm ô trống mở chọn hạt; bấm cây mở cửa sổ tưới, bón và thu hoạch. Kiểu mới nằm trong `src/GardenClean.css`; hỗ trợ điện thoại, bàn phím, Escape và giảm chuyển động.
 
 ## Người giữ vườn
 
@@ -71,4 +71,17 @@ NPC đứng trong cảnh vườn. Bấm nhân vật để mở sổ tay có hai 
 
 ## Sân chơi tràn màn hình
 
-Trang Garden dùng toàn bộ chiều ngang trình duyệt, không có khung bo hoặc cột cửa hàng. HUD vật phẩm/XP gọn phía trên; cửa hàng và hướng dẫn mở bằng nút trong thanh công cụ. NPC vẫn ở trong cảnh. Khi hết hạt, pop-up chọn giống dẫn thẳng sang cửa hàng. Footer và menu chế độ học được ẩn riêng trên trang Garden để ưu tiên sân chơi; logo/tài khoản vẫn dùng để điều hướng. Trên điện thoại, ô đất xếp hai cột và cuộn dọc khi vườn lớn lên.
+Trang Garden có đầu trang tràn chiều ngang và sân thao tác có chiều rộng giới hạn để dễ đọc. Mỗi khu hiện tối đa 8 ô, 4 cột trên desktop và 2 cột trên điện thoại; vườn 64 ô có 8 khu. Số ô luôn là số toàn cục, gieo ở khu 8 vẫn gửi đúng chỉ số ô 57–64. Khu đang chọn được giữ khi chuyển qua tab động vật. Sau khi mua đất, giao diện chuyển tới khu có ô mới. Tài nguyên/XP nằm gọn phía trên; cửa hàng, kho đồ và hướng dẫn dùng cửa sổ; NPC và trang trí nằm sau các ô trồng. Không có dock cố định che thao tác.
+
+
+## Khu động vật
+
+Tab riêng hiển thị gà, thỏ, vịt và bò đã mua; cùng loài được nhóm theo số lượng để sân không quá tải. Cửa hàng có danh mục Động vật và lối vào trực tiếp từ sân. Giá: gà 45, thỏ 60, vịt 70, bò 180 DUA. Tối đa 16 con, độc lập với giới hạn 64 ô trồng. Động vật hiện là vật nuôi trang trí, không có cơ chế tự sinh DUA.
+
+`buy-animal` nhận `animal` và `version`; giá, số dư, loài hợp lệ và giới hạn chỗ đều được máy chủ kiểm tra. Sở hữu lưu trong `state.animals` theo số lượng từng loài; vườn cũ tự bổ sung `{}` khi đồng bộ. Giao dịch được lưu cùng trạng thái và sổ DUA; mua động vật không giảm điểm BXH tổng DUA đã kiếm được. Danh mục và giới hạn dùng chung trong `src/gardenCatalog.json`.
+
+Ảnh giao diện hiện tại dùng dữ liệu kiểm thử:
+
+- [Vườn trên desktop](screenshots/garden-clean-desktop.webp)
+- [Vườn trên điện thoại](screenshots/garden-clean-mobile.webp)
+- [Khu động vật](screenshots/garden-animals-desktop.webp)
