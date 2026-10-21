@@ -8,7 +8,7 @@ test('calendar periods use Vietnam time and Monday weeks across year boundaries'
   assert.deepEqual(rankingPeriod('month', now), { start: Date.parse('2026-01-01T00:00:00+07:00'), end: Date.parse('2026-02-01T00:00:00+07:00') })
   assert.deepEqual(rankingPeriod('year', now), { start: Date.parse('2026-01-01T00:00:00+07:00'), end: Date.parse('2027-01-01T00:00:00+07:00') })
 })
-test('period XP uses first completion, includes start and excludes end, and keeps zero-point users', () => {
+test('period DUA includes start and excludes end, while repeating lessons does not award coins', () => {
   const store = createStore(':memory:')
   try {
     const { user } = store.signIn({ sub: 'period', email: 'period@test.local', email_verified: true }, 60000)
@@ -17,7 +17,7 @@ test('period XP uses first completion, includes start and excludes end, and keep
     const ids = ['sql-basic-select-01', 'sql-basic-order-02', 'sql-basic-aggregate-02', 'sql-basic-group-having-04', 'sql-basic-join-01']
     for (let i = 0; i < ids.length; i++) {
       store.saveProgress(user.id, { course: 'practice/sql', lesson: ids[i], completed: true })
-      store.db.prepare('UPDATE learning_progress SET completed_at = ? WHERE user_id = ? AND lesson = ?').run(Date.parse(dates[i]), user.id, ids[i])
+      store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(user.id,ids[i],10,Date.parse(dates[i]))
     }
     assert.equal(store.leaderboard(user.id, 'all', 'week', now).currentUser.points, 10)
     assert.equal(store.leaderboard(user.id, 'all', 'month', now).currentUser.points, 30)
@@ -39,7 +39,7 @@ test('weekly rollover keeps the final Sunday millisecond and previous week cross
  })
 })
 
-test('previous week returns ten scorers, excludes zero XP and retains own rank outside top ten',()=>{
+test('previous week returns ten scorers, excludes zero DUA and retains own rank outside top ten',()=>{
  const store=createStore(':memory:')
  try {
   const now=Date.parse('2026-10-19T00:00:00+07:00')
@@ -47,7 +47,7 @@ test('previous week returns ten scorers, excludes zero XP and retains own rank o
   const lesson='sql-basic-select-01'
   for (const user of users.slice(0,11)) {
    store.saveProgress(user.id,{course:'practice/sql',lesson,completed:true})
-   store.db.prepare('UPDATE learning_progress SET completed_at=? WHERE user_id=?').run(now-1,user.id)
+   store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(user.id,'earned',10,now-1)
   }
   const board=store.leaderboard(users[10].id,'all','previous-week',now)
   assert.equal(board.entries.length,10)
@@ -72,7 +72,7 @@ test('monthly rollover includes last millisecond and previous month handles leap
   const {user}=store.signIn({sub:'month',email:'month@test.local',email_verified:true},60000)
   const now=Date.parse('2026-11-01T00:00:00+07:00')
   store.saveProgress(user.id,{course:'practice/sql',lesson:'sql-basic-select-01',completed:true})
-  store.db.prepare('UPDATE learning_progress SET completed_at=? WHERE user_id=?').run(now-1,user.id)
+  store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(user.id,'earned',10,now-1)
   assert.equal(store.leaderboard(user.id,'all','previous-month',now).currentUser.points,10)
   assert.equal(store.leaderboard(user.id,'all','month',now).currentUser.points,0)
  }finally {store.close()}

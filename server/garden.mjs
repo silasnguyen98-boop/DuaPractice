@@ -7,12 +7,22 @@ export function createGarden(db,catalog) {
  CREATE TABLE IF NOT EXISTS garden_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,event TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,event));
  CREATE TABLE IF NOT EXISTS garden_study_days(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,day TEXT NOT NULL,seconds REAL NOT NULL DEFAULT 0,PRIMARY KEY(user_id,day));
  CREATE TABLE IF NOT EXISTS garden_study_presence(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,session TEXT NOT NULL,course TEXT NOT NULL,last_at INTEGER NOT NULL,active INTEGER NOT NULL);`)
+ // Signed coin movements preserve earnings independently of later purchases.
+ db.exec(`CREATE TABLE IF NOT EXISTS garden_coin_events(
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  event TEXT NOT NULL,amount INTEGER NOT NULL,created_at INTEGER NOT NULL,
+  PRIMARY KEY(user_id,event));
+  CREATE INDEX IF NOT EXISTS garden_coin_events_time ON garden_coin_events(created_at,user_id);
+  INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at)
+   SELECT user_id,'opening',COALESCE(json_extract(state,'$.coins'),0),0 FROM gardens;`)
  function initial(){return {water:4,fertilizer:1,coins:0,seeds:{daisy:3,sunflower:0,rose:0,orchid:0},plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
  function transact(userId,operation,now=Date.now()) {
   db.exec('BEGIN IMMEDIATE')
   try {
    const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
    const state=row?JSON.parse(row.state):initial()
+   const beforeCoins=state.coins
+   db.prepare('INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,0)').run(userId,'opening',beforeCoins)
    const result=operation(state)
    gardenLevel(state)
    for(let level=2;level<=state.level;level++){
@@ -20,6 +30,8 @@ export function createGarden(db,catalog) {
     state.water+=2;state.seeds.sunflower++
     state.history.unshift({event:`level:${level}`,label:`Lên cấp ${level} · +2 nước, +1 hạt hướng dương`,at:now});state.history=state.history.slice(0,20)
    }
+   const coinChange=state.coins-beforeCoins
+   if(coinChange)db.prepare('INSERT INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,?)').run(userId,randomUUID(),coinChange,now)
    const changed=!row || JSON.stringify(state)!==row.state
    if(changed)state.version++
    if(changed)db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))

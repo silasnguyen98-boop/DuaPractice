@@ -3,6 +3,11 @@ const entries = Array.from({ length: 12 }, (_, index) => ({ rank: index + 1, nam
 const current = { rank: 25, name: 'Bình', points: 10, completed: 1, sqlCompleted: 1, pythonCompleted: 0, isCurrentUser: true }
 async function auth(page: Page, signedIn = true) {
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: signedIn ? { id: 'viewer', name: 'Bình', email: 'binh@example.test', role: 'student' } : null } }))
+  await page.route('**/api/learning/courses', r => r.fulfill({json:{courses:[]}}))
+  await page.route('**/api/learning/enrollments', r => r.fulfill({json:{enrollments:[]}}))
+  await page.route('**/api/learning/badges', r => r.fulfill({json:{badges:[]}}))
+  await page.route('**/api/notifications**', r => r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+  await page.route('**/api/learning/garden', r => r.fulfill({json:{garden:{coins:0,version:0}}}))
   await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
 }
 for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–10 and personal rank at ${width}px`, async ({ page }) => {
@@ -13,6 +18,7 @@ for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–
   await page.getByRole('link', { name: 'BXH', exact: true }).click()
   await expect(page).toHaveURL('/leaderboard')
   await expect(page.locator('.leaderboard-podium-card')).toHaveCount(3)
+  await expect(page.getByRole('columnheader',{name:'Điểm DUA',exact:true})).toHaveCount(2)
   await expect(page.getByRole('region', { name: 'Top 3' })).toBeVisible()
   await expect(page.locator('.leaderboard-podium-section h2, .podium-rank')).toHaveCount(0)
   const first = await page.locator('.podium-1').boundingBox()
@@ -32,7 +38,7 @@ for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–
   await expect(mine).toContainText('10')
   await expect(page.getByRole('navigation', { name: 'Môn thực hành' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Quy tắc xếp hạng', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('Mỗi bài hoàn thành được 10 XP')
+  await expect(page.getByRole('dialog')).toContainText('Mua hạt giống, mở đất hoặc trang trí không trừ điểm xếp hạng')
   await page.getByRole('button', { name: 'Đã hiểu' }).click()
   await expect(page.getByRole('dialog')).not.toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -60,6 +66,7 @@ test('top ten remains above personal position when only one learner has points',
   await page.route('**/api/learning/leaderboard?subject=all*', route => route.fulfill({ json: { entries: [entries[0]], currentUser: current, total: 1, pointsPerLesson: 10 } }))
   await page.goto('/leaderboard')
   await expect(page.locator('.leaderboard-podium-card')).toHaveCount(3)
+  await expect(page.getByRole('columnheader',{name:'Điểm DUA',exact:true})).toHaveCount(2)
   await expect(page.locator('.leaderboard-top-ten tbody tr')).toHaveCount(7)
   await expect(page.locator('.leaderboard-vacant')).toHaveCount(9)
   await expect(page.locator('.leaderboard-position')).toContainText('Bình')
@@ -68,7 +75,7 @@ test('top ten remains above personal position when only one learner has points',
   expect(top!.y + top!.height).toBeLessThanOrEqual(mine!.y)
 })
 
-test('period filters refresh both top ten and personal XP', async ({ page }) => {
+test('period filters refresh both top ten and personal DUA', async ({ page }) => {
   await auth(page)
   await page.route('**/api/learning/leaderboard?*', route => {
     const period = new URL(route.request().url()).searchParams.get('period')!
@@ -93,4 +100,20 @@ test('top three use Google avatars and fall back when an image fails', async ({ 
   await expect(page.locator('.podium-1 .podium-avatar img')).toHaveAttribute('src', people[0].image!)
   await expect(page.locator('.podium-2 .podium-avatar')).toHaveText('H')
   await expect(page.locator('.podium-3 .podium-avatar')).toHaveText('H')
+})
+
+
+test('DUA ranking refreshes after a garden change or returning to the page',async({page})=>{
+ await auth(page)
+ let points=18
+ await page.route('**/api/learning/leaderboard?*',route=>route.fulfill({json:{entries:[{...current,rank:1,points}],currentUser:{...current,rank:1,points},total:1}}))
+ await page.goto('/leaderboard')
+ const score=page.locator('.leaderboard-position tbody td:last-child')
+ await expect(score).toHaveText('18')
+ points=36
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('datalab-garden-changed')))
+ await expect(score).toHaveText('36')
+ points=54
+ await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+ await expect(score).toHaveText('54')
 })
