@@ -111,7 +111,7 @@ export function createGarden(db,catalog) {
    }else if(body.type==='buy-animal'){
     const animal=gardenCatalog.animals.find(item=>item.id===body.animal)
     if(!animal)throw new Error('Động vật không hợp lệ.')
-    if(Object.values(state.animals).reduce((sum,count)=>sum+count,0)>=gardenCatalog.settings.maxAnimals)throw new Error('Khu động vật đã đủ chỗ.')
+    if(Object.values(state.animals).reduce((sum,count)=>sum+count,0)>=gardenCatalog.settings.maxAnimals)throw new Error(`Khu vườn đã có đủ ${gardenCatalog.settings.maxAnimals} động vật.`)
     if(state.coins<animal.price)throw new Error('Chưa đủ DUA Coins để đón bạn mới.')
     state.coins-=animal.price;state.animals[animal.id]=(state.animals[animal.id]??0)+1
    }else if(body.type==='buy-decoration'){

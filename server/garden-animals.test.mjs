@@ -40,7 +40,7 @@ test('64 plots and 16 animal places have independent server-enforced limits',()=
   for(let i=0;i<16;i++)act(store,owner.id,{type:'buy-animal',animal:'chicken'})
   assert.equal(store.garden(owner.id).animals.chicken,16)
   const after=store.garden(owner.id).coins
-  assert.throws(()=>act(store,owner.id,{type:'buy-animal',animal:'rabbit'}),/đủ chỗ/)
+  assert.throws(()=>act(store,owner.id,{type:'buy-animal',animal:'rabbit'}),/đủ 16 động vật/)
   assert.equal(store.garden(owner.id).coins,after)
   assert.equal(store.garden(owner.id).plots.length,64)
  }finally{store.close()}

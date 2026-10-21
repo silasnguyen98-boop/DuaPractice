@@ -71,17 +71,19 @@ NPC đứng trong cảnh vườn. Bấm nhân vật để mở sổ tay có hai 
 
 ## Sân chơi tràn màn hình
 
-Trang Garden có đầu trang tràn chiều ngang và sân thao tác có chiều rộng giới hạn để dễ đọc. Mỗi khu hiện tối đa 8 ô, 4 cột trên desktop và 2 cột trên điện thoại; vườn 64 ô có 8 khu. Số ô luôn là số toàn cục, gieo ở khu 8 vẫn gửi đúng chỉ số ô 57–64. Khu đang chọn được giữ khi chuyển qua tab động vật. Sau khi mua đất, giao diện chuyển tới khu có ô mới. Tài nguyên/XP nằm gọn phía trên; cửa hàng, kho đồ và hướng dẫn dùng cửa sổ; NPC và trang trí nằm sau các ô trồng. Không có dock cố định che thao tác.
+Trang Garden có đầu trang tràn chiều ngang và sân thao tác có chiều rộng giới hạn để dễ đọc. Mỗi khu hiện tối đa 8 ô, 4 cột trên desktop và 2 cột trên điện thoại; vườn 64 ô có 8 khu. Số ô luôn là số toàn cục, gieo ở khu 8 vẫn gửi đúng chỉ số ô 57–64. Chọn khu đất chỉ đổi nhóm luống đang xem; cùng đàn động vật vẫn đi dạo trong vườn. Sau khi mua đất, giao diện chuyển tới khu có ô mới. Tài nguyên/XP nằm gọn phía trên; cửa hàng, kho đồ và hướng dẫn dùng cửa sổ; NPC, trang trí và đàn vật nuôi cùng nằm trên một sân cỏ liên tục với luống hoa. Không có dock cố định che thao tác.
 
 
-## Khu động vật
+## Động vật đi lại trong vườn
 
-Tab riêng hiển thị gà, thỏ, vịt và bò đã mua; cùng loài được nhóm theo số lượng để sân không quá tải. Cửa hàng có danh mục Động vật và lối vào trực tiếp từ sân. Giá: gà 45, thỏ 60, vịt 70, bò 180 DUA. Tối đa 16 con, độc lập với giới hạn 64 ô trồng. Động vật hiện là vật nuôi trang trí, không có cơ chế tự sinh DUA.
+Không có tab hoặc sân động vật riêng. Mỗi con gà, thỏ, vịt và bò đã mua hiện riêng trong cùng khu vườn với hoa, ô đất, NPC và trang trí. Chúng đi dọc lối cỏ phía trên, giữa và dưới các luống; đường đi tính theo bố cục thực tế, giữ hình con vật trong sân và không đè lên nút trồng cây. Cửa hàng có danh mục Động vật và nút mua ngay trên thanh công cụ khu vườn. Giá: gà 45, thỏ 60, vịt 70, bò 180 DUA. Tối đa 16 con, cùng sân với tối đa 64 ô trồng. Động vật hiện là vật nuôi trang trí, không có cơ chế tự sinh DUA.
 
 `buy-animal` nhận `animal` và `version`; giá, số dư, loài hợp lệ và giới hạn chỗ đều được máy chủ kiểm tra. Sở hữu lưu trong `state.animals` theo số lượng từng loài; vườn cũ tự bổ sung `{}` khi đồng bộ. Giao dịch được lưu cùng trạng thái và sổ DUA; mua động vật không giảm điểm BXH tổng DUA đã kiếm được. Danh mục và giới hạn dùng chung trong `src/gardenCatalog.json`.
 
 Ảnh giao diện hiện tại dùng dữ liệu kiểm thử:
 
-- [Vườn trên desktop](screenshots/garden-clean-desktop.webp)
-- [Vườn trên điện thoại](screenshots/garden-clean-mobile.webp)
-- [Khu động vật](screenshots/garden-animals-desktop.webp)
+- [Vườn chung trên desktop](screenshots/garden-shared-desktop.webp)
+- [Vườn chung trên điện thoại](screenshots/garden-shared-mobile.webp)
+
+
+Chuyển động dùng Web Animations API trên `transform`, mỗi con có nhịp và hướng đi riêng. Tính lại đường khi sân đổi kích thước; giữ chuyển động qua các lần đồng bộ tài nguyên. Nút tạm dừng giữ nguyên vị trí. Tự dừng khi ẩn trang, sân ngoài màn hình hoặc bật giảm chuyển động; hủy animation và observer khi rời Garden. Lớp động vật không nhận pointer event nên không cản gieo hạt/chăm cây. Vị trí đi dạo là hiệu ứng giao diện; sở hữu và chi phí vẫn lưu ở máy chủ.

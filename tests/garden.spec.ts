@@ -142,35 +142,32 @@ test('64 plots stay paginated and seed roots lie inside their soil on desktop an
    expect(rootY).toBeLessThan(soil!.y+soil!.height)
   }
  }
- await page.getByRole('button',{name:/^Khu động vật/}).click()
- await page.getByRole('button',{name:'Vườn hoa',exact:true}).click()
  await expect(page.getByRole('combobox',{name:'Chọn khu đất'})).toHaveValue('7')
  await page.getByRole('button',{name:'Khu đất trước',exact:true}).click()
  await expect(page.locator('.garden-area-bar')).toContainText('Ô 49–56 / 64')
  await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('animals are purchased with real coins and stay in their own area after reload',async({page})=>{
+test('purchased animals live alongside flowers in one garden after reload',async({page})=>{
  const controls=await setup(page),state=initial();state.coins=200;controls.setState(state)
  await page.setViewportSize({width:390,height:844})
  await page.goto('/garden')
- await page.getByRole('button',{name:/^Khu động vật/}).click()
- await expect(page.getByRole('region',{name:'Khu trồng hoa'})).toHaveCount(0)
- await expect(page.getByRole('region',{name:'Khu động vật'})).toContainText('Sân đang chờ bạn mới')
+ await expect(page.getByRole('region',{name:'Khu vườn chung'})).toBeVisible()
+ await expect(page.locator('.garden-tile')).toHaveCount(3)
+ await expect(page.locator('.garden-roamer')).toHaveCount(0)
  await page.getByRole('button',{name:'Mua động vật',exact:true}).click()
  await expect(page.getByRole('button',{name:'Động vật',exact:true})).toHaveAttribute('aria-pressed','true')
  await page.getByRole('button',{name:'Mua Gà mái',exact:true}).click()
  await page.getByRole('button',{name:'Mua Gà mái',exact:true}).click()
  await expect(page.locator('.garden-shop-balance')).toContainText('110')
  await page.getByRole('button',{name:'Đóng Tiệm hạt & đồ xinh'}).click()
- await expect(page.locator('.garden-animal-paddock')).toContainText('2 bạn trong sân')
- await expect(page.getByRole('region',{name:'Khu động vật'})).toContainText('2/16 chỗ')
+ await expect(page.locator('.garden-roamer')).toHaveCount(2)
+ await expect(page.locator('.garden-tile')).toHaveCount(3)
+ await expect(page.getByRole('region',{name:'Khu vườn chung'})).toContainText('2/16 bạn trong vườn')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:'/tmp/garden-clean-animals-mobile.png',fullPage:true})
  await page.reload()
- await page.getByRole('button',{name:/^Khu động vật/}).click()
- await expect(page.locator('.garden-animal-paddock')).toContainText('2 bạn trong sân')
- await page.getByRole('button',{name:'Vườn hoa',exact:true}).click()
+ await expect(page.locator('.garden-roamer')).toHaveCount(2)
  await expect(page.locator('.garden-tile')).toHaveCount(3)
  await page.getByRole('button',{name:'Mở kho đồ'}).click()
  await expect(page.getByRole('dialog',{name:'Kho đồ của bạn'})).toContainText('Gà mái ×2')
@@ -217,9 +214,7 @@ test('the simplified field preserves decorations, help and inventory without flo
  }
  await page.setViewportSize({width:1440,height:1000})
  await page.screenshot({path:'/tmp/garden-clean-desktop.png',fullPage:true})
- await page.getByRole('button',{name:/^Khu động vật/}).click()
- await page.screenshot({path:'/tmp/garden-clean-animals-desktop.png',fullPage:true})
- await page.getByRole('button',{name:'Vườn hoa',exact:true}).click()
+ await expect(page.locator('.garden-yard .garden-roamer')).toHaveCount(5)
  await page.setViewportSize({width:390,height:844})
  await page.screenshot({path:'/tmp/garden-clean-mobile.png',fullPage:true})
  await page.getByRole('button',{name:'Mở hướng dẫn chơi'}).click()
@@ -241,4 +236,86 @@ test('care panels show offline growth, block exhausted resources and update as a
  const next={...state,version:2,plots:[{flower:'daisy',growth:4},null,null]};controls.setState(next)
  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
  await expect(page.getByRole('button',{name:'Thu hoạch +18 DUA',exact:true})).toBeVisible()
+})
+
+test('each owned animal walks through garden paths and can be paused without blocking planting',async({page})=>{
+ const controls=await setup(page),state=initial()
+ state.animals={chicken:2,rabbit:1,duck:1,cow:1};state.plots=Array.from({length:8},()=>null);controls.setState(state)
+ await page.goto('/garden')
+ await expect(page.locator('.garden-zone-tabs')).toHaveCount(0)
+ await expect(page.locator('.garden-yard .garden-roamer')).toHaveCount(5)
+ await expect(page.locator('.garden-roamer[data-species=chicken]')).toHaveCount(2)
+ const animal=page.locator('.garden-roamer').first()
+ await page.locator('.garden-yard').scrollIntoViewIfNeeded()
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('running')
+ const before=await animal.evaluate(node=>getComputedStyle(node).transform)
+ await expect.poll(()=>animal.evaluate(node=>getComputedStyle(node).transform)).not.toBe(before)
+ await page.getByRole('button',{name:'Tạm dừng động vật',exact:true}).click()
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('paused')
+ const stopped=await animal.evaluate(node=>getComputedStyle(node).transform)
+ await page.waitForTimeout(150)
+ expect(await animal.evaluate(node=>getComputedStyle(node).transform)).toBe(stopped)
+ // Every lane keeps the visible animal outside the plant buttons at every point.
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:1000})
+  await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('paused')
+  for(const phase of [.02,.25,.5,.75,.97]){
+   await page.locator('.garden-roaming-animals').evaluate((layer,time)=>{
+    for(const node of layer.querySelectorAll('.garden-roamer')){
+     const animation=node.getAnimations()[0]
+     if(animation)animation.currentTime=Number(animation.effect?.getTiming().duration)*time
+    }
+   },phase)
+   const positions=await page.locator('.garden-yard').evaluate(yard=>{
+    const bounds=yard.getBoundingClientRect(),beds=Array.from(yard.querySelectorAll('.garden-tile')).map(tile=>tile.getBoundingClientRect())
+    return Array.from(yard.querySelectorAll('.garden-roamer-facing')).map(animal=>{
+     const box=animal.getBoundingClientRect()
+     return {inside:box.left>=bounds.left&&box.right<=bounds.right&&box.top>=bounds.top&&box.bottom<=bounds.bottom,overlaps:beds.some(bed=>box.left<bed.right&&box.right>bed.left&&box.top<bed.bottom&&box.bottom>bed.top)}
+    })
+   })
+   for(const position of positions){expect(position.inside).toBe(true);expect(position.overlaps).toBe(false)}
+  }
+ }
+ await page.getByRole('button',{name:'Gieo hạt ở ô đất 1',exact:true}).click()
+ await expect(page.getByRole('dialog')).toContainText('Chọn hạt cho ô đất 1')
+ await page.keyboard.press('Escape')
+ await page.getByRole('button',{name:'Cho động vật đi lại',exact:true}).click()
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('running')
+ await page.getByRole('combobox',{name:'Chọn khu đất'}).focus()
+})
+
+test('animal motion respects reduced motion and stays stable across garden refreshes',async({page})=>{
+ const controls=await setup(page),state=initial();state.animals={duck:1,cow:1};controls.setState(state)
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/garden')
+ const animal=page.locator('.garden-roamer').first()
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('paused')
+ const before=await animal.evaluate(node=>getComputedStyle(node).transform)
+ controls.setState({...state,version:2,coins:45})
+ await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+ await expect(page.locator('.garden-balance-strip .coins strong')).toHaveText('45')
+ expect(await animal.evaluate(node=>getComputedStyle(node).transform)).toBe(before)
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('running')
+ await page.setViewportSize({width:390,height:300})
+ await page.evaluate(()=>window.scrollTo(0,0))
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('paused')
+ await page.locator('.garden-yard').scrollIntoViewIfNeeded()
+ await expect.poll(()=>animal.evaluate(node=>node.getAnimations()[0]?.playState)).toBe('running')
+})
+
+test('a full herd remains in the same garden while browsing 64 flower plots',async({page})=>{
+ const controls=await setup(page),state=initial()
+ state.animals={chicken:4,rabbit:4,duck:4,cow:4};state.plots=Array.from({length:64},()=>null);controls.setState(state)
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/garden')
+ await expect(page.locator('.garden-yard .garden-roamer[data-ready=true]')).toHaveCount(16)
+ await page.getByRole('combobox',{name:'Chọn khu đất'}).selectOption('7')
+ await expect(page.locator('.garden-yard .garden-roamer')).toHaveCount(16)
+ await expect(page.getByRole('button',{name:'Gieo hạt ở ô đất 64',exact:true})).toBeVisible()
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:1000})
+  await expect.poll(()=>page.locator('.garden-roamer').first().evaluate(node=>node.getAnimations()[0]?.playState)).toBe('paused')
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }
 })
