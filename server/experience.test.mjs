@@ -31,3 +31,22 @@ test('XP from knowledge and practice is shared by leaderboard and garden; curren
   assert.equal(board.metric,'level-xp')
  }finally{store.close()}
 })
+
+test('progressive XP thresholds agree with SQLite ranking and reset only the level progress',async()=>{
+ const {xpForLevel,levelProgress}=await import('../src/experienceCurve.mjs')
+ const store=createStore(':memory:')
+ try{
+  for(let level=1;level<=100;level++){
+   const start=xpForLevel(level),required=100+(level-1)*50
+   assert.equal(xpForLevel(level+1)-start,required)
+   for(const [xp,expected] of [[start,level],[start+required-1,level],[start+required,level+1]]){
+    assert.equal(levelFromXP(xp),expected)
+    assert.equal(store.db.prepare('SELECT learning_level(?) AS level').get(xp).level,expected)
+   }
+   assert.deepEqual(levelProgress(start),{level,current:0,required,remaining:required})
+  }
+  assert.deepEqual([1,2,3,4,5,6].map(xpForLevel),[0,100,250,450,700,1000])
+  assert.deepEqual(levelProgress(135),{level:2,current:35,required:150,remaining:115})
+  assert.equal(levelFromXP(-10),1)
+ }finally{store.close()}
+})

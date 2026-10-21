@@ -43,7 +43,7 @@ Catalog hoa và giá: `src/gardenCatalog.json`. Logic: `server/garden.mjs`. Khô
 
 Hoa tự lớn theo giờ máy chủ: cúc 5 phút, hướng dương 10 phút, hồng 20 phút, lan 45 phút. Nước và phân tăng thêm tiến độ để thu hoạch sớm. Hoa cũ được giữ nguyên tiến độ, thời gian tự lớn bắt đầu từ lần đồng bộ đầu tiên sau nâng cấp. Không có cơ chế héo hoặc mất cây. `plantedAt`, `care`, `readyAt` lưu trên máy chủ; đồng hồ trình duyệt chỉ dùng hiển thị thời gian còn lại. Trang vườn tải lại trạng thái mỗi 15 giây khi đang hiển thị.
 
-XP: mỗi bài kiến thức hoàn thành 10; mỗi bài thực hành hoàn thành 20; không cộng XP từ thu hoạch, lớp học, điểm danh hoặc chi tiêu. 100 XP tăng một Level. Tiến độ học hợp lệ đã lưu được tính lại theo cùng quy tắc dùng cho BXH. Mỗi Level từ 2 vẫn tặng 2 nước và 1 hạt hướng dương, có ledger chống nhận trùng.
+XP: mỗi bài kiến thức hoàn thành 10; mỗi bài thực hành hoàn thành 20; không cộng XP từ thu hoạch, lớp học, điểm danh hoặc chi tiêu. Lên Level 2 cần 100 XP, sau đó cần 150, 200, 250… XP cho từng cấp tiếp theo. Tiến độ học hợp lệ đã lưu được tính lại theo cùng quy tắc dùng cho BXH. Mỗi Level từ 2 vẫn tặng 2 nước và 1 hạt hướng dương, có ledger chống nhận trùng.
 
 Mốc streak bổ sung: 3 ngày tặng 2 nước; 14 ngày tặng 2 hạt hồng; 30 ngày tặng đèn sao bền bỉ, không bán trong cửa hàng. Mốc 7 ngày giữ chậu gốm đang có.
 
@@ -93,4 +93,4 @@ Chuyển động dùng Web Animations API trên `transform`, mỗi con có nhị
 
 Toàn bộ sân vườn tràn chiều ngang trình duyệt. Cây, động vật và nền dùng bộ hình chibi đồng nhất; các luống có kích thước vừa phải và phần cỏ bao quanh cho động vật đi lại. Xem [tài nguyên hình và prompt](garden-chibi-assets.md).
 
-XP chỉ đến từ bài đã hoàn thành hợp lệ: kiến thức +10, thực hành +20, mỗi bài một lần trong mỗi khóa. Mỗi 100 XP tăng 1 Level, bắt đầu Level 1. Garden hiển thị cùng XP và Level với BXH học tập. Thu hoạch, điểm danh, mua đồ và hoàn thành lớp không cộng thêm XP ngoài XP từng bài. DUA và các phần thưởng nước/hạt vẫn được xử lý riêng. XP cũ có phần thưởng chơi game được tính lại từ lịch sử học đã lưu; vật phẩm, DUA và quà đã nhận được giữ nguyên. Quy tắc dùng chung tại `src/experienceRules.json`.
+XP chỉ đến từ bài đã hoàn thành hợp lệ: kiến thức +10, thực hành +20, mỗi bài một lần trong mỗi khóa. Bắt đầu Level 1; XP cần cho từng lần lên cấp là 100, 150, 200, 250… (tăng 50 mỗi cấp). Ngưỡng XP tổng tương ứng: Level 2 = 100, Level 3 = 250, Level 4 = 450, Level 5 = 700. Garden hiển thị cùng XP và Level với BXH học tập. Thu hoạch, điểm danh, mua đồ và hoàn thành lớp không cộng thêm XP ngoài XP từng bài. DUA và các phần thưởng nước/hạt vẫn được xử lý riêng. XP cũ có phần thưởng chơi game được tính lại từ lịch sử học đã lưu; vật phẩm, DUA và quà đã nhận được giữ nguyên. Quy tắc dùng chung tại `src/experienceRules.json`.

@@ -16,7 +16,7 @@ import './GardenGame.css'
 import './GardenFullscreen.css'
 import './GardenClean.css'
 import './GardenChibi.css'
-import experience from './experienceRules.json'
+import {levelProgress} from './experienceCurve.mjs'
 export default function GardenPage({route}:{route:ReturnType<typeof useLearningRoute>}){
  const {user,loading,requestLogin}=useAuth()
  return <div className="app-shell general-shell garden-shell"><AppNavigation section="garden" trail="Khu vườn của tôi" language={route.language} onLanguage={route.setLanguage} onSection={route.setSection}/>{loading?<main className="garden-main"><p role="status">Đang mở khu vườn…</p></main>:user?<GardenSession key={user.id} name={user.name}/>:<main className="garden-main garden-guest"><Sprout size={52}/><h1>Một khu vườn của riêng bạn</h1><p>Học thêm một chút, vườn thêm một bông hoa.</p><button onClick={()=>requestLogin()}>Đăng nhập để bắt đầu</button></main>}</div>
@@ -50,12 +50,13 @@ function GardenSession({name}:{name:string}){
   }catch(failure){await load();if(alive.current)setError(failure instanceof Error?failure.message:'Kết nối gián đoạn. Tải lại vườn trước khi thử tiếp.');return false}
   finally{inFlight.current=false;if(alive.current)setBusy(false)}
  }
+ const progress=levelProgress(garden?.xp)
  return <main className="garden-main garden-clean-world garden-chibi-world"><header className="garden-v2-heading"><div><span>DUA GARDEN</span><h1>Khu vườn của {name}</h1><p>Học một chút, chăm một mầm xanh.</p></div><div className="garden-v2-tools"><button onClick={()=>setInventoryOpen(true)} aria-label="Mở kho đồ"><Backpack size={18}/><span>Kho đồ</span></button><button onClick={()=>openShop()} aria-label="Mở tiệm hạt và trang trí"><Store size={18}/><span>Cửa hàng</span></button><button onClick={()=>setGuideOpen(true)} aria-label="Mở hướng dẫn chơi"><HelpCircle size={18}/><span>Cách chơi</span></button></div></header>
  {error&&plantPlot===null&&inspectPlot===null&&!shopOpen&&<div className="garden-error" role="alert">{error} <button onClick={()=>void load()} disabled={busy}>Tải lại vườn</button></div>}
  {message&&<p className="garden-v2-message" role="status"><Check size={16}/>{message}</p>}
  {!garden?<p className="garden-v2-loading" role="status">{error?'Khu vườn đang chờ kết nối lại.':'Đang chuẩn bị khu vườn…'}</p>:<div className="garden-v2-content">
  <section className="garden-balance-strip" aria-label="Túi vật phẩm">{[{icon:Droplets,value:garden.water,label:'Nước tưới',color:'water'},{icon:Leaf,value:garden.fertilizer,label:'Phân bón',color:'fertilizer'},{icon:Sprout,value:Object.values(garden.seeds).reduce((a,b)=>a+b,0),label:'Hạt giống',color:'seeds'},{icon:Coins,value:garden.coins,label:'DUA Coins',color:'coins'}].map(item=><div className={item.color} key={item.label}><item.icon size={21}/><div><strong>{item.value.toLocaleString('vi-VN')}</strong><small>{item.label}</small></div></div>)}</section>
- <div className="garden-v2-summary"><section className="garden-v2-level" aria-label="Cấp độ khu vườn"><strong>Cấp {garden.level??1}</strong><progress value={(garden.xp??0)%experience.perLevel} max={experience.perLevel} aria-label="Tiến độ lên cấp"/><small>{garden.xp??0} XP</small></section><button onClick={()=>setKeeperOpen('missions')} aria-label="Xem tiến độ học hôm nay">Hôm nay đã học {Math.floor((garden.study?.seconds??0)/60)} phút <ArrowUpRight size={13}/></button></div>
+ <div className="garden-v2-summary"><section className="garden-v2-level" aria-label="Cấp độ khu vườn"><strong>Cấp {progress.level}</strong><progress value={progress.current} max={progress.required} title={`Còn ${progress.remaining} XP để lên cấp ${progress.level+1}`} aria-label="Tiến độ lên cấp"/><small title={`Tổng ${garden.xp??0} XP · Còn ${progress.remaining} XP lên cấp`}>{progress.current}/{progress.required} XP</small></section><button onClick={()=>setKeeperOpen('missions')} aria-label="Xem tiến độ học hôm nay">Hôm nay đã học {Math.floor((garden.study?.seconds??0)/60)} phút <ArrowUpRight size={13}/></button></div>
  <GardenField area={fieldArea} onArea={setFieldArea} garden={garden} busy={busy} clock={clock} onPlant={index=>{setError('');setPlantPlot(index)}} onInspect={index=>{setError('');setInspectPlot(index)}} onKeeper={()=>setKeeperOpen('missions')} onAnimalsShop={()=>openShop('animals')} onExpand={()=>act({type:'expand'},'Đã mở thêm một ô đất.')}/>
  </div>}
  {garden&&inventoryOpen&&<GardenPanel title="Kho đồ của bạn" onClose={()=>setInventoryOpen(false)}><GardenInventory garden={garden}/></GardenPanel>}

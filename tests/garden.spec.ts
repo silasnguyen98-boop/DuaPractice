@@ -335,3 +335,18 @@ test('the chibi garden fills the viewport width at desktop and phone sizes',asyn
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  }
 })
+
+test('higher levels show a larger XP target and progress within the current level',async({page})=>{
+ const controls=await setup(page)
+ controls.setState({...initial(),xp:249,level:2})
+ await page.goto('/garden')
+ const progress=page.getByRole('progressbar',{name:'Tiến độ lên cấp'})
+ await expect(progress).toHaveAttribute('value','149')
+ await expect(progress).toHaveAttribute('max','150')
+ await expect(page.getByText('149/150 XP',{exact:true})).toBeVisible()
+ controls.setState({...initial(),xp:250,level:3,version:2})
+ await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+ await expect(progress).toHaveAttribute('value','0')
+ await expect(progress).toHaveAttribute('max','200')
+ await expect(page.getByText('Cấp 3',{exact:true})).toBeVisible()
+})

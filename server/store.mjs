@@ -1,4 +1,4 @@
-import {experienceRules} from './experience.mjs'
+import {experienceRules,levelFromXP} from './experience.mjs'
 import {createGarden} from './garden.mjs'
 import {proExpiry,proDurations} from './pro-membership.mjs'
 import {requiresProAccount} from './pro-only-courses.mjs'
@@ -24,6 +24,7 @@ export const token = () => randomBytes(32).toString('base64url')
 export function createStore(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
   const db = new DatabaseSync(path)
+  db.function('learning_level',{deterministic:true},levelFromXP)
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, email TEXT NOT NULL,
@@ -625,11 +626,11 @@ export function createStore(path) {
         FROM users u LEFT JOIN eligible p ON p.user_id=u.id GROUP BY u.id
         HAVING (? NOT IN ('previous-week','previous-month') OR COUNT(p.lesson)>0)
       ), levels AS (
-        SELECT *,1+CAST(points/? AS INTEGER) AS level FROM scores
+        SELECT *,learning_level(points) AS level FROM scores
       ), ranked AS (
         SELECT *,RANK() OVER (ORDER BY level DESC,points DESC) AS rank,
           ROW_NUMBER() OVER (ORDER BY level DESC,points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM levels
-      ) SELECT * FROM ranked WHERE position<=? OR id=? ORDER BY position`).all(JSON.stringify(rankingLessons),start,end,subject,subject,subject,subject,experienceRules.practice,experienceRules.knowledge,period,experienceRules.perLevel,limit,currentUserId)
+      ) SELECT * FROM ranked WHERE position<=? OR id=? ORDER BY position`).all(JSON.stringify(rankingLessons),start,end,subject,subject,subject,subject,experienceRules.practice,experienceRules.knowledge,period,limit,currentUserId)
       const present = row => ({ rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
         sqlCompleted: row.sqlCompleted, pythonCompleted: row.pythonCompleted, isCurrentUser: row.id === currentUserId })
       return { entries: rows.filter(row => row.position <= limit).map(present),
