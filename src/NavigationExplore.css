@@ -12,3 +12,12 @@
 @media(max-width:1580px) and (min-width:1201px){.navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger{padding-inline:8px;font-size:11px;gap:5px}}
 @media(max-width:700px){.navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger{min-height:38px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.navigation-explore-trigger>svg:last-child{transition:none}}
+.navigation-group-heading{padding:10px 12px 12px;border-bottom:1px solid #e9eddf;margin-bottom:3px}
+.navigation-group-heading>strong{display:block;font-size:16px;color:#365c3b}
+.navigation-group-heading>span{display:block;margin-top:4px;font-size:12px;color:#78836e}
+@media(max-width:700px){
+ .navigation-refresh .navigation-primary .section-switch{flex-wrap:wrap;overflow:visible}
+ .navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger{flex:1;min-width:0;padding-inline:6px;gap:5px}
+ .navigation-refresh .navigation-primary .section-switch a.navigation-zoom-tab{flex-basis:100%;background:#258263;color:#fff;border-bottom:3px solid #175d46;margin-top:2px}
+}
+@media(max-width:380px){.navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger>svg:first-child{display:none}}

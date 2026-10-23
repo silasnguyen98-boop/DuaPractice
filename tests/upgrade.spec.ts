@@ -6,7 +6,7 @@ for(const width of [1440,390])test(`upgrade compares Free, Plus and Pro and link
  await page.route('**/api/pro-program/stats',r=>r.fulfill({json:{participantMilestone:10}}))
  await page.setViewportSize({width,height:900})
  await page.goto('/community')
- const nav=page.getByRole('navigation',{name:'Chọn chế độ học'})
+ const nav=page.getByRole('navigation',{name:'Điều hướng chính'})
  await expect(nav.getByRole('link',{name:'Nâng cấp',exact:true})).toHaveCount(0)
  const upgrade=page.locator('.navigation-account-actions').getByRole('link',{name:'Nâng cấp',exact:true})
  await expect(upgrade).toHaveAttribute('href','/upgrade');await upgrade.click()

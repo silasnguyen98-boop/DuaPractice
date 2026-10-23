@@ -16,7 +16,7 @@ for(const width of [1440,390])test(`certification courses in learning library at
  const cover=await group.locator('.theory-course-cover').first().boundingBox(),copy=await group.locator('.theory-course-copy').first().boundingBox()
  expect(cover!.x+cover!.width).toBeLessThanOrEqual(copy!.x)
  expect(Math.abs(cover!.y-copy!.y)).toBeLessThan(2)
- await expect(page.getByRole('navigation',{name:'Chọn chế độ học'}).getByText('Luyện thi chứng chỉ')).toHaveCount(0)
+ await expect(page.getByRole('navigation',{name:'Điều hướng chính'}).getByText('Luyện thi chứng chỉ')).toHaveCount(0)
  await group.getByRole('button',{name:'Xem tất cả: Luyện thi chứng chỉ'}).click()
  await expect(page.locator('#library-tools')).toHaveCount(0)
  const advanced=group.locator('.certification-course').filter({hasText:'Salesforce Certified Tableau Data Analyst'})

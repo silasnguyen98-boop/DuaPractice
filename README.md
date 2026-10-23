@@ -2,6 +2,10 @@
 
 Ứng dụng học Python bằng tiếng Việt với bài học ngắn, trình soạn thảo trực tiếp, chạy code và chấm test tự động ngay trong trình duyệt.
 
+## Điều hướng
+
+Navbar gồm ba nhóm: **Học tập** (Tự học, E-learning, Zoom, Việc học của tôi, Lộ trình, Tài nguyên), **Thực hành** (Bài tập, DUA Arena), và **Làng Dứa** (Bản đồ, Vườn tri thức, Cộng đồng, BXH, Cửa hàng, Nhiệm vụ và các kênh hỗ trợ). Nút **Lớp học Zoom** vẫn hiện riêng bên cạnh các nhóm trên desktop và ở hàng riêng trong navbar điện thoại. Menu hỗ trợ bàn phím, Escape và trạng thái trang hiện tại.
+
 ## Chạy ứng dụng
 
 Cần Node.js 20.19+ hoặc 22.12+.
