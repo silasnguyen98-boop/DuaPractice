@@ -4,7 +4,7 @@
 
 ## Điều hướng
 
-Navbar ưu tiên cụm học: **Tự học** (`/theory`), **Thực hành** (`/practice`), **Lộ trình** (`/roadmap`), **Học thêm** (E-learning, Tài nguyên, Việc học của tôi). Cụm phụ bên phải gồm **BXH** (`/leaderboard`) và **Vườn Dứa** (`/world`), đều mở trực tiếp. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Menu Học thêm hỗ trợ bàn phím và Escape.
+Navbar ưu tiên cụm học: **Tự học** (`/theory`), **Thực hành** (`/practice`), **Lộ trình** (`/roadmap`), **Học thêm** (E-learning, Tài nguyên, Việc học của tôi). Cụm phụ bên phải gồm **BXH** (`/leaderboard`) và **Vườn hoa** (`/garden`), đều mở trực tiếp. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Menu Học thêm hỗ trợ bàn phím và Escape.
 
 ## Chạy ứng dụng
 
