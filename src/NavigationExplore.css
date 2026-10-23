@@ -22,5 +22,5 @@
 }
 @media(max-width:380px){.navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger>svg:first-child{display:none}}
 
-@media(max-width:700px){.navigation-refresh .navigation-primary .section-switch a.navigation-village-link{flex:1;min-width:0;padding-inline:6px;gap:5px}}
-@media(max-width:380px){.navigation-refresh .navigation-primary .section-switch a.navigation-village-link>svg{display:none}}
+@media(max-width:700px){.navigation-refresh .navigation-primary .section-switch a:is(.navigation-village-link,.navigation-direct-link){flex:1;min-width:0;padding-inline:6px;gap:5px}}
+@media(max-width:380px){.navigation-refresh .navigation-primary .section-switch a:is(.navigation-village-link,.navigation-direct-link)>svg{display:none}}

@@ -4,7 +4,7 @@
 
 ## Điều hướng
 
-Navbar gồm ba nhóm: **Học tập** (Tự học, E-learning, Zoom, Việc học của tôi, Lộ trình, Tài nguyên), **Thực hành** (Bài tập, DUA Arena), và **Làng Dứa** (bấm một lần mở thẳng bản đồ `/world` để ghé vườn, cộng đồng, BXH và cửa hàng). Nút **Lớp học Zoom** vẫn hiện riêng bên cạnh các nhóm trên desktop và ở hàng riêng trong navbar điện thoại. Menu hỗ trợ bàn phím, Escape và trạng thái trang hiện tại.
+Navbar có các liên kết bấm một lần mở **Tự học** (`/theory`), **Thực hành** (`/practice`) và **Làng Dứa** (`/world`). Menu **Học tập** giữ các mục E-learning, Zoom, Việc học của tôi, Lộ trình và Tài nguyên. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Menu hỗ trợ bàn phím, Escape và trạng thái trang hiện tại.
 
 ## Chạy ứng dụng
 

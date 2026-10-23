@@ -1,26 +1,22 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
-import {ChevronDown,BookOpen,PlayCircle,Code2,Swords,FolderOpen,Map,UsersRound,type LucideIcon} from 'lucide-react'
+import {ChevronDown,BookOpen,PlayCircle,FolderOpen,Map,UsersRound,type LucideIcon} from 'lucide-react'
 import type {LearningRoute} from './routeModel'
 import RouteLink from './RouteLink'
 import './NavigationExplore.css'
 
 type Section=LearningRoute['section']
-type Group='learning'|'practice'
+type Group='learning'
 type Item={section?:Section;href:string;title:string;description:string;icon:LucideIcon;activeSections?:Section[]}
 const groups:Record<Group,{label:string;description:string;icon:LucideIcon;sections:Section[];items:Item[]}>= {
- learning:{label:'Học tập',description:'Chọn cách học phù hợp với bạn',icon:BookOpen,sections:['knowledge','library','certification','elearning','roadmap','resources','courses','my-learning'],items:[
-  {section:'library',href:'/theory',title:'Tự học',description:'Bài học và kiến thức Data bằng tiếng Việt',icon:BookOpen,activeSections:['knowledge','library','certification']},
+ learning:{label:'Học tập',description:'Chọn cách học phù hợp với bạn',icon:BookOpen,sections:['elearning','roadmap','resources','courses','my-learning'],items:[
   {section:'elearning',href:'/elearning',title:'E-learning',description:'Học qua video theo nhịp của bạn',icon:PlayCircle},
   {section:'courses',href:'/courses',title:'Lớp học Zoom',description:'Học trực tiếp cùng giảng viên',icon:UsersRound},
   {section:'my-learning',href:'/my-learning',title:'Việc học của tôi',description:'Tiếp tục các lớp bạn đang học',icon:BookOpen},
   {section:'roadmap',href:'/roadmap',title:'Lộ trình học tập',description:'Học Data theo định hướng',icon:Map},
   {section:'resources',href:'/resources',title:'Tài nguyên',description:'Dataset, tài liệu và công cụ',icon:FolderOpen},
  ]},
- practice:{label:'Thực hành',description:'Luyện kỹ năng, thử sức mỗi ngày',icon:Code2,sections:['practice','practice-library','arena'],items:[
-  {section:'practice-library',href:'/practice',title:'Bài tập thực hành',description:'Luyện SQL, Python và phân tích dữ liệu',icon:Code2,activeSections:['practice','practice-library']},
-  {section:'arena',href:'/arena',title:'DUA Arena',description:'Vào đấu trường, cùng nhau lên trình',icon:Swords},
- ]},
+
 
 }
 export default function NavigationExplore({section,onSwitch,disabled,variant}:{variant:Group;section:Section;onSwitch:(section:Section)=>void;disabled:boolean}){

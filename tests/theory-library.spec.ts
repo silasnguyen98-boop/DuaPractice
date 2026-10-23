@@ -9,8 +9,7 @@ async function setup(page: Page, signedIn = false) {
 test('Theory opens a public course library with real lesson counts and working course links', async ({ page }) => {
   await setup(page)
   await page.goto('/practice/sql')
-  await page.getByRole('button', { name: 'Học tập', exact: true }).click()
-  await page.getByRole('navigation',{name:'Học tập',exact:true}).getByRole('link', { name: 'Tự học', exact: true }).click()
+  await page.getByRole('navigation',{name:'Điều hướng chính'}).getByRole('link', { name: 'Tự học', exact: true }).click()
   await expect(page).toHaveURL('/theory')
   await expect(page.getByRole('heading', { name: 'Khám phá lộ trình học Data' })).toBeVisible()
   await expect(page.locator('.theory-library-section')).toHaveCount(4)
