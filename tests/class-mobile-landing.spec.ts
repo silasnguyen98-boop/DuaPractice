@@ -20,7 +20,7 @@ for(const width of [320,390,430])test(`class ad landing is readable and usable a
  const enroll=page.locator('.cohort-footer .course-enrollment-button');await expect(enroll).toBeFocused();await expect(enroll).toBeInViewport()
  await page.getByRole('button',{name:/^Xem lộ trình/}).click();const dialog=page.getByRole('dialog',{name:'Lớp DA10 · Tháng 12/2026',exact:true});await expect(dialog).toBeVisible();await page.keyboard.press('Escape')
  await menu.click();await expect(menu).toHaveAttribute('aria-expanded','true')
- await expect(page.getByRole('navigation',{name:'Điều hướng chính'}).getByRole('button',{name:'Học tập',exact:true})).toBeInViewport()
+ await expect(page.getByRole('navigation',{name:'Điều hướng chính'}).getByRole('link',{name:'Tự học',exact:true})).toBeInViewport()
  await menu.click();await expect(menu).toHaveAttribute('aria-expanded','false')
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
  const dock=await bar.boundingBox()

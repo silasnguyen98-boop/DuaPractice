@@ -4,7 +4,7 @@
 
 ## Điều hướng
 
-Navbar có các liên kết bấm một lần mở **Tự học** (`/theory`), **Thực hành** (`/practice`) và **Làng Dứa** (`/world`). Menu **Học tập** giữ các mục E-learning, Zoom, Việc học của tôi, Lộ trình và Tài nguyên. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Menu hỗ trợ bàn phím, Escape và trạng thái trang hiện tại.
+Navbar hiển thị đúng thứ tự **Tự học** (`/theory`), **Thực hành** (`/practice`), **BXH** (`/leaderboard`), **Tài nguyên** (`/resources`), **Làng Dứa** (`/world`). Mỗi mục mở trực tiếp bằng một lần bấm. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Các liên kết đánh dấu đúng trang hiện tại.
 
 ## Chạy ứng dụng
 

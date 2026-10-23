@@ -94,7 +94,7 @@ for (const role of ['admin','student','guest','anonymous']) {
       expect(await viewer.evaluate(element=>element.scrollWidth<=element.clientWidth)).toBe(true)
       await viewer.getByRole('button',{name:'Đóng ảnh đồ án'}).click()
       await page.getByRole('button',{name:'Menu',exact:true}).click()
-      await expect(nav.getByRole('button',{name:'Học tập',exact:true})).toBeInViewport()
+      await expect(nav.getByRole('link',{name:'Tự học',exact:true})).toBeInViewport()
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
       await page.screenshot({path:'/tmp/class-learning-mobile.png',fullPage:true})
       await roadmapButton.click()
@@ -125,7 +125,7 @@ for (const role of ['admin','student','guest','anonymous']) {
       await page.keyboard.press('Escape')
       await page.setViewportSize({width:390,height:844})
       await page.getByRole('button',{name:'Menu',exact:true}).click()
-      await expect(nav.getByRole('button',{name:'Học tập',exact:true})).toBeInViewport()
+      await expect(nav.getByRole('link',{name:'Tự học',exact:true})).toBeInViewport()
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
       if(role==='anonymous'){
         await page.getByRole('button',{name:'Ghi danh sớm: Lớp DA10 · Tháng 12/2026'}).click()
