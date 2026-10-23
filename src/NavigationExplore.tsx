@@ -1,12 +1,12 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
-import {ChevronDown,BookOpen,PlayCircle,Code2,Swords,House,Compass,Sprout,Trophy,Store,FolderOpen,Map,Users,UsersRound,MessageCircle,MessageSquareWarning,Gift,type LucideIcon} from 'lucide-react'
+import {ChevronDown,BookOpen,PlayCircle,Code2,Swords,FolderOpen,Map,UsersRound,type LucideIcon} from 'lucide-react'
 import type {LearningRoute} from './routeModel'
 import RouteLink from './RouteLink'
 import './NavigationExplore.css'
 
 type Section=LearningRoute['section']
-type Group='learning'|'practice'|'village'
+type Group='learning'|'practice'
 type Item={section?:Section;href:string;title:string;description:string;icon:LucideIcon;activeSections?:Section[]}
 const groups:Record<Group,{label:string;description:string;icon:LucideIcon;sections:Section[];items:Item[]}>= {
  learning:{label:'Học tập',description:'Chọn cách học phù hợp với bạn',icon:BookOpen,sections:['knowledge','library','certification','elearning','roadmap','resources','courses','my-learning'],items:[
@@ -21,17 +21,7 @@ const groups:Record<Group,{label:string;description:string;icon:LucideIcon;secti
   {section:'practice-library',href:'/practice',title:'Bài tập thực hành',description:'Luyện SQL, Python và phân tích dữ liệu',icon:Code2,activeSections:['practice','practice-library']},
   {section:'arena',href:'/arena',title:'DUA Arena',description:'Vào đấu trường, cùng nhau lên trình',icon:Swords},
  ]},
- village:{label:'Làng Dứa',description:'Ghé vườn, gặp bạn và khám phá',icon:House,sections:['world','garden','community','missions','leaderboard','shop','member'],items:[
-  {section:'world',href:'/world',title:'Bản đồ Làng Dứa',description:'Khám phá các địa điểm trong làng',icon:Compass},
-  {section:'garden',href:'/garden',title:'Vườn tri thức',description:'Trồng cây, nuôi vật và mở vườn mới',icon:Sprout},
-  {section:'community',href:'/community',title:'Cộng đồng',description:'Chia sẻ, trò chuyện cùng bạn học',icon:Users},
-  {section:'leaderboard',href:'/leaderboard',title:'Bảng xếp hạng',description:'Ghi dấu hành trình học tập của bạn',icon:Trophy},
-  {section:'shop',href:'/shop',title:'Cửa hàng',description:'Đổi DUA lấy những món quà trong làng',icon:Store},
-  {section:'missions',href:'/community/missions',title:'Nhiệm vụ cộng đồng',description:'Tham gia hoạt động và nhận phần thưởng',icon:Gift},
-  {href:'https://www.facebook.com/groups/duaeducommunity',title:'Cộng đồng Facebook',description:'Kết nối và chia sẻ cùng cộng đồng',icon:UsersRound},
-  {href:'https://zalo.me/g/jklouwyv60291ncrfcq6',title:'Zalo hỗ trợ',description:'Tham gia nhóm để được hỗ trợ',icon:MessageCircle},
-  {href:'https://m.me/61568059236647',title:'Feedback/báo lỗi',description:'Nhắn tin trực tiếp cho DUA Edu',icon:MessageSquareWarning},
- ]},
+
 }
 export default function NavigationExplore({section,onSwitch,disabled,variant}:{variant:Group;section:Section;onSwitch:(section:Section)=>void;disabled:boolean}){
  const [open,setOpen]=useState(false),[position,setPosition]=useState({top:0,left:0,width:350,maxHeight:600})

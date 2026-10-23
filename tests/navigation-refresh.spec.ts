@@ -4,6 +4,7 @@ async function signedIn(page:import('@playwright/test').Page){
  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+ await page.route('**/api/world/events',r=>r.fulfill({json:{events:[]}}))
  await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
  await page.route('**/api/learning/badges',r=>r.fulfill({json:{badges:[]}}))
  await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{coins:1250000,version:1}}}))
@@ -14,9 +15,9 @@ async function signedIn(page:import('@playwright/test').Page){
 for(const width of [1870,1440,1024,390,320])test(`grouped navbar keeps menus and Zoom reachable at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900});await signedIn(page);await page.goto('/leaderboard')
  const header=page.locator('.app-navigation'),main=header.getByRole('navigation',{name:'Điều hướng chính'})
- for(const name of ['Học tập','Thực hành','Làng Dứa'])await expect(main.getByRole('button',{name,exact:true})).toBeInViewport()
- await expect(main.getByRole('button')).toHaveCount(3)
- await expect(main.getByRole('button',{name:'Làng Dứa',exact:true})).toHaveAttribute('aria-current','page')
+ for(const name of ['Học tập','Thực hành'])await expect(main.getByRole('button',{name,exact:true})).toBeInViewport()
+ await expect(main.getByRole('button')).toHaveCount(2)
+ await expect(main.getByRole('link',{name:'Làng Dứa',exact:true})).toHaveAttribute('aria-current','page')
  const zoom=header.getByRole('link',{name:'Lớp học Zoom',exact:true})
  await expect(zoom).toHaveCount(1);await expect(zoom).toBeInViewport();await expect(zoom).toHaveAttribute('href','/courses')
  const brand=(await header.locator('.navigation-brand').boundingBox())!,account=(await header.locator('.navigation-account-actions').boundingBox())!
@@ -25,16 +26,8 @@ for(const width of [1870,1440,1024,390,320])test(`grouped navbar keeps menus and
  await header.getByLabel('Menu tài khoản',{exact:true}).click()
  await expect(header.getByRole('link',{name:'Khu vườn của tôi',exact:true})).toBeVisible()
  await header.getByLabel('Menu tài khoản',{exact:true}).click()
- const village=main.getByRole('button',{name:'Làng Dứa',exact:true})
- await village.click()
- const panel=page.getByRole('navigation',{name:'Làng Dứa',exact:true})
- for(const [name,href] of [['Bản đồ Làng Dứa','/world'],['Vườn tri thức','/garden'],['Cộng đồng','/community'],['Bảng xếp hạng','/leaderboard'],['Cửa hàng','/shop'],['Nhiệm vụ cộng đồng','/community/missions']])await expect(panel.getByRole('link',{name,exact:true})).toHaveAttribute('href',href)
- for(const [name,href] of [['Cộng đồng Facebook','https://www.facebook.com/groups/duaeducommunity'],['Zalo hỗ trợ','https://zalo.me/g/jklouwyv60291ncrfcq6'],['Feedback/báo lỗi','https://m.me/61568059236647']]){
-  const link=panel.getByRole('link',{name,exact:true});await expect(link).toHaveAttribute('href',href);await expect(link).toHaveAttribute('target','_blank')
- }
- const bounds=(await panel.boundingBox())!;expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);expect(bounds.y+bounds.height).toBeLessThanOrEqual(900)
- await page.screenshot({path:`/tmp/navbar-village-${width}.png`})
- await page.keyboard.press('Escape');await expect(village).toBeFocused();await expect(panel).toHaveCount(0)
+ const village=main.getByRole('link',{name:'Làng Dứa',exact:true})
+ await expect(village).toBeInViewport();await expect(village).toHaveAttribute('href','/world')
  const practice=main.getByRole('button',{name:'Thực hành',exact:true})
  await practice.click()
  const practicePanel=page.getByRole('navigation',{name:'Thực hành',exact:true})
@@ -49,7 +42,10 @@ for(const width of [1870,1440,1024,390,320])test(`grouped navbar keeps menus and
  await page.keyboard.press('ArrowDown');await expect(learningPanel.getByRole('link',{name:/E-learning/})).toBeFocused()
  await learningPanel.getByRole('link',{name:/Lộ trình học tập/}).click();await expect(page).toHaveURL(/\/roadmap$/)
  await expect(learning).toHaveAttribute('aria-current','page');await expect(learning).toHaveAttribute('aria-expanded','false')
- await page.screenshot({path:`/tmp/navbar-grouped-${width}.png`})
+ await village.click();await expect(page).toHaveURL(/\/world$/)
+ await expect(page.getByRole('navigation',{name:'Làng Dứa',exact:true})).toHaveCount(0)
+ await expect(page.getByRole('region',{name:'Bản đồ thế giới tri thức',exact:true})).toBeVisible()
+ await page.screenshot({path:`/tmp/navbar-village-direct-${width}.png`})
 })
 
 for(const width of [1440,1280])test(`guest navbar keeps the three groups on one row at ${width}px`,async({page})=>{
@@ -61,8 +57,8 @@ for(const width of [1440,1280])test(`guest navbar keeps the three groups on one 
  const brand=(await header.locator('.navigation-brand').boundingBox())!,nav=(await header.locator('.section-switch').boundingBox())!,account=(await login.boundingBox())!
  expect(Math.abs(brand.y+brand.height/2-nav.y-nav.height/2)).toBeLessThan(5);expect(nav.x).toBeGreaterThanOrEqual(brand.x+brand.width);expect(nav.x+nav.width).toBeLessThanOrEqual(account.x)
  await expect(header.getByRole('link',{name:'Lớp học Zoom',exact:true})).toBeInViewport()
- await header.getByRole('button',{name:'Làng Dứa',exact:true}).click()
- await expect(page.getByRole('navigation',{name:'Làng Dứa',exact:true}).getByRole('link',{name:/Cộng đồng Facebook/})).toBeVisible()
+ await header.getByRole('link',{name:'Làng Dứa',exact:true}).click()
+ await expect(page).toHaveURL(/\/world$/)
 })
 
 for(const width of [390,320])test(`garden navbar preserves map return and Zoom at ${width}px`,async({page})=>{
@@ -70,7 +66,8 @@ for(const width of [390,320])test(`garden navbar preserves map return and Zoom a
  await page.route('**/api/learning/garden',route=>route.fulfill({json:{garden:{coins:40,water:4,fertilizer:1,seeds:{daisy:3},plots:[null,null,null],decorations:[],pets:[],unlocks:[],harvested:0,history:[],version:1}}}))
  await page.goto('/garden')
  const header=page.locator('.app-navigation')
- for(const name of ['Học tập','Thực hành','Làng Dứa'])await expect(header.getByRole('button',{name,exact:true})).toBeInViewport()
+ for(const name of ['Học tập','Thực hành'])await expect(header.getByRole('button',{name,exact:true})).toBeInViewport()
+ await expect(header.getByRole('link',{name:'Làng Dứa',exact:true})).toBeInViewport()
  await expect(header.getByRole('link',{name:'Lớp học Zoom',exact:true})).toBeInViewport()
  await expect(header.getByRole('link',{name:'Quay về bản đồ tri thức',exact:true})).toBeInViewport()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
