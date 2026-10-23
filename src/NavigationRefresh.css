@@ -61,7 +61,9 @@
  .navigation-refresh .navigation-brand { font-size:21px; }
  .navigation-refresh .navigation-primary { gap:7px; }
 }
-.navigation-refresh .auth-account summary .account-tier { display:none; }
+.navigation-refresh .auth-account-name{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.25}
+.navigation-refresh .auth-account-display-name{max-width:100%;font-weight:550}
+.navigation-refresh .auth-account summary .account-tier{display:inline-flex;padding:1px 6px;font-size:9px;line-height:1.3;border-radius:5px}
 .navigation-refresh .navigation-brand{flex-shrink:0}
 .navigation-dua-logo{display:block;position:relative;width:120px;height:40px;overflow:hidden;flex-shrink:0}
 .navigation-dua-logo img{display:block;position:absolute;width:120px;height:60px;max-width:none;top:-14px;left:0;object-fit:contain}
@@ -106,4 +108,11 @@
  .navigation-study-group,.navigation-play-group{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));flex:auto}
  .navigation-play-group{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;border-top:1px solid #dce5d5;margin:3px 0 0;padding:4px 0 0}
  .navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger{width:100%}
+}
+
+@media(max-width:700px){
+ .navigation-refresh .auth-account summary{flex-direction:column;gap:2px}
+ .navigation-refresh .auth-account-name{display:flex;align-items:center;max-width:none}
+ .navigation-refresh .auth-account-display-name{display:none}
+ .navigation-refresh .auth-account summary .account-tier{padding:0 4px;font-size:8px}
 }

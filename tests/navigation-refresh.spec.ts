@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
-async function signedIn(page:import('@playwright/test').Page){
- await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'nav',name:'Nguyễn Minh Hero Có Tên Rất Dài',email:'nav@test.local',role:'student'}}}))
+async function signedIn(page:import('@playwright/test').Page,role:'guest'|'plus'|'student'|'admin'='student'){
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'nav',name:'Nguyễn Minh Hero Có Tên Rất Dài',email:'nav@test.local',role}}}))
  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
@@ -80,4 +80,23 @@ for(const width of [390,320])test(`garden navbar preserves map return and Zoom a
  await expect(header.getByRole('link',{name:'Quay về bản đồ tri thức',exact:true})).toBeInViewport()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:`/tmp/navbar-garden-grouped-${width}.png`})
+})
+
+for(const [role,label] of [['guest','Free'],['plus','Plus'],['student','Pro'],['admin','Admin']] as const)test(`navbar displays ${label} tier below the account name`,async({page})=>{
+ await signedIn(page,role);await page.setViewportSize({width:1440,height:900});await page.goto('/roadmap')
+ const summary=page.locator('.auth-account summary'),badge=summary.getByLabel(`Hạng tài khoản: ${label}`)
+ await expect(badge).toBeVisible()
+ const name=(await summary.locator('.auth-account-display-name').boundingBox())!,tier=(await badge.boundingBox())!
+ expect(tier.y).toBeGreaterThanOrEqual(name.y+name.height)
+ await page.screenshot({path:`/tmp/navbar-tier-${label}-1440.png`})
+ for(const width of [390,320]){
+  await page.setViewportSize({width,height:900});await expect(badge).toBeVisible()
+  const avatar=(await summary.locator('.auth-avatar').boundingBox())!,mobileTier=(await badge.boundingBox())!
+  expect(mobileTier.y).toBeGreaterThanOrEqual(avatar.y+avatar.height)
+  const brand=(await page.locator('.navigation-brand').boundingBox())!,account=(await page.locator('.navigation-account-actions').boundingBox())!
+  expect(brand.x+brand.width).toBeLessThanOrEqual(account.x)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  await summary.click();await expect(page.locator('.auth-account-menu').getByLabel(`Hạng tài khoản: ${label}`)).toBeVisible();await summary.click()
+  await page.screenshot({path:`/tmp/navbar-tier-${label}-${width}.png`})
+ }
 })
