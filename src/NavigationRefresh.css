@@ -97,3 +97,13 @@
  .navigation-refresh .navigation-primary .section-switch a.navigation-zoom-tab{flex-basis:100%;background:#258263;color:#fff;border-bottom:3px solid #175d46;margin-top:2px}
 }
 @media(max-width:380px){.navigation-refresh .navigation-primary .section-switch a:is(.navigation-direct-link,.navigation-village-link)>svg{display:none}}
+
+/* Keep learning first, with rankings and the village in a secondary cluster. */
+.navigation-study-group,.navigation-play-group{display:flex;align-items:center;gap:3px;min-width:max-content}
+.navigation-study-group{flex:7}
+.navigation-play-group{flex:3;border-left:1px solid #dce5d5;margin-left:8px;padding-left:10px;justify-content:center}
+@media(max-width:700px){
+ .navigation-study-group,.navigation-play-group{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));flex:auto}
+ .navigation-play-group{border-left:0;border-top:1px solid #dce5d5;margin:3px 0 0;padding:4px 0 0}
+ .navigation-refresh .navigation-primary .section-switch .navigation-explore-trigger{width:100%}
+}

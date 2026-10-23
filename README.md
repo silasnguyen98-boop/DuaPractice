@@ -4,7 +4,7 @@
 
 ## Điều hướng
 
-Navbar hiển thị đúng thứ tự **Tự học** (`/theory`), **Thực hành** (`/practice`), **BXH** (`/leaderboard`), **Tài nguyên** (`/resources`), **Làng Dứa** (`/world`). Mỗi mục mở trực tiếp bằng một lần bấm. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Các liên kết đánh dấu đúng trang hiện tại.
+Navbar ưu tiên cụm học: **Tự học** (`/theory`), **Thực hành** (`/practice`), **Lộ trình** (`/roadmap`), **Học thêm** (E-learning, Tài nguyên, Việc học của tôi). Cụm phụ bên phải gồm **BXH** (`/leaderboard`) và **Làng Dứa** (`/world`), đều mở trực tiếp. Nút **Lớp học Zoom** vẫn hiện riêng trên desktop và ở hàng riêng trên điện thoại. Menu Học thêm hỗ trợ bàn phím và Escape.
 
 ## Chạy ứng dụng
 

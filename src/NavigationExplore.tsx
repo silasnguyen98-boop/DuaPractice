@@ -1,6 +1,6 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
-import {ChevronDown,BookOpen,PlayCircle,FolderOpen,Map,UsersRound,type LucideIcon} from 'lucide-react'
+import {ChevronDown,BookOpen,PlayCircle,FolderOpen,Compass,type LucideIcon} from 'lucide-react'
 import type {LearningRoute} from './routeModel'
 import RouteLink from './RouteLink'
 import './NavigationExplore.css'
@@ -9,12 +9,10 @@ type Section=LearningRoute['section']
 type Group='learning'
 type Item={section?:Section;href:string;title:string;description:string;icon:LucideIcon;activeSections?:Section[]}
 const groups:Record<Group,{label:string;description:string;icon:LucideIcon;sections:Section[];items:Item[]}>= {
- learning:{label:'Học tập',description:'Chọn cách học phù hợp với bạn',icon:BookOpen,sections:['elearning','roadmap','resources','courses','my-learning'],items:[
+ learning:{label:'Học thêm',description:'Video, tài liệu và các lớp đang học',icon:Compass,sections:['elearning','resources','my-learning'],items:[
   {section:'elearning',href:'/elearning',title:'E-learning',description:'Học qua video theo nhịp của bạn',icon:PlayCircle},
-  {section:'courses',href:'/courses',title:'Lớp học Zoom',description:'Học trực tiếp cùng giảng viên',icon:UsersRound},
-  {section:'my-learning',href:'/my-learning',title:'Việc học của tôi',description:'Tiếp tục các lớp bạn đang học',icon:BookOpen},
-  {section:'roadmap',href:'/roadmap',title:'Lộ trình học tập',description:'Học Data theo định hướng',icon:Map},
   {section:'resources',href:'/resources',title:'Tài nguyên',description:'Dataset, tài liệu và công cụ',icon:FolderOpen},
+  {section:'my-learning',href:'/my-learning',title:'Việc học của tôi',description:'Tiếp tục các lớp bạn đang học',icon:BookOpen},
  ]},
 
 
