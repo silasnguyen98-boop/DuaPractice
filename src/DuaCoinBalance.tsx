@@ -32,6 +32,6 @@ function BalanceSession({disabled}:{disabled:boolean}) {
   return()=>{controller.abort();window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);window.removeEventListener('datalab-garden-changed',changed)}
  },[])
  const amount=coins===null?'—':new Intl.NumberFormat('vi-VN',{notation:coins>=100000?'compact':'standard',maximumFractionDigits:1}).format(coins)
- const label=coins===null?'DUA Coins: chưa tải được số dư. Mở khu vườn':`${coins.toLocaleString('vi-VN')} DUA Coins. Mở khu vườn`
- return <a className="navigation-dua-coins" href="/garden" aria-label={label} title={label} aria-disabled={disabled||undefined} onClick={event=>{if(disabled)event.preventDefault()}}><Coins size={17} aria-hidden="true"/><strong>{amount}</strong><span>DUA</span></a>
+ const label=coins===null?'DUA Coins: chưa tải được số dư. Mở cửa hàng':`${coins.toLocaleString('vi-VN')} DUA Coins. Mở cửa hàng`
+ return <a className="navigation-dua-coins" href="/shop" aria-label={label} title={label} aria-disabled={disabled||undefined} onClick={event=>{if(disabled)event.preventDefault()}}><Coins size={17} aria-hidden="true"/><strong>{amount}</strong><span>DUA</span></a>
 }

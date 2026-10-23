@@ -41,12 +41,13 @@ async function setup(page:import('@playwright/test').Page){
  })
  return {setFail:()=>{fail=true},setState:(next:GardenState)=>{state=next}}
 }
-test('DUA balance is visible outside garden, refreshes on focus and links back to garden',async({page})=>{
+test('DUA balance is visible outside garden, refreshes on focus and opens the shop',async({page})=>{
  const controls=await setup(page)
  await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
  const state=initial();state.coins=6;controls.setState(state)
+ await page.route('**/api/shop',r=>r.fulfill({json:{products:[],orders:[],coins:24,frame:null}}))
  await page.goto('/profile')
- await expect(page.getByRole('link',{name:'6 DUA Coins. Mở khu vườn',exact:true})).toBeVisible()
+ await expect(page.getByRole('link',{name:'6 DUA Coins. Mở cửa hàng',exact:true})).toBeVisible()
  const next={...state,coins:24,version:2};controls.setState(next)
  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
  await expect(page.locator('.navigation-dua-coins strong')).toHaveText('24')
@@ -55,7 +56,7 @@ test('DUA balance is visible outside garden, refreshes on focus and links back t
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:'/tmp/dua-coins-header-mobile.png'})
  await page.locator('.navigation-dua-coins').click()
- await expect(page).toHaveURL(/\/garden$/)
+ await expect(page).toHaveURL(/\/shop$/)
  await expect(page.locator('.navigation-dua-coins strong')).toHaveText('24')
 })
 
@@ -129,7 +130,7 @@ test('planting, care and harvesting happen on the selected ground tile through a
  await page.getByRole('button',{name:'Thu hoạch +18 DUA',exact:true}).click()
  await expect(panel).toHaveCount(0)
  await expect(page.locator('.garden-play-resource.coins strong')).toHaveText('58')
- await expect(page.locator('.navigation-dua-coins')).toHaveAccessibleName('58 DUA Coins. Mở khu vườn')
+ await expect(page.locator('.navigation-dua-coins')).toHaveAccessibleName('58 DUA Coins. Mở cửa hàng')
  await page.getByRole('button',{name:'Mở tiệm hạt và trang trí'}).click()
  await page.getByRole('button',{name:'Mua hạt Cúc họa mi',exact:true}).click()
  await page.getByRole('button',{name:'Đóng Tiệm hạt & đồ xinh'}).click()
