@@ -1,1 +1,7 @@
 .garden-bloom-sprite{display:grid;place-items:center}.garden-bloom-sprite>span{display:block;height:100%;aspect-ratio:1;max-width:100%;background-image:url('/images/garden/chibi-flowers-v1.webp');background-size:200% 200%;background-repeat:no-repeat;filter:drop-shadow(0 4px 2px #41571f25)}.garden-growing-sprite{filter:drop-shadow(0 3px 1px #3e57282b)}
+
+.garden-long-bloom>span{background-image:url('/images/garden/long-flowers-v1.png');background-size:300% 300%}
+/* Keep neighboring atlas cells out of the flower's transparent top margin. */
+.garden-long-bloom>span{clip-path:inset(8% 0 0)}
+.garden-flat-flower{filter:none!important;overflow:visible}.garden-tile-art>.garden-flat-flower{display:block}.garden-flat-flower *{stroke-linejoin:round}
+.garden-illustrated-flower>svg{display:block;overflow:hidden}.garden-illustrated-flower image{pointer-events:none}

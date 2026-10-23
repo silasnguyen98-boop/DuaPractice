@@ -1,0 +1,11 @@
+/* Decorations belong to the complete farm, not the height of the crop grid. */
+.garden-reference-world>.garden-decoration-layer.garden-scene{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;z-index:1;pointer-events:none;overflow:visible;background:none;border:0}
+.garden-reference-world>.garden-decoration-layer .garden-scene-object{position:absolute;right:auto;bottom:auto;transform:translate(-50%,-100%);opacity:1;filter:drop-shadow(1px 3px 1px #54703526)}
+.garden-reference-world>.garden-decoration-layer .garden-decoration-art{width:100%;height:100%;display:block}
+.garden-reference-world>.garden-decoration-layer .scene-pot{left:15%;top:43%;width:62px;height:76px}
+.garden-reference-world>.garden-decoration-layer .scene-lantern{left:87%;top:44%;width:48px;height:62px}
+.garden-reference-world>.garden-decoration-layer .scene-starlight{left:87%;top:62%;width:48px;height:60px;display:block}
+.garden-reference-world>.garden-decoration-layer .scene-butterfly{left:38%;top:64%;width:35px;height:39px;animation:garden-decor-butterfly 8s ease-in-out infinite}
+.garden-reference-world>.garden-decoration-layer .garden-scene-fence{position:absolute;left:9%;top:57%;right:auto;bottom:auto;width:15%;height:48px;transform:translate(-50%,-100%);opacity:1;filter:drop-shadow(0 2px 0 #56773926)}
+@keyframes garden-decor-butterfly{0%,100%{transform:translate(-50%,-100%) rotate(-7deg)}50%{transform:translate(calc(-50% + 12px),calc(-100% - 10px)) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.garden-reference-world>.garden-decoration-layer .scene-butterfly{animation:none}}

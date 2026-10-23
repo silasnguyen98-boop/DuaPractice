@@ -1,0 +1,4 @@
+import type {LucideIcon} from 'lucide-react'
+export default function ProfileBadgeArt({icon:Icon,color}:{icon:LucideIcon;color:string}){
+ return <span className={`profile-medal ${color}`} aria-hidden="true"><svg className="profile-emblem-frame" viewBox="0 0 120 132" fill="none"><path className="emblem-ribbon" d="M30 82 17 121 35 113 45 128 60 91 76 128 86 113 104 121 90 82"/><path className="emblem-edge" d="m60 5 43 25 5 49-48 31L12 79l5-49Z"/><path className="emblem-inset" d="m60 14 35 21 4 39-39 26-39-26 4-39Z"/><path className="emblem-shine" d="m29 39 31-18 24 14"/><path className="emblem-star" d="m60 84 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1Z"/><circle className="emblem-dot" cx="30" cy="69" r="2"/><circle className="emblem-dot" cx="90" cy="69" r="2"/></svg><Icon className="profile-emblem-icon" size={38}/></span>
+}

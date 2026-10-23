@@ -1,0 +1,92 @@
+import {test,expect} from '@playwright/test'
+import {parseRoute,routePath} from '../src/routeModel'
+async function setup(page:import('@playwright/test').Page){
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'world-user',name:'Minh Anh',email:'world@test.local',role:'admin'}}}))
+ await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
+ await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
+ await page.route('**/api/learning/badges',r=>r.fulfill({json:{badges:[]}}))
+ await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+ await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{serverTime:Date.now(),water:4,fertilizer:1,coins:40,seeds:{daisy:3},plots:[null,null,null],pets:[],animals:{},decorations:[],unlocks:[],harvested:0,history:[],version:1}}}))
+ await page.route('**/api/arena',r=>r.fulfill({json:{serverTime:Date.now(),participants:{count:0,previews:[]},rooms:[],leaderboard:{entries:[],currentUser:null,total:0}}}))
+}
+test('full screen chibi farm map works without atlas images and connects five destinations',async({page})=>{
+ expect(routePath(parseRoute('/world'))).toBe('/world')
+ await setup(page);await page.setViewportSize({width:1440,height:1000})
+ await page.goto('/world')
+ const map=page.getByRole('region',{name:'Bản đồ thế giới tri thức',exact:true})
+ await expect(map.locator('.world-place-art')).toHaveCount(6)
+ await expect(map.locator('.world-place-art img,.world-place-art image')).toHaveCount(0)
+ await expect(map.locator('.world-mascot')).toHaveAttribute('src','/images/world/dua-gold-statue-v1.png')
+ expect(await map.locator('.world-mascot').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
+ await expect(map).not.toContainText('KNOWLEDGE NETWORK')
+ await expect(map.locator('.world-farm-scenery')).toHaveCount(1)
+ await expect(map.locator('a')).toHaveCount(5)
+ await expect(map.getByRole('button',{name:'Khu mua sắm · Đang cập nhật',exact:true})).toBeDisabled()
+ await expect(map.locator('.world-connections .world-route')).toHaveCount(6)
+ const bounds=await page.locator('.knowledge-world-shell').boundingBox()
+ expect(bounds).toEqual({x:0,y:0,width:1440,height:1000})
+ expect(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight)).toBe(true)
+ await expect(map.locator('.world-place-label .lucide')).toHaveCount(0)
+ await expect(map.locator('[data-place="garden"] .world-place-description')).toBeHidden()
+ await page.getByRole('link',{name:'Vào Vườn tri thức',exact:true}).hover()
+ await expect(map.locator('[data-place="garden"] .world-place-description')).toBeVisible()
+ await page.screenshot({path:'/tmp/knowledge-world-farm-desktop.png',fullPage:true})
+ for(const [name,url] of [['Khu tự học','/theory'],['Vườn tri thức','/garden'],['Đấu trường tri thức','/arena'],['Phòng Gym','/practice'],['Sảnh danh vọng','/leaderboard']]){
+  await page.goto('/world')
+  await page.getByRole('link',{name:`Vào ${name}`,exact:true}).click()
+  await expect(page).toHaveURL(new RegExp(`${url}$`))
+ }
+})
+for(const width of [390,320])test(`mobile full screen map supports shortcuts, keyboard and reduced motion at ${width}px`,async({page})=>{
+ await setup(page);await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/world')
+ const map=page.getByRole('region',{name:'Bản đồ thế giới tri thức',exact:true})
+ const start=await map.evaluate(el=>el.scrollLeft)
+ await page.getByRole('button',{name:'Tìm Đấu trường tri thức',exact:true}).click()
+ await expect.poll(()=>map.evaluate(el=>el.scrollLeft)).toBeGreaterThan(start)
+ await expect(page.getByRole('link',{name:'Vào Đấu trường tri thức',exact:true})).toBeFocused()
+ await expect(page.locator('[data-place="arena"] .world-place-description')).toBeVisible()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight)).toBe(true)
+ await page.screenshot({path:`/tmp/knowledge-world-farm-mobile-${width}.png`,fullPage:true})
+ await page.getByRole('button',{name:'Về trung tâm bản đồ',exact:true}).click()
+ await expect.poll(()=>map.evaluate(el=>el.scrollLeft)).toBe(start)
+ await page.getByRole('button',{name:'Tìm Vườn tri thức',exact:true}).click()
+ await expect(page.getByRole('link',{name:'Vào Vườn tri thức',exact:true})).toBeFocused()
+ await page.keyboard.press('Enter');await expect(page).toHaveURL(/\/garden$/)
+})
+test('desktop map can be dragged in a narrow viewport without moving the page',async({page})=>{
+ await setup(page);await page.setViewportSize({width:800,height:650});await page.goto('/world')
+ const map=page.getByRole('region',{name:'Bản đồ thế giới tri thức',exact:true}),before=await map.evaluate(el=>el.scrollLeft)
+ await page.mouse.move(450,340);await page.mouse.down();await page.mouse.move(300,340,{steps:8});await page.mouse.up()
+ await expect.poll(()=>map.evaluate(el=>el.scrollLeft)).toBeGreaterThan(before)
+ expect(await page.evaluate(()=>window.scrollY)).toBe(0)
+})
+
+
+test('village lights and ambient motion highlight Dua without blocking navigation',async({page})=>{
+ await setup(page);await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/world')
+ await expect(page.locator('.world-lantern')).toHaveCount(2)
+ await expect(page.locator('.world-statue')).toHaveCSS('animation-name','none')
+ await expect(page.locator('.world-hub-light')).toBeVisible()
+ for(const selector of ['.world-hub-light','.world-village-life'])await expect(page.locator(selector)).toHaveCSS('pointer-events','none')
+ const animated=['.world-tree-canopy','.world-pond-ripple','.world-cloud-drift','.world-butterfly-flight','.world-windmill-sails','.world-pond-duck','.world-bird-flight']
+ for(const selector of animated)await expect.poll(()=>page.locator(selector).first().evaluate(node=>node.getAnimations().some(a=>a.playState==='running'))).toBe(true)
+ await page.emulateMedia({reducedMotion:'reduce'})
+ for(const selector of animated)await expect(page.locator(selector).first()).toHaveCSS('animation-name','none')
+ await page.getByRole('link',{name:'Vào Sảnh danh vọng',exact:true}).click()
+ await expect(page).toHaveURL(/\/leaderboard$/)
+})
+
+
+for(const size of [{width:3840,height:2160},{width:5120,height:2880}])test(`map fills the viewport when browser zoom exposes ${size.width}px`,async({page})=>{
+ await setup(page);await page.setViewportSize(size);await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/world')
+ await expect.poll(async()=>{const bounds=await page.locator('.knowledge-world-map').boundingBox();return bounds!.height/size.height}).toBeGreaterThan(.95)
+ const bounds=(await page.locator('.knowledge-world-map').boundingBox())!
+ expect(bounds.width/size.width).toBeGreaterThan(.75)
+ expect(bounds.width).toBeLessThanOrEqual(size.width+1)
+ expect(Math.abs(bounds.x+bounds.width/2-size.width/2)).toBeLessThan(2)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight)).toBe(true)
+ await page.getByRole('link',{name:'Vào Đấu trường tri thức',exact:true}).click()
+ await expect(page).toHaveURL(/\/arena$/)
+ await page.goto('/world');await page.setViewportSize({width:1440,height:1000})
+ await expect.poll(async()=>Math.round((await page.locator('.knowledge-world-map').boundingBox())!.width)).toBe(1440)
+})

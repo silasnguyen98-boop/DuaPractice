@@ -1,1 +1,40 @@
 .garden-animal{display:block}.garden-animal>span{display:block;width:100%;height:100%;background-image:url('/images/garden/chibi-animals-v1.webp');background-size:200% 200%;background-repeat:no-repeat;filter:drop-shadow(0 3px 1px #547a2925)}
+
+.garden-pet-nursery { border-top:1px solid #d9d9b6;margin-top:18px;padding-top:16px; }
+.garden-pet-nursery>h3 { margin:0 0 7px;font-size:15px; }
+.garden-pet-nursery>p { font-size:12px;line-height:1.6;margin:0 0 10px; }
+.garden-animal-catalog .garden-pet-nursery article { display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center; }
+.garden-pet-portrait { width:58px;height:60px; }
+.garden-pet-portrait>span { display:block;width:100%;height:100%;transform-origin:50% 100%; }
+.garden-pet-nursery .garden-pet-portrait .garden-animal { width:100%;height:100%; }
+.garden-pet-nursery h4 { margin:0 0 5px;font-size:12px; }
+.garden-pet-nursery article>div>span { font-size:10px; }
+.garden-pet-nursery progress { display:block;width:100%;height:6px;margin-top:8px;accent-color:#73a650; }
+.garden-animal-catalog .garden-pet-nursery button { display:flex;flex-wrap:wrap;justify-content:center;max-width:96px;font-size:11px; }
+.garden-pet-nursery button small { flex-basis:100%;font-size:9px; }
+.garden-animal-flat{filter:none!important;overflow:visible}.garden-animal-flat *{vector-effect:none}.garden-pet-hit{display:block;position:absolute;inset:0;width:100%;height:100%;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer;pointer-events:auto;color:inherit;touch-action:manipulation}.garden-pet-hit:focus-visible{outline:2px solid #4a7f3e;outline-offset:3px;background:#fff7da55}.garden-pet-hit:hover{background:#fff7da25}.garden-pet-detail{text-align:center;color:#596e41}.garden-pet-detail-art{width:150px;height:140px;margin:4px auto 16px}.garden-pet-detail-art .garden-animal{width:100%;height:100%}.garden-pet-detail p{font-size:14px;line-height:1.8}.garden-pet-detail-time{padding:16px;background:#f0f5e5;border:1px solid #d9e3c5;border-radius:14px;margin:18px 0}.garden-pet-detail-time strong{display:block;font-size:24px;color:#5d7e44;margin-bottom:7px;font-variant-numeric:tabular-nums}.garden-pet-detail-time span{font-size:12px}.garden-pet-detail progress{width:100%;height:9px;accent-color:#769e59;margin-top:12px}.garden-pet-detail-actions{display:flex;gap:12px;justify-content:center;margin-top:20px}.garden-pet-detail-actions button{padding:12px 18px;border:1px solid #bdcb9f;border-radius:11px;background:#fffdf3;color:#68804c;font:inherit;font-size:13px;cursor:pointer}.garden-pet-detail-actions .garden-pet-sell{background:#628e49;color:#fff;border-color:#628e49}.garden-pet-detail-actions button:disabled{opacity:.5;cursor:default}.garden-pet-detail-actions button:focus-visible{outline:3px solid #bda25b;outline-offset:3px}.garden-pet-detail-error{background:#fff0e1;color:#a26536;border-radius:10px;padding:12px;font-size:12px!important}
+.garden-pet-detail progress{appearance:none;border:0;border-radius:10px;overflow:hidden;background:#dce6ce}.garden-pet-detail progress::-webkit-progress-bar{background:#dce6ce}.garden-pet-detail progress::-webkit-progress-value{background:#769e59;border-radius:10px}.garden-pet-detail progress::-moz-progress-bar{background:#769e59;border-radius:10px}.garden-pet-detail-actions .garden-pet-sell{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.garden-animal-illustrated{filter:none!important;overflow:visible}.garden-animal-illustrated>svg{display:block;overflow:hidden}.garden-animal-illustrated image{pointer-events:none}.garden-pet-detail-art .garden-animal-illustrated{width:170px;height:156px;margin-left:-10px}
+.garden-inventory-animals article small{display:block;margin-top:5px;font-size:10px;color:#8b9975}
+
+/* SVG joints use illustration coordinates, independent of card/yard sizing. */
+.garden-animal-leg,.garden-animal-head,.garden-animal-tail,.garden-animal-wing{transform-box:view-box;will-change:transform}
+@media(prefers-reduced-motion:reduce){.garden-animal-leg,.garden-animal-head,.garden-animal-tail,.garden-animal-wing{will-change:auto}}
+
+/* Rounded vector parts overlap at hip, knee and ankle; no cut image fragments. */
+.garden-animal-jointed{display:block;overflow:visible;filter:none!important}
+.garden-joint-upper,.garden-joint-lower,.garden-joint-foot{transform-box:view-box;transform-origin:0 0;will-change:transform}
+.garden-fish-tail{transform-origin:83px 61px;animation:garden-fish-fin 1.2s ease-in-out infinite alternate}
+@keyframes garden-fish-fin{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.garden-fish-tail{animation:none}.garden-joint-upper,.garden-joint-lower,.garden-joint-foot{will-change:auto}}
+
+.garden-joint-carriage{transform-box:view-box;transform-origin:0 0}
+
+.garden-animal-capacity{padding:12px 14px;border:1px solid #ddd3a7;border-radius:10px;background:#fff5d5;color:#796337;font-size:12px;line-height:1.7}.garden-animal-buy-reason{display:block;margin-top:5px;color:#9b633a!important}
+
+/* Readiness uses text and a check mark as well as a distinct action color. */
+.garden-overlay-panel .garden-pet-nursery .garden-nursery-sell.is-ready{background:#397b4c;color:#fff;border:1px solid #2f6a40;border-bottom:4px solid #245733;box-shadow:inset 0 1px #ffffff26;font-weight:700;opacity:1;filter:none}
+.garden-overlay-panel .garden-pet-nursery .garden-nursery-sell.is-growing{background:#efeee6;color:#929184;border:1px solid #d5d4c7;border-bottom:3px solid #c7c6b8;box-shadow:none;opacity:1;filter:none;cursor:default}
+.garden-pet-nursery .garden-nursery-sell small{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px}.garden-pet-nursery article.is-ready>div>span{color:#397b4c;font-weight:650}.garden-overlay-panel .garden-pet-nursery .garden-nursery-sell.is-ready:disabled{opacity:.6;cursor:wait}
+.garden-pet-ready{position:absolute;left:50%;top:var(--pet-ready-top,-5px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:3px 7px;border:1.5px solid #fff9de;border-radius:12px;background:#397b4c;color:#fff;box-shadow:0 2px 4px #2e4c292a;font:700 10px/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.garden-roamer>.garden-pet-ready{left:0}.garden-swimmer>.garden-pet-ready{top:-8px;font-size:9px;padding:2px 5px}.garden-pet-ready svg{flex-shrink:0}

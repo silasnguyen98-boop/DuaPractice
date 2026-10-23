@@ -7,6 +7,7 @@ async function auth(page: Page, signedIn = true) {
   await page.route('**/api/learning/enrollments', r => r.fulfill({json:{enrollments:[]}}))
   await page.route('**/api/learning/badges', r => r.fulfill({json:{badges:[]}}))
   await page.route('**/api/notifications**', r => r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+  await page.route('**/api/learning/wealth-leaderboard', r => r.fulfill({json:{entries:[{rank:1,name:'Tài Phiệt',points:1200,isCurrentUser:false}],currentUser:null,total:1}}))
   await page.route('**/api/learning/garden', r => r.fulfill({json:{garden:{coins:0,version:0}}}))
   await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
 }
@@ -18,6 +19,8 @@ for (const width of [1440, 390]) test(`overall leaderboard shows top 3, top 4–
   await page.getByRole('link', { name: 'BXH', exact: true }).click()
   await expect(page).toHaveURL('/leaderboard')
   await expect(page.locator('.leaderboard-podium-card')).toHaveCount(3)
+  await expect(page.locator('.podium-step')).toHaveCount(0)
+  await expect(page.locator('.podium-ribbon').filter({hasText:/^HẠNG 1$/})).toHaveCount(1)
   await expect(page.getByRole('columnheader',{name:'XP',exact:true})).toHaveCount(2)
   await expect(page.getByRole('region', { name: 'Top 3' })).toBeVisible()
   await expect(page.locator('.leaderboard-podium-section h2, .podium-rank')).toHaveCount(0)
@@ -80,14 +83,25 @@ test('the board presents Level first and XP within the same level',async({page})
  const people=[{...current,name:'An',rank:1,level:2,points:190},{...current,name:'Bình',rank:2,level:2,points:110}]
  await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries:people,currentUser:people[1],total:2}}))
  await page.goto('/leaderboard')
- await expect(page.locator('.podium-1')).toContainText('Level 2')
+ await expect(page.locator('.podium-1 .leaderboard-level-badge strong')).toHaveText('2')
  await expect(page.locator('.podium-1 .podium-xp')).toContainText('190')
  await expect(page.locator('.podium-2 .podium-xp')).toContainText('110')
  await expect(page.getByRole('columnheader',{name:'Level',exact:true})).toHaveCount(2)
  await expect(page.locator('.leaderboard-position tbody td').nth(1)).toHaveText('2')
  await expect(page.locator('.leaderboard-position tbody td').last()).toHaveText('110')
- await expect(page.locator('.leaderboard-currencies')).toContainText('Tiền trong game')
- await expect(page.locator('.leaderboard-periods')).toHaveCount(0)
+ await expect(page.getByRole('tab',{name:'BXH Level',exact:true})).toHaveAttribute('aria-selected','true')
+ await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toBeHidden()
+ await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
+ await expect(page.getByRole('tabpanel',{name:'BXH Level',exact:true})).toBeHidden()
+ await expect(page.getByRole('tabpanel',{name:'Top Tài Phiệt',exact:true})).toBeVisible()
+ await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toContainText('1.200')
+ await page.keyboard.press('ArrowLeft')
+ await expect(page.getByRole('tab',{name:'BXH Level',exact:true})).toBeFocused()
+ await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toBeHidden()
+
+ await page.getByRole('button',{name:'Tuần này',exact:true}).click()
+ await expect(page.getByRole('button',{name:'Tuần này',exact:true})).toHaveAttribute('aria-pressed','true')
+ await expect(page.locator('.leaderboard-period-toolbar')).toContainText('trong tuần này')
 })
 
 test('top three use Google avatars and fall back when an image fails', async ({ page }) => {
@@ -98,8 +112,8 @@ test('top three use Google avatars and fall back when an image fails', async ({ 
   await page.route('**/api/learning/leaderboard?*', route => route.fulfill({ json: { entries: people, currentUser: current, total: 3, pointsPerLesson: 10 } }))
   await page.goto('/leaderboard')
   await expect(page.locator('.podium-1 .podium-avatar img')).toHaveAttribute('src', people[0].image!)
-  await expect(page.locator('.podium-2 .podium-avatar')).toHaveText('H')
-  await expect(page.locator('.podium-3 .podium-avatar')).toHaveText('H')
+  await expect(page.locator('.podium-2 .podium-avatar img')).toHaveAttribute('src', '/images/profile/default-avatar-v1.png')
+  await expect(page.locator('.podium-3 .podium-avatar img')).toHaveAttribute('src', '/images/profile/default-avatar-v1.png')
 })
 
 
@@ -116,4 +130,76 @@ test('XP ranking refreshes after learning progress or returning to the page',asy
  points=54
  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
  await expect(score).toHaveText('54')
+})
+
+for(const width of [1440,1010,390])test(`period controls fill three columns and podium scores do not overlap at ${width}px`,async({page})=>{
+ await auth(page)
+ await page.setViewportSize({width,height:900})
+ await page.route('**/api/learning/leaderboard?*',route=>{
+  const period=new URL(route.request().url()).searchParams.get('period')
+  const person={...current,rank:1,name:period==='previous-week'?'Người dẫn đầu tuần trước':period==='week'?'Người dẫn đầu tuần này':'Người dẫn đầu tổng',points:period==='previous-week'?300:period==='week'?100:900}
+  return route.fulfill({json:{entries:[person],currentUser:person,total:1}})
+ })
+ await page.goto('/leaderboard')
+ const controls=page.getByRole('group',{name:'Kỳ xếp hạng'})
+ await expect(controls.getByRole('button')).toHaveCount(3)
+ for(const [label,name] of [['Tuần này','Người dẫn đầu tuần này'],['Tuần trước','Người dẫn đầu tuần trước'],['Tổng','Người dẫn đầu tổng']]){
+  await controls.getByRole('button',{name:label,exact:true}).click()
+  await expect(controls.getByRole('button',{name:label,exact:true})).toHaveAttribute('aria-pressed','true')
+  await expect(page.locator('.podium-1')).toContainText(name)
+ }
+ const group=await controls.boundingBox()
+ const buttons=await controls.getByRole('button').all()
+ const first=await buttons[0].boundingBox(),last=await buttons[2].boundingBox()
+ expect(last!.x+last!.width).toBeGreaterThan(group!.x+group!.width-8)
+ expect(Math.abs(last!.y-first!.y)).toBeLessThan(1)
+ for(const card of await page.locator('.leaderboard-podium-card').all()){
+  const badge=await card.locator('.leaderboard-level-badge').boundingBox(),xp=await card.locator('.podium-xp').boundingBox(),box=await card.boundingBox()
+  expect(xp!.x>=badge!.x+badge!.width||xp!.y>=badge!.y+badge!.height).toBe(true)
+  const details=await card.locator('.podium-details').boundingBox()
+  const portrait=await card.locator('.podium-portrait').boundingBox()
+  expect(details!.y).toBeGreaterThanOrEqual(portrait!.y+portrait!.height)
+  expect(details!.y+details!.height).toBeLessThanOrEqual(box!.y+box!.height)
+  expect(xp!.y+xp!.height).toBeLessThan(box!.y+box!.height-10)
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:`/tmp/dua-board-fixed-${width}.png`,fullPage:true})
+})
+
+for(const width of [1440,390,320])test(`wealth podium and personal rank stay visible in light mode at ${width}px`,async({page})=>{
+ await auth(page)
+ await page.setViewportSize({width,height:900})
+ await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries,currentUser:current,total:25}}))
+ await page.route('**/api/learning/wealth-leaderboard',r=>r.fulfill({json:{entries:entries.slice(0,10).map((entry,index)=>({...entry,points:1200000-index*10000})),currentUser:{...current,points:5800},total:25}}))
+ await page.goto('/leaderboard')
+ await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
+ const panel=page.getByRole('tabpanel',{name:'Top Tài Phiệt',exact:true})
+ await expect(panel.getByRole('region',{name:'Top 3 Tài Phiệt'})).toBeVisible()
+ await expect(panel.locator('.podium-1')).toContainText('1.200.000')
+ await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('#25')
+ await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('5.800 DUA')
+ await expect(panel.getByRole('link',{name:'Ghé khu vườn'})).toHaveAttribute('href','/garden')
+ for(const card of await panel.locator('.leaderboard-podium-card').all()){
+  const box=(await card.boundingBox())!
+  expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width)
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:`/tmp/dua-wealth-arena-${width}.png`,fullPage:true})
+})
+
+test('wealth failure and malformed data show a retry message and recover',async({page})=>{
+ await auth(page)
+ await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries,currentUser:current,total:25}}))
+ let mode='failure'
+ await page.route('**/api/learning/wealth-leaderboard',r=>r.fulfill(mode==='failure'?{status:500,json:{}}:mode==='malformed'?{json:{entries:null}}:{json:{entries:[{...current,points:500}],currentUser:{...current,points:500},total:1}}))
+ await page.goto('/leaderboard')
+ await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
+ await expect(page.getByRole('alert')).toContainText('Chưa tải được BXH Tài Phiệt')
+ mode='malformed'
+ await page.getByRole('button',{name:'Tải lại Tài Phiệt'}).click()
+ await expect(page.getByRole('alert')).toContainText('Chưa tải được BXH Tài Phiệt')
+ mode='success'
+ await page.getByRole('button',{name:'Tải lại Tài Phiệt'}).click()
+ await expect(page.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('500 DUA')
+ await expect(page.getByRole('alert')).toHaveCount(0)
 })

@@ -1,3 +1,4 @@
+import { hasCourseTier } from './courseAccess'
 import {useAuth} from './authState'
 import CoursePrice from './CoursePrice'
 import type { ReactNode } from 'react'
@@ -21,7 +22,7 @@ export default function CourseAccessGate({route,children}:{route:ReturnType<type
   }
   if(!course) return children
   const enrollment=enrollments.find(item=>item.course===course.id)
-  if(!error && !loading && enrollment?.status==='approved' && (!isProOnlyCourse(course.id) || user?.role==='student' || user?.role==='admin')) return children
+  if(!error && !loading && enrollment?.status==='approved' && (!isProOnlyCourse(course.id) || hasCourseTier(user?.role, course.id))) return children
   const approval=(courses.find(item=>item.id===course.id)??course).mode==='approval'
   const pending=enrollment?.status==='pending', rejected=enrollment?.status==='rejected'
   return <div className="app-shell general-shell course-access-shell"><AppNavigation hideEnrollment language={route.language} section={route.section} onLanguage={route.setLanguage} onSection={route.setSection} trail="Ghi danh lớp học"/><main className="course-access-preview"><a className="course-access-back" href={course.id.startsWith('practice/') ? '/practice' : '/theory'}><ArrowLeft size={16}/>Về danh sách lớp học</a><div className="course-access-card"><header className="course-access-heading"><span className="course-access-icon"><GraduationCap size={26}/></span><div><span className="eyebrow">{course.kind}</span><h1>{course.title}</h1></div></header><CoursePrice course={course.id}/>

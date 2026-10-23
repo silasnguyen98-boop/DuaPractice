@@ -110,7 +110,7 @@ Truy cập `/admin` bằng tài khoản có role `admin`. Menu tài khoản ch�
 
 Trang admin dùng menu chức năng bên trái và vùng nội dung riêng: Tổng quan (`/admin`), Ghi danh lớp học (`/admin?tab=enrollments`), Người dùng (`/admin?tab=users`) và Tài khoản quản trị (`/admin?tab=account`). Trên điện thoại, menu chuyển thành thanh ngang. URL giữ mục đang chọn khi tải lại và hỗ trợ Back/Forward.
 
-Trang admin có danh sách người dùng (50 tài khoản/trang), tìm kiếm theo tên/email và đổi role `guest`, `student`, `admin`. Các API `GET /api/admin/users` và `PATCH /api/admin/users/:id/role` yêu cầu role admin hiện tại; thao tác đổi role yêu cầu cùng origin. Không thể hạ quyền quản trị viên cuối cùng. Role mới có hiệu lực ngay trên các yêu cầu server tiếp theo của phiên đăng nhập hiện tại.
+Trang admin có danh sách người dùng (50 tài khoản/trang), tìm kiếm theo tên/email và đổi role `guest` (Free), `plus` (Plus), `student` (Pro), `admin`. Các API `GET /api/admin/users` và `PATCH /api/admin/users/:id/role` yêu cầu role admin hiện tại; thao tác đổi role yêu cầu cùng origin. Không thể hạ quyền quản trị viên cuối cùng. Role mới có hiệu lực ngay trên các yêu cầu server tiếp theo của phiên đăng nhập hiện tại.
 
 ### Ghi danh lớp học
 
@@ -246,3 +246,12 @@ Minh họa được sinh bằng `node scripts/generate-sql-basic-visuals.mjs` kh
 Thông tin thẻ lớp tại Theory được quản lý ở `/admin?tab=theory-courses`. Bảng SQLite `theory_courses` lưu tên, mô tả, nhãn, cấp độ, thứ tự, trạng thái hiển thị và người/thời gian chỉnh sửa. Dữ liệu khởi tạo lấy từ `server/theory-catalog.json` (sinh khi build), chỉ chèn lớp chưa có và không ghi đè thay đổi của admin. `GET/PATCH /api/admin/theory-courses` yêu cầu quyền admin; PATCH kiểm tra same-origin và dữ liệu. API công khai `/api/learning/courses` trả `theoryCards` cho thư viện; tên lớp chính đồng bộ với ghi danh, My Learning và breadcrumb. Ẩn thẻ chỉ bỏ khỏi thư viện, không xóa bài, ghi danh hoặc thu hồi quyền học. Nội dung bài học vẫn quản lý trong source.
 
 Lớp Toán ứng dụng cho Phân tích dữ liệu: `/theory/applied-math`, 12 nhóm × 3 bài = 36 bài. Chương trình ở `src/appliedMathCurriculum.ts`, bài tập/đáp án ở `src/appliedMathLessons.ts`. Mỗi bài gồm câu hỏi, đơn vị, kết quả số và lời giải; nhập đúng lưu hoàn thành vào `theory/applied-math`. Chấp nhận dấu phẩy hoặc chấm thập phân, không nhận dấu phân cách hàng nghìn. Bài tập minh họa dùng dữ liệu giả lập. Lớp thuộc Học tư duy, mặc định miễn phí và mở sau ghi danh; admin có thể sửa thông tin/học phí như các lớp khác.
+
+### Gói tài khoản Plus
+
+Thứ tự gói trên trang nâng cấp: **Free → Plus → Pro**. Admin có thể cấp Plus trong `/admin?tab=users` hoặc dùng `node server/set-role.mjs learner@example.com plus`. Plus mở các lớp tự học (`theory/`) và thực hành (`practice/`) sau khi ghi danh, kể cả lớp cần duyệt trước đây. Plus không mở nội dung chỉ dành cho admin, lớp đang cập nhật hay E-learning dành riêng cho Pro. Lớp Zoom vẫn cần ghi danh và duyệt riêng. Plus chưa có giá hoặc thời hạn tự động; thay đổi này không tự nâng cấp tài khoản hiện có.
+
+Khi khởi động, server tự bổ sung Plus vào ràng buộc role của SQLite bằng migration trong transaction, giữ nguyên tài khoản, phiên đăng nhập, ghi danh và khóa ngoại.
+
+
+Lớp thực hành **Thực hành SQL trên bộ dữ liệu Marketing** tại `/practice/sql-marketing`: 40 tình huống do tác giả cung cấp, 4 cấp độ, 11 bảng liên quan và ba bộ dữ liệu kiểm chứng trên SQL Server thật. Tự chọn bảng, khóa JOIN và cách truy vấn; có sơ đồ/từ điển dữ liệu, gợi ý, lời giải, chạy/chấm bài và lưu tiến độ riêng. Xem [quy ước và kiểm chứng](docs/sql-marketing.md). `npm run check:sql-marketing` kiểm tra 120 lượt native cùng đối soát doanh thu, attribution, giỏ hàng và bất thường theo ngày.

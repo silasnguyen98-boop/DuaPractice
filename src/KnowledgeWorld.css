@@ -1,0 +1,95 @@
+.knowledge-world-shell{--world-ink:#304d32;--world-muted:#506c41;--world-accent:#3f854b;position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#acd87e;color:var(--world-ink);font-family:Inter,system-ui,sans-serif}
+.knowledge-world-viewport{display:flex;position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pan-y;cursor:grab}
+.knowledge-world-viewport::-webkit-scrollbar{display:none}.knowledge-world-viewport.is-dragging{cursor:grabbing;user-select:none}
+.knowledge-world-stage{position:relative;flex:0 0 auto;margin:auto}
+.knowledge-world-map{position:relative;width:1280px;height:940px;transform-origin:0 0;background:radial-gradient(ellipse at 50% 42%,#edffc1aa,transparent 70%),#acd87e}
+.world-farm-scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.world-topbar{position:absolute;z-index:10;top:max(20px,env(safe-area-inset-top));left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none}
+.world-topbar>a,.world-heading{pointer-events:auto;background:#fff8e7f2;border:2px solid #b6bc8c;box-shadow:0 3px 0 #8f9b6b26;border-radius:16px}
+.world-topbar a{text-decoration:none;color:#617446;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;font-size:13px;font-weight:700}
+.world-topbar .world-account{width:44px;padding:0}
+.world-heading{display:flex;align-items:center;gap:10px;padding:12px 17px;color:#83985a}
+.world-heading h1{font-size:15px;line-height:1.3;font-weight:750;margin:0;color:#596844;letter-spacing:-.2px}
+.world-heading>span{font-size:9px;letter-spacing:1px;color:#8c946d;border-left:1px solid #d4d8b9;padding-left:12px;margin-left:5px}
+.world-connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 0 #c0ba8b)}
+.world-connections .world-route{stroke:#f2d092;stroke-width:18;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.world-connections circle{fill:#dfcc9b;opacity:.7}.world-connections .is-planned path{stroke:#e5d5a9;stroke-width:20}
+.world-hub{position:absolute;z-index:1;transform:translate(-50%,-50%);width:174px;height:188px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.world-hub:before{content:'';position:absolute;z-index:-1;bottom:40px;width:100px;height:24px;border-radius:50%;background:#837a4c33}
+.world-hub .world-mascot{display:block;width:116px;height:132px;object-fit:contain;filter:drop-shadow(0 3px 0 #89975b25);flex-shrink:0;user-select:none}
+.knowledge-world-destination{position:absolute;z-index:2;transform:translate(-50%,-50%);width:300px;height:270px;color:var(--world-accent)}
+.world-place-link{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;box-sizing:border-box;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;border-radius:25px;outline-offset:7px;user-select:none;-webkit-tap-highlight-color:transparent}
+.world-place-art{display:block;width:300px;height:234px;overflow:visible;transition:transform .25s ease,filter .25s ease;flex-shrink:0;filter:drop-shadow(0 3px 1px #7b885318)}
+.world-wood-sign{position:relative;isolation:isolate;display:grid;place-items:center;width:max-content;min-width:136px;max-width:248px;box-sizing:border-box;padding:8px 20px 10px;color:#624624;flex-shrink:0;font-family:'Arial Rounded MT Bold','Trebuchet MS','IBM Plex Sans',sans-serif}
+.world-wood-sign>svg{position:absolute;inset:0 auto auto 0;width:100%;height:calc(100% + 18px);z-index:-1;overflow:visible;pointer-events:none}
+.world-wood-sign>strong{font-size:14px;line-height:1.3;font-weight:800;letter-spacing:.1px;white-space:nowrap;text-shadow:0 1px #fff0c380}
+.world-place-label{margin-top:-23px;transform:rotate(-1deg);transition:filter .2s}
+.knowledge-world-destination:nth-of-type(2n) .world-place-label{transform:rotate(1deg)}
+.world-place-description{position:absolute;top:calc(100% + 3px);left:50%;transform:translate(-50%,3px);max-width:250px;width:max-content;box-sizing:border-box;padding:6px 10px;border:1px solid #bda577;border-radius:8px;background:#fff8e4;color:#6e633f;font-size:11px;line-height:1.5;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s}
+.world-place-link:hover .world-place-description,.world-place-link:focus .world-place-description{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.world-place-link:hover .world-place-label,.world-place-link:focus-visible .world-place-label{filter:brightness(1.07)}
+.is-open .world-place-link:hover .world-place-art,.is-open .world-place-link:focus-visible .world-place-art{filter:drop-shadow(4px 9px 3px #47603b30)}
+.world-place-status{font-size:9px;color:#725634;margin-top:16px;padding:2px 7px;background:#f9e7bd;border:1px solid #bb9d68;border-radius:4px;transform:rotate(-2deg)}
+.is-building .world-place-link{cursor:default}.is-building .world-place-art{filter:saturate(.7) drop-shadow(0 3px 1px #7b885318)}
+.world-controls{position:absolute;z-index:10;bottom:max(20px,env(safe-area-inset-bottom));left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;pointer-events:none}
+.world-controls nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;border:2px solid #b5bf8e;border-radius:17px;padding:5px;background:#fff8e9f5;box-shadow:0 3px 0 #8f9b6b26;pointer-events:auto;max-width:calc(100% - 190px)}
+.world-controls nav::-webkit-scrollbar{display:none}.world-controls button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:11px;background:none;color:#788854;padding:11px 12px;font:inherit;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:42px}
+.world-controls button:hover{background:#e6edcc;color:#5f7740}.world-map-tools{display:flex;align-items:center;gap:15px;pointer-events:auto}.world-map-tools>span{display:flex;align-items:center;gap:6px;font-size:10px;color:#7c8b5d;background:#dce7c1c9;padding:5px 8px;border-radius:8px}.world-map-tools>button{width:46px;height:46px;padding:0;border:2px solid #b5bf8e;background:#fff8e9f5;box-shadow:0 3px 0 #8f9b6b26;border-radius:14px}
+.knowledge-world-shell a:focus-visible,.knowledge-world-shell button:focus-visible,.knowledge-world-viewport:focus-visible{outline:3px solid #6c9455;outline-offset:4px}
+@media(max-width:700px){.world-topbar{top:max(12px,env(safe-area-inset-top));left:12px;right:12px;gap:8px}.world-topbar a{padding:0 10px;min-height:42px}.world-topbar .world-back span{display:none}.world-topbar .world-back{width:42px;padding:0}.world-heading{gap:7px;padding:12px}.world-heading h1{font-size:12px}.world-heading>span{display:none}.world-heading>svg{width:14px}.world-topbar .world-account{width:42px}.world-controls{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:8px;align-items:flex-end}.world-controls nav{max-width:calc(100% - 54px);padding:4px;gap:0}.world-controls nav button{padding:10px;gap:6px;font-size:10px}.world-controls nav button span{max-width:112px}.world-map-tools>span{display:none}.world-map-tools>button{height:52px}}
+@media(prefers-reduced-motion:reduce){.world-place-art,.world-place-label{transition:none!important}.is-open .world-place-link:hover .world-place-art,.is-open .world-place-link:focus-visible .world-place-art{transform:none}}
+
+.world-place-art{filter:drop-shadow(0 4px 1px #3d6d3826)}
+
+.world-village-foreground{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.world-connections{filter:drop-shadow(0 2px 0 #a9956b66)}
+.world-connections .world-plaza-edge{fill:#cfb47a}.world-connections .world-plaza{fill:#f9e6b2;stroke:#e0bd7a;stroke-width:2}.world-connections .world-plaza-ring{fill:none;stroke:#fff6d9;stroke-width:2;stroke-dasharray:8 3}
+.world-place-art{filter:drop-shadow(4px 9px 3px #47603b24)}
+
+.world-hub{z-index:3}
+.world-village-foreground{z-index:3}
+
+
+.world-hub-light{position:absolute;z-index:1;width:360px;height:300px;transform:translate(-50%,-42%);border-radius:50%;background:radial-gradient(ellipse at 50% 65%,#fff8c1b3 0%,#fff2a94d 38%,#fff4bb00 70%);pointer-events:none}
+.world-hub .world-mascot{filter:drop-shadow(0 0 9px #fff8cdcc) drop-shadow(0 3px 2px #8e734533);animation:none}
+.world-lantern-glow{animation:world-lantern-warmth 4s ease-in-out infinite alternate}
+.world-tree-canopy{transform-box:fill-box;transform-origin:50% 100%;animation:world-leaves-sway 7s ease-in-out infinite alternate}
+.world-farm-scenery>g:nth-of-type(2n) .world-tree-canopy{animation-delay:-3s;animation-duration:9s}
+.world-pond-shimmer{animation:world-water-shine 4s ease-in-out infinite alternate}
+.world-pond-ripple{transform-box:fill-box;transform-origin:center;animation:world-ripple 5.5s ease-out infinite}.world-pond-ripple.ripple-delayed{animation-delay:-2.8s}
+.world-village-life{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.world-cloud-drift{animation:world-cloud-drift 35s ease-in-out infinite alternate}.world-cloud-late{animation-delay:-16s;animation-duration:43s}
+.world-butterfly-flight{animation:world-butterfly-flight 12s ease-in-out infinite}.world-butterfly-wing{transform-box:fill-box;transform-origin:center;animation:world-butterfly-flap .4s ease-in-out infinite alternate}
+@keyframes world-dua-breathe{0%,100%{transform:rotate(-.5deg) scale(1)}50%{transform:rotate(.7deg) scale(1,1.015)}}
+@keyframes world-lantern-warmth{from{opacity:.7}to{opacity:1}}
+@keyframes world-leaves-sway{from{transform:rotate(-1deg)}to{transform:rotate(1.1deg)}}
+@keyframes world-water-shine{from{opacity:.45}to{opacity:1}}
+@keyframes world-ripple{0%{transform:scale(.5);opacity:0}20%{opacity:.65}100%{transform:scale(1.8);opacity:0}}
+@keyframes world-cloud-drift{from{transform:translateX(-18px)}to{transform:translateX(35px)}}
+@keyframes world-butterfly-flight{0%,100%{transform:translate(0,0) rotate(-8deg)}30%{transform:translate(25px,-17px) rotate(10deg)}65%{transform:translate(-16px,-28px) rotate(-5deg)}}
+@keyframes world-butterfly-flap{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.world-tree-canopy,.world-pond-ripple,.world-pond-shimmer,.world-cloud-drift,.world-butterfly-flight,.world-butterfly-wing,.world-lantern-glow,.world-hub .world-mascot{animation:none!important}.world-pond-ripple{opacity:.35}}
+
+.world-hub .world-hub-sign{margin-top:0;transform:rotate(-2deg);min-width:145px;padding:7px 17px 9px}
+.world-hub .world-hub-sign>strong{font-size:14px}
+.world-hub .world-hub-sign>svg{height:calc(100% + 14px)}
+@media(prefers-reduced-motion:reduce){.world-place-description{transition:none!important}}
+
+.world-hub .world-statue{width:148px;height:172px;animation:none;filter:drop-shadow(0 0 8px #fff6b58c) drop-shadow(2px 4px 2px #98723d40)}
+.world-hub{height:220px;transform:translate(-50%,-62%)}
+.world-monument-spark{position:absolute;width:10px;height:10px;background:#fff9d2;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:world-monument-glint 5s ease-in-out infinite;pointer-events:none}
+.world-monument-spark.spark-one{left:56px;top:36px}.world-monument-spark.spark-two{right:45px;top:109px;animation-delay:-2.5s;width:7px;height:7px}
+.world-pond-duck{animation:world-duck-paddle 16s ease-in-out infinite}
+.world-windmill-sails{transform-box:view-box;transform-origin:0px -13px;animation:world-windmill-turn 18s linear infinite}
+.world-bird-flight{animation:world-birds-cruise 24s ease-in-out infinite alternate}.world-bird-wings{transform-box:fill-box;transform-origin:center;animation:world-birds-flap .9s ease-in-out infinite alternate}
+.world-banner-flutter{transform-box:fill-box;transform-origin:0% 50%;animation:world-banner-flutter 3s ease-in-out infinite alternate}
+.world-smoke-puff{animation:world-smoke-rise 5s ease-out infinite}
+@keyframes world-monument-glint{0%,40%,80%,100%{opacity:0;transform:scale(.35)}55%{opacity:.9;transform:scale(1)}}
+@keyframes world-duck-paddle{0%,100%{transform:translate(-13px,0)}45%{transform:translate(15px,-9px)}70%{transform:translate(6px,4px)}}
+@keyframes world-windmill-turn{to{transform:rotate(360deg)}}
+@keyframes world-birds-cruise{from{transform:translate(-60px,0)}to{transform:translate(100px,-16px)}}
+@keyframes world-birds-flap{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@keyframes world-banner-flutter{from{transform:skewY(-5deg) scaleX(.95)}to{transform:skewY(5deg) scaleX(1)}}
+@keyframes world-smoke-rise{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.45}100%{opacity:0;transform:translate(13px,-33px) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.world-monument-spark,.world-pond-duck,.world-windmill-sails,.world-bird-flight,.world-bird-wings,.world-banner-flutter,.world-smoke-puff{animation:none!important}.world-monument-spark,.world-smoke-puff{opacity:0}}

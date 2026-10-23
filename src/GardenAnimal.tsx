@@ -1,5 +1,7 @@
+import GardenPremiumAnimal from './GardenPremiumAnimal'
+import GardenJointAnimal,{GardenJointFish} from './GardenJointAnimal'
 import './GardenAnimal.css'
-const positions:Record<string,string>={chicken:'0% 0%',rabbit:'100% 0%',duck:'0% 100%',cow:'100% 100%'}
-export default function GardenAnimal({animal,className=''}:{animal:string;className?:string}){
- return <span className={`garden-animal ${className}`} aria-hidden="true"><span style={{backgroundPosition:positions[animal]??positions.chicken}}/></span>
+import GardenSnake from './GardenSnake'
+export default function GardenAnimal({animal,className='',growth=1,articulated:_articulated=false}:{animal:string;className?:string;growth?:number;articulated?:boolean}){
+ return animal==='peacock'||animal==='deer'?<GardenPremiumAnimal animal={animal} className={className}/>:animal==='snake'?<GardenSnake className={className} growth={growth}/>:animal==='goldfish'||animal==='koi'?<GardenJointFish animal={animal} className={className} growth={growth}/>:<GardenJointAnimal animal={animal} className={className} growth={growth}/>
 }

@@ -170,6 +170,14 @@
     "mode": "open"
   },
   {
+    "id": "practice/sql-marketing",
+    "title": "Thực hành SQL trên bộ dữ liệu Marketing",
+    "kind": "Thực hành",
+    "path": "/practice/sql-marketing",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
     "id": "practice/sql-advanced",
     "title": "SQL nâng cao",
     "kind": "Thực hành",

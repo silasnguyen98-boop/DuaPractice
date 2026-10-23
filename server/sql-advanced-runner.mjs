@@ -2,9 +2,11 @@ import sql from 'mssql'
 import { randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 const catalog=JSON.parse(readFileSync(new URL('./sql-advanced-catalog.json',import.meta.url),'utf8'))
+export const marketingCatalog=JSON.parse(readFileSync(new URL('./sql-marketing-catalog.json',import.meta.url),'utf8'))
 const theoryLessons=JSON.parse(readFileSync(new URL('./sql-theory-catalog.json',import.meta.url),'utf8'))
 let goldens={}
 try { goldens=JSON.parse(readFileSync(new URL('./sql-advanced-expected.json',import.meta.url),'utf8')) } catch { /* validation generates reference results before deployment */ }
+try{Object.assign(goldens,JSON.parse(readFileSync(new URL('./sql-marketing-expected.json',import.meta.url),'utf8')))}catch{/* Reference validation writes the Marketing key before release. */}
 export const advancedCatalog=catalog
 export function splitBatches(code) {
   const chunks=[]; let lines=[], quoted=false, block=false
@@ -25,7 +27,7 @@ export function splitBatches(code) {
   if(chunks.length>24)throw new Error('Tối đa 24 batch GO mỗi lượt chạy.')
   return chunks
 }
-const val=value=>value===undefined||value===null?null:value instanceof Date?value.toISOString().slice(0,10):typeof value==='boolean'?Number(value):typeof value==='bigint'?String(value):Buffer.isBuffer(value)?value.toString('hex'):value
+const val=value=>value===undefined||value===null?null:value instanceof Date?(value.toISOString().endsWith('T00:00:00.000Z')?value.toISOString().slice(0,10):value.toISOString().replace('T',' ').replace('Z','')):typeof value==='boolean'?Number(value):typeof value==='bigint'?String(value):Buffer.isBuffer(value)?value.toString('hex'):value
 function batch(pool,code,deadline) {
   const left=deadline-Date.now()
   if(left<=0)throw new Error('Lượt chạy vượt giới hạn 45 giây.')
@@ -62,6 +64,7 @@ const ident=name=>'['+name.replaceAll(']',']]')+']'
 function setupSql(tables){
   return 'SET NOCOUNT ON;\n'+tables.map(table=>{
     const cols=table.columns.map((name,i)=>{
+      if(table.types?.[i])return ident(name)+' '+table.types[i]
       let type
       if(/Date$|MonthStart|SignupDate/.test(name))type='DATE'
       else if(table.rows.some(row=>typeof row[i]==='number'))type=/ID$|Quantity|Stock/.test(name)?'INT':'DECIMAL(18,2)'
@@ -71,7 +74,7 @@ function setupSql(tables){
       return ident(name)+' '+type+' NULL'
     })
     const inserts=table.rows.length?'\nINSERT INTO dbo.'+ident(table.name)+' VALUES '+table.rows.map(row=>'('+row.map(literal).join(',')+')').join(',')+';':''
-    return 'CREATE TABLE dbo.'+ident(table.name)+'('+cols.join(',')+');'+inserts
+    return 'CREATE TABLE dbo.'+ident(table.name)+'('+[...cols,...(table.constraints??[])].join(',')+');'+inserts
   }).join('\n')
 }
 function signature(result,ordered){
@@ -87,7 +90,8 @@ export function createAdvancedRunner(config={}){
   const common={server,port,options:{encrypt:true,trustServerCertificate:true,useUTC:true,cancelTimeout:2000},connectionTimeout:15000,requestTimeout:6000,arrayRowMode:true}
   const manager=()=>managerPromise??=new sql.ConnectionPool({...common,user:'sa',password,database:'master',pool:{max:2,min:0,idleTimeoutMillis:10000}}).connect().catch(error=>{managerPromise=undefined;throw error})
   async function runFixture(lesson,code,index,jobDeadline=Date.now()+45000){
-    const fixture=catalog.fixtures[index]
+    const source=lesson.datasetId==='marketing'?marketingCatalog:catalog
+    const fixture=source.fixtures[index]
     const name='lab_'+randomBytes(12).toString('hex'),login=name+'_u',pass='Dua!'+randomBytes(24).toString('hex')
     const owner=await manager();let learner=null,setup=null,created=false,loginCreated=false
     const deadline=Math.min(Date.now()+45000,jobDeadline)
@@ -138,7 +142,8 @@ export function createAdvancedRunner(config={}){
   return {
     async validateReference(lesson,index){return runFixture(lesson,lesson.answer,index)},
     async run({lessonId,code,check=false}){
-      const lesson=catalog.lessons.find(l=>l.id===lessonId)??theoryLessons.find(l=>l.id===lessonId)
+      const lesson=catalog.lessons.find(l=>l.id===lessonId)??theoryLessons.find(l=>l.id===lessonId)??marketingCatalog.lessons.find(l=>l.id===lessonId)
+      const source=lesson?.datasetId==='marketing'?marketingCatalog:catalog
       if(!lesson)throw Object.assign(new Error('Bài SQL nâng cao không hợp lệ.'),{status:400})
       if(typeof code!=='string'||!code.trim()||code.length>40000)throw Object.assign(new Error('SQL cần có nội dung và tối đa 40000 ký tự.'),{status:400})
       if(active>=1)throw Object.assign(new Error('SQL lab đang có lượt chạy. Hãy thử lại sau vài giây.'),{status:429})
@@ -146,21 +151,21 @@ export function createAdvancedRunner(config={}){
       active++
       try{
         let first;const tests=[];const jobDeadline=Date.now()+45000
-        for(let i=0;i<(check?catalog.fixtures.length:1);i++){
+        for(let i=0;i<(check?source.fixtures.length:1);i++){
           try{
             const actual=await runFixture(lesson,code,i,jobDeadline);first??=actual
             if(check){
               const expected=goldens[lessonId][i]
-              tests.push({label:catalog.fixtures[i].label,passed:signature(actual.result,lesson.ordered)===signature(expected.result,lesson.ordered)})
+              tests.push({label:source.fixtures[i].label,passed:signature(actual.result,lesson.ordered)===signature(expected.result,lesson.ordered)})
               actual.inspections.forEach((inspection,j)=>{
                 const expectedValue=expected.inspections[j].value
                 const passed=typeof inspection.value==='boolean'?inspection.value:signature(inspection.value,lesson.checks[j].kind==='call'?Boolean(lesson.ordered):true)===signature(expectedValue,lesson.checks[j].kind==='call'?Boolean(lesson.ordered):true)
-                tests.push({label:catalog.fixtures[i].label+' · '+inspection.label,passed,...(inspection.error?{error:inspection.error}:{})})
+                tests.push({label:source.fixtures[i].label+' · '+inspection.label,passed,...(inspection.error?{error:inspection.error}:{})})
               })
             }
           }catch(error){
             if(!check||i===0)throw error
-            tests.push({label:catalog.fixtures[i].label,passed:false,error:error.message.slice(0,1000)})
+            tests.push({label:source.fixtures[i].label,passed:false,error:error.message.slice(0,1000)})
           }
         }
         return {...first,tests:check?tests:null}

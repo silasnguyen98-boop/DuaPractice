@@ -1,0 +1,155 @@
+.garden-world-viewport { width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#789c53 #d8e7be; }
+.garden-world-viewport:focus-visible { outline:3px solid #26744b;outline-offset:-3px; }
+.garden-world-canvas { width:100%;min-width:1200px;container: garden-canvas / inline-size; }
+.garden-pan-hint { display:none; }
+@media(max-width:1199px) {
+ .garden-pan-hint { display:block;margin:0;padding:8px 16px;background:#edf4dc;color:#405e2b;text-align:center;font-size:12px; }
+}
+/* Game HUD and continuous playfield, following the supplied farm reference. */
+.garden-reference-world {
+  position:relative;
+  min-height:max(760px,calc(100svh - 64px));
+  background:#abd26c url('/images/garden/world-shop-v5.png') center/100% 100% no-repeat;
+  color:#573d23;
+  overflow:hidden;
+  padding:0 0 22px!important;
+}
+.garden-screen-reader { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.garden-play-hud { display:flex;align-items:flex-start;gap:18px;padding:22px 28px;position:relative;z-index:5; }
+.garden-play-hud button,.garden-play-mission,.garden-play-dock button {
+  font:inherit;color:#573d23;border:3px solid #b6b69a;border-bottom-width:5px;border-radius:25px;
+  background:linear-gradient(130deg,#fffef3,#f8f3e4);box-shadow:inset 0 2px #fff,0 4px 0 #698d4620;cursor:pointer;
+}
+.garden-player-card { display:flex;align-items:center;gap:13px;padding:9px 18px 9px 9px;min-width:255px;max-width:320px;text-align:left; }
+.garden-player-avatar { display:grid;place-items:center;width:66px;height:66px;border:3px solid #d1bb8b;border-radius:50%;background:#c8e9ac;overflow:hidden;flex-shrink:0; }
+.garden-player-avatar img { width:100%;height:100%;object-fit:cover; }
+.garden-player-avatar svg { width:36px;height:36px;color:#3a974c; }
+.garden-player-card>span:last-child { display:grid;gap:6px;flex:1;min-width:0; }
+.garden-player-card strong { font-size:24px;line-height:1.15; }
+.garden-player-card small { display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;color:#8a775d; }
+.garden-reference-world progress { appearance:none;border:0;border-radius:20px;overflow:hidden;background:#e6d9ba;height:12px;width:100%; }
+.garden-reference-world progress::-webkit-progress-bar { background:#e6d9ba; }
+.garden-reference-world progress::-webkit-progress-value { background:linear-gradient(#7bce70,#4ab75b);border:1px solid #4d9b51;border-radius:20px; }
+.garden-reference-world progress::-moz-progress-bar { background:#63c36a;border-radius:20px; }
+.garden-play-resources { display:flex;gap:14px;margin:3px 0 0 auto; }
+.garden-play-hud .garden-play-resource { display:flex;align-items:center;gap:12px;padding:7px 8px 7px 12px;min-width:145px;border-radius:40px; }
+.garden-play-resource>svg { width:36px;height:36px;stroke-width:2.5;filter:drop-shadow(0 2px 0 #805e2630); }
+.garden-play-resource.coins>svg { color:#d99c13;fill:#ffda55; }.garden-play-resource.water>svg { color:#268ec4;fill:#7edcfe; }.garden-play-resource.fertilizer>svg { color:#609b40;fill:#a8d672; }
+.garden-play-resource strong { font-size:24px;flex:1;font-variant-numeric:tabular-nums; }
+.garden-resource-add { display:grid;place-items:center;background:linear-gradient(#74d77e,#37b554);border:3px solid #258548;border-radius:50%;width:34px;height:34px;color:white; }
+.garden-resource-add svg { width:24px;height:24px;stroke-width:4; }
+.garden-play-menu { display:flex;gap:8px;padding-top:3px; }
+.garden-play-menu button { display:grid;place-items:center;width:54px;height:60px;border-radius:18px; }
+.garden-play-menu svg { width:26px;height:26px;color:#81603d; }
+.garden-reference-world .garden-v2-content { position:relative;padding:0;margin:0; }
+.garden-reference-world .garden-field { padding-top:0; }
+.garden-reference-world .garden-field-heading { background:none;border:0;padding:0;position:absolute;left:24px;bottom:80px;z-index:4; }
+.garden-reference-world .garden-field-heading>div:first-child { display:none; }
+.garden-reference-world .garden-field-tools { flex-direction:column;gap:8px; }
+.garden-reference-world .garden-field-tools button { background:#fff9e8ed;border:2px solid #b9b08b;border-bottom-width:4px;color:#715334;max-width:175px; }
+/* A small field selector keeps the scenery visible above the plots. */
+.garden-reference-world .garden-area-bar { position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;margin:110px auto 0;width:fit-content;max-width:calc(100% - 32px);box-sizing:border-box;padding:6px 8px 6px 14px;border:1px solid #bda071;border-bottom:3px solid #ad8b59;border-radius:18px;background:#fff7df;color:#806440;box-shadow:0 3px 8px #66502c16,inset 0 1px #fffdf4;font-size:11px; }
+.garden-reference-world .garden-area-bar label { gap:8px;font-weight:700;white-space:nowrap; }
+.garden-reference-world .garden-area-bar select { min-height:32px;padding:5px 24px 5px 10px;border:1px solid #d9c49a;border-radius:10px;background:#f4e8c8;color:#62492c;font:inherit;font-weight:700;cursor:pointer; }
+.garden-reference-world .garden-area-summary { padding-left:12px;border-left:1px solid #dfcda7;font-size:10px;white-space:nowrap; }
+.garden-reference-world .garden-area-bar>div { gap:4px;margin-left:0; }
+.garden-reference-world .garden-area-bar button { width:30px;height:30px;border:1px solid #d2b98b;border-bottom-width:2px;border-radius:10px;color:#755532;background:#fffbef;transition:background .15s,transform .15s; }
+.garden-reference-world .garden-area-bar button:hover:not(:disabled) { background:#eddfb6;transform:translateY(-1px); }
+.garden-reference-world .garden-area-bar button:disabled { opacity:.35;cursor:default; }
+.garden-reference-world .garden-area-bar :is(select,button):focus-visible { outline:2px solid #658445;outline-offset:3px; }
+.garden-reference-world .garden-yard { width:100%;min-height:0;overflow:visible;background:none; }
+.garden-reference-world .garden-yard .garden-field-grid { display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px 12px;width:64%;max-width:950px;margin:12px auto 0;padding:16px 0 24px;transform:perspective(1800px) rotateX(12deg);transform-origin:50% 100%; }
+.garden-reference-world .garden-tile,.garden-reference-world .garden-locked-tile { position:relative;height:clamp(50px,5.6cqw,90px);border-radius:12px;min-width:0; }
+.garden-reference-world .garden-tile-earth { inset:0;height:auto;border:3px solid #a17a42;border-bottom-width:4px;border-radius:12px;background:radial-gradient(ellipse 3px 2px at 16px 18px,#9e744b66 90%,transparent),#bd945c;background-size:30px 29px;box-shadow:inset 0 2px #e4b97855;transform:none; }
+.garden-reference-world .garden-tile.is-ready .garden-tile-earth { border-color:#a17a42;box-shadow:inset 0 2px #e4b97855,0 0 12px #fff9b8a0; }
+.garden-reference-world .garden-locked-tile { display:grid;place-items:center;background:#b9ab6e45;border:2px dashed #8c9c5260;box-sizing:border-box;color:#829345; }
+.garden-reference-world .garden-tile-art { width:100%;height:135%;bottom:5px;max-width:110px; }
+.garden-reference-world .garden-tile>strong,.garden-reference-world .garden-tile-status { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
+.garden-reference-world .garden-tile-number { top:7px;left:9px;font-size:8px;color:#e8c897; }
+.garden-reference-world .garden-tile-sow { inset:0;display:grid;place-items:center;opacity:0;transition:opacity .15s; }
+.garden-reference-world .garden-tile-sow span { display:none; }
+.garden-reference-world .garden-tile:hover .garden-tile-sow,.garden-reference-world .garden-tile:focus-visible .garden-tile-sow { opacity:1; }
+.garden-reference-world .garden-yard .garden-scene { position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;background:none; }
+.garden-reference-world .garden-keeper-trigger { top:-100px;bottom:auto;right:3%;width:100px;pointer-events:auto; }
+.garden-reference-world .garden-keeper-trigger>.garden-keeper-character { width:100px;height:130px; }
+.garden-reference-world .garden-keeper-bubble,.garden-reference-world .garden-keeper-name { display:none; }
+.garden-play-mission { position:absolute;right:22px;top:140px;z-index:4;display:flex;align-items:center;gap:10px;padding:15px;width:190px;text-align:left;border-radius:20px; }
+.garden-play-mission>span:last-child { display:grid;gap:8px;width:100%;min-width:0; }.garden-play-mission strong { font-size:20px; }.garden-play-mission span span { font-size:12px;line-height:1.5; }.garden-mission-mark { position:absolute;left:-20px;top:-25px;display:grid;place-items:center;width:36px;height:40px;background:#fff9df;border:3px solid #86683c;border-radius:50%;font-size:26px;font-weight:800; }
+.garden-mission-progress { display:flex;align-items:center;gap:10px; }.garden-mission-progress progress { flex:1;min-width:0; }.garden-mission-progress b { font-size:12px;white-space:nowrap; }
+.garden-reference-world .garden-yard-footer { background:none;border:0;padding:0;position:relative;z-index:3; }.garden-reference-world .garden-field-hint { display:none; }.garden-reference-world .garden-motion-toggle { margin-left:auto;margin-right:24px; }
+.garden-play-dock { display:flex;gap:12px;justify-content:center;position:relative;z-index:4;margin:14px auto 0;width:max-content;max-width:100%; }
+.garden-play-dock button { display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;width:115px;height:111px;padding:10px;border-radius:22px;font-size:15px;font-weight:750; }
+.garden-play-dock button>svg { width:45px;height:45px;stroke-width:2.2;filter:drop-shadow(0 2px 0 #63462230); }.garden-play-dock button:nth-child(1)>svg { color:#569b45;fill:#b7df87; }.garden-play-dock button:nth-child(2)>svg { color:#278ecb;fill:#90ddff; }.garden-play-dock button:nth-child(3)>svg { color:#957146;fill:#d7b678; }.garden-play-dock button:nth-child(4)>svg { color:#836347;fill:#fffdf3; }
+.garden-play-dock button[aria-pressed=true] { border-color:#6aa254;background:linear-gradient(#fffff4,#e7f3cc);box-shadow:0 0 0 3px #e2ffb1,inset 0 2px white,0 5px 0 #5a934b; }
+.garden-tool-hint { text-align:center;margin:15px 0 0;font-size:12px;color:#405e2b;font-weight:600; }
+.garden-reference-world .garden-error { position:relative;z-index:6;margin:0 auto;max-width:650px; }
+.garden-reference-world .garden-v2-message { z-index:15; }
+.garden-play-hud button:focus-visible,.garden-play-mission:focus-visible,.garden-play-dock button:focus-visible { outline:3px solid #26744b;outline-offset:4px; }
+@container garden-canvas (min-width:1700px) { .garden-reference-world .garden-area-bar { margin-top:145px; } }
+@container garden-canvas (max-width:1200px) {
+ .garden-play-hud { gap:12px;padding:16px;flex-wrap:wrap; }.garden-player-card { min-width:220px; }.garden-play-resources { gap:8px; }.garden-play-hud .garden-play-resource { min-width:115px;gap:6px; }.garden-play-resource strong { font-size:20px; }.garden-play-resource>svg { width:28px;height:28px; }.garden-play-menu { margin-left:auto; }.garden-play-menu button { width:43px;height:48px;border-radius:14px; }.garden-play-menu svg { width:22px;height:22px; }
+ .garden-play-mission { width:150px;right:14px;padding:12px; }.garden-play-mission strong { font-size:17px; }.garden-play-mission span span { font-size:10px; }
+ .garden-reference-world .garden-field-grid { gap:7px; }.garden-reference-world .garden-field-heading { left:15px; }.garden-reference-world .garden-field-tools button { max-width:140px;font-size:10px;padding:8px; }
+}
+
+@media(prefers-reduced-motion:reduce) { .garden-reference-world .garden-tile-sow { transition:none; } }
+.garden-play-dock button { position:relative; }
+.garden-play-dock button small { position:absolute;top:7px;right:9px;font-size:9px;color:#718c4b;font-weight:600; }
+.garden-reference-world .garden-v2-content { display:flow-root; }
+.garden-reference-world .garden-area-bar { margin-top:48px; }
+.garden-reference-world .garden-tile,.garden-reference-world .garden-locked-tile { height:clamp(42px,4cqw,66px); }
+.garden-reference-world .garden-keeper-trigger { right:15%;top:-40px; }
+.garden-play-mission { top:120px; }
+
+.garden-reference-world .garden-yard .garden-field-grid{padding-bottom:110px}
+.garden-reference-world .garden-yard-footer{position:absolute;top:9px;right:12px;bottom:auto;padding:0}
+.garden-reference-world .garden-motion-toggle{margin:0}
+
+.garden-reference-world .garden-yard-footer{position:relative;inset:auto;min-height:24px;padding:0 12px;box-sizing:border-box;justify-content:flex-end}
+.garden-reference-world .garden-yard-footer{display:none}
+.garden-reference-world .garden-field.garden-field-single{padding-top:80px}
+
+/* Keep the keeper and speech in their own space instead of overlapping the HUD. */
+.garden-reference-world .garden-keeper-bubble {
+ display:block;bottom:135px;left:50%;transform:translateX(-50%);
+ width:230px;box-sizing:border-box;padding:12px 14px;white-space:normal;
+ font-size:12px;line-height:1.6;text-align:left;color:#715334;
+}
+.garden-reference-world .garden-keeper-bubble:after {
+ bottom:-6px;left:calc(50% - 4px);right:auto;transform:rotate(45deg);
+}
+.garden-reference-world .garden-keeper-bubble>span { display:none; }
+
+.garden-shop-house { position:absolute;left:3%;top:10px;z-index:4;width:140px;padding:0;border:0;background:transparent;color:#674b2f;font:inherit;cursor:pointer; }
+
+
+
+.garden-shop-house:focus-visible { outline:3px solid #267449;outline-offset:4px;border-radius:15px; }
+.garden-reference-world .garden-expand-plot { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed #a18651;background:#fff3cdcf;color:#72582f;font:inherit;cursor:pointer; }
+.garden-expand-plot span { font-size:10px;font-weight:700; }
+.garden-expand-plot:disabled { opacity:.65;cursor:default; }
+.garden-expand-plot:focus-visible { outline:3px solid #267449;outline-offset:3px; }
+
+/* The painted cottage is the shop; the entire building remains clickable. */
+.garden-reference-world { background:#abd26c;isolation:isolate; }
+.garden-world-backdrop { position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/images/garden/world-shop-v5.png') center/100% 100% no-repeat; }
+.garden-reference-world>.garden-shop-house { left:4.3%;top:13.3%;width:14.5%;height:21%;padding:0;border:0;background:transparent;display:flex;align-items:flex-end;justify-content:center; }
+
+
+
+
+
+/* The pineapple NPC has a dedicated corner, clear of plots and garden tools. */
+.garden-reference-world{padding-bottom:190px!important}.garden-reference-world>.garden-keeper-trigger{position:absolute;inset:auto 26px 22px auto;width:112px;z-index:5}.garden-reference-world>.garden-keeper-trigger>.garden-keeper-character{width:112px;height:144px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-name{display:block;bottom:-4px;font-size:10px;padding:4px 10px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-bubble{left:auto;right:calc(100% + 14px);bottom:40px;transform:none;width:250px;font-size:12px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-bubble:after{left:auto;right:-5px;bottom:20px;transform:rotate(-45deg)}.garden-reference-world .garden-yard .garden-scene{pointer-events:none}.garden-reference-world>.garden-shop-house:focus-visible{outline-offset:3px}
+/* Keep the NPC on open grass, away from the painted corner tree and fence. */
+@container garden-canvas (min-width:701px){.garden-reference-world>.garden-keeper-trigger{right:22%;bottom:32px;width:126px}.garden-reference-world>.garden-keeper-trigger>.garden-keeper-character{width:126px;height:162px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-bubble{right:calc(100% + 18px);bottom:48px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-name{background:#fff8dc;color:#68502c;border-color:#b79a5a}}
+/* On wide screens the keeper stands beside the beds, in the open right lawn. */
+@container garden-canvas (min-width:1101px){.garden-reference-world{padding-bottom:40px!important}.garden-reference-world>.garden-keeper-trigger{top:43%;right:3%;bottom:auto;left:auto;width:126px}.garden-reference-world>.garden-keeper-trigger .garden-keeper-bubble{right:0;left:auto;bottom:176px;width:clamp(155px,14cqw,250px);font-size:11px;line-height:1.7}.garden-reference-world>.garden-keeper-trigger .garden-keeper-bubble:after{right:55px;bottom:-5px;transform:rotate(45deg)}}
+
+
+
+.garden-reference-world .garden-tile.is-ready .garden-tile-earth{border-color:#d5a72c;box-shadow:inset 0 0 0 2px #ffe996,0 0 0 2px #fff4a7,0 3px 8px #86692726}
+.garden-reference-world .garden-harvest-badge{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;padding:3px 6px;border-radius:10px;background:#fff0a6;color:#77551f;border:1px solid #d6ac3e;font-size:9px;font-weight:750;line-height:1.2;box-shadow:0 1px 3px #72551f20;pointer-events:none}
+.garden-reference-world .garden-tile.is-ready .garden-tile-number{color:#fff8d7;font-weight:750}
+
+

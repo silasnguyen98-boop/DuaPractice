@@ -10,3 +10,5 @@ export function courseForPath(path: string) {
   return catalog.find(course => course.path === pathname || `/${course.id}` === pathname)
 }
 export const enrollmentIntentKey = 'datalab-enrollment-intent'
+
+export const hasCourseTier = (role: string | undefined, course: string) => role === 'admin' || role === 'student' || (role === 'plus' && (course.startsWith('theory/') || course.startsWith('practice/')))

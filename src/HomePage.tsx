@@ -1,33 +1,21 @@
+import {CommunityMissionCard} from './CommunityMissionCard'
 import SiteFooter from './SiteFooter'
-import { ArrowRight, BookOpen, Code2, Award, Map, Layers, Compass, Sparkles } from 'lucide-react'
+import {ArrowRight,BookOpen,Code2,Award,Map,Compass,Sparkles,Trophy,Heart,FolderOpen,Play} from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import type useLearningRoute from './useLearningRoute'
 import './HomePage.css'
 
-const destinations = [
-  { href: '/theory', icon: BookOpen, number: '01', title: 'Hiểu từ nền tảng', text: 'Khám phá SQL, Python, thống kê và tư duy phân tích qua bài học tiếng Việt, ví dụ và hình minh họa.', label: 'Thư viện học tập' },
-  { href: '/practice', icon: Code2, number: '02', title: 'Học bằng cách làm', text: 'Viết code ngay trong trình duyệt, chạy trên dữ liệu mẫu và kiểm tra kết quả để hiểu từng bước.', label: 'Thư viện thực hành' },
-  { href: '/certification/sql', icon: Award, number: '03', title: 'Tiến tới chứng chỉ', text: 'Ôn luyện có định hướng với hướng dẫn HackerRank SQL, PL-300 và các chương trình chứng chỉ.', label: 'Luyện thi chứng chỉ' },
+const destinations=[
+ {href:'/theory',icon:BookOpen,number:'01',theme:'forest',title:'Mở khóa kiến thức',text:'Hiểu SQL, Python và tư duy phân tích qua bài học tiếng Việt, hình minh họa và ví dụ gần gũi.',label:'Vào thư viện học tập',badge:'TRẠM KIẾN THỨC'},
+ {href:'/practice',icon:Code2,number:'02',theme:'sky',title:'Thử sức thực chiến',text:'Viết code ngay trên trình duyệt. Chạy dữ liệu, kiểm tra kết quả và học từ mỗi lần thử.',label:'Chọn bài thực hành',badge:'SÂN TẬP KỸ NĂNG'},
+ {href:'/certification/sql',icon:Award,number:'03',theme:'sun',title:'Chinh phục chứng chỉ',text:'Tiến gần hơn tới mục tiêu với hướng dẫn ôn luyện HackerRank SQL, PL-300 và các chứng chỉ dữ liệu.',label:'Khám phá chứng chỉ',badge:'THỬ THÁCH TIẾP THEO'},
 ]
-export default function HomePage({ route }: { route: ReturnType<typeof useLearningRoute> }) {
-  return <div className="app-shell general-shell home-shell">
-    <AppNavigation language={route.language} section="home" onLanguage={route.setLanguage} onSection={route.setSection} trail="Trang chủ" />
-    <main className="home-main">
-      <section className="home-hero">
-        <div className="home-hero-copy"><p className="home-kicker"><span /> KHÔNG GIAN HỌC TẬP VỀ DỮ LIỆU</p><h1>Khám phá kiến thức.<br /><em>Mở rộng khả năng.</em></h1><p className="home-intro">DataLab là nơi bạn học hỏi, thực hành và khám phá thế giới dữ liệu. Kết nối kiến thức với trải nghiệm, theo nhịp học và mục tiêu của riêng bạn.</p><div className="home-actions"><a className="home-primary" href="/theory">Bắt đầu học<ArrowRight size={18} /></a><a className="home-secondary" href="/practice">Khám phá bài thực hành<Code2 size={18} /></a></div><p className="home-note">Một sản phẩm của DUA Edu · Nội dung bằng tiếng Việt</p></div>
-        <div className="home-illustration" role="img" aria-label="Kiến thức, công cụ và thực hành kết nối trong không gian học tập DataLab">
-          <div className="home-orbit home-orbit-outer" /><div className="home-orbit home-orbit-inner" />
-          <div className="home-visual-center"><Layers size={35} strokeWidth={1.5} /><strong>data<span>lab</span></strong><span>Không gian học tập của bạn</span></div>
-          <div className="home-visual-node home-node-knowledge"><BookOpen size={22} /><span>Kiến thức</span><i /></div>
-          <div className="home-visual-node home-node-tools"><Compass size={22} /><span>Khám phá</span><i /></div>
-          <div className="home-visual-node home-node-practice"><Code2 size={22} /><span>Thực hành</span><i /></div>
-          <div className="home-visual-node home-node-growth"><Sparkles size={22} /><span>Phát triển</span><i /></div>
-          <span className="home-visual-dot home-dot-one" /><span className="home-visual-dot home-dot-two" /><span className="home-visual-dot home-dot-three" />
-        </div>
-      </section>
-      <section className="home-explore"><div className="home-section-heading"><p className="home-kicker">HỌC THEO CÁCH CỦA BẠN</p><h2>Một nơi để hiểu, làm và tiến bộ.</h2><p>Chọn điểm bắt đầu phù hợp với mục tiêu của bạn.</p></div><div className="home-cards">{destinations.map(({href, icon: Icon, number, title, text, label}) => <a className="home-card" href={href} key={href}><div className="home-card-top"><Icon size={24} /><span>{number}</span></div><h3>{title}</h3><p>{text}</p><span className="home-card-link">{label}<ArrowRight size={17} /></span></a>)}</div></section>
-      <section className="home-roadmap"><div className="home-roadmap-icon"><Map size={30} /></div><div><p className="home-kicker">ĐI TỪNG BƯỚC, ĐI XA HƠN</p><h2>Chưa biết bắt đầu từ đâu?</h2><p>Khám phá lộ trình học để kết nối kiến thức với mục tiêu của bạn.</p></div><a href="/roadmap">Xem lộ trình<ArrowRight size={18} /></a></section>
-      <SiteFooter/>
-    </main>
-  </div>
+export default function HomePage({route}:{route:ReturnType<typeof useLearningRoute>}){
+ return <div className="app-shell general-shell home-shell"><AppNavigation language={route.language} section="home" onLanguage={route.setLanguage} onSection={route.setSection} trail="Trang chủ"/>
+ <main className="home-main"><CommunityMissionCard featured/><section className="home-hero"><div className="home-hero-copy"><p className="home-kicker"><span/><Sparkles size={15}/> CHÀO MỪNG ĐẾN VỚI DUA EDU</p><h1>Mỗi bước nhỏ.<br/><em>Một cột mốc mới.</em></h1><p className="home-intro">Khám phá thế giới dữ liệu cùng DUA Edu. Học điều mới, luyện kỹ năng và ghi dấu từng bước tiến trên hành trình của bạn.</p><div className="home-actions"><a className="home-primary" href="/theory"><Play size={18} fill="currentColor"/>Bắt đầu hành trình<ArrowRight size={18}/></a><a className="home-secondary" href="/practice"><Code2 size={18}/>Thử sức ngay</a></div><div className="home-hero-perks"><span><BookOpen size={15}/>Học bằng tiếng Việt</span><span><Code2 size={15}/>Thực hành trên web</span><span><Heart size={15}/>Theo nhịp của bạn</span></div></div>
+ <div className="home-world" aria-label="Hành trình huy hiệu cùng Dứa"><p className="home-showcase-kicker">MỖI BƯỚC TIẾN ĐỀU ĐÁNG TỰ HÀO</p><div className="home-medallion" aria-hidden="true"><Award size={80} strokeWidth={1.5}/><Sparkles className="home-medal-spark" size={27}/></div><h2>Học hôm nay.<br/> Tỏa sáng ngày mai.</h2><p className="home-showcase-note">Từng bài học, từng lần thử sức<br/> đều đưa bạn đến gần mục tiêu hơn.</p><div className="home-mini-medals" aria-label="Học hỏi, thực hành và chinh phục"><span><BookOpen size={19}/><small>Học hỏi</small></span><span><Code2 size={19}/><small>Thực hành</small></span><span><Trophy size={19}/><small>Chinh phục</small></span></div><a className="home-collection-link" href="/profile#badges">Khám phá bộ sưu tập huy hiệu<ArrowRight size={16}/></a><img className="home-dua-character" src="/images/profile/pineapple-simple-v2.png" width="1254" height="1254" alt="Nhân vật Dứa vẫy tay chào bạn"/></div></section>
+ <a className="home-world-invite" href="/world"><img src="/images/world/knowledge-world-v1.png" alt="" loading="lazy"/><span><small>THẾ GIỚI TRI THỨC</small><strong>Ghé vườn, vào trận, cùng Dứa khám phá.</strong><span>Khu vườn tri thức · Đấu trường tri thức</span></span><span className="home-world-invite-cta">Mở bản đồ<ArrowRight size={18}/></span></a><section className="home-explore" aria-labelledby="home-explore-title"><div className="home-section-heading"><div><p className="home-kicker"><Compass size={16}/> HÀNH TRÌNH CỦA BẠN</p><h2 id="home-explore-title">Bắt đầu từ điều bạn muốn giỏi hơn.</h2></div><p>Mỗi bước nhỏ là một kỹ năng mới.</p></div><div className="home-cards">{destinations.map(({href,icon:Icon,number,theme,title,text,label,badge})=><a className={`home-card home-card-${theme}`} href={href} key={href}><div className="home-card-top"><span className="home-card-icon"><Icon size={27}/></span><span className="home-card-number">{number}</span></div><span className="home-card-badge">{badge}</span><h3>{title}</h3><p>{text}</p><span className="home-card-link">{label}<span><ArrowRight size={18}/></span></span></a>)}</div></section>
+ <section className="home-roadmap"><div className="home-roadmap-icon"><Map size={31}/></div><div><p className="home-kicker">BẢN ĐỒ CHO HÀNH TRÌNH CỦA BẠN</p><h2>Chưa biết bắt đầu từ đâu?</h2><p>Để Dứa giúp bạn tìm lộ trình phù hợp với mục tiêu.</p></div><a href="/roadmap">Mở bản đồ<ArrowRight size={18}/></a></section>
+ <section className="home-sidequests" aria-label="Khám phá thêm"><a href="/leaderboard"><span className="home-sidequest-icon"><Trophy size={24}/></span><div><h2>Cùng nhau lên trình</h2><p>Xem bảng xếp hạng và tìm thêm động lực học.</p></div><ArrowRight size={19}/></a><a href="/resources"><span className="home-sidequest-icon"><FolderOpen size={24}/></span><div><h2>Hành trang học dữ liệu</h2><p>Ghé kho dataset, tài liệu và công cụ hữu ích.</p></div><ArrowRight size={19}/></a></section>
+ <SiteFooter/></main></div>
 }

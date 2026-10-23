@@ -1,8 +1,8 @@
 import { createStore } from './store.mjs'
 
 const [email, role] = process.argv.slice(2)
-if (!email || !['guest', 'student', 'admin'].includes(role)) {
-  console.error('Usage: node server/set-role.mjs <email> <guest|student|admin>')
+if (!email || !['guest', 'plus', 'student', 'admin'].includes(role)) {
+  console.error('Usage: node server/set-role.mjs <email> <guest|plus|student|admin>')
   process.exit(2)
 }
 

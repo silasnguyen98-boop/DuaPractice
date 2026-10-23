@@ -1,0 +1,11 @@
+import {Coins,LockKeyhole,Check,ArrowRight} from 'lucide-react'
+import catalog from './gardenCatalog.json'
+import type {GardenState} from './gardenModel'
+export default function GardenWorldSelector({garden,busy,onSelect}:{garden:GardenState;busy:boolean;onSelect:(id:string,buy:boolean)=>void}){
+ const active=garden.activeGarden??'meadow',meadow=active==='meadow'?garden:garden.gardenPlots?.meadow
+ const plots=meadow?.plots.length??0,complete=plots>=catalog.settings.maxPlots
+ return <section className="garden-world-selector" aria-label="Danh sách khu vườn"><p>Mỗi miền đất, một hành trình mới. Cây và vật nuôi vẫn lớn khi bạn ghé vườn khác.</p><div>{catalog.gardens.map(world=>{
+ const owned=world.id==='meadow'||Boolean(garden.gardenPlots?.[world.id]),selected=active===world.id,shortfall=Math.max(0,world.price-garden.coins)
+ return <article key={world.id} className={selected?'is-current':''}><img src={world.image} alt=""/><div><span>{selected?'ĐANG GHÉ THĂM':owned?'VƯỜN CỦA BẠN':'MIỀN ĐẤT MỚI'}</span><h3>{world.name}</h3><p>{world.description}</p>{!owned&&<><p><LockKeyhole size={14}/>{complete?'Đã mở đủ đất Đồng cỏ':`Mở đủ đất Đồng cỏ · ${plots}/${catalog.settings.maxPlots} ô`}</p><strong><Coins size={16}/>{world.price.toLocaleString('vi-VN')} DUA</strong>{shortfall>0&&<small>Cần thêm {shortfall.toLocaleString('vi-VN')} DUA</small>}</>}<button disabled={busy||selected||(!owned&&(!complete||shortfall>0))} onClick={()=>onSelect(world.id,!owned)}>{selected?<><Check size={16}/>Đang ở đây</>:owned?<>Ghé vườn<ArrowRight size={16}/></>:<>Mua vườn · {world.price.toLocaleString('vi-VN')} DUA</>}</button></div></article>
+ })}</div><small>Ví DUA, nước tưới, phân bón và túi hạt dùng chung. Đất, cây, vật nuôi và trang trí thuộc từng vườn. Vườn mới bắt đầu với 3 ô đất.</small></section>
+}

@@ -1,0 +1,8 @@
+.user-avatar{display:inline-flex;flex-shrink:0;overflow:hidden;border-radius:50%;background:#e9f6e9;vertical-align:middle}.user-avatar>img{display:block;width:100%;height:100%;object-fit:cover}.auth-avatar.user-avatar{padding:0}.podium-avatar .user-avatar{width:100%;height:100%}.garden-player-avatar .user-avatar{width:100%;height:100%;border-radius:inherit}
+/* Frames scale with the portrait on profiles, menus and shop previews. */
+.user-avatar[class*="avatar-frame-"]{position:relative;overflow:visible;isolation:isolate}
+.user-avatar[class*="avatar-frame-"]>img{border-radius:50%}
+.avatar-frame-art{position:absolute;inset:-21%;width:142%;height:142%;max-width:none;overflow:visible;pointer-events:none;z-index:1;filter:drop-shadow(0 2px 1px #53472820)}
+.art-frame-leaf .avatar-frame-edge{stroke:#88ae56}
+.art-frame-sun .avatar-frame-edge{stroke:#e5b44f}
+.art-frame-sky .avatar-frame-edge{stroke:#8eb7dc}

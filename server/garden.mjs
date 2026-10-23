@@ -3,6 +3,39 @@ import {randomUUID} from 'node:crypto'
 import {lessonXP} from './experience.mjs'
 import {applyGardenProgression,gardenLevel,dayAt} from './garden-progression.mjs'
 export const gardenCatalog=JSON.parse(readFileSync(new URL('../src/gardenCatalog.json',import.meta.url),'utf8'))
+export function initialGardenState(){return {water:4,fertilizer:1,coins:0,animals:{},seeds:Object.fromEntries(gardenCatalog.flowers.map(f=>[f.id,f.id==='daisy'?3:0])),plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
+
+// A persistent event key makes external rewards safe to retry, even after Arena history expires.
+export function creditGardenCoins(db,userId,{event,amount,label},now=Date.now()) {
+ if(!Number.isSafeInteger(amount)||amount<=0||!event.startsWith('arena:'))throw new Error('Invalid Arena reward')
+ db.exec('SAVEPOINT garden_coin_credit')
+ try {
+  const claimed=db.prepare('INSERT OR IGNORE INTO garden_rewards(user_id,event,created_at) VALUES(?,?,?)').run(userId,event,now)
+  if(!claimed.changes){db.exec('RELEASE garden_coin_credit');return false}
+  const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
+  const state=row?JSON.parse(row.state):initialGardenState()
+  db.prepare('INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,0)').run(userId,'opening',state.coins)
+  db.prepare('INSERT INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,?)').run(userId,event,amount,now)
+  state.coins+=amount;state.version++
+  state.history.unshift({event,label,at:now});state.history=state.history.slice(0,20)
+  db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))
+  db.exec('RELEASE garden_coin_credit');return true
+ }catch(error){db.exec('ROLLBACK TO garden_coin_credit');db.exec('RELEASE garden_coin_credit');throw error}
+}
+
+const gardenFields=['plots','pets','animals','decorations']
+function saveGarden(state){
+ state.gardenPlots??={}
+ state.gardenPlots[state.activeGarden??'meadow']=Object.fromEntries(gardenFields.map(key=>[key,state[key]]))
+}
+function changeGarden(state,id){
+ saveGarden(state)
+ const target=state.gardenPlots[id]
+ for(const key of gardenFields)state[key]=target[key]
+ state.activeGarden=id
+}
+function allowedInGarden(item,state){return (item?.garden??'meadow')===(state.activeGarden??'meadow')}
+
 export function createGarden(db,catalog) {
  db.exec(`CREATE TABLE IF NOT EXISTS gardens(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,state TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS garden_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,event TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,event));
@@ -16,16 +49,26 @@ export function createGarden(db,catalog) {
   CREATE INDEX IF NOT EXISTS garden_coin_events_time ON garden_coin_events(created_at,user_id);
   INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at)
    SELECT user_id,'opening',COALESCE(json_extract(state,'$.coins'),0),0 FROM gardens;`)
- function initial(){return {water:4,fertilizer:1,coins:0,animals:{},seeds:{daisy:3,sunflower:0,rose:0,orchid:0},plots:[null,null,null],decorations:[],unlocks:[],harvested:0,history:[],version:0}}
+
  function transact(userId,operation,now=Date.now()) {
   db.exec('BEGIN IMMEDIATE')
   try {
    const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
-   const state=row?JSON.parse(row.state):initial()
+   const state=row?JSON.parse(row.state):initialGardenState()
+   for(const flower of gardenCatalog.flowers)state.seeds[flower.id]??=0
    state.animals??={}
+   // Existing animals begin their growth clock on their first visit after migration.
+   if(!Array.isArray(state.pets))state.pets=gardenCatalog.animals.flatMap(animal=>Array.from({length:state.animals[animal.id]??0},()=>({id:randomUUID(),species:animal.id,bornAt:now})))
+   // The individual pets are the inventory; counts are only a derived summary.
+   state.animals=Object.fromEntries(gardenCatalog.animals.flatMap(animal=>{
+    const count=state.pets.filter(pet=>pet.species===animal.id).length
+    return count?[[animal.id,count]]:[]
+   }))
    const beforeCoins=state.coins
    db.prepare('INSERT OR IGNORE INTO garden_coin_events(user_id,event,amount,created_at) VALUES(?,?,?,0)').run(userId,'opening',beforeCoins)
+   state.activeGarden??='meadow'
    const result=operation(state)
+   saveGarden(state)
    state.xp=db.prepare('SELECT course,lesson FROM learning_progress WHERE user_id=? AND completed=1').all(userId).filter(p=>catalog[p.course]?.includes(p.lesson)).reduce((sum,p)=>sum+lessonXP(p.course),0)
    gardenLevel(state)
    for(let level=2;level<=state.level;level++){
@@ -39,7 +82,7 @@ export function createGarden(db,catalog) {
    if(changed)state.version++
    if(changed)db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))
    db.exec('COMMIT')
-   return result??state
+   return result??{...state,serverTime:now}
   }catch(error){db.exec('ROLLBACK');throw error}
  }
  function advance(state,now){
@@ -80,19 +123,34 @@ export function createGarden(db,catalog) {
    if(!Number.isSafeInteger(body.version)||body.version!==state.version)throw new Error('Khu vườn đã thay đổi. Hãy thử lại với dữ liệu mới nhất.')
    advance(state,now)
    const flower=gardenCatalog.flowers.find(f=>f.id===body.flower)
-   if(['plant','water','fertilize','harvest'].includes(body.type)) {
+   if(body.type==='buy-garden'){
+    const target=gardenCatalog.gardens.find(item=>item.id===body.garden)
+    if(!target||target.id==='meadow')throw new Error('Khu vườn không hợp lệ.')
+    if(state.gardenPlots?.[target.id])throw new Error('Bạn đã sở hữu khu vườn này.')
+    const meadow=state.activeGarden==='meadow'?state:state.gardenPlots?.meadow
+    if(!meadow||meadow.plots.length<gardenCatalog.settings.maxPlots)throw new Error('Mở đủ ô đất ở Đồng cỏ trước khi mua vườn mới.')
+    if(state.coins<target.price)throw new Error('Chưa đủ DUA Coins để mua vườn mới.')
+    state.coins-=target.price
+    state.gardenPlots??={}
+    state.gardenPlots[target.id]={plots:[null,null,null],pets:[],animals:{},decorations:[]}
+    changeGarden(state,target.id)
+    state.history.unshift({event:`garden:${target.id}`,label:`Mở khu vườn ${target.name}`,at:now});state.history=state.history.slice(0,20)
+   }else if(body.type==='switch-garden'){
+    if(!gardenCatalog.gardens.some(item=>item.id===body.garden)||!state.gardenPlots?.[body.garden])throw new Error('Bạn chưa sở hữu khu vườn này.')
+    changeGarden(state,body.garden);advance(state,now)
+   }else if(['plant','water','fertilize','harvest'].includes(body.type)) {
     if(!Number.isInteger(body.plot)||body.plot<0||body.plot>=state.plots.length)throw new Error('Ô đất không hợp lệ.')
     const plant=state.plots[body.plot]
     if(body.type==='plant'){
      if(plant)throw new Error('Ô đất đã có cây.')
-     if(!flower || (flower.rare&&!state.unlocks.includes(flower.id)))throw new Error('Loài hoa chưa được mở khóa.')
+     if(!flower || !allowedInGarden(flower,state) || (flower.rare&&!state.unlocks.includes(flower.id)))throw new Error('Loài hoa chưa được mở khóa.')
      if(!(state.seeds[flower.id]>0))throw new Error('Bạn đã hết hạt giống này.')
      state.seeds[flower.id]--;state.plots[body.plot]={flower:flower.id,growth:0,care:0,plantedAt:now,readyAt:now+flower.durationSeconds*1000}
     }else{
      if(!plant)throw new Error('Hãy gieo hạt trước nhé.')
      const species=gardenCatalog.flowers.find(f=>f.id===plant.flower)
      if(body.type==='harvest'){
-      if(plant.growth<species.growth)throw new Error('Hoa chưa nở để thu hoạch.')
+      if(plant.growth<species.growth)throw new Error(species.kind==='crop'?'Cây chưa sẵn sàng để thu hoạch.':'Hoa chưa nở để thu hoạch.')
       state.coins+=species.coins;state.harvested++;state.plots[body.plot]=null
      }else{
       if(plant.growth>=species.growth)throw new Error('Hoa đã nở. Bạn có thể thu hoạch!')
@@ -102,7 +160,7 @@ export function createGarden(db,catalog) {
      }
     }
    }else if(body.type==='buy-seed'){
-    if(!flower || (flower.rare&&!state.unlocks.includes(flower.id)))throw new Error('Loài hoa chưa được mở khóa.')
+    if(!flower || !allowedInGarden(flower,state) || (flower.rare&&!state.unlocks.includes(flower.id)))throw new Error('Loài hoa chưa được mở khóa.')
     if(state.coins<flower.price)throw new Error('Chưa đủ DUA Coins.')
     state.coins-=flower.price;state.seeds[flower.id]++
    }else if(body.type==='expand'){
@@ -112,10 +170,18 @@ export function createGarden(db,catalog) {
     state.coins-=cost;state.plots.push(null)
    }else if(body.type==='buy-animal'){
     const animal=gardenCatalog.animals.find(item=>item.id===body.animal)
-    if(!animal)throw new Error('Động vật không hợp lệ.')
+    if(!animal||!allowedInGarden(animal,state))throw new Error('Động vật không hợp lệ.')
     if(Object.values(state.animals).reduce((sum,count)=>sum+count,0)>=gardenCatalog.settings.maxAnimals)throw new Error(`Khu vườn đã có đủ ${gardenCatalog.settings.maxAnimals} động vật.`)
     if(state.coins<animal.price)throw new Error('Chưa đủ DUA Coins để đón bạn mới.')
     state.coins-=animal.price;state.animals[animal.id]=(state.animals[animal.id]??0)+1
+    state.pets.push({id:randomUUID(),species:animal.id,bornAt:now})
+   }else if(body.type==='sell-animal'){
+    const index=state.pets.findIndex(pet=>pet.id===body.pet)
+    if(index<0)throw new Error('Không tìm thấy vật nuôi trong vườn.')
+    const pet=state.pets[index],animal=gardenCatalog.animals.find(item=>item.id===pet.species)
+    if(now<pet.bornAt+animal.durationSeconds*1000)throw new Error('Vật nuôi chưa trưởng thành để bán.')
+    state.coins+=animal.sellCoins;state.animals[pet.species]--;state.pets.splice(index,1)
+    state.history.unshift({event:`sell-animal:${pet.id}`,label:`Bán ${animal.name} trưởng thành · +${animal.sellCoins} DUA`,at:now});state.history=state.history.slice(0,20)
    }else if(body.type==='buy-decoration'){
     const decoration=gardenCatalog.decorations.find(d=>d.id===body.decoration)
     if(!decoration||decoration.rewardOnly||state.decorations.includes(decoration.id))throw new Error('Vật phẩm không hợp lệ hoặc đã sở hữu.')
@@ -150,5 +216,12 @@ export function createGarden(db,catalog) {
   const rewards=garden.history.filter(item=>!before.has(item.event)&&(item.event.startsWith('study:')||item.event.startsWith('mission:')))
   return {session,garden,rewards}
  }
- return {sync,action,study}
+ function visit(userId,now=Date.now()){
+  const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)
+  const state=row?JSON.parse(row.state):initialGardenState()
+  advance(state,now)
+  // Viewing a garden never grants rewards or changes the owner's state.
+  return {activeGarden:state.activeGarden??'meadow',serverTime:now,plots:state.plots,decorations:state.decorations,animals:state.animals??{},pets:state.pets??[],water:0,fertilizer:0,coins:0,seeds:{},unlocks:[],harvested:0,history:[],version:state.version}
+ }
+ return {sync,action,study,visit}
 }

@@ -1,0 +1,8 @@
+{
+  "waitingMs": 100000,
+  "answerMs": 15000,
+  "revealMs": 10000,
+  "resultsMs": 20000,
+  "questionCount": 5,
+  "coinsPerCorrect": 3
+}

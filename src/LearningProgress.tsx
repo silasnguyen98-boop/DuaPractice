@@ -10,7 +10,7 @@ const keyOf = (entry: Pick<ProgressEntry, 'course' | 'lesson'>) => `${entry.cour
 function stored<T>(key: string, fallback: T): T { try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback } catch { return fallback } }
 export default function LearningProgressProvider({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
-  return loading ? <LoadingScreen message="Đang mở việc học của bạn..." /> : <ProgressSession key={user?.id ?? 'guest'} userId={user?.id} student={user?.role === 'student' || user?.role === 'admin'}>{children}</ProgressSession>
+  return loading ? <LoadingScreen message="Đang mở việc học của bạn..." /> : <ProgressSession key={user?.id ?? 'guest'} userId={user?.id} student={user?.role === 'plus' || user?.role === 'student' || user?.role === 'admin'}>{children}</ProgressSession>
 }
 function ProgressSession({ userId, student, children }: { userId?: string; student: boolean; children: ReactNode }) {
   const [entries, setEntries] = useState<ProgressEntry[]>([])

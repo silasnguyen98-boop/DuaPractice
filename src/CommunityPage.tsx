@@ -1,3 +1,4 @@
+import {CommunityMissionCard} from './CommunityMissionCard'
 import {useCallback, useEffect, useState} from 'react'
 import {ArrowUpRight, MessageCircle, Send, Trash2} from 'lucide-react'
 import AppNavigation from './AppNavigation'
@@ -51,7 +52,7 @@ export default function CommunityPage({language, onLanguage, onSection}: {langua
     finally{setSaving(false)}
   }
   return <div className="app-shell general-shell"><AppNavigation section="community" language={language} onLanguage={onLanguage} onSection={onSection} trail="Cộng đồng"/>
-    <main className="community-main"><section className="community-panel" aria-labelledby="community-title">
+    <main className="community-main"><CommunityMissionCard/><section className="community-panel" aria-labelledby="community-title">
       <header className="community-heading"><h1 id="community-title">Cùng học Data, cùng phát triển</h1><p>Chia sẻ hành trình học Data, đặt câu hỏi và gửi góp ý cùng cộng đồng DUA DataLab.</p></header>
       <div className="community-group-buttons"><a href="https://zalo.me/g/jklouwyv60291ncrfcq6" target="_blank" rel="noopener noreferrer"><MessageCircle size={16}/>Nhóm Zalo hỗ trợ<ArrowUpRight size={14}/></a><button type="button" disabled title="Link Facebook Group đang được cập nhật"><span className="community-facebook-mark" aria-hidden="true">f</span>Facebook Group<small>Đang cập nhật</small></button></div>
       {error && <div className="community-message" role="alert">{error}<button type="button" disabled={loading} onClick={()=>{setLoading(true);setError('');void load(page || 1)}}>Tải lại bài đăng</button></div>}{notice && <p className="community-notice" role="status">{notice}</p>}

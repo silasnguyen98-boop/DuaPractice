@@ -1,4 +1,4 @@
-export type LearningRoute = { elearningCourse?: string; section: 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
+export type LearningRoute = { memberId?:string; claimToken?:string; elearningCourse?: string; section: 'shop' | 'world' | 'arena' | 'member' | 'missions' | 'claim' | 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'sql-marketing' | 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
 export const defaultRoute: LearningRoute = { section: 'home', language: 'python' }
 
 
@@ -7,7 +7,7 @@ export function normalizeRoute(route: LearningRoute): LearningRoute {
   if (route.section === 'certification' && route.guide?.startsWith('hackerrank-sql') && route.language !== 'sql') return { ...route, language: 'sql' }
   if (route.section === 'certification' && route.guide === 'power-bi' && route.language !== 'power-bi') return { ...route, language: 'power-bi' }
   if (route.section === 'practice' && route.language !== 'sql' && route.language !== 'python') return { ...route, language: route.language === 'statistics' || route.language === 'machine-learning' || route.language === 'data-mindset' ? 'python' : 'sql' }
-  if (route.practiceCourse && (route.section !== 'practice' || (route.practiceCourse === 'sql-advanced' ? route.language !== 'sql' : route.language !== 'python'))) return { ...route, practiceCourse: undefined }
+  if (route.practiceCourse && (route.section !== 'practice' || (['sql-advanced','sql-marketing'].includes(route.practiceCourse) ? route.language !== 'sql' : route.language !== 'python'))) return { ...route, practiceCourse: undefined }
   return route
 }
 
@@ -16,12 +16,18 @@ export function routePath(route: LearningRoute): string {
   const { section, language } = normalized
   if (section === 'knowledge' && normalized.theoryCourse) return `/theory/${normalized.theoryCourse}`
   if (section === 'elearning') return normalized.elearningCourse ? `/elearning/${normalized.elearningCourse}` : '/elearning'
+  if (section === 'member') return `/members/${normalized.memberId??''}`
+  if (section === 'missions') return '/community/missions'
+  if (section === 'claim') return `/claim/${normalized.claimToken??''}`
   if (section === 'upgrade') return '/upgrade'
+  if (section === 'shop') return '/shop'
+  if (section === 'world') return '/world'
   if (section === 'garden') return '/garden'
   if (section === 'profile') return '/profile'
   if (section === 'home') return '/'
-  if (section === 'practice' && language === 'sql' && route.practiceCourse === 'sql-advanced') return '/practice/sql-advanced'
-  if (section === 'practice' && language === 'python' && route.practiceCourse && route.practiceCourse !== 'sql-advanced') return `/practice/${route.practiceCourse}`
+  if (section === 'arena') return '/arena'
+  if (section === 'practice' && language === 'sql' && route.practiceCourse && ['sql-advanced','sql-marketing'].includes(route.practiceCourse)) return `/practice/${route.practiceCourse}`
+  if (section === 'practice' && language === 'python' && route.practiceCourse && !['sql-advanced','sql-marketing'].includes(route.practiceCourse)) return `/practice/${route.practiceCourse}`
   if (section === 'practice-library') return '/practice'
   if (section === 'library') return '/theory'
   if (section === 'certification' && route.guide) return `/certification/${language}/guide/${route.guide}`
@@ -31,6 +37,11 @@ export function routePath(route: LearningRoute): string {
 }
 
 export function parseRoute(pathname: string): LearningRoute {
+  const member=/^\/members\/([A-Za-z0-9_-]{1,128})\/?$/.exec(pathname)
+  if(member)return {section:'member',language:'python',memberId:member[1]}
+  if (/^\/community\/missions\/?$/.test(pathname)) return {section:'missions',language:'python'}
+  const claim=/^\/claim\/([A-Za-z0-9_-]{1,128})\/?$/.exec(pathname)
+  if(claim)return {section:'claim',language:'python',claimToken:claim[1]}
   const elearning = /^\/elearning(?:\/([a-z0-9-]+))?\/?$/.exec(pathname)
   if (elearning) return {section:'elearning',language:'power-bi',elearningCourse:elearning[1]}
   if (/^\/theory\/product-analytics\/?$/.test(pathname)) return {section:'knowledge',language:'da101',theoryCourse:'product-analytics'}
@@ -46,6 +57,7 @@ export function parseRoute(pathname: string): LearningRoute {
   if (/^\/theory\/python-data-analyst-intermediate\/?$/.test(pathname)) return { section: 'knowledge', language: 'python', theoryCourse: 'python-data-analyst-intermediate' }
   if (/^\/theory\/python-intermediate\/?$/.test(pathname)) return { section: 'knowledge', language: 'python', theoryCourse: 'python-intermediate' }
   if (/^\/theory\/python-data-analyst\/?$/.test(pathname)) return { section: 'knowledge', language: 'python', theoryCourse: 'python-data-analyst' }
+  if (/^\/practice\/sql-marketing\/?$/.test(pathname)) return { section:'practice',language:'sql',practiceCourse:'sql-marketing' }
   if (/^\/practice\/sql-advanced\/?$/.test(pathname)) return { section: 'practice', language: 'sql', practiceCourse: 'sql-advanced' }
   if (/^\/practice\/python-visualization\/?$/.test(pathname)) return { section: 'practice', language: 'python', practiceCourse: 'python-visualization' }
   if (/^\/practice\/python-thinking\/?$/.test(pathname)) return { section: 'practice', language: 'python', practiceCourse: 'python-thinking' }
@@ -54,7 +66,7 @@ export function parseRoute(pathname: string): LearningRoute {
   if (/^\/theory\/?$/.test(pathname)) return { section: 'library', language: 'python' }
   const guide = /^\/certification\/(python|sql|power-bi|ai|google-sheets|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics)\/guide\/(hackerrank-sql-advanced|hackerrank-sql|power-bi|tableau|datacamp|google-data|ibm|google-advanced)\/?$/.exec(pathname)
   if (guide) return normalizeRoute({ section: 'certification', language: guide[1] as LearningRoute['language'], guide: guide[2] })
-  const general = /^\/(garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
+  const general = /^\/(shop|world|arena|garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
   if (general) return { section: general[1] as LearningRoute['section'], language: 'python' }
   const match = /^\/(theory|practice|certification)(?:\/(python|sql|power-bi|ai|google-sheets|excel|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics))?\/?$/.exec(pathname)
   if (!match) return defaultRoute

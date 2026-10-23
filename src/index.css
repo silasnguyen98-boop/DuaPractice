@@ -13,7 +13,8 @@
 
 * { box-sizing: border-box; }
 
-html { min-width: 320px; min-height: 100%; }
+/* Keep the page width unchanged when dialogs lock background scrolling. */
+html { min-width: 320px; min-height: 100%; scrollbar-gutter: stable; }
 
 body {
   min-width: 320px;

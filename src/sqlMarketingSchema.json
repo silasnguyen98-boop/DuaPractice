@@ -1,0 +1,499 @@
+{
+  "tables": [
+    {
+      "name": "customers",
+      "meaning": "Thông tin khách hàng",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "full_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "email",
+          "type": "NVARCHAR(100)",
+          "key": "UNIQUE"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "gender",
+          "type": "NVARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "date_of_birth",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "city",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "channels",
+      "meaning": "Kênh Marketing",
+      "fields": [
+        {
+          "name": "channel_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "channel_name",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "channel_type",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "NVARCHAR(500)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "campaigns",
+      "meaning": "Chiến dịch Marketing",
+      "fields": [
+        {
+          "name": "campaign_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "campaign_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "objective",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "budget",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "product_categories",
+      "meaning": "Danh mục sản phẩm",
+      "fields": [
+        {
+          "name": "category_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "category_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "NVARCHAR(500)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "meaning": "Danh sách sản phẩm",
+      "fields": [
+        {
+          "name": "product_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "product_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "category_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "product_categories.category_id"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "marketing_leads",
+      "meaning": "Khách hàng tiềm năng; một người có thể có nhiều lead",
+      "fields": [
+        {
+          "name": "lead_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "source_channel_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "channels.channel_id"
+        },
+        {
+          "name": "campaign_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "campaigns.campaign_id"
+        },
+        {
+          "name": "lead_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "lead_email",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "lead_phone",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "campaign_channels",
+      "meaning": "Chi phí đã ghi nhận theo chiến dịch và kênh",
+      "fields": [
+        {
+          "name": "campaign_id",
+          "type": "INT",
+          "key": "PK, FK",
+          "references": "campaigns.campaign_id"
+        },
+        {
+          "name": "channel_id",
+          "type": "INT",
+          "key": "PK, FK",
+          "references": "channels.channel_id"
+        },
+        {
+          "name": "spend",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "meaning": "Nội dung Marketing",
+      "fields": [
+        {
+          "name": "content_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "campaign_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "campaigns.campaign_id"
+        },
+        {
+          "name": "channel_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "channels.channel_id"
+        },
+        {
+          "name": "content_type",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "title",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "content_url",
+          "type": "NVARCHAR(255)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "meaning": "Đơn hàng; doanh thu chỉ tính Completed",
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "order_date",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "meaning": "Chi tiết đơn; discount là tiền giảm cho cả dòng",
+      "fields": [
+        {
+          "name": "order_item_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "order_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "orders.order_id"
+        },
+        {
+          "name": "product_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "products.product_id"
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "unit_price",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "discount",
+          "type": "DECIMAL(15,2)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "interactions",
+      "meaning": "Lượt tương tác của khách hàng với nội dung",
+      "fields": [
+        {
+          "name": "interaction_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "content_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "content.content_id"
+        },
+        {
+          "name": "interaction_type",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "interaction_date",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "device",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "location",
+          "type": "NVARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "relations": [
+    "product_categories.category_id → products.category_id (1–N)",
+    "customers.customer_id → marketing_leads.customer_id (1–N)",
+    "channels.channel_id → marketing_leads.source_channel_id (1–N)",
+    "campaigns.campaign_id → marketing_leads.campaign_id (1–N)",
+    "campaigns.campaign_id → campaign_channels.campaign_id (1–N)",
+    "channels.channel_id → campaign_channels.channel_id (1–N)",
+    "campaigns.campaign_id → content.campaign_id (1–N)",
+    "channels.channel_id → content.channel_id (1–N)",
+    "customers.customer_id → orders.customer_id (1–N)",
+    "orders.order_id → order_items.order_id (1–N)",
+    "products.product_id → order_items.product_id (1–N)",
+    "customers.customer_id → interactions.customer_id (1–N)",
+    "content.content_id → interactions.content_id (1–N)"
+  ],
+  "conventions": "Dữ liệu mô phỏng, tiền VND. Completed = đơn hoàn thành; Converted = lead đã chuyển đổi; Active = chiến dịch đang triển khai. Doanh thu dòng hàng = quantity × unit_price − discount (discount là tiền giảm cho cả dòng, không phải tỷ lệ). orders.total_amount đã bằng tổng doanh thu các dòng, không trừ giảm giá lần nữa. campaign_channels.spend là chi phí được ghi nhận một lần tại created_at, không phải chi phí theo ngày. Mốc phân tích cố định: hết ngày 22/10/2026; dùng cận trên loại trừ 23/10/2026. Không có khóa trực tiếp từ orders sang content: attribution nối qua customer_id và thời điểm tương tác. NVARCHAR thay VARCHAR/TEXT ở cột tiếng Việt để giữ nguyên dấu."
+}

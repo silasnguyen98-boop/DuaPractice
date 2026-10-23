@@ -1,3 +1,4 @@
+import ArenaAccessGate from './ArenaAccessGate'
 import StudyGardenRewards from './StudyGardenRewards'
 import SiteFooter from './SiteFooter'
 import CourseAccessGate from './CourseAccessGate'
@@ -9,6 +10,12 @@ import LoadingScreen from './LoadingScreen'
 import useLearningRoute from './useLearningRoute'
 import './App.css'
 import LearningProgressProvider from './LearningProgress'
+const KnowledgeWorld = lazy(() => import('./KnowledgeWorld'))
+const ShopPage = lazy(() => import('./ShopPage'))
+const DuaArena = lazy(() => import('./DuaArena'))
+const MemberProfile = lazy(() => import('./MemberProfile'))
+const CommunityMissions = lazy(() => import('./CommunityMissions'))
+const GiftClaimPage = lazy(() => import('./GiftClaimPage'))
 const GardenPage = lazy(() => import('./GardenPage'))
 const ElearningPage = lazy(() => import('./ElearningPage'))
 const DomainKnowledgeCourse = lazy(() => import('./DomainKnowledgeCourse'))
@@ -19,6 +26,12 @@ export default function App() {
   return <><StudyGardenRewards route={route}/><AppContent route={route}/></>
 }
 function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
+  if (route.section === 'shop') return <Suspense fallback={<LoadingScreen/>}><ShopPage route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'world') return <Suspense fallback={<LoadingScreen message="Đang mở bản đồ…"/>}><KnowledgeWorld route={route}/></Suspense>
+  if (route.section === 'arena') return <ArenaAccessGate route={route}><Suspense fallback={<LoadingScreen/>}><DuaArena route={route}/><SiteFooter/></Suspense></ArenaAccessGate>
+  if (route.section === 'member') return <Suspense fallback={<LoadingScreen/>}><MemberProfile key={route.memberId} route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'missions') return <Suspense fallback={<LoadingScreen/>}><CommunityMissions route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'claim') return <Suspense fallback={<LoadingScreen/>}><GiftClaimPage key={route.claimToken} route={route}/><SiteFooter/></Suspense>
   if (route.section === 'garden') return <Suspense fallback={<LoadingScreen/>}><GardenPage route={route}/></Suspense>
   if (route.section === 'elearning') return <Suspense fallback={<LoadingScreen/>}><LearningProgressProvider><ElearningPage key={route.elearningCourse ?? 'catalog'} route={route}/></LearningProgressProvider><SiteFooter/></Suspense>
   if (route.section === 'resources') return <Suspense fallback={<LoadingScreen message="Đang mở tài nguyên…"/>}><ResourcesPage route={route}/><SiteFooter/></Suspense>

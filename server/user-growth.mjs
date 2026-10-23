@@ -11,13 +11,13 @@ export function userGrowth(rows, now = Date.now()) {
       const date = new Date(end)
       if (period === 'month') date.setUTCMonth(date.getUTCMonth() - (count - 1 - index))
       else date.setUTCDate(date.getUTCDate() - (count - 1 - index) * (period === 'week' ? 7 : 1))
-      return {date: date.toISOString().slice(0, 10), free: 0, pro: 0, start: date.getTime() - offset}
+      return {date: date.toISOString().slice(0, 10), free: 0, plus: 0, pro: 0, start: date.getTime() - offset}
     })
     for (const row of rows) {
       if (row.createdAt > now) continue
       const point = points.findLast(point => row.createdAt >= point.start)
-      if (point) point[row.role === 'student' ? 'pro' : 'free'] += 1
+      if (point) point[row.role === 'student' ? 'pro' : row.role === 'plus' ? 'plus' : 'free'] += 1
     }
-    return [period, points.map(({date, free, pro}) => ({date, free, pro}))]
+    return [period, points.map(({date, free, plus, pro}) => ({date, free, plus, pro}))]
   }))
 }

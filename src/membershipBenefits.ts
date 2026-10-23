@@ -1,0 +1,16 @@
+export const membershipBenefits=[
+ {name:'Học các lớp tự học miễn phí',free:true},
+ {name:'Theo dõi tiến độ học tập',free:true},
+ {name:'Điểm danh, XP, bảng xếp hạng',free:true},
+ {name:'Tham gia cộng đồng chung',free:true},
+ {name:'Mở tất cả các lớp tự học',free:false,plus:true},
+ {name:'Mở tất cả bài thực hành',free:false,plus:true},
+ {name:'Tham gia các lớp E-learning miễn phí',free:false},
+ {name:'Workshop chuyên đề',free:false},
+ {name:'Meetup & Networking',free:false},
+ {name:'Career Talk',free:false},
+ {name:'Study Group',free:false},
+ {name:'Challenge dành cho tài khoản Pro',free:false},
+ {name:'Tài nguyên dành riêng cho tài khoản Pro',free:false},
+ {name:'Tư vấn định hướng học tập',free:false},
+]

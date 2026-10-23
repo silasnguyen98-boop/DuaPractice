@@ -302,7 +302,7 @@ __lab_json.dumps(__lab_images)
   if (section === 'knowledge' && route.theoryCourse === 'python-data-analyst') return <KnowledgePage key="python-data-analyst" language="python" courseTopics={pythonAnalystTopics} courseId="theory/python-data-analyst" courseTitle={pythonAnalystTitle} onLanguage={setLanguage} onPractice={() => { window.location.href = '/practice/python-data-analyst' }} onSection={setSection} />
   if (section === 'knowledge') return <KnowledgePage key={language} language={language} onLanguage={setLanguage} onPractice={() => setSection('practice')} onSection={setSection} />
 
-  if (language === 'sql') return <Suspense fallback={<LoadingScreen message="Đang mở khu vực luyện SQL..."/>}><SqlLab advanced={route.practiceCourse === 'sql-advanced'} onLanguage={setLanguage} onSection={setSection} /></Suspense>
+  if (language === 'sql') return <Suspense fallback={<LoadingScreen message="Đang mở khu vực luyện SQL..."/>}><SqlLab marketing={route.practiceCourse === 'sql-marketing'} advanced={route.practiceCourse === 'sql-advanced'} onLanguage={setLanguage} onSection={setSection} /></Suspense>
 
   return (
     <div className="app-shell practice-workspace-shell">

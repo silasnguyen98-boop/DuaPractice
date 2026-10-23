@@ -4,6 +4,12 @@ import { sqlLessons as basics } from '../src/sqlLessons'
 import { practiceCatalog } from '../src/practiceCatalog'
 import { parseRoute, routePath, normalizeRoute } from '../src/routeModel'
 async function setup(page: Page, progress: object[] = []) {
+  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:practiceCatalog.map(card=>({id:card.course,title:card.title,mode:card.membersOnly?'approval':'open'}))}}))
+  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:practiceCatalog.map(card=>({course:card.course,status:'approved'}))}}))
+  await page.route('**/api/learning/badges',r=>r.fulfill({json:{badges:[]}}))
+  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+  await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{coins:0,version:1}}}))
+
   await page.route('**/api/auth/session',route=>route.fulfill({json:{configured:true,user:{id:'advanced-student',name:'Học viên',email:'advanced@example.test',role:'student'}}}))
   await page.route('**/api/learning/progress',route=>route.fulfill({json:{progress}}))
   await page.route('**/api/auth/access',route=>route.fulfill({json:{allowed:true}}))
@@ -27,7 +33,7 @@ for(const width of [1440,390])test(`advanced SQL navigation and lessons at ${wid
  await setup(page)
  await page.setViewportSize({width,height:1000})
  await page.goto('/practice?subject=sql')
- await expect(page.locator('.theory-course-card')).toHaveCount(2)
+ await expect(page.locator('.theory-course-card')).toHaveCount(practiceCatalog.filter(card=>card.subject==='sql').length)
  await page.getByRole('link',{name:'SQL nâng cao · 120 bài học',exact:true}).click()
  await expect(page.locator('.lesson-panel h1')).toHaveText('Nhân viên cùng người quản lý')
  const groups=page.locator(width>850?'.track-link':'.track-tabs button')

@@ -76,5 +76,18 @@
     "cover": "sql",
     "sortOrder": 5,
     "visible": true
+  },
+  {
+    "id": "sql-marketing",
+    "title": "Thực hành SQL trên bộ dữ liệu Marketing",
+    "description": "40 tình huống Marketing thực tế trên 11 bảng: từ truy vấn cơ bản đến RFM, cohort và attribution.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Marketing",
+    "course": "practice/sql-marketing",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 6,
+    "visible": true
   }
 ]

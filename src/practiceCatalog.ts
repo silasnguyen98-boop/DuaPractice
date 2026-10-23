@@ -1,3 +1,4 @@
+import {sqlMarketingLessons,sqlMarketingTitle} from './sqlMarketingLessons'
 import { sqlAdvancedLessons } from './sqlAdvancedLessons'
 import { pythonVisualizationLessons } from './pythonVisualizationLessons'
 import { pythonThinkingLessons } from './pythonThinkingLessons'
@@ -40,4 +41,5 @@ export const practiceCatalog: CatalogCard[] = [
     id: 'sql-advanced', title: 'SQL nâng cao', description: 'Giải bài toán SQL nâng cao và tối ưu truy vấn trên SQL Server.',
     subject: 'sql', tag: 'SQL Server · T-SQL', group: 'mindset', level: 'Nâng cao', cover: 'sql', course: 'practice/sql-advanced', lessons: sqlAdvancedLessons, path: '/practice/sql-advanced', membersOnly: true,
   },
+  {id:'sql-marketing',title:sqlMarketingTitle,description:'40 tình huống Marketing thực tế trên 11 bảng: từ truy vấn cơ bản đến RFM, cohort và attribution.',subject:'sql',tag:'SQL Server · Marketing',group:'mindset',level:'4 cấp độ',cover:'sql',course:'practice/sql-marketing',lessons:sqlMarketingLessons,path:'/practice/sql-marketing',membersOnly:true},
 ]

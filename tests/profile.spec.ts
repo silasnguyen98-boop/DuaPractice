@@ -13,12 +13,12 @@ test('profile displays real attendance, badge progress and fits mobile',async({p
   await expect(page.locator('.profile-badge.is-earned')).toHaveCount(3)
   await expect(page.locator('.profile-day.is-checked')).toHaveCount(3)
   await expect(page.locator('.profile-total')).toContainText('10 ngày')
-  const gardenLink=page.getByRole('link',{name:'Khu vườn của bạn Biến mỗi bài học thành một bông hoa.'})
+  const gardenLink=page.getByRole('link',{name:/Khu vườn của bạn/})
   await expect(gardenLink).toBeVisible()
   await expect(gardenLink).toHaveAttribute('href','/garden')
   for(const width of [1280,390,360]){
     await page.setViewportSize({width,height:844})
-    const title=await gardenLink.locator('strong').boundingBox()
+    const title=await gardenLink.locator('.profile-garden-copy strong').boundingBox()
     const description=await gardenLink.locator('small').boundingBox()
     expect(title).not.toBeNull();expect(description).not.toBeNull()
     expect(description!.y).toBeGreaterThanOrEqual(title!.y+title!.height)
@@ -66,4 +66,20 @@ test('user edits display name, handles errors and sees saved name after reload',
  await page.getByRole('button',{name:'Đổi tên hiển thị'}).click()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:'/tmp/profile-display-name-mobile.png',fullPage:true})
+})
+
+for(const avatar of ['missing','google','broken'] as const)test(`profile uses ${avatar} avatar and real XP`,async({page})=>{
+ const image=avatar==='missing'?null:'https://avatar.example.test/photo.png'
+ await page.route('**/api/**',r=>{const path=new URL(r.request().url()).pathname;let json:unknown={items:[],total:0,unreadCount:0}
+  if(path==='/api/auth/session')json={configured:true,user:{id:'avatar-test',name:'Học viên',email:'avatar@example.test',role:'guest',image,attendance:{today:'2026-10-21',current:1,longest:1,total:1,days:['2026-10-21']}}}
+  if(path==='/api/learning/progress')json={progress:[]};if(path==='/api/learning/courses')json={courses:[]};if(path==='/api/learning/enrollments')json={enrollments:[]};if(path==='/api/learning/badges')json={badges:[]};if(path==='/api/learning/garden')json={garden:{coins:0,version:1,xp:4170}};return r.fulfill({json})
+ })
+ if(image)await page.route(image,r=>avatar==='broken'?r.abort():r.fulfill({path:'public/images/profile/default-avatar-v1.png',contentType:'image/png'}))
+ await page.goto('/profile')
+ const picture=page.locator('.profile-avatar img')
+ await expect(picture).toHaveAttribute('src',avatar==='google'?image!:'/images/profile/pineapple-simple-v2.png')
+ await expect(page.locator('.profile-level-tag')).toContainText('Lv 12')
+ await expect(page.locator('.profile-hero-progress')).toContainText('320 / 650 EXP')
+ await expect(page.locator('.auth-account summary .auth-avatar img')).toHaveAttribute('src',avatar==='google'?image!:'/images/profile/default-avatar-v1.png')
+ await page.setViewportSize({width:320,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })

@@ -43,6 +43,121 @@
       "coins": 65,
       "rare": true,
       "durationSeconds": 2700
+    },
+    {
+      "id": "tulip",
+      "name": "Tulip hồng",
+      "color": "#fa8ba9",
+      "center": "#eabb6b",
+      "growth": 8,
+      "price": 45,
+      "coins": 90,
+      "rare": false,
+      "durationSeconds": 3600
+    },
+    {
+      "id": "lavender",
+      "name": "Oải hương",
+      "color": "#b99be9",
+      "center": "#7953ab",
+      "growth": 10,
+      "price": 70,
+      "coins": 140,
+      "rare": false,
+      "durationSeconds": 7200
+    },
+    {
+      "id": "hydrangea",
+      "name": "Cẩm tú cầu",
+      "color": "#8cc9f2",
+      "center": "#817cc9",
+      "growth": 12,
+      "price": 100,
+      "coins": 220,
+      "rare": false,
+      "durationSeconds": 14400
+    },
+    {
+      "id": "peony",
+      "name": "Mẫu đơn",
+      "color": "#f2a8c2",
+      "center": "#e8bf67",
+      "growth": 16,
+      "price": 160,
+      "coins": 360,
+      "rare": false,
+      "durationSeconds": 28800
+    },
+    {
+      "id": "lotus",
+      "name": "Sen hồng",
+      "color": "#f7afcc",
+      "center": "#f3cc62",
+      "growth": 20,
+      "price": 240,
+      "coins": 550,
+      "rare": false,
+      "durationSeconds": 43200
+    },
+    {
+      "id": "watermelon",
+      "name": "Dưa hấu",
+      "color": "#74a854",
+      "center": "#ef9a91",
+      "growth": 14,
+      "price": 120,
+      "coins": 260,
+      "rare": false,
+      "durationSeconds": 21600,
+      "kind": "crop"
+    },
+    {
+      "id": "pineapple",
+      "name": "Dứa",
+      "color": "#edc75e",
+      "center": "#71994f",
+      "growth": 18,
+      "price": 360,
+      "coins": 800,
+      "rare": false,
+      "durationSeconds": 86400,
+      "kind": "crop"
+    },
+    {
+      "id": "coconut",
+      "name": "Dừa",
+      "color": "#8bb56b",
+      "center": "#aa8358",
+      "growth": 24,
+      "price": 200,
+      "coins": 450,
+      "rare": false,
+      "durationSeconds": 36000,
+      "kind": "crop"
+    },
+    {
+      "id": "rubyRose",
+      "name": "Hồng ngọc",
+      "color": "#ce557b",
+      "center": "#ffe3a1",
+      "growth": 12,
+      "price": 240,
+      "coins": 440,
+      "rare": false,
+      "durationSeconds": 28800,
+      "garden": "valley"
+    },
+    {
+      "id": "royalGrape",
+      "name": "Nho hoàng gia",
+      "color": "#9363b7",
+      "center": "#e4c6f1",
+      "growth": 16,
+      "price": 400,
+      "coins": 740,
+      "rare": false,
+      "durationSeconds": 57600,
+      "garden": "valley"
     }
   ],
   "decorations": [
@@ -79,30 +194,124 @@
     }
   ],
   "settings": {
-    "maxPlots": 64,
-    "plotsPerArea": 8,
+    "maxPlots": 40,
+    "plotsPerArea": 40,
     "maxAnimals": 16
   },
   "animals": [
     {
       "id": "chicken",
       "name": "Gà mái",
-      "price": 45
+      "price": 45,
+      "durationSeconds": 1800,
+      "sellCoins": 70,
+      "habitat": "land"
     },
     {
       "id": "rabbit",
       "name": "Thỏ trắng",
-      "price": 60
+      "price": 60,
+      "durationSeconds": 2700,
+      "sellCoins": 95,
+      "habitat": "land"
     },
     {
       "id": "duck",
       "name": "Vịt con",
-      "price": 70
+      "price": 70,
+      "durationSeconds": 3600,
+      "sellCoins": 110,
+      "habitat": "land"
     },
     {
       "id": "cow",
       "name": "Bò sữa",
-      "price": 180
+      "price": 180,
+      "durationSeconds": 7200,
+      "sellCoins": 280,
+      "habitat": "land"
+    },
+    {
+      "id": "goldfish",
+      "name": "Cá vàng",
+      "price": 55,
+      "durationSeconds": 2400,
+      "sellCoins": 85,
+      "habitat": "pond"
+    },
+    {
+      "id": "koi",
+      "name": "Cá chép Koi",
+      "price": 120,
+      "durationSeconds": 5400,
+      "sellCoins": 185,
+      "habitat": "pond"
+    },
+    {
+      "id": "pig",
+      "name": "Heo hồng",
+      "price": 95,
+      "durationSeconds": 4200,
+      "sellCoins": 145,
+      "habitat": "land"
+    },
+    {
+      "id": "sheep",
+      "name": "Cừu bông",
+      "price": 110,
+      "durationSeconds": 4800,
+      "sellCoins": 170,
+      "habitat": "land"
+    },
+    {
+      "id": "cat",
+      "name": "Mèo tam thể",
+      "price": 85,
+      "durationSeconds": 3600,
+      "sellCoins": 130,
+      "habitat": "land"
+    },
+    {
+      "id": "snake",
+      "name": "Rắn xanh",
+      "price": 90,
+      "durationSeconds": 4200,
+      "sellCoins": 140,
+      "habitat": "land"
+    },
+    {
+      "id": "peacock",
+      "name": "Công xanh",
+      "price": 800,
+      "durationSeconds": 43200,
+      "sellCoins": 1250,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "deer",
+      "name": "Hươu sao",
+      "price": 1200,
+      "durationSeconds": 86400,
+      "sellCoins": 1900,
+      "habitat": "land",
+      "garden": "valley"
+    }
+  ],
+  "gardens": [
+    {
+      "id": "meadow",
+      "name": "Đồng cỏ",
+      "price": 0,
+      "description": "Nắng ấm, hoa nhỏ và những người bạn quen thuộc.",
+      "image": "/images/garden/world-shop-v5.png"
+    },
+    {
+      "id": "valley",
+      "name": "Thung lũng hoa",
+      "price": 5000,
+      "description": "Vườn hồng ngọc, nho tím, công xanh và hươu sao.",
+      "image": "/images/garden/valley.svg"
     }
   ]
 }

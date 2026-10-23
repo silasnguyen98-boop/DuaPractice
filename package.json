@@ -13,7 +13,8 @@
     "check:pl300": "node scripts/check-pl300.mjs",
     "check:ml": "node scripts/check-ml.mjs",
     "check:mindset": "node scripts/check-mindset.mjs",
-    "check:thinking-series": "node scripts/check-thinking-series.mjs"
+    "check:thinking-series": "node scripts/check-thinking-series.mjs",
+    "check:sql-marketing": "node scripts/check-sql-marketing.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
@@ -32,6 +33,7 @@
     "openid-client": "^6.8.8",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "sql-formatter": "^15.9.0",
     "sql.js": "^1.14.2"
   },
   "devDependencies": {

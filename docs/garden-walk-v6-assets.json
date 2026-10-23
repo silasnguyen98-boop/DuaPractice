@@ -1,0 +1,46 @@
+{
+  "tool": "Built-in image_gen",
+  "reference": [
+    "public/images/garden/animals-cute-v4.png",
+    "public/images/garden/animals-matching-v5.png"
+  ],
+  "assets": [
+    {
+      "id": "pig",
+      "prompt": "Production game sprite atlas, exactly 4 columns × 3 rows on genuine transparent alpha. Subject: pink pig, rounded body, four short legs and cloven hooves. Reference supplies the exact warm softly shaded painterly chibi farm style: delicate brown outlines, glossy chocolate eyes, blush, cream highlights, never flat vector. Row1 baby, row2 juvenile, row3 adult. Each row is the SAME character at the SAME scale and body alignment in four walking poses: left front/right hind forward, neutral passing, opposite legs forward, opposite passing. For rabbit use crouch, gentle extension, landing, settled hop poses. Entire connected animals in every cell, all faces LEFT in three-quarter side view. All feet visibly and anatomically connected underneath belly. Ground-contact feet share one baseline. Torso/head stay at same location and scale within each row. Four columns equal, three rows equal, generous empty padding around each sprite, no touching between sprites, no label, no ground plane, no cast shadow, no accessories. Exactly 12 complete sprites in one atlas. Make legs unmistakably alternate, with modest strides and believable planted feet. Preserve the reference character style.",
+      "original": "public/images/garden/pig-walk-v6.png",
+      "packed": "public/images/garden/pig-walk-v6-packed.png"
+    },
+    {
+      "id": "sheep",
+      "prompt": "Production game sprite atlas, exactly 4 columns × 3 rows on genuine transparent alpha. Subject: fluffy cream sheep with chocolate face and four dark legs. Reference supplies the exact warm softly shaded painterly chibi farm style: delicate brown outlines, glossy chocolate eyes, blush, cream highlights, never flat vector. Row1 baby, row2 juvenile, row3 adult. Each row is the SAME character at the SAME scale and body alignment in four walking poses: left front/right hind forward, neutral passing, opposite legs forward, opposite passing. For rabbit use crouch, gentle extension, landing, settled hop poses. Entire connected animals in every cell, all faces LEFT in three-quarter side view. All feet visibly and anatomically connected underneath belly. Ground-contact feet share one baseline. Torso/head stay at same location and scale within each row. Four columns equal, three rows equal, generous empty padding around each sprite, no touching between sprites, no label, no ground plane, no cast shadow, no accessories. Exactly 12 complete sprites in one atlas. Make legs unmistakably alternate, with modest strides and believable planted feet. Preserve the reference character style.",
+      "original": "public/images/garden/sheep-walk-v6.png",
+      "packed": "public/images/garden/sheep-walk-v6-packed.png"
+    },
+    {
+      "id": "cat",
+      "prompt": "Production game sprite atlas, exactly 4 columns × 3 rows on genuine transparent alpha. Subject: calico cat, cream orange charcoal patches, WALKING ON ALL FOUR LEGS, never sitting. Reference supplies the exact warm softly shaded painterly chibi farm style: delicate brown outlines, glossy chocolate eyes, blush, cream highlights, never flat vector. Row1 baby, row2 juvenile, row3 adult. Each row is the SAME character at the SAME scale and body alignment in four walking poses: left front/right hind forward, neutral passing, opposite legs forward, opposite passing. For rabbit use crouch, gentle extension, landing, settled hop poses. Entire connected animals in every cell, all faces LEFT in three-quarter side view. All feet visibly and anatomically connected underneath belly. Ground-contact feet share one baseline. Torso/head stay at same location and scale within each row. Four columns equal, three rows equal, generous empty padding around each sprite, no touching between sprites, no label, no ground plane, no cast shadow, no accessories. Exactly 12 complete sprites in one atlas. Make legs unmistakably alternate, with modest strides and believable planted feet. Preserve the reference character style.",
+      "original": "public/images/garden/cat-walk-v6.png",
+      "packed": "public/images/garden/cat-walk-v6-packed.png"
+    },
+    {
+      "id": "duck",
+      "prompt": "Production game sprite atlas, exactly 4 columns × 3 rows on genuine transparent alpha. Subject: cream white duck with orange bill and two orange webbed feet, yellow baby. Reference supplies the exact warm softly shaded painterly chibi farm style: delicate brown outlines, glossy chocolate eyes, blush, cream highlights, never flat vector. Row1 baby, row2 juvenile, row3 adult. Each row is the SAME character at the SAME scale and body alignment in four walking poses: left front/right hind forward, neutral passing, opposite legs forward, opposite passing. For rabbit use crouch, gentle extension, landing, settled hop poses. Entire connected animals in every cell, all faces LEFT in three-quarter side view. All feet visibly and anatomically connected underneath belly. Ground-contact feet share one baseline. Torso/head stay at same location and scale within each row. Four columns equal, three rows equal, generous empty padding around each sprite, no touching between sprites, no label, no ground plane, no cast shadow, no accessories. Exactly 12 complete sprites in one atlas. Make legs unmistakably alternate, with modest strides and believable planted feet. Preserve the reference character style.",
+      "original": "public/images/garden/duck-walk-v6.png",
+      "packed": "public/images/garden/duck-walk-v6-packed.png"
+    },
+    {
+      "id": "rabbit",
+      "prompt": "Production game sprite atlas, exactly 4 columns × 3 rows on genuine transparent alpha. Subject: cream white rabbit with upright pink ears, a gentle natural four-frame hopping cycle. Reference supplies the exact warm softly shaded painterly chibi farm style: delicate brown outlines, glossy chocolate eyes, blush, cream highlights, never flat vector. Row1 baby, row2 juvenile, row3 adult. Each row is the SAME character at the SAME scale and body alignment in four walking poses: left front/right hind forward, neutral passing, opposite legs forward, opposite passing. For rabbit use crouch, gentle extension, landing, settled hop poses. Entire connected animals in every cell, all faces LEFT in three-quarter side view. All feet visibly and anatomically connected underneath belly. Ground-contact feet share one baseline. Torso/head stay at same location and scale within each row. Four columns equal, three rows equal, generous empty padding around each sprite, no touching between sprites, no label, no ground plane, no cast shadow, no accessories. Exactly 12 complete sprites in one atlas. Make legs unmistakably alternate, with modest strides and believable planted feet. Preserve the reference character style.",
+      "original": "public/images/garden/rabbit-walk-v6.png",
+      "packed": "public/images/garden/rabbit-walk-v6-packed.png"
+    }
+  ],
+  "packing": "Four full-body poses per growth stage, equal canvas per row, all hooves bottom-aligned. Render adds the 26px atlas/padding baseline correction so the feet meet the ground shadow.",
+  "cowGrounding": {
+    "source": "public/images/garden/cow-walk-v5.png",
+    "packed": "public/images/garden/cow-walk-v6-packed.png",
+    "metadata": "src/gardenCowWalkFrames.json",
+    "change": "Bottom-align every age and walking pose, then align the visible hoof baseline with the ground shadow."
+  }
+}

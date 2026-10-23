@@ -1,7 +1,12 @@
+import {createShop} from './shop.mjs'
+import {createWorldEvents} from './world-events.mjs'
+import {createCommunityMissions} from './community-missions.mjs'
+import {createGiftCampaigns} from './gift-campaigns.mjs'
+import {createProClaims} from './pro-claims.mjs'
 import {experienceRules,levelFromXP} from './experience.mjs'
 import {createGarden} from './garden.mjs'
 import {proExpiry,proDurations} from './pro-membership.mjs'
-import {requiresProAccount} from './pro-only-courses.mjs'
+import {requiresProAccount, hasCourseTier} from './pro-only-courses.mjs'
 import {proParticipantMilestone} from './pro-program.mjs'
 import {isAdminOnlyCourse} from './admin-only-courses.mjs'
 import { userGrowth } from './user-growth.mjs'
@@ -20,15 +25,17 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 export const hash = value => createHash('sha256').update(value).digest('hex')
 const presentEnrollment = ({zaloPhone, ...entry}) => entry.course.startsWith('classes/') ? {...entry, needsZaloPhone:!zaloPhone} : entry
+export const publicMemberId = id => hash(`member:${id}`).slice(0,32)
 export const token = () => randomBytes(32).toString('base64url')
 export function createStore(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
   const db = new DatabaseSync(path)
+  db.function('member_id',{deterministic:true},publicMemberId)
   db.function('learning_level',{deterministic:true},levelFromXP)
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, email TEXT NOT NULL,
-      name TEXT NOT NULL, image TEXT, role TEXT NOT NULL DEFAULT 'guest' CHECK(role IN ('guest', 'student', 'admin')), created_at INTEGER NOT NULL,
+      name TEXT NOT NULL, image TEXT, role TEXT NOT NULL DEFAULT 'guest' CHECK(role IN ('guest', 'plus', 'student', 'admin')), created_at INTEGER NOT NULL,
       updated_at INTEGER NOT NULL, last_login_at INTEGER NOT NULL
     );
     CREATE TABLE IF NOT EXISTS welcome_emails (
@@ -66,6 +73,20 @@ export function createStore(path) {
       state TEXT PRIMARY KEY, binding_hash TEXT NOT NULL, verifier TEXT NOT NULL,
       nonce TEXT NOT NULL, return_to TEXT NOT NULL, expires_at INTEGER NOT NULL
     );`)
+  // Rebuild the role constraint while preserving user columns, indexes and references.
+  const userSchema = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get().sql
+  if (!userSchema.includes("'plus'")) {
+    const indexes = db.prepare("SELECT sql FROM sqlite_master WHERE tbl_name='users' AND type IN ('index','trigger') AND sql IS NOT NULL").all()
+    db.exec('PRAGMA foreign_keys=OFF; BEGIN IMMEDIATE')
+    try {
+      db.exec(userSchema.replace(/CREATE TABLE (?:IF NOT EXISTS )?["`]?users["`]?/i, 'CREATE TABLE users_with_plus').replace(/'guest',\s*'student',\s*'admin'/g, "'guest', 'plus', 'student', 'admin'"))
+      db.exec('INSERT INTO users_with_plus SELECT * FROM users; DROP TABLE users; ALTER TABLE users_with_plus RENAME TO users')
+      for (const index of indexes) db.exec(index.sql)
+      if (db.prepare('PRAGMA foreign_key_check').all().length) throw new Error('PLUS_MIGRATION_FOREIGN_KEY_FAILURE')
+      db.exec('COMMIT')
+    } catch (error) { db.exec('ROLLBACK'); throw error }
+    finally { db.exec('PRAGMA foreign_keys=ON') }
+  }
   db.exec(`CREATE TABLE IF NOT EXISTS theory_courses (
     id TEXT PRIMARY KEY, title TEXT NOT NULL, description TEXT NOT NULL, level TEXT NOT NULL, tag TEXT NOT NULL,
     visible INTEGER NOT NULL DEFAULT 1 CHECK(visible IN (0,1)), sort_order INTEGER NOT NULL,
@@ -133,10 +154,11 @@ export function createStore(path) {
   )`)
   const userColumns = db.prepare('PRAGMA table_info(users)').all()
   if (!userColumns.some(column => column.name === 'role')) {
-    db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'guest' CHECK(role IN ('guest', 'student', 'admin'))")
+    db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'guest' CHECK(role IN ('guest', 'plus', 'student', 'admin'))")
   }
-  for(const column of ['pro_granted_at','pro_expires_at','pro_duration_months'])if(!userColumns.some(c=>c.name===column))db.exec(`ALTER TABLE users ADD COLUMN ${column} INTEGER`)
+  for(const column of ['pro_granted_at','pro_expires_at','pro_duration_months','plus_expires_at'])if(!userColumns.some(c=>c.name===column))db.exec(`ALTER TABLE users ADD COLUMN ${column} INTEGER`)
   db.exec("CREATE INDEX IF NOT EXISTS users_pro_expiry ON users(pro_expires_at) WHERE role='student'")
+  db.exec("CREATE INDEX IF NOT EXISTS users_plus_expiry ON users(plus_expires_at) WHERE role='plus'")
   if(!userColumns.some(c=>c.name==='display_name')) db.exec('ALTER TABLE users ADD COLUMN display_name TEXT')
   if(!userColumns.some(c=>c.name==='disabled')) db.exec('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0 CHECK(disabled IN (0,1))')
   const progressColumns = db.prepare('PRAGMA table_info(learning_progress)').all()
@@ -202,7 +224,15 @@ export function createStore(path) {
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),course.startsWith('classes/')?'Đã nhận đăng ký lớp Zoom':'Đã nhận yêu cầu ghi danh',course.startsWith('classes/')?`DUA Edu đã nhận đăng ký lớp Zoom “${title}”. Vui lòng liên hệ DUA Edu để được tư vấn lịch học, học phí và hoàn tất ghi danh. Khi nhắn tin, bạn gửi tên lớp và email đã đăng ký để DUA Edu kiểm tra.`:`Đã nhận yêu cầu ghi danh lớp “${title}”. Vui lòng liên hệ DUA Edu để được duyệt vào lớp. Khi nhắn tin, bạn gửi tên lớp và email đã ghi danh để DUA Edu kiểm tra.`,'https://www.facebook.com/profile.php?id=61568059236647','Liên hệ DUA Edu qua Facebook',userId,publishedAt,now,now)
   }
   const garden = createGarden(db,rankingCatalog)
+  const shop = createShop(db)
+  const proClaims = createProClaims(db,notifyProGranted)
+  const gifts = createGiftCampaigns(db,notifyProGranted)
+  const communityMissions = createCommunityMissions(db)
   return {
+    worldEvents: createWorldEvents(db),
+    communityMissions,
+    proClaims,
+    gifts,
     garden(userId) {return garden.sync(userId)},
     gardenAction(userId,body) {return garden.action(userId,body)},
     gardenStudy(userId,body) {return garden.study(userId,body)},
@@ -314,6 +344,7 @@ export function createStore(path) {
     },
     deleteResource(id) { return db.prepare('DELETE FROM resources WHERE id=?').run(id).changes > 0 },
     expireProMemberships(now = Date.now()) {
+      db.prepare("UPDATE users SET role='guest',plus_expires_at=NULL,updated_at=? WHERE role='plus' AND plus_expires_at<=?").run(now,now)
       return db.prepare("UPDATE users SET role='guest',updated_at=? WHERE role='student' AND pro_expires_at IS NOT NULL AND pro_expires_at<=?").run(now,now).changes
     },
     cleanup(now = Date.now()) {
@@ -330,7 +361,7 @@ export function createStore(path) {
       return db.prepare('DELETE FROM oauth_attempts WHERE state = ? AND binding_hash = ? AND expires_at > ? RETURNING *').get(state, hash(binding), now) ?? null
     },
     updateDisplayName(userId,name){
-      return db.prepare('UPDATE users SET display_name=?,name=?,updated_at=? WHERE id=? AND disabled=0 RETURNING id,email,name,image,role,pro_granted_at AS proGrantedAt,pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths').get(name,name,Date.now(),userId)
+      return db.prepare('UPDATE users SET display_name=?,name=?,updated_at=? WHERE id=? AND disabled=0 RETURNING id,email,name,image,role,pro_granted_at AS proGrantedAt,pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths,plus_expires_at AS plusExpiresAt').get(name,name,Date.now(),userId)
     },
     signIn(claims, duration, previousToken, now = Date.now()) {
       if (!claims.sub || !claims.email || claims.email_verified !== true) throw new Error('UNVERIFIED_GOOGLE_IDENTITY')
@@ -343,7 +374,7 @@ export function createStore(path) {
           VALUES (?, ?, ?, ?, ?, 'guest', ?, ?, ?)
           ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email, name=COALESCE(users.display_name,excluded.name),
             image=excluded.image, updated_at=excluded.updated_at, last_login_at=excluded.last_login_at
-          RETURNING id, email, name, image, role, pro_granted_at AS proGrantedAt, pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths`).get(randomUUID(), claims.sub, claims.email, claims.name || claims.email.split('@')[0], typeof claims.picture === 'string' && claims.picture.startsWith('https://') ? claims.picture : null, now, now, now)
+          RETURNING id, email, name, image, role, pro_granted_at AS proGrantedAt, pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths,plus_expires_at AS plusExpiresAt`).get(randomUUID(), claims.sub, claims.email, claims.name || claims.email.split('@')[0], typeof claims.picture === 'string' && claims.picture.startsWith('https://') ? claims.picture : null, now, now, now)
         if(db.prepare('SELECT disabled FROM users WHERE id=?').get(user.id).disabled) throw new Error('ACCOUNT_DISABLED')
         if (isNewUser) db.prepare('INSERT INTO welcome_emails(user_id,created_at) VALUES (?,?)').run(user.id,now)
         if (previousToken) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hash(previousToken))
@@ -404,10 +435,11 @@ export function createStore(path) {
       garden.sync(userId,now)
       return {today, current:run, longest, total:days.length, days}
     },
+    shop,
     session(sessionToken, now = Date.now()) {
       this.expireProMemberships(now)
       if (!sessionToken) return null
-      return db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths FROM sessions
+      return db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame FROM sessions
         JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ? AND users.disabled=0`).get(hash(sessionToken), now) ?? null
     },
     libraryCourses() {
@@ -438,6 +470,7 @@ export function createStore(path) {
     },
     adminOverview() {
       this.expireProMemberships()
+      const proClaimsPending=db.prepare("SELECT (SELECT count(*) FROM pro_claims WHERE status='pending')+(SELECT count(*) FROM gift_claims WHERE status='pending') AS n").get().n
       const summary=db.prepare("SELECT COUNT(*) AS enrollments,COALESCE(SUM(status='pending'),0) AS pending,COALESCE(SUM(status='approved'),0) AS approved FROM course_enrollments").get()
       summary.courses=libraryCatalog.length
       summary.practiceCourses=practiceCatalog.length
@@ -446,7 +479,7 @@ export function createStore(path) {
       const counts=Object.fromEntries(db.prepare('SELECT role, COUNT(*) AS count FROM users GROUP BY role').all().map(row=>[row.role,row.count]))
       const titles=new Map(this.coursePolicies().map(c=>[c.id,c.title]))
       const popular=this.enrollmentCounts().sort((a,b)=>b.approved-a.approved).slice(0,5).map(c=>({...c,title:titles.get(c.course) ?? c.course}))
-      return {counts,summary,popular,recent:this.adminEvents().events.slice(0,5),userGrowth:userGrowth(db.prepare("SELECT role,created_at AS createdAt FROM users WHERE role IN ('guest','student') AND created_at>=?").all(Date.now()-370*86400000))}
+      return {counts,summary:{...summary,proClaimsPending},popular,recent:this.adminEvents().events.slice(0,5),userGrowth:userGrowth(db.prepare("SELECT role,created_at AS createdAt FROM users WHERE role IN ('guest','plus','student') AND created_at>=?").all(Date.now()-370*86400000))}
     },
     userDetails(id) {
       const user=db.prepare('SELECT id,name,email,role,disabled,created_at AS createdAt,last_login_at AS lastLoginAt,pro_granted_at AS proGrantedAt,pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths FROM users WHERE id=?').get(id)
@@ -466,7 +499,7 @@ export function createStore(path) {
     hasCourseAccess(user, course) {
       this.expireProMemberships()
       if(user)user={...user,role:db.prepare('SELECT role FROM users WHERE id=? AND disabled=0').get(user.id)?.role}
-      if (requiresProAccount(course) && !['student','admin'].includes(user?.role)) return false
+      if (requiresProAccount(course) && !hasCourseTier(user?.role, course)) return false
       if (isAdminOnlyCourse(course)) return user?.role==='admin'
       return Boolean(user && db.prepare("SELECT 1 FROM course_enrollments WHERE user_id = ? AND course = ? AND status = 'approved'").get(user.id, course))
     },
@@ -484,8 +517,8 @@ export function createStore(path) {
         const policy = db.prepare('SELECT mode FROM course_policies WHERE course = ?').get(course)
         if (!policy) throw new Error('UNKNOWN_COURSE')
         const role = db.prepare('SELECT role FROM users WHERE id = ?').get(userId)?.role
-        if (requiresProAccount(course) && !['student','admin'].includes(role)) throw new Error('PRO_REQUIRED')
-        const proAccess = !course.startsWith('elearning/') && !course.startsWith('classes/') && !isAdminOnlyCourse(course) && (role === 'student' || role === 'admin')
+        if (requiresProAccount(course) && !hasCourseTier(role, course)) throw new Error('PRO_REQUIRED')
+        const proAccess = !course.startsWith('elearning/') && !course.startsWith('classes/') && !isAdminOnlyCourse(course) && (['plus','student','admin'].includes(role))
         const status = (course.startsWith('elearning/') || policy.mode === 'approval') && !proAccess ? 'pending' : 'approved'
         db.prepare(`INSERT INTO course_enrollments (user_id, course, enrolled_at, status, zalo_phone, availability) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, course) DO UPDATE SET status = CASE WHEN ? THEN 'approved' ELSE course_enrollments.status END, zalo_phone = COALESCE(NULLIF(course_enrollments.zalo_phone, ''), excluded.zalo_phone), availability = COALESCE(excluded.availability, course_enrollments.availability)`).run(userId, course, Date.now(), status, zaloPhone, availability, proAccess ? 1 : 0)
         const enrollment = db.prepare('SELECT course, enrolled_at AS enrolledAt, status, reviewed_at AS reviewedAt, zalo_phone AS zaloPhone FROM course_enrollments WHERE user_id = ? AND course = ?').get(userId, course)
@@ -528,7 +561,7 @@ export function createStore(path) {
       } catch (error) { db.exec('ROLLBACK'); throw error }
     },
     reviewEnrollment(course, userId, status, adminId) {
-      if (status === 'approved' && requiresProAccount(course) && !['student','admin'].includes(db.prepare('SELECT role FROM users WHERE id=?').get(userId)?.role)) return false
+      if (status === 'approved' && requiresProAccount(course) && !hasCourseTier(db.prepare('SELECT role FROM users WHERE id=?').get(userId)?.role, course)) return false
       db.exec('BEGIN IMMEDIATE')
       try {
         const previous = db.prepare('SELECT status FROM course_enrollments WHERE course=? AND user_id=?').get(course,userId)
@@ -609,8 +642,27 @@ export function createStore(path) {
         SELECT *,completed*${experienceRules.practice} AS points,RANK() OVER (ORDER BY completed DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY completed DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
       ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(course,JSON.stringify(lessons),currentUserId)
-      const present = row => ({rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
+      const present = row => ({memberId:publicMemberId(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
       return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:experienceRules.practice}
+    },
+    memberProfile(id) {
+      const user=db.prepare('SELECT id,name,image FROM users WHERE member_id(id)=? AND disabled=0').get(id)
+      if(!user)return null
+      const lessons=db.prepare('SELECT course,lesson FROM learning_progress WHERE user_id=? AND completed=1').all(user.id).filter(p=>rankingCatalog[p.course]?.includes(p.lesson))
+      const xp=lessons.reduce((sum,p)=>sum+(p.course.startsWith('practice/')?experienceRules.practice:experienceRules.knowledge),0)
+      const earned=db.prepare('SELECT COALESCE(SUM(CASE WHEN amount>0 THEN amount ELSE 0 END),0) AS n FROM garden_coin_events WHERE user_id=?').get(user.id).n
+      return {member:{id:publicMemberId(user.id),name:user.name,image:user.image?.startsWith('https://')?user.image:null,...(shop.frame(user.id)?{avatarFrame:shop.frame(user.id)}:{}),xp,level:levelFromXP(xp),completed:lessons.length,earned},garden:garden.visit(user.id)}
+    },
+    wealthLeaderboard(currentUserId) {
+      const rows=db.prepare(`WITH scores AS (
+        SELECT u.id,u.name,u.image,COALESCE(SUM(CASE WHEN e.amount>0 THEN e.amount ELSE 0 END),0) AS points
+        FROM users u LEFT JOIN garden_coin_events e ON e.user_id=u.id WHERE u.disabled=0 GROUP BY u.id
+      ), ranked AS (
+        SELECT *,RANK() OVER (ORDER BY points DESC) AS rank,
+        ROW_NUMBER() OVER (ORDER BY points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
+      ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(currentUserId)
+      const present=row=>({memberId:publicMemberId(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://')?row.image:null,points:row.points,isCurrentUser:row.id===currentUserId})
+      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total??0,metric:'dua-earned',period:'all'}
     },
     leaderboard(currentUserId, subject = 'all', period = 'all', now = Date.now()) {
       const { start, end } = rankingPeriod(period, now)
@@ -631,7 +683,7 @@ export function createStore(path) {
         SELECT *,RANK() OVER (ORDER BY level DESC,points DESC) AS rank,
           ROW_NUMBER() OVER (ORDER BY level DESC,points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM levels
       ) SELECT * FROM ranked WHERE position<=? OR id=? ORDER BY position`).all(JSON.stringify(rankingLessons),start,end,subject,subject,subject,subject,experienceRules.practice,experienceRules.knowledge,period,limit,currentUserId)
-      const present = row => ({ rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
+      const present = row => ({ memberId:publicMemberId(row.id), rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
         sqlCompleted: row.sqlCompleted, pythonCompleted: row.pythonCompleted, isCurrentUser: row.id === currentUserId })
       return { entries: rows.filter(row => row.position <= limit).map(present),
         currentUser: rows.find(row => row.id === currentUserId) ? present(rows.find(row => row.id === currentUserId)) : null,
@@ -646,7 +698,7 @@ export function createStore(path) {
       return { users, total, page, pageSize: 50 }
     },
     updateUserRole(id, role, durationMonths = 12, now = Date.now()) {
-      if(!['guest','student','admin'].includes(role))return {error:'INVALID_ROLE'}
+      if(!['guest','plus','student','admin'].includes(role))return {error:'INVALID_ROLE'}
       if(role==='student'&&!proDurations.includes(durationMonths))return {error:'INVALID_PRO_DURATION'}
       db.exec('BEGIN IMMEDIATE')
       try {
@@ -656,7 +708,7 @@ export function createStore(path) {
           db.exec('ROLLBACK'); return { error: 'LAST_ADMIN' }
         }
         const grantedAt=role==='student'?now:null, expiresAt=role==='student'?proExpiry(now,durationMonths):null
-        db.prepare('UPDATE users SET role = ?, pro_granted_at = ?, pro_expires_at = ?, pro_duration_months = ?, updated_at = ? WHERE id = ?').run(role,grantedAt,expiresAt,role==='student'?durationMonths:null,now,id)
+        db.prepare('UPDATE users SET role = ?, plus_expires_at=NULL, pro_granted_at = ?, pro_expires_at = ?, pro_duration_months = ?, updated_at = ? WHERE id = ?').run(role,grantedAt,expiresAt,role==='student'?durationMonths:null,now,id)
         if(role==='student')notifyProGranted(id,durationMonths,grantedAt,expiresAt,target.role==='student')
         db.exec('COMMIT')
         return { user: { ...target, role, proGrantedAt:grantedAt, proExpiresAt:expiresAt, proDurationMonths:role==='student'?durationMonths:null } }
@@ -675,9 +727,9 @@ export function createStore(path) {
       }catch(error){db.exec('ROLLBACK');throw error}
     },
     setRole(email, role) {
-      if (!['guest', 'student', 'admin'].includes(role)) throw new Error('INVALID_ROLE')
+      if (!['guest', 'plus', 'student', 'admin'].includes(role)) throw new Error('INVALID_ROLE')
       const now=Date.now(),grantedAt=role==='student'?now:null,expiresAt=role==='student'?proExpiry(now,12):null
-      return db.prepare('UPDATE users SET role=?,pro_granted_at=?,pro_expires_at=?,pro_duration_months=?,updated_at=? WHERE lower(email)=lower(?)').run(role,grantedAt,expiresAt,role==='student'?12:null,now,email).changes
+      return db.prepare('UPDATE users SET role=?,plus_expires_at=NULL,pro_granted_at=?,pro_expires_at=?,pro_duration_months=?,updated_at=? WHERE lower(email)=lower(?)').run(role,grantedAt,expiresAt,role==='student'?12:null,now,email).changes
     },
     logout(sessionToken) { if (sessionToken) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hash(sessionToken)) },
     close() { db.close() },

@@ -1,0 +1,98 @@
+.leaderboard-game-shell { background:#f7faf6; }
+.leaderboard-game-shell .leaderboard-main { max-width:1120px;padding-top:28px; }
+.leaderboard-game-shell .arena-heading { position:relative;isolation:isolate;overflow:hidden;padding:30px 28px;margin-bottom:20px;border:1px solid #d5e8d8;border-bottom:5px solid #c7dfcd;border-radius:26px;background:radial-gradient(circle at 80% 0%,#fff6cc 0,transparent 40%),linear-gradient(125deg,#edf8ec,#fffdf4);align-items:center; }
+.arena-heading>div { position:relative;z-index:1;max-width:65%; }
+.arena-heading h1 { font-size:34px;letter-spacing:-1px; }
+.arena-heading .eyebrow { color:#42805b; }
+.arena-heading .arena-trophy { position:absolute;right:200px;top:16px;width:145px;height:145px;display:grid;place-items:center;z-index:0;transform:rotate(10deg);border-radius:50%;background:#f9e8a580; }
+.arena-trophy>svg:first-child { width:95px;height:95px;color:#c59023;fill:#ffe295;filter:drop-shadow(0 5px 0 #dbb85b50); }
+.arena-trophy>svg:last-child { position:absolute;top:12px;right:12px;width:27px;height:27px;color:#d8ac3e; }
+.arena-heading .leaderboard-rules-button { position:relative;background:#ffffffd9;z-index:1; }
+.leaderboard-game-shell .leaderboard-tabs { padding:6px;border:1px solid #d0e0d3;border-bottom:4px solid #c8d9ca;background:#eaf1e8;border-radius:17px; }
+.leaderboard-game-shell .leaderboard-tabs [role=tab] { min-width:165px;border-radius:12px;gap:9px; }
+.leaderboard-game-shell .leaderboard-tabs [aria-selected=true] { background:linear-gradient(#278768,#177156);box-shadow:inset 0 1px #ffffff55,0 3px 0 #10563e;color:#fff; }
+.leaderboard-game-shell .leaderboard-tabs [role=tab]:last-child[aria-selected=true] { background:linear-gradient(#d4a137,#b78120);box-shadow:inset 0 1px #ffffff55,0 3px 0 #8c6118; }
+.leaderboard-game-shell .leaderboard-period-toolbar { padding:18px 20px;border:1px solid #dde7dc;border-radius:18px;background:#fff;margin-bottom:14px; }
+.leaderboard-game-shell .leaderboard-period-toolbar h2 { font-size:19px; }
+.leaderboard-game-shell .leaderboard-period-toolbar p { line-height:1.6; }
+.leaderboard-game-shell .leaderboard-periods { background:#eef4ec; }
+.leaderboard-participants { display:flex;align-items:center;gap:7px;line-height:1.6; }
+.ranking-kicker { font-size:9px;letter-spacing:1.4px;font-weight:800;color:#568066; }
+.ranking-challenge { display:flex;align-items:center;gap:16px;margin:18px 0 28px;padding:20px 22px;border:1px solid #cfe3d2;border-bottom:4px solid #c7dfcb;border-radius:20px;background:linear-gradient(115deg,#eaf6e9,#fff); }
+.ranking-challenge-icon { display:grid;place-items:center;flex-shrink:0;width:58px;height:58px;border:2px solid #b5d7ae;border-radius:18px;background:#e3f2cb;color:#4b873e;transform:rotate(-5deg); }
+.ranking-challenge>div:nth-child(2) { min-width:0;flex:1; }
+.leaderboard-main .ranking-challenge h2 { margin:6px 0;font-size:18px;color:#244b3a; }
+.ranking-challenge p { margin:0;color:#658071;font-size:12px;line-height:1.6; }
+.ranking-challenge progress { display:block;width:100%;height:9px;margin-top:12px;accent-color:#50a766;appearance:none;border:0;border-radius:10px;overflow:hidden;background:#dcebd9; }
+.ranking-challenge progress::-webkit-progress-bar { background:#dcebd9; }
+.ranking-challenge progress::-webkit-progress-value { border-radius:10px;background:linear-gradient(90deg,#8cc965,#3d9f69); }
+.ranking-challenge progress::-moz-progress-bar { background:#50a766;border-radius:10px; }
+.ranking-challenge>a { display:flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;text-decoration:none;font-size:12px;font-weight:750;padding:11px 14px;border-radius:12px;background:#247c5e;color:#fff;border-bottom:3px solid #195f46; }
+.ranking-challenge-wealth { border-color:#e7d7aa;background:linear-gradient(115deg,#fff6da,#fff); }
+.ranking-challenge-wealth .ranking-challenge-icon { border-color:#e5c56f;background:#ffedb2;color:#b07b1b; }
+.ranking-challenge-wealth>a { background:#b78728;border-color:#8f651c; }
+.leaderboard-game-shell .leaderboard-podium-section { position:relative;background:radial-gradient(ellipse at 50% 90%,#f6e7b3a0,transparent 70%);padding:12px 0 22px; }
+.leaderboard-game-shell .leaderboard-podium { grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end; }
+.leaderboard-game-shell .leaderboard-podium .leaderboard-podium-card { min-height:270px;box-sizing:border-box;gap:12px;padding:24px 15px 54px;border-radius:24px 24px 14px 14px;border-width:2px;border-bottom-width:6px;background:linear-gradient(145deg,#edf4fc,#fff 75%);overflow:hidden; }
+.leaderboard-game-shell .leaderboard-podium .podium-1 { grid-column:2;grid-row:1;min-height:312px;padding-top:30px;border-color:#e4c56c;background:radial-gradient(circle at 50% 25%,#fffdf4,transparent 55%),linear-gradient(135deg,#fff0b6,#fff9e8);box-shadow:0 9px 0 #e5cd8c30,0 15px 25px #b3994d12; }
+.leaderboard-game-shell .leaderboard-podium .podium-2 { grid-column:1;grid-row:1;border-color:#bfcfdd; }
+.leaderboard-game-shell .leaderboard-podium .podium-3 { grid-column:3;grid-row:1;border-color:#dfb697;background:linear-gradient(140deg,#ffe9d9,#fffaf4); }
+.podium-ribbon { font-size:9px;letter-spacing:1.2px;color:#708799;font-weight:800; }
+.podium-1 .podium-ribbon { color:#9e751e; }.podium-3 .podium-ribbon { color:#a57853; }
+.leaderboard-game-shell .podium-step { position:absolute;bottom:0;left:0;right:0;height:40px;display:flex;justify-content:center;align-items:center;font-size:25px;font-weight:850;color:#6c879d;background:#dce8f2;box-shadow:inset 0 2px #ffffff80; }
+.leaderboard-game-shell .podium-1 .podium-step { color:#946b1b;background:linear-gradient(#f6df94,#efd07c); }
+.leaderboard-game-shell .podium-3 .podium-step { color:#996a43;background:#f2d5bd; }
+.leaderboard-game-shell .podium-coins { display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;color:#a17723;margin:0; }
+.podium-coins strong { font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.podium-coins>span { font-size:10px;font-weight:750; }
+.leaderboard-game-shell .leaderboard-top-ten { padding:20px;border:1px solid #dbe5d9;border-radius:20px;background:#fff; }
+.leaderboard-game-shell .leaderboard-table-wrap { border-color:#dce5d9;border-radius:14px; }
+.leaderboard-game-shell .leaderboard-table thead { background:#f1f6ed;color:#6c8068; }
+.leaderboard-game-shell .leaderboard-rank-badge { border-color:#dbe5d6;border-bottom-width:3px;background:#f2f6ec;color:#658051;border-radius:10px; }
+.leaderboard-game-shell .leaderboard-table .leaderboard-current { background:#ecf6df;box-shadow:inset 4px 0 #7ab250; }
+.leaderboard-game-shell .leaderboard-position { border-color:#c7dcbe;background:linear-gradient(110deg,#edf6e5,#fff);box-shadow:0 4px 0 #dce9d3; }
+.leaderboard-game-shell .leaderboard-wealth { border:0;padding:0;background:transparent; }
+.leaderboard-wealth>header { padding:20px 22px;border:1px solid #e8d5a3;border-bottom:4px solid #e9d8aa;border-radius:20px;background:linear-gradient(120deg,#fff6d9,#fffdf5); }
+.wealth-period { display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:9px;letter-spacing:.7px; }
+.leaderboard-main .wealth-honor-title { margin-top:22px; }
+.wealth-personal { display:flex;align-items:center;gap:16px;font-size:14px;flex-wrap:wrap; }
+.wealth-personal>strong { font-size:24px;color:#608345; }
+.wealth-personal>b { display:flex;align-items:center;gap:7px;margin-left:auto;color:#a37b26;font-variant-numeric:tabular-nums; }
+@media(max-width:700px) {
+ .leaderboard-game-shell .leaderboard-main { padding:18px 14px 40px; }
+ .leaderboard-game-shell .arena-heading { padding:23px 19px;gap:18px; }
+ .arena-heading>div { max-width:100%; }.arena-heading h1 { font-size:29px; }
+ .arena-heading .arena-trophy { right:-22px;top:10px;width:100px;height:100px;opacity:.13; }
+ .arena-heading .arena-trophy>svg:first-child { width:80px;height:80px; }
+ .leaderboard-game-shell .leaderboard-tabs { width:100%; }
+ .leaderboard-game-shell .leaderboard-tabs [role=tab] { min-width:0;flex:1;padding:10px 8px;font-size:12px; }
+ .ranking-challenge { flex-wrap:wrap;padding:16px;gap:12px; }
+ .ranking-challenge-icon { width:44px;height:44px;border-radius:14px; }
+ .leaderboard-main .ranking-challenge h2 { font-size:15px;line-height:1.5; }
+ .ranking-challenge p { font-size:11px; }
+ .ranking-challenge>a { margin-left:56px; }
+ .leaderboard-game-shell .leaderboard-podium { gap:8px; }
+ .leaderboard-game-shell .leaderboard-podium .leaderboard-podium-card { min-height:266px;padding:18px 6px 48px;gap:10px; }
+ .leaderboard-game-shell .leaderboard-podium .podium-1 { min-height:300px;padding-top:23px; }
+ .leaderboard-game-shell .podium-avatar,.leaderboard-game-shell .podium-1 .podium-avatar { width:48px;height:48px;font-size:21px; }
+ .leaderboard-game-shell .leaderboard-podium-card h3 { font-size:11px;line-height:1.5; }
+ .leaderboard-game-shell .podium-stats { flex-direction:column;gap:5px; }
+ .leaderboard-game-shell .leaderboard-podium-card .podium-xp { border:0;padding:0; }
+ .leaderboard-game-shell .leaderboard-level-badge strong { font-size:20px; }
+ .podium-ribbon { font-size:7px;letter-spacing:.5px; }
+ .podium-coins strong { font-size:17px; }.podium-coins svg { width:13px; }
+ .leaderboard-game-shell .podium-coins { gap:3px; }
+ .leaderboard-game-shell .leaderboard-top-ten { padding:16px 10px; }
+ .leaderboard-wealth>header { padding:18px 16px;align-items:flex-start;flex-direction:column; }
+ .leaderboard-game-shell .leaderboard-table th,.leaderboard-game-shell .leaderboard-table td { padding:12px 9px;font-size:12px; }
+ .wealth-personal { gap:10px;font-size:12px; }.wealth-personal>strong { font-size:20px; }
+}
+@media(prefers-reduced-motion:no-preference) { .leaderboard-tabs [role=tab],.ranking-challenge>a { transition:transform .15s; }.ranking-challenge>a:hover { transform:translateY(-2px); } }
+@media(max-width:700px) {
+ .ranking-challenge { display:grid;grid-template-columns:44px minmax(0,1fr); }
+ .ranking-challenge>a { grid-column:2;margin:0;justify-self:start; }
+}
+@media(max-width:700px) {
+ .podium-coins strong { font-size:clamp(11px,3.4vw,17px);white-space:nowrap;letter-spacing:-.3px; }
+ .leaderboard-game-shell .podium-coins { flex-direction:column; }
+}

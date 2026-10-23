@@ -28,20 +28,150 @@ test('animals spend DUA, persist separately from flowers, preserve earned rankin
   assert.equal(store.garden(owner.id).coins,60)
  }finally{store.close();rmSync(dir,{recursive:true,force:true})}
 })
-test('64 plots and 16 animal places have independent server-enforced limits',()=>{
+test('40 plots and 16 animal places have independent server-enforced limits',()=>{
  const store=createStore(':memory:')
  try{
   const owner=user(store,'large-farm');fund(store,owner.id,30000)
-  for(let i=3;i<64;i++)act(store,owner.id,{type:'expand'})
-  assert.equal(store.garden(owner.id).plots.length,64)
+  for(let i=3;i<40;i++)act(store,owner.id,{type:'expand'})
+  assert.equal(store.garden(owner.id).plots.length,40)
   const coins=store.garden(owner.id).coins
-  assert.throws(()=>act(store,owner.id,{type:'expand'}),/64 ô đất/)
+  assert.throws(()=>act(store,owner.id,{type:'expand'}),/40 ô đất/)
   assert.equal(store.garden(owner.id).coins,coins)
   for(let i=0;i<16;i++)act(store,owner.id,{type:'buy-animal',animal:'chicken'})
   assert.equal(store.garden(owner.id).animals.chicken,16)
   const after=store.garden(owner.id).coins
   assert.throws(()=>act(store,owner.id,{type:'buy-animal',animal:'rabbit'}),/đủ 16 động vật/)
   assert.equal(store.garden(owner.id).coins,after)
-  assert.equal(store.garden(owner.id).plots.length,64)
+  assert.equal(store.garden(owner.id).plots.length,40)
+ }finally{store.close()}
+})
+
+test('each pet grows offline, sells only at maturity once, and records earnings without XP',async()=>{
+ const {createGarden,gardenCatalog}=await import('./garden.mjs')
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'breeder'),other=user(store,'visitor');fund(store,owner.id,1000)
+  const garden=createGarden(store.db,{}),now=Date.now(),chicken=gardenCatalog.animals.find(item=>item.id==='chicken')
+  let state=garden.sync(owner.id,now)
+  state=garden.action(owner.id,{type:'buy-animal',animal:'chicken',version:state.version},now)
+  const first=state.pets[0]
+  assert.equal(first.bornAt,now);assert.equal(state.coins,955)
+  state=garden.action(owner.id,{type:'buy-animal',animal:'chicken',version:state.version},now+60000)
+  const second=state.pets[1]
+  assert.notEqual(first.id,second.id)
+  const readyAt=now+chicken.durationSeconds*1000
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:first.id,version:state.version},readyAt-1),/chưa trưởng thành/)
+  assert.equal(garden.sync(owner.id,readyAt).pets.length,2)
+  let foreign=garden.sync(other.id,readyAt)
+  assert.throws(()=>garden.action(other.id,{type:'sell-animal',pet:first.id,version:foreign.version},readyAt),/Không tìm thấy/)
+  state=garden.sync(owner.id,readyAt)
+  const version=state.version
+  state=garden.action(owner.id,{type:'sell-animal',pet:first.id,version},readyAt)
+  assert.equal(state.coins,910+chicken.sellCoins);assert.equal(state.animals.chicken,1)
+  assert.deepEqual(state.pets.map(pet=>pet.id),[second.id]);assert.equal(state.xp,0)
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:first.id,version},readyAt),/thay đổi/)
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:first.id,version:state.version},readyAt),/Không tìm thấy/)
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:second.id,version:state.version},readyAt),/chưa trưởng thành/)
+  assert.equal(store.wealthLeaderboard(owner.id).currentUser.points,1000+chicken.sellCoins)
+  assert.match(state.history[0].label,/Bán Gà mái trưởng thành/)
+ }finally{store.close()}
+})
+
+test('legacy animals receive stable identities and growth dates without losing ownership',async()=>{
+ const {createGarden}=await import('./garden.mjs')
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'legacy-pets'),state=store.garden(owner.id)
+  delete state.pets;state.animals={chicken:2,cow:1}
+  store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),owner.id)
+  const garden=createGarden(store.db,{}),now=Date.now(),migrated=garden.sync(owner.id,now)
+  assert.equal(migrated.pets.length,3);assert.equal(new Set(migrated.pets.map(pet=>pet.id)).size,3)
+  assert.ok(migrated.pets.every(pet=>pet.bornAt===now))
+  assert.deepEqual(garden.sync(owner.id,now+60000).pets,migrated.pets)
+  assert.deepEqual(migrated.animals,{chicken:2,cow:1})
+ }finally{store.close()}
+})
+
+test('pond fish and new land species persist, share the animal cap and sell only once at maturity',async()=>{
+ const {createGarden,gardenCatalog}=await import('./garden.mjs')
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'pond-owner');fund(store,owner.id,5000)
+  const garden=createGarden(store.db,{}),now=Date.now()
+  let state=garden.sync(owner.id,now),expected=5000
+  for(const species of ['goldfish','koi','pig','sheep','cat']){
+   const item=gardenCatalog.animals.find(a=>a.id===species)
+   assert.equal(item.habitat,['goldfish','koi'].includes(species)?'pond':'land')
+   state=garden.action(owner.id,{type:'buy-animal',animal:species,version:state.version},now)
+   expected-=item.price;assert.equal(state.coins,expected)
+  }
+  assert.equal(garden.sync(owner.id,now+1000).pets.length,5)
+  const pet=state.pets.find(p=>p.species==='koi'),item=gardenCatalog.animals.find(a=>a.id==='koi'),ready=now+item.durationSeconds*1000
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready-1),/chưa trưởng thành/)
+  state=garden.sync(owner.id,ready)
+  state=garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready)
+  assert.equal(state.coins,expected+item.sellCoins);assert.equal(state.animals.koi,0)
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready),/Không tìm thấy/)
+  for(let i=state.pets.length;i<16;i++)state=garden.action(owner.id,{type:'buy-animal',animal:'goldfish',version:state.version},ready)
+  assert.throws(()=>garden.action(owner.id,{type:'buy-animal',animal:'cat',version:state.version},ready),/đủ 16/)
+ }finally{store.close()}
+})
+
+test('pet inventory repairs stale shop counts and purchases debit the persisted wallet once',()=>{
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'inventory-repair');fund(store,owner.id,1000)
+  let state=act(store,owner.id,{type:'buy-animal',animal:'cow'})
+  const coins=state.coins,pet=state.pets[0]
+  state.animals={cow:2,chicken:12}
+  store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),owner.id)
+  state=store.garden(owner.id)
+  assert.deepEqual(state.animals,{cow:1})
+  assert.deepEqual(state.pets,[pet]);assert.equal(state.coins,coins)
+  const version=state.version
+  state=store.gardenAction(owner.id,{type:'buy-animal',animal:'cow',version})
+  assert.equal(state.coins,coins-180)
+  assert.equal(state.animals.cow,2);assert.equal(state.pets.length,2)
+  assert.throws(()=>store.gardenAction(owner.id,{type:'buy-animal',animal:'cow',version}),/thay đổi/)
+  assert.equal(store.garden(owner.id).coins,coins-180)
+  assert.equal(store.db.prepare('SELECT SUM(amount) AS balance FROM garden_coin_events WHERE user_id=?').get(owner.id).balance,coins-180)
+ }finally{store.close()}
+})
+
+test('garden snapshots expose authoritative time and enforce maturity at the exact server deadline',async()=>{
+ const {createGarden,gardenCatalog}=await import('./garden.mjs')
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'server-clock');fund(store,owner.id,1000)
+  const garden=createGarden(store.db,{}),now=Date.now(),pig=gardenCatalog.animals.find(a=>a.id==='pig')
+  let state=garden.sync(owner.id,now)
+  assert.equal(state.serverTime,now)
+  state=garden.action(owner.id,{type:'buy-animal',animal:'pig',version:state.version},now)
+  const pet=state.pets[0],deadline=now+pig.durationSeconds*1000
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},deadline-1),/chưa trưởng thành/)
+  assert.equal(garden.sync(owner.id,deadline-1).serverTime,deadline-1)
+  const current=garden.sync(owner.id,deadline)
+  const sold=garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:current.version},deadline)
+  assert.equal(sold.pets.length,0);assert.equal(sold.coins,1000-pig.price+pig.sellCoins)
+  assert.equal(sold.serverTime,deadline)
+ }finally{store.close()}
+})
+
+ test('snake grows on land and can be sold once after maturity',async()=>{
+ const {createGarden,gardenCatalog}=await import('./garden.mjs'),store=createStore(':memory:')
+ try{
+  const owner=user(store,'snake-owner');fund(store,owner.id,1000)
+  const garden=createGarden(store.db,{}),now=Date.now(),item=gardenCatalog.animals.find(a=>a.id==='snake')
+  assert.equal(item.habitat,'land')
+  let state=garden.sync(owner.id,now)
+  state=garden.action(owner.id,{type:'buy-animal',animal:'snake',version:state.version},now)
+  const pet=state.pets.find(p=>p.species==='snake'),ready=now+item.durationSeconds*1000
+  assert.equal(state.coins,1000-item.price)
+  assert.equal(garden.sync(owner.id,now+1000).pets.find(p=>p.id===pet.id).species,'snake')
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready-1),/chưa trưởng thành/)
+  state=garden.sync(owner.id,ready)
+  state=garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready)
+  assert.equal(state.coins,1000-item.price+item.sellCoins)
+  assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready),/Không tìm thấy/)
  }finally{store.close()}
 })

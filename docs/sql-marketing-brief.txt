@@ -1,0 +1,56 @@
+Các bài được thiết kế theo tình huống thực tế của nhân viên Marketing, Marketing Analyst và Data Analyst. Học viên phải tự xác định bảng dữ liệu, cách liên kết và viết truy vấn SQL Server, thay vì chỉ làm theo cú pháp có sẵn.
+Cấp độ 1
+ Dễ — Làm quen với dữ liệu
+Kiến thức: SELECT, WHERE, ORDER BY, DISTINCT, TOP, COUNT, SUM, AVG, GROUP BY cơ bản.
+1. Danh sách khách hàng: Bộ phận Marketing muốn xem danh sách khách hàng gồm họ tên, email, số điện thoại và thành phố đang sinh sống. Hãy lấy các thông tin này.
+2. Khách hàng tại Hà Nội: Công ty chuẩn bị triển khai chương trình ưu đãi dành riêng cho Hà Nội. Hãy tìm những khách hàng đang sinh sống tại thành phố này.
+3. Chiến dịch đang hoạt động: Trưởng phòng Marketing muốn biết các chiến dịch nào đang triển khai. Hãy lấy tên chiến dịch, ngân sách, ngày bắt đầu và ngày kết thúc.
+4. Chiến dịch có ngân sách lớn: Hãy tìm các chiến dịch có ngân sách trên 50 triệu đồng và sắp xếp theo ngân sách từ cao xuống thấp.
+5. Sản phẩm giá cao: Bộ phận kinh doanh muốn quảng bá 5 sản phẩm có giá bán cao nhất. Hãy lập danh sách 5 sản phẩm này.
+6. Tổng số khách hàng: Ban lãnh đạo muốn biết hệ thống hiện có bao nhiêu khách hàng. Hãy tính tổng số khách hàng đang được lưu trữ.
+7. Các kênh Marketing: Công ty muốn rà soát các kênh quảng cáo hiện có. Hãy lấy danh sách tên kênh và loại kênh, không hiển thị các tên kênh trùng lặp.
+8. Giá trung bình sản phẩm: Bộ phận Marketing cần một mức giá tham khảo để xây dựng chương trình khuyến mãi. Hãy tính giá bán trung bình của tất cả sản phẩm.
+9. Doanh thu đơn hàng: Hãy tính tổng giá trị các đơn hàng có trạng thái Completed trong hệ thống.
+10. Khách hàng mới theo tháng: Marketing muốn theo dõi tốc độ tăng trưởng khách hàng. Hãy thống kê số lượng khách hàng đăng ký trong từng tháng của năm 2026.
+Cấp độ 2
+ Trung bình — Kết nối nhiều bảng
+Kiến thức: INNER JOIN, LEFT JOIN, GROUP BY, HAVING, CASE WHEN, hàm ngày tháng, Subquery cơ bản.
+11. Lịch sử mua hàng: Nhân viên chăm sóc khách hàng muốn xem danh sách khách hàng cùng những đơn hàng đã đặt. Hãy hiển thị tên khách hàng, mã đơn hàng, ngày mua và giá trị đơn hàng.
+12. Khách hàng chưa mua hàng: Marketing muốn triển khai chiến dịch kích hoạt mua hàng lần đầu. Hãy tìm những khách hàng đã đăng ký tài khoản nhưng chưa từng đặt đơn hàng.
+13. Top khách hàng chi tiêu nhiều nhất: Hãy tìm 10 khách hàng có tổng giá trị các đơn hàng hoàn thành cao nhất, kèm số lượng đơn hàng đã mua.
+14. Doanh thu theo danh mục: Công ty muốn biết danh mục sản phẩm nào đang mang lại doanh thu tốt nhất. Hãy tính doanh thu của từng danh mục từ các đơn hàng hoàn thành.
+15. Hiệu quả thu hút Lead: Hãy thống kê mỗi kênh Marketing mang về bao nhiêu Lead, sắp xếp từ kênh có nhiều Lead nhất đến ít nhất.
+16. Chiến dịch vượt ngân sách: Hãy tính tổng chi phí phân bổ theo kênh của từng chiến dịch và xác định những chiến dịch có tổng chi phí lớn hơn ngân sách được phê duyệt.
+17. Sản phẩm chưa từng được mua: Bộ phận Marketing muốn xác định những sản phẩm chưa có giao dịch để lên kế hoạch quảng bá. Hãy tìm danh sách này.
+18. Khách hàng mua nhiều lần: Hãy tìm những khách hàng có ít nhất 3 đơn hàng hoàn thành và tính tổng số tiền họ đã chi tiêu.
+19. Phân loại khách hàng: Dựa trên tổng giá trị đơn hàng hoàn thành, hãy phân loại khách hàng theo 3 nhóm:
+- VIP: Từ 20 triệu đồng trở lên.
+- Tiềm năng: Từ 5 triệu đến dưới 20 triệu đồng.
+- Phổ thông: Dưới 5 triệu đồng.
+20. Báo cáo tương tác nội dung: Hãy thống kê số lượt tương tác của từng nội dung Marketing, kèm tên chiến dịch và tên kênh đăng tải. Những nội dung chưa có tương tác vẫn phải xuất hiện trong báo cáo.
+Cấp độ 3
+ Khó — Phân tích Marketing
+Kiến thức: CTE, Subquery nâng cao, Window Functions, ROW_NUMBER, RANK, LAG, xử lý dữ liệu và phân tích theo thời gian.
+21. Tăng trưởng doanh thu theo tháng: Ban lãnh đạo muốn đánh giá hiệu quả kinh doanh trong năm 2026. Hãy tính doanh thu từng tháng, doanh thu tháng trước và tỷ lệ tăng trưởng so với tháng trước.
+22. Xếp hạng sản phẩm theo danh mục: Hãy tìm 3 sản phẩm có doanh thu cao nhất trong mỗi danh mục. Nếu có sản phẩm đồng hạng, hãy giữ nguyên thứ hạng tương ứng.
+23. Phân tích khách hàng quay lại: Hãy tìm những khách hàng có ít nhất 2 đơn hàng hoàn thành và tính số ngày giữa đơn hàng hoàn thành đầu tiên và đơn hàng hoàn thành thứ hai.
+24. Phân tích tỷ lệ chuyển đổi Lead: Mỗi chiến dịch có nhiều Lead với các trạng thái khác nhau. Giả sử trạng thái Converted biểu thị Lead đã chuyển đổi thành công, hãy tính số Lead, số Lead chuyển đổi và tỷ lệ chuyển đổi của từng chiến dịch.
+25. Chiến dịch có chi phí trên mỗi Lead thấp nhất: Hãy xác định tổng chi phí từng chiến dịch, số Lead thu được và chi phí trung bình để tạo ra một Lead (CPL). Xếp hạng các chiến dịch có CPL thấp nhất.
+26. Phân tích Pareto 80/20: Marketing nghi ngờ phần lớn doanh thu đến từ một nhóm nhỏ khách hàng. Hãy xếp hạng khách hàng theo tổng chi tiêu và tính tỷ trọng doanh thu tích lũy để xác định nhóm khách hàng tạo ra 80% doanh thu.
+27. RFM Analysis: Hãy phân tích khách hàng theo ba tiêu chí: số ngày kể từ lần mua gần nhất (Recency), số lần mua hàng (Frequency) và tổng số tiền chi tiêu (Monetary). Sau đó chia mỗi chỉ số thành 5 nhóm điểm để hỗ trợ phân khúc khách hàng.
+28. Nhận diện khách hàng có nguy cơ rời bỏ: Hãy tìm những khách hàng từng mua ít nhất 2 đơn hàng hoàn thành nhưng không có đơn hàng hoàn thành nào trong 90 ngày gần nhất, tính đến ngày 22/10/2026.
+29. Phân tích hiệu suất nội dung: Hãy tính tổng lượt tương tác của từng nội dung Marketing và xếp hạng nội dung trong phạm vi từng kênh. Hiển thị cả những nội dung không có tương tác.
+30. Cohort khách hàng mới: Hãy nhóm khách hàng theo tháng đăng ký tài khoản. Với mỗi nhóm, thống kê số khách hàng và số người phát sinh đơn hàng hoàn thành đầu tiên trong vòng 30 ngày kể từ ngày đăng ký.
+Cấp độ 4
+ Siêu khó — Bài toán Data Analyst thực chiến
+Kiến thức: Multiple CTE, Window Functions nâng cao, phân tích hành vi, Cohort Retention, Funnel Analysis, Attribution, tối ưu SQL.
+31. Customer Lifetime Value (CLV): Hãy tính tổng giá trị mua hàng đã hoàn thành của từng khách hàng, số lần mua, giá trị đơn hàng trung bình và khoảng thời gian từ lần mua đầu tiên đến lần mua gần nhất. Dựa trên kết quả, xác định những khách hàng mang lại giá trị cao nhất.
+32. Customer Retention theo Cohort: Nhóm khách hàng theo tháng phát sinh đơn hàng hoàn thành đầu tiên. Sau đó tính tỷ lệ khách hàng quay lại mua hàng ở tháng thứ 1, 2, 3 sau tháng mua đầu tiên. Kết quả phải có cả những tháng có tỷ lệ giữ chân bằng 0.
+33. Phân tích hành trình mua hàng: Với từng khách hàng có đơn hàng, hãy xác định các lần tương tác nội dung Marketing trước thời điểm mua hàng đầu tiên, thời gian từ tương tác đầu đến khi mua và số lượt tương tác trước khi chuyển đổi.
+34. Marketing Attribution: Công ty muốn xác định kênh Marketing nào đóng góp nhiều nhất vào doanh thu. Hãy xây dựng báo cáo theo mô hình First-touch và Last-touch, gán giá trị đơn hàng hoàn thành cho kênh của lượt tương tác hợp lệ đầu tiên và cuối cùng trước khi đặt hàng. So sánh kết quả giữa hai mô hình.
+35. Phân tích khách hàng có dấu hiệu rời bỏ: Xây dựng một bộ quy tắc để phát hiện khách hàng giảm tần suất mua hàng hoặc giảm chi tiêu trong 90 ngày gần nhất so với 90 ngày trước đó. Phân loại nguy cơ thành Thấp, Trung bình và Cao theo các ngưỡng do bạn đề xuất.
+36. Phân tích hiệu quả chiến dịch đa kênh: Với mỗi chiến dịch, hãy tổng hợp ngân sách, chi phí từng kênh, số Lead và số Lead chuyển đổi. Tính CPL, tỷ lệ chuyển đổi và chi phí trên mỗi Lead chuyển đổi; xác định các kênh hoạt động hiệu quả nhất trong từng chiến dịch.
+37. Phân tích giỏ hàng (Market Basket Analysis): Hãy tìm các cặp sản phẩm thường xuất hiện cùng nhau trong một đơn hàng hoàn thành. Tính số đơn hàng cùng chứa hai sản phẩm, Support, Confidence và Lift cho từng cặp sản phẩm.
+38. Phát hiện doanh thu bất thường: Tính doanh thu theo ngày, sau đó sử dụng mức trung bình động và độ lệch chuẩn của 30 ngày trước để phát hiện những ngày có doanh thu tăng hoặc giảm bất thường. Không sử dụng dữ liệu tương lai khi đánh giá một ngày.
+39. Tạo bảng phân tích khách hàng 360°: Xây dựng một truy vấn duy nhất trả về mỗi khách hàng đúng một dòng, bao gồm thông tin cá nhân, tổng đơn hàng, tổng chi tiêu, ngày mua gần nhất, số lượt tương tác, số chiến dịch từng tương tác, RFM và phân khúc khách hàng. Đảm bảo không nhân đôi doanh thu khi JOIN nhiều bảng 1–N.
+40. Báo cáo tổng hợp cho Marketing Director: Hãy xây dựng một báo cáo SQL theo tháng gồm số khách hàng mới, số Lead mới, số Lead chuyển đổi, số đơn hàng hoàn thành, tổng doanh thu, chi phí Marketing, CPL, tỷ lệ chuyển đổi Lead và tăng trưởng doanh thu theo tháng. Báo cáo phải hiển thị cả tháng không có dữ liệu và tránh cộng trùng các chỉ tiêu khi kết hợp nhiều bảng.

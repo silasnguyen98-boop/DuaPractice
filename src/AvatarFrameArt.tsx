@@ -1,0 +1,23 @@
+type Frame='frame-leaf'|'frame-sun'|'frame-sky'
+export default function AvatarFrameArt({frame}:{frame:Frame}){
+ const green=frame==='frame-leaf',sun=frame==='frame-sun'
+ const color=green?'#70ad55':sun?'#efb33c':'#58a6bd',edge=green?'#447b3d':sun?'#b8802f':'#377e96'
+ return <svg className={`avatar-frame-art art-${frame}`} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+ <circle cx="80" cy="80" r="59" stroke={edge} strokeWidth="9"/><circle cx="80" cy="80" r="59" stroke={color} strokeWidth="5"/><circle cx="80" cy="80" r="53" stroke="#fff9df" strokeWidth="2"/>
+ {green?<>
+ <path d="M27 72a54 54 0 0 1 31-40m75 56a54 54 0 0 1-31 40" stroke="#d8edaa" strokeWidth="4" strokeLinecap="round"/>
+ <g stroke={edge} strokeWidth="2" strokeLinejoin="round"><path d="M79 27Q56 29 55 10q23-4 24 17Z" fill="#97ca66"/><path d="M79 27Q78 3 101 7q4 20-22 20Z" fill="#6dae51"/><path d="m79 29 0-11" strokeLinecap="round"/></g>
+ <rect x="65" y="129" width="30" height="15" rx="6" fill="#8fc461" stroke={edge} strokeWidth="2"/><path d="m73 136 5 3 9-6" stroke="#fff6d6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+ <circle cx="23" cy="100" r="5" fill="#efbd4e" stroke="#ba8b36" strokeWidth="1.5"/><circle cx="138" cy="61" r="4" fill="#badd7b" stroke={edge} strokeWidth="1.5"/>
+ </>:sun?<>
+ {[0,45,90,135,180,225,270,315].map(angle=><g key={angle} transform={`rotate(${angle} 80 80)`}><path d="M80 10v7" stroke="#b8802f" strokeWidth="7" strokeLinecap="round"/><path d="M80 9v6" stroke="#f1c452" strokeWidth="4" strokeLinecap="round"/></g>)}
+ <circle cx="121" cy="124" r="14" fill="#efb33c" stroke={edge} strokeWidth="2"/><circle cx="121" cy="124" r="8" fill="#ffdf85"/><path d="M117 124h8m-4-4v8" stroke="#be8c35" strokeWidth="2" strokeLinecap="round"/>
+ <path d="M40 45a54 54 0 0 1 24-16" stroke="#fff0b2" strokeWidth="4" strokeLinecap="round"/>
+ </>:<>
+ <path d="M28 77a53 53 0 0 1 25-41m79 48a53 53 0 0 1-25 41" stroke="#b2e3e8" strokeWidth="4" strokeLinecap="round"/>
+ <path d="m127 102-22 27h16l-4 23 27-34h-17l5-16Z" fill="#ffd269" stroke="#b88b36" strokeWidth="2.5" strokeLinejoin="round"/>
+ <circle cx="39" cy="31" r="8" fill="#f3b85d" stroke="#b98237" strokeWidth="2"/><circle cx="23" cy="48" r="4" fill="#f8d898" stroke="#b98237" strokeWidth="1.5"/>
+ <rect x="103" y="16" width="17" height="10" rx="5" transform="rotate(24 103 16)" fill="#8acbd1" stroke={edge} strokeWidth="2"/>
+ </>}
+ </svg>
+}

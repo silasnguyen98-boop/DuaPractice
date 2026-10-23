@@ -120,6 +120,12 @@ export const courseIntroductions:Record<string,CourseIntroduction> = {
  'Khi truy vấn chưa đúng, thử xem kết quả trước khi tổng hợp hoặc tách từng bước nối bảng. Hãy để ý giá trị thiếu, dòng lặp và trường hợp không có bản ghi khớp. Không báo lỗi cú pháp chỉ có nghĩa câu lệnh chạy được, chưa bảo đảm nó trả lời đúng bài.',
  'Bạn có thể làm chậm vài bài đầu và kiểm tra bằng tay. Mục tiêu là tự xây được một cách kiểm chứng, để khi gặp bảng mới bạn không cần tìm một lời giải giống hệt. Những lần sửa một JOIN nhân dòng đôi khi dạy mình nhiều hơn một truy vấn chạy đúng ngay lập tức.'
  ]},
+ 'practice/sql-marketing':{title:'Từ câu hỏi Marketing đến một truy vấn trả lời đúng',paragraphs:[
+ 'Lớp gồm 40 tình huống công việc của nhân viên Marketing, Marketing Analyst và Data Analyst, chia thành bốn cấp độ từ dễ đến siêu khó.',
+ 'Bạn làm việc trên 11 bảng liên quan đến khách hàng, lead, chiến dịch, kênh, nội dung, tương tác và đơn hàng. Hãy tự xác định bảng cần dùng và khóa nối trước khi viết SQL; gợi ý và lời giải chỉ mở khi bạn cần.',
+ 'Các bài đầu luyện đọc và tổng hợp dữ liệu. Những bài sau đưa bạn đến RFM, cohort, retention, attribution, giỏ hàng và báo cáo cho Marketing Director. Mỗi bài nêu rõ đầu ra và quy ước tính để bạn tự kiểm tra cách hiểu.',
+ 'Môi trường chạy SQL Server với dữ liệu mô phỏng và ba bộ kiểm chứng. Trước khi tối ưu truy vấn, hãy kiểm tra mỗi dòng kết quả đang đại diện cho gì và một phép JOIN có làm nhân đôi doanh thu không.'
+ ]},
  'practice/sql-advanced':{title:'Giữ được logic khi câu hỏi và truy vấn dài hơn',paragraphs:[
  'Những bài SQL khó hơn thường không chỉ thêm một từ khóa. Chúng đòi mình theo dõi dữ liệu qua nhiều bước, biết lúc nào tính trước hoặc sau khi gộp và giữ đúng ý nghĩa của từng hàng. Phần thực hành này giúp bạn dành thời gian cho chính những lựa chọn ấy.',
  'Bạn sẽ gặp các kỹ thuật nâng cao trong SQL Server cùng các bài toán cần tổ chức lời giải. Hãy đọc đầu vào và đầu ra trước khi chọn CTE, window function hay một cách xử lý khác. Dùng đúng công cụ bắt đầu từ hiểu việc cần làm, không từ việc muốn dùng một cú pháp mới.',

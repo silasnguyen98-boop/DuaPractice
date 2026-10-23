@@ -4,7 +4,7 @@ import { Check, UserPlus, Clock, Crown } from 'lucide-react'
 import { useAuth } from './authState'
 import { useCourseEnrollment } from './courseEnrollmentState'
 import availabilityOptions from '../server/class-availability.json'
-import { enrollmentIntentKey, isUpcomingDomainCourse, isProOnlyCourse } from './courseAccess'
+import { enrollmentIntentKey, isUpcomingDomainCourse, isProOnlyCourse, hasCourseTier } from './courseAccess'
 export default function CourseEnrollmentButton({ course, title, entry = false, ctaLabel, showPendingContact = true }: { course: string; title: string; entry?: boolean; ctaLabel?: string; showPendingContact?: boolean }) {
   const { user, loading: authLoading, requestLogin } = useAuth()
   const { courses, enrollments, loading, error, reload, enroll } = useCourseEnrollment()
@@ -24,7 +24,7 @@ export default function CourseEnrollmentButton({ course, title, entry = false, c
   const status = enrollment?.status
   const approved = status === 'approved', pending = status === 'pending', rejected = status === 'rejected'
   const approval = isProOnlyCourse(course) || courses.find(item=>item.id===course)?.mode === 'approval'
-  const proAccess = approval && !needsContact && (user?.role === 'student' || user?.role === 'admin')
+  const proAccess = approval && !needsContact && hasCourseTier(user?.role, course)
   const immediateAccess = proAccess && !course.startsWith('elearning/')
   const updating = isUpcomingDomainCourse(course) && user?.role!=='admin'
   async function submit(withContact = false) {

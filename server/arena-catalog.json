@@ -1,0 +1,5266 @@
+[
+  {
+    "id": "math",
+    "title": "Tư duy & Logic",
+    "color": "cream",
+    "description": "Toán tư duy, IQ nâng cao, Truy tìm quy luật, Suy luận điều kiện, Tư duy không gian",
+    "questions": [
+      {
+        "id": "math-001",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 2, 5, 8, 11, … có số tiếp theo là?",
+        "options": [
+          "14",
+          "12",
+          "15",
+          "13"
+        ],
+        "answer": 0,
+        "explanation": "Mỗi số tăng thêm 3."
+      },
+      {
+        "id": "math-002",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 2, 4, 8, 16, … có số tiếp theo là?",
+        "options": [
+          "36",
+          "24",
+          "32",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "Mỗi số gấp đôi số đứng trước."
+      },
+      {
+        "id": "math-003",
+        "topic": "Toán tư duy",
+        "text": "Một bút giá 2 nghìn. Một vở đắt gấp 3 lần bút. Mua cả hai hết bao nhiêu nghìn?",
+        "options": [
+          "10",
+          "6",
+          "8",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "Giá vở là 6; cộng giá bút được 8 nghìn."
+      },
+      {
+        "id": "math-004",
+        "topic": "IQ nâng cao",
+        "text": "Tuổi anh hơn em 2 tuổi. Tổng tuổi hai anh em là 22. Em bao nhiêu tuổi?",
+        "options": [
+          "20",
+          "11",
+          "10",
+          "9"
+        ],
+        "answer": 2,
+        "explanation": "Tuổi em = (22 − 2) ÷ 2 = 10."
+      },
+      {
+        "id": "math-005",
+        "topic": "Suy luận điều kiện",
+        "text": "Mọi hộp loại A đều có đúng 2 bi. Hộp X là loại A. Chắc chắn điều gì? ",
+        "options": [
+          "X không có bi",
+          "X có 2 bi",
+          "Không thể biết số bi",
+          "X có 3 bi"
+        ],
+        "answer": 1,
+        "explanation": "X thuộc loại A nên mang thuộc tính đã cho của mọi hộp A."
+      },
+      {
+        "id": "math-006",
+        "topic": "Suy luận điều kiện",
+        "text": "Nếu nhập đúng mã thì đèn sáng. Mã cần nhập là 222. Đèn không sáng. Kết luận hợp logic?",
+        "options": [
+          "Mã đúng là 0",
+          "Đèn sáng",
+          "Chưa nhập đúng mã",
+          "Chắc chắn đã nhập đúng mã"
+        ],
+        "answer": 2,
+        "explanation": "Từ “đúng mã ⇒ đèn sáng” suy ra “đèn không sáng ⇒ không đúng mã”."
+      },
+      {
+        "id": "math-007",
+        "topic": "Tư duy không gian",
+        "text": "Khối lập phương cạnh 2 cm có bao nhiêu mặt?",
+        "options": [
+          "6",
+          "12",
+          "8",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "Mọi khối lập phương đều có 6 mặt, không phụ thuộc độ dài cạnh."
+      },
+      {
+        "id": "math-008",
+        "topic": "Tư duy không gian",
+        "text": "Đi 2 bước về Bắc, rồi 3 bước về Đông, rồi 2 bước về Nam. Bạn ở đâu so với điểm đầu?",
+        "options": [
+          "2 bước về Bắc",
+          "Về đúng điểm đầu",
+          "3 bước về Tây",
+          "3 bước về Đông"
+        ],
+        "answer": 3,
+        "explanation": "Các bước Bắc và Nam triệt tiêu; còn lại phần dịch chuyển về Đông."
+      },
+      {
+        "id": "math-009",
+        "topic": "Toán tư duy",
+        "text": "2 người, mỗi cặp bắt tay đúng một lần. Có tất cả bao nhiêu cái bắt tay?",
+        "options": [
+          "4",
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "Đếm các cặp không thứ tự bằng n × (n − 1) ÷ 2."
+      },
+      {
+        "id": "math-010",
+        "topic": "IQ nâng cao",
+        "text": "Có 2 máy giống nhau làm 2 bánh trong 2 phút. 4 máy làm 4 bánh mất bao lâu?",
+        "options": [
+          "4 phút",
+          "8 phút",
+          "2 phút",
+          "3 phút"
+        ],
+        "answer": 2,
+        "explanation": "Số máy và số bánh cùng tăng gấp đôi nên thời gian giữ nguyên."
+      },
+      {
+        "id": "math-011",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 3, 6, 9, 12, … có số tiếp theo là?",
+        "options": [
+          "14",
+          "16",
+          "15",
+          "13"
+        ],
+        "answer": 2,
+        "explanation": "Mỗi số tăng thêm 3."
+      },
+      {
+        "id": "math-012",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 3, 6, 12, 24, … có số tiếp theo là?",
+        "options": [
+          "30",
+          "36",
+          "54",
+          "48"
+        ],
+        "answer": 3,
+        "explanation": "Mỗi số gấp đôi số đứng trước."
+      },
+      {
+        "id": "math-013",
+        "topic": "Toán tư duy",
+        "text": "Một bút giá 3 nghìn. Một vở đắt gấp 3 lần bút. Mua cả hai hết bao nhiêu nghìn?",
+        "options": [
+          "6",
+          "15",
+          "12",
+          "9"
+        ],
+        "answer": 2,
+        "explanation": "Giá vở là 9; cộng giá bút được 12 nghìn."
+      },
+      {
+        "id": "math-014",
+        "topic": "IQ nâng cao",
+        "text": "Tuổi anh hơn em 3 tuổi. Tổng tuổi hai anh em là 23. Em bao nhiêu tuổi?",
+        "options": [
+          "10",
+          "9",
+          "11",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "Tuổi em = (23 − 3) ÷ 2 = 10."
+      },
+      {
+        "id": "math-015",
+        "topic": "Suy luận điều kiện",
+        "text": "Mọi hộp loại A đều có đúng 3 bi. Hộp X là loại A. Chắc chắn điều gì? ",
+        "options": [
+          "Không thể biết số bi",
+          "X không có bi",
+          "X có 4 bi",
+          "X có 3 bi"
+        ],
+        "answer": 3,
+        "explanation": "X thuộc loại A nên mang thuộc tính đã cho của mọi hộp A."
+      },
+      {
+        "id": "math-016",
+        "topic": "Suy luận điều kiện",
+        "text": "Nếu nhập đúng mã thì đèn sáng. Mã cần nhập là 333. Đèn không sáng. Kết luận hợp logic?",
+        "options": [
+          "Đèn sáng",
+          "Chắc chắn đã nhập đúng mã",
+          "Mã đúng là 0",
+          "Chưa nhập đúng mã"
+        ],
+        "answer": 3,
+        "explanation": "Từ “đúng mã ⇒ đèn sáng” suy ra “đèn không sáng ⇒ không đúng mã”."
+      },
+      {
+        "id": "math-017",
+        "topic": "Tư duy không gian",
+        "text": "Khối lập phương cạnh 3 cm có bao nhiêu mặt?",
+        "options": [
+          "12",
+          "8",
+          "6",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "Mọi khối lập phương đều có 6 mặt, không phụ thuộc độ dài cạnh."
+      },
+      {
+        "id": "math-018",
+        "topic": "Tư duy không gian",
+        "text": "Đi 3 bước về Bắc, rồi 4 bước về Đông, rồi 3 bước về Nam. Bạn ở đâu so với điểm đầu?",
+        "options": [
+          "Về đúng điểm đầu",
+          "3 bước về Bắc",
+          "4 bước về Đông",
+          "4 bước về Tây"
+        ],
+        "answer": 2,
+        "explanation": "Các bước Bắc và Nam triệt tiêu; còn lại phần dịch chuyển về Đông."
+      },
+      {
+        "id": "math-019",
+        "topic": "Toán tư duy",
+        "text": "3 người, mỗi cặp bắt tay đúng một lần. Có tất cả bao nhiêu cái bắt tay?",
+        "options": [
+          "6",
+          "5",
+          "3",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "Đếm các cặp không thứ tự bằng n × (n − 1) ÷ 2."
+      },
+      {
+        "id": "math-020",
+        "topic": "IQ nâng cao",
+        "text": "Có 3 máy giống nhau làm 3 bánh trong 3 phút. 6 máy làm 6 bánh mất bao lâu?",
+        "options": [
+          "12 phút",
+          "4 phút",
+          "6 phút",
+          "3 phút"
+        ],
+        "answer": 3,
+        "explanation": "Số máy và số bánh cùng tăng gấp đôi nên thời gian giữ nguyên."
+      },
+      {
+        "id": "math-021",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 4, 7, 10, 13, … có số tiếp theo là?",
+        "options": [
+          "15",
+          "16",
+          "14",
+          "17"
+        ],
+        "answer": 1,
+        "explanation": "Mỗi số tăng thêm 3."
+      },
+      {
+        "id": "math-022",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 4, 8, 16, 32, … có số tiếp theo là?",
+        "options": [
+          "48",
+          "72",
+          "40",
+          "64"
+        ],
+        "answer": 3,
+        "explanation": "Mỗi số gấp đôi số đứng trước."
+      },
+      {
+        "id": "math-023",
+        "topic": "Toán tư duy",
+        "text": "Một bút giá 4 nghìn. Một vở đắt gấp 3 lần bút. Mua cả hai hết bao nhiêu nghìn?",
+        "options": [
+          "12",
+          "8",
+          "16",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "Giá vở là 12; cộng giá bút được 16 nghìn."
+      },
+      {
+        "id": "math-024",
+        "topic": "IQ nâng cao",
+        "text": "Tuổi anh hơn em 4 tuổi. Tổng tuổi hai anh em là 24. Em bao nhiêu tuổi?",
+        "options": [
+          "9",
+          "11",
+          "20",
+          "10"
+        ],
+        "answer": 3,
+        "explanation": "Tuổi em = (24 − 4) ÷ 2 = 10."
+      },
+      {
+        "id": "math-025",
+        "topic": "Suy luận điều kiện",
+        "text": "Mọi hộp loại A đều có đúng 4 bi. Hộp X là loại A. Chắc chắn điều gì? ",
+        "options": [
+          "X có 4 bi",
+          "X không có bi",
+          "Không thể biết số bi",
+          "X có 5 bi"
+        ],
+        "answer": 0,
+        "explanation": "X thuộc loại A nên mang thuộc tính đã cho của mọi hộp A."
+      },
+      {
+        "id": "math-026",
+        "topic": "Suy luận điều kiện",
+        "text": "Nếu nhập đúng mã thì đèn sáng. Mã cần nhập là 444. Đèn không sáng. Kết luận hợp logic?",
+        "options": [
+          "Mã đúng là 0",
+          "Đèn sáng",
+          "Chắc chắn đã nhập đúng mã",
+          "Chưa nhập đúng mã"
+        ],
+        "answer": 3,
+        "explanation": "Từ “đúng mã ⇒ đèn sáng” suy ra “đèn không sáng ⇒ không đúng mã”."
+      },
+      {
+        "id": "math-027",
+        "topic": "Tư duy không gian",
+        "text": "Khối lập phương cạnh 4 cm có bao nhiêu mặt?",
+        "options": [
+          "4",
+          "8",
+          "12",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "Mọi khối lập phương đều có 6 mặt, không phụ thuộc độ dài cạnh."
+      },
+      {
+        "id": "math-028",
+        "topic": "Tư duy không gian",
+        "text": "Đi 4 bước về Bắc, rồi 5 bước về Đông, rồi 4 bước về Nam. Bạn ở đâu so với điểm đầu?",
+        "options": [
+          "4 bước về Bắc",
+          "5 bước về Đông",
+          "Về đúng điểm đầu",
+          "5 bước về Tây"
+        ],
+        "answer": 1,
+        "explanation": "Các bước Bắc và Nam triệt tiêu; còn lại phần dịch chuyển về Đông."
+      },
+      {
+        "id": "math-029",
+        "topic": "Toán tư duy",
+        "text": "4 người, mỗi cặp bắt tay đúng một lần. Có tất cả bao nhiêu cái bắt tay?",
+        "options": [
+          "7",
+          "9",
+          "8",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "Đếm các cặp không thứ tự bằng n × (n − 1) ÷ 2."
+      },
+      {
+        "id": "math-030",
+        "topic": "IQ nâng cao",
+        "text": "Có 4 máy giống nhau làm 4 bánh trong 4 phút. 8 máy làm 8 bánh mất bao lâu?",
+        "options": [
+          "4 phút",
+          "8 phút",
+          "16 phút",
+          "5 phút"
+        ],
+        "answer": 0,
+        "explanation": "Số máy và số bánh cùng tăng gấp đôi nên thời gian giữ nguyên."
+      },
+      {
+        "id": "math-031",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 5, 8, 11, 14, … có số tiếp theo là?",
+        "options": [
+          "16",
+          "15",
+          "17",
+          "18"
+        ],
+        "answer": 2,
+        "explanation": "Mỗi số tăng thêm 3."
+      },
+      {
+        "id": "math-032",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 5, 10, 20, 40, … có số tiếp theo là?",
+        "options": [
+          "50",
+          "80",
+          "90",
+          "60"
+        ],
+        "answer": 1,
+        "explanation": "Mỗi số gấp đôi số đứng trước."
+      },
+      {
+        "id": "math-033",
+        "topic": "Toán tư duy",
+        "text": "Một bút giá 5 nghìn. Một vở đắt gấp 3 lần bút. Mua cả hai hết bao nhiêu nghìn?",
+        "options": [
+          "20",
+          "10",
+          "25",
+          "15"
+        ],
+        "answer": 0,
+        "explanation": "Giá vở là 15; cộng giá bút được 20 nghìn."
+      },
+      {
+        "id": "math-034",
+        "topic": "IQ nâng cao",
+        "text": "Tuổi anh hơn em 5 tuổi. Tổng tuổi hai anh em là 25. Em bao nhiêu tuổi?",
+        "options": [
+          "10",
+          "9",
+          "20",
+          "11"
+        ],
+        "answer": 0,
+        "explanation": "Tuổi em = (25 − 5) ÷ 2 = 10."
+      },
+      {
+        "id": "math-035",
+        "topic": "Suy luận điều kiện",
+        "text": "Mọi hộp loại A đều có đúng 5 bi. Hộp X là loại A. Chắc chắn điều gì? ",
+        "options": [
+          "X có 5 bi",
+          "X có 6 bi",
+          "Không thể biết số bi",
+          "X không có bi"
+        ],
+        "answer": 0,
+        "explanation": "X thuộc loại A nên mang thuộc tính đã cho của mọi hộp A."
+      },
+      {
+        "id": "math-036",
+        "topic": "Suy luận điều kiện",
+        "text": "Nếu nhập đúng mã thì đèn sáng. Mã cần nhập là 555. Đèn không sáng. Kết luận hợp logic?",
+        "options": [
+          "Chưa nhập đúng mã",
+          "Chắc chắn đã nhập đúng mã",
+          "Mã đúng là 0",
+          "Đèn sáng"
+        ],
+        "answer": 0,
+        "explanation": "Từ “đúng mã ⇒ đèn sáng” suy ra “đèn không sáng ⇒ không đúng mã”."
+      },
+      {
+        "id": "math-037",
+        "topic": "Tư duy không gian",
+        "text": "Khối lập phương cạnh 5 cm có bao nhiêu mặt?",
+        "options": [
+          "12",
+          "8",
+          "6",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "Mọi khối lập phương đều có 6 mặt, không phụ thuộc độ dài cạnh."
+      },
+      {
+        "id": "math-038",
+        "topic": "Tư duy không gian",
+        "text": "Đi 5 bước về Bắc, rồi 6 bước về Đông, rồi 5 bước về Nam. Bạn ở đâu so với điểm đầu?",
+        "options": [
+          "6 bước về Đông",
+          "5 bước về Bắc",
+          "6 bước về Tây",
+          "Về đúng điểm đầu"
+        ],
+        "answer": 0,
+        "explanation": "Các bước Bắc và Nam triệt tiêu; còn lại phần dịch chuyển về Đông."
+      },
+      {
+        "id": "math-039",
+        "topic": "Toán tư duy",
+        "text": "5 người, mỗi cặp bắt tay đúng một lần. Có tất cả bao nhiêu cái bắt tay?",
+        "options": [
+          "11",
+          "12",
+          "10",
+          "13"
+        ],
+        "answer": 2,
+        "explanation": "Đếm các cặp không thứ tự bằng n × (n − 1) ÷ 2."
+      },
+      {
+        "id": "math-040",
+        "topic": "IQ nâng cao",
+        "text": "Có 5 máy giống nhau làm 5 bánh trong 5 phút. 10 máy làm 10 bánh mất bao lâu?",
+        "options": [
+          "6 phút",
+          "10 phút",
+          "20 phút",
+          "5 phút"
+        ],
+        "answer": 3,
+        "explanation": "Số máy và số bánh cùng tăng gấp đôi nên thời gian giữ nguyên."
+      },
+      {
+        "id": "math-041",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 6, 9, 12, 15, … có số tiếp theo là?",
+        "options": [
+          "16",
+          "18",
+          "19",
+          "17"
+        ],
+        "answer": 1,
+        "explanation": "Mỗi số tăng thêm 3."
+      },
+      {
+        "id": "math-042",
+        "topic": "Truy tìm quy luật",
+        "text": "Dãy 6, 12, 24, 48, … có số tiếp theo là?",
+        "options": [
+          "108",
+          "60",
+          "72",
+          "96"
+        ],
+        "answer": 3,
+        "explanation": "Mỗi số gấp đôi số đứng trước."
+      },
+      {
+        "id": "math-043",
+        "topic": "Toán tư duy",
+        "text": "Một bút giá 6 nghìn. Một vở đắt gấp 3 lần bút. Mua cả hai hết bao nhiêu nghìn?",
+        "options": [
+          "12",
+          "24",
+          "18",
+          "30"
+        ],
+        "answer": 1,
+        "explanation": "Giá vở là 18; cộng giá bút được 24 nghìn."
+      },
+      {
+        "id": "math-044",
+        "topic": "IQ nâng cao",
+        "text": "Tuổi anh hơn em 6 tuổi. Tổng tuổi hai anh em là 26. Em bao nhiêu tuổi?",
+        "options": [
+          "11",
+          "10",
+          "20",
+          "9"
+        ],
+        "answer": 1,
+        "explanation": "Tuổi em = (26 − 6) ÷ 2 = 10."
+      },
+      {
+        "id": "math-045",
+        "topic": "Suy luận điều kiện",
+        "text": "Mọi hộp loại A đều có đúng 6 bi. Hộp X là loại A. Chắc chắn điều gì? ",
+        "options": [
+          "Không thể biết số bi",
+          "X có 7 bi",
+          "X không có bi",
+          "X có 6 bi"
+        ],
+        "answer": 3,
+        "explanation": "X thuộc loại A nên mang thuộc tính đã cho của mọi hộp A."
+      },
+      {
+        "id": "math-046",
+        "topic": "Suy luận điều kiện",
+        "text": "Nếu nhập đúng mã thì đèn sáng. Mã cần nhập là 666. Đèn không sáng. Kết luận hợp logic?",
+        "options": [
+          "Chắc chắn đã nhập đúng mã",
+          "Mã đúng là 0",
+          "Chưa nhập đúng mã",
+          "Đèn sáng"
+        ],
+        "answer": 2,
+        "explanation": "Từ “đúng mã ⇒ đèn sáng” suy ra “đèn không sáng ⇒ không đúng mã”."
+      },
+      {
+        "id": "math-047",
+        "topic": "Tư duy không gian",
+        "text": "Khối lập phương cạnh 6 cm có bao nhiêu mặt?",
+        "options": [
+          "8",
+          "6",
+          "4",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Mọi khối lập phương đều có 6 mặt, không phụ thuộc độ dài cạnh."
+      },
+      {
+        "id": "math-048",
+        "topic": "Tư duy không gian",
+        "text": "Đi 6 bước về Bắc, rồi 7 bước về Đông, rồi 6 bước về Nam. Bạn ở đâu so với điểm đầu?",
+        "options": [
+          "6 bước về Bắc",
+          "Về đúng điểm đầu",
+          "7 bước về Đông",
+          "7 bước về Tây"
+        ],
+        "answer": 2,
+        "explanation": "Các bước Bắc và Nam triệt tiêu; còn lại phần dịch chuyển về Đông."
+      },
+      {
+        "id": "math-049",
+        "topic": "Toán tư duy",
+        "text": "6 người, mỗi cặp bắt tay đúng một lần. Có tất cả bao nhiêu cái bắt tay?",
+        "options": [
+          "18",
+          "16",
+          "17",
+          "15"
+        ],
+        "answer": 3,
+        "explanation": "Đếm các cặp không thứ tự bằng n × (n − 1) ÷ 2."
+      },
+      {
+        "id": "math-050",
+        "topic": "IQ nâng cao",
+        "text": "Có 6 máy giống nhau làm 6 bánh trong 6 phút. 12 máy làm 12 bánh mất bao lâu?",
+        "options": [
+          "6 phút",
+          "7 phút",
+          "12 phút",
+          "24 phút"
+        ],
+        "answer": 0,
+        "explanation": "Số máy và số bánh cùng tăng gấp đôi nên thời gian giữ nguyên."
+      }
+    ]
+  },
+  {
+    "id": "logic",
+    "title": "Giải mã & Phá án",
+    "color": "purple",
+    "description": "Thám tử suy luận, Ai đang nói dối?, Giải mã mật thư, Vụ án bí ẩn, Tìm manh mối",
+    "questions": [
+      {
+        "id": "logic-001",
+        "topic": "Giải mã mật thư",
+        "text": "Mã A=1, B=2, …, Z=26. Dãy 1–2–3 giải thành gì?",
+        "options": [
+          "BCD",
+          "XYZ",
+          "CBA",
+          "ABC"
+        ],
+        "answer": 3,
+        "explanation": "Thay từng số bằng chữ cái ở vị trí tương ứng trong bảng chữ cái Latin."
+      },
+      {
+        "id": "logic-002",
+        "topic": "Giải mã mật thư",
+        "text": "Mật mã cộng 1 vào mỗi số. Bản mã 11, 21, 31 có bản gốc là?",
+        "options": [
+          "1, 2, 3",
+          "30, 20, 10",
+          "10, 20, 30",
+          "12, 22, 32"
+        ],
+        "answer": 2,
+        "explanation": "Giải mã bằng cách trừ 1 khỏi từng số."
+      },
+      {
+        "id": "logic-003",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ số 1: An nói “Bình lấy chìa”. Bình nói “Tôi không lấy”. Chi nói “An nói thật”. Chỉ một người nói thật. Ai lấy chìa?",
+        "options": [
+          "Bình chắc chắn",
+          "Người khác, chưa xác định",
+          "Chi chắc chắn",
+          "An chắc chắn"
+        ],
+        "answer": 1,
+        "explanation": "Nếu Bình lấy thì An và Chi cùng thật, trái giả thiết. Vậy Bình không lấy; chưa đủ dữ kiện chọn An hay Chi."
+      },
+      {
+        "id": "logic-004",
+        "topic": "Thám tử suy luận",
+        "text": "Vụ số 1: chỉ người có thẻ đỏ được vào kho. Lan đã vào kho đúng quy định. Chắc chắn điều gì?",
+        "options": [
+          "Lan không có thẻ",
+          "Lan là thủ phạm",
+          "Mọi người có thẻ đều đã vào kho",
+          "Lan có thẻ đỏ"
+        ],
+        "answer": 3,
+        "explanation": "Việc vào đúng quy định đòi hỏi có thẻ; điều đó không chứng minh phạm tội."
+      },
+      {
+        "id": "logic-005",
+        "topic": "Tìm manh mối",
+        "text": "Tủ số 1 chỉ mở bằng chìa K. Camera liên tục cho thấy Mai giữ K suốt vụ việc. Dữ kiện nào cần kiểm tra trước khi kết tội Mai?",
+        "options": [
+          "Mai ăn món gì",
+          "Mai cao bao nhiêu",
+          "Có bản sao chìa K hay không",
+          "Mai thích màu gì"
+        ],
+        "answer": 2,
+        "explanation": "Bản sao chìa là một cách giải thích khác trực tiếp liên quan đến việc mở tủ."
+      },
+      {
+        "id": "logic-006",
+        "topic": "Vụ án bí ẩn",
+        "text": "Đồ mất lúc 9:00. An ở nơi khác từ 8:00 đến 10:00, được camera liên tục xác nhận. Ai có ngoại phạm cho hành vi trực tiếp lấy đồ?",
+        "options": [
+          "Mọi người",
+          "An",
+          "Không ai",
+          "Chỉ người giữ chìa"
+        ],
+        "answer": 1,
+        "explanation": "Camera liên tục tại nơi khác loại trừ khả năng An trực tiếp có mặt lấy đồ lúc đó."
+      },
+      {
+        "id": "logic-007",
+        "topic": "Thám tử suy luận",
+        "text": "Ba người có số thẻ 1, 2, 3. Người có thẻ lớn nhất giữ thư. Ai giữ thư?",
+        "options": [
+          "Người có thẻ 3",
+          "Người có thẻ 2",
+          "Người có thẻ 1",
+          "Cả ba"
+        ],
+        "answer": 0,
+        "explanation": "So sánh ba số liên tiếp để xác định số thẻ lớn nhất."
+      },
+      {
+        "id": "logic-008",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ 1: chỉ An hoặc Bình làm vỡ kính. An nói “Bình làm”. Bình nói “An làm”. Chính xác một người nói thật. Có xác định được thủ phạm không?",
+        "options": [
+          "Chắc chắn An",
+          "Chắc chắn Bình",
+          "Không ai làm",
+          "Chưa, cả hai khả năng đều phù hợp"
+        ],
+        "answer": 3,
+        "explanation": "Nếu An làm thì Bình thật; nếu Bình làm thì An thật. Cả hai đều thỏa một lời thật."
+      },
+      {
+        "id": "logic-009",
+        "topic": "Giải mã mật thư",
+        "text": "Đảo ngược chuỗi ký tự “KHO1A” để giải mã, thu được gì?",
+        "options": [
+          "AOH1K",
+          "A1OHK",
+          "KHO1A",
+          "1AKHO"
+        ],
+        "answer": 1,
+        "explanation": "Đọc toàn bộ chuỗi từ ký tự cuối về đầu, giữ nguyên từng ký tự."
+      },
+      {
+        "id": "logic-010",
+        "topic": "Tìm manh mối",
+        "text": "Chỉ một trong các ngăn 1, 2, 3, 4 có thư. Thư ở ngăn chẵn và không ở ngăn lớn nhất chẵn. Chọn ngăn nào?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "Trong bốn số liên tiếp có hai số chẵn; loại số chẵn lớn hơn thì còn số chẵn nhỏ hơn."
+      },
+      {
+        "id": "logic-011",
+        "topic": "Giải mã mật thư",
+        "text": "Mã A=1, B=2, …, Z=26. Dãy 2–3–4 giải thành gì?",
+        "options": [
+          "XYZ",
+          "CDE",
+          "BCD",
+          "DCB"
+        ],
+        "answer": 2,
+        "explanation": "Thay từng số bằng chữ cái ở vị trí tương ứng trong bảng chữ cái Latin."
+      },
+      {
+        "id": "logic-012",
+        "topic": "Giải mã mật thư",
+        "text": "Mật mã cộng 2 vào mỗi số. Bản mã 12, 22, 32 có bản gốc là?",
+        "options": [
+          "10, 20, 30",
+          "1, 2, 3",
+          "14, 24, 34",
+          "30, 20, 10"
+        ],
+        "answer": 0,
+        "explanation": "Giải mã bằng cách trừ 2 khỏi từng số."
+      },
+      {
+        "id": "logic-013",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ số 2: An nói “Bình lấy chìa”. Bình nói “Tôi không lấy”. Chi nói “An nói thật”. Chỉ một người nói thật. Ai lấy chìa?",
+        "options": [
+          "Bình chắc chắn",
+          "Người khác, chưa xác định",
+          "An chắc chắn",
+          "Chi chắc chắn"
+        ],
+        "answer": 1,
+        "explanation": "Nếu Bình lấy thì An và Chi cùng thật, trái giả thiết. Vậy Bình không lấy; chưa đủ dữ kiện chọn An hay Chi."
+      },
+      {
+        "id": "logic-014",
+        "topic": "Thám tử suy luận",
+        "text": "Vụ số 2: chỉ người có thẻ đỏ được vào kho. Lan đã vào kho đúng quy định. Chắc chắn điều gì?",
+        "options": [
+          "Mọi người có thẻ đều đã vào kho",
+          "Lan có thẻ đỏ",
+          "Lan không có thẻ",
+          "Lan là thủ phạm"
+        ],
+        "answer": 1,
+        "explanation": "Việc vào đúng quy định đòi hỏi có thẻ; điều đó không chứng minh phạm tội."
+      },
+      {
+        "id": "logic-015",
+        "topic": "Tìm manh mối",
+        "text": "Tủ số 2 chỉ mở bằng chìa K. Camera liên tục cho thấy Mai giữ K suốt vụ việc. Dữ kiện nào cần kiểm tra trước khi kết tội Mai?",
+        "options": [
+          "Có bản sao chìa K hay không",
+          "Mai ăn món gì",
+          "Mai cao bao nhiêu",
+          "Mai thích màu gì"
+        ],
+        "answer": 0,
+        "explanation": "Bản sao chìa là một cách giải thích khác trực tiếp liên quan đến việc mở tủ."
+      },
+      {
+        "id": "logic-016",
+        "topic": "Vụ án bí ẩn",
+        "text": "Đồ mất lúc 10:00. An ở nơi khác từ 9:00 đến 11:00, được camera liên tục xác nhận. Ai có ngoại phạm cho hành vi trực tiếp lấy đồ?",
+        "options": [
+          "Mọi người",
+          "Chỉ người giữ chìa",
+          "Không ai",
+          "An"
+        ],
+        "answer": 3,
+        "explanation": "Camera liên tục tại nơi khác loại trừ khả năng An trực tiếp có mặt lấy đồ lúc đó."
+      },
+      {
+        "id": "logic-017",
+        "topic": "Thám tử suy luận",
+        "text": "Ba người có số thẻ 2, 3, 4. Người có thẻ lớn nhất giữ thư. Ai giữ thư?",
+        "options": [
+          "Cả ba",
+          "Người có thẻ 3",
+          "Người có thẻ 4",
+          "Người có thẻ 2"
+        ],
+        "answer": 2,
+        "explanation": "So sánh ba số liên tiếp để xác định số thẻ lớn nhất."
+      },
+      {
+        "id": "logic-018",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ 2: chỉ An hoặc Bình làm vỡ kính. An nói “Bình làm”. Bình nói “An làm”. Chính xác một người nói thật. Có xác định được thủ phạm không?",
+        "options": [
+          "Chắc chắn An",
+          "Chắc chắn Bình",
+          "Chưa, cả hai khả năng đều phù hợp",
+          "Không ai làm"
+        ],
+        "answer": 2,
+        "explanation": "Nếu An làm thì Bình thật; nếu Bình làm thì An thật. Cả hai đều thỏa một lời thật."
+      },
+      {
+        "id": "logic-019",
+        "topic": "Giải mã mật thư",
+        "text": "Đảo ngược chuỗi ký tự “KHO2A” để giải mã, thu được gì?",
+        "options": [
+          "2AKHO",
+          "AOH2K",
+          "A2OHK",
+          "KHO2A"
+        ],
+        "answer": 2,
+        "explanation": "Đọc toàn bộ chuỗi từ ký tự cuối về đầu, giữ nguyên từng ký tự."
+      },
+      {
+        "id": "logic-020",
+        "topic": "Tìm manh mối",
+        "text": "Chỉ một trong các ngăn 2, 3, 4, 5 có thư. Thư ở ngăn chẵn và không ở ngăn lớn nhất chẵn. Chọn ngăn nào?",
+        "options": [
+          "5",
+          "4",
+          "2",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "Trong bốn số liên tiếp có hai số chẵn; loại số chẵn lớn hơn thì còn số chẵn nhỏ hơn."
+      },
+      {
+        "id": "logic-021",
+        "topic": "Giải mã mật thư",
+        "text": "Mã A=1, B=2, …, Z=26. Dãy 3–4–5 giải thành gì?",
+        "options": [
+          "DEF",
+          "XYZ",
+          "CDE",
+          "EDC"
+        ],
+        "answer": 2,
+        "explanation": "Thay từng số bằng chữ cái ở vị trí tương ứng trong bảng chữ cái Latin."
+      },
+      {
+        "id": "logic-022",
+        "topic": "Giải mã mật thư",
+        "text": "Mật mã cộng 3 vào mỗi số. Bản mã 13, 23, 33 có bản gốc là?",
+        "options": [
+          "30, 20, 10",
+          "16, 26, 36",
+          "10, 20, 30",
+          "1, 2, 3"
+        ],
+        "answer": 2,
+        "explanation": "Giải mã bằng cách trừ 3 khỏi từng số."
+      },
+      {
+        "id": "logic-023",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ số 3: An nói “Bình lấy chìa”. Bình nói “Tôi không lấy”. Chi nói “An nói thật”. Chỉ một người nói thật. Ai lấy chìa?",
+        "options": [
+          "Người khác, chưa xác định",
+          "Bình chắc chắn",
+          "Chi chắc chắn",
+          "An chắc chắn"
+        ],
+        "answer": 0,
+        "explanation": "Nếu Bình lấy thì An và Chi cùng thật, trái giả thiết. Vậy Bình không lấy; chưa đủ dữ kiện chọn An hay Chi."
+      },
+      {
+        "id": "logic-024",
+        "topic": "Thám tử suy luận",
+        "text": "Vụ số 3: chỉ người có thẻ đỏ được vào kho. Lan đã vào kho đúng quy định. Chắc chắn điều gì?",
+        "options": [
+          "Lan là thủ phạm",
+          "Lan có thẻ đỏ",
+          "Mọi người có thẻ đều đã vào kho",
+          "Lan không có thẻ"
+        ],
+        "answer": 1,
+        "explanation": "Việc vào đúng quy định đòi hỏi có thẻ; điều đó không chứng minh phạm tội."
+      },
+      {
+        "id": "logic-025",
+        "topic": "Tìm manh mối",
+        "text": "Tủ số 3 chỉ mở bằng chìa K. Camera liên tục cho thấy Mai giữ K suốt vụ việc. Dữ kiện nào cần kiểm tra trước khi kết tội Mai?",
+        "options": [
+          "Mai cao bao nhiêu",
+          "Có bản sao chìa K hay không",
+          "Mai ăn món gì",
+          "Mai thích màu gì"
+        ],
+        "answer": 1,
+        "explanation": "Bản sao chìa là một cách giải thích khác trực tiếp liên quan đến việc mở tủ."
+      },
+      {
+        "id": "logic-026",
+        "topic": "Vụ án bí ẩn",
+        "text": "Đồ mất lúc 11:00. An ở nơi khác từ 10:00 đến 12:00, được camera liên tục xác nhận. Ai có ngoại phạm cho hành vi trực tiếp lấy đồ?",
+        "options": [
+          "Không ai",
+          "An",
+          "Mọi người",
+          "Chỉ người giữ chìa"
+        ],
+        "answer": 1,
+        "explanation": "Camera liên tục tại nơi khác loại trừ khả năng An trực tiếp có mặt lấy đồ lúc đó."
+      },
+      {
+        "id": "logic-027",
+        "topic": "Thám tử suy luận",
+        "text": "Ba người có số thẻ 3, 4, 5. Người có thẻ lớn nhất giữ thư. Ai giữ thư?",
+        "options": [
+          "Người có thẻ 5",
+          "Cả ba",
+          "Người có thẻ 3",
+          "Người có thẻ 4"
+        ],
+        "answer": 0,
+        "explanation": "So sánh ba số liên tiếp để xác định số thẻ lớn nhất."
+      },
+      {
+        "id": "logic-028",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ 3: chỉ An hoặc Bình làm vỡ kính. An nói “Bình làm”. Bình nói “An làm”. Chính xác một người nói thật. Có xác định được thủ phạm không?",
+        "options": [
+          "Chắc chắn An",
+          "Chắc chắn Bình",
+          "Chưa, cả hai khả năng đều phù hợp",
+          "Không ai làm"
+        ],
+        "answer": 2,
+        "explanation": "Nếu An làm thì Bình thật; nếu Bình làm thì An thật. Cả hai đều thỏa một lời thật."
+      },
+      {
+        "id": "logic-029",
+        "topic": "Giải mã mật thư",
+        "text": "Đảo ngược chuỗi ký tự “KHO3A” để giải mã, thu được gì?",
+        "options": [
+          "AOH3K",
+          "KHO3A",
+          "3AKHO",
+          "A3OHK"
+        ],
+        "answer": 3,
+        "explanation": "Đọc toàn bộ chuỗi từ ký tự cuối về đầu, giữ nguyên từng ký tự."
+      },
+      {
+        "id": "logic-030",
+        "topic": "Tìm manh mối",
+        "text": "Chỉ một trong các ngăn 3, 4, 5, 6 có thư. Thư ở ngăn chẵn và không ở ngăn lớn nhất chẵn. Chọn ngăn nào?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "Trong bốn số liên tiếp có hai số chẵn; loại số chẵn lớn hơn thì còn số chẵn nhỏ hơn."
+      },
+      {
+        "id": "logic-031",
+        "topic": "Giải mã mật thư",
+        "text": "Mã A=1, B=2, …, Z=26. Dãy 4–5–6 giải thành gì?",
+        "options": [
+          "FED",
+          "DEF",
+          "EFG",
+          "XYZ"
+        ],
+        "answer": 1,
+        "explanation": "Thay từng số bằng chữ cái ở vị trí tương ứng trong bảng chữ cái Latin."
+      },
+      {
+        "id": "logic-032",
+        "topic": "Giải mã mật thư",
+        "text": "Mật mã cộng 4 vào mỗi số. Bản mã 14, 24, 34 có bản gốc là?",
+        "options": [
+          "18, 28, 38",
+          "10, 20, 30",
+          "30, 20, 10",
+          "1, 2, 3"
+        ],
+        "answer": 1,
+        "explanation": "Giải mã bằng cách trừ 4 khỏi từng số."
+      },
+      {
+        "id": "logic-033",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ số 4: An nói “Bình lấy chìa”. Bình nói “Tôi không lấy”. Chi nói “An nói thật”. Chỉ một người nói thật. Ai lấy chìa?",
+        "options": [
+          "Chi chắc chắn",
+          "Người khác, chưa xác định",
+          "An chắc chắn",
+          "Bình chắc chắn"
+        ],
+        "answer": 1,
+        "explanation": "Nếu Bình lấy thì An và Chi cùng thật, trái giả thiết. Vậy Bình không lấy; chưa đủ dữ kiện chọn An hay Chi."
+      },
+      {
+        "id": "logic-034",
+        "topic": "Thám tử suy luận",
+        "text": "Vụ số 4: chỉ người có thẻ đỏ được vào kho. Lan đã vào kho đúng quy định. Chắc chắn điều gì?",
+        "options": [
+          "Mọi người có thẻ đều đã vào kho",
+          "Lan là thủ phạm",
+          "Lan có thẻ đỏ",
+          "Lan không có thẻ"
+        ],
+        "answer": 2,
+        "explanation": "Việc vào đúng quy định đòi hỏi có thẻ; điều đó không chứng minh phạm tội."
+      },
+      {
+        "id": "logic-035",
+        "topic": "Tìm manh mối",
+        "text": "Tủ số 4 chỉ mở bằng chìa K. Camera liên tục cho thấy Mai giữ K suốt vụ việc. Dữ kiện nào cần kiểm tra trước khi kết tội Mai?",
+        "options": [
+          "Mai ăn món gì",
+          "Mai thích màu gì",
+          "Có bản sao chìa K hay không",
+          "Mai cao bao nhiêu"
+        ],
+        "answer": 2,
+        "explanation": "Bản sao chìa là một cách giải thích khác trực tiếp liên quan đến việc mở tủ."
+      },
+      {
+        "id": "logic-036",
+        "topic": "Vụ án bí ẩn",
+        "text": "Đồ mất lúc 12:00. An ở nơi khác từ 11:00 đến 13:00, được camera liên tục xác nhận. Ai có ngoại phạm cho hành vi trực tiếp lấy đồ?",
+        "options": [
+          "Chỉ người giữ chìa",
+          "Không ai",
+          "An",
+          "Mọi người"
+        ],
+        "answer": 2,
+        "explanation": "Camera liên tục tại nơi khác loại trừ khả năng An trực tiếp có mặt lấy đồ lúc đó."
+      },
+      {
+        "id": "logic-037",
+        "topic": "Thám tử suy luận",
+        "text": "Ba người có số thẻ 4, 5, 6. Người có thẻ lớn nhất giữ thư. Ai giữ thư?",
+        "options": [
+          "Cả ba",
+          "Người có thẻ 4",
+          "Người có thẻ 6",
+          "Người có thẻ 5"
+        ],
+        "answer": 2,
+        "explanation": "So sánh ba số liên tiếp để xác định số thẻ lớn nhất."
+      },
+      {
+        "id": "logic-038",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ 4: chỉ An hoặc Bình làm vỡ kính. An nói “Bình làm”. Bình nói “An làm”. Chính xác một người nói thật. Có xác định được thủ phạm không?",
+        "options": [
+          "Chắc chắn Bình",
+          "Chưa, cả hai khả năng đều phù hợp",
+          "Chắc chắn An",
+          "Không ai làm"
+        ],
+        "answer": 1,
+        "explanation": "Nếu An làm thì Bình thật; nếu Bình làm thì An thật. Cả hai đều thỏa một lời thật."
+      },
+      {
+        "id": "logic-039",
+        "topic": "Giải mã mật thư",
+        "text": "Đảo ngược chuỗi ký tự “KHO4A” để giải mã, thu được gì?",
+        "options": [
+          "AOH4K",
+          "4AKHO",
+          "A4OHK",
+          "KHO4A"
+        ],
+        "answer": 2,
+        "explanation": "Đọc toàn bộ chuỗi từ ký tự cuối về đầu, giữ nguyên từng ký tự."
+      },
+      {
+        "id": "logic-040",
+        "topic": "Tìm manh mối",
+        "text": "Chỉ một trong các ngăn 4, 5, 6, 7 có thư. Thư ở ngăn chẵn và không ở ngăn lớn nhất chẵn. Chọn ngăn nào?",
+        "options": [
+          "7",
+          "5",
+          "4",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "Trong bốn số liên tiếp có hai số chẵn; loại số chẵn lớn hơn thì còn số chẵn nhỏ hơn."
+      },
+      {
+        "id": "logic-041",
+        "topic": "Giải mã mật thư",
+        "text": "Mã A=1, B=2, …, Z=26. Dãy 5–6–7 giải thành gì?",
+        "options": [
+          "XYZ",
+          "GFE",
+          "FGH",
+          "EFG"
+        ],
+        "answer": 3,
+        "explanation": "Thay từng số bằng chữ cái ở vị trí tương ứng trong bảng chữ cái Latin."
+      },
+      {
+        "id": "logic-042",
+        "topic": "Giải mã mật thư",
+        "text": "Mật mã cộng 5 vào mỗi số. Bản mã 15, 25, 35 có bản gốc là?",
+        "options": [
+          "30, 20, 10",
+          "1, 2, 3",
+          "20, 30, 40",
+          "10, 20, 30"
+        ],
+        "answer": 3,
+        "explanation": "Giải mã bằng cách trừ 5 khỏi từng số."
+      },
+      {
+        "id": "logic-043",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ số 5: An nói “Bình lấy chìa”. Bình nói “Tôi không lấy”. Chi nói “An nói thật”. Chỉ một người nói thật. Ai lấy chìa?",
+        "options": [
+          "Chi chắc chắn",
+          "Người khác, chưa xác định",
+          "Bình chắc chắn",
+          "An chắc chắn"
+        ],
+        "answer": 1,
+        "explanation": "Nếu Bình lấy thì An và Chi cùng thật, trái giả thiết. Vậy Bình không lấy; chưa đủ dữ kiện chọn An hay Chi."
+      },
+      {
+        "id": "logic-044",
+        "topic": "Thám tử suy luận",
+        "text": "Vụ số 5: chỉ người có thẻ đỏ được vào kho. Lan đã vào kho đúng quy định. Chắc chắn điều gì?",
+        "options": [
+          "Lan là thủ phạm",
+          "Lan có thẻ đỏ",
+          "Lan không có thẻ",
+          "Mọi người có thẻ đều đã vào kho"
+        ],
+        "answer": 1,
+        "explanation": "Việc vào đúng quy định đòi hỏi có thẻ; điều đó không chứng minh phạm tội."
+      },
+      {
+        "id": "logic-045",
+        "topic": "Tìm manh mối",
+        "text": "Tủ số 5 chỉ mở bằng chìa K. Camera liên tục cho thấy Mai giữ K suốt vụ việc. Dữ kiện nào cần kiểm tra trước khi kết tội Mai?",
+        "options": [
+          "Mai cao bao nhiêu",
+          "Mai thích màu gì",
+          "Có bản sao chìa K hay không",
+          "Mai ăn món gì"
+        ],
+        "answer": 2,
+        "explanation": "Bản sao chìa là một cách giải thích khác trực tiếp liên quan đến việc mở tủ."
+      },
+      {
+        "id": "logic-046",
+        "topic": "Vụ án bí ẩn",
+        "text": "Đồ mất lúc 13:00. An ở nơi khác từ 12:00 đến 14:00, được camera liên tục xác nhận. Ai có ngoại phạm cho hành vi trực tiếp lấy đồ?",
+        "options": [
+          "Chỉ người giữ chìa",
+          "Không ai",
+          "Mọi người",
+          "An"
+        ],
+        "answer": 3,
+        "explanation": "Camera liên tục tại nơi khác loại trừ khả năng An trực tiếp có mặt lấy đồ lúc đó."
+      },
+      {
+        "id": "logic-047",
+        "topic": "Thám tử suy luận",
+        "text": "Ba người có số thẻ 5, 6, 7. Người có thẻ lớn nhất giữ thư. Ai giữ thư?",
+        "options": [
+          "Cả ba",
+          "Người có thẻ 5",
+          "Người có thẻ 7",
+          "Người có thẻ 6"
+        ],
+        "answer": 2,
+        "explanation": "So sánh ba số liên tiếp để xác định số thẻ lớn nhất."
+      },
+      {
+        "id": "logic-048",
+        "topic": "Ai đang nói dối?",
+        "text": "Vụ 5: chỉ An hoặc Bình làm vỡ kính. An nói “Bình làm”. Bình nói “An làm”. Chính xác một người nói thật. Có xác định được thủ phạm không?",
+        "options": [
+          "Không ai làm",
+          "Chưa, cả hai khả năng đều phù hợp",
+          "Chắc chắn An",
+          "Chắc chắn Bình"
+        ],
+        "answer": 1,
+        "explanation": "Nếu An làm thì Bình thật; nếu Bình làm thì An thật. Cả hai đều thỏa một lời thật."
+      },
+      {
+        "id": "logic-049",
+        "topic": "Giải mã mật thư",
+        "text": "Đảo ngược chuỗi ký tự “KHO5A” để giải mã, thu được gì?",
+        "options": [
+          "A5OHK",
+          "5AKHO",
+          "AOH5K",
+          "KHO5A"
+        ],
+        "answer": 0,
+        "explanation": "Đọc toàn bộ chuỗi từ ký tự cuối về đầu, giữ nguyên từng ký tự."
+      },
+      {
+        "id": "logic-050",
+        "topic": "Tìm manh mối",
+        "text": "Chỉ một trong các ngăn 5, 6, 7, 8 có thư. Thư ở ngăn chẵn và không ở ngăn lớn nhất chẵn. Chọn ngăn nào?",
+        "options": [
+          "5",
+          "8",
+          "7",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "Trong bốn số liên tiếp có hai số chẵn; loại số chẵn lớn hơn thì còn số chẵn nhỏ hơn."
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "title": "Python",
+    "color": "blue",
+    "description": "Python cơ bản, Đoán kết quả code, Tìm lỗi lập trình, List & Dictionary, Hàm & Vòng lặp, Tư duy thuật toán",
+    "questions": [
+      {
+        "id": "python-001",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(1 + 3 * 2) in gì?",
+        "options": [
+          "7",
+          "5",
+          "4",
+          "8"
+        ],
+        "answer": 0,
+        "explanation": "Phép nhân thực hiện trước phép cộng."
+      },
+      {
+        "id": "python-002",
+        "topic": "List & Dictionary",
+        "text": "Python: a = [1, 2, 3]; print(a[-1]) in gì?",
+        "options": [
+          "-1",
+          "3",
+          "1",
+          "2"
+        ],
+        "answer": 1,
+        "explanation": "Chỉ số −1 truy cập phần tử cuối danh sách."
+      },
+      {
+        "id": "python-003",
+        "topic": "List & Dictionary",
+        "text": "Python: d = {\"x\": 1}; print(d.get(\"y\", 4)) in gì?",
+        "options": [
+          "1",
+          "4",
+          "KeyError",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Khóa y không tồn tại nên get trả về giá trị mặc định."
+      },
+      {
+        "id": "python-004",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: sum(range(3)) bằng bao nhiêu?",
+        "options": [
+          "9",
+          "6",
+          "4",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "range(k) sinh các số từ 0 đến k−1; lấy tổng các số đó."
+      },
+      {
+        "id": "python-005",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: def f(x): return x * 2\nGiá trị f(5) là?",
+        "options": [
+          "7",
+          "25",
+          "10",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "Hàm trả về hai lần đối số x."
+      },
+      {
+        "id": "python-006",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: a = [1, 2]; print(a[2]) gây lỗi nào?",
+        "options": [
+          "SyntaxError",
+          "TypeError",
+          "Không lỗi",
+          "IndexError"
+        ],
+        "answer": 3,
+        "explanation": "Danh sách có 2 phần tử chỉ có chỉ số không âm 0 và 1."
+      },
+      {
+        "id": "python-007",
+        "topic": "Python cơ bản",
+        "text": "Python: type(1 / 1).__name__ là gì?",
+        "options": [
+          "str",
+          "int",
+          "bool",
+          "float"
+        ],
+        "answer": 3,
+        "explanation": "Phép chia / giữa hai số nguyên trả về số thực trong Python 3."
+      },
+      {
+        "id": "python-008",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm tuyến tính một số trong danh sách 100 phần tử: trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+        "options": [
+          "101",
+          "10",
+          "100",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "Khi phần tử cần tìm ở cuối hoặc không có, phải kiểm tra mọi phần tử."
+      },
+      {
+        "id": "python-009",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(len(set([1, 1, 2, 3]))) in gì?",
+        "options": [
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        "answer": 0,
+        "explanation": "set loại bỏ giá trị trùng lặp, còn ba giá trị phân biệt."
+      },
+      {
+        "id": "python-010",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: x = \"1\"; print(x + 1) gây lỗi nào?",
+        "options": [
+          "IndexError",
+          "NameError",
+          "Không lỗi",
+          "TypeError"
+        ],
+        "answer": 3,
+        "explanation": "Không thể cộng trực tiếp chuỗi và số nguyên; cần chuyển kiểu."
+      },
+      {
+        "id": "python-011",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(2 + 4 * 2) in gì?",
+        "options": [
+          "8",
+          "6",
+          "12",
+          "10"
+        ],
+        "answer": 3,
+        "explanation": "Phép nhân thực hiện trước phép cộng."
+      },
+      {
+        "id": "python-012",
+        "topic": "List & Dictionary",
+        "text": "Python: a = [2, 3, 4]; print(a[-1]) in gì?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "-1"
+        ],
+        "answer": 1,
+        "explanation": "Chỉ số −1 truy cập phần tử cuối danh sách."
+      },
+      {
+        "id": "python-013",
+        "topic": "List & Dictionary",
+        "text": "Python: d = {\"x\": 2}; print(d.get(\"y\", 5)) in gì?",
+        "options": [
+          "2",
+          "5",
+          "KeyError",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Khóa y không tồn tại nên get trả về giá trị mặc định."
+      },
+      {
+        "id": "python-014",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: sum(range(4)) bằng bao nhiêu?",
+        "options": [
+          "6",
+          "4",
+          "10",
+          "16"
+        ],
+        "answer": 0,
+        "explanation": "range(k) sinh các số từ 0 đến k−1; lấy tổng các số đó."
+      },
+      {
+        "id": "python-015",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: def f(x): return x * 2\nGiá trị f(6) là?",
+        "options": [
+          "36",
+          "6",
+          "12",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "Hàm trả về hai lần đối số x."
+      },
+      {
+        "id": "python-016",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: a = [2, 3]; print(a[2]) gây lỗi nào?",
+        "options": [
+          "Không lỗi",
+          "IndexError",
+          "TypeError",
+          "SyntaxError"
+        ],
+        "answer": 1,
+        "explanation": "Danh sách có 2 phần tử chỉ có chỉ số không âm 0 và 1."
+      },
+      {
+        "id": "python-017",
+        "topic": "Python cơ bản",
+        "text": "Python: type(2 / 1).__name__ là gì?",
+        "options": [
+          "int",
+          "str",
+          "bool",
+          "float"
+        ],
+        "answer": 3,
+        "explanation": "Phép chia / giữa hai số nguyên trả về số thực trong Python 3."
+      },
+      {
+        "id": "python-018",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm tuyến tính một số trong danh sách 200 phần tử: trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+        "options": [
+          "201",
+          "1",
+          "20",
+          "200"
+        ],
+        "answer": 3,
+        "explanation": "Khi phần tử cần tìm ở cuối hoặc không có, phải kiểm tra mọi phần tử."
+      },
+      {
+        "id": "python-019",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(len(set([2, 2, 3, 4]))) in gì?",
+        "options": [
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        "answer": 2,
+        "explanation": "set loại bỏ giá trị trùng lặp, còn ba giá trị phân biệt."
+      },
+      {
+        "id": "python-020",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: x = \"2\"; print(x + 1) gây lỗi nào?",
+        "options": [
+          "Không lỗi",
+          "NameError",
+          "IndexError",
+          "TypeError"
+        ],
+        "answer": 3,
+        "explanation": "Không thể cộng trực tiếp chuỗi và số nguyên; cần chuyển kiểu."
+      },
+      {
+        "id": "python-021",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(3 + 5 * 2) in gì?",
+        "options": [
+          "13",
+          "16",
+          "11",
+          "8"
+        ],
+        "answer": 0,
+        "explanation": "Phép nhân thực hiện trước phép cộng."
+      },
+      {
+        "id": "python-022",
+        "topic": "List & Dictionary",
+        "text": "Python: a = [3, 4, 5]; print(a[-1]) in gì?",
+        "options": [
+          "3",
+          "-1",
+          "4",
+          "5"
+        ],
+        "answer": 3,
+        "explanation": "Chỉ số −1 truy cập phần tử cuối danh sách."
+      },
+      {
+        "id": "python-023",
+        "topic": "List & Dictionary",
+        "text": "Python: d = {\"x\": 3}; print(d.get(\"y\", 6)) in gì?",
+        "options": [
+          "KeyError",
+          "6",
+          "3",
+          "None"
+        ],
+        "answer": 1,
+        "explanation": "Khóa y không tồn tại nên get trả về giá trị mặc định."
+      },
+      {
+        "id": "python-024",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: sum(range(5)) bằng bao nhiêu?",
+        "options": [
+          "10",
+          "5",
+          "25",
+          "15"
+        ],
+        "answer": 0,
+        "explanation": "range(k) sinh các số từ 0 đến k−1; lấy tổng các số đó."
+      },
+      {
+        "id": "python-025",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: def f(x): return x * 2\nGiá trị f(7) là?",
+        "options": [
+          "9",
+          "14",
+          "49",
+          "7"
+        ],
+        "answer": 1,
+        "explanation": "Hàm trả về hai lần đối số x."
+      },
+      {
+        "id": "python-026",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: a = [3, 4]; print(a[2]) gây lỗi nào?",
+        "options": [
+          "SyntaxError",
+          "IndexError",
+          "TypeError",
+          "Không lỗi"
+        ],
+        "answer": 1,
+        "explanation": "Danh sách có 2 phần tử chỉ có chỉ số không âm 0 và 1."
+      },
+      {
+        "id": "python-027",
+        "topic": "Python cơ bản",
+        "text": "Python: type(3 / 1).__name__ là gì?",
+        "options": [
+          "int",
+          "str",
+          "bool",
+          "float"
+        ],
+        "answer": 3,
+        "explanation": "Phép chia / giữa hai số nguyên trả về số thực trong Python 3."
+      },
+      {
+        "id": "python-028",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm tuyến tính một số trong danh sách 300 phần tử: trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+        "options": [
+          "301",
+          "300",
+          "30",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "Khi phần tử cần tìm ở cuối hoặc không có, phải kiểm tra mọi phần tử."
+      },
+      {
+        "id": "python-029",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(len(set([3, 3, 4, 5]))) in gì?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "set loại bỏ giá trị trùng lặp, còn ba giá trị phân biệt."
+      },
+      {
+        "id": "python-030",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: x = \"3\"; print(x + 1) gây lỗi nào?",
+        "options": [
+          "IndexError",
+          "NameError",
+          "TypeError",
+          "Không lỗi"
+        ],
+        "answer": 2,
+        "explanation": "Không thể cộng trực tiếp chuỗi và số nguyên; cần chuyển kiểu."
+      },
+      {
+        "id": "python-031",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(4 + 6 * 2) in gì?",
+        "options": [
+          "14",
+          "10",
+          "16",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "Phép nhân thực hiện trước phép cộng."
+      },
+      {
+        "id": "python-032",
+        "topic": "List & Dictionary",
+        "text": "Python: a = [4, 5, 6]; print(a[-1]) in gì?",
+        "options": [
+          "6",
+          "5",
+          "-1",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "Chỉ số −1 truy cập phần tử cuối danh sách."
+      },
+      {
+        "id": "python-033",
+        "topic": "List & Dictionary",
+        "text": "Python: d = {\"x\": 4}; print(d.get(\"y\", 7)) in gì?",
+        "options": [
+          "4",
+          "None",
+          "KeyError",
+          "7"
+        ],
+        "answer": 3,
+        "explanation": "Khóa y không tồn tại nên get trả về giá trị mặc định."
+      },
+      {
+        "id": "python-034",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: sum(range(6)) bằng bao nhiêu?",
+        "options": [
+          "15",
+          "36",
+          "6",
+          "21"
+        ],
+        "answer": 0,
+        "explanation": "range(k) sinh các số từ 0 đến k−1; lấy tổng các số đó."
+      },
+      {
+        "id": "python-035",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: def f(x): return x * 2\nGiá trị f(8) là?",
+        "options": [
+          "8",
+          "10",
+          "16",
+          "64"
+        ],
+        "answer": 2,
+        "explanation": "Hàm trả về hai lần đối số x."
+      },
+      {
+        "id": "python-036",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: a = [4, 5]; print(a[2]) gây lỗi nào?",
+        "options": [
+          "Không lỗi",
+          "IndexError",
+          "SyntaxError",
+          "TypeError"
+        ],
+        "answer": 1,
+        "explanation": "Danh sách có 2 phần tử chỉ có chỉ số không âm 0 và 1."
+      },
+      {
+        "id": "python-037",
+        "topic": "Python cơ bản",
+        "text": "Python: type(4 / 1).__name__ là gì?",
+        "options": [
+          "str",
+          "float",
+          "bool",
+          "int"
+        ],
+        "answer": 1,
+        "explanation": "Phép chia / giữa hai số nguyên trả về số thực trong Python 3."
+      },
+      {
+        "id": "python-038",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm tuyến tính một số trong danh sách 400 phần tử: trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+        "options": [
+          "401",
+          "1",
+          "40",
+          "400"
+        ],
+        "answer": 3,
+        "explanation": "Khi phần tử cần tìm ở cuối hoặc không có, phải kiểm tra mọi phần tử."
+      },
+      {
+        "id": "python-039",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(len(set([4, 4, 5, 6]))) in gì?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "set loại bỏ giá trị trùng lặp, còn ba giá trị phân biệt."
+      },
+      {
+        "id": "python-040",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: x = \"4\"; print(x + 1) gây lỗi nào?",
+        "options": [
+          "TypeError",
+          "NameError",
+          "Không lỗi",
+          "IndexError"
+        ],
+        "answer": 0,
+        "explanation": "Không thể cộng trực tiếp chuỗi và số nguyên; cần chuyển kiểu."
+      },
+      {
+        "id": "python-041",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(5 + 7 * 2) in gì?",
+        "options": [
+          "17",
+          "19",
+          "24",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "Phép nhân thực hiện trước phép cộng."
+      },
+      {
+        "id": "python-042",
+        "topic": "List & Dictionary",
+        "text": "Python: a = [5, 6, 7]; print(a[-1]) in gì?",
+        "options": [
+          "5",
+          "-1",
+          "6",
+          "7"
+        ],
+        "answer": 3,
+        "explanation": "Chỉ số −1 truy cập phần tử cuối danh sách."
+      },
+      {
+        "id": "python-043",
+        "topic": "List & Dictionary",
+        "text": "Python: d = {\"x\": 5}; print(d.get(\"y\", 8)) in gì?",
+        "options": [
+          "None",
+          "8",
+          "5",
+          "KeyError"
+        ],
+        "answer": 1,
+        "explanation": "Khóa y không tồn tại nên get trả về giá trị mặc định."
+      },
+      {
+        "id": "python-044",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: sum(range(7)) bằng bao nhiêu?",
+        "options": [
+          "49",
+          "21",
+          "28",
+          "7"
+        ],
+        "answer": 1,
+        "explanation": "range(k) sinh các số từ 0 đến k−1; lấy tổng các số đó."
+      },
+      {
+        "id": "python-045",
+        "topic": "Hàm & Vòng lặp",
+        "text": "Python: def f(x): return x * 2\nGiá trị f(9) là?",
+        "options": [
+          "11",
+          "9",
+          "18",
+          "81"
+        ],
+        "answer": 2,
+        "explanation": "Hàm trả về hai lần đối số x."
+      },
+      {
+        "id": "python-046",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: a = [5, 6]; print(a[2]) gây lỗi nào?",
+        "options": [
+          "SyntaxError",
+          "IndexError",
+          "Không lỗi",
+          "TypeError"
+        ],
+        "answer": 1,
+        "explanation": "Danh sách có 2 phần tử chỉ có chỉ số không âm 0 và 1."
+      },
+      {
+        "id": "python-047",
+        "topic": "Python cơ bản",
+        "text": "Python: type(5 / 1).__name__ là gì?",
+        "options": [
+          "float",
+          "bool",
+          "int",
+          "str"
+        ],
+        "answer": 0,
+        "explanation": "Phép chia / giữa hai số nguyên trả về số thực trong Python 3."
+      },
+      {
+        "id": "python-048",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm tuyến tính một số trong danh sách 500 phần tử: trường hợp xấu nhất cần bao nhiêu lần so sánh?",
+        "options": [
+          "500",
+          "50",
+          "1",
+          "501"
+        ],
+        "answer": 0,
+        "explanation": "Khi phần tử cần tìm ở cuối hoặc không có, phải kiểm tra mọi phần tử."
+      },
+      {
+        "id": "python-049",
+        "topic": "Đoán kết quả code",
+        "text": "Python: print(len(set([5, 5, 6, 7]))) in gì?",
+        "options": [
+          "4",
+          "3",
+          "1",
+          "2"
+        ],
+        "answer": 1,
+        "explanation": "set loại bỏ giá trị trùng lặp, còn ba giá trị phân biệt."
+      },
+      {
+        "id": "python-050",
+        "topic": "Tìm lỗi lập trình",
+        "text": "Python: x = \"5\"; print(x + 1) gây lỗi nào?",
+        "options": [
+          "NameError",
+          "TypeError",
+          "Không lỗi",
+          "IndexError"
+        ],
+        "answer": 1,
+        "explanation": "Không thể cộng trực tiếp chuỗi và số nguyên; cần chuyển kiểu."
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "title": "SQL",
+    "color": "mint",
+    "description": "SQL cơ bản, JOIN cân não, GROUP BY & HAVING, Subquery, Window Functions, Đọc hiểu truy vấn, Tối ưu truy vấn",
+    "questions": [
+      {
+        "id": "sql-001",
+        "topic": "Đọc hiểu truy vấn",
+        "text": "Bảng t có các giá trị x: 1, 2, NULL. SELECT COUNT(x) FROM t trả về?",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "COUNT(cột) bỏ qua NULL, nên đếm hai giá trị."
+      },
+      {
+        "id": "sql-002",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có đúng 3 dòng, cột x đều NULL. SELECT COUNT(*) FROM t trả về?",
+        "options": [
+          "0",
+          "2",
+          "NULL",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "COUNT(*) đếm mọi dòng, kể cả dòng có NULL."
+      },
+      {
+        "id": "sql-003",
+        "topic": "JOIN cân não",
+        "text": "Bảng A có 2 dòng, B có 3 dòng. A CROSS JOIN B có bao nhiêu dòng?",
+        "options": [
+          "5",
+          "2",
+          "3",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "CROSS JOIN ghép mọi dòng A với mọi dòng B nên nhân số dòng."
+      },
+      {
+        "id": "sql-004",
+        "topic": "GROUP BY & HAVING",
+        "text": "Chọn nhóm có hơn 1 dòng sau GROUP BY bằng điều kiện nào?",
+        "options": [
+          "WHERE COUNT(*) > 1",
+          "HAVING COUNT(*) > 1",
+          "LIMIT COUNT(*) > 1",
+          "ORDER BY COUNT(*) > 1"
+        ],
+        "answer": 1,
+        "explanation": "HAVING lọc các nhóm sau khi tổng hợp; WHERE lọc từng dòng trước khi nhóm."
+      },
+      {
+        "id": "sql-005",
+        "topic": "Subquery",
+        "text": "Bảng p gồm 4 sản phẩm. Muốn lấy sản phẩm có giá lớn hơn trung bình mọi sản phẩm trong bảng p, điều kiện đúng là?",
+        "options": [
+          "WHERE price > AVG(price)",
+          "WHERE price > 1",
+          "WHERE price > (SELECT AVG(price) FROM p)",
+          "HAVING price > COUNT(*)"
+        ],
+        "answer": 2,
+        "explanation": "Truy vấn con tính một giá trị trung bình để truy vấn ngoài so sánh. Mốc cố định không thay thế được trung bình."
+      },
+      {
+        "id": "sql-006",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 99, 99, 89. RANK() của dòng cuối là?",
+        "options": [
+          "2",
+          "1",
+          "4",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "RANK cho hai dòng đồng hạng 1 rồi bỏ hạng 2; dòng tiếp theo hạng 3."
+      },
+      {
+        "id": "sql-007",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 79, 79, 69. DENSE_RANK() của dòng cuối là?",
+        "options": [
+          "4",
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": 3,
+        "explanation": "DENSE_RANK không bỏ bậc sau các giá trị bằng nhau."
+      },
+      {
+        "id": "sql-008",
+        "topic": "JOIN cân não",
+        "text": "Khách số 1 không có đơn. Muốn vẫn giữ khách này khi nối customers với orders, dùng gì?",
+        "options": [
+          "customers INNER JOIN orders",
+          "orders LEFT JOIN customers",
+          "customers LEFT JOIN orders",
+          "customers CROSS JOIN orders kèm WHERE 1=0"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN giữ mọi dòng của bảng bên trái kể cả khi không có dòng khớp ở bên phải."
+      },
+      {
+        "id": "sql-009",
+        "topic": "Tối ưu truy vấn",
+        "text": "Bảng có 1 triệu dòng. Trước khi thêm index để tối ưu một SELECT, nên xem gì?",
+        "options": [
+          "Kế hoạch thực thi và điều kiện lọc",
+          "Chỉ tên người tạo bảng",
+          "Chỉ màu giao diện",
+          "Xóa tất cả index ngay"
+        ],
+        "answer": 0,
+        "explanation": "Kế hoạch thực thi giúp xác định scan, join và nút thắt thực tế trước khi thay đổi index."
+      },
+      {
+        "id": "sql-010",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có x là 1, NULL, 2. WHERE x = NULL chọn bao nhiêu dòng?",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "So sánh = NULL trả về UNKNOWN; muốn tìm NULL phải dùng IS NULL."
+      },
+      {
+        "id": "sql-011",
+        "topic": "Đọc hiểu truy vấn",
+        "text": "Bảng t có các giá trị x: 2, 3, NULL. SELECT COUNT(x) FROM t trả về?",
+        "options": [
+          "1",
+          "0",
+          "2",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(cột) bỏ qua NULL, nên đếm hai giá trị."
+      },
+      {
+        "id": "sql-012",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có đúng 4 dòng, cột x đều NULL. SELECT COUNT(*) FROM t trả về?",
+        "options": [
+          "4",
+          "NULL",
+          "3",
+          "0"
+        ],
+        "answer": 0,
+        "explanation": "COUNT(*) đếm mọi dòng, kể cả dòng có NULL."
+      },
+      {
+        "id": "sql-013",
+        "topic": "JOIN cân não",
+        "text": "Bảng A có 3 dòng, B có 4 dòng. A CROSS JOIN B có bao nhiêu dòng?",
+        "options": [
+          "7",
+          "12",
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "CROSS JOIN ghép mọi dòng A với mọi dòng B nên nhân số dòng."
+      },
+      {
+        "id": "sql-014",
+        "topic": "GROUP BY & HAVING",
+        "text": "Chọn nhóm có hơn 2 dòng sau GROUP BY bằng điều kiện nào?",
+        "options": [
+          "ORDER BY COUNT(*) > 2",
+          "WHERE COUNT(*) > 2",
+          "LIMIT COUNT(*) > 2",
+          "HAVING COUNT(*) > 2"
+        ],
+        "answer": 3,
+        "explanation": "HAVING lọc các nhóm sau khi tổng hợp; WHERE lọc từng dòng trước khi nhóm."
+      },
+      {
+        "id": "sql-015",
+        "topic": "Subquery",
+        "text": "Bảng p gồm 5 sản phẩm. Muốn lấy sản phẩm có giá lớn hơn trung bình mọi sản phẩm trong bảng p, điều kiện đúng là?",
+        "options": [
+          "WHERE price > AVG(price)",
+          "HAVING price > COUNT(*)",
+          "WHERE price > (SELECT AVG(price) FROM p)",
+          "WHERE price > 2"
+        ],
+        "answer": 2,
+        "explanation": "Truy vấn con tính một giá trị trung bình để truy vấn ngoài so sánh. Mốc cố định không thay thế được trung bình."
+      },
+      {
+        "id": "sql-016",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 98, 98, 88. RANK() của dòng cuối là?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "RANK cho hai dòng đồng hạng 1 rồi bỏ hạng 2; dòng tiếp theo hạng 3."
+      },
+      {
+        "id": "sql-017",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 78, 78, 68. DENSE_RANK() của dòng cuối là?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "DENSE_RANK không bỏ bậc sau các giá trị bằng nhau."
+      },
+      {
+        "id": "sql-018",
+        "topic": "JOIN cân não",
+        "text": "Khách số 2 không có đơn. Muốn vẫn giữ khách này khi nối customers với orders, dùng gì?",
+        "options": [
+          "customers CROSS JOIN orders kèm WHERE 1=0",
+          "customers INNER JOIN orders",
+          "customers LEFT JOIN orders",
+          "orders LEFT JOIN customers"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN giữ mọi dòng của bảng bên trái kể cả khi không có dòng khớp ở bên phải."
+      },
+      {
+        "id": "sql-019",
+        "topic": "Tối ưu truy vấn",
+        "text": "Bảng có 2 triệu dòng. Trước khi thêm index để tối ưu một SELECT, nên xem gì?",
+        "options": [
+          "Kế hoạch thực thi và điều kiện lọc",
+          "Chỉ màu giao diện",
+          "Chỉ tên người tạo bảng",
+          "Xóa tất cả index ngay"
+        ],
+        "answer": 0,
+        "explanation": "Kế hoạch thực thi giúp xác định scan, join và nút thắt thực tế trước khi thay đổi index."
+      },
+      {
+        "id": "sql-020",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có x là 2, NULL, 3. WHERE x = NULL chọn bao nhiêu dòng?",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "So sánh = NULL trả về UNKNOWN; muốn tìm NULL phải dùng IS NULL."
+      },
+      {
+        "id": "sql-021",
+        "topic": "Đọc hiểu truy vấn",
+        "text": "Bảng t có các giá trị x: 3, 4, NULL. SELECT COUNT(x) FROM t trả về?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(cột) bỏ qua NULL, nên đếm hai giá trị."
+      },
+      {
+        "id": "sql-022",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có đúng 5 dòng, cột x đều NULL. SELECT COUNT(*) FROM t trả về?",
+        "options": [
+          "4",
+          "NULL",
+          "0",
+          "5"
+        ],
+        "answer": 3,
+        "explanation": "COUNT(*) đếm mọi dòng, kể cả dòng có NULL."
+      },
+      {
+        "id": "sql-023",
+        "topic": "JOIN cân não",
+        "text": "Bảng A có 4 dòng, B có 5 dòng. A CROSS JOIN B có bao nhiêu dòng?",
+        "options": [
+          "5",
+          "4",
+          "20",
+          "9"
+        ],
+        "answer": 2,
+        "explanation": "CROSS JOIN ghép mọi dòng A với mọi dòng B nên nhân số dòng."
+      },
+      {
+        "id": "sql-024",
+        "topic": "GROUP BY & HAVING",
+        "text": "Chọn nhóm có hơn 3 dòng sau GROUP BY bằng điều kiện nào?",
+        "options": [
+          "ORDER BY COUNT(*) > 3",
+          "WHERE COUNT(*) > 3",
+          "HAVING COUNT(*) > 3",
+          "LIMIT COUNT(*) > 3"
+        ],
+        "answer": 2,
+        "explanation": "HAVING lọc các nhóm sau khi tổng hợp; WHERE lọc từng dòng trước khi nhóm."
+      },
+      {
+        "id": "sql-025",
+        "topic": "Subquery",
+        "text": "Bảng p gồm 6 sản phẩm. Muốn lấy sản phẩm có giá lớn hơn trung bình mọi sản phẩm trong bảng p, điều kiện đúng là?",
+        "options": [
+          "WHERE price > (SELECT AVG(price) FROM p)",
+          "WHERE price > 3",
+          "WHERE price > AVG(price)",
+          "HAVING price > COUNT(*)"
+        ],
+        "answer": 0,
+        "explanation": "Truy vấn con tính một giá trị trung bình để truy vấn ngoài so sánh. Mốc cố định không thay thế được trung bình."
+      },
+      {
+        "id": "sql-026",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 97, 97, 87. RANK() của dòng cuối là?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "RANK cho hai dòng đồng hạng 1 rồi bỏ hạng 2; dòng tiếp theo hạng 3."
+      },
+      {
+        "id": "sql-027",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 77, 77, 67. DENSE_RANK() của dòng cuối là?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "DENSE_RANK không bỏ bậc sau các giá trị bằng nhau."
+      },
+      {
+        "id": "sql-028",
+        "topic": "JOIN cân não",
+        "text": "Khách số 3 không có đơn. Muốn vẫn giữ khách này khi nối customers với orders, dùng gì?",
+        "options": [
+          "orders LEFT JOIN customers",
+          "customers LEFT JOIN orders",
+          "customers CROSS JOIN orders kèm WHERE 1=0",
+          "customers INNER JOIN orders"
+        ],
+        "answer": 1,
+        "explanation": "LEFT JOIN giữ mọi dòng của bảng bên trái kể cả khi không có dòng khớp ở bên phải."
+      },
+      {
+        "id": "sql-029",
+        "topic": "Tối ưu truy vấn",
+        "text": "Bảng có 3 triệu dòng. Trước khi thêm index để tối ưu một SELECT, nên xem gì?",
+        "options": [
+          "Chỉ tên người tạo bảng",
+          "Chỉ màu giao diện",
+          "Kế hoạch thực thi và điều kiện lọc",
+          "Xóa tất cả index ngay"
+        ],
+        "answer": 2,
+        "explanation": "Kế hoạch thực thi giúp xác định scan, join và nút thắt thực tế trước khi thay đổi index."
+      },
+      {
+        "id": "sql-030",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có x là 3, NULL, 4. WHERE x = NULL chọn bao nhiêu dòng?",
+        "options": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "So sánh = NULL trả về UNKNOWN; muốn tìm NULL phải dùng IS NULL."
+      },
+      {
+        "id": "sql-031",
+        "topic": "Đọc hiểu truy vấn",
+        "text": "Bảng t có các giá trị x: 4, 5, NULL. SELECT COUNT(x) FROM t trả về?",
+        "options": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "COUNT(cột) bỏ qua NULL, nên đếm hai giá trị."
+      },
+      {
+        "id": "sql-032",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có đúng 6 dòng, cột x đều NULL. SELECT COUNT(*) FROM t trả về?",
+        "options": [
+          "NULL",
+          "5",
+          "0",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "COUNT(*) đếm mọi dòng, kể cả dòng có NULL."
+      },
+      {
+        "id": "sql-033",
+        "topic": "JOIN cân não",
+        "text": "Bảng A có 5 dòng, B có 6 dòng. A CROSS JOIN B có bao nhiêu dòng?",
+        "options": [
+          "5",
+          "11",
+          "30",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "CROSS JOIN ghép mọi dòng A với mọi dòng B nên nhân số dòng."
+      },
+      {
+        "id": "sql-034",
+        "topic": "GROUP BY & HAVING",
+        "text": "Chọn nhóm có hơn 4 dòng sau GROUP BY bằng điều kiện nào?",
+        "options": [
+          "ORDER BY COUNT(*) > 4",
+          "LIMIT COUNT(*) > 4",
+          "HAVING COUNT(*) > 4",
+          "WHERE COUNT(*) > 4"
+        ],
+        "answer": 2,
+        "explanation": "HAVING lọc các nhóm sau khi tổng hợp; WHERE lọc từng dòng trước khi nhóm."
+      },
+      {
+        "id": "sql-035",
+        "topic": "Subquery",
+        "text": "Bảng p gồm 7 sản phẩm. Muốn lấy sản phẩm có giá lớn hơn trung bình mọi sản phẩm trong bảng p, điều kiện đúng là?",
+        "options": [
+          "HAVING price > COUNT(*)",
+          "WHERE price > AVG(price)",
+          "WHERE price > 4",
+          "WHERE price > (SELECT AVG(price) FROM p)"
+        ],
+        "answer": 3,
+        "explanation": "Truy vấn con tính một giá trị trung bình để truy vấn ngoài so sánh. Mốc cố định không thay thế được trung bình."
+      },
+      {
+        "id": "sql-036",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 96, 96, 86. RANK() của dòng cuối là?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "RANK cho hai dòng đồng hạng 1 rồi bỏ hạng 2; dòng tiếp theo hạng 3."
+      },
+      {
+        "id": "sql-037",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 76, 76, 66. DENSE_RANK() của dòng cuối là?",
+        "options": [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "answer": 3,
+        "explanation": "DENSE_RANK không bỏ bậc sau các giá trị bằng nhau."
+      },
+      {
+        "id": "sql-038",
+        "topic": "JOIN cân não",
+        "text": "Khách số 4 không có đơn. Muốn vẫn giữ khách này khi nối customers với orders, dùng gì?",
+        "options": [
+          "orders LEFT JOIN customers",
+          "customers INNER JOIN orders",
+          "customers LEFT JOIN orders",
+          "customers CROSS JOIN orders kèm WHERE 1=0"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN giữ mọi dòng của bảng bên trái kể cả khi không có dòng khớp ở bên phải."
+      },
+      {
+        "id": "sql-039",
+        "topic": "Tối ưu truy vấn",
+        "text": "Bảng có 4 triệu dòng. Trước khi thêm index để tối ưu một SELECT, nên xem gì?",
+        "options": [
+          "Xóa tất cả index ngay",
+          "Chỉ tên người tạo bảng",
+          "Kế hoạch thực thi và điều kiện lọc",
+          "Chỉ màu giao diện"
+        ],
+        "answer": 2,
+        "explanation": "Kế hoạch thực thi giúp xác định scan, join và nút thắt thực tế trước khi thay đổi index."
+      },
+      {
+        "id": "sql-040",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có x là 4, NULL, 5. WHERE x = NULL chọn bao nhiêu dòng?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "So sánh = NULL trả về UNKNOWN; muốn tìm NULL phải dùng IS NULL."
+      },
+      {
+        "id": "sql-041",
+        "topic": "Đọc hiểu truy vấn",
+        "text": "Bảng t có các giá trị x: 5, 6, NULL. SELECT COUNT(x) FROM t trả về?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "COUNT(cột) bỏ qua NULL, nên đếm hai giá trị."
+      },
+      {
+        "id": "sql-042",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có đúng 7 dòng, cột x đều NULL. SELECT COUNT(*) FROM t trả về?",
+        "options": [
+          "NULL",
+          "6",
+          "0",
+          "7"
+        ],
+        "answer": 3,
+        "explanation": "COUNT(*) đếm mọi dòng, kể cả dòng có NULL."
+      },
+      {
+        "id": "sql-043",
+        "topic": "JOIN cân não",
+        "text": "Bảng A có 6 dòng, B có 7 dòng. A CROSS JOIN B có bao nhiêu dòng?",
+        "options": [
+          "6",
+          "13",
+          "7",
+          "42"
+        ],
+        "answer": 3,
+        "explanation": "CROSS JOIN ghép mọi dòng A với mọi dòng B nên nhân số dòng."
+      },
+      {
+        "id": "sql-044",
+        "topic": "GROUP BY & HAVING",
+        "text": "Chọn nhóm có hơn 5 dòng sau GROUP BY bằng điều kiện nào?",
+        "options": [
+          "WHERE COUNT(*) > 5",
+          "LIMIT COUNT(*) > 5",
+          "ORDER BY COUNT(*) > 5",
+          "HAVING COUNT(*) > 5"
+        ],
+        "answer": 3,
+        "explanation": "HAVING lọc các nhóm sau khi tổng hợp; WHERE lọc từng dòng trước khi nhóm."
+      },
+      {
+        "id": "sql-045",
+        "topic": "Subquery",
+        "text": "Bảng p gồm 8 sản phẩm. Muốn lấy sản phẩm có giá lớn hơn trung bình mọi sản phẩm trong bảng p, điều kiện đúng là?",
+        "options": [
+          "HAVING price > COUNT(*)",
+          "WHERE price > AVG(price)",
+          "WHERE price > (SELECT AVG(price) FROM p)",
+          "WHERE price > 5"
+        ],
+        "answer": 2,
+        "explanation": "Truy vấn con tính một giá trị trung bình để truy vấn ngoài so sánh. Mốc cố định không thay thế được trung bình."
+      },
+      {
+        "id": "sql-046",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 95, 95, 85. RANK() của dòng cuối là?",
+        "options": [
+          "2",
+          "4",
+          "1",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "RANK cho hai dòng đồng hạng 1 rồi bỏ hạng 2; dòng tiếp theo hạng 3."
+      },
+      {
+        "id": "sql-047",
+        "topic": "Window Functions",
+        "text": "Điểm đã sắp giảm: 75, 75, 65. DENSE_RANK() của dòng cuối là?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "DENSE_RANK không bỏ bậc sau các giá trị bằng nhau."
+      },
+      {
+        "id": "sql-048",
+        "topic": "JOIN cân não",
+        "text": "Khách số 5 không có đơn. Muốn vẫn giữ khách này khi nối customers với orders, dùng gì?",
+        "options": [
+          "customers INNER JOIN orders",
+          "customers CROSS JOIN orders kèm WHERE 1=0",
+          "customers LEFT JOIN orders",
+          "orders LEFT JOIN customers"
+        ],
+        "answer": 2,
+        "explanation": "LEFT JOIN giữ mọi dòng của bảng bên trái kể cả khi không có dòng khớp ở bên phải."
+      },
+      {
+        "id": "sql-049",
+        "topic": "Tối ưu truy vấn",
+        "text": "Bảng có 5 triệu dòng. Trước khi thêm index để tối ưu một SELECT, nên xem gì?",
+        "options": [
+          "Chỉ tên người tạo bảng",
+          "Chỉ màu giao diện",
+          "Kế hoạch thực thi và điều kiện lọc",
+          "Xóa tất cả index ngay"
+        ],
+        "answer": 2,
+        "explanation": "Kế hoạch thực thi giúp xác định scan, join và nút thắt thực tế trước khi thay đổi index."
+      },
+      {
+        "id": "sql-050",
+        "topic": "SQL cơ bản",
+        "text": "Bảng t có x là 5, NULL, 6. WHERE x = NULL chọn bao nhiêu dòng?",
+        "options": [
+          "0",
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": 0,
+        "explanation": "So sánh = NULL trả về UNKNOWN; muốn tìm NULL phải dùng IS NULL."
+      }
+    ]
+  },
+  {
+    "id": "excel",
+    "title": "Excel",
+    "color": "cream",
+    "description": "Hàm Excel, Tra cứu dữ liệu, Excel Logic, Xử lý dữ liệu, PivotTable, Tìm lỗi công thức",
+    "questions": [
+      {
+        "id": "excel-001",
+        "topic": "Hàm Excel",
+        "text": "A1=1, A2=2, A3=3. =SUM(A1:A3) bằng?",
+        "options": [
+          "3",
+          "5",
+          "4",
+          "6"
+        ],
+        "answer": 3,
+        "explanation": "SUM cộng ba ô trong vùng liên tục A1:A3."
+      },
+      {
+        "id": "excel-002",
+        "topic": "Excel Logic",
+        "text": "A1=1. =IF(A1>2,\"Đạt\",\"Chưa\") trả về?",
+        "options": [
+          "Chưa",
+          "TRUE",
+          "Đạt",
+          "#VALUE!"
+        ],
+        "answer": 0,
+        "explanation": "Điều kiện sai nên IF trả về đối số thứ ba."
+      },
+      {
+        "id": "excel-003",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là M1, M2, M3; B1:B3 là 10, 20, 30. =VLOOKUP(\"M2\",A1:B3,2,FALSE) trả về?",
+        "options": [
+          "30",
+          "10",
+          "20",
+          "#N/A"
+        ],
+        "answer": 2,
+        "explanation": "FALSE yêu cầu khớp chính xác; mã ở dòng thứ hai có giá trị 20."
+      },
+      {
+        "id": "excel-004",
+        "topic": "Xử lý dữ liệu",
+        "text": "A1 chứa \"  Dứa 1  \". =TRIM(A1) trả về?",
+        "options": [
+          "dứa 1",
+          "Dứa 1",
+          "  Dứa 1  ",
+          "Dứa1"
+        ],
+        "answer": 1,
+        "explanation": "TRIM xóa khoảng trắng dư ở đầu/cuối và thu gọn khoảng trắng giữa các từ."
+      },
+      {
+        "id": "excel-005",
+        "topic": "PivotTable",
+        "text": "3 đơn đều thuộc miền Bắc, doanh thu mỗi đơn 10. PivotTable SUM doanh thu theo miền cho miền Bắc bao nhiêu?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "SUM cộng doanh thu của tất cả đơn trong cùng nhóm miền."
+      },
+      {
+        "id": "excel-006",
+        "topic": "Tìm lỗi công thức",
+        "text": "A1=1; B1=0. =A1/B1 hiển thị lỗi nào?",
+        "options": [
+          "#REF!",
+          "#DIV/0!",
+          "#N/A",
+          "#NAME?"
+        ],
+        "answer": 1,
+        "explanation": "Phép chia cho 0 gây lỗi #DIV/0!."
+      },
+      {
+        "id": "excel-007",
+        "topic": "Hàm Excel",
+        "text": "A1:A4 chứa 1, 1, 2, 3. =COUNTIF(A1:A4,1) bằng?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "COUNTIF đếm các ô thỏa điều kiện bằng số đã cho."
+      },
+      {
+        "id": "excel-008",
+        "topic": "Excel Logic",
+        "text": "=AND(1>0,1<10) trả về?",
+        "options": [
+          "0",
+          "#VALUE!",
+          "TRUE",
+          "FALSE"
+        ],
+        "answer": 2,
+        "explanation": "Cả hai điều kiện đều đúng nên AND trả về TRUE."
+      },
+      {
+        "id": "excel-009",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là K1, K2, K3. =MATCH(\"K3\",A1:A3,0) trả về?",
+        "options": [
+          "#N/A",
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "MATCH với 0 tìm khớp chính xác và trả về vị trí trong vùng."
+      },
+      {
+        "id": "excel-010",
+        "topic": "Tìm lỗi công thức",
+        "text": "Nhập =SUM(A1:A3) tại B1 rồi sao chép xuống B2. Công thức ở B2 là?",
+        "options": [
+          "=SUM(B1:B3)",
+          "=SUM(A2:A4)",
+          "=SUM(A1:A3)",
+          "=SUM(A2:A3)"
+        ],
+        "answer": 1,
+        "explanation": "Tham chiếu tương đối dịch cả hai đầu vùng xuống một dòng."
+      },
+      {
+        "id": "excel-011",
+        "topic": "Hàm Excel",
+        "text": "A1=2, A2=3, A3=4. =SUM(A1:A3) bằng?",
+        "options": [
+          "4",
+          "9",
+          "8",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "SUM cộng ba ô trong vùng liên tục A1:A3."
+      },
+      {
+        "id": "excel-012",
+        "topic": "Excel Logic",
+        "text": "A1=2. =IF(A1>3,\"Đạt\",\"Chưa\") trả về?",
+        "options": [
+          "#VALUE!",
+          "TRUE",
+          "Đạt",
+          "Chưa"
+        ],
+        "answer": 3,
+        "explanation": "Điều kiện sai nên IF trả về đối số thứ ba."
+      },
+      {
+        "id": "excel-013",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là M2, M3, M4; B1:B3 là 10, 20, 30. =VLOOKUP(\"M3\",A1:B3,2,FALSE) trả về?",
+        "options": [
+          "30",
+          "#N/A",
+          "20",
+          "10"
+        ],
+        "answer": 2,
+        "explanation": "FALSE yêu cầu khớp chính xác; mã ở dòng thứ hai có giá trị 20."
+      },
+      {
+        "id": "excel-014",
+        "topic": "Xử lý dữ liệu",
+        "text": "A1 chứa \"  Dứa 2  \". =TRIM(A1) trả về?",
+        "options": [
+          "dứa 2",
+          "Dứa2",
+          "Dứa 2",
+          "  Dứa 2  "
+        ],
+        "answer": 2,
+        "explanation": "TRIM xóa khoảng trắng dư ở đầu/cuối và thu gọn khoảng trắng giữa các từ."
+      },
+      {
+        "id": "excel-015",
+        "topic": "PivotTable",
+        "text": "4 đơn đều thuộc miền Bắc, doanh thu mỗi đơn 10. PivotTable SUM doanh thu theo miền cho miền Bắc bao nhiêu?",
+        "options": [
+          "30",
+          "10",
+          "40",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "SUM cộng doanh thu của tất cả đơn trong cùng nhóm miền."
+      },
+      {
+        "id": "excel-016",
+        "topic": "Tìm lỗi công thức",
+        "text": "A1=2; B1=0. =A1/B1 hiển thị lỗi nào?",
+        "options": [
+          "#REF!",
+          "#NAME?",
+          "#DIV/0!",
+          "#N/A"
+        ],
+        "answer": 2,
+        "explanation": "Phép chia cho 0 gây lỗi #DIV/0!."
+      },
+      {
+        "id": "excel-017",
+        "topic": "Hàm Excel",
+        "text": "A1:A4 chứa 2, 2, 3, 4. =COUNTIF(A1:A4,2) bằng?",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ],
+        "answer": 2,
+        "explanation": "COUNTIF đếm các ô thỏa điều kiện bằng số đã cho."
+      },
+      {
+        "id": "excel-018",
+        "topic": "Excel Logic",
+        "text": "=AND(2>0,2<10) trả về?",
+        "options": [
+          "FALSE",
+          "#VALUE!",
+          "TRUE",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "Cả hai điều kiện đều đúng nên AND trả về TRUE."
+      },
+      {
+        "id": "excel-019",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là K2, K3, K4. =MATCH(\"K4\",A1:A3,0) trả về?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "#N/A"
+        ],
+        "answer": 2,
+        "explanation": "MATCH với 0 tìm khớp chính xác và trả về vị trí trong vùng."
+      },
+      {
+        "id": "excel-020",
+        "topic": "Tìm lỗi công thức",
+        "text": "Nhập =SUM(A1:A4) tại B1 rồi sao chép xuống B2. Công thức ở B2 là?",
+        "options": [
+          "=SUM(B1:B4)",
+          "=SUM(A2:A4)",
+          "=SUM(A2:A5)",
+          "=SUM(A1:A4)"
+        ],
+        "answer": 2,
+        "explanation": "Tham chiếu tương đối dịch cả hai đầu vùng xuống một dòng."
+      },
+      {
+        "id": "excel-021",
+        "topic": "Hàm Excel",
+        "text": "A1=3, A2=4, A3=5. =SUM(A1:A3) bằng?",
+        "options": [
+          "5",
+          "9",
+          "12",
+          "11"
+        ],
+        "answer": 2,
+        "explanation": "SUM cộng ba ô trong vùng liên tục A1:A3."
+      },
+      {
+        "id": "excel-022",
+        "topic": "Excel Logic",
+        "text": "A1=3. =IF(A1>4,\"Đạt\",\"Chưa\") trả về?",
+        "options": [
+          "#VALUE!",
+          "TRUE",
+          "Chưa",
+          "Đạt"
+        ],
+        "answer": 2,
+        "explanation": "Điều kiện sai nên IF trả về đối số thứ ba."
+      },
+      {
+        "id": "excel-023",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là M3, M4, M5; B1:B3 là 10, 20, 30. =VLOOKUP(\"M4\",A1:B3,2,FALSE) trả về?",
+        "options": [
+          "10",
+          "20",
+          "30",
+          "#N/A"
+        ],
+        "answer": 1,
+        "explanation": "FALSE yêu cầu khớp chính xác; mã ở dòng thứ hai có giá trị 20."
+      },
+      {
+        "id": "excel-024",
+        "topic": "Xử lý dữ liệu",
+        "text": "A1 chứa \"  Dứa 3  \". =TRIM(A1) trả về?",
+        "options": [
+          "  Dứa 3  ",
+          "Dứa 3",
+          "dứa 3",
+          "Dứa3"
+        ],
+        "answer": 1,
+        "explanation": "TRIM xóa khoảng trắng dư ở đầu/cuối và thu gọn khoảng trắng giữa các từ."
+      },
+      {
+        "id": "excel-025",
+        "topic": "PivotTable",
+        "text": "5 đơn đều thuộc miền Bắc, doanh thu mỗi đơn 10. PivotTable SUM doanh thu theo miền cho miền Bắc bao nhiêu?",
+        "options": [
+          "5",
+          "10",
+          "40",
+          "50"
+        ],
+        "answer": 3,
+        "explanation": "SUM cộng doanh thu của tất cả đơn trong cùng nhóm miền."
+      },
+      {
+        "id": "excel-026",
+        "topic": "Tìm lỗi công thức",
+        "text": "A1=3; B1=0. =A1/B1 hiển thị lỗi nào?",
+        "options": [
+          "#NAME?",
+          "#N/A",
+          "#DIV/0!",
+          "#REF!"
+        ],
+        "answer": 2,
+        "explanation": "Phép chia cho 0 gây lỗi #DIV/0!."
+      },
+      {
+        "id": "excel-027",
+        "topic": "Hàm Excel",
+        "text": "A1:A4 chứa 3, 3, 4, 5. =COUNTIF(A1:A4,3) bằng?",
+        "options": [
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        "answer": 3,
+        "explanation": "COUNTIF đếm các ô thỏa điều kiện bằng số đã cho."
+      },
+      {
+        "id": "excel-028",
+        "topic": "Excel Logic",
+        "text": "=AND(3>0,3<10) trả về?",
+        "options": [
+          "0",
+          "FALSE",
+          "#VALUE!",
+          "TRUE"
+        ],
+        "answer": 3,
+        "explanation": "Cả hai điều kiện đều đúng nên AND trả về TRUE."
+      },
+      {
+        "id": "excel-029",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là K3, K4, K5. =MATCH(\"K5\",A1:A3,0) trả về?",
+        "options": [
+          "#N/A",
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "MATCH với 0 tìm khớp chính xác và trả về vị trí trong vùng."
+      },
+      {
+        "id": "excel-030",
+        "topic": "Tìm lỗi công thức",
+        "text": "Nhập =SUM(A1:A5) tại B1 rồi sao chép xuống B2. Công thức ở B2 là?",
+        "options": [
+          "=SUM(B1:B5)",
+          "=SUM(A1:A5)",
+          "=SUM(A2:A6)",
+          "=SUM(A2:A5)"
+        ],
+        "answer": 2,
+        "explanation": "Tham chiếu tương đối dịch cả hai đầu vùng xuống một dòng."
+      },
+      {
+        "id": "excel-031",
+        "topic": "Hàm Excel",
+        "text": "A1=4, A2=5, A3=6. =SUM(A1:A3) bằng?",
+        "options": [
+          "14",
+          "12",
+          "15",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "SUM cộng ba ô trong vùng liên tục A1:A3."
+      },
+      {
+        "id": "excel-032",
+        "topic": "Excel Logic",
+        "text": "A1=4. =IF(A1>5,\"Đạt\",\"Chưa\") trả về?",
+        "options": [
+          "#VALUE!",
+          "Đạt",
+          "Chưa",
+          "TRUE"
+        ],
+        "answer": 2,
+        "explanation": "Điều kiện sai nên IF trả về đối số thứ ba."
+      },
+      {
+        "id": "excel-033",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là M4, M5, M6; B1:B3 là 10, 20, 30. =VLOOKUP(\"M5\",A1:B3,2,FALSE) trả về?",
+        "options": [
+          "10",
+          "#N/A",
+          "20",
+          "30"
+        ],
+        "answer": 2,
+        "explanation": "FALSE yêu cầu khớp chính xác; mã ở dòng thứ hai có giá trị 20."
+      },
+      {
+        "id": "excel-034",
+        "topic": "Xử lý dữ liệu",
+        "text": "A1 chứa \"  Dứa 4  \". =TRIM(A1) trả về?",
+        "options": [
+          "  Dứa 4  ",
+          "Dứa 4",
+          "dứa 4",
+          "Dứa4"
+        ],
+        "answer": 1,
+        "explanation": "TRIM xóa khoảng trắng dư ở đầu/cuối và thu gọn khoảng trắng giữa các từ."
+      },
+      {
+        "id": "excel-035",
+        "topic": "PivotTable",
+        "text": "6 đơn đều thuộc miền Bắc, doanh thu mỗi đơn 10. PivotTable SUM doanh thu theo miền cho miền Bắc bao nhiêu?",
+        "options": [
+          "10",
+          "60",
+          "6",
+          "50"
+        ],
+        "answer": 1,
+        "explanation": "SUM cộng doanh thu của tất cả đơn trong cùng nhóm miền."
+      },
+      {
+        "id": "excel-036",
+        "topic": "Tìm lỗi công thức",
+        "text": "A1=4; B1=0. =A1/B1 hiển thị lỗi nào?",
+        "options": [
+          "#DIV/0!",
+          "#REF!",
+          "#NAME?",
+          "#N/A"
+        ],
+        "answer": 0,
+        "explanation": "Phép chia cho 0 gây lỗi #DIV/0!."
+      },
+      {
+        "id": "excel-037",
+        "topic": "Hàm Excel",
+        "text": "A1:A4 chứa 4, 4, 5, 6. =COUNTIF(A1:A4,4) bằng?",
+        "options": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": 1,
+        "explanation": "COUNTIF đếm các ô thỏa điều kiện bằng số đã cho."
+      },
+      {
+        "id": "excel-038",
+        "topic": "Excel Logic",
+        "text": "=AND(4>0,4<10) trả về?",
+        "options": [
+          "#VALUE!",
+          "TRUE",
+          "0",
+          "FALSE"
+        ],
+        "answer": 1,
+        "explanation": "Cả hai điều kiện đều đúng nên AND trả về TRUE."
+      },
+      {
+        "id": "excel-039",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là K4, K5, K6. =MATCH(\"K6\",A1:A3,0) trả về?",
+        "options": [
+          "1",
+          "#N/A",
+          "2",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "MATCH với 0 tìm khớp chính xác và trả về vị trí trong vùng."
+      },
+      {
+        "id": "excel-040",
+        "topic": "Tìm lỗi công thức",
+        "text": "Nhập =SUM(A1:A6) tại B1 rồi sao chép xuống B2. Công thức ở B2 là?",
+        "options": [
+          "=SUM(A1:A6)",
+          "=SUM(A2:A6)",
+          "=SUM(B1:B6)",
+          "=SUM(A2:A7)"
+        ],
+        "answer": 3,
+        "explanation": "Tham chiếu tương đối dịch cả hai đầu vùng xuống một dòng."
+      },
+      {
+        "id": "excel-041",
+        "topic": "Hàm Excel",
+        "text": "A1=5, A2=6, A3=7. =SUM(A1:A3) bằng?",
+        "options": [
+          "15",
+          "17",
+          "7",
+          "18"
+        ],
+        "answer": 3,
+        "explanation": "SUM cộng ba ô trong vùng liên tục A1:A3."
+      },
+      {
+        "id": "excel-042",
+        "topic": "Excel Logic",
+        "text": "A1=5. =IF(A1>6,\"Đạt\",\"Chưa\") trả về?",
+        "options": [
+          "Đạt",
+          "Chưa",
+          "TRUE",
+          "#VALUE!"
+        ],
+        "answer": 1,
+        "explanation": "Điều kiện sai nên IF trả về đối số thứ ba."
+      },
+      {
+        "id": "excel-043",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là M5, M6, M7; B1:B3 là 10, 20, 30. =VLOOKUP(\"M6\",A1:B3,2,FALSE) trả về?",
+        "options": [
+          "30",
+          "20",
+          "#N/A",
+          "10"
+        ],
+        "answer": 1,
+        "explanation": "FALSE yêu cầu khớp chính xác; mã ở dòng thứ hai có giá trị 20."
+      },
+      {
+        "id": "excel-044",
+        "topic": "Xử lý dữ liệu",
+        "text": "A1 chứa \"  Dứa 5  \". =TRIM(A1) trả về?",
+        "options": [
+          "dứa 5",
+          "  Dứa 5  ",
+          "Dứa5",
+          "Dứa 5"
+        ],
+        "answer": 3,
+        "explanation": "TRIM xóa khoảng trắng dư ở đầu/cuối và thu gọn khoảng trắng giữa các từ."
+      },
+      {
+        "id": "excel-045",
+        "topic": "PivotTable",
+        "text": "7 đơn đều thuộc miền Bắc, doanh thu mỗi đơn 10. PivotTable SUM doanh thu theo miền cho miền Bắc bao nhiêu?",
+        "options": [
+          "70",
+          "7",
+          "10",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "SUM cộng doanh thu của tất cả đơn trong cùng nhóm miền."
+      },
+      {
+        "id": "excel-046",
+        "topic": "Tìm lỗi công thức",
+        "text": "A1=5; B1=0. =A1/B1 hiển thị lỗi nào?",
+        "options": [
+          "#REF!",
+          "#N/A",
+          "#NAME?",
+          "#DIV/0!"
+        ],
+        "answer": 3,
+        "explanation": "Phép chia cho 0 gây lỗi #DIV/0!."
+      },
+      {
+        "id": "excel-047",
+        "topic": "Hàm Excel",
+        "text": "A1:A4 chứa 5, 5, 6, 7. =COUNTIF(A1:A4,5) bằng?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "COUNTIF đếm các ô thỏa điều kiện bằng số đã cho."
+      },
+      {
+        "id": "excel-048",
+        "topic": "Excel Logic",
+        "text": "=AND(5>0,5<10) trả về?",
+        "options": [
+          "#VALUE!",
+          "TRUE",
+          "FALSE",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "Cả hai điều kiện đều đúng nên AND trả về TRUE."
+      },
+      {
+        "id": "excel-049",
+        "topic": "Tra cứu dữ liệu",
+        "text": "A1:A3 là K5, K6, K7. =MATCH(\"K7\",A1:A3,0) trả về?",
+        "options": [
+          "#N/A",
+          "2",
+          "3",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "MATCH với 0 tìm khớp chính xác và trả về vị trí trong vùng."
+      },
+      {
+        "id": "excel-050",
+        "topic": "Tìm lỗi công thức",
+        "text": "Nhập =SUM(A1:A7) tại B1 rồi sao chép xuống B2. Công thức ở B2 là?",
+        "options": [
+          "=SUM(B1:B7)",
+          "=SUM(A1:A7)",
+          "=SUM(A2:A7)",
+          "=SUM(A2:A8)"
+        ],
+        "answer": 3,
+        "explanation": "Tham chiếu tương đối dịch cả hai đầu vùng xuống một dòng."
+      }
+    ]
+  },
+  {
+    "id": "powerbi",
+    "title": "Phân tích dữ liệu",
+    "color": "peach",
+    "description": "Data Mindset, Thám tử dữ liệu, Đọc vị biểu đồ, Xác suất thống kê, A/B Testing, Phát hiện dữ liệu bất thường",
+    "questions": [
+      {
+        "id": "powerbi-001",
+        "topic": "Xác suất thống kê",
+        "text": "Trung bình của 1, 3, 5 là?",
+        "options": [
+          "1",
+          "9",
+          "4",
+          "3"
+        ],
+        "answer": 3,
+        "explanation": "Cộng ba số rồi chia 3; ba số cách đều có trung bình bằng số giữa."
+      },
+      {
+        "id": "powerbi-002",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Dãy 1, 2, 3, 4, 101 có giá trị nào cần kiểm tra bất thường trước?",
+        "options": [
+          "2",
+          "3",
+          "101",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "Giá trị cuối cách xa cụm còn lại; cần xác minh trước khi quyết định loại bỏ."
+      },
+      {
+        "id": "powerbi-003",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Doanh thu tăng từ 100 lên 120. Tỷ lệ tăng là bao nhiêu?",
+        "options": [
+          "2%",
+          "120%",
+          "20%",
+          "80%"
+        ],
+        "answer": 2,
+        "explanation": "Tỷ lệ tăng = (mới − cũ) / cũ = 0,2 = 20%."
+      },
+      {
+        "id": "powerbi-004",
+        "topic": "A/B Testing",
+        "text": "Nhóm A: 10/100 chuyển đổi. Nhóm B: 12/100 chuyển đổi. B cao hơn A bao nhiêu điểm phần trăm?",
+        "options": [
+          "10",
+          "2",
+          "12",
+          "20"
+        ],
+        "answer": 1,
+        "explanation": "A đạt 10%, B đạt 12%; chênh lệch tuyệt đối là 2 điểm phần trăm."
+      },
+      {
+        "id": "powerbi-005",
+        "topic": "Data Mindset",
+        "text": "Ngày 1, doanh số tăng cùng nhiệt độ. Có thể kết luận nhiệt độ gây tăng doanh số chỉ từ tương quan không?",
+        "options": [
+          "Có, tương quan luôn là nhân quả",
+          "Chưa, cần kiểm tra yếu tố khác",
+          "Có, chỉ cần hai điểm dữ liệu",
+          "Không cần thêm dữ kiện"
+        ],
+        "answer": 1,
+        "explanation": "Tương quan có thể do yếu tố gây nhiễu hoặc trùng hợp; chưa đủ xác lập nhân quả."
+      },
+      {
+        "id": "powerbi-006",
+        "topic": "Thám tử dữ liệu",
+        "text": "Báo cáo có 100 dòng trước JOIN và 300 dòng sau JOIN. Nguyên nhân nào nên kiểm tra đầu tiên?",
+        "options": [
+          "Màu biểu đồ sai",
+          "Khóa nối bị lặp ở bảng được nối",
+          "Tên báo cáo quá dài",
+          "Màn hình quá nhỏ"
+        ],
+        "answer": 1,
+        "explanation": "Khóa trùng có thể tạo nhiều dòng khớp cho mỗi dòng gốc, làm nhân bản dữ liệu."
+      },
+      {
+        "id": "powerbi-007",
+        "topic": "Xác suất thống kê",
+        "text": "Hộp có 1 bi đỏ và 1 bi xanh. Rút ngẫu nhiên một bi. Xác suất đỏ?",
+        "options": [
+          "1/2",
+          "1/4",
+          "0",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "Số bi đỏ bằng n trên tổng 2n, xác suất là 1/2."
+      },
+      {
+        "id": "powerbi-008",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Cần so sánh doanh thu của 4 cửa hàng trong cùng tháng. Biểu đồ phù hợp nhất?",
+        "options": [
+          "Biểu đồ tròn với từng giao dịch",
+          "Biểu đồ cột",
+          "Không thể vẽ biểu đồ",
+          "Biểu đồ đường cho dữ liệu chưa có thứ tự"
+        ],
+        "answer": 1,
+        "explanation": "Biểu đồ cột hỗ trợ so sánh giá trị giữa các nhóm rời rạc."
+      },
+      {
+        "id": "powerbi-009",
+        "topic": "A/B Testing",
+        "text": "Thử nghiệm 2 ngày: A cho khách mới, B cho khách cũ. Điều gì đe dọa tính công bằng?",
+        "options": [
+          "Ghi lại số chuyển đổi",
+          "Theo dõi cùng chỉ số",
+          "Hai nhóm khác nhau về loại khách",
+          "Dùng cùng đơn vị tiền"
+        ],
+        "answer": 2,
+        "explanation": "Khách mới và cũ có thể khác hành vi từ trước; cần phân nhóm ngẫu nhiên hợp lý."
+      },
+      {
+        "id": "powerbi-010",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Cột tuổi có giá trị 201. Nên làm gì trước?",
+        "options": [
+          "Coi là tuổi hợp lệ ngay",
+          "Xóa cả bảng ngay",
+          "Tự đổi tất cả thành 20",
+          "Đối chiếu dữ liệu gốc và quy tắc nhập"
+        ],
+        "answer": 3,
+        "explanation": "Tuổi quá lớn là dấu hiệu cần xác minh lỗi nhập, mã thiếu hoặc cách định nghĩa cột."
+      },
+      {
+        "id": "powerbi-011",
+        "topic": "Xác suất thống kê",
+        "text": "Trung bình của 2, 4, 6 là?",
+        "options": [
+          "5",
+          "2",
+          "12",
+          "4"
+        ],
+        "answer": 3,
+        "explanation": "Cộng ba số rồi chia 3; ba số cách đều có trung bình bằng số giữa."
+      },
+      {
+        "id": "powerbi-012",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Dãy 2, 3, 4, 5, 102 có giá trị nào cần kiểm tra bất thường trước?",
+        "options": [
+          "4",
+          "2",
+          "102",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "Giá trị cuối cách xa cụm còn lại; cần xác minh trước khi quyết định loại bỏ."
+      },
+      {
+        "id": "powerbi-013",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Doanh thu tăng từ 200 lên 240. Tỷ lệ tăng là bao nhiêu?",
+        "options": [
+          "120%",
+          "20%",
+          "80%",
+          "2%"
+        ],
+        "answer": 1,
+        "explanation": "Tỷ lệ tăng = (mới − cũ) / cũ = 0,2 = 20%."
+      },
+      {
+        "id": "powerbi-014",
+        "topic": "A/B Testing",
+        "text": "Nhóm A: 20/200 chuyển đổi. Nhóm B: 24/200 chuyển đổi. B cao hơn A bao nhiêu điểm phần trăm?",
+        "options": [
+          "10",
+          "12",
+          "2",
+          "20"
+        ],
+        "answer": 2,
+        "explanation": "A đạt 10%, B đạt 12%; chênh lệch tuyệt đối là 2 điểm phần trăm."
+      },
+      {
+        "id": "powerbi-015",
+        "topic": "Data Mindset",
+        "text": "Ngày 2, doanh số tăng cùng nhiệt độ. Có thể kết luận nhiệt độ gây tăng doanh số chỉ từ tương quan không?",
+        "options": [
+          "Không cần thêm dữ kiện",
+          "Có, chỉ cần hai điểm dữ liệu",
+          "Có, tương quan luôn là nhân quả",
+          "Chưa, cần kiểm tra yếu tố khác"
+        ],
+        "answer": 3,
+        "explanation": "Tương quan có thể do yếu tố gây nhiễu hoặc trùng hợp; chưa đủ xác lập nhân quả."
+      },
+      {
+        "id": "powerbi-016",
+        "topic": "Thám tử dữ liệu",
+        "text": "Báo cáo có 200 dòng trước JOIN và 600 dòng sau JOIN. Nguyên nhân nào nên kiểm tra đầu tiên?",
+        "options": [
+          "Tên báo cáo quá dài",
+          "Màn hình quá nhỏ",
+          "Khóa nối bị lặp ở bảng được nối",
+          "Màu biểu đồ sai"
+        ],
+        "answer": 2,
+        "explanation": "Khóa trùng có thể tạo nhiều dòng khớp cho mỗi dòng gốc, làm nhân bản dữ liệu."
+      },
+      {
+        "id": "powerbi-017",
+        "topic": "Xác suất thống kê",
+        "text": "Hộp có 2 bi đỏ và 2 bi xanh. Rút ngẫu nhiên một bi. Xác suất đỏ?",
+        "options": [
+          "0",
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "answer": 2,
+        "explanation": "Số bi đỏ bằng n trên tổng 2n, xác suất là 1/2."
+      },
+      {
+        "id": "powerbi-018",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Cần so sánh doanh thu của 5 cửa hàng trong cùng tháng. Biểu đồ phù hợp nhất?",
+        "options": [
+          "Biểu đồ tròn với từng giao dịch",
+          "Không thể vẽ biểu đồ",
+          "Biểu đồ cột",
+          "Biểu đồ đường cho dữ liệu chưa có thứ tự"
+        ],
+        "answer": 2,
+        "explanation": "Biểu đồ cột hỗ trợ so sánh giá trị giữa các nhóm rời rạc."
+      },
+      {
+        "id": "powerbi-019",
+        "topic": "A/B Testing",
+        "text": "Thử nghiệm 3 ngày: A cho khách mới, B cho khách cũ. Điều gì đe dọa tính công bằng?",
+        "options": [
+          "Ghi lại số chuyển đổi",
+          "Theo dõi cùng chỉ số",
+          "Hai nhóm khác nhau về loại khách",
+          "Dùng cùng đơn vị tiền"
+        ],
+        "answer": 2,
+        "explanation": "Khách mới và cũ có thể khác hành vi từ trước; cần phân nhóm ngẫu nhiên hợp lý."
+      },
+      {
+        "id": "powerbi-020",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Cột tuổi có giá trị 202. Nên làm gì trước?",
+        "options": [
+          "Tự đổi tất cả thành 20",
+          "Coi là tuổi hợp lệ ngay",
+          "Xóa cả bảng ngay",
+          "Đối chiếu dữ liệu gốc và quy tắc nhập"
+        ],
+        "answer": 3,
+        "explanation": "Tuổi quá lớn là dấu hiệu cần xác minh lỗi nhập, mã thiếu hoặc cách định nghĩa cột."
+      },
+      {
+        "id": "powerbi-021",
+        "topic": "Xác suất thống kê",
+        "text": "Trung bình của 3, 5, 7 là?",
+        "options": [
+          "15",
+          "5",
+          "6",
+          "3"
+        ],
+        "answer": 1,
+        "explanation": "Cộng ba số rồi chia 3; ba số cách đều có trung bình bằng số giữa."
+      },
+      {
+        "id": "powerbi-022",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Dãy 3, 4, 5, 6, 103 có giá trị nào cần kiểm tra bất thường trước?",
+        "options": [
+          "103",
+          "3",
+          "5",
+          "4"
+        ],
+        "answer": 0,
+        "explanation": "Giá trị cuối cách xa cụm còn lại; cần xác minh trước khi quyết định loại bỏ."
+      },
+      {
+        "id": "powerbi-023",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Doanh thu tăng từ 300 lên 360. Tỷ lệ tăng là bao nhiêu?",
+        "options": [
+          "20%",
+          "120%",
+          "80%",
+          "2%"
+        ],
+        "answer": 0,
+        "explanation": "Tỷ lệ tăng = (mới − cũ) / cũ = 0,2 = 20%."
+      },
+      {
+        "id": "powerbi-024",
+        "topic": "A/B Testing",
+        "text": "Nhóm A: 30/300 chuyển đổi. Nhóm B: 36/300 chuyển đổi. B cao hơn A bao nhiêu điểm phần trăm?",
+        "options": [
+          "2",
+          "10",
+          "12",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "A đạt 10%, B đạt 12%; chênh lệch tuyệt đối là 2 điểm phần trăm."
+      },
+      {
+        "id": "powerbi-025",
+        "topic": "Data Mindset",
+        "text": "Ngày 3, doanh số tăng cùng nhiệt độ. Có thể kết luận nhiệt độ gây tăng doanh số chỉ từ tương quan không?",
+        "options": [
+          "Chưa, cần kiểm tra yếu tố khác",
+          "Có, chỉ cần hai điểm dữ liệu",
+          "Có, tương quan luôn là nhân quả",
+          "Không cần thêm dữ kiện"
+        ],
+        "answer": 0,
+        "explanation": "Tương quan có thể do yếu tố gây nhiễu hoặc trùng hợp; chưa đủ xác lập nhân quả."
+      },
+      {
+        "id": "powerbi-026",
+        "topic": "Thám tử dữ liệu",
+        "text": "Báo cáo có 300 dòng trước JOIN và 900 dòng sau JOIN. Nguyên nhân nào nên kiểm tra đầu tiên?",
+        "options": [
+          "Màn hình quá nhỏ",
+          "Tên báo cáo quá dài",
+          "Màu biểu đồ sai",
+          "Khóa nối bị lặp ở bảng được nối"
+        ],
+        "answer": 3,
+        "explanation": "Khóa trùng có thể tạo nhiều dòng khớp cho mỗi dòng gốc, làm nhân bản dữ liệu."
+      },
+      {
+        "id": "powerbi-027",
+        "topic": "Xác suất thống kê",
+        "text": "Hộp có 3 bi đỏ và 3 bi xanh. Rút ngẫu nhiên một bi. Xác suất đỏ?",
+        "options": [
+          "1/2",
+          "1/4",
+          "0",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "Số bi đỏ bằng n trên tổng 2n, xác suất là 1/2."
+      },
+      {
+        "id": "powerbi-028",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Cần so sánh doanh thu của 6 cửa hàng trong cùng tháng. Biểu đồ phù hợp nhất?",
+        "options": [
+          "Biểu đồ đường cho dữ liệu chưa có thứ tự",
+          "Biểu đồ tròn với từng giao dịch",
+          "Biểu đồ cột",
+          "Không thể vẽ biểu đồ"
+        ],
+        "answer": 2,
+        "explanation": "Biểu đồ cột hỗ trợ so sánh giá trị giữa các nhóm rời rạc."
+      },
+      {
+        "id": "powerbi-029",
+        "topic": "A/B Testing",
+        "text": "Thử nghiệm 4 ngày: A cho khách mới, B cho khách cũ. Điều gì đe dọa tính công bằng?",
+        "options": [
+          "Hai nhóm khác nhau về loại khách",
+          "Ghi lại số chuyển đổi",
+          "Dùng cùng đơn vị tiền",
+          "Theo dõi cùng chỉ số"
+        ],
+        "answer": 0,
+        "explanation": "Khách mới và cũ có thể khác hành vi từ trước; cần phân nhóm ngẫu nhiên hợp lý."
+      },
+      {
+        "id": "powerbi-030",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Cột tuổi có giá trị 203. Nên làm gì trước?",
+        "options": [
+          "Tự đổi tất cả thành 20",
+          "Đối chiếu dữ liệu gốc và quy tắc nhập",
+          "Xóa cả bảng ngay",
+          "Coi là tuổi hợp lệ ngay"
+        ],
+        "answer": 1,
+        "explanation": "Tuổi quá lớn là dấu hiệu cần xác minh lỗi nhập, mã thiếu hoặc cách định nghĩa cột."
+      },
+      {
+        "id": "powerbi-031",
+        "topic": "Xác suất thống kê",
+        "text": "Trung bình của 4, 6, 8 là?",
+        "options": [
+          "4",
+          "6",
+          "7",
+          "18"
+        ],
+        "answer": 1,
+        "explanation": "Cộng ba số rồi chia 3; ba số cách đều có trung bình bằng số giữa."
+      },
+      {
+        "id": "powerbi-032",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Dãy 4, 5, 6, 7, 104 có giá trị nào cần kiểm tra bất thường trước?",
+        "options": [
+          "4",
+          "5",
+          "104",
+          "6"
+        ],
+        "answer": 2,
+        "explanation": "Giá trị cuối cách xa cụm còn lại; cần xác minh trước khi quyết định loại bỏ."
+      },
+      {
+        "id": "powerbi-033",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Doanh thu tăng từ 400 lên 480. Tỷ lệ tăng là bao nhiêu?",
+        "options": [
+          "2%",
+          "20%",
+          "120%",
+          "80%"
+        ],
+        "answer": 1,
+        "explanation": "Tỷ lệ tăng = (mới − cũ) / cũ = 0,2 = 20%."
+      },
+      {
+        "id": "powerbi-034",
+        "topic": "A/B Testing",
+        "text": "Nhóm A: 40/400 chuyển đổi. Nhóm B: 48/400 chuyển đổi. B cao hơn A bao nhiêu điểm phần trăm?",
+        "options": [
+          "10",
+          "2",
+          "20",
+          "12"
+        ],
+        "answer": 1,
+        "explanation": "A đạt 10%, B đạt 12%; chênh lệch tuyệt đối là 2 điểm phần trăm."
+      },
+      {
+        "id": "powerbi-035",
+        "topic": "Data Mindset",
+        "text": "Ngày 4, doanh số tăng cùng nhiệt độ. Có thể kết luận nhiệt độ gây tăng doanh số chỉ từ tương quan không?",
+        "options": [
+          "Chưa, cần kiểm tra yếu tố khác",
+          "Có, chỉ cần hai điểm dữ liệu",
+          "Có, tương quan luôn là nhân quả",
+          "Không cần thêm dữ kiện"
+        ],
+        "answer": 0,
+        "explanation": "Tương quan có thể do yếu tố gây nhiễu hoặc trùng hợp; chưa đủ xác lập nhân quả."
+      },
+      {
+        "id": "powerbi-036",
+        "topic": "Thám tử dữ liệu",
+        "text": "Báo cáo có 400 dòng trước JOIN và 1200 dòng sau JOIN. Nguyên nhân nào nên kiểm tra đầu tiên?",
+        "options": [
+          "Tên báo cáo quá dài",
+          "Màn hình quá nhỏ",
+          "Khóa nối bị lặp ở bảng được nối",
+          "Màu biểu đồ sai"
+        ],
+        "answer": 2,
+        "explanation": "Khóa trùng có thể tạo nhiều dòng khớp cho mỗi dòng gốc, làm nhân bản dữ liệu."
+      },
+      {
+        "id": "powerbi-037",
+        "topic": "Xác suất thống kê",
+        "text": "Hộp có 4 bi đỏ và 4 bi xanh. Rút ngẫu nhiên một bi. Xác suất đỏ?",
+        "options": [
+          "1/4",
+          "1",
+          "0",
+          "1/2"
+        ],
+        "answer": 3,
+        "explanation": "Số bi đỏ bằng n trên tổng 2n, xác suất là 1/2."
+      },
+      {
+        "id": "powerbi-038",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Cần so sánh doanh thu của 7 cửa hàng trong cùng tháng. Biểu đồ phù hợp nhất?",
+        "options": [
+          "Biểu đồ tròn với từng giao dịch",
+          "Không thể vẽ biểu đồ",
+          "Biểu đồ đường cho dữ liệu chưa có thứ tự",
+          "Biểu đồ cột"
+        ],
+        "answer": 3,
+        "explanation": "Biểu đồ cột hỗ trợ so sánh giá trị giữa các nhóm rời rạc."
+      },
+      {
+        "id": "powerbi-039",
+        "topic": "A/B Testing",
+        "text": "Thử nghiệm 5 ngày: A cho khách mới, B cho khách cũ. Điều gì đe dọa tính công bằng?",
+        "options": [
+          "Ghi lại số chuyển đổi",
+          "Hai nhóm khác nhau về loại khách",
+          "Dùng cùng đơn vị tiền",
+          "Theo dõi cùng chỉ số"
+        ],
+        "answer": 1,
+        "explanation": "Khách mới và cũ có thể khác hành vi từ trước; cần phân nhóm ngẫu nhiên hợp lý."
+      },
+      {
+        "id": "powerbi-040",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Cột tuổi có giá trị 204. Nên làm gì trước?",
+        "options": [
+          "Xóa cả bảng ngay",
+          "Đối chiếu dữ liệu gốc và quy tắc nhập",
+          "Tự đổi tất cả thành 20",
+          "Coi là tuổi hợp lệ ngay"
+        ],
+        "answer": 1,
+        "explanation": "Tuổi quá lớn là dấu hiệu cần xác minh lỗi nhập, mã thiếu hoặc cách định nghĩa cột."
+      },
+      {
+        "id": "powerbi-041",
+        "topic": "Xác suất thống kê",
+        "text": "Trung bình của 5, 7, 9 là?",
+        "options": [
+          "7",
+          "5",
+          "21",
+          "8"
+        ],
+        "answer": 0,
+        "explanation": "Cộng ba số rồi chia 3; ba số cách đều có trung bình bằng số giữa."
+      },
+      {
+        "id": "powerbi-042",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Dãy 5, 6, 7, 8, 105 có giá trị nào cần kiểm tra bất thường trước?",
+        "options": [
+          "6",
+          "105",
+          "7",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "Giá trị cuối cách xa cụm còn lại; cần xác minh trước khi quyết định loại bỏ."
+      },
+      {
+        "id": "powerbi-043",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Doanh thu tăng từ 500 lên 600. Tỷ lệ tăng là bao nhiêu?",
+        "options": [
+          "2%",
+          "120%",
+          "80%",
+          "20%"
+        ],
+        "answer": 3,
+        "explanation": "Tỷ lệ tăng = (mới − cũ) / cũ = 0,2 = 20%."
+      },
+      {
+        "id": "powerbi-044",
+        "topic": "A/B Testing",
+        "text": "Nhóm A: 50/500 chuyển đổi. Nhóm B: 60/500 chuyển đổi. B cao hơn A bao nhiêu điểm phần trăm?",
+        "options": [
+          "12",
+          "20",
+          "10",
+          "2"
+        ],
+        "answer": 3,
+        "explanation": "A đạt 10%, B đạt 12%; chênh lệch tuyệt đối là 2 điểm phần trăm."
+      },
+      {
+        "id": "powerbi-045",
+        "topic": "Data Mindset",
+        "text": "Ngày 5, doanh số tăng cùng nhiệt độ. Có thể kết luận nhiệt độ gây tăng doanh số chỉ từ tương quan không?",
+        "options": [
+          "Chưa, cần kiểm tra yếu tố khác",
+          "Không cần thêm dữ kiện",
+          "Có, tương quan luôn là nhân quả",
+          "Có, chỉ cần hai điểm dữ liệu"
+        ],
+        "answer": 0,
+        "explanation": "Tương quan có thể do yếu tố gây nhiễu hoặc trùng hợp; chưa đủ xác lập nhân quả."
+      },
+      {
+        "id": "powerbi-046",
+        "topic": "Thám tử dữ liệu",
+        "text": "Báo cáo có 500 dòng trước JOIN và 1500 dòng sau JOIN. Nguyên nhân nào nên kiểm tra đầu tiên?",
+        "options": [
+          "Màn hình quá nhỏ",
+          "Khóa nối bị lặp ở bảng được nối",
+          "Tên báo cáo quá dài",
+          "Màu biểu đồ sai"
+        ],
+        "answer": 1,
+        "explanation": "Khóa trùng có thể tạo nhiều dòng khớp cho mỗi dòng gốc, làm nhân bản dữ liệu."
+      },
+      {
+        "id": "powerbi-047",
+        "topic": "Xác suất thống kê",
+        "text": "Hộp có 5 bi đỏ và 5 bi xanh. Rút ngẫu nhiên một bi. Xác suất đỏ?",
+        "options": [
+          "1",
+          "1/4",
+          "1/2",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "Số bi đỏ bằng n trên tổng 2n, xác suất là 1/2."
+      },
+      {
+        "id": "powerbi-048",
+        "topic": "Đọc vị biểu đồ",
+        "text": "Cần so sánh doanh thu của 8 cửa hàng trong cùng tháng. Biểu đồ phù hợp nhất?",
+        "options": [
+          "Biểu đồ đường cho dữ liệu chưa có thứ tự",
+          "Biểu đồ tròn với từng giao dịch",
+          "Biểu đồ cột",
+          "Không thể vẽ biểu đồ"
+        ],
+        "answer": 2,
+        "explanation": "Biểu đồ cột hỗ trợ so sánh giá trị giữa các nhóm rời rạc."
+      },
+      {
+        "id": "powerbi-049",
+        "topic": "A/B Testing",
+        "text": "Thử nghiệm 6 ngày: A cho khách mới, B cho khách cũ. Điều gì đe dọa tính công bằng?",
+        "options": [
+          "Dùng cùng đơn vị tiền",
+          "Ghi lại số chuyển đổi",
+          "Theo dõi cùng chỉ số",
+          "Hai nhóm khác nhau về loại khách"
+        ],
+        "answer": 3,
+        "explanation": "Khách mới và cũ có thể khác hành vi từ trước; cần phân nhóm ngẫu nhiên hợp lý."
+      },
+      {
+        "id": "powerbi-050",
+        "topic": "Phát hiện dữ liệu bất thường",
+        "text": "Cột tuổi có giá trị 205. Nên làm gì trước?",
+        "options": [
+          "Xóa cả bảng ngay",
+          "Tự đổi tất cả thành 20",
+          "Đối chiếu dữ liệu gốc và quy tắc nhập",
+          "Coi là tuổi hợp lệ ngay"
+        ],
+        "answer": 2,
+        "explanation": "Tuổi quá lớn là dấu hiệu cần xác minh lỗi nhập, mã thiếu hoặc cách định nghĩa cột."
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "title": "Công nghệ & AI",
+    "color": "blue",
+    "description": "Tư duy thuật toán, Kiến thức AI, Prompt Engineering, Cơ sở dữ liệu, Bảo mật cơ bản, Logic lập trình",
+    "questions": [
+      {
+        "id": "technology-001",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm lớn nhất trong 4 số bằng cách giữ giá trị lớn nhất hiện tại. Cần tối thiểu bao nhiêu phép so sánh?",
+        "options": [
+          "16",
+          "3",
+          "1",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": "Khởi tạo bằng số đầu, rồi so sánh từng số còn lại: N−1 phép."
+      },
+      {
+        "id": "technology-002",
+        "topic": "Logic lập trình",
+        "text": "x=1. Điều kiện (x > 0) AND (x < 1) có giá trị gì?",
+        "options": [
+          "Không xác định",
+          "Sai",
+          "Đúng",
+          "Bằng x"
+        ],
+        "answer": 1,
+        "explanation": "Điều kiện x < n sai khi x = n, nên phép AND sai."
+      },
+      {
+        "id": "technology-003",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Bảng có 100 bản ghi. Ràng buộc PRIMARY KEY bảo đảm điều gì về cột khóa?",
+        "options": [
+          "Mọi cột đều là số",
+          "Không NULL và không trùng",
+          "Bảng luôn đã sắp thứ tự",
+          "Mọi bản ghi cùng giá trị"
+        ],
+        "answer": 1,
+        "explanation": "Khóa chính nhận diện duy nhất mỗi bản ghi và không được NULL."
+      },
+      {
+        "id": "technology-004",
+        "topic": "Bảo mật cơ bản",
+        "text": "Email số 1 yêu cầu nhập mật khẩu qua link lạ để tránh khóa tài khoản. Nên làm gì?",
+        "options": [
+          "Chuyển mật khẩu cho bạn bè",
+          "Nhập mật khẩu vào link ngay",
+          "Gửi mã OTP cho người gửi",
+          "Tự mở trang chính thức để kiểm tra"
+        ],
+        "answer": 3,
+        "explanation": "Kiểm tra qua kênh chính thức giúp tránh trang giả mạo lấy thông tin đăng nhập."
+      },
+      {
+        "id": "technology-005",
+        "topic": "Prompt Engineering",
+        "text": "Cần AI tóm tắt tài liệu thành 3 ý cho người mới. Prompt nào rõ nhất?",
+        "options": [
+          "Viết càng dài càng tốt, không cần đọc tài liệu",
+          "Tóm tắt tài liệu sau thành 3 ý ngắn, giải thích thuật ngữ cho người mới.",
+          "Cái này sao?",
+          "Làm đi"
+        ],
+        "answer": 1,
+        "explanation": "Prompt nêu đầu vào, mục tiêu, đối tượng đọc và định dạng đầu ra cụ thể."
+      },
+      {
+        "id": "technology-006",
+        "topic": "Kiến thức AI",
+        "text": "AI trả lời câu hỏi số 1 kèm một nguồn có vẻ hợp lý. Nên kiểm tra thế nào?",
+        "options": [
+          "Chỉ xem màu logo",
+          "Tin vì câu trả lời trôi chảy",
+          "Mở nguồn và đối chiếu nội dung gốc",
+          "Không bao giờ cần kiểm tra"
+        ],
+        "answer": 2,
+        "explanation": "AI có thể tạo nội dung hoặc trích dẫn sai; cần xác minh nguồn thực sự hỗ trợ phát biểu."
+      },
+      {
+        "id": "technology-007",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Hệ thống có 3 bảng. FOREIGN KEY thường dùng để làm gì?",
+        "options": [
+          "Tăng gấp đôi số dòng",
+          "Mã hóa mọi mật khẩu",
+          "Bảo đảm tham chiếu hợp lệ giữa các bảng",
+          "Sắp xếp mọi bảng"
+        ],
+        "answer": 2,
+        "explanation": "Khóa ngoại yêu cầu giá trị tham chiếu phù hợp với khóa ở bảng liên quan theo ràng buộc đã định nghĩa."
+      },
+      {
+        "id": "technology-008",
+        "topic": "Bảo mật cơ bản",
+        "text": "Ứng dụng số 1 nhận tên người dùng rồi truy vấn SQL. Cách nào giúp chống SQL injection?",
+        "options": [
+          "Tắt toàn bộ log rồi nối chuỗi",
+          "Truy vấn tham số hóa",
+          "Chỉ đổi màu ô nhập",
+          "Nối thẳng đầu vào vào câu SQL"
+        ],
+        "answer": 1,
+        "explanation": "Tham số hóa tách giá trị đầu vào khỏi cấu trúc câu lệnh SQL."
+      },
+      {
+        "id": "technology-009",
+        "topic": "Tư duy thuật toán",
+        "text": "Danh sách đã sắp có 16 phần tử. Tìm kiếm nhị phân dựa trên thao tác nào?",
+        "options": [
+          "Thử ngẫu nhiên không ghi nhớ",
+          "Luôn duyệt từ đầu đến cuối",
+          "So sánh giữa rồi loại khoảng một nửa",
+          "Nhân đôi toàn bộ danh sách"
+        ],
+        "answer": 2,
+        "explanation": "Dữ liệu được sắp cho phép loại một nửa miền tìm kiếm sau mỗi bước."
+      },
+      {
+        "id": "technology-010",
+        "topic": "Kiến thức AI",
+        "text": "Mô hình học trên 1000 ảnh. Để đo khả năng áp dụng cho ảnh mới, nên đánh giá trên đâu?",
+        "options": [
+          "Chỉ một ảnh dễ nhất",
+          "Chỉ xem thời gian chạy",
+          "Tập kiểm thử độc lập chưa dùng để huấn luyện",
+          "Chỉ ảnh đã học"
+        ],
+        "answer": 2,
+        "explanation": "Dữ liệu kiểm thử độc lập giúp đánh giá khả năng khái quát, tránh điểm số do ghi nhớ tập học."
+      },
+      {
+        "id": "technology-011",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm lớn nhất trong 5 số bằng cách giữ giá trị lớn nhất hiện tại. Cần tối thiểu bao nhiêu phép so sánh?",
+        "options": [
+          "4",
+          "25",
+          "1",
+          "5"
+        ],
+        "answer": 0,
+        "explanation": "Khởi tạo bằng số đầu, rồi so sánh từng số còn lại: N−1 phép."
+      },
+      {
+        "id": "technology-012",
+        "topic": "Logic lập trình",
+        "text": "x=2. Điều kiện (x > 0) AND (x < 2) có giá trị gì?",
+        "options": [
+          "Đúng",
+          "Sai",
+          "Bằng x",
+          "Không xác định"
+        ],
+        "answer": 1,
+        "explanation": "Điều kiện x < n sai khi x = n, nên phép AND sai."
+      },
+      {
+        "id": "technology-013",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Bảng có 200 bản ghi. Ràng buộc PRIMARY KEY bảo đảm điều gì về cột khóa?",
+        "options": [
+          "Mọi bản ghi cùng giá trị",
+          "Bảng luôn đã sắp thứ tự",
+          "Không NULL và không trùng",
+          "Mọi cột đều là số"
+        ],
+        "answer": 2,
+        "explanation": "Khóa chính nhận diện duy nhất mỗi bản ghi và không được NULL."
+      },
+      {
+        "id": "technology-014",
+        "topic": "Bảo mật cơ bản",
+        "text": "Email số 2 yêu cầu nhập mật khẩu qua link lạ để tránh khóa tài khoản. Nên làm gì?",
+        "options": [
+          "Gửi mã OTP cho người gửi",
+          "Nhập mật khẩu vào link ngay",
+          "Tự mở trang chính thức để kiểm tra",
+          "Chuyển mật khẩu cho bạn bè"
+        ],
+        "answer": 2,
+        "explanation": "Kiểm tra qua kênh chính thức giúp tránh trang giả mạo lấy thông tin đăng nhập."
+      },
+      {
+        "id": "technology-015",
+        "topic": "Prompt Engineering",
+        "text": "Cần AI tóm tắt tài liệu thành 4 ý cho người mới. Prompt nào rõ nhất?",
+        "options": [
+          "Làm đi",
+          "Viết càng dài càng tốt, không cần đọc tài liệu",
+          "Cái này sao?",
+          "Tóm tắt tài liệu sau thành 4 ý ngắn, giải thích thuật ngữ cho người mới."
+        ],
+        "answer": 3,
+        "explanation": "Prompt nêu đầu vào, mục tiêu, đối tượng đọc và định dạng đầu ra cụ thể."
+      },
+      {
+        "id": "technology-016",
+        "topic": "Kiến thức AI",
+        "text": "AI trả lời câu hỏi số 2 kèm một nguồn có vẻ hợp lý. Nên kiểm tra thế nào?",
+        "options": [
+          "Tin vì câu trả lời trôi chảy",
+          "Không bao giờ cần kiểm tra",
+          "Chỉ xem màu logo",
+          "Mở nguồn và đối chiếu nội dung gốc"
+        ],
+        "answer": 3,
+        "explanation": "AI có thể tạo nội dung hoặc trích dẫn sai; cần xác minh nguồn thực sự hỗ trợ phát biểu."
+      },
+      {
+        "id": "technology-017",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Hệ thống có 4 bảng. FOREIGN KEY thường dùng để làm gì?",
+        "options": [
+          "Tăng gấp đôi số dòng",
+          "Sắp xếp mọi bảng",
+          "Bảo đảm tham chiếu hợp lệ giữa các bảng",
+          "Mã hóa mọi mật khẩu"
+        ],
+        "answer": 2,
+        "explanation": "Khóa ngoại yêu cầu giá trị tham chiếu phù hợp với khóa ở bảng liên quan theo ràng buộc đã định nghĩa."
+      },
+      {
+        "id": "technology-018",
+        "topic": "Bảo mật cơ bản",
+        "text": "Ứng dụng số 2 nhận tên người dùng rồi truy vấn SQL. Cách nào giúp chống SQL injection?",
+        "options": [
+          "Chỉ đổi màu ô nhập",
+          "Nối thẳng đầu vào vào câu SQL",
+          "Tắt toàn bộ log rồi nối chuỗi",
+          "Truy vấn tham số hóa"
+        ],
+        "answer": 3,
+        "explanation": "Tham số hóa tách giá trị đầu vào khỏi cấu trúc câu lệnh SQL."
+      },
+      {
+        "id": "technology-019",
+        "topic": "Tư duy thuật toán",
+        "text": "Danh sách đã sắp có 32 phần tử. Tìm kiếm nhị phân dựa trên thao tác nào?",
+        "options": [
+          "So sánh giữa rồi loại khoảng một nửa",
+          "Thử ngẫu nhiên không ghi nhớ",
+          "Luôn duyệt từ đầu đến cuối",
+          "Nhân đôi toàn bộ danh sách"
+        ],
+        "answer": 0,
+        "explanation": "Dữ liệu được sắp cho phép loại một nửa miền tìm kiếm sau mỗi bước."
+      },
+      {
+        "id": "technology-020",
+        "topic": "Kiến thức AI",
+        "text": "Mô hình học trên 2000 ảnh. Để đo khả năng áp dụng cho ảnh mới, nên đánh giá trên đâu?",
+        "options": [
+          "Chỉ một ảnh dễ nhất",
+          "Chỉ xem thời gian chạy",
+          "Chỉ ảnh đã học",
+          "Tập kiểm thử độc lập chưa dùng để huấn luyện"
+        ],
+        "answer": 3,
+        "explanation": "Dữ liệu kiểm thử độc lập giúp đánh giá khả năng khái quát, tránh điểm số do ghi nhớ tập học."
+      },
+      {
+        "id": "technology-021",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm lớn nhất trong 6 số bằng cách giữ giá trị lớn nhất hiện tại. Cần tối thiểu bao nhiêu phép so sánh?",
+        "options": [
+          "1",
+          "5",
+          "36",
+          "6"
+        ],
+        "answer": 1,
+        "explanation": "Khởi tạo bằng số đầu, rồi so sánh từng số còn lại: N−1 phép."
+      },
+      {
+        "id": "technology-022",
+        "topic": "Logic lập trình",
+        "text": "x=3. Điều kiện (x > 0) AND (x < 3) có giá trị gì?",
+        "options": [
+          "Đúng",
+          "Không xác định",
+          "Bằng x",
+          "Sai"
+        ],
+        "answer": 3,
+        "explanation": "Điều kiện x < n sai khi x = n, nên phép AND sai."
+      },
+      {
+        "id": "technology-023",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Bảng có 300 bản ghi. Ràng buộc PRIMARY KEY bảo đảm điều gì về cột khóa?",
+        "options": [
+          "Mọi cột đều là số",
+          "Bảng luôn đã sắp thứ tự",
+          "Mọi bản ghi cùng giá trị",
+          "Không NULL và không trùng"
+        ],
+        "answer": 3,
+        "explanation": "Khóa chính nhận diện duy nhất mỗi bản ghi và không được NULL."
+      },
+      {
+        "id": "technology-024",
+        "topic": "Bảo mật cơ bản",
+        "text": "Email số 3 yêu cầu nhập mật khẩu qua link lạ để tránh khóa tài khoản. Nên làm gì?",
+        "options": [
+          "Nhập mật khẩu vào link ngay",
+          "Chuyển mật khẩu cho bạn bè",
+          "Gửi mã OTP cho người gửi",
+          "Tự mở trang chính thức để kiểm tra"
+        ],
+        "answer": 3,
+        "explanation": "Kiểm tra qua kênh chính thức giúp tránh trang giả mạo lấy thông tin đăng nhập."
+      },
+      {
+        "id": "technology-025",
+        "topic": "Prompt Engineering",
+        "text": "Cần AI tóm tắt tài liệu thành 5 ý cho người mới. Prompt nào rõ nhất?",
+        "options": [
+          "Tóm tắt tài liệu sau thành 5 ý ngắn, giải thích thuật ngữ cho người mới.",
+          "Viết càng dài càng tốt, không cần đọc tài liệu",
+          "Cái này sao?",
+          "Làm đi"
+        ],
+        "answer": 0,
+        "explanation": "Prompt nêu đầu vào, mục tiêu, đối tượng đọc và định dạng đầu ra cụ thể."
+      },
+      {
+        "id": "technology-026",
+        "topic": "Kiến thức AI",
+        "text": "AI trả lời câu hỏi số 3 kèm một nguồn có vẻ hợp lý. Nên kiểm tra thế nào?",
+        "options": [
+          "Không bao giờ cần kiểm tra",
+          "Mở nguồn và đối chiếu nội dung gốc",
+          "Chỉ xem màu logo",
+          "Tin vì câu trả lời trôi chảy"
+        ],
+        "answer": 1,
+        "explanation": "AI có thể tạo nội dung hoặc trích dẫn sai; cần xác minh nguồn thực sự hỗ trợ phát biểu."
+      },
+      {
+        "id": "technology-027",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Hệ thống có 5 bảng. FOREIGN KEY thường dùng để làm gì?",
+        "options": [
+          "Tăng gấp đôi số dòng",
+          "Mã hóa mọi mật khẩu",
+          "Sắp xếp mọi bảng",
+          "Bảo đảm tham chiếu hợp lệ giữa các bảng"
+        ],
+        "answer": 3,
+        "explanation": "Khóa ngoại yêu cầu giá trị tham chiếu phù hợp với khóa ở bảng liên quan theo ràng buộc đã định nghĩa."
+      },
+      {
+        "id": "technology-028",
+        "topic": "Bảo mật cơ bản",
+        "text": "Ứng dụng số 3 nhận tên người dùng rồi truy vấn SQL. Cách nào giúp chống SQL injection?",
+        "options": [
+          "Tắt toàn bộ log rồi nối chuỗi",
+          "Chỉ đổi màu ô nhập",
+          "Nối thẳng đầu vào vào câu SQL",
+          "Truy vấn tham số hóa"
+        ],
+        "answer": 3,
+        "explanation": "Tham số hóa tách giá trị đầu vào khỏi cấu trúc câu lệnh SQL."
+      },
+      {
+        "id": "technology-029",
+        "topic": "Tư duy thuật toán",
+        "text": "Danh sách đã sắp có 64 phần tử. Tìm kiếm nhị phân dựa trên thao tác nào?",
+        "options": [
+          "Nhân đôi toàn bộ danh sách",
+          "So sánh giữa rồi loại khoảng một nửa",
+          "Luôn duyệt từ đầu đến cuối",
+          "Thử ngẫu nhiên không ghi nhớ"
+        ],
+        "answer": 1,
+        "explanation": "Dữ liệu được sắp cho phép loại một nửa miền tìm kiếm sau mỗi bước."
+      },
+      {
+        "id": "technology-030",
+        "topic": "Kiến thức AI",
+        "text": "Mô hình học trên 3000 ảnh. Để đo khả năng áp dụng cho ảnh mới, nên đánh giá trên đâu?",
+        "options": [
+          "Chỉ xem thời gian chạy",
+          "Tập kiểm thử độc lập chưa dùng để huấn luyện",
+          "Chỉ một ảnh dễ nhất",
+          "Chỉ ảnh đã học"
+        ],
+        "answer": 1,
+        "explanation": "Dữ liệu kiểm thử độc lập giúp đánh giá khả năng khái quát, tránh điểm số do ghi nhớ tập học."
+      },
+      {
+        "id": "technology-031",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm lớn nhất trong 7 số bằng cách giữ giá trị lớn nhất hiện tại. Cần tối thiểu bao nhiêu phép so sánh?",
+        "options": [
+          "1",
+          "7",
+          "6",
+          "49"
+        ],
+        "answer": 2,
+        "explanation": "Khởi tạo bằng số đầu, rồi so sánh từng số còn lại: N−1 phép."
+      },
+      {
+        "id": "technology-032",
+        "topic": "Logic lập trình",
+        "text": "x=4. Điều kiện (x > 0) AND (x < 4) có giá trị gì?",
+        "options": [
+          "Đúng",
+          "Không xác định",
+          "Sai",
+          "Bằng x"
+        ],
+        "answer": 2,
+        "explanation": "Điều kiện x < n sai khi x = n, nên phép AND sai."
+      },
+      {
+        "id": "technology-033",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Bảng có 400 bản ghi. Ràng buộc PRIMARY KEY bảo đảm điều gì về cột khóa?",
+        "options": [
+          "Mọi cột đều là số",
+          "Bảng luôn đã sắp thứ tự",
+          "Không NULL và không trùng",
+          "Mọi bản ghi cùng giá trị"
+        ],
+        "answer": 2,
+        "explanation": "Khóa chính nhận diện duy nhất mỗi bản ghi và không được NULL."
+      },
+      {
+        "id": "technology-034",
+        "topic": "Bảo mật cơ bản",
+        "text": "Email số 4 yêu cầu nhập mật khẩu qua link lạ để tránh khóa tài khoản. Nên làm gì?",
+        "options": [
+          "Tự mở trang chính thức để kiểm tra",
+          "Nhập mật khẩu vào link ngay",
+          "Gửi mã OTP cho người gửi",
+          "Chuyển mật khẩu cho bạn bè"
+        ],
+        "answer": 0,
+        "explanation": "Kiểm tra qua kênh chính thức giúp tránh trang giả mạo lấy thông tin đăng nhập."
+      },
+      {
+        "id": "technology-035",
+        "topic": "Prompt Engineering",
+        "text": "Cần AI tóm tắt tài liệu thành 6 ý cho người mới. Prompt nào rõ nhất?",
+        "options": [
+          "Làm đi",
+          "Cái này sao?",
+          "Tóm tắt tài liệu sau thành 6 ý ngắn, giải thích thuật ngữ cho người mới.",
+          "Viết càng dài càng tốt, không cần đọc tài liệu"
+        ],
+        "answer": 2,
+        "explanation": "Prompt nêu đầu vào, mục tiêu, đối tượng đọc và định dạng đầu ra cụ thể."
+      },
+      {
+        "id": "technology-036",
+        "topic": "Kiến thức AI",
+        "text": "AI trả lời câu hỏi số 4 kèm một nguồn có vẻ hợp lý. Nên kiểm tra thế nào?",
+        "options": [
+          "Chỉ xem màu logo",
+          "Không bao giờ cần kiểm tra",
+          "Tin vì câu trả lời trôi chảy",
+          "Mở nguồn và đối chiếu nội dung gốc"
+        ],
+        "answer": 3,
+        "explanation": "AI có thể tạo nội dung hoặc trích dẫn sai; cần xác minh nguồn thực sự hỗ trợ phát biểu."
+      },
+      {
+        "id": "technology-037",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Hệ thống có 6 bảng. FOREIGN KEY thường dùng để làm gì?",
+        "options": [
+          "Mã hóa mọi mật khẩu",
+          "Tăng gấp đôi số dòng",
+          "Bảo đảm tham chiếu hợp lệ giữa các bảng",
+          "Sắp xếp mọi bảng"
+        ],
+        "answer": 2,
+        "explanation": "Khóa ngoại yêu cầu giá trị tham chiếu phù hợp với khóa ở bảng liên quan theo ràng buộc đã định nghĩa."
+      },
+      {
+        "id": "technology-038",
+        "topic": "Bảo mật cơ bản",
+        "text": "Ứng dụng số 4 nhận tên người dùng rồi truy vấn SQL. Cách nào giúp chống SQL injection?",
+        "options": [
+          "Tắt toàn bộ log rồi nối chuỗi",
+          "Nối thẳng đầu vào vào câu SQL",
+          "Truy vấn tham số hóa",
+          "Chỉ đổi màu ô nhập"
+        ],
+        "answer": 2,
+        "explanation": "Tham số hóa tách giá trị đầu vào khỏi cấu trúc câu lệnh SQL."
+      },
+      {
+        "id": "technology-039",
+        "topic": "Tư duy thuật toán",
+        "text": "Danh sách đã sắp có 128 phần tử. Tìm kiếm nhị phân dựa trên thao tác nào?",
+        "options": [
+          "Nhân đôi toàn bộ danh sách",
+          "Luôn duyệt từ đầu đến cuối",
+          "So sánh giữa rồi loại khoảng một nửa",
+          "Thử ngẫu nhiên không ghi nhớ"
+        ],
+        "answer": 2,
+        "explanation": "Dữ liệu được sắp cho phép loại một nửa miền tìm kiếm sau mỗi bước."
+      },
+      {
+        "id": "technology-040",
+        "topic": "Kiến thức AI",
+        "text": "Mô hình học trên 4000 ảnh. Để đo khả năng áp dụng cho ảnh mới, nên đánh giá trên đâu?",
+        "options": [
+          "Chỉ một ảnh dễ nhất",
+          "Tập kiểm thử độc lập chưa dùng để huấn luyện",
+          "Chỉ xem thời gian chạy",
+          "Chỉ ảnh đã học"
+        ],
+        "answer": 1,
+        "explanation": "Dữ liệu kiểm thử độc lập giúp đánh giá khả năng khái quát, tránh điểm số do ghi nhớ tập học."
+      },
+      {
+        "id": "technology-041",
+        "topic": "Tư duy thuật toán",
+        "text": "Tìm lớn nhất trong 8 số bằng cách giữ giá trị lớn nhất hiện tại. Cần tối thiểu bao nhiêu phép so sánh?",
+        "options": [
+          "1",
+          "64",
+          "7",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": "Khởi tạo bằng số đầu, rồi so sánh từng số còn lại: N−1 phép."
+      },
+      {
+        "id": "technology-042",
+        "topic": "Logic lập trình",
+        "text": "x=5. Điều kiện (x > 0) AND (x < 5) có giá trị gì?",
+        "options": [
+          "Sai",
+          "Không xác định",
+          "Bằng x",
+          "Đúng"
+        ],
+        "answer": 0,
+        "explanation": "Điều kiện x < n sai khi x = n, nên phép AND sai."
+      },
+      {
+        "id": "technology-043",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Bảng có 500 bản ghi. Ràng buộc PRIMARY KEY bảo đảm điều gì về cột khóa?",
+        "options": [
+          "Mọi cột đều là số",
+          "Bảng luôn đã sắp thứ tự",
+          "Không NULL và không trùng",
+          "Mọi bản ghi cùng giá trị"
+        ],
+        "answer": 2,
+        "explanation": "Khóa chính nhận diện duy nhất mỗi bản ghi và không được NULL."
+      },
+      {
+        "id": "technology-044",
+        "topic": "Bảo mật cơ bản",
+        "text": "Email số 5 yêu cầu nhập mật khẩu qua link lạ để tránh khóa tài khoản. Nên làm gì?",
+        "options": [
+          "Tự mở trang chính thức để kiểm tra",
+          "Chuyển mật khẩu cho bạn bè",
+          "Nhập mật khẩu vào link ngay",
+          "Gửi mã OTP cho người gửi"
+        ],
+        "answer": 0,
+        "explanation": "Kiểm tra qua kênh chính thức giúp tránh trang giả mạo lấy thông tin đăng nhập."
+      },
+      {
+        "id": "technology-045",
+        "topic": "Prompt Engineering",
+        "text": "Cần AI tóm tắt tài liệu thành 7 ý cho người mới. Prompt nào rõ nhất?",
+        "options": [
+          "Cái này sao?",
+          "Làm đi",
+          "Viết càng dài càng tốt, không cần đọc tài liệu",
+          "Tóm tắt tài liệu sau thành 7 ý ngắn, giải thích thuật ngữ cho người mới."
+        ],
+        "answer": 3,
+        "explanation": "Prompt nêu đầu vào, mục tiêu, đối tượng đọc và định dạng đầu ra cụ thể."
+      },
+      {
+        "id": "technology-046",
+        "topic": "Kiến thức AI",
+        "text": "AI trả lời câu hỏi số 5 kèm một nguồn có vẻ hợp lý. Nên kiểm tra thế nào?",
+        "options": [
+          "Mở nguồn và đối chiếu nội dung gốc",
+          "Chỉ xem màu logo",
+          "Không bao giờ cần kiểm tra",
+          "Tin vì câu trả lời trôi chảy"
+        ],
+        "answer": 0,
+        "explanation": "AI có thể tạo nội dung hoặc trích dẫn sai; cần xác minh nguồn thực sự hỗ trợ phát biểu."
+      },
+      {
+        "id": "technology-047",
+        "topic": "Cơ sở dữ liệu",
+        "text": "Hệ thống có 7 bảng. FOREIGN KEY thường dùng để làm gì?",
+        "options": [
+          "Bảo đảm tham chiếu hợp lệ giữa các bảng",
+          "Tăng gấp đôi số dòng",
+          "Sắp xếp mọi bảng",
+          "Mã hóa mọi mật khẩu"
+        ],
+        "answer": 0,
+        "explanation": "Khóa ngoại yêu cầu giá trị tham chiếu phù hợp với khóa ở bảng liên quan theo ràng buộc đã định nghĩa."
+      },
+      {
+        "id": "technology-048",
+        "topic": "Bảo mật cơ bản",
+        "text": "Ứng dụng số 5 nhận tên người dùng rồi truy vấn SQL. Cách nào giúp chống SQL injection?",
+        "options": [
+          "Chỉ đổi màu ô nhập",
+          "Tắt toàn bộ log rồi nối chuỗi",
+          "Truy vấn tham số hóa",
+          "Nối thẳng đầu vào vào câu SQL"
+        ],
+        "answer": 2,
+        "explanation": "Tham số hóa tách giá trị đầu vào khỏi cấu trúc câu lệnh SQL."
+      },
+      {
+        "id": "technology-049",
+        "topic": "Tư duy thuật toán",
+        "text": "Danh sách đã sắp có 256 phần tử. Tìm kiếm nhị phân dựa trên thao tác nào?",
+        "options": [
+          "Nhân đôi toàn bộ danh sách",
+          "Thử ngẫu nhiên không ghi nhớ",
+          "Luôn duyệt từ đầu đến cuối",
+          "So sánh giữa rồi loại khoảng một nửa"
+        ],
+        "answer": 3,
+        "explanation": "Dữ liệu được sắp cho phép loại một nửa miền tìm kiếm sau mỗi bước."
+      },
+      {
+        "id": "technology-050",
+        "topic": "Kiến thức AI",
+        "text": "Mô hình học trên 5000 ảnh. Để đo khả năng áp dụng cho ảnh mới, nên đánh giá trên đâu?",
+        "options": [
+          "Tập kiểm thử độc lập chưa dùng để huấn luyện",
+          "Chỉ ảnh đã học",
+          "Chỉ một ảnh dễ nhất",
+          "Chỉ xem thời gian chạy"
+        ],
+        "answer": 0,
+        "explanation": "Dữ liệu kiểm thử độc lập giúp đánh giá khả năng khái quát, tránh điểm số do ghi nhớ tập học."
+      }
+    ]
+  },
+  {
+    "id": "strategy",
+    "title": "Đấu trí & Chiến thuật",
+    "color": "purple",
+    "description": "Chiến thuật tối ưu, Bẫy xác suất, Ra quyết định, Nghịch lý, Trò chơi đối kháng",
+    "questions": [
+      {
+        "id": "strategy-001",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 5 viên đá. Mỗi lượt lấy 1–3 viên, ai lấy viên cuối thắng. Đi trước nên lấy mấy viên để giữ thế thắng?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "Lấy bao nhiêu cũng thắng"
+        ],
+        "answer": 2,
+        "explanation": "Lấy 1 để để lại bội số của 4; sau mỗi lượt đối thủ lấy k, lấy 4−k."
+      },
+      {
+        "id": "strategy-002",
+        "topic": "Trò chơi đối kháng",
+        "text": "Có 4 viên đá, mỗi lượt lấy 1–3, ai lấy cuối thắng. Nếu cả hai tối ưu, ai thắng?",
+        "options": [
+          "Người đi sau",
+          "Luôn hòa",
+          "Người đi trước",
+          "Không ai có chiến thuật"
+        ],
+        "answer": 0,
+        "explanation": "Người đi sau có thể đáp lại mỗi lần lấy k bằng 4−k để luôn để lại bội số 4."
+      },
+      {
+        "id": "strategy-003",
+        "topic": "Bẫy xác suất",
+        "text": "Đồng xu cân bằng vừa ra ngửa 3 lần liên tiếp. Xác suất lần kế ra ngửa là?",
+        "options": [
+          "1",
+          "1/2",
+          "1/4",
+          "0"
+        ],
+        "answer": 1,
+        "explanation": "Các lần tung độc lập; lịch sử không làm đổi xác suất của lần kế."
+      },
+      {
+        "id": "strategy-004",
+        "topic": "Ra quyết định",
+        "text": "Phương án A nhận chắc 10 điểm. B có 50% nhận 30 điểm, 50% nhận 0. Phương án có kỳ vọng cao hơn?",
+        "options": [
+          "Hai bên bằng nhau",
+          "B",
+          "Không tính được",
+          "A"
+        ],
+        "answer": 1,
+        "explanation": "Kỳ vọng B = 0,5 × 30n = 15n, lớn hơn 10n; điều này không bảo đảm B thắng mỗi lần."
+      },
+      {
+        "id": "strategy-005",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Đường A dài 4 km, B dài 6 km, tốc độ và điều kiện như nhau. Muốn đến sớm nhất chọn gì?",
+        "options": [
+          "Không thể so sánh",
+          "Hai đường như nhau",
+          "B",
+          "A"
+        ],
+        "answer": 3,
+        "explanation": "Cùng tốc độ và điều kiện thì đường ngắn hơn có thời gian nhỏ hơn."
+      },
+      {
+        "id": "strategy-006",
+        "topic": "Bẫy xác suất",
+        "text": "Vé có xác suất thắng 1/3. Mua một vé, điều gì đúng?",
+        "options": [
+          "Thắng và thua đều không thể",
+          "Có thể thua dù xác suất thắng khác 0",
+          "Chắc chắn thắng",
+          "Chắc chắn thua"
+        ],
+        "answer": 1,
+        "explanation": "Xác suất giữa 0 và 1 biểu thị khả năng, không bảo đảm kết quả của một lần chơi."
+      },
+      {
+        "id": "strategy-007",
+        "topic": "Nghịch lý",
+        "text": "Hộp số 1 ghi “Câu ghi trên hộp này là sai”. Nếu coi câu này đúng thì dẫn tới gì?",
+        "options": [
+          "Hộp rỗng chắc chắn",
+          "Nó phải sai, tạo mâu thuẫn",
+          "Nó luôn đúng không mâu thuẫn",
+          "Không có tự tham chiếu"
+        ],
+        "answer": 1,
+        "explanation": "Câu tự phủ định: giả sử đúng thì nội dung của nó khẳng định chính nó sai."
+      },
+      {
+        "id": "strategy-008",
+        "topic": "Ra quyết định",
+        "text": "Đã mất 100 điểm cho kế hoạch không còn lợi ích tương lai. Quyết định tiếp theo nên dựa chủ yếu vào gì?",
+        "options": [
+          "Chỉ số điểm đã mất",
+          "Chi phí và lợi ích từ bây giờ",
+          "Phải làm tiếp bằng mọi giá",
+          "Chỉ cảm giác tiếc tiền"
+        ],
+        "answer": 1,
+        "explanation": "Chi phí đã chìm không thể thu hồi; quyết định nên so sánh chi phí và lợi ích tương lai."
+      },
+      {
+        "id": "strategy-009",
+        "topic": "Trò chơi đối kháng",
+        "text": "Trong trò chơi tổng bằng 0, người A được thêm 10 điểm. Người B thay đổi bao nhiêu điểm?",
+        "options": [
+          "-10",
+          "0",
+          "10",
+          "-1"
+        ],
+        "answer": 0,
+        "explanation": "Tổng thay đổi của hai người phải bằng 0 nên phần tăng của A là phần giảm của B."
+      },
+      {
+        "id": "strategy-010",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 3 công việc bằng nhau và 3 máy giống nhau. Mỗi việc mất 10 phút, không có chi phí khởi động. Thời gian ngắn nhất?",
+        "options": [
+          "1 phút",
+          "10 phút",
+          "30 phút",
+          "20 phút"
+        ],
+        "answer": 1,
+        "explanation": "Phân mỗi việc cho một máy chạy đồng thời; mỗi việc vẫn cần đủ 10 phút."
+      },
+      {
+        "id": "strategy-011",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 9 viên đá. Mỗi lượt lấy 1–3 viên, ai lấy viên cuối thắng. Đi trước nên lấy mấy viên để giữ thế thắng?",
+        "options": [
+          "1",
+          "2",
+          "Lấy bao nhiêu cũng thắng",
+          "3"
+        ],
+        "answer": 0,
+        "explanation": "Lấy 1 để để lại bội số của 4; sau mỗi lượt đối thủ lấy k, lấy 4−k."
+      },
+      {
+        "id": "strategy-012",
+        "topic": "Trò chơi đối kháng",
+        "text": "Có 8 viên đá, mỗi lượt lấy 1–3, ai lấy cuối thắng. Nếu cả hai tối ưu, ai thắng?",
+        "options": [
+          "Không ai có chiến thuật",
+          "Người đi trước",
+          "Luôn hòa",
+          "Người đi sau"
+        ],
+        "answer": 3,
+        "explanation": "Người đi sau có thể đáp lại mỗi lần lấy k bằng 4−k để luôn để lại bội số 4."
+      },
+      {
+        "id": "strategy-013",
+        "topic": "Bẫy xác suất",
+        "text": "Đồng xu cân bằng vừa ra ngửa 4 lần liên tiếp. Xác suất lần kế ra ngửa là?",
+        "options": [
+          "1/2",
+          "0",
+          "1/4",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": "Các lần tung độc lập; lịch sử không làm đổi xác suất của lần kế."
+      },
+      {
+        "id": "strategy-014",
+        "topic": "Ra quyết định",
+        "text": "Phương án A nhận chắc 20 điểm. B có 50% nhận 60 điểm, 50% nhận 0. Phương án có kỳ vọng cao hơn?",
+        "options": [
+          "Không tính được",
+          "B",
+          "A",
+          "Hai bên bằng nhau"
+        ],
+        "answer": 1,
+        "explanation": "Kỳ vọng B = 0,5 × 30n = 15n, lớn hơn 10n; điều này không bảo đảm B thắng mỗi lần."
+      },
+      {
+        "id": "strategy-015",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Đường A dài 5 km, B dài 7 km, tốc độ và điều kiện như nhau. Muốn đến sớm nhất chọn gì?",
+        "options": [
+          "A",
+          "B",
+          "Không thể so sánh",
+          "Hai đường như nhau"
+        ],
+        "answer": 0,
+        "explanation": "Cùng tốc độ và điều kiện thì đường ngắn hơn có thời gian nhỏ hơn."
+      },
+      {
+        "id": "strategy-016",
+        "topic": "Bẫy xác suất",
+        "text": "Vé có xác suất thắng 1/4. Mua một vé, điều gì đúng?",
+        "options": [
+          "Có thể thua dù xác suất thắng khác 0",
+          "Thắng và thua đều không thể",
+          "Chắc chắn thua",
+          "Chắc chắn thắng"
+        ],
+        "answer": 0,
+        "explanation": "Xác suất giữa 0 và 1 biểu thị khả năng, không bảo đảm kết quả của một lần chơi."
+      },
+      {
+        "id": "strategy-017",
+        "topic": "Nghịch lý",
+        "text": "Hộp số 2 ghi “Câu ghi trên hộp này là sai”. Nếu coi câu này đúng thì dẫn tới gì?",
+        "options": [
+          "Hộp rỗng chắc chắn",
+          "Nó phải sai, tạo mâu thuẫn",
+          "Không có tự tham chiếu",
+          "Nó luôn đúng không mâu thuẫn"
+        ],
+        "answer": 1,
+        "explanation": "Câu tự phủ định: giả sử đúng thì nội dung của nó khẳng định chính nó sai."
+      },
+      {
+        "id": "strategy-018",
+        "topic": "Ra quyết định",
+        "text": "Đã mất 200 điểm cho kế hoạch không còn lợi ích tương lai. Quyết định tiếp theo nên dựa chủ yếu vào gì?",
+        "options": [
+          "Phải làm tiếp bằng mọi giá",
+          "Chỉ cảm giác tiếc tiền",
+          "Chi phí và lợi ích từ bây giờ",
+          "Chỉ số điểm đã mất"
+        ],
+        "answer": 2,
+        "explanation": "Chi phí đã chìm không thể thu hồi; quyết định nên so sánh chi phí và lợi ích tương lai."
+      },
+      {
+        "id": "strategy-019",
+        "topic": "Trò chơi đối kháng",
+        "text": "Trong trò chơi tổng bằng 0, người A được thêm 20 điểm. Người B thay đổi bao nhiêu điểm?",
+        "options": [
+          "-20",
+          "0",
+          "-2",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "Tổng thay đổi của hai người phải bằng 0 nên phần tăng của A là phần giảm của B."
+      },
+      {
+        "id": "strategy-020",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 4 công việc bằng nhau và 4 máy giống nhau. Mỗi việc mất 10 phút, không có chi phí khởi động. Thời gian ngắn nhất?",
+        "options": [
+          "40 phút",
+          "20 phút",
+          "1 phút",
+          "10 phút"
+        ],
+        "answer": 3,
+        "explanation": "Phân mỗi việc cho một máy chạy đồng thời; mỗi việc vẫn cần đủ 10 phút."
+      },
+      {
+        "id": "strategy-021",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 13 viên đá. Mỗi lượt lấy 1–3 viên, ai lấy viên cuối thắng. Đi trước nên lấy mấy viên để giữ thế thắng?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "Lấy bao nhiêu cũng thắng"
+        ],
+        "answer": 1,
+        "explanation": "Lấy 1 để để lại bội số của 4; sau mỗi lượt đối thủ lấy k, lấy 4−k."
+      },
+      {
+        "id": "strategy-022",
+        "topic": "Trò chơi đối kháng",
+        "text": "Có 12 viên đá, mỗi lượt lấy 1–3, ai lấy cuối thắng. Nếu cả hai tối ưu, ai thắng?",
+        "options": [
+          "Người đi sau",
+          "Luôn hòa",
+          "Người đi trước",
+          "Không ai có chiến thuật"
+        ],
+        "answer": 0,
+        "explanation": "Người đi sau có thể đáp lại mỗi lần lấy k bằng 4−k để luôn để lại bội số 4."
+      },
+      {
+        "id": "strategy-023",
+        "topic": "Bẫy xác suất",
+        "text": "Đồng xu cân bằng vừa ra ngửa 5 lần liên tiếp. Xác suất lần kế ra ngửa là?",
+        "options": [
+          "1",
+          "1/4",
+          "1/2",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "Các lần tung độc lập; lịch sử không làm đổi xác suất của lần kế."
+      },
+      {
+        "id": "strategy-024",
+        "topic": "Ra quyết định",
+        "text": "Phương án A nhận chắc 30 điểm. B có 50% nhận 90 điểm, 50% nhận 0. Phương án có kỳ vọng cao hơn?",
+        "options": [
+          "Hai bên bằng nhau",
+          "A",
+          "Không tính được",
+          "B"
+        ],
+        "answer": 3,
+        "explanation": "Kỳ vọng B = 0,5 × 30n = 15n, lớn hơn 10n; điều này không bảo đảm B thắng mỗi lần."
+      },
+      {
+        "id": "strategy-025",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Đường A dài 6 km, B dài 8 km, tốc độ và điều kiện như nhau. Muốn đến sớm nhất chọn gì?",
+        "options": [
+          "B",
+          "Hai đường như nhau",
+          "Không thể so sánh",
+          "A"
+        ],
+        "answer": 3,
+        "explanation": "Cùng tốc độ và điều kiện thì đường ngắn hơn có thời gian nhỏ hơn."
+      },
+      {
+        "id": "strategy-026",
+        "topic": "Bẫy xác suất",
+        "text": "Vé có xác suất thắng 1/5. Mua một vé, điều gì đúng?",
+        "options": [
+          "Có thể thua dù xác suất thắng khác 0",
+          "Chắc chắn thắng",
+          "Chắc chắn thua",
+          "Thắng và thua đều không thể"
+        ],
+        "answer": 0,
+        "explanation": "Xác suất giữa 0 và 1 biểu thị khả năng, không bảo đảm kết quả của một lần chơi."
+      },
+      {
+        "id": "strategy-027",
+        "topic": "Nghịch lý",
+        "text": "Hộp số 3 ghi “Câu ghi trên hộp này là sai”. Nếu coi câu này đúng thì dẫn tới gì?",
+        "options": [
+          "Nó phải sai, tạo mâu thuẫn",
+          "Nó luôn đúng không mâu thuẫn",
+          "Hộp rỗng chắc chắn",
+          "Không có tự tham chiếu"
+        ],
+        "answer": 0,
+        "explanation": "Câu tự phủ định: giả sử đúng thì nội dung của nó khẳng định chính nó sai."
+      },
+      {
+        "id": "strategy-028",
+        "topic": "Ra quyết định",
+        "text": "Đã mất 300 điểm cho kế hoạch không còn lợi ích tương lai. Quyết định tiếp theo nên dựa chủ yếu vào gì?",
+        "options": [
+          "Chỉ cảm giác tiếc tiền",
+          "Phải làm tiếp bằng mọi giá",
+          "Chi phí và lợi ích từ bây giờ",
+          "Chỉ số điểm đã mất"
+        ],
+        "answer": 2,
+        "explanation": "Chi phí đã chìm không thể thu hồi; quyết định nên so sánh chi phí và lợi ích tương lai."
+      },
+      {
+        "id": "strategy-029",
+        "topic": "Trò chơi đối kháng",
+        "text": "Trong trò chơi tổng bằng 0, người A được thêm 30 điểm. Người B thay đổi bao nhiêu điểm?",
+        "options": [
+          "0",
+          "-30",
+          "-3",
+          "30"
+        ],
+        "answer": 1,
+        "explanation": "Tổng thay đổi của hai người phải bằng 0 nên phần tăng của A là phần giảm của B."
+      },
+      {
+        "id": "strategy-030",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 5 công việc bằng nhau và 5 máy giống nhau. Mỗi việc mất 10 phút, không có chi phí khởi động. Thời gian ngắn nhất?",
+        "options": [
+          "20 phút",
+          "10 phút",
+          "50 phút",
+          "1 phút"
+        ],
+        "answer": 1,
+        "explanation": "Phân mỗi việc cho một máy chạy đồng thời; mỗi việc vẫn cần đủ 10 phút."
+      },
+      {
+        "id": "strategy-031",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 17 viên đá. Mỗi lượt lấy 1–3 viên, ai lấy viên cuối thắng. Đi trước nên lấy mấy viên để giữ thế thắng?",
+        "options": [
+          "2",
+          "Lấy bao nhiêu cũng thắng",
+          "1",
+          "3"
+        ],
+        "answer": 2,
+        "explanation": "Lấy 1 để để lại bội số của 4; sau mỗi lượt đối thủ lấy k, lấy 4−k."
+      },
+      {
+        "id": "strategy-032",
+        "topic": "Trò chơi đối kháng",
+        "text": "Có 16 viên đá, mỗi lượt lấy 1–3, ai lấy cuối thắng. Nếu cả hai tối ưu, ai thắng?",
+        "options": [
+          "Không ai có chiến thuật",
+          "Luôn hòa",
+          "Người đi sau",
+          "Người đi trước"
+        ],
+        "answer": 2,
+        "explanation": "Người đi sau có thể đáp lại mỗi lần lấy k bằng 4−k để luôn để lại bội số 4."
+      },
+      {
+        "id": "strategy-033",
+        "topic": "Bẫy xác suất",
+        "text": "Đồng xu cân bằng vừa ra ngửa 6 lần liên tiếp. Xác suất lần kế ra ngửa là?",
+        "options": [
+          "1",
+          "0",
+          "1/2",
+          "1/4"
+        ],
+        "answer": 2,
+        "explanation": "Các lần tung độc lập; lịch sử không làm đổi xác suất của lần kế."
+      },
+      {
+        "id": "strategy-034",
+        "topic": "Ra quyết định",
+        "text": "Phương án A nhận chắc 40 điểm. B có 50% nhận 120 điểm, 50% nhận 0. Phương án có kỳ vọng cao hơn?",
+        "options": [
+          "Không tính được",
+          "Hai bên bằng nhau",
+          "B",
+          "A"
+        ],
+        "answer": 2,
+        "explanation": "Kỳ vọng B = 0,5 × 30n = 15n, lớn hơn 10n; điều này không bảo đảm B thắng mỗi lần."
+      },
+      {
+        "id": "strategy-035",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Đường A dài 7 km, B dài 9 km, tốc độ và điều kiện như nhau. Muốn đến sớm nhất chọn gì?",
+        "options": [
+          "A",
+          "B",
+          "Không thể so sánh",
+          "Hai đường như nhau"
+        ],
+        "answer": 0,
+        "explanation": "Cùng tốc độ và điều kiện thì đường ngắn hơn có thời gian nhỏ hơn."
+      },
+      {
+        "id": "strategy-036",
+        "topic": "Bẫy xác suất",
+        "text": "Vé có xác suất thắng 1/6. Mua một vé, điều gì đúng?",
+        "options": [
+          "Chắc chắn thắng",
+          "Thắng và thua đều không thể",
+          "Chắc chắn thua",
+          "Có thể thua dù xác suất thắng khác 0"
+        ],
+        "answer": 3,
+        "explanation": "Xác suất giữa 0 và 1 biểu thị khả năng, không bảo đảm kết quả của một lần chơi."
+      },
+      {
+        "id": "strategy-037",
+        "topic": "Nghịch lý",
+        "text": "Hộp số 4 ghi “Câu ghi trên hộp này là sai”. Nếu coi câu này đúng thì dẫn tới gì?",
+        "options": [
+          "Nó luôn đúng không mâu thuẫn",
+          "Nó phải sai, tạo mâu thuẫn",
+          "Hộp rỗng chắc chắn",
+          "Không có tự tham chiếu"
+        ],
+        "answer": 1,
+        "explanation": "Câu tự phủ định: giả sử đúng thì nội dung của nó khẳng định chính nó sai."
+      },
+      {
+        "id": "strategy-038",
+        "topic": "Ra quyết định",
+        "text": "Đã mất 400 điểm cho kế hoạch không còn lợi ích tương lai. Quyết định tiếp theo nên dựa chủ yếu vào gì?",
+        "options": [
+          "Chỉ cảm giác tiếc tiền",
+          "Phải làm tiếp bằng mọi giá",
+          "Chi phí và lợi ích từ bây giờ",
+          "Chỉ số điểm đã mất"
+        ],
+        "answer": 2,
+        "explanation": "Chi phí đã chìm không thể thu hồi; quyết định nên so sánh chi phí và lợi ích tương lai."
+      },
+      {
+        "id": "strategy-039",
+        "topic": "Trò chơi đối kháng",
+        "text": "Trong trò chơi tổng bằng 0, người A được thêm 40 điểm. Người B thay đổi bao nhiêu điểm?",
+        "options": [
+          "0",
+          "40",
+          "-40",
+          "-4"
+        ],
+        "answer": 2,
+        "explanation": "Tổng thay đổi của hai người phải bằng 0 nên phần tăng của A là phần giảm của B."
+      },
+      {
+        "id": "strategy-040",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 6 công việc bằng nhau và 6 máy giống nhau. Mỗi việc mất 10 phút, không có chi phí khởi động. Thời gian ngắn nhất?",
+        "options": [
+          "1 phút",
+          "10 phút",
+          "20 phút",
+          "60 phút"
+        ],
+        "answer": 1,
+        "explanation": "Phân mỗi việc cho một máy chạy đồng thời; mỗi việc vẫn cần đủ 10 phút."
+      },
+      {
+        "id": "strategy-041",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 21 viên đá. Mỗi lượt lấy 1–3 viên, ai lấy viên cuối thắng. Đi trước nên lấy mấy viên để giữ thế thắng?",
+        "options": [
+          "Lấy bao nhiêu cũng thắng",
+          "1",
+          "3",
+          "2"
+        ],
+        "answer": 1,
+        "explanation": "Lấy 1 để để lại bội số của 4; sau mỗi lượt đối thủ lấy k, lấy 4−k."
+      },
+      {
+        "id": "strategy-042",
+        "topic": "Trò chơi đối kháng",
+        "text": "Có 20 viên đá, mỗi lượt lấy 1–3, ai lấy cuối thắng. Nếu cả hai tối ưu, ai thắng?",
+        "options": [
+          "Người đi sau",
+          "Không ai có chiến thuật",
+          "Luôn hòa",
+          "Người đi trước"
+        ],
+        "answer": 0,
+        "explanation": "Người đi sau có thể đáp lại mỗi lần lấy k bằng 4−k để luôn để lại bội số 4."
+      },
+      {
+        "id": "strategy-043",
+        "topic": "Bẫy xác suất",
+        "text": "Đồng xu cân bằng vừa ra ngửa 7 lần liên tiếp. Xác suất lần kế ra ngửa là?",
+        "options": [
+          "1",
+          "1/4",
+          "0",
+          "1/2"
+        ],
+        "answer": 3,
+        "explanation": "Các lần tung độc lập; lịch sử không làm đổi xác suất của lần kế."
+      },
+      {
+        "id": "strategy-044",
+        "topic": "Ra quyết định",
+        "text": "Phương án A nhận chắc 50 điểm. B có 50% nhận 150 điểm, 50% nhận 0. Phương án có kỳ vọng cao hơn?",
+        "options": [
+          "A",
+          "B",
+          "Hai bên bằng nhau",
+          "Không tính được"
+        ],
+        "answer": 1,
+        "explanation": "Kỳ vọng B = 0,5 × 30n = 15n, lớn hơn 10n; điều này không bảo đảm B thắng mỗi lần."
+      },
+      {
+        "id": "strategy-045",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Đường A dài 8 km, B dài 10 km, tốc độ và điều kiện như nhau. Muốn đến sớm nhất chọn gì?",
+        "options": [
+          "B",
+          "Hai đường như nhau",
+          "A",
+          "Không thể so sánh"
+        ],
+        "answer": 2,
+        "explanation": "Cùng tốc độ và điều kiện thì đường ngắn hơn có thời gian nhỏ hơn."
+      },
+      {
+        "id": "strategy-046",
+        "topic": "Bẫy xác suất",
+        "text": "Vé có xác suất thắng 1/7. Mua một vé, điều gì đúng?",
+        "options": [
+          "Chắc chắn thắng",
+          "Chắc chắn thua",
+          "Có thể thua dù xác suất thắng khác 0",
+          "Thắng và thua đều không thể"
+        ],
+        "answer": 2,
+        "explanation": "Xác suất giữa 0 và 1 biểu thị khả năng, không bảo đảm kết quả của một lần chơi."
+      },
+      {
+        "id": "strategy-047",
+        "topic": "Nghịch lý",
+        "text": "Hộp số 5 ghi “Câu ghi trên hộp này là sai”. Nếu coi câu này đúng thì dẫn tới gì?",
+        "options": [
+          "Hộp rỗng chắc chắn",
+          "Nó luôn đúng không mâu thuẫn",
+          "Nó phải sai, tạo mâu thuẫn",
+          "Không có tự tham chiếu"
+        ],
+        "answer": 2,
+        "explanation": "Câu tự phủ định: giả sử đúng thì nội dung của nó khẳng định chính nó sai."
+      },
+      {
+        "id": "strategy-048",
+        "topic": "Ra quyết định",
+        "text": "Đã mất 500 điểm cho kế hoạch không còn lợi ích tương lai. Quyết định tiếp theo nên dựa chủ yếu vào gì?",
+        "options": [
+          "Chỉ số điểm đã mất",
+          "Chỉ cảm giác tiếc tiền",
+          "Chi phí và lợi ích từ bây giờ",
+          "Phải làm tiếp bằng mọi giá"
+        ],
+        "answer": 2,
+        "explanation": "Chi phí đã chìm không thể thu hồi; quyết định nên so sánh chi phí và lợi ích tương lai."
+      },
+      {
+        "id": "strategy-049",
+        "topic": "Trò chơi đối kháng",
+        "text": "Trong trò chơi tổng bằng 0, người A được thêm 50 điểm. Người B thay đổi bao nhiêu điểm?",
+        "options": [
+          "-50",
+          "50",
+          "0",
+          "-5"
+        ],
+        "answer": 0,
+        "explanation": "Tổng thay đổi của hai người phải bằng 0 nên phần tăng của A là phần giảm của B."
+      },
+      {
+        "id": "strategy-050",
+        "topic": "Chiến thuật tối ưu",
+        "text": "Có 7 công việc bằng nhau và 7 máy giống nhau. Mỗi việc mất 10 phút, không có chi phí khởi động. Thời gian ngắn nhất?",
+        "options": [
+          "20 phút",
+          "1 phút",
+          "10 phút",
+          "70 phút"
+        ],
+        "answer": 2,
+        "explanation": "Phân mỗi việc cho một máy chạy đồng thời; mỗi việc vẫn cần đủ 10 phút."
+      }
+    ]
+  }
+]

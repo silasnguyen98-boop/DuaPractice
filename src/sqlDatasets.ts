@@ -1,3 +1,5 @@
+import marketingFixtures from './sqlMarketingData.json' with {type:'json'}
+import marketingSchema from './sqlMarketingSchema.json' with {type:'json'}
 import advancedFixtures from './sqlAdvancedData.json' with { type: 'json' }
 import { sqlTables, sqlFixtures, type SqlLesson } from './sqlLessons'
 const relations = [
@@ -7,6 +9,7 @@ const relations = [
   { tables: ['Regions','Customers'], text: 'Regions.RegionID → Customers.Region' },
 ]
 export function getSqlDataset(lesson: SqlLesson) {
+  if(lesson.datasetId==='marketing')return {id:'marketing',title:'Bộ dữ liệu Marketing · 11 bảng',tables:marketingFixtures[0].tables,relations:marketingSchema.relations,units:marketingSchema.conventions}
   const source = lesson.engine === 'sqlserver' ? advancedFixtures[0].tables : sqlTables
   const names = lesson.tables ?? source.map(table => table.name)
   const tables = source.filter(table => names.includes(table.name))
@@ -16,7 +19,7 @@ export function getSqlDataset(lesson: SqlLesson) {
 }
 export function getSqlFixtures(lesson: SqlLesson) {
   const names = getSqlDataset(lesson).tables.map(table => table.name)
-  return (lesson.engine === 'sqlserver' ? advancedFixtures : sqlFixtures).map(fixture => ({ ...fixture, tables: fixture.tables.filter(table => names.includes(table.name)) }))
+  return (lesson.datasetId==='marketing'?marketingFixtures:lesson.engine === 'sqlserver' ? advancedFixtures : sqlFixtures).map(fixture => ({ ...fixture, tables: fixture.tables.filter(table => names.includes(table.name)) }))
 }
 const schemaCache = new Map<string, Record<string,string[]>>()
 export function getSqlSchema(lesson: SqlLesson) {

@@ -35,7 +35,7 @@ export default function CourseEnrollmentProvider({ children }: { children: React
         if (intent && (!Number.isFinite(intent.createdAt) || Date.now()-intent.createdAt > 900000)) { sessionStorage.removeItem(enrollmentIntentKey); intent = null }
         if (userId && intent?.returnTo === window.location.pathname + window.location.search + window.location.hash && !intent.course.startsWith('classes/') && courses.some(course => course.id === intent?.course)) {
           sessionStorage.removeItem(enrollmentIntentKey)
-          if (!enrollments.some(item => item.course === intent?.course) || ((user?.role === 'student' || user?.role === 'admin') && enrollments.some(item => item.course === intent?.course && item.status !== 'approved'))) {
+          if (!enrollments.some(item => item.course === intent?.course) || ((['plus','student','admin'].includes(user?.role ?? '') && (user?.role !== 'plus' || /^(theory|practice)\//.test(intent?.course ?? ''))) && enrollments.some(item => item.course === intent?.course && item.status !== 'approved'))) {
             const response = await fetch('/api/learning/enrollments', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({course:intent.course}), signal: controller.signal })
             if (!response.ok) throw new Error('Chưa ghi danh được sau đăng nhập. Vui lòng thử lại.')
             const result = await response.json() as {enrollment:Enrollment}

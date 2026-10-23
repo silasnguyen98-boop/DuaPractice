@@ -1,3 +1,4 @@
+import {sqlMarketingLessons,sqlMarketingTitle} from './sqlMarketingLessons'
 import elearningCatalog from './elearningCatalog.json'
 import {productAnalyticsCourse,productAnalyticsTitle,productAnalyticsLessons} from './productAnalyticsCatalog'
 import {operationsAnalyticsCourse,operationsAnalyticsTitle,operationsAnalyticsLessons} from './operationsAnalyticsCatalog'
@@ -56,6 +57,7 @@ export const learningCourses: LearningCourse[] = [
   { id: 'practice/python-thinking', title: '150 bài tập luyện tư duy với Python', kind: 'Thực hành', lessons: pythonThinkingLessons },
   { id: 'practice/python-visualization', title: 'Trực quan hóa dữ liệu bằng Python', kind: 'Thực hành', lessons: pythonVisualizationLessons },
   { id: 'practice/sql', title: 'SQL Cơ bản', kind: 'Thực hành', lessons: sqlLessons },
+  {id:'practice/sql-marketing',title:sqlMarketingTitle,kind:'Thực hành',lessons:sqlMarketingLessons},
   { id: 'practice/sql-advanced', title: 'SQL nâng cao', kind: 'Thực hành', lessons: sqlAdvancedLessons },
   ...(['python', 'sql'] as const).map(language => ({ id: `theory/${language}`, title: courseTitles[language], kind: 'Lý thuyết', lessons: knowledgeTopics.filter(topic => topic.language === language && !topic.id.startsWith('statistics-')) })),
   { id: 'theory/da101', title: courseTitles['da101'], kind: 'Lý thuyết', lessons: da101Lessons },

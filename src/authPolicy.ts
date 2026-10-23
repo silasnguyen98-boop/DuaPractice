@@ -17,6 +17,7 @@ export const actionLabels: Record<ProtectedAction, string> = {
 export function canUseAction(user: { role: string; hackerRankAccess?: boolean } | null, action: ProtectedAction) {
   if (!user) return false
   if (action === 'hackerrank-guide') return user.hackerRankAccess === true
-  if (action === 'practice' || action === 'certificate-guide') return user.role === 'student' || user.role === 'admin'
+  if (action === 'practice') return ['plus','student','admin'].includes(user.role)
+  if (action === 'certificate-guide') return user.role === 'student' || user.role === 'admin'
   return true
 }

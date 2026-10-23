@@ -40,7 +40,7 @@ function sameResult(actual: SqlResult, expected: SqlResult, ordered: boolean) {
   return JSON.stringify(actual.columns) === JSON.stringify(expected.columns) && JSON.stringify(rows(actual)) === JSON.stringify(rows(expected))
 }
 export async function executeSql(code: string, lesson: SqlLesson, check: boolean): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
-  if (lesson.engine === 'sqlserver') return executeSqlServerExample(code, lesson.id, check)
+  if (lesson.engine === 'sqlserver') return executeSqlServerExample(code, lesson.id, check,lesson.datasetId==='marketing'?'sql-marketing':'sql-advanced')
   const sqlFixtures = getSqlFixtures(lesson)
   const SQL = await getRuntime()
   const db = createDatabase(SQL, sqlFixtures[0].tables)
@@ -79,8 +79,8 @@ export async function executeSqlExample(code: string, tables: SqlTable[]): Promi
   } finally { db.close() }
 }
 
-export async function executeSqlServerExample(code: string, lessonId: string, check = false): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
-  const response = await fetch('/api/practice/sql-advanced/execute', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, code, check }) })
+export async function executeSqlServerExample(code: string, lessonId: string, check = false,course='sql-advanced'): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
+  const response = await fetch(`/api/practice/${course}/execute`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, code, check }) })
   const data = await response.json()
   if (!response.ok) throw new Error(data.error || 'SQL Server lab tạm thời gián đoạn.')
   return data

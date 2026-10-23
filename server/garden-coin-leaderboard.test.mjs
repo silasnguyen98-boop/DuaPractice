@@ -66,3 +66,21 @@ test('legacy wallet balance is preserved in the coin ledger once, independently 
   assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM garden_coin_events WHERE event='opening'").get().n,1)
  }finally{store.close();rmSync(dir,{recursive:true,force:true})}
 })
+
+test('wealth top ten ranks lifetime earned DUA, preserves spending, ties and personal rank',()=>{
+ const store=createStore(':memory:')
+ try{
+  const users=Array.from({length:12},(_,i)=>signIn(store,`wealth-${i}`))
+  users.forEach((user,i)=>store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(user.id,'earned',120-i*10,1))
+  store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(users[0].id,'spent',-100,2)
+  let board=store.wealthLeaderboard(users[11].id)
+  assert.equal(board.entries.length,10)
+  assert.equal(board.entries[0].points,120)
+  assert.equal(board.currentUser.rank,12)
+  store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(users[1].id,'bonus',10,3)
+  board=store.wealthLeaderboard(users[1].id)
+  assert.equal(board.entries[0].rank,1)
+  assert.equal(board.entries[1].rank,1)
+  assert.equal(board.currentUser.rank,1)
+ }finally{store.close()}
+})

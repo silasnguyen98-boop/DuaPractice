@@ -1,6 +1,12 @@
 import { test, expect, type Page } from '@playwright/test'
 import { practiceCatalog } from '../src/practiceCatalog'
 async function setup(page: Page, member = false) {
+  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:practiceCatalog.map(card=>({id:card.course,title:card.title,mode:card.membersOnly?'approval':'open'}))}}))
+  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:practiceCatalog.map(card=>({course:card.course,status:'approved'}))}}))
+  await page.route('**/api/learning/badges',r=>r.fulfill({json:{badges:[]}}))
+  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
+  await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{coins:0,version:1}}}))
+
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: member ? { id: 'practice-student', name: 'Học viên', email: 'student@example.test', role: 'student' } : null } }))
   await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
 }

@@ -1,0 +1,206 @@
+/* Arcade shapes, illustrated stages and tactile controls. Scoped to Arena. */
+.dua-arena-shell{color-scheme:light;color:#233f2e;background:#f6f8f2!important;background-image:radial-gradient(#73957916 1px,transparent 1px)!important;background-size:20px 20px!important}
+.dua-arena-main{--arena-muted:#64786b;--arena-line:#b8ccba;--arena-cyan:#28764f;color:#233f2e;max-width:1260px;padding-top:24px}
+.dua-arena-main .arena-topline{margin-bottom:22px}.dua-arena-main .arena-live{background:#e3f1df;border:2px solid #4c7253;border-radius:8px;color:#28643b;padding:6px 10px;box-shadow:0 3px 0 #ccdfc7;font-size:10px}
+.dua-arena-main .arena-hero{position:relative;isolation:isolate;border:3px solid #45694d;border-bottom-width:7px;border-radius:20px;padding:30px 36px;margin-bottom:30px;background:#e6f1dc;min-height:230px;overflow:hidden}
+.dua-arena-main .arena-hero:before{display:block;content:'';position:absolute;z-index:-1;right:35px;top:-90px;width:390px;height:390px;border:55px solid #ffffff55;border-radius:50%;background:#ffffff22;mask-image:none}
+.dua-arena-main .arena-hero h1{font-size:62px;letter-spacing:-2px;font-weight:950;line-height:1.08;color:#264d35;text-shadow:0 3px 0 #ffffff;margin:12px 0 17px}
+.dua-arena-main .arena-hero h1>span{color:#348553}.arena-lobby-kicker{display:flex;align-items:center;gap:8px;color:#5b7a61;font-size:10px;letter-spacing:1.5px;font-weight:700}
+.dua-arena-main .arena-hero-copy>p{font-size:15px;color:#4b6b55;margin-bottom:18px;line-height:1.5}
+.arena-game-rules{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.arena-game-rules>span{display:inline-flex;align-items:center;gap:6px;color:#45654e;background:#f8fcf3;border:1px solid #b8cfad;border-radius:6px;font-size:10px;padding:6px 9px}
+.dua-arena-main .arena-hero-art{position:relative;margin:0 30px 0 20px;align-self:center}.dua-arena-main .arena-hero-art:before{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:#efc76b;border:3px solid #56764e;box-shadow:0 6px 0 #cbddb9;top:25px;z-index:-1}
+.dua-arena-main .arena-hero-art>img{width:205px;height:215px;filter:drop-shadow(0 7px 0 #071b2c44)}.dua-arena-main .arena-hero-art>span{background:#f9fcf3;border:1px solid #b3cba6;color:#4b6b4f;border-radius:6px;padding:5px 12px;font-size:10px;margin-top:-7px}
+.dua-arena-main .arena-section-title{margin-bottom:18px}.dua-arena-main .arena-section-title h2{font-size:22px;color:#264d35;letter-spacing:-.4px}.dua-arena-main .arena-section-title p{color:#617969}
+.arena-lobby-layout{gap:22px;grid-template-columns:minmax(0,1fr) 288px}.arena-lobby-layout .arena-room-grid{gap:18px}
+.dua-arena-main .arena-room{--stage-color:#436985;--stage-light:#96c5dd;position:relative;display:flex;overflow:hidden;padding:0 19px 19px;background:#fffef9;border:3px solid #496c53;border-bottom-width:7px;border-radius:16px;min-height:0;box-shadow:none;transition:transform .15s,filter .15s}
+.dua-arena-main .arena-room:hover{background:#fffef9;border-color:#2f754a;transform:translateY(-3px);box-shadow:none;filter:brightness(1.06)}.dua-arena-main .arena-room:active{transform:translateY(3px);border-bottom-width:4px}
+.dua-arena-main .arena-math{--stage-color:#f7e9bc;--stage-light:#ffffff}.dua-arena-main .arena-sql{--stage-color:#d7eddf;--stage-light:#ffffff}.dua-arena-main .arena-python{--stage-color:#dceaf6;--stage-light:#ffffff}.dua-arena-main .arena-logic{--stage-color:#e9dff2;--stage-light:#ffffff}.dua-arena-main .arena-powerbi{--stage-color:#f7e1cc;--stage-light:#ffffff}
+.arena-card-scene{height:145px;position:relative;display:flex;justify-content:center;align-items:center;background:var(--stage-color);margin:0 -19px 18px;isolation:isolate;border-bottom:2px solid #94af91;overflow:hidden}
+.arena-card-scene:before{content:'';position:absolute;z-index:-1;width:140px;height:140px;border-radius:50%;background:var(--stage-light);opacity:.45;top:20px}.arena-room-art{height:142px;width:246px;max-width:100%;position:relative}
+.arena-stage-number{position:absolute;top:12px;left:14px;font-size:12px;font-weight:850;color:#68836a;font-variant-numeric:tabular-nums;letter-spacing:1px}.arena-card-status{position:absolute;bottom:10px;right:12px;background:#fffff4e6;color:#4a6650;border:1px solid #9eb59a;border-radius:5px;padding:4px 6px;font-size:7px;font-weight:750;letter-spacing:.6px}.arena-card-status.is-playing{background:#c3edb7;color:#183a2f;border-color:#0e302a}
+.dua-arena-main .arena-room-top{position:absolute;right:15px;top:12px;margin:0}.dua-arena-main .arena-room-icon{display:none}.dua-arena-main .arena-room-count{color:#45644b;font-size:10px;background:#fffef2e8;padding:4px 7px;border-radius:5px}
+.dua-arena-main .arena-room h3{font-size:22px;color:#284d34;font-weight:800;letter-spacing:-.3px;margin-bottom:7px;text-shadow:none}.dua-arena-main .arena-room>p{font-size:11px;color:#65776b;margin-bottom:16px;min-height:0}
+.dua-arena-main .arena-room-bottom{border:0;gap:13px;padding-top:0}.dua-arena-main .arena-room-start{background:#edf5e8;border:1px solid #c1d3b8;border-radius:7px;padding:8px 9px;min-height:37px;font-size:11px!important;color:#47684f!important}.dua-arena-main .arena-room-start>svg{color:#7a692b}
+.dua-arena-main .arena-enter{align-self:stretch;justify-content:center;background:#f7cc69;border:2px solid #102b40;border-bottom:5px solid #102b40;border-radius:9px;padding:9px 13px;color:#152c3e;font-size:13px;font-weight:800;gap:9px;line-height:1.5}.dua-arena-main .arena-enter svg{width:17px;height:17px}
+.dua-arena-main .arena-ranking{border:3px solid #496c53;border-bottom-width:7px;border-radius:16px;background:#fffdf4;padding:20px 15px;color:#22394c}.dua-arena-main .arena-ranking h2{color:#19364c;font-weight:850;font-size:18px}.dua-arena-main .arena-ranking>header{color:#946a1e;gap:10px}.arena-board-trophy{width:43px;height:45px;background:#f3ce73;border:2px solid #17354b;border-bottom-width:4px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}.arena-board-kicker{display:block;font-size:8px;letter-spacing:1px;color:#617482;margin-bottom:4px;font-weight:700}
+.dua-arena-main .arena-ranking>p{color:#697a81;font-size:10px;margin-top:15px;margin-bottom:16px}.dua-arena-main .arena-ranking li{border:1px solid #d7d8cd;background:#fffaf0;border-radius:9px;margin-bottom:8px;padding:11px 7px;box-shadow:0 2px 0 #c7cbbb}.dua-arena-main .arena-ranking li.is-you{background:#d8ebce;border:1px solid #9bb894}.dua-arena-main .arena-ranking li>strong{color:#243c4e;font-size:11px;font-weight:650}.dua-arena-main .arena-ranking li>strong>small{color:#43795c}.dua-arena-main .arena-ranking .arena-player-matches{color:#798985;font-weight:400}.dua-arena-main .arena-player-initial{background:#dce5e6;border:1px solid #b2c3c7;color:#335264;border-radius:8px;font-weight:750}.dua-arena-main .arena-player-score{color:#92641c;font-size:19px}.dua-arena-main .arena-player-score>small{color:#75867e}.dua-arena-main .arena-rank{color:#75867e;font-weight:750}.dua-arena-main .arena-rank.rank-1{color:#94661f}.dua-arena-main .arena-rank.rank-2{color:#566f83}.dua-arena-main .arena-rank.rank-3{color:#a16d52}.dua-arena-main .arena-ranking footer{border-top-color:#cfd5c9;color:#6b7e7a;font-size:9px}.dua-arena-main .arena-empty-players{color:#8a9b96}.dua-arena-main .arena-personal-rank{border-top-color:#bbcbbb;color:#41674f}
+.dua-arena-main .arena-battle-panel{border:3px solid #496c53;border-bottom-width:7px;border-radius:17px;background:#fffef9}.dua-arena-main .arena-answer{background:#f8faef;color:#1b3549;border:2px solid #102b40;border-bottom-width:5px;font-weight:600}.dua-arena-main .arena-answer>span{background:#d0dcda;color:#284656;border:1px solid #a2b7ba}.dua-arena-main .arena-answer:hover:enabled{background:#fff6d9;border-color:#102b40}.dua-arena-main .arena-answer.is-selected{background:#f8d989;border-color:#102b40;box-shadow:inset 0 0 0 2px #cb9c40}.dua-arena-main .arena-answer.is-correct{background:#b4dfad;border-color:#295f45}.dua-arena-main .arena-answer.is-wrong{background:#f0b5a8;border-color:#874c48}.dua-arena-main .arena-primary{border:2px solid #102b40;border-bottom-width:5px;background:#f7cc69;color:#152c3e;border-radius:9px;font-weight:800}.dua-arena-main .arena-primary:disabled{background:#e6eadf;color:#7c8b7a;border-color:#bac9b4}.dua-arena-main .arena-question{color:#254732;font-weight:750}.dua-arena-main .arena-tag{background:#edf5e8;border:1px solid #bdcfb6;color:#47684f}.dua-arena-main .arena-big-countdown{color:#2e7c47;text-shadow:0 3px 0 #e3efda;font-weight:850}.dua-arena-main .arena-time-track{height:7px;border:1px solid #bdcfb6;background:#e5eddf}.dua-arena-main .arena-time-track>span{background:#6ea466}.dua-arena-main .arena-rules{color:#687e6c}
+@media(max-width:900px){.arena-lobby-layout{grid-template-columns:1fr}.dua-arena-main .arena-lobby-ranking{position:static}.dua-arena-main .arena-ranking li>strong{max-width:none}.dua-arena-main .arena-lobby-ranking ol{max-height:450px}}
+@media(max-width:700px){.dua-arena-main .arena-hero{padding:23px 19px;min-height:210px;border-radius:16px;gap:0}.dua-arena-main .arena-hero h1{font-size:40px;letter-spacing:-1.7px}.arena-lobby-kicker{font-size:7px;letter-spacing:1px;gap:4px}.arena-lobby-kicker svg{width:12px}.dua-arena-main .arena-hero-copy>p{font-size:12px;max-width:160px}.arena-game-rules{gap:5px;max-width:215px}.arena-game-rules>span{font-size:8px;padding:4px 6px}.arena-game-rules svg{width:11px}.dua-arena-main .arena-hero-art{margin:0 -12px 0 0;align-self:center}.dua-arena-main .arena-hero-art>img{width:125px;height:155px}.dua-arena-main .arena-hero-art:before{width:100px;height:100px;top:23px}.dua-arena-main .arena-hero-art>span{font-size:8px;padding:4px 7px}.dua-arena-main .arena-section-title h2{font-size:19px}.arena-lobby-layout .arena-room-grid{gap:12px}.dua-arena-main .arena-room{padding:0 12px 13px;min-height:0;border-radius:13px}.arena-card-scene{margin:0 -12px 14px;height:115px}.arena-room-art{height:105px;width:180px}.arena-stage-number{top:9px;left:9px;font-size:10px}.arena-card-status{right:7px;bottom:7px;font-size:6px;padding:3px 4px}.dua-arena-main .arena-room-top{top:9px;right:8px}.dua-arena-main .arena-room-count{font-size:8px;gap:3px;padding:3px 5px}.dua-arena-main .arena-room-count svg{width:10px}.dua-arena-main .arena-room h3{font-size:18px}.dua-arena-main .arena-room>p{font-size:10px;line-height:1.6;min-height:32px;margin-bottom:12px}.dua-arena-main .arena-room-start{font-size:9px!important;padding:7px 6px;min-height:45px;gap:5px}.dua-arena-main .arena-enter{font-size:11px;padding:7px 9px}.dua-arena-main .arena-room-bottom{gap:9px}.dua-arena-main .arena-match-title h1{color:#264d35}.dua-arena-main .arena-ranking{padding:18px 14px}}
+@media(max-width:360px){.dua-arena-main .arena-hero h1{font-size:34px}.dua-arena-main .arena-hero-art>img{width:100px;height:130px}.dua-arena-main .arena-hero-art:before{width:80px;height:80px}.arena-game-rules{max-width:160px}.arena-lobby-layout .arena-room-grid{grid-template-columns:1fr}.arena-card-scene{height:132px}.arena-room-art{height:132px;width:235px}.dua-arena-main .arena-room>p{min-height:0}.dua-arena-main .arena-room-start{min-height:35px}}
+@media(prefers-reduced-motion:reduce){.dua-arena-main .arena-room{transition:none}}
+.dua-arena-main .arena-lobby-ranking>header>.arena-board-trophy{margin-left:0;color:#805715;font-size:inherit;letter-spacing:0}
+.dua-arena-main .arena-ranking>header>span:not(.arena-board-trophy){color:#4e795f}
+
+/* Light surfaces cover every state, including feedback, reconnect and results. */
+.dua-arena-main .arena-back,.dua-arena-main .arena-section-title>span{color:#617767}
+.dua-arena-main .arena-match-title h1,.dua-arena-main .arena-waiting h2,.dua-arena-main .arena-result h2{color:#264d35}
+.dua-arena-main .arena-eyebrow,.dua-arena-main .arena-quiz-host strong{color:#34784b}
+.dua-arena-main .arena-quiz-host div>span,.dua-arena-main .arena-result>p,.dua-arena-main .arena-waiting>p{color:#687b69}
+.dua-arena-main .arena-tag small{color:#70836b}
+.dua-arena-main .arena-timer{color:#28765b}.dua-arena-main .arena-timer small{color:#6a7e6d}.dua-arena-main .arena-timer-urgent{color:#a85a25}
+.dua-arena-main .arena-waiting-rules{border-top-color:#d6e1cf}.dua-arena-main .arena-waiting-rules span{color:#5c765f}
+.dua-arena-main .arena-result>strong{color:#347e4a}.dua-arena-main .arena-result>strong>small{color:#7a8f77}
+.dua-arena-main .arena-feedback{background:#eaf5e3;border-color:#b0cc9f;color:#3e6746}.dua-arena-main .arena-feedback small{color:#5e7b5d}
+.dua-arena-main .arena-answer-saved{color:#337448}.dua-arena-main .arena-answer-saved small{color:#6b806b}
+.dua-arena-main .arena-error,.dua-arena-main .arena-connection-warning{background:#fff3e7;border-color:#dfc4a1;color:#87552e}.dua-arena-main .arena-error button{border-color:#bd9366;color:#754b26}
+.dua-arena-main .arena-loading{background:#fffef8;border-color:#c4d5bb;color:#627b61}
+.dua-arena-main .arena-empty-players{color:#657b69}
+.dua-arena-main button:focus-visible{outline-color:#267b4d}
+
+/* Keep connection and answer states readable on the light Arena surfaces. */
+.dua-arena-main .arena-live.is-offline{color:#76551f;background:#fff3dc;border-color:#d7bc87;box-shadow:0 3px 0 #eadbc0}
+.dua-arena-main .arena-quiz-actions{color:#64786b}
+.dua-arena-main .arena-result>svg{color:#94661f}
+.dua-arena-main .arena-answer.is-selected>span{background:#f5e2ac;color:#654b18;border-color:#b99b55}
+.dua-arena-main .arena-answer.is-correct>span{background:#e5f4de;color:#295f45;border-color:#78a96b}
+.dua-arena-main .arena-answer.is-wrong>span{background:#fde7df;color:#874c48;border-color:#c68c7f}
+
+/* Public and invitation rooms share the same light Arena controls. */
+.arena-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.dua-arena-main .arena-modes button{display:grid;grid-template-columns:24px 1fr;gap:6px 10px;text-align:left;border:2px solid #c2d3b9;border-radius:12px;padding:18px;background:#fffef9;color:#48634c;cursor:pointer}
+.arena-modes button svg{grid-row:span 2;align-self:center}.arena-modes button strong{font-size:16px}.arena-modes button span{font-size:12px;line-height:1.6}
+.dua-arena-main .arena-modes button[aria-pressed=true]{border-color:#39754d;background:#e6f1dc;box-shadow:0 3px 0 #c6daba}
+.arena-mode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}.arena-mode-toolbar p{font-size:12px;color:#536e58;line-height:1.7;margin:0}
+.dua-arena-main .arena-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;padding:10px 15px;border:2px solid #496c53;border-radius:9px;background:#fffef9;color:#315e3e;font-weight:700;cursor:pointer}
+.dua-arena-main .arena-share:hover{background:#e6f1dc}.dua-arena-main .arena-room:disabled{cursor:wait;opacity:.65}
+.arena-share-message{padding:14px 16px;border:1px solid #b0cc9f;border-radius:10px;background:#eaf5e3;color:#3e6746;font-size:13px;line-height:1.6;margin-bottom:18px}
+.arena-share-message input{display:block;width:100%;box-sizing:border-box;background:#fffef9;color:#254732;border:1px solid #b0cc9f;border-radius:6px;padding:10px;margin-top:10px;font:inherit}
+@media(max-width:550px){.arena-modes{gap:10px}.dua-arena-main .arena-modes button{padding:13px 10px;grid-template-columns:1fr;gap:6px}.arena-modes button svg{grid-row:auto}.arena-modes button strong{font-size:14px}.arena-modes button span{font-size:11px}.arena-mode-toolbar{align-items:flex-start;flex-wrap:wrap;gap:10px}.dua-arena-main .arena-share{font-size:12px}}
+
+/* A calm teacher and a short, readable speech bubble in every match state. */
+.dua-arena-main .arena-hero-art:before{background:#f3e6b4;border:0;box-shadow:none}
+.dua-arena-main .arena-hero-art>img{filter:none;object-fit:contain}
+.arena-teacher{display:flex;align-items:center;gap:16px;width:100%;min-width:0;margin:0 0 25px;text-align:left;color:#31543c}
+.arena-teacher>img{width:90px;height:112px;flex-shrink:0;object-fit:contain;animation:arena-teacher-hello .5s ease-out}
+.arena-teacher-bubble{position:relative;flex:1;min-width:0;border:1px solid #ccdcc0;border-radius:16px 16px 16px 4px;background:#f1f6e9;padding:14px 17px}
+.arena-teacher-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.arena-teacher-heading>strong{font-size:13px;color:#39754d}
+.arena-teacher-bubble>p{font-size:14px;line-height:1.7;margin:8px 0 0;color:#435f49;overflow-wrap:anywhere}
+.arena-teacher.is-urgent .arena-teacher-bubble{background:#fff5df;border-color:#e5cf9b}.arena-teacher.is-urgent .arena-teacher-bubble>p{color:#8a5e2a}
+.arena-waiting>.arena-teacher{max-width:540px;margin:10px auto 25px}.arena-waiting>.arena-teacher>img{width:125px;height:155px}
+.arena-result>.arena-teacher{max-width:580px;margin-bottom:28px}
+@keyframes arena-teacher-hello{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.arena-teacher{gap:10px;margin-bottom:19px}.arena-teacher>img{width:60px;height:83px}.arena-teacher-bubble{padding:11px 12px;border-radius:12px 12px 12px 3px}.arena-teacher-bubble>p{font-size:12px;line-height:1.65}.arena-teacher-heading{gap:6px}.arena-teacher-heading>strong{font-size:12px}.arena-waiting>.arena-teacher>img{width:75px;height:100px}}
+@media(prefers-reduced-motion:reduce){.arena-teacher>img{animation:none}}
+
+.arena-participants{display:flex;align-items:center;gap:12px;margin:17px 0;color:#526857;font-size:14px}.arena-avatar-stack{display:flex;padding-left:6px}.arena-avatar-stack>span{display:grid;place-items:center;width:35px;height:35px;border:2px solid #fff;border-radius:50%;margin-left:-6px;background:#ed4285;color:white;font-size:15px;font-weight:650}.arena-avatar-stack>span:nth-child(2){background:#479883}.arena-avatar-stack>span:nth-child(3){background:#0095cf}.arena-bank-size{display:block;color:#55724e;font-size:10px;font-weight:650;margin-bottom:8px}.dua-arena-main .arena-excel{--stage-color:#d7eddf;--stage-light:#fff}.dua-arena-main .arena-technology{--stage-color:#dceaf6;--stage-light:#fff}.dua-arena-main .arena-strategy{--stage-color:#e9dff2;--stage-light:#fff}
+.arena-avatar-stack>span{position:relative;overflow:hidden}.arena-avatar-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arena-result .arena-coin-reward{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:#8b671d;background:#fff2c9;border:1px solid #e5d49e;border-radius:9px;padding:12px}.arena-coin-reward b{font-size:16px}
+.arena-random-room{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:20px 0}.arena-random-room>button{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border:2px solid #2e6952;border-bottom-width:4px;border-radius:12px;background:#377859;color:#fff;font:inherit;font-weight:700;cursor:pointer}.arena-random-room>button:disabled{opacity:.55;cursor:default}.arena-random-room>button:focus-visible{outline:3px solid #d2a94d;outline-offset:3px}.arena-random-room>p{font-size:13px;color:#657a69;margin:0}.arena-random-message{padding:14px 18px;background:#fff7df;border:1px solid #e4d7a8;border-radius:10px;color:#745c2e;line-height:1.7}
+
+/* Compact live room shortcuts below random room selection. */
+.arena-popular-rooms{margin:0 0 22px}
+.arena-popular-rooms>div{display:flex;flex-wrap:wrap;gap:8px}
+.arena-popular-rooms button{display:flex;align-items:center;gap:10px;max-width:100%;padding:10px 12px;border:1px solid #cbdcc5;border-radius:10px;background:#f5faef;color:#2d5539;text-align:left;font:inherit;cursor:pointer}
+.arena-popular-order{display:grid;place-items:center;flex-shrink:0;width:24px;height:24px;border-radius:7px;background:#e7efda;color:#688341;font-size:11px;font-weight:700}
+.arena-popular-rooms strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.arena-popular-rooms small{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:#4f7b51}
+.arena-popular-rooms button>svg{flex-shrink:0}
+.arena-popular-rooms button:hover{border-color:#67966a;background:#edf5e7}
+.arena-popular-rooms button:focus-visible{outline:3px solid #d2a94d;outline-offset:3px}
+.arena-popular-rooms button:disabled{opacity:.5;cursor:default}
+
+/* The lobby keeps room selection above the fold; editors open in a dialog. */
+.dua-arena-main .arena-hero-compact{min-height:0;padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-width:1px;border-bottom-width:3px}
+.dua-arena-main .arena-hero-compact:before{display:none}
+.dua-arena-main .arena-hero-compact h1{font-size:32px;margin:0 0 8px;letter-spacing:-1px}
+.arena-lobby-actions{display:flex;gap:8px;flex-wrap:wrap}
+.arena-lobby-actions button,.arena-community-empty button{padding:10px 14px;border:1px solid #a6bda3;border-radius:9px;background:#fffdf5;color:#315b3d;font:inherit;font-size:13px;cursor:pointer}
+.arena-lobby-actions .arena-primary{background:#377859;color:white}
+.dua-arena-main .arena-random-room{margin:12px 0}
+.dua-arena-main .arena-compact-tabs{display:flex;gap:8px;margin:12px 0}
+.dua-arena-main .arena-compact-tabs button{display:flex;align-items:center;gap:8px;padding:10px 15px;min-height:0;font-size:13px}
+.arena-compact-tabs small{padding:2px 6px;border-radius:5px;background:#e4eddb}
+.dua-arena-main .arena-compact-layout{display:block}
+.dua-arena-main .arena-compact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dua-arena-main .arena-compact-room{display:flex;flex-direction:row;align-items:center;gap:10px;padding:14px 12px;min-height:96px;border-width:1px;border-bottom-width:3px;border-radius:11px;text-align:left}
+.arena-compact-room>svg{flex-shrink:0}
+.arena-compact-room-copy{flex:1;min-width:0}
+.dua-arena-main .arena-compact-room h3{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}
+.arena-compact-room small{display:block;font-size:10px;color:#667a63;line-height:1.5}
+.dua-arena-main .arena-compact-room .arena-bank-size{position:static;font-size:10px;margin:0 0 3px;display:block}
+.arena-compact-icon{color:#4a8058;flex-shrink:0}
+.arena-board-details,.arena-rules-details{margin-top:14px;border-top:1px solid #d1ddc8;padding-top:12px;font-size:12px;color:#536c55}
+.arena-board-details>summary{display:flex;gap:8px;align-items:center;cursor:pointer}
+.arena-board-details summary:after{content:'＋';margin-left:8px}.arena-board-details[open] summary:after{content:'−'}
+.arena-board-details .arena-lobby-ranking{position:static;margin-top:12px;max-width:560px}
+.arena-rules-details summary{cursor:pointer}.arena-rules-details p{line-height:1.7;max-width:800px}
+.arena-community-empty{grid-column:1/-1;padding:20px;text-align:center;border:1px dashed #b3c6a7;border-radius:12px}
+.arena-create-dialog{width:min(650px,calc(100% - 24px));max-height:85dvh;overflow-y:auto;box-sizing:border-box;border:1px solid #9db696;border-radius:16px;padding:20px;background:#f9fbf3;color:#2e5137;box-shadow:0 20px 70px #18392233}
+.arena-create-dialog::backdrop{background:#15291e77}
+.arena-create-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.arena-create-dialog h2{font-size:19px;margin:0}
+.arena-create-dialog button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid #b6c9aa;border-radius:8px;background:#edf4e4;color:#31583b;font:inherit;font-size:12px;cursor:pointer}
+.arena-create-dialog button:disabled{opacity:.55;cursor:default}
+.arena-create-dialog button:focus-visible{outline:3px solid #d2a94d;outline-offset:2px}
+.arena-create-dialog nav{display:flex;gap:8px;margin-bottom:16px}.arena-create-dialog nav [aria-pressed=true],.arena-create-dialog button[type=submit]{background:#377859;color:#fff}
+.arena-create-dialog label{display:block;font-size:12px;margin:12px 0}
+.arena-create-dialog input,.arena-create-dialog textarea,.arena-create-dialog select{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #b5c5a8;border-radius:7px;background:#fffef8;color:#2c4831;font:inherit;margin-top:6px}
+.arena-create-dialog textarea{resize:vertical;min-height:64px}.arena-create-dialog p{font-size:12px;line-height:1.6}
+.arena-create-dialog footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding-top:14px;position:sticky;bottom:-20px;background:#f9fbf3;padding-bottom:12px}
+.arena-question-editor fieldset{border:1px solid #c8d5bd;border-radius:10px;padding:10px 14px;margin:14px 0}.arena-question-editor legend{font-size:13px;font-weight:700}
+.arena-option-editor{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.arena-my-sets article{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #dce4d4;font-size:13px}.arena-my-sets small{display:block;font-size:11px;margin-top:5px}
+@media(max-width:950px){.dua-arena-main .arena-compact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dua-arena-main .arena-hero-compact{padding:14px;flex-wrap:wrap;gap:10px}.dua-arena-main .arena-hero-compact h1{font-size:27px}.dua-arena-main .arena-hero-compact .arena-game-rules{max-width:none}.dua-arena-main .arena-compact-room{padding:12px 9px;gap:7px;min-height:87px}.dua-arena-main .arena-compact-room h3{font-size:13px}.arena-compact-icon svg{width:18px}.arena-compact-room>svg{width:13px}.arena-option-editor{grid-template-columns:1fr}.arena-create-dialog{padding:15px}.arena-create-dialog footer{bottom:-15px}}
+
+.dua-arena-main .arena-compact-room .arena-bank-size{display:none}
+
+/* Restore Dứa and illustrated game rooms while keeping the new creation tools. */
+.dua-arena-main .arena-hero-welcome{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px;min-height:225px;margin-bottom:18px}
+.dua-arena-main .arena-hero-welcome h1{font-size:52px;margin:9px 0 10px}
+.dua-arena-main .arena-hero-welcome .arena-hero-copy>p{margin:0 0 13px}
+.arena-hero-welcome .arena-lobby-actions{margin-top:15px}
+.dua-arena-main .arena-hero-welcome .arena-hero-art{margin:0 22px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+.dua-arena-main .arena-hero-welcome .arena-hero-art>img{width:190px;height:208px;object-fit:contain;transform:none}
+.dua-arena-main .arena-illustrated-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dua-arena-main .arena-illustrated-room{display:flex;flex-direction:column;align-items:stretch;padding:0 14px 13px;min-height:0;border-width:2px;border-bottom-width:5px;border-radius:14px;text-align:left}
+.arena-illustrated-room .arena-card-scene{height:116px;margin:0 -14px 13px;flex-shrink:0}
+.arena-illustrated-room .arena-card-scene:before{width:120px;height:120px;top:5px}
+.arena-illustrated-room .arena-room-art{width:210px;height:115px}
+.dua-arena-main .arena-illustrated-room .arena-room-top{top:9px;right:8px}
+.arena-illustrated-room .arena-stage-number{top:10px;left:10px;font-size:10px}
+.arena-illustrated-room .arena-card-status{font-size:7px;bottom:7px;right:7px}
+.dua-arena-main .arena-illustrated-room h3{font-size:18px;margin:0 0 6px;overflow-wrap:anywhere}
+.dua-arena-main .arena-illustrated-room>p{font-size:11px;line-height:1.5;min-height:33px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 12px}
+.dua-arena-main .arena-illustrated-room .arena-room-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-direction:row;margin-top:auto;padding:0}
+.dua-arena-main .arena-illustrated-room .arena-bank-size{display:block;position:static;margin:0;font-size:10px;color:#6a7b5e;background:none;padding:0}
+.dua-arena-main .arena-illustrated-room .arena-enter{align-self:auto;font-size:11px;padding:6px 9px;border-width:1px;border-bottom-width:3px;border-color:#b28c43;background:#f6d77f;color:#5b4724;border-radius:7px;display:flex;align-items:center;gap:5px}
+.arena-community-room{--stage-color:#e6ecda!important;color:#4e7053}
+@media(max-width:1000px){.dua-arena-main .arena-illustrated-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dua-arena-main .arena-hero-welcome{padding:18px 15px;min-height:0;gap:5px;border-radius:16px}.dua-arena-main .arena-hero-welcome h1{font-size:35px}.dua-arena-main .arena-hero-welcome .arena-hero-copy{min-width:0}.dua-arena-main .arena-hero-welcome .arena-hero-copy>p{font-size:11px;max-width:190px}.dua-arena-main .arena-hero-welcome .arena-hero-art{margin:0 -6px 0 0;width:112px;align-self:center}.dua-arena-main .arena-hero-welcome .arena-hero-art>img{width:125px;height:164px}.dua-arena-main .arena-hero-welcome .arena-hero-art:before{width:95px;height:95px}.arena-hero-welcome .arena-lobby-actions{gap:6px;margin-top:12px}.arena-hero-welcome .arena-lobby-actions button{padding:8px 9px;font-size:10px}.arena-hero-welcome .arena-game-rules{max-width:205px}.dua-arena-main .arena-illustrated-grid{gap:10px}.dua-arena-main .arena-illustrated-room{padding:0 10px 10px}.arena-illustrated-room .arena-card-scene{height:100px;margin:0 -10px 10px}.arena-illustrated-room .arena-room-art{width:170px;height:97px}.dua-arena-main .arena-illustrated-room h3{font-size:14px}.dua-arena-main .arena-illustrated-room>p{font-size:10px;min-height:30px}.dua-arena-main .arena-illustrated-room .arena-bank-size{font-size:9px}.dua-arena-main .arena-illustrated-room .arena-enter{font-size:10px;padding:5px 7px}.arena-illustrated-room .arena-stage-number{font-size:8px}.arena-illustrated-room .arena-card-status{font-size:6px}.dua-arena-main .arena-illustrated-room .arena-room-count{font-size:8px}}
+@media(max-width:350px){.dua-arena-main .arena-hero-welcome .arena-hero-art{width:85px}.dua-arena-main .arena-hero-welcome .arena-hero-art>img{width:105px;height:145px}.dua-arena-main .arena-hero-welcome h1{font-size:30px}.arena-hero-welcome .arena-lobby-actions button{font-size:9px;padding:8px 7px}.dua-arena-main .arena-illustrated-room .arena-room-bottom{align-items:flex-start;flex-direction:column}}
+
+/* Room controls, cards and rankings form one lobby workspace. */
+.dua-arena-main .arena-integrated-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.arena-room-selection{min-width:0;padding:16px;border:1px solid #c7d5b9;border-radius:17px;background:#eef4e5;box-shadow:0 3px 0 #c5d1b72b}
+.arena-selection-tools{padding-bottom:13px;border-bottom:1px solid #d2ddc4}
+.dua-arena-main .arena-selection-tools .arena-random-room{margin:0;gap:12px}
+.dua-arena-main .arena-selection-tools .arena-random-room>button{padding:10px 14px;font-size:13px;gap:8px}
+.dua-arena-main .arena-selection-tools .arena-random-room>p{font-size:11px}
+.arena-selection-tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.dua-arena-main .arena-selection-tabs .arena-modes{margin:0}
+.dua-arena-main .arena-selection-tabs .arena-compact-tabs button{font-size:12px;padding:9px 11px;border-width:1px;box-shadow:none}
+.arena-selection-tabs .arena-compact-tabs small{font-size:10px}
+.arena-open-board{display:none;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:42px;padding:9px 11px;border:1px solid #b8c8a3;border-radius:9px;background:#fff9e6;color:#7b6634;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.arena-lobby-board{position:sticky;top:96px;min-width:0}
+.dua-arena-main .arena-lobby-board .arena-lobby-ranking{position:static;margin:0;border-width:2px;border-bottom-width:5px;border-radius:17px;padding:18px 13px}
+.arena-lobby-board .arena-lobby-ranking ol{max-height:calc(100dvh - 340px);min-height:0;overflow:auto;scrollbar-width:thin}
+.dua-arena-main .arena-integrated-layout .arena-illustrated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.arena-room-selection .arena-popular-rooms{margin:12px 0 0}
+.arena-room-selection .arena-popular-rooms>div{gap:7px}
+.arena-room-selection .arena-popular-rooms button{padding:8px 10px;flex:1;min-width:135px;background:#fffdf1}
+.arena-room-selection .arena-popular-rooms strong{font-size:12px}
+.arena-room-selection .arena-random-message{margin:12px 0 0;font-size:12px}
+.arena-mobile-board{position:fixed;box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:85dvh;margin:auto;padding:38px 10px 10px;border:2px solid #718963;border-radius:17px;background:#f5f8ec;color:#315738;overflow:auto;box-shadow:0 20px 80px #193b2c33}
+.arena-mobile-board::backdrop{background:#20372a88}
+.arena-close-board{position:absolute;right:9px;top:7px;width:30px;height:27px;border:0;border-radius:7px;background:#e8efd9;color:#476d44;cursor:pointer;display:grid;place-items:center}
+.arena-mobile-board .arena-lobby-ranking{position:static;margin:0;border:0!important;box-shadow:none;padding:10px 8px!important;background:transparent!important}
+.arena-mobile-board .arena-lobby-ranking ol{max-height:55dvh;overflow:auto}
+.arena-open-board:focus-visible,.arena-close-board:focus-visible{outline:3px solid #c49f48;outline-offset:3px}
+@media(min-width:1400px){.dua-arena-main .arena-integrated-layout .arena-illustrated-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.arena-room-selection{padding:14px}}
+@media(max-width:1100px){.dua-arena-main .arena-integrated-layout{grid-template-columns:1fr}.arena-lobby-board{display:none}.arena-open-board{display:flex}.dua-arena-main .arena-integrated-layout .arena-illustrated-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.arena-room-selection{padding:12px;border-radius:14px}.dua-arena-main .arena-integrated-layout .arena-illustrated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.arena-selection-tabs{gap:6px}.dua-arena-main .arena-selection-tabs .arena-compact-tabs{gap:5px}.dua-arena-main .arena-selection-tabs .arena-compact-tabs button{font-size:10px;padding:9px 8px;gap:5px;min-height:42px}.arena-open-board{padding:9px;gap:5px;font-size:10px}.arena-open-board svg{width:14px}.dua-arena-main .arena-selection-tools .arena-random-room{gap:9px}.dua-arena-main .arena-selection-tools .arena-random-room>button{font-size:12px}.arena-selection-tabs .arena-compact-tabs small{font-size:9px;padding:2px 4px}.arena-room-selection .arena-popular-rooms button{min-width:110px}}
+@media(max-width:350px){.arena-room-selection{padding:9px}.dua-arena-main .arena-selection-tabs .arena-compact-tabs button{font-size:9px;padding:8px 5px;gap:4px}.arena-open-board{padding:8px 6px;font-size:9px}.arena-selection-tabs{gap:4px}.dua-arena-main .arena-selection-tabs .arena-compact-tabs{gap:4px}}
+.arena-room-question-source{font-size:12px;line-height:1.5;color:#69805b;margin:6px 0 0;overflow-wrap:anywhere}
