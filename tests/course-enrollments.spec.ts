@@ -106,7 +106,7 @@ for(const width of [1440,390]) test(`course price labels and enrollment footer a
  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:courses.map((c,i)=>({...c,pricing:i%3===0?'free':i%3===1?'members':'paid',priceVnd:i%3===2?500000:null}))}}))
  await page.goto('/theory')
  await expect(page.getByText('Miễn phí',{exact:true}).first()).toBeVisible()
- await expect(page.getByText('Chỉ dành cho hội viên',{exact:true}).first()).toBeVisible()
+ await expect(page.getByText('Miễn phí cho Plus và Pro',{exact:true}).first()).toBeVisible()
  await expect(page.getByText('500.000 VNĐ',{exact:true}).first()).toBeVisible()
  for(const footer of await page.locator('.theory-course-footer').all()) {
   const price=await footer.locator('.course-price').boundingBox()

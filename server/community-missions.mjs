@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto'
-export const missionStartsAt=Date.parse('2026-10-22T00:00:00+07:00'),missionEndsAt=Date.parse('2026-11-24T00:00:00+07:00')
+export const missionStartsAt=Date.parse('2026-10-22T00:00:00+07:00'),missionEndsAt=Date.parse('2026-10-29T22:37:18+07:00')
 const limit=100, day=86400000
 const campaignStatus=now=>now<missionStartsAt?'upcoming':now>=missionEndsAt?'ended':'active'
 export function threadsPost(value){
@@ -72,7 +72,7 @@ export function createCommunityMissions(db){
  }
  }
 }
-const messages={NOT_STARTED:'Nhiệm vụ mở từ 22/10/2026. Hẹn bạn quay lại!',CAMPAIGN_ENDED:'Chương trình đã kết thúc ngày 23/11/2026.',INVALID_LINK:'Nhập link Threads hợp lệ dạng /@ten/post/... hoặc /share/... trên threads.com hoặc threads.net.',DUPLICATE_LINK:'Bài đăng này đã được gửi bởi tài khoản khác.',ACCOUNT_UNAVAILABLE:'Tài khoản không khả dụng.',ALREADY_TIER:'Tài khoản Pro hoặc quản trị đã có quyền cao hơn Plus.',SOLD_OUT:'Đã hết suất nhận thưởng đợt này.',ADMIN_REQUIRED:'Bạn không có quyền quản trị.',NOT_FOUND:'Không tìm thấy yêu cầu.',STALE_REVIEW:'Yêu cầu đã thay đổi. Vui lòng làm mới.',INVALID_REVIEW:'Vui lòng nhập lý do cần bổ sung (tối đa 500 ký tự) và trạng thái hợp lệ.'}
+const messages={NOT_STARTED:'Nhiệm vụ mở từ 22/10/2026. Hẹn bạn quay lại!',CAMPAIGN_ENDED:'Sự kiện chia sẻ Threads đã kết thúc. Mời bạn tham gia sự kiện feedback trải nghiệm.',INVALID_LINK:'Nhập link Threads hợp lệ dạng /@ten/post/... hoặc /share/... trên threads.com hoặc threads.net.',DUPLICATE_LINK:'Bài đăng này đã được gửi bởi tài khoản khác.',ACCOUNT_UNAVAILABLE:'Tài khoản không khả dụng.',ALREADY_TIER:'Tài khoản Pro hoặc quản trị đã có quyền cao hơn Plus.',SOLD_OUT:'Đã hết suất nhận thưởng đợt này.',ADMIN_REQUIRED:'Bạn không có quyền quản trị.',NOT_FOUND:'Không tìm thấy yêu cầu.',STALE_REVIEW:'Yêu cầu đã thay đổi. Vui lòng làm mới.',INVALID_REVIEW:'Vui lòng nhập lý do cần bổ sung (tối đa 500 ký tự) và trạng thái hợp lệ.'}
 export async function handleCommunityMissions({request,response,url,user,store,origin,json,readJson}){
  const own=url.pathname==='/api/community-missions',admin=url.pathname==='/api/admin/community-missions',review=/^\/api\/admin\/community-missions\/([^/]+)$/.exec(url.pathname)
  if(!own&&!admin&&!review)return false

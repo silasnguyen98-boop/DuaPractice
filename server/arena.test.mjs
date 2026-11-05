@@ -207,6 +207,10 @@ test('lobby leaderboard counts revealed correct answers across rooms, deduplicat
     board=arena.lobby(start+16000,b.user.id).leaderboard
     assert.equal(board.entries[0].score,2);assert.equal(board.entries[0].matches,1)
     assert.equal(board.currentUser.score,1)
+    store.setRole(a.user.email,'admin')
+    const adminBoard=arena.lobby(start+22000,a.user.id).leaderboard
+    assert.equal(adminBoard.total,1);assert.equal(adminBoard.currentUser,null)
+    assert.deepEqual(adminBoard.entries.map(p=>[p.name,p.rank]),[['bob',1]])
     // The seven-day window expires and never includes old persisted answers.
     assert.equal(arena.lobby(start+8*86400000).leaderboard.entries.length,0)
   } finally {store.close()}

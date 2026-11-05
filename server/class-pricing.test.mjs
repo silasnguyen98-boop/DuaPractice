@@ -30,3 +30,10 @@ test('new cohorts seed paid tuition and keep enrollment rosters separate',()=>{
     assert.equal(store.enrolledLearners(december.id).learners[0].status,'pending')
   } finally {store.close()}
 })
+
+test('DA08 costs 3.9 million before October 31 in Vietnam',()=>{
+  const course=classes.find(item=>item.id==='classes/binh-dan-hoc-data')
+  assert.equal(course.discountBefore,'2026-10-31')
+  assert.equal(applyClassOffer(course,Date.parse('2026-10-30T23:59:59+07:00')).priceVnd,3900000)
+  assert.equal(applyClassOffer(course,Date.parse('2026-10-31T00:00:00+07:00')).offerActive,false)
+})

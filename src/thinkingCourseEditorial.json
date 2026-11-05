@@ -1,0 +1,531 @@
+{
+  "data-driven-01": {
+    "title": "Data Mindset & Data-driven: bắt đầu từ việc sếp cần quyết định",
+    "intro": "Cửa hàng Dưa hụt doanh thu. Sếp muốn tăng quảng cáo ngay. Dừa phụ trách phân tích dữ liệu tại cửa hàng nên muốn kiểm tra tình hình trước khi chi thêm tiền. Bạn sẽ cùng Dừa đi từ câu hỏi ban đầu đến một đề xuất có căn cứ.",
+    "goals": [
+      "Giải thích Data Mindset và Data-driven bằng một tình huống cụ thể.",
+      "Hỏi rõ mục tiêu trước khi chọn chỉ số để đánh giá."
+    ],
+    "sections": [
+      {
+        "title": "Sếp hỏi “có nên tăng quảng cáo?”, Dừa hỏi lại điều gì?",
+        "text": "Sếp đang cần chọn một việc để làm, chứ chưa cần một dashboard mới. Dừa hỏi: “Mình muốn tăng doanh thu, tìm khách mới hay tăng phần tiền còn lại sau chi phí?”. Mỗi mục tiêu sẽ cần một cách đánh giá khác nhau.\n\nData Mindset là thói quen hỏi rõ như vậy, rồi kiểm tra xem số liệu có thực sự ủng hộ điều mình định nói không. Data-driven là đưa kết quả kiểm tra vào quyết định và theo dõi lại sau khi làm. Bạn không cần biết SQL để bắt đầu tập hai việc này."
+      },
+      {
+        "title": "Thử đọc hai chiến dịch trước khi chọn",
+        "text": "Trước khi xem cửa hàng đang giảm ở đâu, sếp đưa Dừa bảng hai chiến dịch A và B để thống nhất cách đánh giá. B có 150 đơn, nhiều hơn 100 đơn của A. Nhưng sau khi trừ giá vốn và quảng cáo, A còn 5 triệu, B còn 3 triệu. Phần tiền này gọi là contribution, hay lợi nhuận đóng góp; ở đây chưa trừ chi phí vận hành.\n\nNếu ưu tiên phần tiền còn lại trong kỳ, A đang tốt hơn theo bảng. Nếu muốn tìm khách mới, Dừa phải xin thêm số khách mới: số đơn chưa trả lời được câu hỏi đó."
+      },
+      {
+        "title": "Một lộ trình chung cho cả khóa",
+        "text": "Dừa sẽ làm rõ vấn đề, kiểm tra bảng dữ liệu, chọn metric phù hợp, tìm cách giải thích rồi đề xuất bước tiếp theo. Metric đơn giản là một đại lượng đo, như số đơn hoặc doanh thu. Mỗi bài giải quyết một vướng mắc trong hành trình này.\n\nCác bảng trong khóa là số liệu giả lập. Một số bài dùng ví dụ phụ để giải thích khái niệm; chúng không phải kết quả mới của cửa hàng. Bài tiếp theo quay lại câu hỏi chính: cửa hàng Dưa hụt doanh thu bao nhiêu, so với mốc nào?"
+      }
+    ],
+    "conclusion": "Đừng chọn B chỉ vì nhiều đơn hơn. Trước hết hãy hỏi sếp muốn đạt điều gì, rồi chọn số liệu trả lời đúng mục tiêu đó. Đây là việc đầu tiên Dừa cần làm trước khi phân tích doanh thu giảm."
+  },
+  "data-driven-04": {
+    "title": "Doanh thu giảm: cần hỏi rõ những gì?",
+    "intro": "Ở bài trước, Dừa đã thống nhất rằng phải biết mục tiêu trước khi chọn số liệu. Giờ sếp nói: “Tháng này bán kém quá”. Dừa cần biến câu nói đó thành một vấn đề cả nhóm cùng hiểu.",
+    "goals": [
+      "Viết rõ chỉ số, thời gian và mốc so sánh của một vấn đề.",
+      "Phân biệt giảm so kỳ trước với thiếu so kế hoạch."
+    ],
+    "sections": [
+      {
+        "title": "Từ lời than đến câu hỏi cụ thể",
+        "text": "Dừa hỏi thêm và biết doanh thu tháng 5 là 200 triệu, tháng 6 là 160 triệu, còn kế hoạch tháng 6 là 210 triệu. Câu “bán kém” đang gộp hai chuyện: thấp hơn tháng trước và chưa đạt kế hoạch.\n\nCả nhóm thống nhất câu hỏi: “Doanh thu tháng 6 giảm ở kênh nào so với tháng 5, và cần kiểm tra gì trước khi tăng quảng cáo?”. Doanh thu phải được tính cùng một cách ở cả hai tháng; nếu một bên gồm đơn hủy còn bên kia không gồm, phép so sẽ không công bằng."
+      },
+      {
+        "title": "Đọc hai khoảng chênh lệch trong bảng",
+        "text": "So với tháng 5, doanh thu giảm 200 − 160 = 40 triệu, tức 40 / 200 = 20%. So với kế hoạch, còn thiếu 210 − 160 = 50 triệu. Mức hoàn thành kế hoạch là 160 / 210, khoảng 76,2%.\n\nDừa ghi rõ mốc cạnh mỗi con số. “Giảm 40 triệu so tháng 5” giúp tìm phần kinh doanh đã thay đổi. “Thiếu 50 triệu so kế hoạch” còn đặt ra câu hỏi kế hoạch có phù hợp hay không."
+      },
+      {
+        "title": "Đừng đưa nguyên nhân vào câu hỏi quá sớm",
+        "text": "“Doanh thu giảm vì quảng cáo yếu” đã coi một lời giải thích là đúng trước khi kiểm tra. Dừa chỉ biết doanh thu giảm; chưa biết do ít người ghé, ít người mua hay mỗi đơn mua ít hơn.\n\nỞ bài tiếp theo, Dừa sẽ dùng First Principles Thinking để tách doanh thu thành những phần dễ kiểm tra, thay vì bắt đầu bằng giải pháp quen thuộc là tăng quảng cáo."
+      }
+    ],
+    "conclusion": "Vấn đề đã rõ: tháng 6 giảm 40 triệu, tương đương 20% so tháng 5. Còn thiếu 50 triệu so kế hoạch là một thông tin khác. Dừa sẽ tìm phần giảm 40 triệu nằm ở đâu."
+  },
+  "mindset-03": {
+    "title": "First Principles Thinking: quay về cách doanh thu được tạo ra",
+    "intro": "Dừa đã biết doanh thu giảm 40 triệu, nhưng sếp vẫn nghiêng về tăng quảng cáo. Trước khi chọn giải pháp, Dừa thử viết lại: cửa hàng có doanh thu bằng cách nào?",
+    "goals": [
+      "Dùng công thức doanh thu để chia câu hỏi thành các phần dễ kiểm tra.",
+      "Giải thích AOV và conversion bằng lời thông thường."
+    ],
+    "sections": [
+      {
+        "title": "First Principles Thinking dùng để làm gì?",
+        "text": "First Principles Thinking là quay về những điều cơ bản mình có thể giải thích và kiểm tra. Với cửa hàng, doanh thu bằng số đơn nhân giá trị trung bình mỗi đơn. Giá trị trung bình mỗi đơn thường gọi là AOV, viết tắt của Average Order Value.\n\nNếu doanh thu giảm thì số đơn, AOV hoặc cả hai đã thay đổi. Công thức này giúp Dừa biết cần xin cột dữ liệu nào trước khi đoán nguyên nhân."
+      },
+      {
+        "title": "Nếu số đơn giảm thì hỏi tiếp điều gì?",
+        "text": "Số đơn có thể giảm vì ít người ghé hoặc vì người ghé ít mua hơn. Conversion rate là tỷ lệ chuyển đổi; trong ví dụ này, đó là số phiên truy cập có mua hàng chia tổng số phiên. Một phiên là một lượt truy cập được hệ thống ghi nhận theo quy tắc đã định.\n\nVí dụ phụ: 10.000 phiên, 5% số phiên có một đơn và AOV 200.000 đồng tạo 100 triệu doanh thu. Nếu tỷ lệ mua còn 4%, doanh thu còn 80 triệu khi các yếu tố khác giữ nguyên. Ví dụ giả định mỗi phiên có tối đa một đơn; nếu có nhiều đơn, cần dùng số đơn trên mỗi phiên để công thức vẫn khớp."
+      },
+      {
+        "title": "Công thức giúp chọn nơi kiểm tra, chưa cho biết nguyên nhân",
+        "text": "Tỷ lệ mua giảm chưa đồng nghĩa trang thanh toán bị lỗi. Có thể khách truy cập ít nhu cầu hơn, hàng hết hoặc giá thay đổi. Dừa sẽ ghi các khả năng này để kiểm tra sau.\n\nTrước mắt, Dừa cần chia tổng doanh thu theo Web và App. Bài tiếp theo dùng MECE và Issue Tree để chia mà không bỏ sót hay đếm trùng."
+      }
+    ],
+    "conclusion": "Hãy bắt đầu bằng doanh thu = số đơn × AOV. Công thức giúp xác định phần đã thay đổi; muốn biết vì sao phần đó thay đổi, Dừa còn phải kiểm tra thêm dữ liệu."
+  },
+  "mindset-04": {
+    "title": "MECE & Issue Tree: chia nhỏ vấn đề mà không đếm trùng",
+    "intro": "Ở bài trước, Dừa đã tách doanh thu thành số đơn và AOV. Giờ Dừa chia theo nơi đặt hàng để tìm phần giảm 40 triệu nằm ở Web hay App.",
+    "goals": [
+      "Chia doanh thu thành các nhóm không trùng và không bỏ sót.",
+      "Đối chiếu tổng các nhóm với tổng cửa hàng."
+    ],
+    "sections": [
+      {
+        "title": "Hiểu MECE bằng cách chia đơn hàng",
+        "text": "MECE là viết tắt của Mutually Exclusive, Collectively Exhaustive: các nhóm không chồng lên nhau và khi gộp lại thì đủ toàn bộ phạm vi. Với dữ liệu cửa hàng trong ví dụ, mỗi đơn được gán đúng một kênh đặt hàng là Web hoặc App.\n\nNếu cửa hàng còn bán tại quầy, Dừa phải thêm nhóm đó. Nếu một đơn xuất hiện ở cả Web và App, Dừa phải xử lý việc gán kênh trước khi cộng. Một cách chia hữu ích phải kiểm tra được bằng số."
+      },
+      {
+        "title": "Đọc Issue Tree của cửa hàng",
+        "text": "Issue Tree là sơ đồ chia một câu hỏi lớn thành các câu hỏi nhỏ. Nhánh đầu của Dừa là Web và App; sau đó mỗi kênh có thể tách tiếp thành số đơn và AOV. Sơ đồ này giúp nhóm biết cần xem gì tiếp.\n\nTrong bảng, Web từ 100 xuống 60 triệu, App giữ 100 triệu. Hai kênh cộng lại đúng tổng 200 xuống 160 triệu. Vậy toàn bộ phần giảm ròng 40 triệu nằm ở Web. Bạn có thể bấm từng kênh trong hình để đối chiếu."
+      },
+      {
+        "title": "Chia đúng vẫn chưa biết vì sao",
+        "text": "Dừa có thể nói “ưu tiên kiểm tra Web”. Dừa chưa thể nói “Web giảm vì thanh toán lỗi”. Issue Tree giúp khoanh vùng, còn nguyên nhân cần bằng chứng riêng.\n\nBài tiếp theo sẽ viết các khả năng thành hypothesis, tức giả thuyết có dấu hiệu cụ thể để kiểm tra. Một ví dụ phụ trên Android và iOS sẽ giúp bạn thấy cách làm này."
+      }
+    ],
+    "conclusion": "Web giảm 40 triệu và App không đổi, khớp phần giảm toàn cửa hàng. Dừa đã chọn được nơi cần điều tra, nhưng chưa xác định nguyên nhân."
+  },
+  "data-driven-17": {
+    "title": "Hypothesis: viết một giả thuyết có thể kiểm tra",
+    "intro": "Dừa đã khoanh vùng Web. Trước khi xin thêm dữ liệu, Dừa cần nói rõ mình đang nghi điều gì và nếu nghi đúng thì sẽ thấy dấu hiệu nào. Ta dùng một ví dụ phụ trên Android và iOS để tập cách viết.",
+    "goals": [
+      "Viết giả thuyết kèm dấu hiệu cần kiểm tra.",
+      "Nêu kết quả khiến mình phải xem lại giả thuyết."
+    ],
+    "sections": [
+      {
+        "title": "Đừng chỉ viết “chắc là do bản cập nhật”",
+        "text": "Hypothesis là một lời giải thích đang chờ kiểm tra. Dừa viết: “Nếu bản cập nhật gây lỗi mua hàng trên Android, tỷ lệ mua sẽ giảm sau ngày cập nhật, chủ yếu ở phiên bản bị ảnh hưởng, và log sẽ ghi nhận lỗi tương ứng”. Log là bản ghi hoạt động hoặc lỗi của hệ thống.\n\nCâu này cho biết cần xin thời điểm cập nhật, tỷ lệ mua theo phiên bản và log lỗi. Nếu tỷ lệ mua đã giảm trước cập nhật, Dừa phải xem lại lời giải thích."
+      },
+      {
+        "title": "Bảng Android và iOS cho biết đến đâu?",
+        "text": "Trong ví dụ phụ, Android giảm từ 5% xuống 3%, còn iOS giữ 5%. Kết quả phù hợp với điều Dừa dự đoán, nên đáng kiểm tra tiếp. Nó chưa chứng minh bản cập nhật gây giảm.\n\nHai nhóm có thể khác nguồn khách, loại máy hoặc nhu cầu mua. Dừa cần đối chiếu thêm các khác biệt này và thử tái hiện lỗi. Bảng này không phải dữ liệu Web/App của cửa hàng ở bài trước."
+      },
+      {
+        "title": "Xin dữ liệu để phân biệt các khả năng",
+        "text": "Trở lại cửa hàng, Dừa sẽ kiểm tra cả khả năng ít lượt truy cập, hết hàng và lỗi thanh toán. Mỗi khả năng cần một dấu hiệu riêng; không cần xin mọi bảng đang có.\n\nNhưng dữ liệu nhận về có thể gây hiểu nhầm ngay từ cách tổ chức. Bài tiếp theo bắt đầu bằng câu hỏi đơn giản: một dòng trong bảng đại diện cho điều gì?"
+      }
+    ],
+    "conclusion": "Một giả thuyết dùng được phải nói rõ cần thấy dấu hiệu gì và dấu hiệu nào khiến mình đổi ý. Android giảm sau cập nhật là lý do để điều tra, chưa phải kết luận nguyên nhân."
+  },
+  "data-driven-10": {
+    "title": "Đọc dữ liệu: một dòng là một đơn hay một sản phẩm?",
+    "intro": "Dừa đã có danh sách dữ liệu cần xin. Khi mở file đơn hàng, Dừa thấy một mã đơn lặp lại ở nhiều dòng. Nếu đếm ngay số dòng, số đơn sẽ bị tăng sai.",
+    "goals": [
+      "Xác định một dòng dữ liệu đại diện cho điều gì.",
+      "Phân biệt đếm dòng với đếm mã đơn duy nhất."
+    ],
+    "sections": [
+      {
+        "title": "Grain: câu hỏi đầu tiên khi mở bảng",
+        "text": "Grain là mức chi tiết của dữ liệu: mỗi dòng đang mô tả một khách, một đơn hay một sản phẩm trong đơn? File chi tiết đơn thường có nhiều dòng cho cùng một đơn vì khách mua nhiều sản phẩm.\n\nDừa cần biết grain trước khi cộng tiền hoặc đếm đơn. Mã đơn dù chứa toàn chữ số vẫn là nhãn nhận diện; cộng các mã đơn không cho ra thông tin kinh doanh."
+      },
+      {
+        "title": "Ba dòng nhưng chỉ có hai đơn",
+        "text": "Bảng minh họa có O01 mua áo và quần, O02 mua mũ. Có ba dòng sản phẩm nhưng chỉ hai mã đơn khác nhau, nên số đơn là 2. Thành tiền từng dòng cộng lại bằng 100.000 + 200.000 + 150.000 = 450.000 đồng.\n\nNếu cột “tổng tiền đơn” được lặp ở cả hai dòng O01, cộng cột đó sẽ đếm tiền O01 hai lần. Dừa phải đọc tên cột và hỏi cách ghi dữ liệu, thay vì coi mọi cột tiền đều cộng được."
+      },
+      {
+        "title": "Kiểm tra trước khi dùng lại bảng doanh thu",
+        "text": "Đây là bảng phụ để tập đọc dữ liệu, không phải toàn bộ giao dịch cửa hàng. Khi quay lại dữ liệu chính, Dừa kiểm tra mã đơn trùng, đơn hủy và cách tính thành tiền theo cùng nguyên tắc.\n\nSau khi hiểu bảng, Dừa mới đọc biểu đồ doanh thu. Bài tiếp theo cho thấy cùng hai con số có thể tạo cảm giác khác nhau chỉ vì cách vẽ."
+      }
+    ],
+    "conclusion": "Bảng có ba dòng sản phẩm, hai đơn và 450.000 đồng doanh thu. Xác định grain trước giúp Dừa đếm đúng thứ cần đếm."
+  },
+  "data-driven-11": {
+    "title": "Đọc biểu đồ: kiểm tra số gốc trước khi nhận xét",
+    "intro": "Dừa đã kiểm tra cách đếm đơn. Khi đưa doanh thu lên biểu đồ, cột tháng 6 trông gần như mất hẳn. Liệu cửa hàng có thực sự giảm mạnh đến vậy?",
+    "goals": [
+      "Đọc đơn vị, kỳ thời gian và mốc bắt đầu trục của biểu đồ.",
+      "Tính mức giảm từ số gốc."
+    ],
+    "sections": [
+      {
+        "title": "Trước khi nhìn chiều cao cột",
+        "text": "Dừa đọc tiêu đề, đơn vị và hai tháng được so sánh. Tháng 5 là 200 triệu, tháng 6 là 160 triệu. Tiếp theo Dừa xem trục dọc bắt đầu từ 0 hay từ một số khác.\n\nVới biểu đồ cột, người đọc thường hiểu chiều dài cột là độ lớn của giá trị. Nếu trục bắt đầu từ 150, phần nhìn thấy chỉ còn 50 và 10, khiến mức giảm trông lớn hơn thực tế."
+      },
+      {
+        "title": "Đổi cách vẽ, số liệu vẫn giữ nguyên",
+        "text": "Bạn có thể đổi mốc trục ở hình minh họa để xem cảm giác thay đổi. Dù vẽ thế nào, doanh thu vẫn giảm 200 − 160 = 40 triệu, tương đương 40 / 200 = 20%.\n\nDừa ghi cả hai cách nói trong báo cáo: “Giảm 40 triệu, tương đương 20% so tháng 5”. Người xem không cần đoán mức giảm từ chiều cao cột."
+      },
+      {
+        "title": "Hai điểm chưa đủ kể một xu hướng dài",
+        "text": "Hai tháng chỉ cho biết chênh lệch giữa hai mốc. Muốn nói doanh thu đang giảm đều, Dừa phải xem thêm nhiều kỳ. Tháng thiếu dữ liệu cũng không được tự coi là doanh thu bằng 0.\n\nTrước khi xem dài hơn, Dừa còn cần kiểm tra hai kỳ có cùng số ngày hoạt động không. Đó là nội dung bài tiếp theo."
+      }
+    ],
+    "conclusion": "Doanh thu giảm 20% theo số gốc. Cách đặt trục có thể thay đổi cảm giác, nhưng không thay đổi phép tính."
+  },
+  "data-driven-13": {
+    "title": "So sánh theo thời gian: hai kỳ đã công bằng chưa?",
+    "intro": "Ở bài trước, Dừa đã tính đúng mức giảm từ số gốc. Nhưng nếu một kỳ bán 30 ngày còn kỳ kia chỉ bán 20 ngày thì sao? Dừa dùng một bảng phụ để kiểm tra cách so sánh.",
+    "goals": [
+      "Phân biệt tổng doanh thu với doanh thu bình quân ngày.",
+      "Nêu giả định khi dự báo từ một kỳ chưa đủ ngày."
+    ],
+    "sections": [
+      {
+        "title": "Tổng thấp hơn có thể vì ít ngày bán hơn",
+        "text": "Trong bảng phụ, kỳ A có 300 triệu trong 30 ngày hoạt động, kỳ B có 240 triệu trong 20 ngày. Tổng doanh thu B thấp hơn A 20%, nhưng B cũng có ít ngày bán hơn.\n\nDừa tính thêm bình quân: A đạt 10 triệu/ngày, B đạt 12 triệu/ngày. Tổng tiền và tiền bán được mỗi ngày trả lời hai câu hỏi khác nhau, nên báo cáo cần nói rõ đang đánh giá điều gì."
+      },
+      {
+        "title": "Bình quân cũng cần đọc cùng bối cảnh",
+        "text": "Bình quân ngày của B cao hơn 20%. Điều đó chưa bảo đảm B sẽ đạt 360 triệu nếu bán đủ 30 ngày. Phép tính 12 × 30 chỉ là kịch bản giả định các ngày còn lại giữ mức bình quân 12 triệu.\n\nCuối tuần, lễ và ngày thường có thể bán khác nhau. Dừa sẽ xem lịch hoạt động và cùng giai đoạn năm trước nếu cần hiểu ảnh hưởng mùa vụ."
+      },
+      {
+        "title": "Quay lại hai tháng của cửa hàng",
+        "text": "Bảng A/B này giúp Dừa biết phải kiểm tra số ngày bán trước khi diễn giải 200 xuống 160 triệu. Nó không thay thế số liệu tháng 5 và tháng 6 của cửa hàng.\n\nSau khi chốt kỳ so sánh, Dừa cần viết các tỷ lệ cho rõ. Bài tiếp theo giúp phân biệt hai cách nói dễ nhầm: giảm 5% và giảm 5 điểm phần trăm."
+      }
+    ],
+    "conclusion": "Kỳ B có tổng tiền thấp hơn nhưng bình quân ngày cao hơn. Dừa cần kiểm tra độ dài và lịch hoạt động của các kỳ trước khi kết luận năng lực bán hàng giảm."
+  },
+  "data-driven-14": {
+    "title": "Percentage point và % change: hai cách tính khác nhau",
+    "intro": "Dừa đã biết chọn kỳ so sánh. Giờ báo cáo có câu “tỷ lệ mua giảm từ 20% xuống 15%”. Nên gọi đây là giảm 5% hay giảm 25%?",
+    "goals": [
+      "Phân biệt chênh lệch điểm phần trăm với thay đổi tương đối.",
+      "Xác định mẫu số trước khi đọc một tỷ lệ."
+    ],
+    "sections": [
+      {
+        "title": "Bắt đầu bằng “bao nhiêu trên tổng bao nhiêu?”",
+        "text": "Conversion rate, hay tỷ lệ mua trong ví dụ này, bằng số phiên có mua chia tổng số phiên đủ điều kiện. Tỷ lệ 20% có thể là 20 phiên mua trên 100 phiên; 15% có thể là 15 trên 100.\n\nHai tỷ lệ chỉ so được khi dùng cùng định nghĩa. Nếu kỳ đầu tính trên mọi phiên, kỳ sau chỉ tính người đã vào giỏ hàng, mẫu số đã đổi và phép so không còn cùng ý nghĩa."
+      },
+      {
+        "title": "Tính hai cách rồi ghi đúng tên",
+        "text": "Chênh lệch trực tiếp là 15% − 20% = −5 điểm phần trăm, tiếng Anh là percentage points. Thay đổi tương đối là (15 − 20) / 20 = −25%, thường gọi là percentage change.\n\nCả hai đều đúng nhưng đo khác nhau. Dừa viết: “Tỷ lệ mua giảm 5 điểm phần trăm, tương đương giảm 25% so mức ban đầu”. Không viết giảm 5% khi chỉ lấy 20 trừ 15."
+      },
+      {
+        "title": "Áp dụng lại cho doanh thu",
+        "text": "Doanh thu 200 xuống 160 triệu giảm (160 − 200) / 200 = −20%. Đây là phần trăm thay đổi của một số tiền. Khi mức ban đầu bằng 0, không dùng phép chia này để tính tăng trưởng.\n\nĐọc đúng tỷ lệ rồi, Dừa sẽ xem thêm nhiều tuần. Bài tiếp theo hỏi liệu một tuần tăng mạnh có đủ để nói cửa hàng đang tăng trưởng."
+      }
+    ],
+    "conclusion": "Từ 20% xuống 15% là giảm 5 điểm phần trăm, tương đương giảm 25% tương đối. Luôn ghi rõ cách tính và mẫu số."
+  },
+  "data-driven-12": {
+    "title": "Trend & Outlier: tăng một tuần có thành xu hướng không?",
+    "intro": "Sau khi kiểm tra cách tính tỷ lệ, Dừa xem một bảng phụ theo tuần. Tuần cuối tăng vọt. Sếp hỏi: “Vậy việc kinh doanh đã tốt lên rồi nhỉ?”.",
+    "goals": [
+      "Phân biệt xu hướng với một điểm tăng bất thường.",
+      "Tách ảnh hưởng của giao dịch đặc biệt mà vẫn giữ đúng tổng."
+    ],
+    "sections": [
+      {
+        "title": "Một điểm cao cần được tìm hiểu",
+        "text": "Trend là xu hướng qua nhiều kỳ. Outlier là điểm khác hẳn phần lớn các điểm còn lại, cần xem lý do. Bảng phụ có doanh thu 100, 102, 101 và 160 triệu trong bốn tuần.\n\nDừa kiểm tra tuần cuối và thấy có một đơn sỉ 60 triệu. Đây là giao dịch thật; không được xóa chỉ vì làm đường biểu đồ trông lạ."
+      },
+      {
+        "title": "Giữ cả tổng và phần có thể lặp lại",
+        "text": "Tách riêng đơn sỉ, tuần cuối còn 100 triệu. Phần doanh thu không gồm đơn sỉ của bốn tuần là 100, 102, 101 và 100 triệu, chưa cho thấy tăng trưởng rõ.\n\nDừa báo hai thông tin: tổng tuần cuối đạt 160 triệu, trong đó 60 triệu đến từ một đơn sỉ. Muốn dự báo tuần sau, cần hỏi đơn như vậy có thường xuyên không. Không lấy ngay 160 triệu làm mức bán bình thường mới."
+      },
+      {
+        "title": "Mang thói quen kiểm tra về bài toán chính",
+        "text": "Bảng theo tuần là ví dụ phụ về cách đọc một điểm bất thường. Với doanh thu cửa hàng giảm, Dừa cũng kiểm tra liệu kỳ trước có đơn lớn khiến mốc so sánh cao khác thường hay không.\n\nDữ liệu đã dễ đọc hơn. Chương tiếp theo chuyển sang lựa chọn metric và KPI để biết nên đánh giá kết quả bằng số nào."
+      }
+    ],
+    "conclusion": "Tuần cuối tăng nhờ một đơn sỉ thật. Dừa giữ giao dịch trong tổng, đồng thời trình bày riêng để tránh coi kết quả một lần là xu hướng lâu dài."
+  },
+  "data-driven-09": {
+    "title": "Metric, KPI & Guardrail: chọn số nào để biết mình làm tốt?",
+    "intro": "Dừa đã kiểm tra cách đọc số liệu. Trước khi bàn giải pháp cho cửa hàng, cả nhóm cần thống nhất: làm tốt nghĩa là nhiều đơn hơn hay còn lại nhiều tiền hơn?",
+    "goals": [
+      "Phân biệt metric với KPI.",
+      "Chọn một chỉ số chính và một guardrail phù hợp với mục tiêu."
+    ],
+    "sections": [
+      {
+        "title": "Metric là số đo, KPI là số được chọn cho mục tiêu",
+        "text": "Metric là một đại lượng đo như số đơn, doanh thu hoặc tỷ lệ hoàn hàng. KPI (Key Performance Indicator) là chỉ số được chọn để theo dõi một mục tiêu quan trọng. Nhóm cần ghi thêm mức muốn đạt và thời hạn.\n\nNếu mục tiêu là tăng phần tiền còn lại sau chi phí, chỉ nhìn số đơn sẽ thiếu. Dừa chọn contribution, tức lợi nhuận đóng góp theo phạm vi chi phí đã thống nhất, để đánh giá kết quả."
+      },
+      {
+        "title": "Đọc số chính cùng các số đi kèm",
+        "text": "Số đơn và AOV giúp giải thích doanh thu thay đổi thế nào. Guardrail là chỉ số theo dõi tác dụng phụ mà nhóm không muốn chấp nhận, chẳng hạn tỷ lệ hoàn hàng tăng khi chạy ưu đãi.\n\nDừa ghi công thức và phạm vi của từng số: tính đơn nào, thời gian nào, đã trừ khoản chi phí nào. Bảng minh họa giúp nối mục tiêu với số đo; không cần biến mọi dòng trên dashboard thành KPI."
+      },
+      {
+        "title": "Chốt cách đánh giá trước khi làm",
+        "text": "Dừa và sếp cần thống nhất mục tiêu và mức tác dụng phụ chấp nhận được trước khi triển khai. Nếu đợi kết quả rồi chọn chỉ số đẹp nhất, cả nhóm có thể gọi một việc thất bại là thành công.\n\nBài tiếp theo dùng một chương trình giảm giá giả lập để thấy rõ trade-off: số đơn tăng nhưng phần tiền còn lại có thể giảm."
+      }
+    ],
+    "conclusion": "Chọn KPI theo mục tiêu, dùng metric khác để giải thích và thêm guardrail để theo dõi tác dụng phụ. Nhiều số hơn chưa chắc giúp quyết định rõ hơn."
+  },
+  "mindset-11": {
+    "title": "Trade-off: được thêm đơn hàng nhưng mất điều gì?",
+    "intro": "Ở bài trước, Dừa đã chọn cách đánh giá theo mục tiêu. Giờ sếp đưa một chương trình giảm giá giả lập: đơn tăng 35%. Dừa cần xem kết quả đi kèm trước khi đề xuất làm rộng hơn.",
+    "goals": [
+      "Giải thích trade-off qua số đơn và lợi nhuận đóng góp.",
+      "Nêu điều kiện cần kiểm tra trước khi mở rộng ưu đãi."
+    ],
+    "sections": [
+      {
+        "title": "Trade-off là sự đánh đổi giữa các kết quả",
+        "text": "Trade-off xuất hiện khi cải thiện một mặt có thể làm mặt khác kém đi. Giảm giá có thể giúp khách mua nhiều hơn, nhưng mỗi đơn mang về ít tiền hơn và đội vận hành phải xử lý nhiều việc hơn.\n\nVì vậy Dừa không hỏi riêng “đơn có tăng không?”. Dừa hỏi thêm “chi phí tăng bao nhiêu và kết quả nào là mục tiêu chính?”."
+      },
+      {
+        "title": "Đọc kết quả chương trình giảm giá",
+        "text": "Trong bảng phụ, số đơn từ 1.000 lên 1.350, doanh thu từ 200 lên 224 triệu. Nhưng lợi nhuận đóng góp sau các chi phí được nêu trong bảng giảm từ 50 xuống 41 triệu, tức giảm 18%. Bình quân mỗi đơn còn khoảng 30.370 đồng thay vì 50.000 đồng.\n\nNếu mục tiêu là lợi nhuận đóng góp trong kỳ, chương trình chưa đạt. Nếu sếp kỳ vọng khách mới sẽ quay lại, đó là lợi ích cần theo dõi thêm, chưa phải số tiền đã thu được."
+      },
+      {
+        "title": "Chọn cách thử phù hợp với điều muốn đạt",
+        "text": "Dừa có thể đề nghị giới hạn ưu đãi ở một nhóm hàng, theo dõi phần tiền còn lại và tỷ lệ hoàn hàng rồi đánh giá lại. Phải nêu rõ vì sao chấp nhận đánh đổi và giới hạn đến đâu.\n\nSau bài này, Dừa quay lại tìm nguyên nhân doanh thu giảm. Bài tiếp theo dùng số đơn và AOV để xác định phần nào tạo ra chênh lệch."
+      }
+    ],
+    "conclusion": "Đơn tăng 35% nhưng lợi nhuận đóng góp giảm 18% trong ví dụ. Muốn gọi chương trình thành công, phải đối chiếu mục tiêu đã chốt và các tác dụng phụ."
+  },
+  "data-driven-15": {
+    "title": "Revenue breakdown: doanh thu giảm vì ít đơn hay đơn nhỏ hơn?",
+    "intro": "Dừa đã biết không thể đánh giá bằng một chỉ số. Bây giờ Dừa thử tách thay đổi doanh thu thành số đơn và AOV. Ta dùng một bảng phụ có AOV thay đổi để nhìn rõ phép tính.",
+    "goals": [
+      "Tách thay đổi doanh thu theo số đơn và AOV.",
+      "Phân biệt phần đóng góp vào chênh lệch với nguyên nhân gây thay đổi."
+    ],
+    "sections": [
+      {
+        "title": "Bắt đầu từ đẳng thức đã học",
+        "text": "Revenue breakdown là tách doanh thu thành các phần để hiểu biến động. Trong bảng phụ, kỳ trước có 1.000 đơn, AOV 200.000 đồng, tức 200 triệu. Kỳ sau có 800 đơn, AOV 220.000 đồng, tức 176 triệu.\n\nTổng giảm 24 triệu. Số đơn giảm nhưng AOV tăng, nên không thể lấy mức giảm số đơn làm mức giảm doanh thu."
+      },
+      {
+        "title": "Thay từng yếu tố để thấy phần tác động",
+        "text": "Dừa giữ AOV cũ và thay số đơn: 800 × 200.000 = 160 triệu, thấp hơn ban đầu 40 triệu. Sau đó thay AOV mới trên 800 đơn: 800 × 220.000 = 176 triệu, tăng lại 16 triệu. Hai phần cộng thành −40 + 16 = −24 triệu.\n\nĐây là cách tính theo thứ tự thay số đơn trước, AOV sau. Nếu đổi thứ tự, số gán cho mỗi phần có thể khác; tổng chênh lệch vẫn là −24 triệu. Bảng phụ này khác dữ liệu cửa hàng chính, nơi AOV giữ 200.000 đồng."
+      },
+      {
+        "title": "Biết phần thay đổi chưa đủ biết vì sao",
+        "text": "Số đơn giảm có thể do ít người ghé, tỷ lệ mua thấp hoặc thiếu hàng. Dừa có thể dùng 5 Whys, tức hỏi tiếp “vì sao?”, để gợi ra hướng kiểm tra. Mỗi câu trả lời vẫn cần dữ liệu hỗ trợ.\n\nBài tiếp theo còn một bẫy: chỉ số tổng có thể giảm dù từng nhóm đều tốt lên. Dừa sẽ kiểm tra cơ cấu khách trước khi diễn giải."
+      }
+    ],
+    "conclusion": "Trong bảng phụ, ít đơn làm giảm 40 triệu, AOV tăng bù 16 triệu, tổng còn giảm 24 triệu. Phép tách giúp tìm hướng điều tra, chưa chứng minh nguyên nhân kinh doanh."
+  },
+  "mindset-07": {
+    "title": "Simpson’s Paradox: từng nhóm tốt lên mà tỷ lệ tổng vẫn giảm",
+    "intro": "Dừa đã tách doanh thu theo thành phần. Khi xem tỷ lệ mua, Dừa gặp một bảng phụ khó hiểu: khách mới và khách cũ đều mua tốt hơn, nhưng tỷ lệ mua chung lại giảm.",
+    "goals": [
+      "Giải thích vì sao cơ cấu nhóm làm thay đổi tỷ lệ chung.",
+      "Đọc riêng kết quả thực tế và kết quả giữ cơ cấu cố định."
+    ],
+    "sections": [
+      {
+        "title": "Tỷ lệ chung còn phụ thuộc ai có mặt trong nhóm",
+        "text": "Simpson’s Paradox là hiện tượng kết quả tổng có thể đi ngược kết quả trong từng nhóm. Trong bảng phụ, tỷ lệ mua của khách mới tăng 10% lên 12%, khách cũ tăng 80% lên 90%. Nhưng tỷ lệ chung giảm từ 45% xuống khoảng 19,1%.\n\nĐiều thay đổi lớn là số khách mới: từ 100 lên 500. Khách mới vẫn có tỷ lệ mua thấp hơn khách cũ, nên khi họ chiếm phần lớn tập khách, tỷ lệ chung bị kéo xuống."
+      },
+      {
+        "title": "Tính tổng theo số người, không lấy trung bình hai tỷ lệ",
+        "text": "Kỳ trước có 90 người mua trên 200 khách, bằng 45%. Kỳ sau có 105 người mua trên 550 khách, khoảng 19,1%. Không lấy (12% + 90%) / 2 để gọi là tỷ lệ chung thực tế vì quy mô hai nhóm khác nhau.\n\nTrong hình, bạn có thể giữ cơ cấu 50% khách mới và 50% khách cũ. Khi đó tỷ lệ so sánh tăng từ 45% lên 51%. Đây là phép so với trọng số cố định để nhìn thay đổi trong nhóm, không phải tỷ lệ thực tế kỳ sau."
+      },
+      {
+        "title": "Dừa cần báo cả hai điều",
+        "text": "Dừa nói: “Từng nhóm mua tốt hơn, nhưng tập khách chuyển mạnh sang khách mới nên tỷ lệ chung giảm”. Không bỏ tỷ lệ tổng, cũng không bỏ phần chia nhóm.\n\nBài tiếp theo hỏi sâu hơn: nếu người mở ứng dụng mua nhiều hơn, liệu làm họ mở ứng dụng có khiến họ mua thêm không?"
+      }
+    ],
+    "conclusion": "Tỷ lệ tổng giảm chưa chắc từng nhóm đang kém đi. Dừa cần xem cả quy mô nhóm và tỷ lệ trong nhóm trước khi kể câu chuyện từ số liệu."
+  },
+  "mindset-08": {
+    "title": "Correlation ≠ Causation: đi cùng nhau chưa chắc gây ra nhau",
+    "intro": "Sau khi thấy cơ cấu nhóm có thể làm đổi kết luận, Dừa thận trọng hơn. Đội App nói người mở ứng dụng thường mua nhiều hơn, nên muốn gửi thêm thông báo. Dữ liệu đó đã đủ chưa?",
+    "goals": [
+      "Phân biệt correlation với causation qua ví dụ mở App và mua hàng.",
+      "Giải thích vì sao cần một phép thử có nhóm so sánh phù hợp."
+    ],
+    "sections": [
+      {
+        "title": "Hai việc có thể cùng xuất phát từ một lý do",
+        "text": "Correlation là mối liên hệ quan sát được: người mở App thường cũng mua nhiều. Causation là quan hệ nhân quả: một thay đổi thực sự tạo ra thay đổi khác. Hai ý này không tự suy ra từ nhau.\n\nKhách có nhu cầu mua cao có thể vừa mở App nhiều vừa đặt nhiều đơn. Nhu cầu mua là yếu tố thứ ba, thường gọi là confounder trong tình huống này. Sơ đồ dưới đây minh họa lời giải thích đó."
+      },
+      {
+        "title": "Điều cần biết là tác động của thông báo",
+        "text": "Sếp không thể trực tiếp “tăng nhu cầu mua” bằng một nút bấm. Việc đội App định thay đổi là gửi thông báo, nên câu hỏi đúng là: gửi thêm thông báo có làm tăng đơn so với không gửi không?\n\nMột cách kiểm tra là chọn ngẫu nhiên khách đủ điều kiện vào nhóm nhận và không nhận thông báo, rồi so đơn theo cùng thời gian và cách tính. Đây là ý tưởng cơ bản của A/B test. Cần theo dõi thêm việc tắt thông báo hoặc gỡ App để thấy tác dụng phụ."
+      },
+      {
+        "title": "Quay lại nghi vấn lỗi Web",
+        "text": "Web giảm cùng lúc cập nhật hệ thống cũng chưa đủ chứng minh cập nhật gây giảm. Dừa cần kiểm tra thời điểm, lỗi có tái hiện được không và có thay đổi nào khác cùng lúc.\n\nBài tiếp theo nói về confirmation bias: vì sao ngay cả khi biết cần kiểm tra, mình vẫn dễ chỉ nhìn phần dữ liệu ủng hộ điều mình tin."
+      }
+    ],
+    "conclusion": "Người mở App mua nhiều hơn chưa chứng minh gửi thông báo sẽ tạo thêm đơn. Cần kiểm tra chính hành động định thay đổi và dùng phép so sánh phù hợp."
+  },
+  "mindset-09": {
+    "title": "Confirmation Bias: kiểm tra cả điều có thể khiến mình sai",
+    "intro": "Dừa đã hiểu rằng hai việc xảy ra cùng lúc chưa đủ chứng minh nguyên nhân. Nhưng Dừa vẫn tin lỗi Web là thủ phạm. Làm sao tránh chỉ tìm những gì xác nhận niềm tin đó?",
+    "goals": [
+      "Nhận ra confirmation bias trong cách chọn dữ liệu.",
+      "Ghi trước điều kiện khiến mình đổi kết luận."
+    ],
+    "sections": [
+      {
+        "title": "Bẫy “mình đã biết đáp án”",
+        "text": "Confirmation Bias là xu hướng chú ý đến thông tin ủng hộ điều mình tin và bỏ qua thông tin trái chiều. Ví dụ, Dừa chỉ lấy ngày lỗi nhiều nhất để báo cáo, nhưng không xem những ngày doanh thu giảm mà hệ thống không lỗi.\n\nĐiều này có thể xảy ra vô tình. Một bảng tính đúng vẫn có thể kể câu chuyện lệch nếu người phân tích chọn phạm vi theo kết quả muốn thấy."
+      },
+      {
+        "title": "Viết điều kiện đổi ý trước khi xem thêm",
+        "text": "Dừa ghi: nếu doanh thu đã giảm trước lần cập nhật, hoặc giảm cả ở luồng không dùng chức năng nghi lỗi, giả thuyết hiện tại sẽ yếu đi. Dừa cũng kiểm tra nguồn khách và tình trạng hết hàng.\n\nDừa giữ cùng khoảng thời gian và cách tính cho các nhóm, rồi ghi cả bằng chứng thuận lẫn nghịch. Nhờ đồng nghiệp đọc lại câu hỏi và cách chọn dữ liệu cũng giúp phát hiện chỗ mình đang thiên vị."
+      },
+      {
+        "title": "Đổi giả thuyết là một phần công việc",
+        "text": "Nếu dữ liệu phản bác lỗi Web, Dừa cần đổi hướng điều tra. Mục tiêu là giúp cửa hàng chọn đúng việc, không phải bảo vệ lời đoán đầu tiên của mình.\n\nỞ chương sau, Dừa sẽ dùng những gì đã kiểm tra để viết observation, insight và recommendation: ba phần giúp sếp hiểu từ số liệu đến bước nên làm."
+      }
+    ],
+    "conclusion": "Trước khi xem thêm dữ liệu, hãy ghi điều gì sẽ khiến mình đổi ý. Báo cả kết quả trái kỳ vọng giúp đề xuất đáng tin hơn."
+  },
+  "data-driven-16": {
+    "title": "Observation, Insight, Recommendation: từ điều thấy đến việc nên làm",
+    "intro": "Dừa đã kiểm tra nhiều khả năng và tránh chọn riêng dữ liệu hợp ý. Giờ sếp cần một câu trả lời ngắn: “Em thấy gì, có ý nghĩa gì và mình làm gì tiếp?”.",
+    "goals": [
+      "Phân biệt observation, insight và recommendation.",
+      "Viết kết luận về Web đúng mức bằng chứng đang có."
+    ],
+    "sections": [
+      {
+        "title": "Ba phần của một câu trả lời rõ ràng",
+        "text": "Observation là điều quan sát được từ số liệu. Insight là ý nghĩa của điều đó với vấn đề đang giải quyết. Recommendation là bước đề xuất tiếp theo. Bạn có thể giữ ba từ tiếng Anh này để dễ đối chiếu tài liệu khác.\n\nMột insight không cần khẳng định nguyên nhân cuối cùng. Nó có thể giúp sếp chọn đúng nơi cần kiểm tra và tránh một hành động quá rộng."
+      },
+      {
+        "title": "Viết lại phát hiện của cửa hàng",
+        "text": "Observation: tổng doanh thu từ 200 xuống 160 triệu; Web từ 100 xuống 60, App giữ 100. Insight: phần giảm ròng nằm ở Web, nên vấn đề chưa cho thấy cần thay đổi cả hai kênh.\n\nRecommendation: kiểm tra lượt truy cập, các bước mua và lỗi của Web trước khi tăng quảng cáo toàn cửa hàng. “Do Web trải nghiệm kém” chưa phải kết luận vì bảng chưa có dữ liệu trải nghiệm."
+      },
+      {
+        "title": "Giúp người nghe biết mình chắc đến đâu",
+        "text": "Dừa tách rõ số đã biết, khả năng còn đang kiểm tra và bước nên làm. Nhờ vậy, sếp có thể quyết định kiểm tra Web mà không hiểu nhầm rằng lỗi thanh toán đã được chứng minh.\n\nBài tiếp theo sẽ biến bước kiểm tra này thành đề xuất có người phụ trách và thời điểm xem lại."
+      }
+    ],
+    "conclusion": "Phát hiện hữu ích là phần giảm tập trung ở Web. Bước tiếp theo là điều tra Web; nguyên nhân cụ thể vẫn cần dữ liệu bổ sung."
+  },
+  "data-driven-18": {
+    "title": "Recommendation: đề xuất rõ người làm, việc làm và lúc xem lại",
+    "intro": "Ở bài trước, Dừa đã đề nghị ưu tiên kiểm tra Web. Sếp đồng ý nhưng hỏi: “Cụ thể giao ai, làm gì trước?”. Dừa cần biến nhận xét thành một việc có thể triển khai.",
+    "goals": [
+      "Chọn bước tiếp theo theo thông tin còn thiếu.",
+      "Viết đề xuất có người phụ trách, thời hạn và cách đánh giá."
+    ],
+    "sections": [
+      {
+        "title": "Chọn việc giúp trả lời câu hỏi còn mở",
+        "text": "Nếu nghi lỗi kỹ thuật, kiểm tra log và tái hiện lỗi sẽ phù hợp. Nếu chưa biết khách vướng ở đâu, phỏng vấn có thể gợi ra trở ngại. Nếu muốn biết một cách sửa có khả thi không, có thể thử trong phạm vi nhỏ.\n\nMỗi cách cho một loại thông tin. Phỏng vấn vài khách không cho biết tỷ lệ toàn bộ khách gặp vấn đề; kiểm tra log cũng chưa tự đo được toàn bộ doanh thu bị ảnh hưởng."
+      },
+      {
+        "title": "Dừa viết một đề xuất có điều kiện",
+        "text": "“Nhóm kỹ thuật kiểm tra log Web trong hai ngày. Nếu tái hiện được lỗi thanh toán, sửa và xác minh bằng giao dịch kiểm thử. Sau triển khai, theo dõi tỷ lệ thanh toán thành công trong bảy ngày, cùng lỗi mới và hoàn trả.”\n\nĐây là kế hoạch đề xuất, không phải diễn biến đã xảy ra. Nếu log không xác nhận lỗi, Dừa quay lại kiểm tra các khả năng khác. Nhóm cần ghi rõ ai chịu trách nhiệm và ngưỡng tác dụng phụ nào buộc phải dừng trước khi thử."
+      },
+      {
+        "title": "Khi chưa biết chắc, vẫn có thể chọn bước hợp lý",
+        "text": "Theo dõi trước và sau sửa giúp nhận biết phục hồi, nhưng những thay đổi khác vẫn có thể ảnh hưởng. Dừa không quy toàn bộ mức tăng sau đó cho bản sửa.\n\nBài tiếp theo dùng một ví dụ đầu tư nhỏ để cân nhắc: khi dữ liệu chưa đủ chắc, lợi ích kỳ vọng có đáng với nguy cơ lỗ không?"
+      }
+    ],
+    "conclusion": "Một recommendation cần cho biết ai làm gì, khi nào xem lại và điều kiện đổi hướng. Chọn bước giúp giải đáp phần chưa biết trước khi triển khai rộng."
+  },
+  "mindset-12": {
+    "title": "Decision-making under Uncertainty: quyết định khi chưa biết chắc",
+    "intro": "Dừa đã viết được kế hoạch kiểm tra. Nhưng sếp không thể chờ mọi thứ chắc chắn mới làm. Ta dùng một ví dụ phụ để cân nhắc một phương án có cả cơ hội lãi và nguy cơ lỗ.",
+    "goals": [
+      "Tính expected value từ hai kịch bản đơn giản.",
+      "Phân biệt giá trị kỳ vọng với kết quả chắc chắn."
+    ],
+    "sections": [
+      {
+        "title": "Viết hai kết quả có thể xảy ra",
+        "text": "Trong ví dụ phụ, một phương án lãi 20 triệu nếu thành công và lỗ 10 triệu nếu thất bại. Gọi p là xác suất thành công. Expected value, viết tắt EV, là giá trị kỳ vọng: p × 20 + (1 − p) × (−10) = 30p − 10 triệu.\n\nỞ p = 40%, EV bằng 2 triệu. Điều đó không có nghĩa lần triển khai này chắc chắn lãi 2 triệu. Theo giả định ví dụ, nó vẫn có thể lãi 20 hoặc lỗ 10 triệu."
+      },
+      {
+        "title": "Thử thay giả định để thấy quyết định đổi ra sao",
+        "text": "EV bằng 0 khi p = 1/3. Nếu xác suất thấp hơn mức này, EV của triển khai thấp hơn phương án không làm, được quy ước là 0. Bạn có thể kéo thanh xác suất để xem kết quả.\n\nĐây là sensitivity analysis: thay một giả định để xem kết luận nhạy đến đâu. Con số p trong bài là giả định, không phải xác suất Dừa đã đo được. Nếu cửa hàng không chịu nổi khoản lỗ 10 triệu, EV dương cũng chưa đủ để chọn làm."
+      },
+      {
+        "title": "Thông tin thêm đáng giá khi có thể đổi lựa chọn",
+        "text": "Hình còn có “giá trị thông tin hoàn hảo”: lợi ích kỳ vọng của việc biết chắc kết quả trước khi chọn, theo đúng mô hình hai kết quả này. Đây là mốc lý thuyết để suy nghĩ về chi phí tìm hiểu, không phải lợi ích chắc chắn của một pilot. Pilot là lần thử phạm vi nhỏ và vẫn có sai số.\n\nQuay lại cửa hàng, Dừa cân nhắc kiểm tra thêm hoặc thử nhỏ nếu việc đó giúp giảm rủi ro với chi phí hợp lý. Bài tiếp theo chọn nên ưu tiên việc nào trước."
+      }
+    ],
+    "conclusion": "EV giúp so lựa chọn dưới các giả định rõ ràng. Dừa vẫn phải xét độ tin cậy của giả định, khả năng chịu lỗ và giá trị của việc thử nhỏ."
+  },
+  "mindset-14": {
+    "title": "Pareto / 80-20: chọn việc đáng ưu tiên trước",
+    "intro": "Dừa đã biết cách cân nhắc rủi ro khi chưa chắc kết quả. Giờ danh sách cần kiểm tra dài hơn thời gian của nhóm. Dừa dùng một bảng lỗi giả lập để tập xếp ưu tiên.",
+    "goals": [
+      "Đọc tác động tích lũy từ bảng Pareto.",
+      "Chọn ưu tiên theo tác động, công sức và rủi ro."
+    ],
+    "sections": [
+      {
+        "title": "80-20 là gợi ý tìm chỗ tập trung",
+        "text": "Pareto thường được nhắc bằng quy tắc 80-20: một phần nhỏ nguyên nhân có thể gắn với phần lớn tác động. Đây không phải tỷ lệ bắt buộc mọi dữ liệu phải có.\n\nTrong bảng phụ, năm nhóm lỗi A đến E có tác động lần lượt 48, 24, 12, 10 và 6 triệu, tổng 100 triệu. Dừa xếp giảm dần để thấy nhóm nào lớn trước. Các mức này là số liệu giả lập, không phải khoản mất thêm của cửa hàng."
+      },
+      {
+        "title": "Cộng dồn để đọc phần tác động",
+        "text": "Hai nhóm đầu có 48 + 24 = 72 triệu, chiếm 72% tổng. Như vậy 40% số nhóm gắn với 72% tác động; không cần sửa câu chuyện thành 20% tạo 80%. Bạn có thể chọn số nhóm trong hình để xem phần cộng dồn.\n\nTác động đã ghi nhận cũng chưa chắc thu hồi được toàn bộ sau khi sửa. Dừa cần ước tính phần có thể cải thiện, công sức thực hiện và mức chắc chắn của ước tính."
+      },
+      {
+        "title": "Việc nhỏ vẫn có thể cần làm ngay",
+        "text": "Một lỗi ít tiền nhưng liên quan an toàn hoặc giao dịch nghiêm trọng có thể phải xử lý trước. Không dùng bảng Pareto để bỏ qua rủi ro chỉ vì giá trị nhỏ.\n\nĐến đây, Dừa đã có đủ cách đặt câu hỏi, đọc số và chọn bước tiếp theo. Ba bài cuối sẽ ghép chúng vào các case, bắt đầu từ vụ doanh thu giảm của cửa hàng."
+      }
+    ],
+    "conclusion": "Ưu tiên phần tác động lớn là một điểm bắt đầu. Quyết định cuối còn phụ thuộc khả năng cải thiện, công sức và rủi ro; không ép số liệu phải khớp 80-20."
+  },
+  "data-driven-19": {
+    "title": "Case 1: báo cáo doanh thu giảm cho sếp",
+    "intro": "Đây là lúc Dừa ghép các bước đã học để trả lời câu hỏi đầu khóa: cửa hàng hụt 40 triệu, có nên tăng quảng cáo ngay không? Ta quay lại đúng dữ liệu Web/App ban đầu.",
+    "goals": [
+      "Tổng hợp mức giảm doanh thu và nơi đóng góp vào mức giảm.",
+      "Đề xuất dữ liệu cần kiểm tra trước khi đổi ngân sách."
+    ],
+    "sections": [
+      {
+        "title": "Chốt phạm vi và kiểm tra tổng",
+        "text": "Dữ liệu giả lập dùng cùng cách tính đơn hợp lệ và doanh thu thuần cho tháng 5, tháng 6. Mỗi đơn thuộc đúng một kênh. Dừa cộng Web và App để đối chiếu tổng cửa hàng trước khi diễn giải.\n\nTháng 5 có 1.000 đơn, doanh thu 200 triệu. Tháng 6 có 800 đơn, doanh thu 160 triệu. Tổng giảm 40 triệu, tương đương 20%."
+      },
+      {
+        "title": "Tìm phần giảm nằm ở đâu",
+        "text": "Web từ 500 xuống 300 đơn, giảm 40%; AOV giữ 200.000 đồng nên doanh thu Web từ 100 xuống 60 triệu. App giữ 500 đơn và 100 triệu. Phần giảm doanh thu nằm ở số đơn Web, không phải AOV.\n\nDừa không dùng mức giảm 40% của Web để mô tả toàn cửa hàng. Hai phạm vi dùng mẫu số khác nhau: Web bắt đầu ở 100 triệu, toàn cửa hàng bắt đầu ở 200 triệu."
+      },
+      {
+        "title": "Trả lời sếp bằng một kết luận có giới hạn",
+        "text": "“Doanh thu giảm 20%, toàn bộ phần giảm 40 triệu nằm ở Web; AOV không đổi. Em đề xuất kiểm tra lượt truy cập, tỷ lệ mua, tồn kho và log thanh toán của Web trước khi tăng ngân sách chung.”\n\nBảng chưa phân biệt được ít người ghé với người ghé khó mua hơn. Vì vậy Dừa chưa chốt quảng cáo yếu hay thanh toán lỗi. Bài tiếp theo xem một câu hỏi liên quan nhưng dùng bảng khác: lượng khách giảm chủ yếu ở nhóm nào?"
+      }
+    ],
+    "conclusion": "Chưa có đủ cơ sở tăng quảng cáo ngay. Dừa đã khoanh vùng số đơn Web giảm và đề xuất dữ liệu cần kiểm tra để chọn giải pháp phù hợp."
+  },
+  "data-driven-20": {
+    "title": "Case 2: khách giảm vì ít khách mới hay ít khách quay lại?",
+    "intro": "Sau case doanh thu, sếp hỏi tiếp về khách hàng. Dừa dùng một bảng tổng hợp riêng theo mã khách duy nhất. Bảng này giúp tìm nhóm khách giảm, không dùng để suy ngược số đơn ở case trước.",
+    "goals": [
+      "Tách phần giảm khách theo khách mới và khách quay lại.",
+      "Giải thích vì sao hai số tổng chưa tính được retention."
+    ],
+    "sections": [
+      {
+        "title": "Một khách có thể đặt nhiều đơn",
+        "text": "Tháng 5 có 200 khách mới và 300 khách quay lại; tháng 6 có 120 khách mới và 280 khách quay lại. Hai nhóm không trùng trong từng tháng. Tổng khách từ 500 xuống 400, giảm 100 khách, tức 20%.\n\nDừa đếm mã khách duy nhất, không đếm đơn. Một người mua nhiều lần vẫn là một khách trong tháng. Muốn nối bảng khách với bảng đơn, cần kiểm tra cách nhận diện và phạm vi dữ liệu."
+      },
+      {
+        "title": "Khách mới chiếm phần lớn mức giảm",
+        "text": "Khách mới giảm 80 người, khách quay lại giảm 20. Vậy 80 / 100 = 80% phần giảm đến từ khách mới. Dừa ưu tiên kiểm tra việc thu hút và mua lần đầu, đồng thời vẫn theo dõi khách quay lại.\n\nKhông lấy 280 / 300 để gọi là retention, hay tỷ lệ giữ chân. Khách quay lại tháng 6 có thể là những người khác với khách quay lại tháng 5."
+      },
+      {
+        "title": "Muốn đo retention phải theo cùng một nhóm",
+        "text": "Cohort là nhóm có chung điểm bắt đầu, chẳng hạn những khách mua lần đầu trong tháng 5. Dừa theo đúng nhóm đó đủ 30 ngày rồi đếm bao nhiêu người mua lại trong 30 ngày. Tử số và mẫu số phải cùng nhóm gốc.\n\nBảng hiện tại giúp chọn hướng điều tra khách mới, chưa kết luận chất lượng giữ chân. Bài cuối quay lại hai chiến dịch A/B để quyết định ngân sách theo cả doanh thu lẫn chi phí."
+      }
+    ],
+    "conclusion": "Khách mới giảm 80 người, chiếm 80% phần giảm tổng khách. Cần dữ liệu cohort riêng để đánh giá retention; không chia hai tổng khách quay lại cho nhau."
+  },
+  "data-driven-21": {
+    "title": "Case 3: chọn chiến dịch và khép lại đề xuất ngân sách",
+    "intro": "Ở bài đầu, Dừa chưa chọn chiến dịch chỉ bằng số đơn. Sau cả hành trình, bạn sẽ cùng Dừa đọc lại A/B, tính chi phí và viết một đề xuất ngân sách có điều kiện.",
+    "goals": [
+      "Tính chi phí mỗi đơn, ROAS và contribution theo bảng.",
+      "Đề xuất bước ngân sách tiếp theo cùng giới hạn bằng chứng."
+    ],
+    "sections": [
+      {
+        "title": "Tính từng số theo cùng phạm vi",
+        "text": "A chi 10 triệu quảng cáo, có 100 đơn và 30 triệu doanh thu thuần. B chi 18 triệu, có 150 đơn và 42 triệu. Chi phí quảng cáo mỗi đơn lần lượt là 100.000 và 120.000 đồng.\n\nROAS (Return on Ad Spend) bằng doanh thu được ghi nhận cho quảng cáo chia chi quảng cáo. A có ROAS 3, B khoảng 2,33. ROAS chưa trừ giá vốn; nó không phải tỷ lệ lợi nhuận."
+      },
+      {
+        "title": "Đọc phần tiền còn lại sau các khoản đã biết",
+        "text": "Trừ giá vốn và quảng cáo: A còn 30 − 15 − 10 = 5 triệu, B còn 42 − 21 − 18 = 3 triệu. Đây là contribution theo phạm vi bài, chưa phải lợi nhuận ròng vì còn các khoản chi phí khác.\n\nNếu mục tiêu là phần tiền còn lại trong kỳ, A tốt hơn ở quy mô đang thấy. CAC (Customer Acquisition Cost) là chi phí để có được một khách mới. Bảng chưa có số khách mới nên Dừa chưa tính được CAC; chi phí mỗi đơn không thay thế được chỉ số này."
+      },
+      {
+        "title": "Khép lại bằng đề xuất có thể kiểm tra",
+        "text": "Dừa đề xuất ưu tiên đánh giá khả năng tăng ngân sách A từng bước, theo dõi contribution và tác dụng phụ, thay vì chuyển toàn bộ tiền ngay. Hiệu quả cũ có thể không giữ nguyên khi chi nhiều hơn. Số đơn được gán cho quảng cáo cũng chưa chứng minh tất cả là đơn tăng thêm nhờ quảng cáo.\n\nTrở lại câu hỏi đầu khóa, Dừa đã biết hỏi mục tiêu, kiểm tra dữ liệu, tách điều quan sát với nguyên nhân và chọn bước có thể đo lại. Đó là cách Data Mindset đi vào một quyết định Data-driven cụ thể."
+      }
+    ],
+    "conclusion": "A đang tạo contribution cao hơn trong phạm vi đã tính. Có thể cân nhắc tăng từng bước và đo lại; chưa đủ bằng chứng để dồn toàn bộ ngân sách hay hứa kết quả tương lai."
+  }
+}

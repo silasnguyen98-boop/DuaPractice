@@ -1,0 +1,4429 @@
+[
+  {
+    "id": "excel-01",
+    "title": "Nhập môn Microsoft Excel (Introduction to MS Excel)",
+    "category": "Nền tảng Excel",
+    "intro": "Bắt đầu từ một ô dữ liệu: tìm đúng vị trí, nhập số và viết phép tính đầu tiên. Bạn chưa cần nhớ hết các nút trên thanh công cụ.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Cài đặt MS Excel (Installing MS Excel)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để bắt đầu làm việc với Excel, chúng ta cần cài đặt phần mềm này trên thiết bị. Dưới đây là các bước thực hiện:"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bước 1: Kiểm tra Excel trên máy tính Nếu máy tính của bạn đã cài đặt sẵn bộ Microsoft Office, rất có thể Excel đã có mặt trên thiết bị. Hãy tìm kiếm từ khóa \"Microsoft Excel\" trong danh sách ứng dụng hoặc menu Start (trên Windows)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bước 2: Sở hữu Microsoft Office Excel được phát hành kèm với bộ Microsoft Office hoặc Microsoft 365. Hãy truy cập trang web chính thức của Microsoft để mua bản quyền hoặc đăng ký gói thuê bao Microsoft 365."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bước 3: Tải xuống và Cài đặt Đăng nhập vào tài khoản Microsoft trên trang web Microsoft 365, chọn một gói dịch vụ phù hợp (ví dụ: Microsoft 365 Personal), tải xuống tệp cài đặt và làm theo hướng dẫn hệ thống."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sau khi chọn gói dịch vụ (ví dụ: Microsoft 365 Personal), hãy tiến hành tải xuống trình cài đặt."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tiếp tục làm theo các hướng dẫn trên màn hình để hoàn tất việc cài đặt Microsoft Office (đã bao gồm Excel)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bước 4: Sử dụng tùy chọn Excel Online (Trực tuyến) Nếu không muốn cài đặt phần mềm vào máy, bạn có thể sử dụng phiên bản Excel Online miễn phí tại trang Office.com bằng cách đăng nhập tài khoản Microsoft."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sau khi cài đặt xong, hãy khởi chạy phần mềm bằng cách click vào biểu tượng Excel (chữ \"X\" màu xanh lá) để bắt đầu khám phá giao diện."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Khi mở Excel lên, bạn sẽ thấy một bảng tính với các thành phần cốt lõi sau đây:"
+          },
+          {
+            "kind": "item",
+            "text": "Thanh công cụ (Ribbon): Nằm ở trên cùng với các thẻ (tabs) như Home (Trang chủ), Insert (Chèn) và Data (Dữ liệu). Mỗi thẻ chứa các nhóm công cụ chuyên biệt, chẳng hạn như tùy chọn định dạng văn bản hay tạo biểu đồ."
+          },
+          {
+            "kind": "image",
+            "text": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+            "src": "/images/excel/image9.png"
+          },
+          {
+            "kind": "item",
+            "text": "Thanh công cụ truy cập nhanh (Quick Access Toolbar): Một thanh nhỏ nằm ngay phía trên thanh Ribbon, chứa các phím tắt cho các lệnh thường dùng nhất như Save (Lưu) hoặc Undo (Hoàn tác)."
+          },
+          {
+            "kind": "image",
+            "text": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+            "src": "/images/excel/image5.png"
+          },
+          {
+            "kind": "item",
+            "text": "Trang tính (Worksheet): Là một lưới bao gồm các hàng (được đánh số thứ tự) và các cột (được đánh theo bảng chữ cái). Giao điểm của hàng và cột tạo thành các Ô (Cells), ví dụ như ô A1 hay B2, đây là nơi chúng ta nhập dữ liệu. Tại vùng này bạn cần lưu ý: (1) Số ở tiêu đề hàng, (2) Chữ cái ở tiêu đề cột, (3) Ô đang hoạt động (Active cell), (4) Thẻ trang tính (Sheet Tab) và (5) Dấu cộng để thêm trang tính mới."
+          },
+          {
+            "kind": "image",
+            "text": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+            "src": "/images/excel/image4.png"
+          },
+          {
+            "kind": "item",
+            "text": "Thanh công thức (Formula Bar): Nằm ngay phía trên trang tính, thanh này sẽ hiển thị nội dung thực tế của ô đang được chọn (có thể là chữ, số hoặc công thức tính toán)."
+          },
+          {
+            "kind": "image",
+            "text": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+            "src": "/images/excel/image8.png"
+          },
+          {
+            "kind": "item",
+            "text": "Thanh trạng thái (Status Bar): Nằm ở dưới cùng của cửa sổ, tự động hiển thị các phép tính nhanh (ví dụ: tổng (Sum) hoặc trung bình cộng (Average)) cho các vùng dữ liệu bạn đang bôi đen."
+          },
+          {
+            "kind": "image",
+            "text": "Khám phá Giao diện Excel (Exploring the Excel Interface)",
+            "src": "/images/excel/image10.png"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Mẹo: Khi bạn nhập một số vào ô B1, số đó sẽ hiển thị đồng thời ở cả trong ô lẫn trên thanh công thức. Hãy click chuột vào các thẻ để làm quen dần với giao diện Excel hiện đại, vốn được Microsoft duy trì rất đồng nhất qua các phiên bản gần đây."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Làm quen với ô và công thức",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở một workbook trống và nhấp ô A2. Nhập 10, 20, 30 lần lượt vào A2:A4."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn A5, nhập =SUM(A2:A4), rồi nhấn Enter."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn lại A5: ô hiển thị 60, thanh công thức hiển thị phép tính."
+          },
+          {
+            "kind": "code",
+            "text": "=SUM(A2:A4)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: A5 trả về 60; chọn ô để xem công thức trên thanh công thức."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Làm chủ các Hàm Excel (Mastering Excel Formulas)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sức mạnh lớn nhất của Excel là khả năng tính toán nhanh chóng, chính xác nhờ các Hàm và Công thức. Dưới đây là các hàm phổ biến nhất:"
+          },
+          {
+            "kind": "item",
+            "text": "SUM: Tính tổng các giá trị trong một vùng (range) được chỉ định."
+          },
+          {
+            "kind": "item",
+            "text": "AVERAGE: Tính giá trị trung bình của các số trong một vùng."
+          },
+          {
+            "kind": "item",
+            "text": "IF: Hàm điều kiện (Logic). Trả về một giá trị nếu điều kiện đúng, và trả về giá trị khác nếu sai."
+          },
+          {
+            "kind": "item",
+            "text": "VLOOKUP: Tìm kiếm dọc. Tìm một giá trị ở cột đầu tiên của bảng và trả về dữ liệu tương ứng ở các cột tiếp theo."
+          },
+          {
+            "kind": "item",
+            "text": "HLOOKUP: Tìm kiếm ngang. Tương tự VLOOKUP nhưng tìm kiếm theo hàng ngang."
+          },
+          {
+            "kind": "item",
+            "text": "COUNT: Đếm số lượng các ô chứa dữ liệu dạng số."
+          },
+          {
+            "kind": "item",
+            "text": "MAX / MIN: Tìm giá trị lớn nhất (Max) hoặc nhỏ nhất (Min) trong một vùng dữ liệu."
+          },
+          {
+            "kind": "item",
+            "text": "CONCATENATE (hoặc dấu &): Nối văn bản từ nhiều ô lại với nhau (có thể thêm dấu cách hoặc dấu phẩy vào giữa)."
+          },
+          {
+            "kind": "item",
+            "text": "TODAY: Hiển thị ngày hiện tại (tự động cập nhật theo thời gian thực)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "💡 Lưu ý dành cho bản Excel mới: Trong các phiên bản gần đây, hàm TEXTJOIN được khuyên dùng thay cho hàm CONCATENATE. TEXTJOIN linh hoạt hơn vì cho phép chọn dấu phân cách (như dấu phẩy, khoảng trắng) và có khả năng tự động bỏ qua các ô trống."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Nhập dữ liệu thông minh hơn (Smarter Data Input)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Excel có nhiều tính năng giúp bạn giảm thiểu sai sót và tăng tốc độ nhập liệu:"
+          },
+          {
+            "kind": "item",
+            "text": "AutoFill và Flash Fill: Như đã nhắc đến ở trên, hai tính năng này giúp tự động lặp lại mẫu dữ liệu hoặc trích xuất thông tin một cách thông minh."
+          },
+          {
+            "kind": "item",
+            "text": "Kiểm tra tính hợp lệ của dữ liệu (Data Validation): Tính năng này cho phép bạn giới hạn loại dữ liệu được nhập vào một ô. Ví dụ: Chỉ cho phép nhập số, nhập ngày tháng hợp lệ, hoặc tạo một danh sách thả xuống (Dropdown list) để người dùng chọn thay vì gõ tay, giúp dữ liệu luôn đồng nhất."
+          },
+          {
+            "kind": "item",
+            "text": "Lọc dữ liệu (Filtering): Khi làm việc với danh sách dài, bộ lọc giúp bạn chỉ hiển thị những thông tin cần thiết. Ví dụ: Lọc để chỉ xem các công việc đang có trạng thái \"Đang chờ xử lý\" hoặc các giao dịch có giá trị trên 1 triệu."
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Trực quan hóa dữ liệu bằng Định dạng (Visualizing Data with Formatting)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Không chỉ dừng lại ở các con số khô khan, Excel còn giúp bạn làm nổi bật các thông tin quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Định dạng có điều kiện (Conditional Formatting): Chức năng này cho phép tự động đổi màu các ô dựa trên giá trị của chúng (ví dụ: tô đỏ tự động cho tất cả các ô có doanh thu dưới 1000). Bạn cũng có thể dùng thang màu (color scales), thanh dữ liệu (data bars) hoặc bộ biểu tượng (icon sets) để người xem có thể so sánh dữ liệu trong nháy mắt mà không cần phải vẽ biểu đồ phức tạp."
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Mẹo dành cho người mới bắt đầu (Tips for Getting Started)",
+        "blocks": [
+          {
+            "kind": "item",
+            "text": "Thực hành (Experiment): Hãy tạo một bảng tính đơn giản, chẳng hạn như Danh sách công việc (Task list) hoặc Bảng chi tiêu cá nhân để thực hành nhập liệu và định dạng."
+          },
+          {
+            "kind": "item",
+            "text": "Khám phá Ribbon (Explore the Ribbon): Hãy dành thời gian bấm vào các thẻ Home và Insert để xem chúng có những công cụ gì."
+          },
+          {
+            "kind": "item",
+            "text": "Lưu thường xuyên (Save Regularly): Luôn nhớ bấm nút Save (biểu tượng đĩa mềm) hoặc dùng phím tắt Ctrl + S để lưu lại thành quả làm việc của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Học hỏi không ngừng (Learn More): Tiếp tục theo dõi các bài hướng dẫn về Excel trên GeeksforGeeks hoặc Microsoft để nâng cao trình độ từng ngày."
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo workbook mới, nhập tiêu đề Doanh thu tại A1 và các số 100, 200, 300 vào A2:A4. Tính tổng tại A5, đổi tên sheet thành Sales và lưu tệp .xlsx.",
+    "answer": "A5 dùng =SUM(A2:A4), kết quả 600. Thanh công thức hiển thị công thức khi chọn A5; tên file và tên sheet là hai thứ khác nhau.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Nhập dữ liệu và kiểm tra kết quả của một công thức đơn giản.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-02",
+    "title": "Nhập môn về Bảng tính, Workbook và Worksheet trong MS Excel",
+    "category": "Nền tảng Excel",
+    "intro": "Workbook là tệp Excel; worksheet là từng trang bên trong. Thử liên kết hai trang để thấy dữ liệu cập nhật ra sao.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Bảng tính Excel (Excel Spreadsheet)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bảng tính (Spreadsheet) là một môi trường làm việc dạng lưới điện tử, được thiết kế để nhập liệu, phân tích và quản lý dữ liệu. Bảng tính cực kỳ linh hoạt và được ứng dụng trong nhiều lĩnh vực: từ Tài chính (quản lý ngân sách, thuế), Tạo biểu mẫu (bảng chấm công, khảo sát) cho đến Giáo dục (theo dõi điểm số, lịch trình)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Một bảng tính Excel là một không gian dữ liệu khổng lồ với sức chứa hơn 17 tỷ ô. Dưới đây là các thành phần cốt lõi tạo nên bảng tính:"
+          },
+          {
+            "kind": "item",
+            "text": "Hàng (Row) và Cột (Column): Các dải nằm ngang được gọi là Hàng, đánh số thứ tự từ 1 đến 1.048.576. Các dải nằm dọc được gọi là Cột, đánh dấu bằng các chữ cái từ A đến XFD (tương đương 16.384 cột)."
+          },
+          {
+            "kind": "item",
+            "text": "Ô (Cell): Là giao điểm của một hàng và một cột. Mỗi ô có một địa chỉ định danh (Cell Reference) duy nhất. Ví dụ: sự giao nhau giữa cột B và hàng 3 sẽ tạo thành ô B3."
+          },
+          {
+            "kind": "item",
+            "text": "Hộp tên (Name Box): Nằm ở góc trái phía trên vùng làm việc, hiển thị địa chỉ của ô đang hoạt động (ví dụ: B3)."
+          },
+          {
+            "kind": "item",
+            "text": "Thanh công thức (Formula Bar): Nằm cạnh Hộp tên, thanh này hiển thị và cho phép chỉnh sửa nội dung văn bản, con số hoặc công thức toán học (ví dụ: =AVERAGE(D2:D6)) của ô đang chọn."
+          },
+          {
+            "kind": "item",
+            "text": "Thanh tiêu đề (Title Bar) và Thanh công cụ (Toolbar): Hiển thị tên tệp và cung cấp quyền truy cập vào các lệnh Excel thông qua các thẻ như Home, Insert, Data."
+          },
+          {
+            "kind": "image",
+            "text": "Bảng tính Excel (Excel Spreadsheet)",
+            "src": "/images/excel/image11.png"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tệp làm việc trong Excel (Workbooks in Microsoft Excel)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Workbook thực chất là một tệp (file) Excel đơn lẻ. Hãy tưởng tượng Workbook như một \"cuốn sách\", và bên trong nó chứa một tập hợp các \"trang sách\" (Worksheet) có liên quan đến nhau nhằm phục vụ cho một dự án cụ thể."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách tạo và điều hướng trong Workbook:"
+          },
+          {
+            "kind": "item",
+            "text": "Tạo mới: Khi khởi động phần mềm, Excel thường tự động tạo một Workbook trống. Bạn cũng có thể truy cập File > New > Blank Workbook để tạo mới từ đầu, hoặc chọn các mẫu (template) thiết kế sẵn."
+          },
+          {
+            "kind": "item",
+            "text": "Điều hướng nhanh (Navigation): Để tăng tốc độ làm việc, bạn có thể điều hướng bằng bàn phím thay vì dùng chuột:"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Tab để chuyển sang ô liền kề bên phải."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn Shift + Tab để lùi lại ô bên trái."
+          },
+          {
+            "kind": "item",
+            "text": "Dùng Page Up / Page Down (hoặc nhấn kèm phím Shift trên một số laptop) để cuộn trang tính lên/xuống nhanh chóng."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách lưu và xóa Workbook:"
+          },
+          {
+            "kind": "item",
+            "text": "Lưu tệp: Đi tới File > Save (hoặc dùng phím tắt Ctrl + S). Nếu là lần đầu tiên lưu tệp, hoặc bạn muốn lưu thành một bản sao mới (đổi tên/đổi thư mục), hãy chọn File > Save As. Các phiên bản Excel đời mới lưu Workbook dưới định dạng đuôi .xlsx, trong khi các phiên bản cũ là .xls."
+          },
+          {
+            "kind": "item",
+            "text": "Xóa tệp: Khác với các thao tác nội bộ, bạn không thể xóa Workbook trực tiếp từ bên trong giao diện Excel. Hãy mở Windows File Explorer (phím tắt Windows + E), tìm đến thư mục chứa tệp, click chuột phải vào tệp và chọn Delete."
+          },
+          {
+            "kind": "image",
+            "text": "Tệp làm việc trong Excel (Workbooks in Microsoft Excel)",
+            "src": "/images/excel/image16.png"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Một tệp, nhiều trang tính",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo hai worksheet, đặt tên Raw và Report."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 120 vào Raw!B2, rồi nhập =Raw!B2 tại Report!B2."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi số trong Raw!B2 thành 150 và kiểm tra Report!B2."
+          },
+          {
+            "kind": "code",
+            "text": "=Raw!B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Đổi Raw!B2 thành 150 thì Report!B2 cũng thành 150."
+          },
+          {
+            "kind": "image",
+            "text": "Trang tính trong Excel (Worksheets in Excel)",
+            "src": "/images/excel/image15.png"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Mẹo dành cho người mới bắt đầu (Tips for Getting Started)",
+        "blocks": [
+          {
+            "kind": "item",
+            "text": "Tổ chức dữ liệu bài bản: Hãy phân chia các nhóm dữ liệu khác nhau vào các Worksheet riêng biệt, nhưng lưu chung chúng trong một Workbook duy nhất. Việc sử dụng các Sheet qua lại sẽ hơi bỡ ngỡ lúc đầu, nhưng nó mang lại sự chuyên nghiệp dài hạn."
+          },
+          {
+            "kind": "item",
+            "text": "Kiểm soát thanh công thức: Bất cứ khi nào bạn nhập một dãy số hoặc văn bản vào Ô (Cell), hãy tạo thói quen nhìn lên Thanh công thức (Formula Bar) để xác nhận dữ liệu đang được hệ thống ghi nhận chính xác, đặc biệt là với định dạng ngày tháng và tiền tệ."
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo workbook có hai sheet Raw và Report. Nhập 120 vào Raw!B2 và tham chiếu giá trị đó tại Report!B2. Đổi Raw!B2 thành 150.",
+    "answer": "Report!B2 dùng =Raw!B2 và cập nhật từ 120 lên 150. Hai worksheet thuộc cùng một workbook.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Phân biệt tệp, trang tính và tham chiếu giữa hai trang.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-03",
+    "title": "Định dạng dữ liệu trong Excel",
+    "category": "Nền tảng Excel",
+    "intro": "Định dạng giúp người đọc hiểu số, phần trăm và ngày tháng. Đổi cách hiển thị không làm thay đổi giá trị số đang lưu trong ô.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Các loại định dạng dữ liệu trong Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Excel cung cấp rất nhiều tùy chọn định dạng để đáp ứng các nhu cầu khác nhau. Dưới đây là các loại định dạng chính kèm theo ví dụ và hướng dẫn từng bước."
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng số (Number Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Định dạng số kiểm soát cách hiển thị của dữ liệu dạng số, chẳng hạn như thêm dấu thập phân, phần trăm hoặc ký hiệu tiền tệ."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Hiển thị số dưới dạng tiền tệ (ví dụ: $1,234.56), phần trăm (ví dụ: 75.00%), hoặc các định dạng tùy chỉnh như hàng triệu (ví dụ: 1.23 M)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen vùng ô cần định dạng (ví dụ: A1:A10)."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, tìm đến menu thả xuống trong nhóm Number hoặc nhấn phím tắt Ctrl + 1 để mở hộp thoại Format Cells."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn danh mục mong muốn (ví dụ: Currency, Percentage) hoặc chọn Custom để tự nhập mã định dạng (ví dụ: 0.00,, \"M\" để thu nhỏ số hiển thị theo triệu)."
+          },
+          {
+            "kind": "image",
+            "text": "Các loại định dạng dữ liệu trong Excel",
+            "src": "/images/excel/image14.png"
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng văn bản (Text Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Định dạng văn bản giúp tăng khả năng đọc và nhấn mạnh các dữ liệu quan trọng."
+          },
+          {
+            "kind": "item",
+            "text": "Công cụ: Kiểu chữ (Font), kích cỡ (Size), in đậm (Bold), in nghiêng (Italic), gạch chân (Underline) và màu chữ (Font Color)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô cần thay đổi."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, tìm đến nhóm Font (hoặc nhấp chuột phải và chọn Format Cells)."
+          },
+          {
+            "kind": "item",
+            "text": "Điều chỉnh kiểu chữ (ví dụ: Calibri), kích thước (ví dụ: 12) hoặc nhấn Ctrl + B để in đậm, Ctrl + I để in nghiêng."
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng ngày và giờ (Date and Time Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tính năng này giúp đảm bảo ngày và giờ hiển thị đúng theo sở thích cá nhân hoặc tiêu chuẩn của khu vực bạn sống."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Hiển thị ngày dưới dạng 15-Mar-2025 hoặc 03/15/25, và giờ dưới dạng 2:30 PM hoặc 14:30."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen vùng ô cần định dạng."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, trong menu thả xuống của nhóm Number, chọn Short Date hoặc Long Date."
+          },
+          {
+            "kind": "item",
+            "text": "Bạn cũng có thể nhấn Ctrl + 1 để mở hộp thoại và dùng tùy chọn Custom nhập định dạng mong muốn, ví dụ: dd-mmm-yyyy."
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng có điều kiện (Conditional Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tính năng này sẽ tự động áp dụng định dạng dựa trên các quy tắc do bạn thiết lập, rất lý tưởng cho việc phân tích dữ liệu."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Đổi màu nền của các ô có giá trị vượt quá một mức nhất định, áp dụng thang màu hoặc sử dụng các biểu tượng (Icon sets)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen vùng dữ liệu cần phân tích (ví dụ: B2:B100)."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, nhấp chọn Conditional Formatting và chọn New Rule."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn loại quy tắc (ví dụ: Format only cells that contain) hoặc sử dụng công thức (ví dụ: =B2>10000 để làm nổi bật doanh thu lớn hơn mức 10,000)."
+          },
+          {
+            "kind": "item",
+            "text": "Thiết lập định dạng (ví dụ: tô nền màu xanh) và nhấn OK."
+          },
+          {
+            "kind": "image",
+            "text": "Các loại định dạng dữ liệu trong Excel",
+            "src": "/images/excel/image12.png"
+          },
+          {
+            "kind": "heading",
+            "text": "Kiểu ô và Chủ đề (Cell Styles and Themes)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Giúp đảm bảo tính nhất quán về giao diện trên toàn bộ bảng tính mà không tốn nhiều công sức chỉnh sửa từng ô."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Áp dụng các kiểu ô có sẵn như Heading 1 hoặc dùng các bộ chủ đề (Themes) để đồng bộ hóa phông chữ và màu sắc."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô muốn thay đổi."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home và chọn Cell Styles, hoặc mở thẻ Page Layout và chọn Themes để áp dụng chủ đề cho cả File."
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng tùy chỉnh (Custom Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tùy chọn này cho phép bạn tạo ra các định dạng độc đáo, phù hợp với nhu cầu cụ thể của công việc."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Định dạng số âm hiển thị màu đỏ như #,##0;[Red]-#,##0 hoặc số điện thoại tự động có dấu gạch ngang theo dạng (###) ###-####."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen vùng ô cần thiết lập."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím tắt Ctrl + 1, chọn Custom ở cột bên trái và nhập mã định dạng vào ô Type."
+          },
+          {
+            "kind": "heading",
+            "text": "Viền và Màu nền (Borders and Fill)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Thêm cấu trúc và sự phân biệt rõ ràng cho các ô dữ liệu để tránh nhầm lẫn khi nhìn vào các bảng lớn."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Dùng viền đậm cho phần tiêu đề bảng hoặc đổ màu nền để làm nổi bật các dòng dữ liệu chính."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, nhấp vào biểu tượng Borders (Đường viền) hoặc Fill Color (Đổ màu nền) trong nhóm Font."
+          },
+          {
+            "kind": "heading",
+            "text": "Định dạng bảng (Table Formatting)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Biến dải dữ liệu thông thường thành một bảng Excel chuẩn giúp cải thiện tính tổ chức và thao tác linh hoạt."
+          },
+          {
+            "kind": "item",
+            "text": "Lợi ích: Có sẵn tính năng lọc, sắp xếp, và bảng sẽ tự động cập nhật định dạng mỗi khi có thêm hàng/cột dữ liệu mới."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen dải dữ liệu của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Mở thẻ Insert, chọn Table hoặc thao tác nhanh bằng tổ hợp phím Ctrl + T."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn OK, sau đó bạn có thể chọn các kiểu màu sắc bảng từ thẻ Table Design trong mục Table Styles."
+          },
+          {
+            "kind": "image",
+            "text": "Các loại định dạng dữ liệu trong Excel",
+            "src": "/images/excel/image13.png"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cùng giá trị, khác cách hiển thị",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =0.75 theo thiết lập vùng; nếu dấu thập phân của máy là dấu phẩy, nhập =0,75."
+          },
+          {
+            "kind": "step",
+            "text": "Sao chép ô sang hai ô bên cạnh. Dùng Home → Number để chọn Number, Percentage và Fraction."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn từng ô và đối chiếu thanh công thức; đừng nhân thêm 100 khi chỉ muốn hiện phần trăm."
+          },
+          {
+            "kind": "code",
+            "text": "=0.75"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Ba ô có cùng giá trị 0,75; chỉ cách trình bày khác nhau."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Thực hành tốt nhất cho việc định dạng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để bảng tính luôn chuyên nghiệp và chạy mượt mà, hãy ghi nhớ những quy tắc sau:"
+          },
+          {
+            "kind": "item",
+            "text": "Khả năng đọc (Accessibility): Chọn các màu có độ tương phản cao (ví dụ, chữ đen trên nền trắng hoặc vàng). Tránh lạm dụng cặp màu đỏ-xanh lá vì có thể gây khó khăn cho người mù màu. Luôn ưu tiên dùng các phông chữ dễ đọc như Calibri hoặc Arial."
+          },
+          {
+            "kind": "item",
+            "text": "Tính nhất quán (Consistency): Sử dụng Cell Styles hoặc Themes để duy trì giao diện đồng nhất ở những File chứa nhiều trang tính (Worksheets)."
+          },
+          {
+            "kind": "item",
+            "text": "Hiệu suất (Performance): Tránh lạm dụng Định dạng có điều kiện (Conditional formatting) trên các dải dữ liệu quá lớn vì có thể làm File Excel nặng, giật và lag."
+          },
+          {
+            "kind": "item",
+            "text": "Trình bày (Readability): Sử dụng tính năng ngắt dòng chữ (Wrap Text) cho các nội dung dài. Với các bảng biểu lớn, hãy dùng các hàng xen kẽ màu (như xanh nhạt - trắng) để giúp mắt không bị mỏi khi dò dòng."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng: Khi bạn sao chép dữ liệu từ một nguồn bên ngoài (như trình duyệt Web, phần mềm khác) và dán vào Excel, thay vì dán bình thường (Ctrl + V), hãy nhấp chuột phải và chọn Paste Special > Values. Việc này chỉ lấy dữ liệu thô và loại bỏ các định dạng rác của nguồn cũ, giúp cấu trúc bảng tính của bạn không bị phá vỡ."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Xử lý các lỗi định dạng thường gặp",
+        "blocks": [
+          {
+            "kind": "item",
+            "text": "Định dạng không hoạt động: Hãy kiểm tra xem ô hoặc trang tính đó có bị khóa không (vào thẻ Review > Unprotect Sheet) hoặc xem liệu các ô có đang bị gộp (Merge) hay không."
+          },
+          {
+            "kind": "item",
+            "text": "File Excel bị chậm, lag: Hãy kiểm tra thẻ Conditional Formatting > Manage Rules để xóa bớt các quy tắc định dạng dư thừa hoặc chỉ áp dụng chúng cho một vùng nhỏ thay vì chọn cả cột."
+          },
+          {
+            "kind": "item",
+            "text": "Lỗi định dạng không đồng nhất: Xảy ra khi copy từ nhiều nguồn. Hãy áp dụng \"Lưu ý quan trọng\" phía trên hoặc dùng công cụ Format Painter (biểu tượng cây chổi quét sơn) để đồng bộ định dạng nhanh chóng."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Định dạng dữ liệu là một kỹ năng nền tảng nhưng lại là \"vũ khí\" cực kỳ quan trọng khi làm việc với Excel. Việc nắm vững cách sử dụng các công cụ định dạng số, phông chữ, hay thiết lập bảng sẽ giúp bạn tiết kiệm được nhiều thời gian xử lý dữ liệu thô. Hơn thế nữa, nó còn giúp bạn tạo ra những bảng báo cáo đẹp mắt, trực quan và thể hiện được sự chuyên nghiệp trong công việc."
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập số 0.75 bằng dấu thập phân theo thiết lập vùng. Hiển thị dưới dạng số, phần trăm và tiền tệ ở ba ô có cùng giá trị.",
+    "answer": "Cùng giá trị 0,75 có thể hiển thị 0,75; 75%; hoặc một số tiền tùy định dạng. Đổi định dạng không nhân giá trị gốc với 100.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Chọn định dạng phù hợp mà không làm sai giá trị gốc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-04",
+    "title": "Cách sử dụng phân số trong Excel",
+    "category": "Nền tảng Excel",
+    "intro": "Nhập phân số thành số thật rồi mới đổi định dạng. Bạn sẽ so sánh kết quả tính với cách Excel hiển thị trên màn hình.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Phân số trong Excel là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trong Excel, phân số biểu diễn một con số dưới dạng tỷ lệ thay vì sử dụng dấu thập phân. Excel cho phép bạn định dạng các con số thành phân số, thực hiện các phép tính trực tiếp trên chúng và thậm chí chuyển đổi ngược lại thành số thập phân khi cần. Dưới đây là các điểm chính cần nhớ:"
+          },
+          {
+            "kind": "item",
+            "text": "Hiển thị phân số: Định dạng ô để hiển thị dữ liệu rõ ràng, dễ nhìn hơn."
+          },
+          {
+            "kind": "item",
+            "text": "Chuyển đổi sang số thập phân: Dễ dàng chuyển từ phân số sang giá trị thập phân bằng các công thức cơ bản."
+          },
+          {
+            "kind": "item",
+            "text": "Tính toán với phân số: Thực hiện cộng, trừ, nhân, chia trực tiếp với các phân số."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Các công thức định dạng phân số cơ bản",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Dưới đây là các mã định dạng thiết yếu trong Excel giúp bạn quản lý cấu trúc hiển thị của phân số:"
+          },
+          {
+            "kind": "item",
+            "text": "Phân số cơ bản: # ?/?"
+          },
+          {
+            "kind": "item",
+            "text": "Phân số có hai chữ số: # ??/??"
+          },
+          {
+            "kind": "item",
+            "text": "Hỗn số (Mixed number): # ?/?"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bạn có thể áp dụng các mã công thức này bằng cách mở hộp thoại Format Cells, vào thẻ Number, chọn Custom và tự nhập mã."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cách hiển thị phân số trong Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Khi bạn muốn hiển thị phân số trong Excel, tính năng định dạng số sẽ giúp dữ liệu trông thuận mắt và chuyên nghiệp hơn. Hãy làm theo các bước sau:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô mà bạn muốn hiển thị phân số."
+          },
+          {
+            "kind": "image",
+            "text": "Cách hiển thị phân số trong Excel",
+            "src": "/images/excel/image2.png"
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, tìm đến nhóm Number, nhấp vào mũi tên nhỏ ở góc dưới cùng bên phải (hoặc nhấn phím tắt Ctrl + 1) để mở hộp thoại Format Cells."
+          },
+          {
+            "kind": "image",
+            "text": "Cách hiển thị phân số trong Excel",
+            "src": "/images/excel/image3.png"
+          },
+          {
+            "kind": "item",
+            "text": "Trong cửa sổ Format Cells, hãy chuyển sang Tab Number. Sau đó, nhấp chọn danh mục Fraction ở cột bên trái."
+          },
+          {
+            "kind": "image",
+            "text": "Cách hiển thị phân số trong Excel",
+            "src": "/images/excel/image7.png"
+          },
+          {
+            "kind": "item",
+            "text": "Tại danh sách bên phải, chọn kiểu định dạng phân số mong muốn:"
+          },
+          {
+            "kind": "item",
+            "text": "Up to one digit (Lên đến một chữ số): Hiển thị phân số dạng gọn như 3/4."
+          },
+          {
+            "kind": "item",
+            "text": "Up to two digits (Lên đến hai chữ số): Hiển thị chi tiết hơn với hai chữ số, ví dụ 5/8."
+          },
+          {
+            "kind": "item",
+            "text": "Up to three digits (Lên đến ba chữ số): Hiển thị với độ chính xác cao, ví dụ 1/148."
+          },
+          {
+            "kind": "image",
+            "text": "Cách hiển thị phân số trong Excel",
+            "src": "/images/excel/image6.png"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp OK để hệ thống áp dụng định dạng cho các ô đã chọn."
+          },
+          {
+            "kind": "item",
+            "text": "Bắt đầu nhập dữ liệu, ví dụ gõ 5 1/4 vào ô tính và nhấn Enter."
+          },
+          {
+            "kind": "item",
+            "text": "Excel sẽ tự động nhận diện giá trị bạn vừa nhập là phân số và hiển thị chính xác vào ô."
+          },
+          {
+            "kind": "image",
+            "text": "Cách hiển thị phân số trong Excel",
+            "src": "/images/excel/image1.png"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Cách chuyển đổi phân số sang số thập phân",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bạn có thể dễ dàng chuyển đổi qua lại giữa phân số và số thập phân bằng các công thức đơn giản dưới đây."
+          },
+          {
+            "kind": "heading",
+            "text": "Phương pháp 1: Sử dụng phép chia đơn giản"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bạn chỉ cần lấy tử số chia cho mẫu số ngay bên trong một ô tính."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Để chuyển đổi 3/4 thành số thập phân, hãy gõ công thức =3/4, Excel sẽ trả về kết quả là 0.75."
+          },
+          {
+            "kind": "heading",
+            "text": "Phương pháp 2: Sử dụng tham chiếu ô (Cell reference)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Nếu bạn đã có sẵn một phân số ở ô A1, bạn có thể dùng công thức =A1 ở một ô khác để hiển thị nó thành số thập phân. Hãy chắc chắn rằng ô hiển thị kết quả đang được đặt ở định dạng General hoặc Number."
+          },
+          {
+            "kind": "item",
+            "text": "Ví dụ: Nếu ô A1 và B1 đều chứa phân số, bạn có thể cộng chúng và hiển thị kết quả dạng thập phân bằng công thức =A1 + B1."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tính toán bằng phân số",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =3/4 tại A2 và =1/2 tại B2 để tạo giá trị số."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =A2+B2 tại C2; đổi định dạng ô C2 sang Fraction."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi C2 về Number và kiểm tra kết quả vẫn là 1,25."
+          },
+          {
+            "kind": "code",
+            "text": "=A2+B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Tổng bằng 1,25; Fraction hiển thị 1 1/4."
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Mẹo hữu ích khi làm việc với phân số",
+        "blocks": [
+          {
+            "kind": "item",
+            "text": "Phím tắt định dạng nhanh: Bôi đen ô, nhấn Ctrl + 1, sau đó chọn Fraction để tiết kiệm thời gian thiết lập."
+          },
+          {
+            "kind": "item",
+            "text": "Tính giá trị tỷ lệ phần: Dùng công thức =B1 * C1, trong đó B1 là tổng giá trị và C1 là tỷ lệ phân số (ví dụ =B1 * 1/3)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng: Khi bạn cần tạm thời chuyển giao diện từ phân số sang số thập phân để tiện theo dõi, chỉ cần đổi định dạng ô tính từ Fraction sang Number hoặc General là được."
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Tính năng phân số trong Excel mang đến sự linh hoạt tuyệt vời, giúp bạn xử lý và trình bày số liệu vừa chính xác vừa dễ hiểu. Việc nắm vững cách thiết lập cũng như các thao tác tính toán với phân số sẽ đặc biệt hữu ích trong các trường hợp số thập phân không thể hiện trọn vẹn ý nghĩa dữ liệu (như theo dõi tỷ lệ, số đo vật lý). Hãy luyện tập và biến tính năng phân số thành một công cụ đắc lực trong kho kỹ năng Excel của bạn!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập =3/4 tại A2, =1/2 tại B2. Tính tổng, hiệu, tích, thương rồi đổi ô tổng từ Fraction sang Number.",
+    "answer": "Lần lượt được 1 1/4; 1/4; 3/8; 1 1/2. Tổng là 1,25 khi hiển thị Number; giá trị số không thay đổi.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Để nhập 3/4 dưới dạng số, dùng =3/4 hoặc nhập 0 3/4. Nhập 3/4 trực tiếp vào ô General có thể bị nhận thành ngày. Định dạng Fraction chỉ đổi hiển thị; không sửa được ngày đã nhập nhầm."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · Phân số trong Excel",
+        "url": "https://support.microsoft.com/en-us/excel/display-numbers-as-fractions"
+      }
+    ],
+    "goals": [
+      "Nhập và tính với phân số mà không bị nhận nhầm thành ngày.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-05",
+    "title": "Cách định dạng ngày và giờ trong Excel",
+    "category": "Nền tảng Excel",
+    "intro": "Excel lưu ngày giờ bằng số. Phân biệt giờ trong ngày với thời lượng giúp bạn tránh báo cáo 27 giờ thành 3 giờ.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Biểu diễn thời gian dưới dạng số thập phân",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Vì thời gian trong Excel có bản chất là một phần của ngày (Fraction of a day), bạn có thể dễ dàng xem giá trị gốc của nó dưới dạng số thập phân (Decimal representation)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chọn ô đang chứa dữ liệu thời gian (ví dụ ô đang hiển thị 2:32 PM)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào ô tính và chọn Format Cells (hoặc thao tác nhanh bằng phím tắt Ctrl + 1)."
+          },
+          {
+            "kind": "item",
+            "text": "Trong hộp thoại vừa mở, hãy nhấp vào thẻ Number."
+          },
+          {
+            "kind": "item",
+            "text": "Ở cột danh mục bên trái (Category), nhấp chọn General."
+          },
+          {
+            "kind": "item",
+            "text": "Nhìn sang khung xem trước (Sample), bạn sẽ thấy thời gian đã được quy đổi thành số thập phân thực tế (ví dụ: 0.60555...)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-05-datetime-5.jpg",
+            "text": "Ô Sample xem trước cách hiển thị. Đối chiếu phần xem trước trước khi nhấn OK.",
+            "url": "https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cách thay đổi định dạng thời gian mặc định",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Excel thường tự động nhận diện và hiển thị thời gian dựa trên cài đặt khu vực của hệ thống máy tính (ví dụ: 3:00 PM có thể hiển thị thành 15:00 hoặc 15:00:00). Nếu bạn muốn thay đổi cách hiển thị này cho đồng nhất toàn bảng:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô chứa dữ liệu thời gian mà bạn cần thay đổi."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn tổ hợp phím Ctrl + 1 để mở hộp thoại Format Cells."
+          },
+          {
+            "kind": "item",
+            "text": "Chuyển sang thẻ Number, sau đó chọn danh mục Time ở danh sách bên trái."
+          },
+          {
+            "kind": "item",
+            "text": "Ở khu vực bên phải, chọn một kiểu hiển thị thời gian phù hợp với nhu cầu báo cáo của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn nút OK để lưu cấu hình và áp dụng định dạng mới cho bảng tính."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Hiển thị thời lượng vượt 24 giờ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =TIME(18,0,0) và =TIME(9,0,0) vào hai ô."
+          },
+          {
+            "kind": "step",
+            "text": "Cộng hai ô, chọn ô kết quả rồi mở Format Cells bằng Ctrl+1 trên Windows."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Custom, thử h:mm rồi [h]:mm và đối chiếu hai cách hiển thị."
+          },
+          {
+            "kind": "code",
+            "text": "=TIME(18,0,0)+TIME(9,0,0)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Dùng [h]:mm để không quay vòng khi tổng vượt 24 giờ."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-05-datetime-3.jpg",
+            "text": "Trong Format Cells, nhìn danh sách Category ở bên trái và phần Type ở bên phải để chọn cách hiển thị ngày/giờ.",
+            "url": "https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Thêm ngày và giờ hiện tại tự động bằng hàm NOW()",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Nếu bạn muốn Excel luôn tự động điền ngày và giờ đúng với thời điểm hiện tại, hàm =NOW() là công cụ hoàn hảo. Hàm này lấy dữ liệu trực tiếp từ đồng hồ hệ thống trên máy tính của bạn."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách sử dụng:"
+          },
+          {
+            "kind": "item",
+            "text": "Chọn một ô trống bất kỳ trong bảng tính."
+          },
+          {
+            "kind": "item",
+            "text": "Nhập công thức =NOW() vào ô."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter. Excel sẽ ngay lập tức trả về thông tin ngày và giờ hiện tại (ví dụ: 8/14/2025 10:11 AM)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng đối với hàm NOW():"
+          },
+          {
+            "kind": "item",
+            "text": "Hàm này có tính chất biến động (Volatile). Nghĩa là dữ liệu ngày giờ bên trong ô sẽ tự động làm mới và cập nhật lại mỗi khi bảng tính có bất kỳ sự thay đổi nào hoặc khi hệ thống tính toán lại."
+          },
+          {
+            "kind": "item",
+            "text": "Để ép Excel cập nhật lại thời gian ngay lập tức (Force recalculation) mà không cần phải chỉnh sửa dữ liệu, bạn chỉ cần nhấn phím tắt Shift + F9."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Ngày và giờ trong Excel tưởng chừng đơn giản nhưng thực chất là các dãy số liên tục và số thập phân được ẩn giấu dưới lớp định dạng thân thiện. Bằng cách làm quen với các công cụ trong hộp thoại Format Cells cũng như tận dụng sức mạnh tự động hóa của hàm =NOW(), bạn hoàn toàn có thể kiểm soát cách dữ liệu thời gian được trình bày. Kỹ năng nền tảng này sẽ giúp bạn thiết lập các bảng theo dõi lịch trình, biểu mẫu chấm công và những báo cáo dữ liệu cực kỳ chuyên nghiệp."
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập =TIME(18,0,0) vào A2, =TIME(9,0,0) vào A3. Tính A2+A3 và hiển thị cả h:mm lẫn [h]:mm.",
+    "answer": "Tổng là 27 giờ: h:mm hiển thị 3:00 vì quay vòng sau 24 giờ; [h]:mm hiển thị 27:00. Không dùng h:mm để trình bày thời lượng nhiều ngày.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Dùng [h]:mm cho thời lượng vượt 24 giờ. NOW() cập nhật khi Excel tính toán lại, không phải đồng hồ chạy từng giây."
+    ],
+    "sources": [],
+    "goals": [
+      "Chọn đúng định dạng cho giờ trong ngày và thời lượng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-06",
+    "title": "Cách hoán đổi vị trí các cột trong Excel chi tiết và hiệu quả",
+    "category": "Nền tảng Excel",
+    "intro": "Đổi thứ tự cột để bảng dễ đọc hơn, đồng thời giữ nguyên quan hệ giữa mã, tên và doanh thu.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Di chuyển cả cột để giữ đúng dòng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn toàn bộ cột Doanh thu, dùng Cut hoặc Ctrl+X."
+          },
+          {
+            "kind": "step",
+            "text": "Nhấp phải vào tiêu đề cột Tên và chọn Insert Cut Cells."
+          },
+          {
+            "kind": "step",
+            "text": "Đối chiếu P01 vẫn đi với 100 và Bút; P02 vẫn đi với 200 và Sổ."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Thứ tự mới: Mã → Doanh thu → Tên."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-06-move-easy-9.png",
+            "text": "Ảnh chụp menu Cut: chọn cả cột cần chuyển rồi cắt cột đó.",
+            "url": "https://www.excel-easy.com/examples/move-columns.html",
+            "source": "Excel Easy"
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-06-move-easy-11.png",
+            "text": "Ảnh chụp Insert Cut Cells: chèn cột đã cắt vào trước vị trí đang chọn, thay vì ghi đè dữ liệu.",
+            "url": "https://www.excel-easy.com/examples/move-columns.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Di chuyển cột bằng thao tác kéo và thả (Drag-and-Drop)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Phương pháp kéo và thả cho phép bạn thay đổi vị trí của các cột một cách cực kỳ trực quan. Kỹ thuật này rất lý tưởng khi bạn muốn đổi chỗ hai cột nhanh gọn mà không cần phải gọi các lệnh trên thanh công cụ hay nhấp chuột phải nhiều lần."
+          },
+          {
+            "kind": "heading",
+            "text": "Hướng dẫn thực hiện"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp vào chữ cái tiêu đề cột để bôi đen toàn bộ cột bạn muốn di chuyển. Trong trường hợp bạn muốn chọn và di chuyển nhiều cột liền kề cùng lúc, hãy nhấn giữ phím Ctrl trên bàn phím trong khi nhấp chuột chọn từng tiêu đề."
+          },
+          {
+            "kind": "item",
+            "text": "Từ từ lướt con trỏ chuột đến một trong hai đường viền (trái hoặc phải) của cột đã được chọn. Hãy dừng lại khi bạn nhìn thấy con trỏ chuột thay đổi hình dạng thành một biểu tượng mũi tên 4 chiều."
+          },
+          {
+            "kind": "item",
+            "text": "Kích hoạt tính năng chèn bằng cách nhấn và giữ phím Shift trên bàn phím. Cùng lúc đó, nhấn và giữ nút chuột trái, sau đó từ từ kéo cột hướng đến vị trí mới mà bạn mong muốn."
+          },
+          {
+            "kind": "item",
+            "text": "Khi kéo, bạn sẽ thấy một đường kẻ dọc màu xanh lá cây hoặc xám mờ xuất hiện, báo hiệu chính xác khe hở nơi cột sẽ được chèn vào."
+          },
+          {
+            "kind": "item",
+            "text": "Khi đường chỉ báo nằm đúng ở vị trí mong muốn, hãy nhả nút chuột trái ra trước, sau đó mới nhả phím Shift. Cột của bạn sẽ được thả gọn gàng vào vị trí mới, các cột cũ tự động dạt sang một bên."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Sử dụng phương pháp sao chép và dán (Copy and Paste)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Nếu bạn không quen sử dụng thao tác kéo thả chuột hoặc bàn di chuột (Touchpad) trên Laptop gây khó khăn cho bạn, việc sử dụng tính năng sao chép và dán là một phương án dự phòng vô cùng chắc chắn và đáng tin cậy."
+          },
+          {
+            "kind": "heading",
+            "text": "Hướng dẫn thực hiện"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp vào tiêu đề cột để chọn toàn bộ cột mà bạn muốn chuyển đi."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào cột đã chọn và chọn lệnh Copy. Hoặc bạn có thể nhấn tổ hợp phím Ctrl + C (trên Windows) hoặc Cmd + C (trên Mac) để lưu dữ liệu vào bộ nhớ tạm."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp vào tiêu đề của cột đích (cột mới của bạn sẽ được chèn vào ngay bên trái của cột được chọn này)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải và nhấp chọn lệnh Insert Copied Cells. Excel sẽ chèn một bản sao hoàn chỉnh của cột ban đầu vào vị trí mới. Lưu ý: Tuyệt đối không sử dụng lệnh Paste thông thường hoặc phím tắt Ctrl + V ở bước này vì nó sẽ ghi đè và xóa sổ dữ liệu hiện tại của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Lúc này, bảng tính của bạn đang tồn tại hai cột dữ liệu giống hệt nhau. Hãy quay lại vị trí của cột gốc ban đầu, nhấp chuột phải vào chữ cái tiêu đề của nó và chọn Delete để xóa đi cột thừa, qua đó hoàn tất toàn bộ quá trình hoán đổi."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Khi sử dụng thao tác kéo và thả (Drag-and-Drop), việc giữ phím Shift là điều kiện bắt buộc. Nếu bạn quên giữ phím này, Excel sẽ đưa ra thông báo cảnh báo vì hệ thống hiểu rằng bạn đang cố gắng kéo để thay thế (ghi đè) dữ liệu lên các ô đã có sẵn thay vì chèn vào giữa."
+          },
+          {
+            "kind": "item",
+            "text": "Nếu bảng tính Excel của bạn chứa các công thức tính toán phức tạp có tham chiếu chéo giữa các cột, phương pháp Cut hoặc kéo thả sẽ giúp Excel tự động cập nhật lại địa chỉ công thức tương ứng, giúp bạn không bị dính lỗi tham chiếu rác #REF!."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc hoán đổi và tái định hình lại cấu trúc các cột trong Excel thực sự rất đơn giản nếu bạn biết tận dụng đúng công cụ. Dù bạn ưu tiên sự cẩn thận của thao tác cắt/chèn ô truyền thống, sự mượt mà của tính năng kéo và thả, hay sự chắc chắn của việc sao chép và xóa cột gốc, cả 3 phương pháp đều giúp bảng dữ liệu của bạn luôn an toàn và có tính tổ chức cao. Hãy luyện tập và chọn ra cách làm thuận tay nhất để tối ưu hóa thời gian xử lý bảng tính của mình mỗi ngày!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo bảng ba cột Mã, Tên, Doanh thu với hai dòng P01/Bút/100 và P02/Sổ/200. Chuyển cột Doanh thu đứng trước cột Tên bằng Cut → Insert Cut Cells.",
+    "answer": "Thứ tự mới là Mã, Doanh thu, Tên; từng mã vẫn khớp đúng doanh thu và tên. Di chuyển cả cột hoặc toàn bộ trường dữ liệu để không làm lệch dòng.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Di chuyển cột mà không ghi đè hoặc làm lệch dữ liệu.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-07",
+    "title": "Cách sử dụng định dạng có điều kiện trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "Thay vì dò từng dòng, đặt một quy tắc để Excel tự đánh dấu số cần chú ý. Màu chỉ hỗ trợ đọc, không thay đổi giá trị.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Định dạng có điều kiện là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Định dạng có điều kiện (Conditional Formatting) là một tính năng trong Excel cho phép bạn thay đổi diện mạo của một hoặc nhiều ô tính (Cells) dựa trên giá trị mà chúng chứa. Hệ thống sẽ tự động áp dụng các quy tắc định dạng (như đổi màu nền, màu chữ, chèn biểu tượng) khi dữ liệu thỏa mãn đúng điều kiện bạn thiết lập. Tính năng này nằm ở Tab Home, bên trong nhóm Styles."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Các dạng quy tắc phổ biến bao gồm:"
+          },
+          {
+            "kind": "item",
+            "text": "Định dạng dựa trên giá trị hoặc văn bản (Text or Value-Based formats)."
+          },
+          {
+            "kind": "item",
+            "text": "Thanh dữ liệu (Data Bars) để trực quan hóa độ lớn của giá trị."
+          },
+          {
+            "kind": "item",
+            "text": "Thang màu (Color Scales) để tạo bản đồ nhiệt (Heat maps)."
+          },
+          {
+            "kind": "item",
+            "text": "Bộ biểu tượng (Icon Sets) như mũi tên, cờ, dấu tích."
+          },
+          {
+            "kind": "item",
+            "text": "Định dạng bằng công thức (Formula-Based rules) dành cho các điều kiện phức tạp."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-07-conditional-17.jpg",
+            "text": "Ảnh chụp kết quả tô màu theo điều kiện: chỉ các ô đáp ứng quy tắc được đánh dấu.",
+            "url": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tô nổi bật giá trị lớn hơn ngưỡng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 80, 120, 100 vào B2:B4 rồi chọn vùng này."
+          },
+          {
+            "kind": "step",
+            "text": "Vào Home → Conditional Formatting → Highlight Cells Rules → Greater Than; nhập 100."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn kiểu tô và kiểm tra chỉ B3 được đánh dấu."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Chỉ 120 lớn hơn 100; giá trị bằng 100 không được tô."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-07-conditional-7.jpg",
+            "text": "Vị trí Conditional Formatting trên thanh Home. Mở menu này trước khi chọn quy tắc tô màu.",
+            "url": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Tính năng Định dạng có điều kiện là một công cụ không thể thiếu để biến những bảng tính khô khan thành những báo cáo sinh động, tự động hóa. Bằng cách kết hợp linh hoạt các quy tắc từ tô màu theo giá trị, chèn biểu tượng đến hiển thị thanh dữ liệu, bạn sẽ dễ dàng kiểm soát và đọc hiểu dữ liệu của mình chính xác hơn rất nhiều. Hãy thực hành thường xuyên để biến thao tác này trở thành một phần quen thuộc trong công việc với Excel của bạn!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập 80, 120, 100 vào B2:B4. Tô những giá trị lớn hơn 100 bằng Conditional Formatting.",
+    "answer": "Chỉ B3 = 120 được tô. Quy tắc lớn hơn 100 không bao gồm giá trị đúng bằng 100; kiểm tra Applies to là B2:B4.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Đặt quy tắc tô màu và kiểm tra đúng điều kiện biên.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-08",
+    "title": "Cách so sánh hai cột và xóa dữ liệu trùng lặp trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "So sánh hai ô cùng dòng khác với tìm một giá trị ở bất kỳ dòng nào của danh sách khác. Chọn đúng câu hỏi trước khi xóa dữ liệu.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "So sánh hai cột bằng tính năng định dạng có điều kiện",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sử dụng Định dạng có điều kiện (Conditional Formatting) là cách trực quan nhất để so sánh và làm nổi bật các dữ liệu giống nhau giữa hai cột mà không cần gõ công thức."
+          },
+          {
+            "kind": "item",
+            "text": "Mở File Excel và bôi đen toàn bộ dữ liệu ở cả hai cột mà bạn muốn kiểm tra."
+          },
+          {
+            "kind": "item",
+            "text": "Chuyển đến thẻ Home, tìm đến nhóm Styles và Click vào biểu tượng Conditional Formatting."
+          },
+          {
+            "kind": "item",
+            "text": "Trỏ chuột vào mục Highlight Cells Rules, sau đó chọn Duplicate Values."
+          },
+          {
+            "kind": "item",
+            "text": "Một hộp thoại nhỏ sẽ xuất hiện. Ở ô điều kiện đầu tiên, hãy chọn Duplicate (Trùng lặp). Ở ô thứ hai, hãy chọn kiểu màu sắc bạn muốn dùng để đánh dấu (ví dụ: Light Red Fill with Dark Red Text)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp nút OK. Ngay lập tức, tất cả các dữ liệu trùng lặp nằm giữa hai cột sẽ được tự động tô màu nổi bật."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-08-duplicates-5.jpg",
+            "text": "Các giá trị trùng được tô nổi bật để kiểm tra trước; tô màu chưa phải là xóa dữ liệu.",
+            "url": "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Lọc và xóa dữ liệu trùng lặp theo màu sắc",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi đã làm nổi bật các giá trị trùng lặp bằng màu sắc, bước tiếp theo là gom chúng lại và xóa đi. Chúng ta sẽ sử dụng Bộ lọc (Filter)."
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen toàn bộ vùng dữ liệu hoặc chỉ chọn dòng tiêu đề của các cột."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Home, tìm nhóm Editing và Click vào Sort & Filter, sau đó chọn Filter. Lúc này, một biểu tượng mũi tên xổ xuống sẽ xuất hiện ở các ô tiêu đề cột."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào mũi tên thả xuống ở tiêu đề cột mà bạn muốn kiểm tra."
+          },
+          {
+            "kind": "item",
+            "text": "Trỏ chuột vào mục Filter by Color (Lọc theo màu) và Click chọn đúng màu mà bạn đã dùng để tô các ô ở phương pháp trên."
+          },
+          {
+            "kind": "item",
+            "text": "Màn hình giờ đây chỉ hiển thị các dòng chứa giá trị trùng lặp. Bôi đen các dòng này, nhấp chuột phải và chọn Delete Row (Xóa hàng) hoặc Clear Contents (Xóa nội dung)."
+          },
+          {
+            "kind": "item",
+            "text": "Click lại vào biểu tượng bộ lọc trên tiêu đề cột và chọn Clear Filter (Xóa bộ lọc) để hiển thị lại bảng dữ liệu đã được làm sạch."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "So khớp cùng dòng và kiểm tra xuất hiện",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập các mã theo bảng minh họa và dùng =A2=B2 ở C2."
+          },
+          {
+            "kind": "step",
+            "text": "Kéo công thức xuống; kết quả FALSE chỉ nói hai ô cùng dòng khác nhau."
+          },
+          {
+            "kind": "step",
+            "text": "Nếu muốn biết có trong cột B không, dùng =COUNTIF($B$2:$B$4,A2)>0. Chỉ xóa khi đã xác định quy tắc trùng."
+          },
+          {
+            "kind": "code",
+            "text": "=A2=B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: P01 có trong cả hai danh sách nhưng không cùng dòng."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Xóa trùng lặp trực tiếp bằng công cụ Remove Duplicates",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Nếu dữ liệu của bạn nằm gọn trong cùng một bảng tính và bạn chỉ muốn Excel tự động tìm, xóa ngay các hàng trùng lặp mà không cần kiểm tra qua màu sắc hay công thức, đây là công cụ mạnh mẽ và nhanh gọn nhất."
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen toàn bộ vùng dữ liệu chứa các cột của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Mở thẻ Data trên thanh công cụ và Click vào biểu tượng Remove Duplicates (Xóa trùng lặp) nằm trong nhóm Data Tools."
+          },
+          {
+            "kind": "item",
+            "text": "Một hộp thoại sẽ hiện ra. Hãy đảm bảo đánh dấu tích vào tên của những cột mà bạn muốn sử dụng làm tiêu chí để xét trùng lặp."
+          },
+          {
+            "kind": "item",
+            "text": "Click OK. Excel sẽ tự động xóa các dòng dư thừa và hiển thị một thông báo tóm tắt cho biết có bao nhiêu giá trị trùng lặp đã bị xóa và còn lại bao nhiêu giá trị duy nhất."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-08-duplicates-3.png",
+            "text": "Trong Remove Duplicates, chọn các cột tạo nên quy tắc trùng trước khi xóa. Làm trên bản sao dữ liệu.",
+            "url": "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc phát hiện và xử lý dữ liệu trùng lặp giữa các cột trong Excel tưởng chừng phức tạp nhưng lại rất đơn giản nếu bạn nắm vững các công cụ có sẵn. Sử dụng tính năng Định dạng có điều kiện giúp bạn quan sát dữ liệu một cách trực quan, trong khi các công thức toán tử cung cấp tính chính xác linh hoạt. Cuối cùng, công cụ tự động xóa trùng lặp sẽ là giải pháp tối ưu để dọn dẹp bảng tính gọn gàng chỉ trong tích tắc. Hãy lựa chọn phương pháp phù hợp nhất để nâng cao hiệu suất công việc của bạn!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập A2:A4 là P01, P02, P02 và B2:B4 là P02, P03, P04. Phân biệt trùng trong một danh sách và xuất hiện ở cả hai danh sách.",
+    "answer": "Remove Duplicates trên riêng A2:A4 giữ P01 và P02. P02 nằm trong cả hai cột. Duplicate Values trên vùng hai cột còn đánh dấu cả các mã lặp trong cùng cột, nên chưa chứng minh mọi ô được tô đều có đối ứng bên kia.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Duplicate Values trên hai cột tìm mọi giá trị trùng trong vùng, kể cả trùng nội bộ một cột. Để tìm mã ở A có xuất hiện trong B, dùng =COUNTIF($B$2:$B$100,A2)>0. Cố định cột B nhưng để số dòng A2 thay đổi."
+    ],
+    "sources": [],
+    "goals": [
+      "Phân biệt so sánh theo dòng với kiểm tra có trong danh sách.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-09",
+    "title": "Các công thức cơ bản trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "Công thức bắt đầu bằng dấu bằng. Thử nhân số lượng với đơn giá, rồi xem tham chiếu thay đổi khi sao chép sang dòng tiếp theo.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Khái niệm về công thức và hàm",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trước khi bắt đầu thực hành, bạn cần phân biệt rõ hai khái niệm cốt lõi thường xuyên được sử dụng trong bảng tính:"
+          },
+          {
+            "kind": "item",
+            "text": "Công thức (Formulas): Là một biểu thức toán học do chính bạn tự gõ vào để thực hiện tính toán. Ví dụ: =A1+A2+A3."
+          },
+          {
+            "kind": "item",
+            "text": "Hàm (Functions): Là các công cụ tính toán đã được Excel lập trình sẵn để thực hiện một số tác vụ phức tạp một cách nhanh gọn. Ví dụ: Hàm =SUM(A1:A3) sẽ tự động tính tổng của dải ô từ A1 đến A3 mà không cần bạn phải gõ từng dấu cộng."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Viết công thức và sao chép xuống",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập số lượng và đơn giá theo bảng vào B2:C3."
+          },
+          {
+            "kind": "step",
+            "text": "Tại D2, nhập =B2*C2 rồi nhấn Enter."
+          },
+          {
+            "kind": "step",
+            "text": "Sao chép D2 xuống D3; chọn lại D3 để kiểm tra công thức đổi thành =B3*C3."
+          },
+          {
+            "kind": "code",
+            "text": "=B2*C2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: D2 = 200; D3 dùng =B3*C3 và bằng 600."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-09-sum-2.png",
+            "text": "Nhìn thanh công thức và vùng ô được chọn: SUM cộng cả vùng thay vì nhập từng số cố định.",
+            "url": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Các phép toán số học cơ bản",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bạn hoàn toàn có thể biến bảng tính thành một chiếc máy tính bỏ túi khổng lồ để xử lý dữ liệu nhờ 4 phép toán cơ bản sau:"
+          },
+          {
+            "kind": "heading",
+            "text": "Phép cộng (Addition)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sử dụng để tính tổng của hai hay nhiều ô dữ liệu kết hợp lại."
+          },
+          {
+            "kind": "item",
+            "text": "Dùng dấu cộng: =A1+B1"
+          },
+          {
+            "kind": "item",
+            "text": "Sử dụng hàm cộng nhanh: =SUM(A1:B10) (Tính tổng toàn bộ từ ô A1 đến ô B10)."
+          },
+          {
+            "kind": "heading",
+            "text": "Phép trừ (Subtraction)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Excel không có hàm riêng biệt dành cho phép trừ, bạn chỉ cần dùng dấu trừ - đặt giữa các ô tham chiếu."
+          },
+          {
+            "kind": "item",
+            "text": "Công thức: =A1-B1"
+          },
+          {
+            "kind": "heading",
+            "text": "Phép nhân (Multiplication)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sử dụng biểu tượng dấu sao * để nhân các giá trị lại với nhau."
+          },
+          {
+            "kind": "item",
+            "text": "Công thức: =A1*B1"
+          },
+          {
+            "kind": "heading",
+            "text": "Phép chia (Division)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sử dụng biểu tượng dấu gạch chéo / để thực hiện phép chia."
+          },
+          {
+            "kind": "item",
+            "text": "Công thức: =A1/B1"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Các hàm thống kê thông dụng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bên cạnh các phép toán học cơ bản, Excel còn cung cấp một bộ hàm thống kê giúp bạn tóm tắt số liệu cực kỳ nhanh chóng chỉ với vài thao tác."
+          },
+          {
+            "kind": "heading",
+            "text": "Hàm tính trung bình cộng (AVERAGE)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Hàm này giúp bạn tự động tìm ra giá trị trung bình của một dải ô mà không cần phải cộng tổng rồi chia thủ công."
+          },
+          {
+            "kind": "item",
+            "text": "Công thức: =AVERAGE(A1:A10)"
+          },
+          {
+            "kind": "heading",
+            "text": "Hàm đếm (COUNT)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Sử dụng hàm này khi bạn cần đếm xem có bao nhiêu ô trong dải dữ liệu được chọn đang chứa các con số."
+          },
+          {
+            "kind": "item",
+            "text": "Công thức: =COUNT(A1:A10)"
+          },
+          {
+            "kind": "heading",
+            "text": "Hàm tìm giá trị lớn nhất và nhỏ nhất (MAX & MIN)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Hai hàm này rất hữu ích khi bạn cần tìm ra nhân viên có doanh thu cao nhất, hoặc mặt hàng có chi phí thấp nhất trong hàng ngàn dòng dữ liệu."
+          },
+          {
+            "kind": "item",
+            "text": "Tìm giá trị lớn nhất: =MAX(A1:A10)"
+          },
+          {
+            "kind": "item",
+            "text": "Tìm giá trị nhỏ nhất: =MIN(A1:A10)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Luôn luôn bắt đầu mọi công thức bằng dấu =. Nếu bỏ quên dấu này, Excel sẽ coi nội dung bạn nhập chỉ là văn bản bình thường và không thực hiện tính toán."
+          },
+          {
+            "kind": "item",
+            "text": "Thay vì gõ trực tiếp các con số cố định vào công thức (ví dụ =10+20), hãy tạo thói quen sử dụng tham chiếu ô (Cell references - ví dụ =A1+B1). Việc này giúp kết quả tự động cập nhật ngay lập tức nếu dữ liệu trong ô A1 hoặc B1 có sự thay đổi, qua đó giúp bạn không bao giờ phải mất công sửa lại công thức thủ công."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc nắm vững các công thức cơ bản trong Excel là \"chìa khóa vàng\" giúp bạn tiết kiệm hàng giờ đồng hồ làm việc thủ công mỗi ngày. Khi đã quen với các phép toán cộng, trừ, nhân, chia đơn giản cũng như làm chủ các hàm nền tảng như SUM hay AVERAGE, bạn sẽ có một bệ phóng vững chắc để tiếp cận những hàm phân tích dữ liệu nâng cao hơn trong tương lai. Đừng chỉ đọc, hãy mở ngay một trang tính Excel lên và bắt tay vào thực hành nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Với A2:A4 là 100, 200, 300, tính tổng, trung bình, số ô số, giá trị nhỏ nhất và lớn nhất.",
+    "answer": "SUM = 600; AVERAGE = 200; COUNT = 3; MIN = 100; MAX = 300. Thay một giá trị bằng văn bản để quan sát COUNT và COUNTA khác nhau.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Viết công thức theo dòng và kiểm tra tham chiếu tương đối.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-10",
+    "title": "Các hàm tổng hợp trong Excel và tư duy phân nhóm",
+    "category": "Làm sạch và công thức",
+    "intro": "Học cách tính tổng, đếm và gom nhóm từ bảng Sales. Mỗi công thức cần một mẫu số và phạm vi rõ ràng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Tính tổng và đếm đúng loại dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "SUM cộng các giá trị số trong vùng. COUNT đếm ô có số, bao gồm ngày được lưu dạng số; COUNTA đếm ô không rỗng, kể cả văn bản. Excel không có cú pháp COUNT(*) trong công thức ô. Với một ô trống thật, COUNT và COUNTA đều không đếm; công thức trả chuỗi rỗng có thể vẫn được COUNTA tính."
+          },
+          {
+            "kind": "code",
+            "text": "=SUM(B2:B4)\n=COUNT(B2:B4)\n=COUNTA(A2:A4)"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Trung bình, lớn nhất và nhỏ nhất",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Dùng AVERAGE, MAX và MIN cho vùng số. AVERAGE bỏ qua ô trống và văn bản trong vùng tham chiếu, nhưng vẫn tính số 0. Cần xác định ý nghĩa nghiệp vụ của ô trống trước khi thay thành 0. Hàm AVG là tên trong SQL, không phải tên hàm trung bình của Excel."
+          },
+          {
+            "kind": "code",
+            "text": "=AVERAGE(B2:B4)\n=MAX(B2:B4)\n=MIN(B2:B4)"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cộng theo khu vực, không mất dòng gốc",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở sheet Sales trong file thực hành và xác nhận đây là Excel Table tên Sales."
+          },
+          {
+            "kind": "step",
+            "text": "Tại vùng báo cáo riêng, nhập công thức SUMIF cho Bắc; đổi điều kiện để tính Nam."
+          },
+          {
+            "kind": "step",
+            "text": "Cộng hai nhóm và đối chiếu tổng 1.650 với SUM(Sales[Revenue])."
+          },
+          {
+            "kind": "code",
+            "text": "=SUMIF(Sales[Region],\"Bắc\",Sales[Revenue])"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: 600 + 1.050 = 1.650 VND; nguồn Sales vẫn có 6 dòng."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-10-sumif-easy-5.png",
+            "text": "Ảnh chụp SUMIF với điều kiện văn bản: vùng kiểm tra điều kiện và vùng cần cộng là hai đối số riêng.",
+            "url": "https://www.excel-easy.com/examples/sumif.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Thực hiện bằng PivotTable",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Chọn bảng có một hàng tiêu đề rõ ràng, vào Insert → PivotTable. Đặt khu vực ở Rows và doanh thu ở Values. Chọn Summarize Values By → Sum; kiểm tra dữ liệu số nếu Excel mặc định Count. Đối chiếu Bắc 400, Nam 200 và Grand Total 600."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Giữ nguyên mức chi tiết của dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Một dòng là một giao dịch trong ví dụ này. Nếu nối bảng làm một giao dịch xuất hiện nhiều lần, SUM có thể tăng sai. Đối chiếu số dòng, khóa và tổng trước/sau khi gộp hoặc nối dữ liệu."
+          }
+        ]
+      }
+    ],
+    "exercise": "Với A2:A4 là Bắc, Nam, Bắc và B2:B4 là 100, 200, 300, tính tổng toàn bộ và tổng khu vực Bắc.",
+    "answer": "=SUM(B2:B4) cho 600; =SUMIF(A2:A4,\"Bắc\",B2:B4) cho 400. PivotTable đặt khu vực ở Rows, doanh thu ở Values → Sum cũng cho Bắc 400 và Nam 200.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · Tổng hợp giá trị trong PivotTable",
+        "url": "https://support.microsoft.com/en-us/excel/sum-values-in-a-pivottable"
+      }
+    ],
+    "goals": [
+      "Tổng hợp doanh thu Bắc và Nam từ cùng bảng nguồn.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-11",
+    "title": "Hướng dẫn chi tiết cách sử dụng hàm IF và IFS trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "Dùng IF để trả về hai kết quả theo một điều kiện. Thử cả giá trị nhỏ hơn, bằng và lớn hơn ngưỡng trước khi áp dụng hàng loạt.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Hàm IF trong Excel là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm IF cho phép bạn tạo ra một sự so sánh logic giữa một giá trị thực tế với một giá trị dự kiến mà bạn mong muốn. Về cơ bản, hàm này hoạt động theo nguyên tắc: Hãy kiểm tra một điều kiện, nếu điều kiện đó ĐÚNG, hãy trả về kết quả A; nếu điều kiện đó SAI, hãy trả về kết quả B."
+          },
+          {
+            "kind": "heading",
+            "text": "Cú pháp của hàm IF"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cú pháp chuẩn của hàm IF như sau: =IF(logical_test, value_if_true, [value_if_false])"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Trong đó:"
+          },
+          {
+            "kind": "item",
+            "text": "logical_test (Điều kiện kiểm tra): Bắt buộc. Đây là biểu thức logic mà bạn muốn đánh giá xem nó đúng hay sai. (Ví dụ: A1>10 hoặc B2=\"Nam\")."
+          },
+          {
+            "kind": "item",
+            "text": "value_if_true (Giá trị nếu đúng): Bắt buộc. Kết quả Excel sẽ hiển thị nếu điều kiện kiểm tra là đúng."
+          },
+          {
+            "kind": "item",
+            "text": "value_if_false (Giá trị nếu sai): Tùy chọn. Kết quả hiển thị nếu điều kiện kiểm tra là sai."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Phân loại bằng một điều kiện IF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 49, 50, 80 vào A2:A4."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập công thức IF tại B2 rồi sao chép xuống B4."
+          },
+          {
+            "kind": "step",
+            "text": "Đối chiếu cả ba dòng, nhất là điểm đúng bằng 50."
+          },
+          {
+            "kind": "code",
+            "text": "=IF(A2>=50,\"Đạt\",\"Chưa đạt\")"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Điểm 50 vẫn là Đạt vì điều kiện dùng >=."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-11-if-2.png",
+            "text": "Trong ảnh, IF kiểm tra ô C2 có bằng Yes không rồi trả về 1 hoặc 2. Đọc công thức theo ba phần: điều kiện, đúng, sai.",
+            "url": "https://support.microsoft.com/en-us/excel/functions/if-function",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Xử lý nhiều điều kiện: Hàm IF lồng nhau và hàm IFS",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Đôi khi công việc đòi hỏi bạn phải xét nhiều hơn một điều kiện. Ví dụ: Điểm từ 8 trở lên là \"Giỏi\", từ 6.5 trở lên là \"Khá\", còn lại là \"Trung bình\". Trước đây, người ta thường dùng hàm IF lồng nhau (Nested IF), tức là đặt một hàm IF bên trong một hàm IF khác (Ví dụ: =IF(B2>=8, \"Giỏi\", IF(B2>=6.5, \"Khá\", \"Trung bình\")))."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tuy nhiên, việc lồng quá nhiều hàm IF rất dễ gây nhầm lẫn dấu ngoặc. Để giải quyết vấn đề này, Microsoft đã giới thiệu hàm IFS."
+          },
+          {
+            "kind": "heading",
+            "text": "Cú pháp của hàm IFS"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Hàm IFS kiểm tra lần lượt nhiều điều kiện từ trái sang phải. Nếu điều kiện nào đúng trước, nó sẽ trả về kết quả tương ứng và dừng lại. Cú pháp: =IFS(condition1, value1, condition2, value2, ...)"
+          },
+          {
+            "kind": "heading",
+            "text": "Cách sử dụng hàm IFS để phân loại dữ liệu"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Chúng ta sẽ áp dụng hàm IFS để giải quyết bài toán xếp loại học lực ở trên."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện:"
+          },
+          {
+            "kind": "item",
+            "text": "Click vào ô tính cần hiển thị kết quả xếp loại."
+          },
+          {
+            "kind": "item",
+            "text": "Nhập công thức: =IFS(B2>=8, \"Giỏi\", B2>=6.5, \"Khá\", TRUE, \"Trung bình\")."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn Enter để xem kết quả và sao chép công thức cho các ô bên dưới."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Giải thích công thức:"
+          },
+          {
+            "kind": "item",
+            "text": "Excel sẽ kiểm tra B2>=8 trước. Nếu đúng, in ra \"Giỏi\" và kết thúc."
+          },
+          {
+            "kind": "item",
+            "text": "Nếu không đạt từ 8 trở lên, nó kiểm tra tiếp B2>=6.5. Nếu đúng, in ra \"Khá\"."
+          },
+          {
+            "kind": "item",
+            "text": "Từ khóa TRUE ở cuối đại diện cho trường hợp \"Tất cả các điều kiện trên đều sai\" (tương đương với phần \"còn lại\"). Nếu không có điều kiện nào ở trước thỏa mãn, nó sẽ in ra \"Trung bình\"."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Kết hợp hàm IF với hàm AND và OR",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trong thực tế, bạn thường phải xét một kết quả phụ thuộc vào nhiều yếu tố cùng lúc. Bằng cách lồng ghép hàm AND (Và) hoặc OR (Hoặc) vào phần điều kiện của hàm IF, bảng tính của bạn sẽ trở nên cực kỳ linh hoạt."
+          },
+          {
+            "kind": "item",
+            "text": "Kết hợp hàm AND: Sử dụng khi TẤT CẢ các điều kiện đều phải đúng. Ví dụ: Nhận được tiền thưởng nếu doanh số >= 100 VÀ đi làm đủ 30 ngày. Công thức: =IF(AND(A2>=100, B2=30), \"Được thưởng\", \"Không\")"
+          },
+          {
+            "kind": "item",
+            "text": "Kết hợp hàm OR: Sử dụng khi CHỈ CẦN MỘT TRONG CÁC điều kiện đúng. Ví dụ: Được giảm giá nếu khách hàng mua Áo HOẶC mua Quần. Công thức: =IF(OR(C2=\"Áo\", C2=\"Quần\"), \"Giảm giá 10%\", \"Không giảm\")"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng khi dùng hàm IF và IFS:"
+          },
+          {
+            "kind": "item",
+            "text": "Bất cứ khi nào bạn muốn Excel trả về hoặc so sánh với một đoạn văn bản (chữ cái), bạn BẮT BUỘC phải đặt văn bản đó trong dấu ngoặc kép \" \". (Ví dụ: \"Đạt\"). Nếu là số, bạn chỉ cần ghi thẳng con số đó ra."
+          },
+          {
+            "kind": "item",
+            "text": "Luôn đếm kỹ số lượng dấu ngoặc đơn mở ( và đóng ) trong công thức, đặc biệt là khi bạn sử dụng hàm IF lồng nhau. Số lượng ngoặc mở luôn phải bằng số lượng ngoặc đóng."
+          },
+          {
+            "kind": "item",
+            "text": "Hàm IFS chỉ khả dụng trên các phiên bản Excel 2019, Excel 2021 và Microsoft 365. Nếu bạn dùng phiên bản cũ hơn, bạn buộc phải sử dụng hàm IF lồng nhau."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-11-if-4.png",
+            "text": "Ví dụ IF so sánh Actual với Budget: kết quả văn bản thay đổi theo điều kiện C2>B2.",
+            "url": "https://support.microsoft.com/en-us/excel/functions/if-function",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm IF và hàm IFS là những viên gạch nền tảng trong việc tự động hóa xử lý logic trên Excel. Việc hiểu rõ cách xây dựng điều kiện kiểm tra, biết khi nào nên dùng IF đơn giản, khi nào dùng IFS cho đa điều kiện, và cách kết hợp với AND/OR sẽ giúp bạn giải quyết gần như mọi bài toán phân loại dữ liệu trong công việc. Hãy mở ngay một File Excel trắng và thực hành gõ các công thức này để thực sự làm chủ chúng nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập 49, 50, 80 vào A2:A4. Dùng IF phân loại từ 50 trở lên là Đạt, nhỏ hơn 50 là Chưa đạt.",
+    "answer": "=IF(A2>=50,\"Đạt\",\"Chưa đạt\") trả Chưa đạt, Đạt, Đạt. Kiểm tra riêng giá trị biên 50; dùng IFS khi cần nhiều mức trên phiên bản hỗ trợ.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Dùng IF và kiểm tra trường hợp bằng ngưỡng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-12",
+    "title": "Cách sử dụng hàm COUNTIF trong Excel kèm ví dụ chi tiết",
+    "category": "Làm sạch và công thức",
+    "intro": "COUNTIF đếm ô thỏa một điều kiện. Bạn sẽ so điều kiện khớp cả từ với điều kiện dùng ký tự đại diện.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Hàm COUNTIF là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm COUNTIF là một hàm thống kê được tích hợp sẵn trong Excel, sử dụng để đếm số lượng các ô (Cells) trong một vùng dữ liệu nhất định thỏa mãn một điều kiện (Criteria) duy nhất do bạn đặt ra."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cú pháp của hàm COUNTIF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để sử dụng hàm này, bạn cần nắm rõ cú pháp chuẩn sau đây: =COUNTIF(range, criteria)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Trong đó, hàm yêu cầu 2 tham số bắt buộc:"
+          },
+          {
+            "kind": "item",
+            "text": "range (Vùng dữ liệu): Đây là dải các ô mà bạn muốn quét để đếm. (Ví dụ: A1:A10)."
+          },
+          {
+            "kind": "item",
+            "text": "criteria (Điều kiện): Đây là tiêu chí quyết định ô nào sẽ được đếm. Điều kiện này có thể là một con số cụ thể, một biểu thức logic, một tham chiếu ô hoặc một chuỗi văn bản. (Ví dụ: \">20\", \"Hà Nội\", hoặc B5)."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Đếm theo trạng thái bằng COUNTIF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập bốn trạng thái vào A2:A5 như hình."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =COUNTIF(A2:A5,\"Paid\") ở ô trống."
+          },
+          {
+            "kind": "step",
+            "text": "Thử =COUNTIF(A2:A5,\"P*\") và giải thích vì sao kết quả đổi từ 2 sang 3."
+          },
+          {
+            "kind": "code",
+            "text": "=COUNTIF(A2:A5,\"Paid\")"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: \"Paid\" cho 2; \"P*\" cho 3 vì tính thêm Pending."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-12-countif-easy-1.png",
+            "text": "Ảnh chụp COUNTIF: vùng được đánh dấu là nơi đếm; điều kiện xác định ô nào được tính.",
+            "url": "https://www.excel-easy.com/examples/countif.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Những lưu ý quan trọng khi dùng COUNTIF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Không phân biệt hoa thường: Hàm COUNTIF không phân biệt chữ hoa và chữ thường. Ví dụ: Điều kiện \"TÁO\", \"táo\", hay \"Táo\" đều được Excel đếm và cho ra kết quả giống hệt nhau."
+          },
+          {
+            "kind": "item",
+            "text": "Sử dụng dấu ngoặc kép: Bất kỳ điều kiện nào là văn bản (Text) hoặc chứa các toán tử logic (như >, <, >=, <=, <>) kết hợp với số đều BẮT BUỘC phải đặt bên trong dấu ngoặc kép \" \". Ví dụ: \">=10\"."
+          },
+          {
+            "kind": "item",
+            "text": "Nối điều kiện với tham chiếu ô: Nếu điều kiện của bạn là tham chiếu đến một ô khác (ví dụ: đếm các giá trị lớn hơn con số đang nằm ở ô D1), bạn phải ghép toán tử với tham chiếu ô đó bằng ký hiệu &. Công thức đúng sẽ là: =COUNTIF(A2:A10, \">\"&D1)."
+          },
+          {
+            "kind": "item",
+            "text": "Giới hạn một điều kiện: Hàm COUNTIF chỉ có thể xử lý MỘT điều kiện duy nhất. Nếu bạn cần đếm dựa trên nhiều điều kiện cùng lúc (ví dụ: đếm nhân viên thuộc phòng ban IT VÀ có mức lương > 15 triệu), bạn phải sử dụng hàm nâng cấp của nó là hàm COUNTIFS."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-12-countif-easy-9.png",
+            "text": "Dấu * trong điều kiện COUNTIF đại diện một chuỗi ký tự. Đọc điều kiện trong thanh công thức rồi so các dòng được đếm.",
+            "url": "https://www.excel-easy.com/examples/countif.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm COUNTIF là một trong những hàm thống kê cơ bản nhưng mang lại giá trị thực tiễn vô cùng to lớn trong Excel. Chỉ với một cú pháp đơn giản, bạn có thể nhanh chóng trích xuất thông tin, thống kê số lượng dữ liệu dựa trên các điều kiện về văn bản, toán học hoặc sử dụng ký tự đại diện linh hoạt. Hãy mở bảng tính lên, thực hành ngay với các ví dụ trên để biến hàm này thành công cụ đắc lực trong công việc của bạn nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Với A2:A5 là Paid, Cancelled, Paid, Pending, đếm Paid và đếm những trạng thái bắt đầu bằng P.",
+    "answer": "=COUNTIF(A2:A5,\"Paid\") trả 2; =COUNTIF(A2:A5,\"P*\") trả 3. COUNTIF không phân biệt chữ hoa chữ thường.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Đếm chính xác Paid và nhóm trạng thái bắt đầu bằng P.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-13",
+    "title": "Cách sử dụng hàm Vlookup trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "Tra cứu một mã và trả về thông tin ở cột bên phải. Chốt vùng bảng, số thứ tự cột và chế độ khớp chính xác trước khi sao chép công thức.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Hàm Vlookup là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Vlookup là từ viết tắt của Vertical Lookup (Dò tìm theo chiều dọc). Chức năng chính của hàm này là tìm kiếm một giá trị cụ thể ở cột đầu tiên (cột ngoài cùng bên trái) của một bảng dữ liệu, sau đó di chuyển sang phải trên cùng hàng đó để trả về kết quả nằm ở một cột khác do bạn chỉ định."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Hãy tưởng tượng Vlookup giống như việc bạn tra danh bạ điện thoại: Bạn tìm tên người cần gọi ở cột bên trái (dò từ trên xuống dưới), khi tìm thấy tên, bạn nhìn sang cột bên phải để lấy số điện thoại của người đó."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cú pháp của hàm Vlookup",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để sử dụng hàm Vlookup, bạn cần cung cấp cho Excel 4 thông tin cơ bản. Cú pháp chuẩn của hàm như sau:"
+          },
+          {
+            "kind": "code",
+            "text": "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Trong đó, các thành phần (tham số) mang ý nghĩa như sau:"
+          },
+          {
+            "kind": "item",
+            "text": "Giá trị dò tìm (Lookup value): Bắt buộc. Đây là giá trị bạn muốn tìm kiếm. Nó có thể là một con số, một đoạn văn bản hoặc một tham chiếu ô (ví dụ: A2)."
+          },
+          {
+            "kind": "item",
+            "text": "Vùng dò tìm (Table array): Bắt buộc. Đây là phạm vi bảng chứa dữ liệu của bạn (ví dụ: A2:D10). Cột đầu tiên của vùng này bắt buộc phải chứa giá trị mà bạn đang muốn tìm."
+          },
+          {
+            "kind": "item",
+            "text": "Số thứ tự cột trả về (Column index number): Bắt buộc. Đây là số thứ tự của cột chứa dữ liệu bạn muốn lấy kết quả, tính từ trái sang phải trong vùng dò tìm. (Ví dụ: Nếu vùng dò tìm là cột A, B, C và bạn muốn lấy kết quả ở cột C, thì số thứ tự cột là 3)."
+          },
+          {
+            "kind": "item",
+            "text": "Kiểu dò tìm (Range lookup): Tùy chọn. Đây là tham số quyết định mức độ chính xác của việc tìm kiếm. Bạn nhập FALSE (hoặc số 0) để tìm kiếm chính xác tuyệt đối, hoặc TRUE (hoặc số 1) để tìm kiếm tương đối (gần đúng)."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Tra đúng mã bằng VLOOKUP",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập bảng minh họa từ A1:C4; vùng A5:C10 có thể để trống. Nhập NV02 tại E2."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập công thức tại F2. $A$2:$C$10 cố định vùng; 3 chọn cột lương; FALSE yêu cầu đúng mã."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi E2 thành NV01 để kiểm tra F2 thành 8.000.000; mã không có trong bảng cần được kiểm tra khi nhận #N/A."
+          },
+          {
+            "kind": "code",
+            "text": "=VLOOKUP(E2,$A$2:$C$10,3,FALSE)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: E2 = NV02 → F2 = 9.000.000 VND."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-13-vlookup-3.png",
+            "text": "Trong ảnh, VLOOKUP tìm mã 102 trong cột đầu của A2:C7 và trả về Fontana ở cột thứ hai. FALSE yêu cầu khớp chính xác.",
+            "url": "https://support.microsoft.com/en-us/excel/functions/vlookup-function",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Phân biệt tìm kiếm chính xác và tìm kiếm tương đối",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Một trong những bước khiến người mới dễ nhầm lẫn nhất là tham số cuối cùng của hàm. Việc hiểu rõ hai tùy chọn này sẽ giúp bạn tránh được các sai sót về số liệu:"
+          },
+          {
+            "kind": "item",
+            "text": "Tìm kiếm chính xác tuyệt đối (Exact match - FALSE hoặc 0): Bạn dùng nó khi cần tìm chính xác một mã sản phẩm, số căn cước, mã nhân viên,... Nếu Excel không tìm thấy giá trị giống y hệt, nó sẽ báo lỗi."
+          },
+          {
+            "kind": "item",
+            "text": "Tìm kiếm tương đối (Approximate match - TRUE hoặc 1): Thường dùng để xếp loại, tính thuế hoặc chia hoa hồng theo bậc. Yêu cầu bắt buộc là cột đầu tiên của vùng dò tìm phải được sắp xếp theo thứ tự tăng dần. Excel sẽ tìm giá trị lớn nhất nhưng nhỏ hơn hoặc bằng giá trị dò tìm."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-13-vlookup-2.png",
+            "text": "Ảnh chụp cách tìm theo họ: giá trị dò phải nằm trong cột đầu của vùng bảng được chọn.",
+            "url": "https://support.microsoft.com/en-us/excel/functions/vlookup-function",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Các lỗi thường gặp khi sử dụng Vlookup",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Khi làm việc với hàm Vlookup, bạn có thể sẽ bắt gặp một số cảnh báo lỗi từ Excel. Dưới đây là ý nghĩa và cách khắc phục:"
+          },
+          {
+            "kind": "item",
+            "text": "Lỗi #N/A: Xảy ra khi Excel không thể tìm thấy giá trị dò tìm trong cột đầu tiên của bảng. Nguyên nhân có thể do bạn gõ sai tên mã, hoặc mã đó thực sự không tồn tại trong danh sách. Hãy kiểm tra lại xem có khoảng trắng thừa (dấu cách) nào ở cuối văn bản hay không."
+          },
+          {
+            "kind": "item",
+            "text": "Lỗi #REF!: Xuất hiện khi số thứ tự cột trả về (Column index number) lớn hơn tổng số cột có trong vùng dò tìm. Ví dụ: Vùng dò tìm chỉ có 3 cột nhưng bạn lại yêu cầu trả về kết quả ở cột số 4."
+          },
+          {
+            "kind": "item",
+            "text": "Lỗi #VALUE!: Xảy ra khi số thứ tự cột trả về của bạn nhỏ hơn 1 hoặc không phải là định dạng số."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Nguyên tắc từ trái sang phải: Hàm Vlookup chỉ có thể tìm kiếm dữ liệu ở cột đầu tiên bên trái và trả về kết quả ở các cột bên phải nó. Hàm này không thể dò ngược từ phải sang trái. Nếu cột chứa giá trị tìm kiếm nằm ở giữa bảng, bạn chỉ được phép quét vùng dò tìm bắt đầu từ cột đó trở đi."
+          },
+          {
+            "kind": "item",
+            "text": "Không phân biệt chữ hoa, chữ thường: Vlookup đánh giá văn bản \"APPLE\", \"Apple\" hay \"apple\" là hoàn toàn giống nhau."
+          },
+          {
+            "kind": "item",
+            "text": "Sử dụng cố định ô: Khi bạn muốn Click và kéo công thức Vlookup áp dụng cho nhiều dòng khác, hãy nhớ cố định vùng dò tìm (thêm dấu $ bằng cách nhấn F4) để bảng tham chiếu không bị chạy lệch đi."
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm Vlookup là một tính năng kinh điển và vô cùng mạnh mẽ, đóng vai trò như một \"nhân viên tra cứu\" mẫn cán trong bảng tính Excel của bạn. Khi đã nắm vững cấu trúc gồm 4 tham số: Giá trị tìm kiếm, Vùng tìm kiếm, Số thứ tự cột và Kiểu dò tìm, bạn có thể tự tin ghép nối, trích xuất dữ liệu từ nhiều bảng khác nhau một cách chuyên nghiệp. Hãy mở ngay một bảng dữ liệu nháp và bắt tay vào thực hành vài ví dụ để ghi nhớ cú pháp này nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Lập bảng nhân viên A2:C3: NV01/An/1000; NV02/Bình/1500. Nhập NV02 vào E2 và tra mức lương tại F2.",
+    "answer": "=VLOOKUP(E2,$A$2:$C$3,3,FALSE) trả 1500. Tra NV03 trả #N/A; không tự thay thành 0 khi chưa làm rõ mã bị thiếu.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · VLOOKUP",
+        "url": "https://support.microsoft.com/en-us/excel/functions/vlookup-function"
+      }
+    ],
+    "goals": [
+      "Dùng VLOOKUP để tìm đúng mã nhân viên và trả về mức lương.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-14",
+    "title": "Hướng dẫn chi tiết các hàm xử lý chuỗi LEFT, RIGHT, MID, LEN và FIND trong Excel",
+    "category": "Làm sạch và công thức",
+    "intro": "Tách chuỗi theo vị trí khi cấu trúc mã đã rõ. Luôn thử dữ liệu khác độ dài trước khi dùng một công thức cho toàn bộ bảng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Hàm đếm độ dài chuỗi (LEN)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm đếm độ dài (LEN Function) giúp bạn đếm tổng số lượng ký tự có trong một ô tính, bao gồm cả chữ cái, chữ số, dấu câu và các khoảng trắng (Spaces)."
+          },
+          {
+            "kind": "item",
+            "text": "Cú pháp: =LEN(text)"
+          },
+          {
+            "kind": "item",
+            "text": "Ý nghĩa tham số:"
+          },
+          {
+            "kind": "item",
+            "text": "text: Ô chứa đoạn văn bản bạn muốn đếm số ký tự."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách sử dụng hàm LEN:"
+          },
+          {
+            "kind": "item",
+            "text": "Click vào ô trống mà bạn muốn hiển thị kết quả đếm."
+          },
+          {
+            "kind": "item",
+            "text": "Gõ công thức tính toán. Ví dụ: =LEN(A2)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter. Excel sẽ ngay lập tức trả về một con số thể hiện độ dài của chuỗi văn bản."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Hàm tìm kiếm vị trí ký tự (FIND)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm tìm kiếm (FIND Function) được sử dụng để xác định vị trí (số thứ tự) của một ký tự hoặc một chuỗi ký tự nhỏ nằm bên trong một chuỗi văn bản lớn hơn."
+          },
+          {
+            "kind": "item",
+            "text": "Cú pháp: =FIND(find_text, within_text, [start_num])"
+          },
+          {
+            "kind": "item",
+            "text": "Ý nghĩa tham số:"
+          },
+          {
+            "kind": "item",
+            "text": "find_text: Ký tự hoặc chuỗi chữ mà bạn đang muốn tìm (bắt buộc phải đặt trong dấu ngoặc kép \" \")."
+          },
+          {
+            "kind": "item",
+            "text": "within_text: Ô chứa văn bản gốc."
+          },
+          {
+            "kind": "item",
+            "text": "start_num: (Tùy chọn) Vị trí ký tự bắt đầu thực hiện tìm kiếm. Nếu bạn bỏ trống, Excel sẽ mặc định tìm từ ký tự đầu tiên bên trái."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách sử dụng hàm FIND:"
+          },
+          {
+            "kind": "item",
+            "text": "Click chọn ô để hiển thị kết quả."
+          },
+          {
+            "kind": "item",
+            "text": "Gõ công thức. Ví dụ: Nếu ô B2 chứa chữ \"GeeksforGeeks\" và bạn muốn tìm vị trí của chữ \"f\", hãy nhập công thức: =FIND(\"f\", B2)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter. Kết quả nhận được sẽ là 6 vì chữ \"f\" nằm ở vị trí thứ 6 từ trái sang."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-14-left-easy-6.png",
+            "text": "FIND trả về vị trí của ký tự hoặc đoạn cần tìm. Kết quả là một số vị trí, không phải phần văn bản đã tách.",
+            "url": "https://www.excel-easy.com/functions/text-functions.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Hàm cắt chuỗi bên trái (LEFT)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm lấy ký tự bên trái (LEFT Function) giúp bạn trích xuất một số lượng ký tự nhất định tính từ đầu (bên trái) của một chuỗi văn bản."
+          },
+          {
+            "kind": "item",
+            "text": "Cú pháp: =LEFT(text, [num_chars])"
+          },
+          {
+            "kind": "item",
+            "text": "Ý nghĩa tham số:"
+          },
+          {
+            "kind": "item",
+            "text": "text: Ô chứa văn bản gốc cần cắt."
+          },
+          {
+            "kind": "item",
+            "text": "num_chars: Số lượng ký tự bạn muốn cắt từ trái sang. Nếu bạn không nhập con số này, Excel mặc định sẽ cắt 1 ký tự."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách trích xuất ký tự với hàm LEFT:"
+          },
+          {
+            "kind": "item",
+            "text": "Click vào ô cần hiển thị dữ liệu đã cắt."
+          },
+          {
+            "kind": "item",
+            "text": "Nhập công thức mong muốn. Ví dụ: Ô C2 chứa đoạn mã \"Giao_Hang_Nhanh\", để lấy chữ \"Giao\", bạn cần cắt 4 ký tự tính từ trái sang: =LEFT(C2, 4)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter để xem kết quả."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-14-left-easy-2.png",
+            "text": "LEFT lấy ký tự từ đầu chuỗi. So ô chứa văn bản, thanh công thức và ô kết quả trong ảnh.",
+            "url": "https://www.excel-easy.com/functions/text-functions.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Hàm cắt chuỗi bên phải (RIGHT)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Tương tự như chức năng của LEFT, hàm lấy ký tự bên phải (RIGHT Function) sẽ trích xuất số lượng ký tự mong muốn tính từ đuôi (bên phải) của chuỗi văn bản ngược về trước."
+          },
+          {
+            "kind": "item",
+            "text": "Cú pháp: =RIGHT(text, [num_chars])"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách thực hiện với hàm RIGHT:"
+          },
+          {
+            "kind": "item",
+            "text": "Click vào một ô trống."
+          },
+          {
+            "kind": "item",
+            "text": "Nhập công thức. Ví dụ: Ô D2 chứa biển số xe \"59A-12345\", để lấy 5 số cuối cùng, hãy nhập: =RIGHT(D2, 5)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter để nhận lại kết quả \"12345\"."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Hàm cắt chuỗi ở giữa (MID)",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Hàm trích xuất ở giữa (MID Function) cho phép bạn lấy ra một chuỗi con tại bất kỳ vị trí nào bên trong đoạn văn bản gốc, miễn là bạn chỉ định rõ điểm bắt đầu và số lượng chữ cần cắt."
+          },
+          {
+            "kind": "item",
+            "text": "Cú pháp: =MID(text, start_num, num_chars)"
+          },
+          {
+            "kind": "item",
+            "text": "Ý nghĩa tham số:"
+          },
+          {
+            "kind": "item",
+            "text": "text: Ô chứa văn bản gốc."
+          },
+          {
+            "kind": "item",
+            "text": "start_num: Vị trí số thứ tự của ký tự bắt đầu cắt."
+          },
+          {
+            "kind": "item",
+            "text": "num_chars: Tổng số lượng ký tự mà bạn muốn lấy."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách cắt chuỗi với hàm MID:"
+          },
+          {
+            "kind": "item",
+            "text": "Chọn ô tính chứa kết quả."
+          },
+          {
+            "kind": "item",
+            "text": "Nhập công thức. Ví dụ: Ô E2 chứa văn bản \"2024_Thang_10\", để tách lấy chữ \"Thang\", bạn phải bắt đầu cắt từ ký tự thứ 6 và lấy tổng cộng 5 ký tự: =MID(E2, 6, 5)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Enter để hoàn thành."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-14-left-easy-4.png",
+            "text": "MID lấy ký tự từ vị trí bắt đầu được chỉ định; vị trí ký tự trong Excel được đếm từ 1.",
+            "url": "https://www.excel-easy.com/functions/text-functions.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Tách ba phần của mã sản phẩm",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập VN-HN-001 vào A2."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập lần lượt LEFT, MID, RIGHT ở ba ô kế bên theo hình."
+          },
+          {
+            "kind": "step",
+            "text": "Đếm lại vị trí ký tự: V=1, N=2, -=3, H=4; kiểm tra công thức trước khi kéo xuống."
+          },
+          {
+            "kind": "code",
+            "text": "=MID(A2,4,2)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: MID bắt đầu từ ký tự thứ 4 và lấy 2 ký tự, nên được HN."
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc sử dụng thành thạo các hàm xử lý chuỗi như LEFT, RIGHT, MID, LEN và FIND sẽ mở ra một chân trời mới trong công việc dọn dẹp và chuẩn hóa dữ liệu của bạn. Bằng cách hiểu rõ ý nghĩa của từng tham số và linh hoạt lồng ghép chúng lại với nhau, bạn hoàn toàn có thể tự động hóa việc chia tách dữ liệu, qua đó tiết kiệm được hàng giờ đồng hồ thao tác tay nhàm chán trên Excel!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Với A2 là VN-HN-001, lấy mã quốc gia, mã thành phố và số thứ tự bằng LEFT, MID, RIGHT; tìm dấu gạch ngang đầu tiên.",
+    "answer": "LEFT(A2,2) = VN; MID(A2,4,2) = HN; RIGHT(A2,3) = 001; LEN(A2) = 9; FIND(\"-\",A2) = 3. Giữ số thứ tự dưới dạng văn bản nếu cần bảo toàn số 0 đầu.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Dùng LEFT, MID, RIGHT và FIND để đọc mã có cấu trúc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-15",
+    "title": "Hướng dẫn toàn tập từ cơ bản đến nâng cao về Pivot Table trong Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "PivotTable gom dữ liệu thành báo cáo mà không cần sửa bảng nguồn. Bạn sẽ kéo Region vào Rows và Revenue vào Values rồi đối chiếu tổng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Pivot Table là gì và tại sao bạn nên sử dụng?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bảng tổng hợp (Pivot Table) là một công cụ phân tích dữ liệu vô cùng mạnh mẽ được tích hợp sẵn trong Excel. Nó cho phép bạn tóm tắt, nhóm, sắp xếp lại và phân tích một lượng lớn dữ liệu thô để tìm ra các xu hướng hoặc thông tin quan trọng. Từ \"Pivot\" (xoay trục) ám chỉ khả năng thay đổi góc nhìn dữ liệu một cách linh hoạt chỉ bằng thao tác kéo và thả các trường thông tin."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Những lợi ích tuyệt vời mà công cụ này mang lại:"
+          },
+          {
+            "kind": "item",
+            "text": "Tiết kiệm thời gian tuyệt đối: Thay vì gõ các hàm phức tạp như SUMIFS hay COUNTIFS, bạn chỉ cần kéo thả chuột để có ngay kết quả."
+          },
+          {
+            "kind": "item",
+            "text": "Bảo vệ an toàn dữ liệu gốc: Mọi báo cáo bạn tạo ra đều nằm trên một không gian độc lập, tuyệt đối không làm thay đổi hay ghi đè lên dữ liệu gốc."
+          },
+          {
+            "kind": "item",
+            "text": "Đa chiều và linh hoạt: Dễ dàng thêm, bớt hoặc thay đổi các tiêu chí phân tích (ví dụ: đang xem doanh thu theo khu vực, muốn chuyển sang xem theo danh mục sản phẩm) chỉ trong tích tắc."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Chuẩn bị dữ liệu: Bước đệm quan trọng nhất",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để Excel có thể đọc hiểu và tổng hợp dữ liệu chính xác, bảng dữ liệu nguồn của bạn bắt buộc phải tuân thủ các quy tắc \"vàng\" sau đây:"
+          },
+          {
+            "kind": "item",
+            "text": "Phải có dòng tiêu đề (Header): Mỗi cột dữ liệu phải có một tiêu đề duy nhất ở dòng trên cùng (ví dụ: \"Ngày bán\", \"Doanh thu\", \"Nhân viên\"). Pivot Table sẽ dùng chính các tiêu đề này làm tên các trường dữ liệu."
+          },
+          {
+            "kind": "item",
+            "text": "Không có dòng hoặc cột trống: Xóa bỏ các hàng hoặc cột trống hoàn toàn xen kẽ trong vùng dữ liệu để tránh làm đứt gãy quá trình quét dữ liệu của Excel."
+          },
+          {
+            "kind": "item",
+            "text": "Không sử dụng ô gộp (Merged Cells): Việc gộp ô sẽ khiến Pivot Table không xác định được dữ liệu thuộc về cột hay hàng nào."
+          },
+          {
+            "kind": "item",
+            "text": "Chuyển đổi thành Bảng chuẩn (Excel Table): Đây là thủ thuật quan trọng nhất. Hãy bôi đen toàn bộ dữ liệu của bạn và nhấn Ctrl + T. Bảng chuẩn sẽ tự động mở rộng vùng dữ liệu mỗi khi bạn thêm hàng/cột mới, giúp Pivot Table không bao giờ bị bỏ sót số liệu."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cách tạo Pivot Table cơ bản",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi dữ liệu đã được làm sạch và chuyển thành Excel Table, việc tạo ra một bảng báo cáo tóm tắt rất đơn giản."
+          },
+          {
+            "kind": "item",
+            "text": "Click chuột vào một ô bất kỳ có chứa dữ liệu trong bảng nguồn của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Trên thanh công cụ, chọn thẻ Insert, sau đó Click vào biểu tượng PivotTable nằm ở góc ngoài cùng bên trái."
+          },
+          {
+            "kind": "item",
+            "text": "Hộp thoại PivotTable from table or range sẽ xuất hiện. Tại mục Table/Range, Excel đã tự động nhận diện tên bảng của bạn (ví dụ: Table1)."
+          },
+          {
+            "kind": "item",
+            "text": "Ở phần Choose where you want the PivotTable to be placed (Chọn nơi đặt bảng), hãy chọn New Worksheet để tạo báo cáo ở một trang tính hoàn toàn mới giúp dễ nhìn hơn."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp nút OK."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Ngay lập tức, Excel sẽ đưa bạn tới một trang tính mới. Ở bên trái là một khu vực khung viền trống dành cho báo cáo, và ở bên phải màn hình là bảng điều khiển PivotTable Fields (Các trường dữ liệu)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-15-pivot-3.png",
+            "text": "Hộp tạo PivotTable từ Table/Range: xác nhận nguồn và nơi đặt báo cáo trước khi tiếp tục.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Kéo trường vào đúng vùng PivotTable",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn một ô trong Table Sales, vào Insert → PivotTable và chọn nơi đặt báo cáo."
+          },
+          {
+            "kind": "step",
+            "text": "Trong danh sách trường, kéo Region vào Rows và Revenue vào Values."
+          },
+          {
+            "kind": "step",
+            "text": "Kiểm tra Values là Sum of Revenue và tổng bằng 1.650. Refresh sau khi nguồn thay đổi."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Dùng SUM cho Revenue; nếu hiện Count, kiểm tra kiểu dữ liệu và Value Field Settings."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-15-pivot-8.png",
+            "text": "PivotTable Fields có bốn vùng Filters, Columns, Rows và Values. Kéo trường phân nhóm vào Rows, trường số cần tổng hợp vào Values.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tùy biến và tính toán chuyên sâu trong Pivot Table",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Ngoài việc kéo thả cơ bản, Pivot Table cung cấp hàng loạt tính năng phân tích chuyên sâu mà người dùng mới nên làm quen để nâng cấp báo cáo của mình."
+          },
+          {
+            "kind": "heading",
+            "text": "Thay đổi phép tính tổng hợp (Summarize Values By)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Mặc định, khi bạn kéo một cột chứa số vào vùng Values, Excel sẽ dùng hàm SUM để tính tổng. Nếu bạn muốn đếm số lượng hoặc tính trung bình:"
+          },
+          {
+            "kind": "item",
+            "text": "Trong khu vực Values ở góc dưới bên phải, Click vào trường dữ liệu bạn muốn thay đổi (ví dụ: Sum of Doanh thu)."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn Value Field Settings (Cài đặt trường giá trị) từ Menu xổ xuống."
+          },
+          {
+            "kind": "item",
+            "text": "Trong thẻ Summarize Values By, chọn phép tính mong muốn như Count (Đếm), Average (Tính trung bình), Max/Min (Lớn nhất/Nhỏ nhất)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp OK."
+          },
+          {
+            "kind": "heading",
+            "text": "Hiển thị giá trị theo phần trăm (Show Values As)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Thay vì xem những con số tuyệt đối khô khan, bạn có thể xem tỷ trọng phần trăm đóng góp của từng mặt hàng so với tổng doanh thu."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào một con số bất kỳ trong cột tính toán của Pivot Table (bên trái màn hình)."
+          },
+          {
+            "kind": "item",
+            "text": "Trỏ chuột vào mục Show Values As (Hiển thị giá trị dưới dạng)."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn % of Grand Total (Phần trăm của tổng cộng). Ngay lập tức, các con số sẽ biến thành tỷ lệ %."
+          },
+          {
+            "kind": "heading",
+            "text": "Nhóm dữ liệu theo mốc thời gian (Grouping)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Nếu bảng của bạn ghi nhận dữ liệu theo từng ngày chi tiết, báo cáo trông sẽ rất dài. Pivot Table cho phép gom nhóm chúng lại theo Tháng, Quý hoặc Năm."
+          },
+          {
+            "kind": "item",
+            "text": "Kéo trường ngày tháng vào khu vực Rows."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào một ô chứa ngày tháng bất kỳ ngay trên báo cáo."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn lệnh Group...."
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các mốc thời gian bạn muốn gom (ví dụ: Chọn Months để xem theo tháng và Years để xem theo năm)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp OK."
+          },
+          {
+            "kind": "heading",
+            "text": "Tạo trường tính toán tùy chỉnh (Calculated Field)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bạn có doanh thu và chi phí trong dữ liệu gốc, nhưng lại quên không tạo cột Lợi nhuận? Không sao cả, Pivot Table cho phép tạo công thức trực tiếp."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào một ô bên trong Pivot Table."
+          },
+          {
+            "kind": "item",
+            "text": "Trên thẻ PivotTable Analyze, tìm đến nhóm Calculations và chọn Fields, Items, & Sets, sau đó nhấp vào Calculated Field."
+          },
+          {
+            "kind": "item",
+            "text": "Đặt tên cho trường mới ở ô Name (ví dụ: \"Lợi Nhuận\")."
+          },
+          {
+            "kind": "item",
+            "text": "Ở ô Formula (Công thức), hãy thiết lập công thức bằng cách nhấp đúp vào các trường bên dưới. Ví dụ: = Doanh thu - Chi phí."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp OK. Một cột dữ liệu tính toán hoàn toàn mới sẽ được thêm vào báo cáo của bạn."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-15-pivot-11.png",
+            "text": "Trong Value Field Settings, chọn Sum để tính tổng hoặc Count để đếm. Đừng chỉ dựa vào tên trường đang hiện.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Trình bày và làm đẹp báo cáo",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để báo cáo trực quan và chuyên nghiệp hơn trong mắt sếp hoặc đối tác, bạn hãy sử dụng thêm các tính năng sau:"
+          },
+          {
+            "kind": "heading",
+            "text": "Sử dụng bộ lọc trực quan (Slicer)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Slicer là các nút bấm nổi trên màn hình, giúp bạn lọc dữ liệu cực kỳ nhanh và đẹp mắt thay vì dùng menu thả xuống truyền thống."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào Pivot Table."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ PivotTable Analyze, nhấp chọn Insert Slicer."
+          },
+          {
+            "kind": "item",
+            "text": "Đánh dấu tích vào các tiêu chí bạn muốn dùng để lọc (ví dụ: \"Khu vực\", \"Danh mục sản phẩm\") và nhấp OK. Bạn có thể tùy chỉnh màu sắc Slicer ở thẻ Slicer."
+          },
+          {
+            "kind": "heading",
+            "text": "Thay đổi bố cục báo cáo (Report Layout)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Mặc định Pivot Table thiết kế theo dạng thu gọn (Compact Form). Để bảng tính giống các báo cáo truyền thống, có tiêu đề cột rõ ràng, hãy đổi bố cục:"
+          },
+          {
+            "kind": "item",
+            "text": "Chọn thẻ Design trên thanh Ribbon."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào Report Layout và chọn Show in Tabular Form (Hiển thị dưới dạng bảng)."
+          },
+          {
+            "kind": "heading",
+            "text": "Tính năng xem chi tiết (Drill Down)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Khi nhìn vào báo cáo, nếu bạn thắc mắc con số tổng \"500.000.000 VNĐ\" của nhân viên A bao gồm những đơn hàng chi tiết nào, bạn chỉ cần Click đúp chuột (nhấp hai lần liên tiếp) vào chính con số đó. Excel sẽ tự động sinh ra một trang tính mới liệt kê toàn bộ các dòng dữ liệu gốc tạo nên con số 500 triệu đó."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng: Dù Pivot Table rất thông minh, nhưng nó không tự động làm mới khi dữ liệu nguồn của bạn bị thay đổi, thêm bớt. Để báo cáo luôn lấy số liệu mới nhất, bạn bắt buộc phải Click chuột phải vào Pivot Table và chọn lệnh Refresh, hoặc nhấn phím tắt Alt + F5."
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Từ việc thống kê các phép tính cơ bản cho đến việc xây dựng các bộ lọc trực quan Slicer và trường tính toán linh hoạt, Pivot Table chứng minh nó là một công cụ không thể thiếu của bất kỳ ai dùng Excel. Nắm vững Pivot Table đồng nghĩa với việc bạn đã tiết kiệm được 80% thời gian làm báo cáo mỗi ngày. Hãy chuẩn bị một bảng dữ liệu nháp có cấu trúc chuẩn mực và bắt đầu kéo thả để tự mình khám phá sự diệu kỳ của công cụ này nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Dùng sheet Sales trong file thực hành, tạo PivotTable tổng Revenue theo Region. Thêm một dòng doanh thu rồi Refresh.",
+    "answer": "Ban đầu Bắc = 600, Nam = 1050, tổng = 1650. Đặt Region vào Rows và Revenue vào Values với Sum. Sau khi thêm dòng trong Table nguồn, Refresh phải cập nhật số tổng tương ứng.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Tạo PivotTable đúng vùng hàng và phép tổng hợp.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-16",
+    "title": "Hướng dẫn sử dụng bộ lọc trực quan Slicer trong Pivot Table Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Slicer là bộ lọc bằng nút bấm. Nhìn trạng thái nút và số tổng để biết báo cáo đang hiển thị toàn bộ dữ liệu hay chỉ một phần.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Bộ lọc trực quan Slicer là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bộ lọc trực quan (Slicer) là một công cụ lọc dữ liệu bằng đồ họa được Microsoft cung cấp cho Excel. Thay vì phải Click vào các mũi tên thả xuống ẩn chứa nhiều dòng chữ nhỏ, Slicer tạo ra các bảng nút bấm nổi bật ngay trên màn hình."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Những ưu điểm vượt trội của Slicer bao gồm:"
+          },
+          {
+            "kind": "item",
+            "text": "Trực quan hóa bộ lọc: Bạn luôn nhìn thấy rõ ràng tiêu chí nào đang được chọn (các nút được đánh dấu màu) và tiêu chí nào đang bị ẩn."
+          },
+          {
+            "kind": "item",
+            "text": "Thao tác nhanh chóng: Chỉ cần Click chuột vào các nút bấm thay vì cuộn và tìm kiếm trong danh sách dài."
+          },
+          {
+            "kind": "item",
+            "text": "Kết nối đa nhiệm: Một Slicer có thể được dùng để lọc dữ liệu cho nhiều Pivot Table cùng một lúc, giúp bảng điều khiển của bạn đồng bộ hoàn toàn."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cách chèn Slicer vào Pivot Table",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Để chèn Slicer, trước tiên bạn cần phải có sẵn một Pivot Table đã được tạo từ bảng dữ liệu nguồn. Sau đó, hãy thực hiện theo các bước sau:"
+          },
+          {
+            "kind": "item",
+            "text": "Click chuột vào bất kỳ ô tính nào nằm bên trong Pivot Table của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Di chuyển lên thanh công cụ Ribbon, tìm và nhấp vào thẻ PivotTable Analyze (ở một số phiên bản Excel cũ, thẻ này có thể chỉ tên là Analyze)."
+          },
+          {
+            "kind": "item",
+            "text": "Trong nhóm công cụ Filter, hãy Click chọn biểu tượng Insert Slicer."
+          },
+          {
+            "kind": "item",
+            "text": "Một hộp thoại sẽ hiện ra liệt kê tất cả các tiêu đề cột (các trường dữ liệu) có trong bảng gốc của bạn. Hãy đánh dấu tích vào ô vuông bên cạnh các trường mà bạn muốn tạo bộ lọc (ví dụ: tích chọn \"Khu vực\" và \"Năm\")."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp nút OK."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Ngay lập tức, Excel sẽ tạo ra các bảng Slicer nổi trên trang tính của bạn, hiển thị toàn bộ các giá trị có bên trong trường dữ liệu đó dưới dạng các nút bấm."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-16-slicer-6.png",
+            "text": "Trong Insert Slicers, chọn trường muốn dùng làm bộ lọc. Ví dụ trong bài chọn Region; ảnh nguồn dùng danh sách trường khác.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Chọn Slicer và kiểm tra phạm vi lọc",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn PivotTable, vào PivotTable Analyze → Insert Slicer và chọn Region."
+          },
+          {
+            "kind": "step",
+            "text": "Nhấn Bắc trong Slicer; đối chiếu tổng Revenue thành 600."
+          },
+          {
+            "kind": "step",
+            "text": "Dùng nút Clear Filter trên Slicer để xem lại Bắc và Nam. Không nhầm xóa lọc với xóa Slicer."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Chọn Bắc → tổng 600; xóa lọc → tổng 1.650."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-16-slicer-4.jpg",
+            "text": "Các nút đang chọn quyết định dữ liệu được giữ lại; biểu tượng xóa lọc nằm trên đầu Slicer.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Tùy chỉnh giao diện Slicer",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Các Slicer mặc định thường được xếp thành một cột dọc và có màu xanh dương. Bạn hoàn toàn có thể tùy biến lại màu sắc và hình dáng để chúng vừa vặn, đẹp mắt hơn trên báo cáo."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Để tùy chỉnh, hãy Click chọn bảng Slicer của bạn. Lúc này, thẻ Slicer sẽ xuất hiện trên thanh Ribbon:"
+          },
+          {
+            "kind": "item",
+            "text": "Thay đổi màu sắc: Trong nhóm Slicer Styles, bạn có thể mở rộng danh sách và chọn một tông màu khác phù hợp với nhận diện thương hiệu hoặc màu của Pivot Table."
+          },
+          {
+            "kind": "item",
+            "text": "Chia nhiều cột: Nếu Slicer của bạn có quá nhiều nút bấm khiến danh sách kéo dài theo chiều dọc, hãy tìm đến nhóm Buttons. Tại ô Columns (Số cột), hãy tăng giá trị từ 1 lên 2, 3 hoặc 4. Các nút bấm sẽ được dàn trải sang ngang, giúp tiết kiệm không gian trang tính."
+          },
+          {
+            "kind": "item",
+            "text": "Thay đổi kích thước: Bạn có thể tùy ý kéo các cạnh của Slicer để thu nhỏ hoặc phóng to giống hệt như thao tác với một hình ảnh."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Kết nối một Slicer với nhiều Pivot Table",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Đây là tính năng cao cấp và \"đáng tiền\" nhất của Slicer. Nếu trang tính của bạn có 3 biểu đồ và 3 Pivot Table khác nhau, thay vì tạo 3 bộ lọc riêng biệt, bạn có thể dùng 1 Slicer để điều khiển tất cả chúng cùng lúc."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào bảng Slicer mà bạn muốn kết nối."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn lệnh Report Connections (Kết nối báo cáo) từ trình đơn thả xuống."
+          },
+          {
+            "kind": "item",
+            "text": "Hộp thoại xuất hiện sẽ liệt kê tất cả các Pivot Table đang có trong File Excel của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Hãy đánh dấu tích vào các Pivot Table mà bạn muốn Slicer này điều khiển."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn OK. Giờ đây, chỉ với một cú Click chuột trên Slicer, toàn bộ các bảng và biểu đồ được kết nối sẽ đồng loạt nhảy số liệu cập nhật theo."
+          }
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Cách xóa Slicer khỏi trang tính",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Nếu bạn không cần dùng đến Slicer đó nữa, thao tác gỡ bỏ vô cùng nhanh gọn:"
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột vào phần viền trắng bên ngoài của bảng Slicer để chọn nó."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấn phím Delete hoặc Backspace trên bàn phím của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "(Cách khác): Bạn cũng có thể nhấp chuột phải vào Slicer và chọn Remove [Tên Slicer]."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Khi bạn xóa Slicer, Pivot Table của bạn sẽ vẫn giữ nguyên trạng thái đang bị lọc cuối cùng. Để lấy lại toàn bộ dữ liệu, bạn cần sử dụng bộ lọc truyền thống trên tiêu đề của Pivot Table để Clear Filter (Xóa bộ lọc)."
+          },
+          {
+            "kind": "item",
+            "text": "Tính năng Slicer cho Pivot Table chỉ được hỗ trợ trên các phiên bản từ Excel 2010 trở lên."
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bộ lọc trực quan (Slicer) là một công cụ không thể thiếu nếu bạn muốn nâng cấp kỹ năng làm báo cáo Excel của mình lên một tầm cao mới. Với khả năng tương tác đồ họa thân thiện, dễ sử dụng cùng tính năng kết nối đa bảng mạnh mẽ, Slicer sẽ giúp bản thân bạn cũng như người xem báo cáo dễ dàng \"chơi đùa\" và khám phá dữ liệu một cách trực quan, chuyên nghiệp nhất. Hãy áp dụng ngay vào bảng tính của bạn để thấy sự khác biệt!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo PivotTable từ Sales, chèn Slicer cho Region rồi chọn Bắc. Kết nối Slicer với PivotTable thứ hai dùng chung nguồn/cache nếu phù hợp.",
+    "answer": "Bộ lọc Bắc cho tổng 600 trong dữ liệu mẫu. Xóa bộ lọc trả tổng 1650. Report Connections chỉ liệt kê PivotTable tương thích, không phải mọi PivotTable trong file.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Lọc PivotTable theo Region và biết cách xóa bộ lọc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-17",
+    "title": "Cách tạo biểu đồ trong Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Chọn loại biểu đồ theo câu hỏi cần trả lời. Với hai khu vực, biểu đồ cột giúp so sánh quy mô doanh thu rõ ràng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Chuẩn bị dữ liệu để vẽ biểu đồ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trước khi bắt tay vào tạo biểu đồ, bạn cần đảm bảo bảng dữ liệu của mình đã được sắp xếp khoa học và chuẩn mực để hệ thống có thể đọc hiểu."
+          },
+          {
+            "kind": "item",
+            "text": "Dữ liệu nên được tổ chức thành các hàng và cột rõ ràng, không sử dụng ô gộp (Merged cells)."
+          },
+          {
+            "kind": "item",
+            "text": "Đảm bảo mỗi cột đều có tiêu đề (Header) vì Excel sẽ tự động sử dụng chúng để tạo tên trục và chú giải (Legend)."
+          },
+          {
+            "kind": "item",
+            "text": "Loại bỏ các ô trống hoặc các hàng/cột không liên quan nằm xen kẽ để biểu đồ hiển thị chính xác và không bị đứt gãy."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Từ bảng tổng hợp đến biểu đồ cột",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo bảng hai khu vực theo hình, không đưa dòng tổng vào vùng vẽ."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn hai cột dữ liệu rồi vào Insert để chọn biểu đồ cột."
+          },
+          {
+            "kind": "step",
+            "text": "Đặt tên Doanh thu theo khu vực và ghi đơn vị VND; đối chiếu nhãn 600 và 1.050."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Trục bắt đầu từ 0; Nam cao hơn Bắc 450 VND."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-17-chart-recommended-2.jpg",
+            "text": "Hộp Recommended Charts cho xem trước biểu đồ từ vùng dữ liệu đã chọn. Kiểm tra kiểu biểu đồ trước khi nhấn OK.",
+            "url": "https://support.microsoft.com/en-us/excel/creating-charts-from-start-to-finish",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Hướng dẫn tùy chỉnh và làm đẹp biểu đồ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi Excel đã vẽ xong, biểu đồ mặc định trông sẽ khá đơn điệu. Bạn có thể thêm thắt và tinh chỉnh các thành phần để bản báo cáo của mình trông chuyên nghiệp hơn."
+          },
+          {
+            "kind": "heading",
+            "text": "Thay đổi tiêu đề biểu đồ (Chart title)"
+          },
+          {
+            "kind": "item",
+            "text": "Click đúp chuột vào dòng chữ Chart Title mặc định nằm ở phía trên cùng của biểu đồ."
+          },
+          {
+            "kind": "item",
+            "text": "Xóa dòng chữ cũ và nhập vào một tiêu đề có ý nghĩa (ví dụ: \"Doanh thu khóa học năm 2026\")."
+          },
+          {
+            "kind": "heading",
+            "text": "Thêm tiêu đề trục (Axis titles)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Tiêu đề trục giúp người xem hiểu rõ các con số ở chiều dọc và chiều ngang đang biểu thị cho đơn vị gì."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào bất kỳ vị trí nào trên biểu đồ để làm xuất hiện biểu tượng dấu cộng màu xanh ở bên phải, đây là nút Chart Elements (Thành phần biểu đồ)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp vào dấu cộng này và đánh dấu tích vào ô Axis Titles."
+          },
+          {
+            "kind": "item",
+            "text": "Bạn sẽ thấy các hộp văn bản xuất hiện dọc theo trục Y và trục X. Hãy Click vào chúng và đổi tên cho phù hợp (ví dụ: Trục dọc là \"Giá trị (VNĐ)\", trục ngang là \"Tháng\")."
+          },
+          {
+            "kind": "heading",
+            "text": "Hiển thị nhãn dữ liệu (Data labels)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Nhãn dữ liệu giúp người xem biết chính xác con số trên từng cột hoặc từng điểm ảnh mà không cần phải dóng mắt sang trục đo đo lường."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp lại vào biểu tượng dấu cộng bên cạnh biểu đồ."
+          },
+          {
+            "kind": "item",
+            "text": "Đánh dấu tích vào tùy chọn Data Labels. Các con số sẽ lập tức hiển thị ngay trên các cột hoặc dọc theo đường vẽ của bạn."
+          },
+          {
+            "kind": "heading",
+            "text": "Chỉnh sửa màu sắc và kiểu dáng"
+          },
+          {
+            "kind": "item",
+            "text": "Click vào một cột (hoặc một đường) bất kỳ trên biểu đồ để chọn toàn bộ chuỗi dữ liệu đó."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải và chọn Format Data Series."
+          },
+          {
+            "kind": "item",
+            "text": "Ở khung tùy chỉnh vừa xuất hiện bên phải màn hình, hãy nhấp vào biểu tượng thùng sơn (Fill & Line)."
+          },
+          {
+            "kind": "item",
+            "text": "Tại mục Fill, bạn có thể chọn một màu sắc mới nổi bật hơn để thay thế cho màu xanh mặc định của Excel."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng:"
+          },
+          {
+            "kind": "item",
+            "text": "Nếu bạn muốn biểu đồ tự động cập nhật số liệu và mở rộng mỗi khi có dòng dữ liệu mới được gõ thêm vào bảng, hãy chuyển đổi vùng dữ liệu gốc của bạn thành Bảng chuẩn (Excel Table) bằng cách bôi đen và nhấn phím tắt Ctrl + T trước khi bắt đầu tạo biểu đồ."
+          },
+          {
+            "kind": "item",
+            "text": "Nếu biểu đồ che khuất dữ liệu và bạn muốn di chuyển nó sang một trang tính riêng biệt, hãy Click chuột phải vào khoảng trắng trên biểu đồ, chọn Move Chart, sau đó tích chọn New sheet và nhấn OK."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc tạo và tùy biến biểu đồ trong Excel thực sự rất đơn giản và trực quan. Chỉ với vài thao tác kéo thả qua thẻ Insert, bạn đã có thể hô biến những con số và chữ viết phức tạp thành các hình ảnh dễ hiểu, dễ nhớ. Bằng cách kết hợp thêm các yếu tố tùy chỉnh như tiêu đề, nhãn dữ liệu và màu sắc, bản báo cáo của bạn chắc chắn sẽ ghi điểm tuyệt đối về độ chuyên nghiệp trong mắt người xem!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Từ tổng doanh thu Bắc 600, Nam 1050, tạo biểu đồ cột, đặt tiêu đề và đơn vị VND.",
+    "answer": "Hai cột có giá trị 600 và 1050; Nam cao hơn Bắc. Dữ liệu nhãn không nằm trong Values; trục giá trị của biểu đồ cột nên bắt đầu từ 0.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Tạo biểu đồ cột có tiêu đề, đơn vị và mốc 0.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-18",
+    "title": "Định dạng biểu đồ trong Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Định dạng biểu đồ để người xem hiểu thông điệp nhanh hơn. Ưu tiên tiêu đề, đơn vị và nhãn dữ liệu; giảm trang trí không phục vụ việc so sánh.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Giữ lại những chi tiết giúp đọc số",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn biểu đồ, sửa tiêu đề thành Doanh thu theo khu vực."
+          },
+          {
+            "kind": "step",
+            "text": "Bật Data Labels và kiểm tra trục, đơn vị; dùng sắc xanh nhất quán."
+          },
+          {
+            "kind": "step",
+            "text": "Bỏ nền, hiệu ứng hoặc chú giải dư thừa; giữ thông tin cần để đọc đúng số."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Nhãn số và mốc 0 giúp kiểm tra chênh lệch; màu xanh giữ nhất quán."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-18-layout-real-2.jpg",
+            "text": "Trong Chart Design, nhóm Chart Styles thay đổi cách trình bày của biểu đồ đang chọn.",
+            "url": "https://support.microsoft.com/en-us/powerpoint/change-the-layout-or-style-of-a-chart",
+            "source": "Microsoft Support"
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-18-data-labels-4.png",
+            "text": "Mở Chart Elements cạnh biểu đồ và chọn Data Labels để hiện số trực tiếp trên biểu đồ.",
+            "url": "https://support.microsoft.com/en-us/office/add-or-remove-data-labels-in-a-chart",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc định dạng biểu đồ trong Excel mở ra vô số khả năng sáng tạo để bạn làm nổi bật các con số vốn dĩ khô khan. Bằng cách kết hợp linh hoạt các thao tác tùy chỉnh tiêu đề, nhãn dữ liệu, màu sắc các cột và tinh chỉnh tỷ lệ trục đo, bạn có thể tạo ra những bản báo cáo không chỉ mang tính chính xác cao mà còn có tính thẩm mỹ vượt trội. Hãy mở Excel lên, tự mình thực hành và khám phá thêm các bảng menu định dạng để hoàn thiện kỹ năng trình bày dữ liệu của bạn nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Đổi tiêu đề biểu đồ thành Doanh thu theo khu vực, thêm nhãn số và bỏ các chi tiết trang trí không phục vụ việc đọc.",
+    "answer": "Nhãn cho Bắc 600, Nam 1050, cùng đơn vị với bảng nguồn. Không đặt giới hạn trục làm cắt mất cột hoặc phóng đại chênh lệch.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Chỉnh biểu đồ dễ đọc mà không làm sai mức chênh lệch.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-19",
+    "title": "Cách tạo biểu đồ tròn trong Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Biểu đồ tròn thể hiện các phần của cùng một tổng. Trước khi vẽ, kiểm tra các nhóm không chồng lấn và dùng cùng phạm vi.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Đọc tỷ trọng bằng biểu đồ tròn",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo bảng Bắc 600 và Nam 1.050, bỏ dòng tổng khỏi vùng chọn."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn Insert → Pie và dùng biểu đồ tròn hai chiều."
+          },
+          {
+            "kind": "step",
+            "text": "Thêm tên khu vực và phần trăm; đối chiếu Bắc 36,36%, Nam 63,64%."
+          },
+          {
+            "kind": "code",
+            "text": "=600/(600+1050)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Hai phần cộng thành 100%; không thêm dòng Tổng như một lát cắt."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-19-pie-easy-3.png",
+            "text": "Ảnh chụp menu chọn Pie: chọn biểu đồ tròn hai chiều để đọc tỷ trọng dễ hơn.",
+            "url": "https://www.excel-easy.com/examples/pie-chart.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tùy chỉnh và làm đẹp biểu đồ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi biểu đồ xuất hiện, định dạng mặc định của Excel đôi khi sẽ hơi đơn điệu. Bạn có thể sử dụng các công cụ tùy biến sau để làm cho nó trở nên thu hút hơn."
+          },
+          {
+            "kind": "heading",
+            "text": "Thêm nhãn dữ liệu (Data Labels)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Mặc định, biểu đồ chỉ có các lát cắt màu sắc mà không hiển thị con số bên trong."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào bất kỳ lát cắt nào trên biểu đồ."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn lệnh Add Data Labels từ trình đơn ngữ cảnh. Các con số giá trị sẽ lập tức xuất hiện trên từng lát cắt."
+          },
+          {
+            "kind": "heading",
+            "text": "Hiển thị số liệu theo tỷ lệ phần trăm"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Đối với biểu đồ tròn, việc hiển thị dữ liệu dưới dạng phần trăm (Percentage) thường mang lại ý nghĩa so sánh tốt hơn là dùng con số tuyệt đối."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào một nhãn dữ liệu (con số) bất kỳ đang hiển thị trên biểu đồ."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn lệnh Format Data Labels."
+          },
+          {
+            "kind": "item",
+            "text": "Một bảng công cụ sẽ mở ra ở bên phải màn hình. Tại đây, hãy đánh dấu tích vào ô Percentage và bỏ dấu tích ở ô Value. Các con số sẽ tự động chuyển đổi thành phần trăm tỷ trọng."
+          },
+          {
+            "kind": "heading",
+            "text": "Thay đổi thiết kế và màu sắc"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bạn không cần phải tự phối màu thủ công nếu không có nhiều thời gian."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chọn vào khoảng trắng trên biểu đồ của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Lúc này, thẻ Chart Design sẽ xuất hiện trên thanh công cụ ở phía trên cùng. Hãy Click vào nó."
+          },
+          {
+            "kind": "item",
+            "text": "Trong bộ sưu tập Chart Styles, bạn có thể lướt xem và chọn một phong cách thiết kế chuyên nghiệp đã được phối màu sẵn."
+          },
+          {
+            "kind": "item",
+            "text": "Nếu bạn muốn đổi màu riêng cho một lát cắt cụ thể (để làm nổi bật sản phẩm bán chạy nhất chẳng hạn), hãy Click đúp chuột vào lát cắt đó để chọn riêng nó, sau đó nhấp chuột phải và đổ màu bằng nút Fill (hình thùng sơn)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-19-pie-easy-11.png",
+            "text": "Ảnh chụp biểu đồ tròn có nhãn phần trăm. Đọc tên từng phần cùng tỷ trọng thay vì chỉ nhìn diện tích lát cắt.",
+            "url": "https://www.excel-easy.com/examples/pie-chart.html",
+            "source": "Excel Easy"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Di chuyển, thay đổi kích thước và chia sẻ",
+        "blocks": [
+          {
+            "kind": "item",
+            "text": "Di chuyển và thu phóng: Bạn có thể Click giữ vào một góc của biểu đồ và kéo để phóng to hoặc thu nhỏ tùy ý. Nếu muốn di chuyển, hãy nhấp giữ chuột ở vùng viền trắng của biểu đồ và kéo nó đến một vị trí khác trên trang tính."
+          },
+          {
+            "kind": "item",
+            "text": "Chia sẻ sang phần mềm khác: Biểu đồ này không bị giới hạn trong Excel. Bạn có thể nhấp chọn biểu đồ, nhấn phím tắt Ctrl + C (trên Windows) hoặc Cmd + C (trên Mac) để sao chép, sau đó dán nó (Ctrl + V) sang văn bản Word hoặc Slide PowerPoint để phục vụ cho buổi thuyết trình."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng: Biểu đồ tròn chỉ thực sự phát huy tác dụng khi bạn so sánh một số lượng ít các hạng mục (tốt nhất là từ 2 đến 6 hạng mục). Nếu bảng dữ liệu của bạn có quá nhiều thành phần (ví dụ: 15-20 sản phẩm), các lát cắt sẽ trở nên rất nhỏ, lộn xộn và cực kỳ khó đọc. Trong trường hợp đó, bạn nên cân nhắc chuyển sang sử dụng Biểu đồ cột (Bar Chart)."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Biểu đồ tròn (Pie Chart) là công cụ trực quan hoàn hảo để trình bày tỷ lệ phần trăm đóng góp của các phần tử trong một tổng thể. Chỉ với ba thao tác cốt lõi: Chọn dữ liệu, chèn biểu đồ, và hiển thị nhãn phần trăm, bạn đã có thể hô biến bảng số liệu phức tạp thành một báo cáo sinh động. Đừng quên thử nghiệm với các phong cách thiết kế ở thẻ Chart Design để tìm ra giao diện ưng ý nhất cho công việc của mình nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo biểu đồ tròn cho hai khu vực Bắc 600 và Nam 1050. Tính tỷ trọng mỗi khu vực.",
+    "answer": "Bắc = 600/1650 ≈ 36,36%; Nam ≈ 63,64%. Chỉ dùng phần của cùng một tổng, tránh số âm và quá nhiều lát nhỏ.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Tính tỷ trọng và ghi nhãn cho hai phần của tổng doanh thu.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-20",
+    "title": "Hướng dẫn cách tạo và sử dụng Sparklines trong Excel",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Sparkline là biểu đồ nhỏ đặt trong ô để đọc xu hướng. Nó hỗ trợ nhận biết tăng giảm nhưng không thay thế bảng số gốc.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Sparklines là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Biểu đồ mini (Sparklines) là những biểu đồ vô cùng nhỏ gọn được hiển thị gọn gàng bên trong một ô tính (Cell) duy nhất. Khác với biểu đồ thông thường, chúng không có trục tọa độ (trục X, trục Y) hay tiêu đề phức tạp. Mục đích chính của Sparklines là cung cấp một cái nhìn tổng quan, cực kỳ nhanh chóng về xu hướng của một dải dữ liệu (chẳng hạn như doanh số bán hàng qua 12 tháng)."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Excel cung cấp 3 loại Sparklines cơ bản:"
+          },
+          {
+            "kind": "item",
+            "text": "Đường (Line): Hiển thị dữ liệu dưới dạng đường gấp khúc. Rất lý tưởng để theo dõi sự biến động hoặc xu hướng theo thời gian."
+          },
+          {
+            "kind": "item",
+            "text": "Cột (Column): Hiển thị dưới dạng các cột đứng nhỏ. Thích hợp để so sánh độ lớn giữa các giá trị với nhau."
+          },
+          {
+            "kind": "item",
+            "text": "Thắng/Thua (Win/Loss): Chỉ hiển thị hai trạng thái (âm hoặc dương) bằng các khối vuông bằng nhau. Rất hữu ích cho các bảng dữ liệu tài chính, theo dõi lợi nhuận/thua lỗ hoặc kết quả các trận đấu thể thao."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Xem xu hướng ngay trong một ô",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 100, 150, 120 vào B2:D2."
+          },
+          {
+            "kind": "step",
+            "text": "Vào Insert → Sparklines → Line; Data Range là B2:D2, Location Range là E2."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn High Point và Low Point; đối chiếu đỉnh 150 và đáy 100."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Đỉnh ở tháng 2 = 150; điểm cuối tháng 3 = 120 không phải đỉnh."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-20-sparklines-3.jpg",
+            "text": "Create Sparklines có Data Range và Location Range: một vùng là dữ liệu nguồn, một vùng là nơi đặt biểu đồ nhỏ.",
+            "url": "https://support.microsoft.com/en-gb/excel/analyze-trends-in-data-using-sparklines",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cách tùy chỉnh và làm đẹp Sparklines",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi tạo xong, biểu đồ mặc định trông sẽ khá đơn giản. Excel cung cấp cho bạn rất nhiều công cụ để thiết kế lại chúng sao cho nổi bật các thông tin quan trọng."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Để bắt đầu tùy chỉnh, bạn hãy Click chuột vào bất kỳ ô nào đang chứa Sparkline. Lúc này, trên thanh công cụ sẽ xuất hiện thêm một thẻ mới mang tên Sparkline."
+          },
+          {
+            "kind": "heading",
+            "text": "Làm nổi bật các điểm quan trọng"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Trong thẻ Sparkline, hãy tìm đến nhóm Show (Hiển thị). Tại đây, bạn có thể đánh dấu tích vào các ô để tự động đánh dấu các điểm dữ liệu đặc biệt:"
+          },
+          {
+            "kind": "item",
+            "text": "High Point: Làm nổi bật giá trị cao nhất trong dải dữ liệu."
+          },
+          {
+            "kind": "item",
+            "text": "Low Point: Làm nổi bật giá trị thấp nhất."
+          },
+          {
+            "kind": "item",
+            "text": "Negative Points: Làm nổi bật tất cả các số âm (thường tự động đổi sang màu đỏ)."
+          },
+          {
+            "kind": "item",
+            "text": "First Point / Last Point: Đánh dấu giá trị đầu tiên hoặc cuối cùng."
+          },
+          {
+            "kind": "item",
+            "text": "Markers: (Chỉ dành riêng cho kiểu Line) Thêm các chấm tròn nhỏ tại mọi điểm dữ liệu trên đường kẻ."
+          },
+          {
+            "kind": "heading",
+            "text": "Thay đổi phong cách và màu sắc"
+          },
+          {
+            "kind": "item",
+            "text": "Dùng mẫu có sẵn: Trong nhóm Style, hãy Click vào mũi tên trỏ xuống để mở rộng thư viện các phong cách. Excel đã phối sẵn rất nhiều tông màu đẹp mắt và hài hòa để bạn chọn."
+          },
+          {
+            "kind": "item",
+            "text": "Tùy chỉnh thủ công: Nếu bạn muốn tự thiết kế, hãy Click vào nút Sparkline Color để đổi màu cho đường viền/cột chính, hoặc Click vào Marker Color để tự chọn màu riêng cho các điểm đánh dấu (ví dụ: điểm cao nhất màu xanh lá, điểm thấp nhất màu đỏ)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-20-sparklines-7.png",
+            "text": "Trong nhóm Show của Sparkline Tools, bật High Point và Low Point để đánh dấu đỉnh và đáy.",
+            "url": "https://support.microsoft.com/en-gb/excel/analyze-trends-in-data-using-sparklines",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Cách xóa Sparklines khỏi bảng tính",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Bạn sẽ nhanh chóng nhận ra rằng, nếu bạn nhấp chọn ô chứa Sparkline và nhấn phím Delete hay Backspace trên bàn phím, biểu đồ sẽ không biến mất. Vì Sparklines được nhúng vào nền của ô tính nên bạn phải dùng công cụ chuyên dụng để xóa nó."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Cách xóa đúng chuẩn:"
+          },
+          {
+            "kind": "item",
+            "text": "Bôi đen các ô chứa biểu đồ mini mà bạn muốn loại bỏ."
+          },
+          {
+            "kind": "item",
+            "text": "Mở thẻ Sparkline trên thanh công cụ."
+          },
+          {
+            "kind": "item",
+            "text": "Tìm đến góc ngoài cùng bên phải và Click vào nút Clear (Xóa)."
+          },
+          {
+            "kind": "item",
+            "text": "Bạn có thể chọn Clear Selected Sparklines để chỉ xóa các ô đang bôi đen, hoặc chọn Clear Selected Sparkline Groups để xóa toàn bộ nhóm biểu đồ liên kết với nhau."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Lưu ý quan trọng: Vì Sparkline thực chất nằm chìm ở phần nền của ô, nên bạn hoàn toàn có thể gõ văn bản (Text) hoặc nhập các con số trực tiếp đè lên trên ô chứa Sparkline đó. Tính năng này vô cùng tuyệt vời khi bạn muốn hiển thị tổng doanh thu bằng số, đồng thời vẫn có một đường đồ thị chạy chìm phía sau để minh họa xu hướng."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Biểu đồ mini (Sparklines) là một giải pháp trực quan hóa dữ liệu cực kỳ thông minh, giúp bạn giải quyết được bài toán eo hẹp không gian trong Excel. Thay vì phải chèn những đồ thị lớn cồng kềnh, việc đặt các Sparklines ngay sát bên cạnh dãy số liệu sẽ giúp người đọc dễ dàng đối chiếu và nắm bắt bức tranh toàn cảnh một cách tự nhiên nhất. Hãy thử kết hợp công cụ này vào báo cáo doanh số hay bảng theo dõi KPI sắp tới của bạn để nâng cấp sự chuyên nghiệp nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Nhập doanh thu ba tháng 100, 150, 120 vào B2:D2; tạo Sparkline ở E2 và đánh dấu High Point cùng Low Point.",
+    "answer": "Đường nhỏ tăng từ tháng 1 sang tháng 2 rồi giảm ở tháng 3. High Point là 150, Low Point là 100; khi so nhiều Sparkline, cân nhắc dùng chung thang đo.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Tạo Sparkline và phân biệt điểm cao nhất với điểm cuối.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-21",
+    "title": "Hướng dẫn tạo bảng điều khiển động trong Excel bằng danh sách chọn",
+    "category": "Pivot Table và báo cáo",
+    "intro": "Tạo danh sách sản phẩm rồi dùng công thức tra cứu để đổi dữ liệu biểu đồ. Nguồn, ô chọn và biểu đồ phải liên kết đúng với nhau.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Danh sách chọn (Picklist) trong Excel là gì?",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Danh sách chọn (Picklist hay Drop-down list) là một tính năng cho phép bạn tạo ra một menu thả xuống ngay bên trong một ô tính. Thay vì phải gõ tay từng chữ (việc này rất dễ gây ra lỗi chính tả), người dùng chỉ việc Click vào ô và chọn một giá trị có sẵn từ danh sách."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Trong việc xây dựng bảng điều khiển động, danh sách chọn đóng vai trò như một \"công tắc điều khiển\". Khi bạn thay đổi giá trị trong danh sách này, các công thức và biểu đồ được liên kết với ô đó sẽ tự động tính toán lại và thay đổi hình dáng tương ứng."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-21-dropdown-real-2.png",
+            "text": "Ảnh chụp danh sách nguồn dùng cho Data Validation. Đặt các lựa chọn trong một vùng rõ ràng trước khi liên kết.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-drop-down-list",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Danh sách chọn điều khiển bảng và biểu đồ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở sheet Monthly. Đặt danh sách chọn ProductID tại F2 bằng Data Validation."
+          },
+          {
+            "kind": "step",
+            "text": "Tại G2:I2, dùng VLOOKUP với số cột lần lượt 2, 3, 4 và vùng $A$2:$D$4."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo biểu đồ từ G2:I2 rồi đổi F2; đối chiếu cả ba giá trị trước khi dùng báo cáo."
+          },
+          {
+            "kind": "code",
+            "text": "=VLOOKUP($F$2,$A$2:$D$4,2,FALSE)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: F2 = P02 → G2:I2 lần lượt 200, 180, 240."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-21-dropdown-real-3.png",
+            "text": "Trong Data Validation, chọn Allow: List và chỉ định Source. Đây là nơi tạo danh sách chọn cho ô điều khiển.",
+            "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-drop-down-list",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Việc sử dụng danh sách chọn kết hợp với các hàm tìm kiếm là một thủ thuật cơ bản nhưng mang lại hiệu quả thị giác cực kỳ cao trong thiết kế bảng điều khiển Excel. Chỉ với một menu thả xuống đơn giản, bạn đã trao cho người xem quyền tự do tương tác và khám phá dữ liệu, đồng thời giảm thiểu đáng kể sự lộn xộn của hàng tá biểu đồ tĩnh dư thừa. Hãy bắt tay vào thực hành ngay với những tệp báo cáo hiện tại của bạn để thấy sự thay đổi rõ rệt nhé!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Dùng sheet Monthly, tạo danh sách chọn sản phẩm ở F2. Dùng VLOOKUP trả ba tháng sang G2:I2, rồi vẽ biểu đồ từ vùng kết quả.",
+    "answer": "Với P01, ba tháng là 100, 150, 120. =VLOOKUP($F$2,$A$2:$D$4,2,FALSE) trả tháng 1; đổi chỉ số 2 thành 3 và 4 cho hai tháng sau. Chọn P02 phải đổi cả ba số thành 200, 180, 240.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "goals": [
+      "Liên kết ô chọn sản phẩm với ba giá trị tháng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-22",
+    "title": "Hướng dẫn nhập, chỉnh sửa, tải và hợp nhất dữ liệu trong Excel Power Query",
+    "category": "Power Query và kết nối dữ liệu",
+    "intro": "Power Query lưu lại các bước xử lý để chạy lại khi có dữ liệu mới. Phân biệt Merge để thêm cột với Append để nối thêm dòng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Cách nhập dữ liệu vào Power Query",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Power Query cho phép bạn lấy dữ liệu (Import data) từ rất nhiều nguồn lưu trữ khác nhau. Dưới đây là các phương pháp lấy dữ liệu phổ biến nhất mà bạn sẽ thường xuyên sử dụng:"
+          },
+          {
+            "kind": "heading",
+            "text": "Nhập dữ liệu từ bảng có sẵn trong Excel"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Nếu dữ liệu của bạn đã nằm sẵn trong một trang tính Excel, bạn có thể đưa nó vào Power Query cực kỳ nhanh chóng."
+          },
+          {
+            "kind": "item",
+            "text": "Click chuột vào một ô bất kỳ bên trong vùng dữ liệu của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Trên thanh công cụ Ribbon, chuyển sang thẻ Data."
+          },
+          {
+            "kind": "item",
+            "text": "Trong nhóm lệnh lấy dữ liệu, nhấp chọn From Table/Range (Từ bảng/dải ô)."
+          },
+          {
+            "kind": "item",
+            "text": "Hộp thoại tạo bảng sẽ xuất hiện (nếu dữ liệu của bạn chưa được định dạng dưới dạng Bảng chuẩn), hãy nhấn OK để hệ thống chuyển toàn bộ dữ liệu vào Trình chỉnh sửa truy vấn (Power Query Editor)."
+          },
+          {
+            "kind": "heading",
+            "text": "Nhập dữ liệu từ tệp bên ngoài"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Bạn có thể kết nối Excel với các tệp dữ liệu khác đang lưu trên máy tính như một File Excel khác (Workbook), File văn bản dạng Text hoặc CSV."
+          },
+          {
+            "kind": "item",
+            "text": "Mở một tệp Excel mới và vào thẻ Data."
+          },
+          {
+            "kind": "item",
+            "text": "Click vào nút Get Data (Lấy dữ liệu), trỏ chuột vào mục From File (Từ tệp)."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn định dạng File mà bạn muốn tải lên, ví dụ chọn From Workbook (Từ bảng tính Excel) hoặc From Text/CSV."
+          },
+          {
+            "kind": "item",
+            "text": "Cửa sổ duyệt File sẽ mở ra, hãy tìm đến thư mục chứa tệp dữ liệu của bạn, nhấp chọn tệp đó và bấm Import (Nhập)."
+          },
+          {
+            "kind": "item",
+            "text": "Trong cửa sổ điều hướng (Navigator), hãy Click chọn bảng hoặc trang tính mà bạn muốn lấy dữ liệu. Cuối cùng nhấp Transform Data (Chuyển đổi dữ liệu) để bắt đầu quá trình dọn dẹp."
+          },
+          {
+            "kind": "heading",
+            "text": "Nhập dữ liệu từ Web hoặc Cơ sở dữ liệu"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Ngoài các tệp trên máy tính, Power Query còn hỗ trợ lấy bảng số liệu trực tiếp từ mạng Internet hoặc các hệ thống cơ sở dữ liệu (Database)."
+          },
+          {
+            "kind": "item",
+            "text": "Vào thẻ Data, chọn Get Data."
+          },
+          {
+            "kind": "item",
+            "text": "Chọn From Other Sources (Từ các nguồn khác) rồi chọn From Web để dán đường link trang web chứa bảng số liệu. Hoặc chọn From Database để kết nối trực tiếp với hệ thống nội bộ của công ty (như SQL Server, Access)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-22-query-editor-4.png",
+            "text": "Power Query Editor hiển thị bảng xem trước và các bước đã áp dụng; kiểm tra kiểu dữ liệu trước khi nối bảng.",
+            "url": "https://support.microsoft.com/en-us/excel/create-load-or-edit-a-query-in-excel-power-query",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Cách chỉnh sửa một truy vấn",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Sau khi kết nối dữ liệu thành công, toàn bộ dữ liệu sẽ được hiển thị trong cửa sổ Power Query Editor. Tại đây, bạn có thể thoải mái thao tác xóa cột thừa, đổi tên, hay lọc dữ liệu mà không sợ làm hỏng tệp gốc. Nếu bạn vô tình đóng cửa sổ này, dưới đây là cách để mở và chỉnh sửa lại:"
+          },
+          {
+            "kind": "heading",
+            "text": "Mở từ khung Truy vấn và Kết nối"
+          },
+          {
+            "kind": "item",
+            "text": "Trên thanh công cụ Excel, vào thẻ Data và Click chọn nút Queries & Connections (Truy vấn & Kết nối)."
+          },
+          {
+            "kind": "item",
+            "text": "Một bảng điều khiển sẽ xuất hiện ở mép phải màn hình Excel của bạn."
+          },
+          {
+            "kind": "item",
+            "text": "Chuyển sang thẻ Queries, tìm đến tên truy vấn mà bạn muốn sửa."
+          },
+          {
+            "kind": "item",
+            "text": "Nhấp chuột phải vào tên truy vấn đó và chọn Edit (Chỉnh sửa). Cửa sổ Power Query sẽ mở lại với toàn bộ lịch sử chỉnh sửa trước đó của bạn."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Ví dụ về chỉnh sửa: Để đổi định dạng của một cột từ dạng số sang dạng ngày tháng, bạn chỉ cần nhấp chuột phải vào tiêu đề của cột đó trong Power Query Editor, chọn Change Type (Thay đổi kiểu) và nhấp chọn Date (Ngày). Chọn Replace current để ghi đè lên thao tác cũ nếu có bảng thông báo hiện ra."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cách tải dữ liệu trở lại Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Mọi thao tác chỉnh sửa trong Power Query chỉ mang tính chất thiết lập luồng xử lý. Để thực sự nhìn thấy kết quả cuối cùng trên bảng tính Excel, bạn cần thực hiện thao tác tải dữ liệu (Load data)."
+          },
+          {
+            "kind": "item",
+            "text": "Nhìn lên góc trên cùng bên trái của cửa sổ Power Query Editor, Click vào mũi tên nhỏ bên dưới nút Close & Load (Đóng & Tải)."
+          },
+          {
+            "kind": "item",
+            "text": "Tại đây bạn sẽ có hai sự lựa chọn:"
+          },
+          {
+            "kind": "item",
+            "text": "Close & Load: Nhấn vào đây, hệ thống sẽ tự động tạo một trang tính (Sheet) mới và xuất toàn bộ dữ liệu đã được làm sạch vào đó."
+          },
+          {
+            "kind": "item",
+            "text": "Close & Load To...: Mở ra một hộp thoại cho phép bạn chọn đích đến cụ thể (chẳng hạn như tải vào trang tính hiện tại, đưa vào Biểu đồ Pivot, hoặc chỉ tạo kết nối ngầm (Only Create Connection) để tiết kiệm dung lượng File)."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-22-query-editor-2.png",
+            "text": "Chọn một ô trong bảng kết quả để hiện tab Query; từ đây có thể mở lại truy vấn để chỉnh sửa.",
+            "url": "https://support.microsoft.com/en-us/excel/create-load-or-edit-a-query-in-excel-power-query",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Nối bảng bằng Merge và kiểm tra số dòng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Đưa Sales và Products vào Power Query; kiểm tra ProductID cùng kiểu dữ liệu."
+          },
+          {
+            "kind": "step",
+            "text": "Từ Sales, chọn Merge Queries, ghép Products theo ProductID với Left Outer."
+          },
+          {
+            "kind": "step",
+            "text": "Mở rộng Category; xác nhận kết quả còn 6 dòng rồi Close & Load."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Products có khóa duy nhất nên Merge không nhân số dòng Sales."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-22-query-excel-3.png",
+            "text": "Hộp Merge trong Excel: chọn hai bảng và cột khóa tương ứng ở cả hai phía trước khi xác nhận.",
+            "url": "https://support.microsoft.com/en-us/excel/merge-queries-power-query",
+            "source": "Microsoft Support"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Tổng kết",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Power Query là giải pháp tự động hóa hoàn hảo giúp bạn giải phóng bản thân khỏi hàng ngàn thao tác sao chép, dán thủ công mệt mỏi. Bằng cách nắm vững quy trình 4 bước cốt lõi: Nhập dữ liệu (Import), Chỉnh sửa làm sạch (Edit), Hợp nhất các bảng (Consolidate) và Tải kết quả về (Load), bạn hoàn toàn có thể xây dựng những cỗ máy xử lý dữ liệu mạnh mẽ. Đặc biệt hơn, ở những lần làm việc sau, mỗi khi có tệp báo cáo mới, bạn chỉ cần Click nút Refresh (Làm mới) là toàn bộ quy trình trên sẽ tự động chạy lại chỉ trong vài giây!"
+          }
+        ]
+      }
+    ],
+    "exercise": "Đưa Sales và Products vào Power Query. Merge theo ProductID, mở rộng Category, kiểm tra số dòng trước và sau rồi Close & Load.",
+    "answer": "Sales có 6 dòng, Products có 3 khóa duy nhất. Left outer merge giữ 6 dòng, phân loại đúng từng sản phẩm. Append nối các bảng cùng cấu trúc theo hàng; không thay thế phép Merge thêm cột.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Merge thêm cột theo khóa và có thể làm tăng số dòng nếu bảng tra cứu trùng khóa. Append thêm hàng; kiểm tra kiểu dữ liệu và tên cột trước khi nối."
+    ],
+    "sources": [],
+    "goals": [
+      "Merge Sales với Products theo ProductID mà vẫn giữ đúng 6 dòng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-23",
+    "title": "Cách kết nối Excel với cơ sở dữ liệu SQLite",
+    "category": "Power Query và kết nối dữ liệu",
+    "intro": "SQLite là tệp dữ liệu; Excel cần đường kết nối phù hợp để đọc. Bài này minh họa luồng qua ODBC và các bước đối soát sau khi nhập.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Chuẩn bị kết nối ODBC",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trên Windows, cài driver SQLite ODBC từ nhà cung cấp được tổ chức chấp thuận; khớp 32/64-bit với Excel. Tạo DSN trong ODBC Data Source Administrator, trỏ đúng đường dẫn tệp .sqlite và kiểm tra quyền đọc. Excel không có connector SQLite riêng trong bài này."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "SQLite đi qua kết nối ODBC vào Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chuẩn bị driver SQLite ODBC phù hợp với kiến trúc Excel và trỏ nguồn vào file .db thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Excel, dùng Data → Get Data → From Other Sources → From ODBC; chọn nguồn rồi mở bảng sales."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Power Query, kiểm tra 6 dòng, kiểu dữ liệu và tổng revenue = 1.650 trước khi tải."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Nguồn thực hành có 6 đơn và tổng 1.650 VND."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-23-odbc-1.png",
+            "text": "Hộp From ODBC trong Power Query: chọn nguồn kết nối đã cấu hình. Tên nguồn trong ảnh là ví dụ, không phải file SQLite của khóa.",
+            "url": "https://learn.microsoft.com/en-us/power-query/connectors/odbc",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Đối chiếu và tải bảng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Kiểm tra order_id, region và revenue; lọc hoặc sắp xếp theo yêu cầu. Dữ liệu mẫu có 6 dòng và tổng revenue là 1650. Chọn Close & Load để đưa kết quả về worksheet. Refresh đọc lại nguồn nên đường dẫn tệp và driver phải còn hoạt động."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-23-odbc-3.png",
+            "text": "Navigator cho chọn bảng và xem trước dữ liệu. Ảnh nguồn dùng bảng nhân sự; với bài này, chọn bảng sales trong nguồn SQLite đã cấu hình.",
+            "url": "https://learn.microsoft.com/en-us/power-query/connectors/odbc",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Khi dùng máy khác hoặc không có driver",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Workbook không tự mang theo driver ODBC. Cần thiết lập lại nguồn trên máy khác hoặc dùng phương án CSV cho phần thực hành bảng tính. Kiểm tra đường dẫn và quyền trước khi kết luận dữ liệu đã cập nhật."
+          }
+        ]
+      }
+    ],
+    "exercise": "Với file SQLite thực hành, tạo nguồn ODBC phù hợp trên máy rồi nhập bảng sales vào Excel qua Power Query. Đối chiếu số dòng và tổng doanh thu.",
+    "answer": "Bảng sales có 6 dòng, tổng revenue = 1650. ODBC cần driver tương thích và DSN hoặc chuỗi kết nối đúng đường dẫn file. Nếu không có ODBC, xuất CSV để làm bài tổng hợp thay vì đoán một kết nối thành công.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · ODBC connector",
+        "url": "https://learn.microsoft.com/en-us/power-query/connectors/odbc"
+      }
+    ],
+    "goals": [
+      "Hiểu luồng kết nối và kiểm tra bảng sales sau khi tải.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-24",
+    "title": "Đưa dữ liệu Excel lên dashboard Power BI",
+    "category": "Power Query và kết nối dữ liệu",
+    "intro": "Report và dashboard trong Power BI là hai sản phẩm khác nhau. Bạn sẽ đi theo luồng tạo report từ Excel rồi ghim visual khi có quyền phù hợp.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Chuẩn bị bảng Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Chọn dữ liệu có tiêu đề và tạo Table bằng Ctrl + T, lưu .xlsx. Với file thực hành, dùng bảng Sales có Region và Revenue. Không gộp ô hoặc đặt dòng tổng xen giữa nguồn."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tạo report bằng Power BI Desktop",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Mở Power BI Desktop → Get data → Excel workbook. Chọn file và bảng Sales, kiểm tra kiểu dữ liệu rồi Load hoặc Transform Data. Tạo biểu đồ tổng Revenue theo Region; đối chiếu Bắc 600, Nam 1050."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-24-pbi-excel-1.png",
+            "text": "Navigator của Power BI Desktop hiển thị các bảng trong workbook để chọn trước khi Load hoặc Transform Data.",
+            "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Từ workbook đến report và dashboard",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nạp Table Sales từ workbook bằng Power BI Desktop và tạo biểu đồ Revenue theo Region."
+          },
+          {
+            "kind": "step",
+            "text": "Lưu report .pbix; nếu có quyền phù hợp, publish vào workspace."
+          },
+          {
+            "kind": "step",
+            "text": "Mở report trên Service và ghim visual vào dashboard; kiểm tra lại nguồn và lịch refresh."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Lưu .pbix trên máy không tự tạo dashboard trên Service."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-24-pin-4.png",
+            "text": "Pin to dashboard là thao tác riêng trên Power BI Service, sau khi đã có report và quyền phù hợp.",
+            "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-create",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Kiểm tra dữ liệu và refresh",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Đối chiếu tile với report và ghi rõ thời điểm dữ liệu. Nếu nguồn là file local, cấu hình gateway cùng thông tin xác thực thích hợp cho refresh; không coi publish là đã thiết lập cập nhật tự động. Luồng upload workbook local cũ trong script không còn là hướng dẫn thực hành cho bài này."
+          }
+        ]
+      }
+    ],
+    "exercise": "Nạp bảng Sales từ workbook vào Power BI Desktop, tạo biểu đồ tổng Revenue theo Region, rồi phân biệt việc lưu báo cáo và ghim dashboard.",
+    "answer": "Biểu đồ cho Bắc 600, Nam 1050. Report được lưu trong .pbix và có thể publish lên workspace phù hợp; dashboard thuộc Power BI Service, tạo tile bằng cách ghim visual từ report nếu có quyền.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · Excel workbook files in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-excel-workbook-files"
+      }
+    ],
+    "goals": [
+      "Phân biệt lưu report, publish và ghim dashboard.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  },
+  {
+    "id": "excel-25",
+    "title": "Cách tạo báo cáo từ dữ liệu Excel trong Workspace của Power BI",
+    "category": "Power Query và kết nối dữ liệu",
+    "intro": "Một report tốt cần đọc được, lọc đúng và đối soát được số tổng. Hoàn thiện một trang báo cáo rồi ghi rõ nguồn và cách cập nhật cho người nhận.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Tải bảng và kiểm tra dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trong Power BI Desktop, Get data → Excel workbook và chọn bảng Sales. Kiểm tra Revenue là số, OrderDate là ngày, Region là văn bản. Không bỏ qua các lỗi chuyển kiểu hoặc tự thay mọi giá trị lỗi bằng 0."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Kiểm tra báo cáo trước khi bàn giao",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo biểu đồ Sum of Revenue theo Region và một thẻ tổng Revenue."
+          },
+          {
+            "kind": "step",
+            "text": "Thử không lọc, lọc Bắc, lọc Nam; đối chiếu lần lượt 1.650, 600, 1.050."
+          },
+          {
+            "kind": "step",
+            "text": "Lưu report, publish nếu có quyền, rồi bàn giao nguồn Excel, đường dẫn và quy trình refresh."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Sau publish, mở lại report và thử bộ lọc; không chỉ kiểm tra trong Desktop."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-25-pbi-excel-0.png",
+            "text": "Ảnh chụp một report hoàn chỉnh trên Power BI Service: quan sát tiêu đề, biểu đồ, bộ lọc và cách sắp xếp trang.",
+            "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Lưu và đưa lên workspace",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Lưu tệp .pbix, chọn Publish và workspace bạn có quyền. Mở report trong Power BI Service để kiểm tra hình thức và tương tác. Report có thể có nhiều trang; dashboard là nơi ghim các tile trong Service, không phải tên gọi thay thế cho report."
+          },
+          {
+            "kind": "image",
+            "src": "/images/excel/screenshots/excel-25-pbi-publish-1.png",
+            "text": "Publish to Power BI yêu cầu chọn workspace đích. Lưu file trên máy và publish lên workspace là hai thao tác khác nhau.",
+            "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-upload-desktop-files",
+            "source": "Microsoft Learn"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Bàn giao báo cáo",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Cấp quyền cho đúng người nhận, kiểm tra nguồn và cấu hình refresh. Nguồn local có thể cần gateway; nguồn OneDrive/SharePoint có cách kết nối và thông tin xác thực riêng. Mở lại bằng tài khoản người xem phù hợp để kiểm tra quyền truy cập thay vì chỉ dựa vào phiên tác giả."
+          }
+        ]
+      }
+    ],
+    "exercise": "Tạo một report Power BI từ Sales, đặt Region ở trục danh mục và tổng Revenue ở giá trị. Lưu .pbix, publish nếu tài khoản có quyền, và kiểm tra lại các tổng.",
+    "answer": "Tổng toàn bộ là 1650. Region phân loại Bắc/Nam, Revenue dùng Sum. Publish report không tự bảo đảm dữ liệu nguồn local sẽ refresh: cần cấu hình thông tin xác thực và gateway hoặc nguồn đám mây phù hợp.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · Excel workbook files in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-excel-workbook-files"
+      }
+    ],
+    "goals": [
+      "Bàn giao report có số tổng kiểm tra được và hướng dẫn cập nhật.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ]
+  }
+]

@@ -4,6 +4,8 @@ import { practiceCatalog } from '../src/practiceCatalog'
 import { parseRoute, routePath, normalizeRoute } from '../src/routeModel'
 
 async function setup(page: Page, progress: object[] = []) {
+  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[{id:'practice/python-data-analyst',title:'Python cho Data Analyst',mode:'approval',pricing:'members'},{id:'practice/python',title:'Python cơ bản',mode:'open',pricing:'free'}]}}))
+  await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[{course:'practice/python-data-analyst',status:'approved'},{course:'practice/python',status:'approved'}]}}))
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: { id: 'da-student', name: 'Học viên', email: 'student@example.test', role: 'student' } } }))
   await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress } }))
   await page.route('**/api/auth/access', route => route.fulfill({ json: { allowed: true } }))
@@ -15,7 +17,7 @@ test('DA course has a distinct route, 16 groups and 160 exercises', () => {
   expect(new Set(lessons.map(lesson => lesson.id)).size).toBe(160)
   expect(tracks.map(track => lessons.filter(lesson => lesson.track === track.id).length)).toEqual([10, 8, 12, 12, 10, 8, 10, 12, 8, 8, 12, 12, 10, 10, 6, 12])
   expect(practiceCatalog.find(card => card.id === 'python-data-analyst')?.lessons).toHaveLength(160)
-  expect(practiceCatalog.find(card => card.id === 'python-basic')?.lessons).toHaveLength(150)
+  expect(practiceCatalog.find(card => card.id === 'python-basic')?.lessons).toHaveLength(158)
   const route = parseRoute('/practice/python-data-analyst/')
   expect(route.language).toBe('python')
   expect(routePath(route)).toBe('/practice/python-data-analyst')
@@ -69,7 +71,7 @@ test('DA progress resumes separately from Python basic and survives browser navi
   await expect.poll(() => writes.some(write => write.course === 'practice/python-data-analyst' && write.lesson === da.id)).toBe(true)
   await page.goto('/practice/python')
   await expect(page.locator('.lesson-panel h1')).toHaveText('Ký tự đầu')
-  await expect(page.locator('.lesson-count')).toContainText('/ 150')
+  await expect(page.locator('.lesson-count')).toContainText('/ 158')
   await page.goBack()
   await expect(page.locator('.lesson-panel h1')).toHaveText('Customer Retention Rate')
 })

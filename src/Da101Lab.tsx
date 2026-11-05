@@ -1,8 +1,7 @@
+import {da101EditableLessons} from './da101EditableLessons'
+import useEditableLessons from './useEditableLessons'
 import Da101Visual from './Da101Visual'
 import ThinkingCharacters from './ThinkingCharacters'
-import { da101Cases } from './da101Cases'
-import { da101Explanations } from './da101Explanations'
-import { da101Foundations } from './da101Foundations'
 import './Da101Reading.css'
 import './ThinkingVisual.css'
 import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
@@ -33,35 +32,38 @@ function RevenueExplorer() {
   </section>
 }
 export default function Da101Lab({ onLanguage, onSection }: { onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
+  const editedLessons = useEditableLessons('theory/da101', da101EditableLessons)
   const { entries } = useLearningProgress()
-  const [activeId, setActiveId] = useState(() => initialLesson('theory/da101', da101Lessons, entries))
-  const index = da101Lessons.findIndex(item => item.id === activeId)
-  const lesson = da101Lessons[index]
-  const caseStudy = da101Cases[lesson.id]
-  const foundation = da101Foundations[lesson.id]
+  const [activeId, setActiveId] = useState(() => initialLesson('theory/da101', editedLessons, entries))
+  const index = editedLessons.findIndex(item => item.id === activeId)
+  const lesson = editedLessons[index]
+  const caseStudy = lesson.caseStudy
+  const foundation = lesson.foundation
   function select(id: string) { setActiveId(id); const url=new URL(window.location.href);url.searchParams.set('lesson',id);window.history.replaceState(null,'',`${url.pathname}${url.search}`); window.scrollTo({ top: 0, behavior: 'auto' }) }
   return <div className="app-shell ai-shell ai-docs-shell ai-sharing-shell da101-shell thinking-course">
-    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>DA101 - Nhập môn Data</span><span>{index + 1}/16</span></div><KnowledgeTopicNav topics={topics} selected={topics[index]} onSelect={select} /></aside>
+    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>DA101 - Nhập môn Data</span><span>{index + 1}/{editedLessons.length}</span></div><KnowledgeTopicNav topics={editedLessons.map(({id,title,category})=>({id,title,category}))} selected={lesson} onSelect={select} /></aside>
     <main className="main-area"><AppNavigation language="da101" section="knowledge" onLanguage={onLanguage} onSection={onSection} trail={lesson.category} />
-      <div className="ai-mobile-lesson-picker"><label htmlFor="da101-lesson">DA101 · Chọn bài</label><select id="da101-lesson" value={activeId} onChange={event => select(event.target.value)}>{groups.map(group => <optgroup key={group} label={group}>{da101Lessons.filter(item => item.category === group).map(item => <option key={item.id} value={item.id}>{item.id.slice(-2)} · {item.title}</option>)}</optgroup>)}</select></div>
+      <div className="ai-mobile-lesson-picker"><label htmlFor="da101-lesson">DA101 · Chọn bài</label><select id="da101-lesson" value={activeId} onChange={event => select(event.target.value)}>{groups.map(group => <optgroup key={group} label={group}>{editedLessons.filter(item => item.category === group).map(item => <option key={item.id} value={item.id}>{item.id.slice(-2)} · {item.title}</option>)}</optgroup>)}</select></div>
       <div className="ai-docs-layout"><article className="ai-doc-article thinking-article" key={activeId}>
-        <header className="ai-doc-header"><p className="ai-doc-breadcrumb">DA101 - Nhập môn Data <span>/</span> {lesson.category}</p><p className="thinking-lesson-meta">Bài {String(index + 1).padStart(2, '0')} / 16 · Nhập môn Data</p><h1>{lesson.title}</h1><p className="ai-doc-lead">{foundation.intro}</p><p className="thinking-intro-note">Tình huống và số liệu giả lập dùng để giải thích cách làm việc.</p></header>
+        <header className="ai-doc-header"><p className="ai-doc-breadcrumb">DA101 - Nhập môn Data <span>/</span> {lesson.category}</p><p className="thinking-lesson-meta">Bài {String(index + 1).padStart(2, '0')} / {editedLessons.length} · Nhập môn Data</p><h1>{lesson.title}</h1><p className="ai-doc-lead">{lesson.intro}</p></header>
         <section className="ai-doc-section thinking-prose da101-reading" id="da101-foundation"><h2>{foundation.title}</h2>{foundation.knowledge.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>
-        <section className="ai-doc-section thinking-prose da101-reading" id="da101-data"><h2>Áp dụng vào một tình huống cụ thể</h2><p>{caseStudy.intro}</p><div id="da101-case"><ThinkingCharacters lessonId={activeId} story={caseStudy}/></div><DataTable table={caseStudy.table}/>
+        <section className="ai-doc-section thinking-prose da101-reading" id="da101-data"><h2>Cùng Dừa đọc tình huống</h2><p>{caseStudy.intro}</p><div id="da101-case"><ThinkingCharacters lessonId={activeId} story={caseStudy}/></div><DataTable table={caseStudy.table}/>
           <div id="da101-analysis" className="da101-case-reasoning">
-            {caseStudy.steps.map(step=><p key={step.title}>{step.text}</p>)}
-            {da101Explanations[activeId].map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-            <p className="da101-reading-limit"><strong>Cần lưu ý: </strong>{caseStudy.pitfall}</p>
+            <h3 className="da101-analysis-heading">Đi từng bước để trả lời</h3><ol className="da101-reasoning-steps">{caseStudy.steps.map((step,stepIndex)=><li key={step.title}><h4>{step.title.replace(/^\d+\.\s*/, '')}</h4><p>{step.text}</p><span className="da101-step-count" aria-hidden="true">{stepIndex+1}</span></li>)}</ol>
+            {lesson.explanations.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
+            <p className="da101-reading-limit"><strong>Điều chưa thể kết luận: </strong>{caseStudy.pitfall}</p>
             <p>{caseStudy.conclusion}</p>
           </div>
         </section>
         <section className="ai-doc-section thinking-prose da101-reading" id="da101-contrast"><h2>{foundation.contrastTitle}</h2>{foundation.contrast.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-          <div id="da101-conclusion" className="da101-reading-conclusion"><p><strong>Khi áp dụng vào bài toán khác. </strong>{foundation.scope}</p></div>
+          <div id="da101-conclusion" className="da101-reading-conclusion"><p><strong>Điều cần nhớ: </strong>{foundation.scope}</p></div>
           <details className="da101-optional-visual"><summary>Xem sơ đồ tóm tắt</summary><Da101Visual key={activeId} lessonId={activeId}/></details>
         </section>
-        {activeId==='da101-16' && <RevenueExplorer />}
-        <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index === 0} onClick={() => select(da101Lessons[index - 1].id)}><ArrowLeft size={16} /><span><small>Bài trước</small>{da101Lessons[index - 1]?.title ?? 'Bắt đầu DA101'}</span></button><button disabled={index === da101Lessons.length - 1} onClick={() => select(da101Lessons[index + 1].id)}><span><small>Bài tiếp</small>{da101Lessons[index + 1]?.title ?? 'Hoàn thành DA101'}</span><ArrowRight size={16} /></button></nav>
-      <TheoryProgress course="theory/da101" lesson={activeId} /></article></div>
+        <section className="ai-doc-section thinking-prose da101-reading da101-practice" id="da101-check"><h2>Dừng một chút, thử tự trả lời</h2><p>{lesson.exercise}</p><details className="da101-practice-answer"><summary>Xem cách lập luận gợi ý</summary><p>{lesson.answer}</p></details></section>
+        <aside className="da101-lesson-bridge" aria-label={index===editedLessons.length-1?'Sau DA101':'Nối sang bài tiếp theo'}><p>{lesson.bridge}</p></aside>
+        {activeId==='da101-16'  && <RevenueExplorer />}
+        <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index === 0} onClick={() => select(editedLessons[index - 1].id)}><ArrowLeft size={16} /><span><small>Bài trước</small>{editedLessons[index - 1]?.title ?? 'Bắt đầu DA101'}</span></button><button disabled={index === editedLessons.length - 1} onClick={() => select(editedLessons[index + 1].id)}><span><small>Bài tiếp</small>{editedLessons[index + 1]?.title ?? 'Hoàn thành DA101'}</span><ArrowRight size={16} /></button></nav>
+      <TheoryProgress course="theory/da101" lesson={activeId} onComplete={() => { const next = editedLessons[index + 1]; if (next) select(next.id) }} /></article></div>
     </main>
   </div>
 }

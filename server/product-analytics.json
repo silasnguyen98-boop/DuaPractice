@@ -1,8 +1,8 @@
 {
   "title": "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst",
   "domain": "Digital Product Analytics",
-  "subtitle": "Hiểu hành vi, đo giá trị sử dụng và đánh giá cải tiến sản phẩm số",
-  "description": "16 bài Product Analytics qua ứng dụng quản lý việc Mầm, trọng tâm onboarding, activation, engagement, feature adoption, retention và funnel.",
+  "subtitle": "Học theo 6 phần với 18 bài: hiểu nghiệp vụ, kiểm tra dữ liệu, phân tích và hoàn thành dự án. Mỗi bài giải nghĩa thuật ngữ và có gợi ý, lời giải để tự học.",
+  "description": "6 phần, 18 bài học có thuật ngữ, ví dụ từng bước, dữ liệu thực hành và câu hỏi tự kiểm tra.",
   "audience": "Người học Data Analyst; sinh viên Công nghệ thông tin, Hệ thống thông tin, Kinh tế và người muốn làm Product Data Analyst.",
   "objective": "Hiểu dữ liệu sản phẩm, KPI đặc thù, phân tích hành vi người dùng, activation, engagement, retention, feature adoption và đánh giá hiệu quả cải tiến. Ứng dụng cho website, di động, SaaS, EdTech, FinTech và sản phẩm công nghệ.",
   "tools": "Excel và SQL cơ bản; Power BI hoặc công cụ Product Analytics để xây báo cáo. Python là phần mở rộng.",
@@ -10,11 +10,11 @@
   "lessons": [
     {
       "id": "product-01",
-      "title": "Introduction to Product Analytics",
+      "title": "Introduction to Product Analytics — Nhập môn phân tích dữ liệu sản phẩm",
       "heading": "Tổng quan Product Analytics, vòng đời sản phẩm số, vai trò của Product Data Analyst",
       "intro": "Ứng dụng Mầm giúp người dùng tạo danh sách việc và theo dõi việc đã làm. Sếp Dưa thấy 1.000 tài khoản mới; Dừa kiểm tra có bao nhiêu người thực sự tạo danh sách rồi hoàn thành một việc.",
       "goals": [
-        "Tổng quan Product Analytics, vòng đời sản phẩm số, vai trò của Product Data Analyst.",
+        "Nhập môn phân tích sản phẩm số.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -84,15 +84,32 @@
           400
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Giá trị người dùng",
+            "meaning": "Kết quả có ích mà người dùng nhận được khi dùng sản phẩm."
+          },
+          {
+            "term": "Kích hoạt",
+            "meaning": "Hành động ban đầu được chọn làm dấu hiệu người dùng nhận giá trị."
+          }
+        ],
+        "explanation": "Nhiều người đăng ký là tín hiệu đầu vào, chưa cho biết họ giải quyết được việc gì. Với ứng dụng quản lý việc, tạo và hoàn thành việc có ý nghĩa hơn chỉ mở trang. Dấu hiệu kích hoạt cần được kiểm tra bằng hành vi quay lại và phản hồi; không chọn một hành động dễ tăng chỉ để báo cáo đẹp.",
+        "question": "Tăng số lần bấm nút có đủ kết luận sản phẩm hữu ích hơn không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần xem người dùng có hoàn tất mục tiêu, gặp lỗi hay quay lại không. Số lần bấm có thể tăng vì thao tác khó hơn."
+      },
+      "category": "Phần 1 · Nền tảng sản phẩm và chỉ số"
     },
     {
       "id": "product-02",
-      "title": "Product Data Fundamentals",
+      "title": "Product Data Fundamentals — Nền tảng dữ liệu sản phẩm",
       "heading": "User, Session, Event, Event Properties, User Properties và cấu trúc dữ liệu sản phẩm",
       "intro": "Dừa nhận bảng người dùng, sự kiện, phiên và thông tin gói. Sếp Dưa muốn ghép chúng để xem tính năng nào được sử dụng nhiều nhất.",
       "goals": [
-        "User, Session, Event, Event Properties, User Properties và cấu trúc dữ liệu sản phẩm.",
+        "Hiểu người dùng, phiên và sự kiện.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -160,15 +177,32 @@
           "Đối soát người, phiên và sự kiện"
         ],
         "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Sự kiện",
+            "meaning": "Một hành động hoặc kết quả được hệ thống ghi lại."
+          },
+          {
+            "term": "Phiên",
+            "meaning": "Một nhóm tương tác theo quy tắc bắt đầu và kết thúc đã định."
+          }
+        ],
+        "explanation": "Thử viết hành trình của một người mở ứng dụng hai lần và tạo ba việc. Đó có thể là một người, hai phiên và nhiều sự kiện. Mỗi cấp dữ liệu phù hợp một câu hỏi khác nhau. Chốt cách nhận diện qua thiết bị, tài khoản và đăng nhập để không biến một người thành nhiều người trong báo cáo.",
+        "question": "Một người có hai phiên, mỗi phiên ba sự kiện: có sáu người dùng không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Có một người, hai phiên và sáu sự kiện theo giả định. Không thay các mẫu số này cho nhau."
+      },
+      "category": "Phần 1 · Nền tảng sản phẩm và chỉ số"
     },
     {
       "id": "product-03",
-      "title": "Product Metrics & KPIs",
+      "title": "Product Metrics & KPIs — Chỉ số sản phẩm và KPI",
       "heading": "DAU, WAU, MAU, Stickiness, Activation Rate, Retention Rate, Churn Rate",
       "intro": "Sếp Dưa xem báo cáo Mầm có DAU 200 và MAU 800. Dừa bổ sung cửa sổ, hành động được tính là active và các KPI vòng đời khác.",
       "goals": [
-        "DAU, WAU, MAU, Stickiness, Activation Rate, Retention Rate, Churn Rate.",
+        "Chọn chỉ số hoạt động và giá trị sản phẩm.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -240,15 +274,32 @@
           800
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "DAU",
+            "meaning": "Số người dùng duy nhất hoạt động trong một ngày theo định nghĩa."
+          },
+          {
+            "term": "MAU",
+            "meaning": "Số người dùng duy nhất hoạt động trong cửa sổ tháng đã nêu."
+          }
+        ],
+        "explanation": "Trước khi đếm, định nghĩa “hoạt động”: mở ứng dụng hay hoàn tất việc có ích? Một người dùng nhiều ngày chỉ được tính một lần trong MAU. Vì thế cộng DAU không ra MAU. Khi đo tỷ lệ hoạt động ngày trên tháng, chốt rõ ngày và cửa sổ tháng, tránh so các con số không cùng phạm vi.",
+        "question": "100 người hoạt động hôm qua và 100 hôm nay thì có 200 người duy nhất trong hai ngày?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Chưa biết. Có thể trùng. Số người duy nhất nằm từ 100 đến 200 trong ví dụ này; cần mã người dùng để tính chính xác."
+      },
+      "category": "Phần 1 · Nền tảng sản phẩm và chỉ số"
     },
     {
       "id": "product-04",
-      "title": "Product Data Preparation",
+      "title": "Product Data Preparation — Chuẩn bị dữ liệu sản phẩm",
       "heading": "Làm sạch Event Data, xử lý Timestamp, trùng lặp Event, Sessionization và kết hợp dữ liệu",
       "intro": "Ứng dụng Mầm gửi lại một event khi mạng chập chờn. Dừa còn thấy timestamp từ hai múi giờ và cần dựng phiên trước khi phân tích hành trình.",
       "goals": [
-        "Làm sạch Event Data, xử lý Timestamp, trùng lặp Event, Sessionization và kết hợp dữ liệu.",
+        "Làm sạch dữ liệu sự kiện và thời gian.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -316,15 +367,125 @@
           "Dựng phiên và kiểm tra backend"
         ],
         "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Thời điểm xảy ra",
+            "meaning": "Mốc hành động thực diễn ra theo dữ liệu."
+          },
+          {
+            "term": "Thời điểm nhận",
+            "meaning": "Mốc hệ thống nhận sự kiện, có thể muộn hơn."
+          }
+        ],
+        "explanation": "Một điện thoại mất mạng có thể gửi log muộn. Nếu sắp hành trình chỉ theo thời điểm nhận, thứ tự thao tác có thể bị đảo. Kiểm tra mã sự kiện, múi giờ và cách xử lý gửi lại trước khi loại trùng. Báo cáo gần hiện tại cần ghi khả năng dữ liệu đến muộn thay vì coi mọi biến động là hành vi người dùng.",
+        "question": "Sự kiện đến muộn có chắc xảy ra sau sự kiện hệ thống nhận trước đó không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần xem thời điểm xảy ra và chất lượng đồng hồ, không chỉ thời điểm nhận."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra sự kiện"
+    },
+    {
+      "id": "product-17",
+      "title": "Event Deduplication — Loại sự kiện trùng trước khi tính chỉ số",
+      "heading": "Tách số sự kiện nhận được khỏi số hành động và người dùng.",
+      "intro": "Tách số sự kiện nhận được khỏi số hành động và người dùng. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Tách số sự kiện nhận được khỏi số hành động và người dùng.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Tách số sự kiện nhận được khỏi số hành động và người dùng.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: quy ước E01 xuất hiện hai lần do gửi lại cùng sự kiện, không phải hai hành động.\n\nBước 2: 3 dòng nhận tương ứng 2 sự kiện duy nhất và 2 người dùng. Xử lý lặp theo mã sự kiện hợp lệ, không chỉ theo tên hành động.\n\nBước 3: nếu U01 có E03 hợp lệ cùng tên, vẫn giữ E03. Người dùng có thể thực hiện cùng hành động nhiều lần thật."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Thực hành kiểm tra sự kiện lặp trước khi tính chỉ số · Số liệu giả lập",
+        "columns": [
+          "Mã sự kiện",
+          "Người",
+          "Hành động"
+        ],
+        "rows": [
+          [
+            "E01",
+            "U01",
+            "Tạo việc thành công"
+          ],
+          [
+            "E01",
+            "U01",
+            "Tạo việc thành công"
+          ],
+          [
+            "E02",
+            "U02",
+            "Tạo việc thành công"
+          ]
+        ]
+      },
+      "pitfall": "Có 3 sự kiện duy nhất và vẫn 2 người. Không xóa E03 chỉ vì cùng người và cùng tên hành động.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thực hành kiểm tra sự kiện lặp trước khi tính chỉ số · Đối chiếu kết quả",
+        "labels": [
+          "Dòng nhận",
+          "Sự kiện duy nhất",
+          "Người duy nhất"
+        ],
+        "values": [
+          3,
+          2,
+          2
+        ],
+        "unit": "đơn vị",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Mã sự kiện",
+            "meaning": "Định danh cho một lần ghi nhận hành động."
+          },
+          {
+            "term": "Gửi lại",
+            "meaning": "Lần truyền tiếp theo của cùng sự kiện trong giả định của bài."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Tách số sự kiện nhận được khỏi số hành động và người dùng. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Thêm E03 của U01 cùng hành động thì có bao nhiêu sự kiện và người duy nhất?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "Có 3 sự kiện duy nhất và vẫn 2 người. Không xóa E03 chỉ vì cùng người và cùng tên hành động."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra sự kiện"
     },
     {
       "id": "product-05",
-      "title": "User Behavior Analytics",
+      "title": "User Behavior Analytics — Phân tích hành vi người dùng",
       "heading": "Phân tích hành vi, tần suất sử dụng, User Journey và hành động phổ biến",
       "intro": "Dừa quan sát cohort người mới Mầm để hiểu họ dùng mẫu có sẵn hay tự tạo danh sách. Sếp Dưa muốn chỉ giữ lại hành trình phổ biến nhất.",
       "goals": [
-        "Phân tích hành vi, tần suất sử dụng, User Journey và hành động phổ biến.",
+        "Đọc hành trình và tần suất sử dụng.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -392,15 +553,32 @@
           10
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Hành trình",
+            "meaning": "Chuỗi hành động của người dùng trong phạm vi được xét."
+          },
+          {
+            "term": "Tần suất",
+            "meaning": "Số lần hành động hoặc phiên theo người và cửa sổ đã chọn."
+          }
+        ],
+        "explanation": "Log cho biết điều gì được ghi nhận, không trực tiếp cho biết người dùng nghĩ gì. Nếu nhiều người quay lại một bước, có thể họ cần sửa lỗi hoặc đang làm việc bình thường. Đọc vài hành trình cụ thể, đối chiếu lỗi và phản hồi rồi mới kết luận. Không dùng thứ tự trước–sau làm bằng chứng nguyên nhân.",
+        "question": "Người dùng quay lại màn hình cũ nhiều lần có luôn nghĩa họ thích tính năng không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Có thể họ bị lỗi, chưa hiểu hoặc làm tác vụ lặp. Cần ngữ cảnh hành trình và kết quả cuối."
+      },
+      "category": "Phần 3 · Hành vi và nhận giá trị ban đầu"
     },
     {
       "id": "product-06",
-      "title": "User Acquisition & Activation",
+      "title": "User Acquisition & Activation — Thu hút và kích hoạt người dùng",
       "heading": "Phân tích người dùng mới, Onboarding Funnel, Activation Rate, Time to Value",
       "intro": "Mầm có hai nguồn người mới. Sếp Dưa muốn tăng tiền cho nguồn quảng cáo vì mang lại nhiều đăng ký hơn tìm kiếm tự nhiên.",
       "goals": [
-        "Phân tích người dùng mới, Onboarding Funnel, Activation Rate, Time to Value.",
+        "Phân tích hướng dẫn ban đầu và kích hoạt.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -461,15 +639,32 @@
           55
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Hướng dẫn ban đầu",
+            "meaning": "Chuỗi bước giúp người mới bắt đầu sử dụng."
+          },
+          {
+            "term": "Thời gian đến giá trị",
+            "meaning": "Thời gian tới hành động có ý nghĩa đã định."
+          }
+        ],
+        "explanation": "Tách người đăng ký đủ thời gian quan sát khỏi người vừa đăng ký. Thời gian đến giá trị chỉ tính được khi biết mốc bắt đầu và mốc hoàn tất hợp lệ. Người chưa hoàn tất không có thời gian bằng 0; họ là nhóm chưa đạt hoặc chưa đủ cửa sổ. Đọc cả tỷ lệ đạt và thời gian của người đạt.",
+        "question": "Người chưa hoàn thành hướng dẫn có nên ghi thời gian đến giá trị là 0 phút?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Số 0 có thể bị hiểu là hoàn thành tức thì. Cần trạng thái chưa đạt hoặc chưa đủ thời gian theo dõi."
+      },
+      "category": "Phần 3 · Hành vi và nhận giá trị ban đầu"
     },
     {
       "id": "product-07",
-      "title": "Product Engagement Analytics",
+      "title": "Product Engagement Analytics — Phân tích mức độ tương tác của người dùng",
       "heading": "DAU/WAU/MAU, Session Frequency, Usage Frequency, mức độ tương tác với sản phẩm",
       "intro": "Mầm có 500 người thực hiện hành động cốt lõi trong bảy ngày. Dừa xem tần suất cùng mục đích sử dụng để tránh nhầm nhiều lần mở app với giá trị.",
       "goals": [
-        "DAU/WAU/MAU, Session Frequency, Usage Frequency, mức độ tương tác với sản phẩm.",
+        "Đo tương tác theo người và phiên.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -531,15 +726,32 @@
           6
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tương tác",
+            "meaning": "Mức sử dụng theo hành động hoặc tần suất được định nghĩa."
+          },
+          {
+            "term": "Người hoạt động",
+            "meaning": "Tập người đáp ứng điều kiện trong cửa sổ."
+          }
+        ],
+        "explanation": "Một người tạo nhiều sự kiện có thể đang làm việc hiệu quả hoặc đang phải thử lại. Chọn đơn vị đúng trước khi chia: phiên/người khác sự kiện/người. So cùng cửa sổ và đọc phân bố để vài người dùng rất nhiều không che phần lớn người dùng ít. Đặt tương tác cạnh thành công tác vụ và lỗi.",
+        "question": "100 sự kiện chia 20 người có thể gọi là 5 phiên/người không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Chỉ là 5 sự kiện/người. Muốn phiên/người cần số phiên hợp lệ theo quy tắc chia phiên."
+      },
+      "category": "Phần 3 · Hành vi và nhận giá trị ban đầu"
     },
     {
       "id": "product-08",
-      "title": "Feature Adoption Analytics",
+      "title": "Feature Adoption Analytics — Phân tích mức độ sử dụng tính năng",
       "heading": "Feature Usage, Feature Adoption Rate, Frequency, phân tích mức độ sử dụng tính năng",
       "intro": "Mầm phát hành tính năng nhắc việc cho một tập người đủ điều kiện. Sếp Dưa muốn tính adoption bằng tổng người dùng, nhưng Dừa kiểm tra ai có quyền dùng và ai đã nhìn thấy tính năng.",
       "goals": [
-        "Feature Usage, Feature Adoption Rate, Frequency, phân tích mức độ sử dụng tính năng.",
+        "Đo sử dụng và tiếp nhận một tính năng.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -609,15 +821,32 @@
           100
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tiếp nhận tính năng",
+            "meaning": "Đáp ứng hành động sử dụng có ý nghĩa theo định nghĩa."
+          },
+          {
+            "term": "Đủ điều kiện",
+            "meaning": "Tập người thực sự có thể truy cập và dùng tính năng."
+          }
+        ],
+        "explanation": "Không chia số người dùng tính năng cho tất cả tài khoản nếu một phần không có quyền hoặc chưa thấy tính năng. Xác định tập đủ điều kiện trước, sau đó kiểm tra ai hoàn tất hành động. Bấm biểu tượng có thể chỉ là khám phá, chưa phải sử dụng thành công. Theo dõi cả lần đầu và việc quay lại dùng nếu mục tiêu là thói quen.",
+        "question": "Tính năng chỉ mở cho 100 người, có 30 dùng; tổng ứng dụng 1.000 người. Tỷ lệ tiếp nhận trong tập đủ điều kiện là bao nhiêu?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "30/100 = 30%. 30/1.000 = 3% là tỷ lệ trong toàn ứng dụng, trả lời câu hỏi khác."
+      },
+      "category": "Phần 3 · Hành vi và nhận giá trị ban đầu"
     },
     {
       "id": "product-09",
-      "title": "Product Funnel Analysis",
+      "title": "Product Funnel Analysis — Phân tích phễu chuyển đổi sản phẩm",
       "heading": "Conversion Funnel, Drop-off Rate, Step Conversion, xác định điểm nghẽn",
       "intro": "Dừa dựng onboarding funnel của Mầm từ đăng ký đến hoàn thành việc đầu tiên. Sếp Dưa muốn sửa bước mất nhiều người nhất.",
       "goals": [
-        "Conversion Funnel, Drop-off Rate, Step Conversion, xác định điểm nghẽn.",
+        "Tìm điểm rơi trong phễu sản phẩm.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -687,15 +916,32 @@
           400
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tỷ lệ rơi",
+            "meaning": "Phần người không đi tới bước sau trong phễu đã định."
+          },
+          {
+            "term": "Thứ tự phễu",
+            "meaning": "Quy tắc các hành động phải xảy ra theo trình tự nào."
+          }
+        ],
+        "explanation": "Kiểm tra người có thật sự cần đi qua mọi bước không. Một đường đi hợp lệ khác có thể làm phễu bắt buộc nhìn xấu dù người dùng thành công. Khi đề xuất bỏ bước, cần đo kết quả cuối chứ không chỉ số người qua màn hình. Giữ cùng tập và cửa sổ khi so phiên bản.",
+        "question": "Bỏ màn hình tạo danh sách làm tỷ lệ qua màn hình tăng có chắc kích hoạt tốt hơn?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Phải kiểm tra người có hoàn thành việc có ích theo định nghĩa giá trị hay không; phễu ngắn hơn chưa tự là trải nghiệm tốt hơn."
+      },
+      "category": "Phần 4 · Phễu, giữ chân và phân nhóm"
     },
     {
       "id": "product-10",
-      "title": "User Retention & Cohort Analysis",
+      "title": "User Retention & Cohort Analysis — Phân tích giữ chân người dùng và Cohort",
       "heading": "D1/D7/D30 Retention, Cohort Analysis, Retention Curve, hành vi quay lại",
       "intro": "Mầm muốn biết người dùng có tiếp tục sử dụng sau đăng ký. Dừa chọn sự kiện quay lại và cách tính ngày trước khi dựng cohort.",
       "goals": [
-        "D1/D7/D30 Retention, Cohort Analysis, Retention Curve, hành vi quay lại.",
+        "Đọc tỷ lệ quay lại theo nhóm đăng ký.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -759,15 +1005,32 @@
           12
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "D7 quay lại",
+            "meaning": "Tỷ lệ nhóm gốc quay lại theo định nghĩa ngày 7 đã chốt."
+          },
+          {
+            "term": "Cohort",
+            "meaning": "Nhóm người có chung mốc bắt đầu."
+          }
+        ],
+        "explanation": "Có cách đo đúng ngày 7 và cách đo bất kỳ lúc nào từ ngày 7 trở đi; hai cách không cho cùng kết quả. Ghi định nghĩa trước khi so báo cáo. Khách mới 10 ngày chưa có D30 hoàn chỉnh. Ô chưa đủ quan sát cần được đánh dấu riêng, không gán 0 để làm một đường giữ chân đầy đủ giả.",
+        "question": "Cohort mới 10 ngày chưa có D30: có điền 0% không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Chưa đủ thời gian quan sát không có nghĩa không ai quay lại. Cần để chưa có dữ liệu hoặc loại khỏi so sánh D30 hoàn chỉnh."
+      },
+      "category": "Phần 4 · Phễu, giữ chân và phân nhóm"
     },
     {
       "id": "product-11",
-      "title": "User Churn Analysis",
+      "title": "User Churn Analysis — Phân tích người dùng ngừng sử dụng",
       "heading": "Churn Rate, Inactive Users, phân tích dấu hiệu và các yếu tố liên quan đến rời bỏ",
       "intro": "Mầm có người dùng giảm hoạt động. Sếp Dưa muốn gọi toàn bộ người không dùng tuần này là churn; Dừa kiểm tra cửa sổ và loại quan hệ.",
       "goals": [
-        "Churn Rate, Inactive Users, phân tích dấu hiệu và các yếu tố liên quan đến rời bỏ.",
+        "Nhận diện người ngừng hoạt động.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -825,15 +1088,32 @@
           30
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Ngừng hoạt động",
+            "meaning": "Không có hành động được chọn trong cửa sổ quy ước."
+          },
+          {
+            "term": "Dấu hiệu liên quan",
+            "meaning": "Đặc điểm cùng xuất hiện với kết quả, chưa chứng minh nguyên nhân."
+          }
+        ],
+        "explanation": "Sản phẩm không có hợp đồng cần quy ước bao lâu không dùng là ngừng hoạt động. Một ứng dụng dùng theo tháng không nên áp máy móc quy tắc của ứng dụng dùng hàng ngày. Xem nhóm gốc và thời gian quan sát trước khi tính tỷ lệ. Dấu hiệu ít tương tác có thể giúp chọn nhóm nghiên cứu, chưa đủ để nói nguyên nhân rời bỏ.",
+        "question": "Không quay lại đúng ngày 7 có chắc đã rời sản phẩm vĩnh viễn?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Có thể quay lại vào ngày khác hoặc theo chu kỳ khác. Cần định nghĩa rời bỏ riêng và đủ cửa sổ theo dõi."
+      },
+      "category": "Phần 4 · Phễu, giữ chân và phân nhóm"
     },
     {
       "id": "product-12",
-      "title": "User Segmentation Analysis",
+      "title": "User Segmentation Analysis — Phân tích phân khúc người dùng",
       "heading": "Phân nhóm người dùng theo hành vi, mức độ hoạt động, thuộc tính và đặc điểm sử dụng",
       "intro": "Mầm muốn cá nhân hóa hướng dẫn. Dừa phân nhóm theo số ngày sử dụng cốt lõi trong 30 ngày vừa qua, rồi theo dõi hành vi tuần kế tiếp.",
       "goals": [
-        "Phân nhóm người dùng theo hành vi, mức độ hoạt động, thuộc tính và đặc điểm sử dụng.",
+        "Phân nhóm người dùng theo hành vi.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -901,15 +1181,32 @@
           30
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phân nhóm",
+            "meaning": "Gắn người vào tập theo thuộc tính hoặc hành vi tại mốc xác định."
+          },
+          {
+            "term": "Rò rỉ tương lai",
+            "meaning": "Dùng thông tin chưa có ở thời điểm phân tích để tạo kết quả quá khứ."
+          }
+        ],
+        "explanation": "Khi so nhóm hoạt động nhiều và ít tại đầu tháng, chỉ dùng dữ liệu đã có đến mốc đó. Nếu dùng hành vi cả tháng để chia rồi đo quay lại trong chính tháng, kết quả có thể tốt một cách hiển nhiên. Chốt mốc phân nhóm, cửa sổ thuộc tính và khoảng theo dõi riêng để câu hỏi có ý nghĩa.",
+        "question": "Có nên dùng mức hoạt động tuần sau để phân nhóm ở đầu tuần này không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không nếu mục tiêu là đánh giá hoặc dự báo từ đầu tuần. Đó là dùng thông tin tương lai mà lúc ra quyết định chưa biết."
+      },
+      "category": "Phần 4 · Phễu, giữ chân và phân nhóm"
     },
     {
       "id": "product-13",
-      "title": "Product Experimentation",
+      "title": "Product Experimentation — Thiết kế và phân tích thử nghiệm sản phẩm",
       "heading": "A/B Testing, Hypothesis Testing, thiết kế thử nghiệm và phân tích kết quả",
       "intro": "Mầm thử onboarding A hiện tại và B có mẫu danh sách rõ hơn. Sếp Dưa muốn chốt phiên bản B ngay khi thấy tỷ lệ cao hơn.",
       "goals": [
-        "A/B Testing, Hypothesis Testing, thiết kế thử nghiệm và phân tích kết quả.",
+        "Thiết kế thử nghiệm thay đổi sản phẩm.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -970,15 +1267,32 @@
           44
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "A/B",
+            "meaning": "So các phiên bản theo thiết kế phân nhóm phù hợp."
+          },
+          {
+            "term": "Chỉ số bảo vệ",
+            "meaning": "Chỉ số giúp tránh cải thiện một mặt nhưng gây hại mặt khác."
+          }
+        ],
+        "explanation": "Viết giả thuyết trước: thay đổi nào, giúp người nào, qua cơ chế gì và đo bằng chỉ số nào. Chốt thời gian, đơn vị phân nhóm và cách xử lý nhiều lần xem kết quả. Một cải thiện nhỏ nhưng đáng tin vẫn cần xem có đáng triển khai và có làm tăng lỗi hay giảm giữ chân không.",
+        "question": "Một chỉ số chuyển đổi tăng có đủ triển khai nếu lỗi cũng tăng mạnh?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần đọc chỉ số bảo vệ, độ bất định và giá trị thực tế theo kế hoạch thử nghiệm, không chọn riêng số thuận lợi."
+      },
+      "category": "Phần 5 · Thử nghiệm và hiệu quả kinh doanh"
     },
     {
       "id": "product-14",
-      "title": "Product Performance & Monetization",
+      "title": "Product Performance & Monetization — Phân tích hiệu quả sản phẩm và tạo doanh thu",
       "heading": "Free-to-Paid Conversion, ARPU, Subscription Analysis, Revenue per User",
       "intro": "Mầm có gói miễn phí và trả phí. Dừa tách chuyển đổi sang trả tiền, doanh thu trên người dùng và số thuê bao để tránh dùng lẫn.",
       "goals": [
-        "Free-to-Paid Conversion, ARPU, Subscription Analysis, Revenue per User.",
+        "Phân tích chuyển đổi trả phí và doanh thu.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -1048,15 +1362,32 @@
           200
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "ARPU",
+            "meaning": "Doanh thu thuộc phạm vi chia số người dùng theo định nghĩa."
+          },
+          {
+            "term": "Không gian làm việc",
+            "meaning": "Đơn vị tổ chức có thể chứa nhiều người và trả phí chung."
+          }
+        ],
+        "explanation": "Với sản phẩm nhóm, người dùng, chỗ ngồi và tài khoản thanh toán là ba cấp khác nhau. Chốt đơn vị tính trước khi đo trả phí. Doanh thu thu vào một lần cũng có thể khác doanh thu ghi nhận theo kỳ. Giữ cùng kỳ, tiền tệ và cách xử lý hoàn để các tỷ lệ có thể so sánh.",
+        "question": "Một tổ chức trả phí cho 10 người có nhất thiết là 10 tài khoản thanh toán?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Có thể chỉ một đơn vị thanh toán và mười chỗ ngồi. Cần cấu trúc dữ liệu thực tế để chọn mẫu số."
+      },
+      "category": "Phần 5 · Thử nghiệm và hiệu quả kinh doanh"
     },
     {
       "id": "product-15",
-      "title": "Product Dashboard & Reporting",
+      "title": "Product Dashboard & Reporting — Dashboard và báo cáo sản phẩm",
       "heading": "Xây dựng Product KPI Dashboard, trực quan hóa và trình bày insight",
       "intro": "Sếp Dưa muốn xem acquisition, activation, engagement và retention cùng nhau trên Power BI. Dừa giữ mỗi KPI một định nghĩa và bảng nguồn đúng cấp độ.",
       "goals": [
-        "Xây dựng Product KPI Dashboard, trực quan hóa và trình bày insight.",
+        "Thiết kế báo cáo sản phẩm theo quyết định.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -1123,15 +1454,118 @@
           "Thử nghiệm, trả phí và đối soát"
         ],
         "note": "Mỗi bước cần định nghĩa, cửa sổ và kết quả đối soát rõ ràng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Chỉ số chính",
+            "meaning": "Thước đo được chọn cho mục tiêu sản phẩm."
+          },
+          {
+            "term": "Phân rã",
+            "meaning": "Tách số tổng theo nhóm để tìm khác biệt."
+          }
+        ],
+        "explanation": "Bố trí báo cáo theo hành trình: người mới có nhận giá trị, có quay lại và có phát sinh doanh thu không. Ghi định nghĩa người hoạt động và cửa sổ trên từng phần. Một bộ lọc tính năng có thể không áp được giống nhau cho toàn bộ người dùng, nên chú thích mẫu số thay vì để người xem tự đoán.",
+        "question": "Lọc nhóm dùng tính năng rồi nói tỷ lệ dùng tính năng là 100% có hữu ích để đo tiếp nhận không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không cho câu hỏi tiếp nhận trong toàn tập đủ điều kiện. Bộ lọc đã chọn chính người dùng tính năng; cần giữ mẫu số phù hợp."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
+    },
+    {
+      "id": "product-18",
+      "title": "Activation Experiment — Lập kế hoạch thử nghiệm cải thiện kích hoạt người dùng",
+      "heading": "Chốt chỉ số, cửa sổ và giới hạn trước khi xem kết quả.",
+      "intro": "Chốt chỉ số, cửa sổ và giới hạn trước khi xem kết quả. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Chốt chỉ số, cửa sổ và giới hạn trước khi xem kết quả.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Chốt chỉ số, cửa sổ và giới hạn trước khi xem kết quả.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: giả định phân nhóm ngẫu nhiên theo người, đủ 7 ngày quan sát, kích hoạt cùng định nghĩa hoàn thành việc.\n\nBước 2: A = 40%, B = 45%; chênh 5 điểm phần trăm, tăng tương đối 12,5%. Không gọi chênh lệch là 5% tương đối.\n\nBước 3: còn phải kiểm tra độ bất định theo kế hoạch, lỗi, giữ chân và cách phân nhóm. Bảng minh họa chưa thay thế báo cáo thử nghiệm đủ điều kiện triển khai."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Dự án: lập kế hoạch thử cải thiện kích hoạt · Số liệu giả lập",
+        "columns": [
+          "Phiên bản",
+          "Người đủ 7 ngày",
+          "Người kích hoạt"
+        ],
+        "rows": [
+          [
+            "A",
+            1000,
+            400
+          ],
+          [
+            "B",
+            1000,
+            450
+          ]
+        ]
+      },
+      "pitfall": "(44−40)/40 = 10% tương đối, đồng thời là tăng 4 điểm phần trăm. Hai cách diễn đạt cần được phân biệt.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dự án: lập kế hoạch thử cải thiện kích hoạt · Đối chiếu kết quả",
+        "labels": [
+          "A",
+          "B"
+        ],
+        "values": [
+          40,
+          45
+        ],
+        "unit": "%",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Điểm phần trăm",
+            "meaning": "Hiệu giữa hai tỷ lệ phần trăm."
+          },
+          {
+            "term": "Tăng tương đối",
+            "meaning": "Chênh lệch chia tỷ lệ của nhóm gốc."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Chốt chỉ số, cửa sổ và giới hạn trước khi xem kết quả. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Từ 40% lên 44% là tăng bao nhiêu tương đối?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "(44−40)/40 = 10% tương đối, đồng thời là tăng 4 điểm phần trăm. Hai cách diễn đạt cần được phân biệt."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
     },
     {
       "id": "product-16",
-      "title": "Product Analytics Case Study",
+      "title": "Product Analytics Case Study — Bài toán phân tích sản phẩm tổng hợp",
       "heading": "Phân tích dữ liệu sản phẩm hoàn chỉnh và đề xuất cải tiến",
       "intro": "Mầm có nhiều người mới nhưng chỉ 40% đạt activation. Dừa tổng hợp nguồn đến và funnel để đề xuất một thay đổi có thể kiểm tra.",
       "goals": [
-        "Phân tích dữ liệu sản phẩm hoàn chỉnh và đề xuất cải tiến.",
+        "Dự án: chọn cải tiến và lập kế hoạch đo.",
         "Tái lập phép tính, kiểm tra tracking và nêu giới hạn của kết luận."
       ],
       "story": {
@@ -1200,7 +1634,24 @@
           40
         ],
         "note": "Đọc cùng bảng nguồn và giả định trong lời giải; chênh lệch quan sát chưa tự chứng minh tác động."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Kịch bản",
+            "meaning": "Mô phỏng kết quả nếu giả định xảy ra."
+          },
+          {
+            "term": "Tác động",
+            "meaning": "Thay đổi do can thiệp, cần thiết kế phù hợp để đánh giá."
+          }
+        ],
+        "explanation": "Dự án kết thúc bằng đề xuất có cách kiểm chứng, không phải lời hứa tăng mọi chỉ số. Nối bằng chứng từ dữ liệu sự kiện tới một giả thuyết rồi chọn phép thử. Tách kịch bản nếu chuyển đổi tăng khỏi dự báo chắc chắn. Nêu thời gian chờ dữ liệu giữ chân và doanh thu trước khi tổng kết.",
+        "question": "Chuyển đổi ban đầu tăng 10% có bảo đảm doanh thu tăng 10% không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Giá, cơ cấu gói, giữ chân, hoàn tiền và các giai đoạn sau có thể đổi. Cần theo dõi kết quả đầy đủ."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
     }
   ],
   "exercises": [

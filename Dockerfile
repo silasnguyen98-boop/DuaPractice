@@ -21,7 +21,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && mkdir /data && chown node:node /data
 COPY server ./server
 COPY src/gardenCatalog.json ./src/gardenCatalog.json
-COPY src/experienceRules.json src/experienceCurve.mjs ./src/
+COPY src/experienceRules.json src/experienceCurve.mjs src/courseMembership.mjs ./src/
 USER node
 ENV PORT=3001 AUTH_DATABASE_PATH=/data/auth.sqlite
 EXPOSE 3001

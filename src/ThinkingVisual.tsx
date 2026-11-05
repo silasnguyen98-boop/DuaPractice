@@ -3,7 +3,7 @@ import { thinkingCharts, type ThinkingChart } from './thinkingCharts'
 import { thinkingLessonDetails } from './thinkingLessonDetails'
 import './ThinkingVisual.css'
 const format = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 })
-const colors = ['#426f68', '#c48b4b']
+const colors = ['#2f7d4b', '#76a85b']
 function NumericChart({ chart, cropped, domainMax }: { chart: ThinkingChart; cropped: boolean; domainMax: number }) {
   const max = domainMax
   const min = cropped ? 150 : 0

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" preserveAspectRatio="none">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7dce2"/><stop offset="1" stop-color="#ecede0"/></linearGradient><linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#bbcfb6"/><stop offset="1" stop-color="#96b09c"/></linearGradient><g id="pine"><path d="M-7 0V-105H8V0" fill="#8d8571"/><path d="M0-179-43-109h21l-37 63h27L-66-7H63L29-46h25L19-109h23Z" fill="#759b8c" stroke="#597f73" stroke-width="3"/><path d="M-28-67h56m-45-49h35" stroke="#a5bdb0" stroke-width="3"/></g><g id="column"><path d="M0 0h24v112H0Z" fill="#edf0e5" stroke="#a4b9b1" stroke-width="2"/><path d="M-5-7h34V4H-5m0 99h34v13H-5" fill="#d1ded4"/></g></defs>
+<path d="M0 0h1672v941H0Z" fill="url(#sky)"/>
+<circle cx="1350" cy="71" r="40" fill="#fff3d1"/>
+<g fill="#f6f8ee" opacity=".7"><rect x="190" y="49" width="210" height="22" rx="11"/><rect x="1220" y="109" width="220" height="21" rx="10"/><rect x="590" y="78" width="150" height="19" rx="9"/></g>
+<path d="m0 268 227-166 151 123L632 88l207 147L1089 96l256 136 198-119 129 151v164H0Z" fill="#9db3b5"/>
+<path d="m167 146 60-44 56 46-42-13-16 16-18-15Z M578 118l54-30 55 39-49-11-12 14Z M1033 125l56-29 59 31-50-10-11 11Z" fill="#dce5df"/>
+<path d="M0 299q377-80 824 9 437-61 848-7v640H0Z" fill="url(#lawn)"/>
+<path d="M1491 243q-136 196-64 370 24 190-117 328h250q120-280 4-436-68-127 71-262Z" fill="#dbdac4"/>
+<g transform="translate(50 140)"><path d="M0 58h265v150H0Z" fill="#e5e8dd" stroke="#879c94" stroke-width="3"/><path d="m-16 58 148-72 151 72Z" fill="#526e74" stroke="#b1b99d" stroke-width="5"/><path d="M28 75h207v117H28Z" fill="#acc4bf"/><use href="#column" x="9" y="83"/><use href="#column" x="233" y="83"/><path d="M-9 207h282v17H-9Z" fill="#d4d7c3" stroke="#99aa98" stroke-width="2"/><path d="M100 99h65v108h-65Z" fill="#6e918c" stroke="#d6d2aa" stroke-width="4"/><path d="M131 99v108m-26-64h53" stroke="#d6d2aa" stroke-width="3"/><path d="M61 38h146v39H61Z" fill="#fcf5dc" stroke="#bba87b" stroke-width="2"/><text x="134" y="62" text-anchor="middle" fill="#65736d" font-family="serif" font-size="16">C-LEVEL CLUB</text></g>
+<g transform="translate(1510 238) scale(.85)"><use href="#pine"/></g><g transform="translate(1620 386) scale(1.1)"><use href="#pine"/></g><g transform="translate(345 286) scale(.8)"><use href="#pine"/></g>
+<g fill="#a3bda1" stroke="#829f89" stroke-width="2"><ellipse cx="510" cy="316" rx="85" ry="15"/><ellipse cx="928" cy="303" rx="92" ry="14"/><ellipse cx="1475" cy="720" rx="112" ry="31"/></g>
+<g fill="#d5c599"><circle cx="450" cy="308" r="5"/><circle cx="474" cy="311" r="4"/><circle cx="500" cy="307" r="5"/><circle cx="525" cy="309" r="4"/><circle cx="554" cy="308" r="5"/></g>
+<g fill="#c4d6bb"><ellipse cx="463" cy="820" rx="84" ry="23"/><ellipse cx="1450" cy="890" rx="139" ry="24"/></g>
+<g fill="#edf2df" stroke="#aabd9f"><path d="m1481 476 8-16 8 16-8 12Z"/><path d="m1545 690 9-19 9 19-9 12Z"/></g>
+</svg>

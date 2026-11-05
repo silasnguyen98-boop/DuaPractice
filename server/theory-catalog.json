@@ -1,5 +1,31 @@
 [
   {
+    "id": "da-interview-intern",
+    "title": "DA Interview Handbook - Intern",
+    "description": "Cẩm nang kinh nghiệm cho người mới: từ CV, portfolio và HR đến technical interview, kể dự án và chuẩn bị trước buổi phỏng vấn.",
+    "level": "Cơ bản",
+    "tag": "DA Interview",
+    "course": "theory/da-interview-intern",
+    "group": "interview",
+    "subject": "da101",
+    "cover": "foundation",
+    "sortOrder": 0,
+    "visible": true
+  },
+  {
+    "id": "cv-portfolio-da",
+    "title": "CV & Portfolio for Data Analyst",
+    "description": "Xây dựng CV và portfolio cho DA Intern/Fresher: viết kỹ năng, kể dự án, phân tích hồ sơ mẫu và chuẩn bị trước khi ứng tuyển.",
+    "level": "Cơ bản",
+    "tag": "CV & Portfolio",
+    "course": "theory/cv-portfolio-da",
+    "group": "interview",
+    "subject": "da101",
+    "cover": "foundation",
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
     "id": "data-driven-marketing",
     "title": "Nền tảng phân tích dữ liệu cho dân Marketing",
     "description": "Nền tảng Marketing dựa trên dữ liệu: đọc hiểu chỉ số, đánh giá chiến dịch và ra quyết định có căn cứ.",
@@ -9,7 +35,7 @@
     "group": "data-literacy",
     "subject": "da101",
     "cover": "mindset",
-    "sortOrder": 0,
+    "sortOrder": 2,
     "visible": true
   },
   {
@@ -22,7 +48,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "foundation",
-    "sortOrder": 1,
+    "sortOrder": 3,
     "visible": true
   },
   {
@@ -35,7 +61,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "dashboard",
-    "sortOrder": 2,
+    "sortOrder": 4,
     "visible": true
   },
   {
@@ -48,7 +74,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "dashboard",
-    "sortOrder": 3,
+    "sortOrder": 5,
     "visible": true
   },
   {
@@ -61,7 +87,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "dashboard",
-    "sortOrder": 4,
+    "sortOrder": 6,
     "visible": true
   },
   {
@@ -74,7 +100,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "dashboard",
-    "sortOrder": 5,
+    "sortOrder": 7,
     "visible": true
   },
   {
@@ -87,7 +113,7 @@
     "group": "domain",
     "subject": "da101",
     "cover": "dashboard",
-    "sortOrder": 6,
+    "sortOrder": 8,
     "visible": true
   },
   {
@@ -100,20 +126,59 @@
     "group": "mindset",
     "subject": "growth-analytics",
     "cover": "statistics",
-    "sortOrder": 7,
+    "sortOrder": 9,
+    "visible": true
+  },
+  {
+    "id": "data-storytelling",
+    "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
+    "description": "Từ yêu cầu của quản lý đến một báo cáo dễ hiểu: đọc bảng, chọn thông điệp, viết slide và email có bước tiếp theo.",
+    "level": "Cơ bản",
+    "tag": "Storytelling",
+    "course": "theory/data-storytelling",
+    "group": "mindset",
+    "subject": "da101",
+    "cover": "mindset",
+    "sortOrder": 10,
+    "visible": true
+  },
+  {
+    "id": "business-thinking",
+    "title": "Business Thinking for Data Analyst",
+    "description": "Đọc công việc bán hàng từ doanh thu, tiền thu và chi phí; tính điều kiện để một phương án có hiệu quả.",
+    "level": "Cơ bản",
+    "tag": "Business Thinking",
+    "course": "theory/business-thinking",
+    "group": "mindset",
+    "subject": "da101",
+    "cover": "mindset",
+    "sortOrder": 11,
+    "visible": true
+  },
+  {
+    "id": "kpi-metrics",
+    "title": "KPI & Metrics Fundamentals",
+    "description": "Hiểu con số đang đếm gì, đọc đúng tỷ lệ và kiểm tra dữ liệu trước khi dùng KPI để quyết định.",
+    "level": "Cơ bản",
+    "tag": "KPI & Metrics",
+    "course": "theory/kpi-metrics",
+    "group": "mindset",
+    "subject": "da101",
+    "cover": "mindset",
+    "sortOrder": 12,
     "visible": true
   },
   {
     "id": "data-driven",
-    "title": "Data-Driven cho người mới bắt đầu",
-    "description": "Đọc số liệu, tìm nguyên nhân và ra quyết định có căn cứ.",
+    "title": "Data Mindset & Data-Driven",
+    "description": "Tư duy dữ liệu từ đặt câu hỏi, đọc chỉ số đến kiểm tra nguyên nhân và ra quyết định có căn cứ.",
     "level": "Cơ bản",
     "tag": "Data-Driven",
     "course": "theory/data-driven",
     "group": "mindset",
     "subject": "data-driven",
     "cover": "mindset",
-    "sortOrder": 8,
+    "sortOrder": 13,
     "visible": true
   },
   {
@@ -126,7 +191,7 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 9,
+    "sortOrder": 14,
     "visible": true
   },
   {
@@ -139,20 +204,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "foundation",
-    "sortOrder": 10,
-    "visible": true
-  },
-  {
-    "id": "mindset",
-    "title": "Data Mindset",
-    "description": "Đặt câu hỏi sắc hơn, kiểm tra bằng chứng và tránh kết luận vội.",
-    "level": "Cơ bản",
-    "tag": "Tư duy dữ liệu",
-    "course": "theory/data-mindset",
-    "group": "mindset",
-    "subject": "data-mindset",
-    "cover": "mindset",
-    "sortOrder": 11,
+    "sortOrder": 15,
     "visible": true
   },
   {
@@ -165,20 +217,33 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 12,
+    "sortOrder": 16,
+    "visible": true
+  },
+  {
+    "id": "excel",
+    "title": "Excel for Data Analyst",
+    "description": "25 bài từ nền tảng Excel, công thức và Pivot Table đến dashboard, Power Query và Power BI.",
+    "level": "Cơ bản",
+    "tag": "Excel",
+    "course": "theory/excel",
+    "group": "tools",
+    "subject": "excel",
+    "cover": "sheets",
+    "sortOrder": 17,
     "visible": true
   },
   {
     "id": "sheets",
-    "title": "Google Sheets cho Data",
-    "description": "Làm sạch dữ liệu, dùng công thức và tổng hợp báo cáo trên Sheets.",
+    "title": "Google Sheet cho Data Analyst (Cơ bản)",
+    "description": "Bắt đầu từ ô, hàng, cột; làm từng phép tính nhỏ rồi tự tạo báo cáo bán hàng đầu tiên.",
     "level": "Cơ bản",
     "tag": "Google Sheets",
     "course": "theory/google-sheets",
     "group": "tools",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 13,
+    "sortOrder": 18,
     "visible": true
   },
   {
@@ -191,7 +256,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 14,
+    "sortOrder": 19,
     "visible": true
   },
   {
@@ -204,7 +269,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 15,
+    "sortOrder": 20,
     "visible": true
   },
   {
@@ -217,7 +282,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 16,
+    "sortOrder": 21,
     "visible": true
   },
   {
@@ -230,7 +295,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 17,
+    "sortOrder": 22,
     "visible": true
   },
   {
@@ -243,7 +308,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 18,
+    "sortOrder": 23,
     "visible": true
   },
   {
@@ -256,7 +321,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 19,
+    "sortOrder": 24,
     "visible": true
   },
   {
@@ -269,12 +334,12 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 20,
+    "sortOrder": 25,
     "visible": true
   },
   {
     "id": "sheets-case",
-    "title": "Sales Case · Google Sheets",
+    "title": "Bài thực hành bán hàng · Google Sheet",
     "description": "Phân tích doanh thu và tìm động lực tăng trưởng bằng Sheets.",
     "level": "Cơ bản",
     "tag": "Bán hàng",
@@ -282,7 +347,7 @@
     "group": "cases",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 21,
+    "sortOrder": 26,
     "visible": true
   },
   {
@@ -295,7 +360,7 @@
     "group": "cases",
     "subject": "power-bi",
     "cover": "powerbi",
-    "sortOrder": 22,
+    "sortOrder": 27,
     "visible": true
   },
   {
@@ -308,7 +373,7 @@
     "group": "advanced",
     "subject": "machine-learning",
     "cover": "ml",
-    "sortOrder": 23,
+    "sortOrder": 28,
     "visible": true
   },
   {
@@ -321,7 +386,7 @@
     "group": "advanced",
     "subject": "ai",
     "cover": "ai",
-    "sortOrder": 24,
+    "sortOrder": 29,
     "visible": true
   }
 ]

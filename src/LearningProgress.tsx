@@ -3,7 +3,9 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { useAuth } from './authState'
 import { CheckCircle2 } from 'lucide-react'
 import LoadingScreen from './LoadingScreen'
-export type ProgressEntry = { course: string; lesson: string; code?: string | null; completed: boolean; updatedAt: number }
+import LessonFeedback from './LessonFeedback'
+import lessonOrder from '../server/ranking-catalog.json'
+export type ProgressEntry = { course: string; lesson: string; code?: string | null; completed: boolean; completedAt?: number | null; updatedAt: number }
 type ProgressState = { entries: ProgressEntry[]; update: (entry: Omit<ProgressEntry, 'updatedAt'>) => void; status: string; retry: () => void }
 const Context = createContext<ProgressState | null>(null)
 const keyOf = (entry: Pick<ProgressEntry, 'course' | 'lesson'>) => `${entry.course}:${entry.lesson}`
@@ -56,7 +58,7 @@ function ProgressSession({ userId, student, children }: { userId?: string; stude
     const entry = { ...value, updatedAt: Date.now() }
     setEntries(current => {
       const old = current.find(item => keyOf(item) === keyOf(entry))
-      return [{ ...old, ...entry, completed: Boolean(old?.completed || entry.completed) }, ...current.filter(item => keyOf(item) !== keyOf(entry))]
+      return [{ ...old, ...entry, completed: Boolean(old?.completed || entry.completed), completedAt: old?.completedAt ?? (entry.completed ? entry.updatedAt : null) }, ...current.filter(item => keyOf(item) !== keyOf(entry))]
     })
     const previous = pending.current.get(keyOf(entry))
     pending.current.set(keyOf(entry), { ...previous, ...entry, code: entry.code ?? previous?.code, completed: Boolean(previous?.completed || entry.completed) })
@@ -79,7 +81,7 @@ function ProgressSession({ userId, student, children }: { userId?: string; stude
         if (Array.isArray(drafts)) for (const draft of drafts) {
           if (!draft || typeof draft.course !== 'string' || typeof draft.lesson !== 'string') continue
           const remote = merged.get(keyOf(draft))
-          const entry = { ...draft, completed: Boolean(remote?.completed || draft.completed) }
+          const entry = { ...draft, completed: Boolean(remote?.completed || draft.completed), completedAt: remote?.completedAt ?? draft.completedAt ?? null }
           merged.set(keyOf(entry), entry); pending.current.set(keyOf(entry), entry)
         }
         if (student) for (const language of ['python', 'sql']) {
@@ -115,14 +117,18 @@ export function initialLesson(course: string, lessons: { id: string }[], entries
   const latest = entries.filter(entry => entry.course === course && lessons.some(item => item.id === entry.lesson)).sort((a, b) => b.updatedAt - a.updatedAt)[0]
   return latest?.lesson ?? lessons[0].id
 }
-export function TheoryProgress({ course, lesson, compact = false }: { course: string; lesson: string; compact?: boolean }) {
+export function TheoryProgress({ course, lesson, compact = false, onComplete }: { course: string; lesson: string; compact?: boolean; onComplete?: () => void }) {
   const { user, requestLogin } = useAuth()
   const { entries, update, status, retry } = useLearningProgress()
   const userId = user?.id
   const completed = entries.some(entry => entry.course === course && entry.lesson === lesson && entry.completed)
+  const order=(lessonOrder as Record<string,string[]>)[course]??[]
+  const index=order.indexOf(lesson),hasNext=Boolean(onComplete&&index>=0&&order[index+1])
+  const allowFeedback=course.startsWith('theory/')
+  const continueLesson=hasNext?onComplete:undefined
   useEffect(() => {
     const url = new URL(window.location.href); url.searchParams.set('lesson', lesson); window.history.replaceState(null, '', url.pathname + url.search + url.hash)
     if (userId) update({ course, lesson, completed })
   }, [course, lesson, userId, completed, update])
-  return <div className={`lesson-progress-panel ${completed ? 'lesson-progress-complete' : ''}`}>{!compact && <div className="lesson-progress-copy"><strong>{completed ? 'Bạn đã hoàn thành bài học này' : 'Đã học xong bài này?'}</strong><span>{completed ? 'Tiến độ của bạn đã được ghi nhận.' : 'Bấm xác nhận để cập nhật tiến độ học của bạn.'}</span></div>}<button className="lesson-complete-button" disabled={completed} onClick={() => user ? update({ course, lesson, completed: true }) : requestLogin()}><CheckCircle2 size={20} aria-hidden="true" />{completed ? 'Đã học xong' : 'Đánh dấu đã học xong'}</button>{user && (!compact || status.startsWith('Chưa') || status.startsWith('Không')) && <small role="status">{status}{status.startsWith('Chưa') && <button onClick={retry}>Thử đồng bộ lại</button>}</small>}</div>
+  return <><div className={`lesson-progress-panel ${completed ? 'lesson-progress-complete' : ''}`}>{!compact && <div className="lesson-progress-copy"><strong>{completed ? 'Bạn đã hoàn thành bài học này' : 'Đã học xong bài này?'}</strong><span>{completed ? 'Tiến độ của bạn đã được ghi nhận.' : hasNext?'Hoàn thành bài, đánh giá hoặc bỏ qua để học tiếp.':'Bấm xác nhận để lưu tiến độ học của bạn.'}</span></div>}<button className="lesson-complete-button" disabled={completed} onClick={() => { if (!user) { requestLogin(); return } update({ course, lesson, completed: true }); if(!allowFeedback)onComplete?.() }}><CheckCircle2 size={20} aria-hidden="true" />{completed ? 'Đã học xong' : hasNext&&!allowFeedback?'Học xong · sang bài tiếp':'Đánh dấu đã học xong'}</button>{user && (!compact || status.startsWith('Chưa') || status.startsWith('Không')) && <small role="status">{status}{status.startsWith('Chưa') && <button onClick={retry}>Thử đồng bộ lại</button>}</small>}</div>{allowFeedback&&completed&&user&&<LessonFeedback key={`${user.id}:${course}:${lesson}`} course={course} lesson={lesson} userId={user.id} onContinue={continueLesson}/>}</>
 }

@@ -29,3 +29,42 @@
 .garden-world-selector article button:disabled{opacity:.55;cursor:default}
 .garden-premium-animal{width:100%;height:100%;overflow:visible}
 @media(max-width:540px){.garden-world-selector>div{grid-template-columns:1fr}.garden-world-selector article>img{height:140px}}
+
+/* The valley's house and residents share jewel tones and warm brass details. */
+.garden-valley-world .garden-current-world{background:linear-gradient(135deg,#fff9e9,#f4e5ed);border-color:#ba9b61;color:#655075}
+.garden-valley-world .garden-current-world-action{background:#66517f;border-color:#4b3a60}
+.garden-valley-world .garden-tile-earth{background-color:#b9a28e;border-color:#96836c}
+.garden-peacock-speech{background:#f1fcf8;border-color:#6caaa3;color:#265e65;width:174px;left:-87px}
+.garden-deer-speech{background:#faf4ff;border-color:#b19ac7;color:#66517f;width:174px;left:-87px}
+.garden-peacock-speech:after{background:#f1fcf8;border-color:#6caaa3;left:81px}
+.garden-deer-speech:after{background:#faf4ff;border-color:#b19ac7;left:81px}
+.garden-peacock-speech>strong,.garden-deer-speech>strong{display:block;font-size:9px;letter-spacing:.2px;padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #bcaa7d55}
+.garden-valley-shop{background:linear-gradient(145deg,#fffaf0,#f8f1f7);padding:18px;border:1px solid #d8c398;border-radius:18px}
+.garden-valley-shop .garden-eyebrow{color:#806444;letter-spacing:2px}
+.garden-boutique-intro{font-family:Georgia,serif;font-size:23px;line-height:1.5;color:#66517f;margin:12px 0 20px}
+.garden-boutique-intro small{display:block;font-family:inherit;font-size:13px;color:#89796c;margin-top:5px}
+.garden-valley-shop .garden-shop-tabs button[aria-pressed=true]{background:#66517f;border-color:#66517f;color:#fff8e8}
+.garden-valley-shop .garden-animal-catalog>article{background:#fffdf7;border-color:#e0d2b9;border-radius:16px}
+.garden-valley-shop .garden-animal-catalog>article>.garden-premium-animal{filter:drop-shadow(0 5px 5px #65507518)}
+.garden-role-badge{display:inline-block;border:1px solid #cbb6dc;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:750;background:#f1e8f7;color:#66517f}
+.garden-role-badge.role-peacock{background:#e8f5ef;border-color:#9bc2b7;color:#286b70}
+@media(max-width:540px){.garden-valley-shop{padding:12px}.garden-boutique-intro{font-size:20px}}
+
+.garden-executive-world{background:#b2c7b1}
+.garden-heaven-world{background:#dce0d0}
+:is(.garden-executive-world,.garden-heaven-world) .garden-ambient-tree{display:none}
+.garden-executive-world .garden-world-backdrop{background-image:url('/images/garden/executive.svg')}
+.garden-heaven-world .garden-world-backdrop{background-image:url('/images/garden/heaven.svg')}
+.garden-executive-world .garden-current-world{background:#edf1e5;border-color:#9aa890;color:#405b59}
+.garden-executive-world .garden-current-world-action{background:#4f6b68;border-color:#3c5451}
+.garden-heaven-world .garden-current-world{background:linear-gradient(120deg,#fff9e7,#f3e6f1);border-color:#c9af70;color:#796640}
+.garden-heaven-world .garden-current-world-action{background:#83734e;border-color:#6f5d3b}
+.garden-executive-world .garden-tile-earth{background:#a7b29b;border-color:#7d9283}
+.garden-heaven-world .garden-tile-earth{background:#c6b69a;border-color:#ad925e}
+:is(.garden-executive-world,.garden-heaven-world) .garden-locked-tile{background:#c5cdb340;border-color:#9ca98b70}
+.garden-heaven-world .garden-pond-water{background:linear-gradient(#d4e9e2,#b8d7d3);border-color:#d2b97c;box-shadow:0 0 0 8px #f5ead0aa}
+.garden-executive-shop{background:linear-gradient(140deg,#f6f7ee,#e6eeeb)}
+.garden-heaven-shop{background:linear-gradient(140deg,#fff9e7,#f2e8f3)}
+.garden-heaven-shop .garden-role-badge{background:#fff3d1;border-color:#ccb87e;color:#7c6637}
+.garden-executive-shop .garden-role-badge{background:#edf2ef;border-color:#a0b7ad;color:#435f58}
+.garden-animal-speech>strong{display:block;font-size:9px;padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #bcaa7d55}

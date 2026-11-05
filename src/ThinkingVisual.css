@@ -1,5 +1,5 @@
-.thinking-course,.thinking-figure{--thinking-accent:#426f68;--thinking-soft:#e9f0e9;--thinking-ink:#2a3d36}
-.thinking-growth{--thinking-accent:#3c677d;--thinking-soft:#e9eff2;--thinking-ink:#283f49}
+.thinking-course,.thinking-figure{--thinking-accent:#2f7d4b;--thinking-soft:#e9f0e9;--thinking-ink:#2a3d36}
+.thinking-growth{--thinking-accent:#2f7d4b;--thinking-soft:#e9f3eb;--thinking-ink:#2a3d36}
 .thinking-article .ai-doc-header h1{font-size:34px;line-height:1.35;letter-spacing:-.65px;max-width:760px}
 .thinking-lesson-meta{font-size:12px;color:#79847c;margin:18px 0 12px}
 .thinking-lesson-meta span{margin:0 8px}
@@ -23,7 +23,7 @@
 .thinking-data-table td{color:#576151;font-variant-numeric:tabular-nums}
 .thinking-data-table tbody tr:last-child>*{border-bottom:0}
 .thinking-figure{margin:26px 0 34px;padding:24px;background:#f9faf6;border:1px solid #dbe3d8;border-radius:8px;overflow:hidden}
-.thinking-figure.thinking-growth{background:#f7fafb;border-color:#dbe4e7}
+.thinking-figure.thinking-growth{background:#f6faf5;border-color:#dbe5d8}
 .thinking-figure figcaption h3{font-size:16px;line-height:1.7;margin:0 0 22px;color:var(--thinking-ink);font-weight:600;letter-spacing:-.2px}
 .thinking-figure p{font-size:12px;line-height:1.9;color:#617164;margin:18px 0 0;white-space:normal}
 .thinking-figure .thinking-figure-source{font-size:10px;color:#869084;border-top:1px solid #e0e6dd;padding-top:13px;margin-top:20px}
@@ -66,10 +66,10 @@
 .thinking-cohort caption{font-size:11px;text-align:left;color:#748076;margin-bottom:13px}
 .thinking-cohort th,.thinking-cohort td{padding:15px 10px;border-radius:4px;color:var(--thinking-ink);text-align:center}
 .thinking-cohort th{font-size:11px;font-weight:500;text-align:left}
-.thinking-cohort td{background:#c4dcdb}
-.thinking-cohort .thinking-heat-mid{background:#d1e4de}
+.thinking-cohort td{background:#c4ddc8}
+.thinking-cohort .thinking-heat-mid{background:#d1e6d5}
 .thinking-cohort .thinking-heat-low{background:#e3ece5}
-.thinking-cohort .thinking-heat-high{background:#b4d4cf}
+.thinking-cohort .thinking-heat-high{background:#afd2b7}
 .thinking-cohort .thinking-pending{background:repeating-linear-gradient(135deg,#f0f2ed,#f0f2ed 4px,#e4e8e1 4px,#e4e8e1 6px);font-size:10px;color:#71816f}
 .thinking-grain{display:grid;grid-template-columns:1fr 25px 1.5fr;gap:15px;align-items:center}
 .thinking-grain>div{padding:16px;background:#fffefa;border:1px solid #dbe3d6;border-radius:5px}

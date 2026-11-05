@@ -1,3 +1,4 @@
+import {sqlCaseGraphics} from './courseCoverGraphics'
 import type {ReactNode} from 'react'
 import AppNavigation from './AppNavigation'
 import {courseForPath} from './courseAccess'
@@ -9,12 +10,18 @@ import CourseCoverGraphic, {type GraphicKind} from './CourseCoverGraphic'
 import {ArrowDown, ArrowRight, BookOpen, Compass} from 'lucide-react'
 
 function introductionGraphic(id:string):GraphicKind {
+ const sqlCase=sqlCaseGraphics[id.split("/").at(-1)!]
+ if(sqlCase)return sqlCase
+ if(id==='theory/data-storytelling')return 'visualization'
+ if(id==='theory/business-thinking')return 'dashboard'
+ if(id==='theory/kpi-metrics')return 'statistics'
+ if(id==='theory/cv-portfolio-da')return 'interview'
  if(id.includes('sql'))return 'sql'
  if(id.includes('visualization') || id.includes('growth'))return 'visualization'
  if(id.includes('python'))return 'python'
  if(id.includes('power-bi'))return 'dashboard'
  if(id.includes('statistics'))return 'statistics'
- if(id.includes('sheets'))return 'sheets'
+ if(id.includes('excel')||id.includes('sheets'))return 'sheets'
  if(id.includes('mindset') || id.includes('data-driven'))return 'mindset'
  if(id.includes('machine-learning') || id.endsWith('/ml'))return 'ml'
  if(id.includes('ai'))return 'ai'

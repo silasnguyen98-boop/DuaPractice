@@ -1,0 +1,80 @@
+.theme-toggle{width:36px;height:36px;display:inline-grid;place-items:center;flex-shrink:0;border:1px solid #dce5d7;border-radius:10px;background:#f5f8f1;color:#526e46;cursor:pointer;padding:0}.theme-toggle:hover{background:#e6efdf}.theme-toggle:focus-visible{outline:2px solid #7da76c;outline-offset:3px}
+html[data-theme=dark]{--theme-bg:#101713;--theme-surface:#1b2720;--theme-raised:#2a3a2f;--theme-border:#617566;--theme-text:#f1f5ed;--theme-muted:#c0cdbc;--theme-green:#c4e9a7}
+html[data-theme=dark][data-dark-content=true]{background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] body{background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .app-shell{--ink:#e1e9df;--muted:#a6b6a1;--line:#3a4b3e;--paper:#1d2821;--canvas:#141b18;--green:#a8d18f;--green-dark:#bde4a7;--green-wash:#2b3e2b;background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] :is(.sidebar,.theory-course-context,.course-enrollment-bar,.course-study-bar){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark] .navigation-refresh :is(.section-switch a,.navigation-upgrade-link,.auth-account-name,.class-mobile-menu-toggle){color:var(--theme-muted)}
+html[data-theme=dark] .navigation-refresh .navigation-primary .section-switch a:is(:hover,[aria-current=page]){background:var(--theme-raised);color:var(--theme-green)}
+html[data-theme=dark] .navigation-refresh :is(.navigation-account-actions,.notification-trigger,.auth-account summary){border-color:var(--theme-border)}
+html[data-theme=dark] .navigation-refresh :is(.notification-trigger,.theme-toggle,.navigation-dua-coins,.auth-avatar){background:var(--theme-raised);color:var(--theme-green);border-color:var(--theme-border)}
+html[data-theme=dark] .navigation-refresh .auth-account summary:hover{background:var(--theme-raised)}
+html[data-theme=dark][data-dark-content=true] :is(.auth-account-menu,.notification-panel,.auth-dialog) :is(p,small,button,a){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] :is(.main-area,.knowledge-main,.knowledge-article,.ai-doc-article,.learning-card,.learning-course,.library-card,.practice-card,.theory-card,.theory-course-card,.course-card,.resources-card,.resource-card){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] :is(.knowledge-article,.ai-doc-article,.learning-course,.library-card,.practice-card,.theory-card,.theory-course-card,.course-card,.resource-card) :is(h1,h2,h3,h4,p,li,small){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] :is(.knowledge-notes,.article-navigation,.knowledge-mobile-topics,.python-lesson-paging button){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+@media(max-width:540px){.navigation-refresh .navigation-account-actions{gap:5px}.navigation-refresh .theme-toggle{width:30px;height:32px}}
+html[data-theme=dark][data-dark-content=true] .site-footer{color:var(--theme-muted);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .site-footer :is(strong,a){color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .site-footer .site-footer-follow{background:#366745;color:#edf5e9}
+html[data-theme=dark][data-dark-content=true] .app-shell{--ink:var(--theme-text);--muted:var(--theme-muted);--line:var(--theme-border);--paper:var(--theme-surface);--canvas:var(--theme-bg)}
+html[data-theme=dark] .navigation-refresh .section-switch :is(a,button,summary,span){color:var(--theme-muted)}
+html[data-theme=dark] .navigation-refresh :is(.auth-account-menu,.auth-account-menu strong,.auth-account-menu small,.auth-account-menu button,.auth-account-menu a){color:var(--theme-text)}
+html[data-theme=dark] .navigation-refresh .auth-account-menu :is(a,button):hover{background:var(--theme-raised)}
+html[data-theme=dark][data-dark-content=true] .account-tier.account-tier-free{background:#344239;color:#f1f5ed;border-color:#7e9384}
+html[data-theme=dark][data-dark-content=true] .account-tier.account-tier-plus{background:#313e59;color:#e1eaff;border-color:#8dabc9}
+html[data-theme=dark][data-dark-content=true] :is(.account-tier.account-tier-pro,.account-tier.account-tier-admin){background:#4b3c23;color:#ffe5ac;border-color:#b59a62}
+html[data-theme=dark][data-dark-content=true] :is(button,a,input,summary):focus-visible{outline:3px solid #e2facb;outline-offset:3px}
+html[data-theme=dark][data-dark-content=true] input::placeholder{color:var(--theme-muted);opacity:1}
+html[data-theme=dark] .navigation-refresh .auth-account-menu-identity>span{color:var(--theme-muted)}
+html[data-theme=dark] .navigation-dua-logo img{filter:brightness(0) invert(1)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell{background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-heading h1,.theory-library-section h2,.theory-course-heading h3,.theory-library-empty h2){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-heading>div>p,.theory-library-section>header p,.theory-course-description,.theory-course-meta,.theory-course-meta span,.theory-card-progress,.theory-card-progress span,.theory-course-participants,.theory-library-footer,.theory-level-empty,.theory-library-empty p){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-filters button,.theory-level-filters button){background:var(--theme-surface);color:var(--theme-muted);border:1px solid var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-filters button,.theory-level-filters button):hover{background:var(--theme-raised);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-filters button,.theory-level-filters button)[aria-pressed=true]{background:#354e2e;color:#e2facb;border-color:#a5c58d;box-shadow:inset 0 -2px #b5dc98}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-library-search{background:var(--theme-surface);border-color:var(--theme-border);color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-library-search input{background:transparent;color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-library-search:focus-within{outline:2px solid var(--theme-green);outline-offset:2px}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended{background:var(--theme-surface);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended :is(strong,button){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended :is(p,small){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended-step button>.theory-step-number{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended-step button:hover strong{color:var(--theme-green);text-decoration:underline}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell:has(.theory-level-filters) .theory-library-section{background:var(--theme-surface);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-item,.theory-course-item.is-enrolled){background:#152019;border-color:#617566;box-shadow:none}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-item>.theory-course-card{background:transparent;color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-item:hover{border-color:#b1d68b;box-shadow:0 4px 16px #0003}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-footer,.theory-course-item.is-enrolled .theory-course-footer){background:#223228;border-top:1px solid #617566;color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-study-link,.theory-library-footer a,.theory-library-back,.theory-library-section>header>button,.theory-library-section>header>a,.library-elearning-preview){color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .course-price{background:#354e2e;color:#e2facb;border-color:#8aaa72}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.price-paid,.price-members,.course-pro-badge,.theory-course-access){background:#4b3c23;color:#ffe5ac;border-color:#b59a62}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-status,.course-new-badge,.course-popular-badge){background:#344239;color:#f1f5ed;border-color:#7e9384}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.course-share>button,.certification-course-action>button){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .course-enrollment-button{background:#b3d990;color:#192711;border-color:#cee8b3}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .course-enrollment-button:is(.is-enrolled,.is-pending,:disabled){background:#344239;color:#e1e9df;border-color:#7e9384;opacity:1}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.course-share small,.library-elearning-condition,.library-elearning-pending,.library-elearning-condition strong){background:transparent;color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-card-progress progress{accent-color:#b1d68b;background:#40513c}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-card-progress progress::-webkit-progress-bar{background:#40513c}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-card-progress progress::-webkit-progress-value{background:#b1d68b}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-card-progress progress::-moz-progress-bar{background:#b1d68b}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-empty,.theory-library-empty button,.theory-case-dialog,.enrollment-contact-dialog){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-library-footer,.theory-course-cover){border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .certification-course-action>span{color:var(--theme-muted)}
+html[data-theme=dark] .app-navigation.navigation-refresh{background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border);color-scheme:dark}
+html[data-theme=dark] .navigation-refresh :is(.auth-account-menu,.notification-panel){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border);color-scheme:dark}
+html[data-theme=dark] .navigation-refresh .account-tier-free{background:#344239;color:#f1f5ed;border-color:#7e9384}
+html[data-theme=dark][data-dark-content=true] :is(.auth-dialog,.domain-dialog,.enrollment-contact-dialog){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-footer .theory-course-study-link{background:#b3d990;color:#192711;border:1px solid #cee8b3}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-footer .theory-course-study-link:hover{background:#c9eaaa;color:#14200e;border-color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-footer .theory-course-study-link:focus-visible{outline:3px solid #e2facb;outline-offset:3px}
+
+/* Authentication follows the navbar theme, with Google's button kept legible. */
+html[data-theme=dark] .auth-dialog{background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border);color-scheme:dark}
+html[data-theme=dark] .auth-dialog :is(h2,p,.auth-dialog-close){color:var(--theme-text)}
+html[data-theme=dark] .auth-dialog .auth-sign-in a.auth-google-button{background:#fff;color:#26382d;border-color:#b4c4b8;color-scheme:light;opacity:1}
+html[data-theme=dark] .auth-dialog .auth-sign-in a.auth-google-button:hover{background:#eef3ed;color:#203329}
+html[data-theme=dark] .auth-dialog .auth-sign-in a.auth-google-button[aria-disabled=true]{background:#e6ece5;color:#586a5b;opacity:1}
+html[data-theme=dark] .auth-dialog .auth-sign-in .auth-error{color:#ffd2c5}
+html[data-theme=dark] .auth-dialog .auth-sign-in .auth-retry{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}

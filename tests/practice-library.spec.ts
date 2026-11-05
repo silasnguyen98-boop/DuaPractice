@@ -1,5 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
-import { practiceCatalog } from '../src/practiceCatalog'
+import {readFileSync} from 'node:fs'
+import type {CatalogCard} from '../src/theoryCatalog'
+const practiceCatalog=JSON.parse(readFileSync(new URL('../src/libraryCards.json',import.meta.url),'utf8')).practice as CatalogCard[]
 async function setup(page: Page, member = false) {
   await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:practiceCatalog.map(card=>({id:card.course,title:card.title,mode:card.membersOnly?'approval':'open'}))}}))
   await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:practiceCatalog.map(card=>({course:card.course,status:'approved'}))}}))

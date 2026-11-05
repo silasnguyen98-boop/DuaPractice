@@ -93,7 +93,7 @@ test('API requires sign-in, consent, same-origin writes and admin review permiss
  }finally{await new Promise(resolve=>server.close(resolve));s.close()}
 })
 
-test('campaign opens on Oct 22 and includes all of Nov 23 in Vietnam time',()=>{
+test('Threads campaign keeps its opening date and closes at the feedback event transition',()=>{
  const s=createStore(':memory:');try{
  const u=login(s,'dates'),v=login(s,'closing')
  assert.equal(s.communityMissions.view(null,missionStartsAt-1).status,'upcoming')

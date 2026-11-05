@@ -2,10 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const content=JSON.parse(readFileSync(new URL('./financial-analytics.json',import.meta.url),'utf8'))
-const lessons=content.lessons
+const lessons=[...content.lessons].sort((a,b)=>a.id.localeCompare(b.id))
 const values=n=>lessons[n-1].table.rows.map(r=>r[1])
-test('finance syllabus has 13 unique complete worked lessons',()=>{
- assert.deepEqual(lessons.map(l=>l.id),Array.from({length:13},(_,i)=>`finance-${String(i+1).padStart(2,'0')}`))
+test('finance syllabus has 15 unique complete worked lessons',()=>{
+ assert.deepEqual(lessons.map(l=>l.id),Array.from({length:15},(_,i)=>`finance-${String(i+1).padStart(2,'0')}`))
  for(const l of lessons){
   assert.ok(l.goals.length>=2,l.id)
   assert.ok(l.story.question&&l.story.answer,l.id)

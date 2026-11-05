@@ -1,0 +1,11 @@
+# Gieo liên tiếp và lưu theo nhóm
+
+Ngày 29/10/2026, thay luồng chờ mỗi lần gieo bằng hiển thị cây và trừ hạt/tiền dự kiến ngay trên giao diện. Chọn hạt một lần rồi bấm các ô trống liên tiếp; vẫn có thể chọn ô mới khi một request đang chạy. Gom các lần bấm trong khoảng nghỉ 250 ms thành một POST. Sau mỗi response, lấy trạng thái server làm gốc rồi áp lại các lần bấm chưa gửi, tránh mất cây đang chờ. Hiển thị “Đang lưu lượt gieo…” cho đến khi được xác nhận.
+
+API `POST /api/learning/garden`, `type: plant-batch`, nhận danh sách chỉ gồm `plant`/`buy-and-plant`. Kiểm tra version một lần, tối đa 128 thao tác và không quá số ô của vườn, không cho ô trùng; vẫn kiểm tra ô đất, loại cây, vườn được phép, mở khóa, hạt và tiền ở server. Cả nhóm chạy trong một transaction, lỗi một ô rollback toàn bộ. Version tăng một lần, request phát lại cùng version bị từ chối. Giữ thao tác đơn cũ cho các tab chưa tải lại. Payload API vườn giới hạn 16 KiB.
+
+Khi lỗi mạng/server, bỏ các lượt chưa xác nhận, tải lại trạng thái thật và hiển thị lỗi; không tự gửi lại một giao dịch mua có kết quả chưa rõ. Nếu ô vẫn trống, mở lại chọn hạt để người dùng có thể thử sau khi xem lỗi. Các thao tác chi tiêu/chăm sóc khác vẫn được khóa trong lúc lưu gieo. Trước khi rời trang khi còn chờ lưu, trình duyệt có cảnh báo; khi rời bằng điều hướng nội bộ, hàng đợi tiếp tục xử lý mà không cập nhật component đã đóng. Tải lại trang sau khi lưu xong sẽ đọc cây từ server.
+
+Kiểm tra: 15 kiểm tra server garden/progression/worlds/batch qua, gồm ba ô một transaction, không trừ hạt lại khi replay và rollback cả lượt nếu mua thiếu tiền. Build qua. 10 kiểm tra Playwright qua: API chậm 800–900 ms, ba ô hiện ngay trước response và chỉ một POST; gieo tiếp khi request trước chưa xong được xếp vào lượt sau với version mới; lỗi trả vườn về trạng thái thật; mua và gieo ở desktop/mobile; đổi hạt, focus, tưới/bón/thu hoạch. Sửa một expectation thông báo thu hoạch cũ để khớp câu hiện có “Cây chưa sẵn sàng thu hoạch”.
+
+Đã triển khai auth + web; image quay lui: `dua-datalab-auth:before-plant-batch-20261029` và `dua-datalab:before-plant-batch-20261029`. Không đổi schema hoặc chuyển dữ liệu vườn. Mail Zoom tự động và tối ưu API trước đó được giữ trong image nền. Người dùng cần tải lại trang để nhận bundle mới.

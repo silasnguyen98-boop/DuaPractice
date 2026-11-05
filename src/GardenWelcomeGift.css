@@ -1,0 +1,40 @@
+.garden-overlay-panel.garden-welcome-panel{width:min(520px,calc(100vw - 28px));border:1px solid #d9d6ba;border-radius:26px;background:#fffcf3;box-shadow:0 22px 80px #243b2940,0 3px 0 #b6c392;overflow:auto}
+.garden-overlay-panel.garden-welcome-panel>header{justify-content:center;padding:18px 24px;border-bottom:1px solid #e9e5d5;background:#f8f4e5}
+.garden-overlay-panel.garden-welcome-panel>header h2{font-size:14px;letter-spacing:.2px;color:#7a704b;text-align:center}
+.garden-welcome-panel .garden-overlay-content{padding:24px}
+.garden-welcome-gift{text-align:center;color:#334d38}
+.garden-welcome-intro{margin:0 0 24px}
+.garden-welcome-seal{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:18px;background:#edf1da;color:#64814a;transform:rotate(-7deg);margin-bottom:12px}
+.garden-welcome-eyebrow{font-size:10px;font-weight:750;letter-spacing:2px;color:#8d946a;margin:0 0 8px}
+.garden-welcome-intro h3{font-size:25px;font-weight:750;line-height:1.25;letter-spacing:-.7px;margin:0 0 10px;color:#334d38}
+.garden-welcome-intro>p:last-child{font-size:13px;line-height:1.6;color:#7a826b;margin:0}
+.garden-welcome-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.garden-welcome-choices>button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:16px 12px 12px;border:1px solid #dedfc9;border-radius:20px;background:#f8f8ee;color:#38513a;cursor:pointer;font:inherit;box-shadow:0 3px 0 #e5e5d4;transition:border-color .16s,box-shadow .16s,transform .16s}
+.garden-welcome-choices>button:nth-child(2){background:#f6f3e9;border-color:#e5dbbf;box-shadow:0 3px 0 #e9e0cb}
+.garden-welcome-choices>button:hover{border-color:#8aab6d;box-shadow:0 5px 14px #536a3820;transform:translateY(-3px)}
+.garden-welcome-panel .garden-welcome-choices>button:focus-visible{outline:2px solid #6f8e53;outline-offset:3px}
+.garden-welcome-choices>button:disabled{opacity:.6;cursor:wait;transform:none}
+.garden-welcome-portrait{position:relative;display:flex;align-items:center;justify-content:center;width:134px;max-width:100%;height:114px;margin-bottom:4px;isolation:isolate}
+.garden-welcome-portrait:before{content:'';position:absolute;width:108px;height:96px;bottom:4px;border-radius:50%;background:#e7edcf;z-index:-1}
+.garden-welcome-portrait:after{content:'';position:absolute;bottom:7px;width:74px;height:9px;border-radius:50%;background:#839b5530;z-index:-1}
+.garden-welcome-portrait.portrait-snake:before{background:#eee4c8}
+.garden-welcome-portrait .garden-animal{position:relative;display:block;max-width:none;margin:0;flex-shrink:0;width:142px;height:120px;filter:drop-shadow(0 3px 1px #526e3820)}
+.garden-welcome-portrait.portrait-snake .garden-animal{width:112px;height:68px;align-self:flex-end;margin-bottom:12px}
+.garden-welcome-personality{font-size:8px;font-weight:750;letter-spacing:1.1px;color:#929875;line-height:1.5}
+.garden-welcome-choices strong{font-size:20px;line-height:1.2}
+.garden-welcome-choices strong+span{font-size:11px;line-height:1.6;color:#7e866e;min-height:18px}
+.garden-welcome-choices b{display:flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;margin-top:5px;font-size:12px;font-weight:700;background:#e5ecd5;border-radius:11px;padding:11px 5px;color:#526c3d}
+.garden-welcome-choices>button:nth-child(2) b{background:#eae2cc;color:#84714c}
+.garden-welcome-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:#90947f;line-height:1.5}
+.garden-welcome-gift>p[role]{margin:16px 0 0;font-size:13px;line-height:1.5}
+.garden-welcome-gift>p[role=alert]{padding:10px;background:#fff0df;border-radius:10px;color:#a46b43}
+@media(max-width:400px){.garden-welcome-panel .garden-overlay-content{padding:20px 16px}.garden-overlay-panel.garden-welcome-panel>header{padding:15px}.garden-welcome-intro h3{font-size:22px}.garden-welcome-choices{gap:10px}.garden-welcome-choices>button{padding:12px 8px 9px}.garden-welcome-portrait{width:112px;height:100px}.garden-welcome-portrait .garden-animal{width:126px;height:106px}.garden-welcome-portrait.portrait-snake .garden-animal{width:103px}.garden-welcome-choices strong+span{font-size:10px;min-height:32px}.garden-welcome-personality{font-size:7px;letter-spacing:.8px}.garden-welcome-intro{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.garden-welcome-choices>button{transition:none}}
+
+.garden-welcome-intro h3:focus{outline:none}
+
+.garden-overlay-panel.garden-welcome-panel>header{position:relative;padding-right:52px;padding-left:52px}
+.garden-welcome-panel>header>button{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.garden-welcome-later{margin:16px auto 0;padding:8px 18px;border:0;background:transparent;color:#79816a;font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.garden-welcome-later:disabled{opacity:.6;cursor:wait}
+.garden-welcome-full{padding:12px;border-radius:12px;background:#f1ecd9;color:#807047}

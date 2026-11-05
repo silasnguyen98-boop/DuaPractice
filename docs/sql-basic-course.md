@@ -1,19 +1,20 @@
-# SQL Cơ bản — 120 bài thực hành
+# SQL Cơ bản — 128 bài thực hành
 
-Nội dung thay thế hoàn toàn phần thực hành SQL cũ tại `/practice/sql`, gồm 120 mã bài mới dạng `sql-basic-<nhóm>-<số>`. Không còn nhóm Trung cấp/Marketing/HR trong thực hành. Các bài hướng dẫn chứng chỉ và phần lý thuyết SQL có dữ liệu riêng, không thuộc phạm vi thay thế.
+Nội dung thay thế hoàn toàn phần thực hành SQL cũ tại `/practice/sql`, gồm 128 mã bài dạng `sql-basic-<nhóm>-<số>`. Không còn nhóm Trung cấp/Marketing/HR trong thực hành. Các bài hướng dẫn chứng chỉ và phần lý thuyết SQL có dữ liệu riêng, không thuộc phạm vi thay thế.
 
 | Nhóm | Bài |
 | --- | ---: |
-| SELECT & FROM | 10 |
+| Làm quen từ số 0 | 8 |
+| SELECT & FROM | 8 |
 | WHERE & Operators | 12 |
 | LIKE & NULL | 8 |
-| ORDER BY | 8 |
+| ORDER BY | 9 |
 | String Functions | 10 |
 | Numeric & Date Functions | 10 |
-| CASE WHEN & NULL Handling | 10 |
+| CASE WHEN & NULL Handling | 11 |
 | Aggregate Functions | 10 |
-| GROUP BY & HAVING | 12 |
-| JOIN Fundamentals | 12 |
+| GROUP BY & HAVING | 11 |
+| JOIN Fundamentals | 13 |
 | Subquery Basics | 8 |
 | Mixed SQL Practice | 10 |
 
@@ -39,7 +40,7 @@ Bộ chuyển dùng token, giữ chuỗi literal, quoted identifier và comment.
 
 ## Tiến độ và XP
 
-Giữ khóa lưu tiến độ `practice/sql` nhưng dùng ID bài hoàn toàn mới. Mã bài cũ không tự hoàn thành bài mới. Link có lesson cũ mở bài hợp lệ gần nhất hoặc bài đầu. Không xóa lịch sử code/tiến độ trong database. Danh mục XP hiện tại chỉ tính 120 bài mới; XP từ các bài đã gỡ không còn thuộc danh mục tính điểm. Các khóa Python không đổi.
+Giữ khóa lưu tiến độ `practice/sql` nhưng dùng ID bài hoàn toàn mới. Mã bài cũ không tự hoàn thành bài mới. Link có lesson cũ mở bài hợp lệ gần nhất hoặc bài đầu. Không xóa lịch sử code/tiến độ trong database. Danh mục XP hiện tại tính 128 bài hiện tại; XP từ các bài đã gỡ không còn thuộc danh mục tính điểm. Các khóa Python không đổi.
 
 Build lại cả frontend và auth để đồng bộ danh mục `server/ranking-catalog.json`.
 
@@ -47,7 +48,17 @@ Build lại cả frontend và auth để đồng bộ danh mục `server/ranking
 
 - Nội dung/fixture: `python3 scripts/generate-sql-basic.py` tạo `src/sqlBasicLessons.json`, `src/sqlBasicData.json`, `src/sqlLessons.ts`.
 - Build/lint: `npm run build`, `npm run lint`.
-- Engine, 120 đáp án × 4 fixture, starter chưa giải, kết quả kinh doanh đối chiếu độc lập, TOP lồng nhau, hàm ngày, JOIN và giao diện: `npx playwright test tests/sql-basic.spec.ts tests/practice-library.spec.ts`.
+- Engine, 128 đáp án × 4 fixture, starter chưa giải, kết quả kinh doanh đối chiếu độc lập, TOP lồng nhau, hàm ngày, JOIN và giao diện: `npx playwright test tests/sql-basic.spec.ts tests/practice-library.spec.ts`.
 - API/XP (Node 22.13+ có node:sqlite, production Node 24): `node --test server/progress.test.mjs server/leaderboard.test.mjs server/ranking-period.test.mjs`.
 
 Nguồn API đối chiếu: [SQLite SELECT/JOIN](https://www.sqlite.org/lang_select.html), [Microsoft DATEADD](https://learn.microsoft.com/en-us/sql/t-sql/functions/dateadd-transact-sql), [Microsoft DATEDIFF](https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql). Nội dung bài và dataset được soạn riêng, không sao chép bài tập từ các nguồn này.
+
+## Cập nhật cho người bắt đầu từ số 0 — 27/10/2026
+
+Thêm 8 bài `sql-basic-intro-01` đến `08`: đọc bảng/dòng/cột, chọn một cột, thêm cột, đổi bảng, sửa cột bị nhầm và tự viết truy vấn. Mỗi bài có giải thích ngắn, ví dụ, mã khởi đầu chạy được nhưng chưa giải xong bài. Hướng dẫn không yêu cầu cài phần mềm.
+
+Giữ nguyên ID, lời giải, dữ liệu và điều kiện chấm của 120 bài cũ để bảo toàn tiến độ. Chuyển hai bài TOP ở SELECT vào phần sắp xếp; chuyển sắp xếp dùng CASE về phần CASE; chuyển tổng doanh thu theo khu vực dùng JOIN về phần JOIN. Tổng cộng 13 nhóm, 128 bài. Tên và số thứ tự hiển thị được cập nhật; link theo ID cũ vẫn dùng được.
+
+Mỗi bài có phần “Hiểu trước khi viết”, ví dụ cú pháp và hướng dẫn theo hàm thực sự dùng trong bài. Mã khởi đầu đọc một cột từ bảng nguồn thay cho SELECT 1; bản nháp đã lưu vẫn được ưu tiên. Chạy build catalog trước khi build cả web và auth để API nhận diện 8 ID mới và tính XP cho các bài hoàn thành mới.
+
+Nội dung nhập môn nằm ở `scripts/sql-basic-beginner-content.py`, được generator chính gọi trước khi xuất JSON/TypeScript. Khi đổi bài, chạy lại kiểm thử đáp án trên cả 4 fixture và kiểm tra starter chưa được chấm hoàn thành.

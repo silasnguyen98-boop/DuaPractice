@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "cv-portfolio-01",
+    "title": "CV và Portfolio đóng vai trò gì khi ứng tuyển Data Analyst?",
+    "category": "Chương 1. Tổng quan về CV & Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "CV giới thiệu nhanh nền tảng và kinh nghiệm liên quan. Portfolio giúp người đọc xem kỹ cách bạn đặt câu hỏi, xử lý dữ liệu và giải thích kết quả. Hai phần nên dẫn về cùng những việc bạn có thể tự trình bày.",
+    "sections": [
+      {
+        "title": "CV giúp người đọc chọn điều cần hỏi tiếp",
+        "paragraphs": [
+          "Một CV cho vị trí mới bắt đầu thường có thể gói trong một trang, nếu nội dung đủ rõ và không phải ép chữ quá nhỏ. Đây là điểm khởi đầu để sắp xếp thông tin, không phải quy định bắt buộc cho mọi hồ sơ.",
+          "Người đọc cần tìm được bạn đang học gì, dùng được công cụ nào và đã thử làm những việc gì gần với công việc tuyển dụng. Mỗi dự án được chọn nên có một vài dòng đủ để họ biết vì sao đáng mở link."
+        ]
+      },
+      {
+        "title": "Portfolio cho xem quá trình phía sau kết quả",
+        "paragraphs": [
+          "Một ảnh dashboard cho biết hình thức đầu ra, nhưng chưa cho biết số liệu được tính thế nào. Portfolio bổ sung câu hỏi kinh doanh, dữ liệu đầu vào, cách kiểm tra và giới hạn của nhận xét.",
+          "Bạn có thể bắt đầu bằng một trang giới thiệu và một dự án được viết đầy đủ. CV dẫn đến dự án đó; dự án dẫn đến báo cáo, truy vấn hoặc tệp cần xem. Đừng bắt người đọc đoán tên tệp."
+        ],
+        "table": {
+          "columns": [
+            "Trong CV",
+            "Trong Portfolio"
+          ],
+          "rows": [
+            [
+              "Tổng hợp doanh thu theo kênh bằng SQL",
+              "Câu hỏi, định nghĩa doanh thu, truy vấn và kết quả đối soát"
+            ],
+            [
+              "Xây báo cáo theo dõi số đơn bằng Power BI",
+              "Mô hình dữ liệu, công thức chỉ số, ảnh báo cáo và hướng dẫn xem"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Nối hai phần bằng một ví dụ nhất quán",
+        "paragraphs": [
+          "Giả sử CV nói bạn phân tích doanh thu theo kênh. Portfolio cần có đúng dự án đó, giải thích được cách lọc đơn đã thanh toán và dữ liệu thuộc kỳ nào. Tên dự án và số liệu phải khớp giữa hai nơi.",
+          "Nếu công ty chỉ nhận CV, vẫn nộp đúng yêu cầu. Một link portfolio rõ ràng có thể bổ sung bằng chứng, nhưng không thay thế những trường thông tin bắt buộc trong biểu mẫu ứng tuyển."
+        ]
+      }
+    ],
+    "takeaway": "CV mở đầu cuộc trao đổi; portfolio giúp người đọc kiểm tra và hỏi sâu hơn về điều bạn đã làm.",
+    "checklist": [
+      "CV có vị trí ứng tuyển và thông tin liên hệ.",
+      "Mỗi dự án trên CV tìm được trong portfolio.",
+      "Các link mở được khi chưa đăng nhập."
+    ],
+    "practice": [
+      {
+        "prompt": "Mở CV hoặc tạo bản nháp. Viết một dòng giới thiệu dự án và chỉ ra nơi portfolio chứng minh dòng đó.",
+        "answer": "Dòng CV cần nêu việc đã làm; trang dự án cần có câu hỏi, đầu ra và phép kiểm tra tương ứng. Nếu chưa có portfolio, ghi danh sách nội dung cần bổ sung thay vì tạo link chưa dùng được."
+      },
+      {
+        "prompt": "Một thông tin bị khác giữa CV và README thì sửa ở đâu?",
+        "answer": "Kiểm tra bằng tệp làm việc gốc rồi sửa cả hai nơi. Không chọn con số lớn hơn chỉ vì nghe ấn tượng."
+      }
+    ],
+    "opening": {
+      "question": "Nếu CV chỉ có link portfolio, người đọc đã biết em phù hợp ở đâu chưa?",
+      "answer": "Chưa anh ạ. Em cần giới thiệu phần việc liên quan trong CV, rồi dẫn đến dự án để họ xem kỹ.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-02",
+    "title": "Nhà tuyển dụng tìm kiếm điều gì ở CV của DA Intern/Fresher?",
+    "category": "Chương 1. Tổng quan về CV & Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Yêu cầu giữa các đội có thể khác nhau. Thay vì tìm một danh sách kỹ năng dùng cho mọi nơi, hãy đọc CV từ góc nhìn người đang cần giao một công việc cụ thể.",
+    "sections": [
+      {
+        "title": "Bắt đầu từ nhiệm vụ trong JD",
+        "paragraphs": [
+          "Một vị trí hỗ trợ báo cáo có thể chú trọng Excel, SQL và sự cẩn thận khi kiểm tra số. Vị trí thiên về sản phẩm có thể hỏi thêm chỉ số người dùng hoặc hành vi trên ứng dụng. Tên Data Analyst chưa đủ để xác định toàn bộ nội dung cần thể hiện.",
+          "Đọc các động từ như tổng hợp, đối soát, xây báo cáo, phân tích và trao đổi yêu cầu. Mỗi động từ gợi ra một loại bằng chứng mà bạn nên tìm trong kinh nghiệm của mình."
+        ]
+      },
+      {
+        "title": "Cho thấy mức bạn có thể tự làm",
+        "paragraphs": [
+          "Ở mỗi kỹ năng, phân biệt phần đã tự làm, phần làm theo hướng dẫn và phần mới đọc qua. Người phỏng vấn có thể thay một điều kiện trong truy vấn hoặc hỏi lại một con số để xem bạn hiểu tới đâu.",
+          "Kỹ năng giao tiếp cũng có thể được thể hiện bằng việc bạn hỏi rõ định nghĩa một chỉ số, ghi chú giả định hoặc trình bày kết quả cho nhóm. Không cần dùng một danh sách dài các tính từ."
+        ],
+        "example": {
+          "question": "JD cần SQL, Excel và khả năng kiểm tra dữ liệu. Hồ sơ nên đưa gì lên trước?",
+          "answer": "Đưa dự án truy vấn và đối soát số đơn lên trước. Nêu cách phát hiện khóa trùng, tổng hợp bằng Pivot Table và so tổng giữa hai cách tính.",
+          "note": "Tình huống minh họa. Hãy thay bằng dữ liệu và phần việc bạn thực sự đã làm."
+        }
+      },
+      {
+        "title": "Giúp người đọc đánh giá mà không phải suy đoán",
+        "paragraphs": [
+          "Ghi rõ thời gian học, tốt nghiệp dự kiến và vai trò trong dự án. Với Intern, thời gian có thể tham gia thực tập nên được chuẩn bị để trao đổi hoặc điền khi đơn yêu cầu.",
+          "Không có một bố cục bảo đảm được gọi phỏng vấn. Mục tiêu thực tế là làm cho yêu cầu công việc và bằng chứng của bạn dễ đối chiếu hơn."
+        ]
+      }
+    ],
+    "takeaway": "Bằng chứng liên quan đến nhiệm vụ trong JD có giá trị hơn một danh sách kỹ năng không rõ mức sử dụng.",
+    "checklist": [
+      "Đã chọn các nhiệm vụ chính trong JD.",
+      "Mỗi kỹ năng nổi bật đi cùng một việc đã làm.",
+      "Vai trò và mốc thời gian được ghi rõ."
+    ],
+    "practice": [
+      {
+        "prompt": "Chọn một JD đang quan tâm và nối ba nhiệm vụ chính với bằng chứng bạn đang có.",
+        "answer": "Mỗi dòng gồm nhiệm vụ, việc từng làm và nơi xem. Phần chưa có bằng chứng để trống kèm việc cần học, không tự thêm vào kỹ năng."
+      },
+      {
+        "prompt": "Bạn viết “giao tiếp tốt”. Có cách nào cụ thể hơn?",
+        "answer": "Mô tả một lần làm rõ yêu cầu báo cáo, trình bày kết quả cho nhóm hoặc ghi lại định nghĩa chỉ số để mọi người dùng thống nhất."
+      }
+    ],
+    "opening": {
+      "question": "JD này cần SQL và Excel. Em sẽ đưa bằng chứng nào lên trước?",
+      "answer": "Em chọn dự án đã dùng hai công cụ đó và nói rõ các bước kiểm tra em tự làm được.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-03",
+    "title": "Chưa có kinh nghiệm làm việc thì nên thể hiện năng lực như thế nào?",
+    "category": "Chương 1. Tổng quan về CV & Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Bài tập, đồ án và hoạt động sinh viên có thể cho thấy cách bạn làm việc với dữ liệu. Điều cần làm là kể đúng bối cảnh và phân biệt kinh nghiệm học tập với công việc thực tế.",
+    "sections": [
+      {
+        "title": "Tìm phần việc có dữ liệu trong trải nghiệm sẵn có",
+        "paragraphs": [
+          "Bạn từng tổng hợp ngân sách câu lạc bộ, làm báo cáo khảo sát hay đối chiếu danh sách đăng ký sự kiện? Những việc đó có thể thể hiện thao tác bảng tính, kiểm tra dữ liệu và giao tiếp yêu cầu.",
+          "Chọn trải nghiệm bạn còn nhớ cách làm và có thể mô tả chính xác. Không biến một lần nhập liệu thành vai trò chuyên viên phân tích nếu bạn chưa thực hiện phần phân tích."
+        ]
+      },
+      {
+        "title": "Làm một dự án nhỏ với đầu ra đủ rõ",
+        "paragraphs": [
+          "Chọn một câu hỏi vừa sức, chẳng hạn doanh thu theo tháng hoặc tỷ lệ đơn bị hủy. Dùng dữ liệu công khai được phép sử dụng hoặc dữ liệu tự tạo; ghi rõ nguồn và bản chất dữ liệu.",
+          "Hoàn thành một bảng kết quả có kiểm tra, một biểu đồ phục vụ câu hỏi và một đoạn giải thích giới hạn. Một dự án nhỏ có thể tái hiện được sẽ dễ trình bày hơn nhiều bài chưa hoàn tất."
+        ],
+        "example": {
+          "question": "Chưa có kinh nghiệm công ty, viết dự án trên CV thế nào?",
+          "answer": "Dự án học tập: tổng hợp đơn hàng mô phỏng bằng SQL; kiểm tra khóa trùng, phân biệt đơn Paid và Cancelled; xuất bảng doanh thu theo tháng và đối chiếu tổng trước khi dựng biểu đồ.",
+          "note": "Tình huống minh họa. Hãy thay bằng dữ liệu và phần việc bạn thực sự đã làm."
+        }
+      },
+      {
+        "title": "Ghi đúng đóng góp và kết quả",
+        "paragraphs": [
+          "Với bài làm theo hướng dẫn, nêu rõ phần theo mẫu và phần bạn tự thêm. Với bài nhóm, tách phần bạn thực hiện khỏi thành quả chung. Nếu chưa đo hiệu quả sau triển khai, chỉ mô tả kết quả phân tích và đề xuất.",
+          "Bạn có thể dùng câu “đề xuất kiểm tra lỗi thanh toán ở kênh web” khi dữ liệu cho thấy kênh này giảm đơn. Không đổi thành “giúp tăng doanh thu 20%” nếu chưa có triển khai và đo lường."
+        ]
+      }
+    ],
+    "takeaway": "Người chưa đi làm vẫn có thể đưa ra bằng chứng, miễn ghi đúng bối cảnh, phần việc và mức hiểu của mình.",
+    "checklist": [
+      "Dự án học tập được ghi đúng tên loại.",
+      "Dữ liệu mô phỏng hoặc công khai được nêu rõ.",
+      "Không có tác động kinh doanh chưa đo được."
+    ],
+    "practice": [
+      {
+        "prompt": "Chọn một bài tập hoặc hoạt động sinh viên và viết hai câu về phần việc dữ liệu bạn trực tiếp làm.",
+        "answer": "Ghi đúng bối cảnh học tập hoặc hoạt động, nêu thao tác và đầu ra. Nếu không có đo lường tác động, không nhận đã tăng doanh thu hay hiệu suất."
+      },
+      {
+        "prompt": "Học theo video rồi thêm một phép đối soát, mô tả sao?",
+        "answer": "Ghi đây là bài thực hành theo hướng dẫn và nói rõ phần tự bổ sung là phép đối soát, cùng lỗi hoặc rủi ro nó giúp phát hiện."
+      }
+    ],
+    "opening": {
+      "question": "Chưa từng thực tập, em có việc nào từng làm với dữ liệu để kể không?",
+      "answer": "Em từng tổng hợp đăng ký câu lạc bộ và làm bài tập đơn hàng. Em sẽ ghi đúng bối cảnh cùng phần mình thực hiện.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-04",
+    "title": "Cấu trúc một CV Data Analyst chuẩn và dễ đọc.",
+    "category": "Chương 2. Xây dựng CV cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Không có một mẫu CV bắt buộc cho tất cả vị trí. Bài này dùng bố cục đơn giản để người đọc tìm nhanh thông tin và để bạn dễ thay đổi nội dung theo JD.",
+    "sections": [
+      {
+        "title": "Xếp thông tin theo mức liên quan",
+        "paragraphs": [
+          "Với sinh viên, có thể bắt đầu bằng thông tin liên hệ, giới thiệu ngắn, học vấn, kỹ năng và dự án. Nếu đã có kinh nghiệm liên quan, đưa phần đó lên trước những hoạt động ít liên quan hơn.",
+          "Đặt tên mục dễ hiểu và giữ thứ tự thời gian nhất quán trong từng mục. Bố cục một cột là lựa chọn đơn giản khi bạn chưa có lý do rõ ràng để dùng bố cục phức tạp."
+        ],
+        "table": {
+          "columns": [
+            "Mục",
+            "Thông tin cần có"
+          ],
+          "rows": [
+            [
+              "Liên hệ",
+              "Họ tên, email, điện thoại và link portfolio"
+            ],
+            [
+              "Giới thiệu",
+              "Nền tảng, phần việc liên quan và vị trí hướng đến"
+            ],
+            [
+              "Học vấn",
+              "Ngành, trường, thời gian và tốt nghiệp dự kiến nếu phù hợp"
+            ],
+            [
+              "Kỹ năng",
+              "Công cụ cùng những thao tác đã dùng"
+            ],
+            [
+              "Dự án / kinh nghiệm",
+              "Bối cảnh, đóng góp, kết quả và link xem"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Giữ độ dễ đọc khi xuất tệp",
+        "paragraphs": [
+          "Dùng một họ chữ dễ đọc, phân cấp bằng tiêu đề và độ đậm. Có thể thử chữ nội dung khoảng 10–12 pt trong tài liệu rồi mở PDF ở kích thước bình thường để xem; đừng thu nhỏ chữ chỉ để ép một trang.",
+          "Giữ khoảng cách đều giữa các mục và căn thẳng mốc thời gian. Kiểm tra dấu tiếng Việt, dòng bị cắt, link và trang trắng sau khi xuất tệp."
+        ]
+      },
+      {
+        "title": "Bỏ bớt thông tin không giúp đánh giá công việc",
+        "paragraphs": [
+          "Không cần dành phần lớn trang cho sở thích chung, biểu đồ kỹ năng hoặc lời tự đánh giá dài. Nếu một dòng không giúp hiểu sự phù hợp hoặc cách liên hệ, cân nhắc bỏ.",
+          "Đọc lại bằng câu hỏi: người mới có tìm được dự án liên quan nhất và mở link trong vài bước không? Nhờ một người chưa biết bạn đọc thử rồi nói lại họ hiểu bạn làm được gì."
+        ]
+      }
+    ],
+    "takeaway": "Bố cục tốt giúp bằng chứng nổi bật và thông tin dễ tìm; không cần trang trí nhiều.",
+    "checklist": [
+      "Tên mục và thứ tự thông tin dễ theo dõi.",
+      "Chữ vẫn dễ đọc sau khi xuất PDF.",
+      "Thông tin liên hệ không bị giấu trong hình."
+    ],
+    "practice": [
+      {
+        "prompt": "Phác thảo thứ tự các mục trong CV của bạn, rồi thử xuất một bản PDF để đọc lại.",
+        "answer": "Giữ liên hệ và bằng chứng phù hợp dễ tìm. Khi kiểm tra PDF, xem chữ có đủ đọc, dấu có đúng, link có mở được và có trang trắng ngoài ý muốn không."
+      },
+      {
+        "prompt": "Có bắt buộc đưa học vấn trước dự án không?",
+        "answer": "Không. Ưu tiên phần phù hợp và có bằng chứng rõ hơn; giữ bố cục nhất quán để người đọc dễ tìm."
+      }
+    ],
+    "opening": {
+      "question": "CV quá một trang rồi. Em định sửa gì trước?",
+      "answer": "Em xem lại những dòng ít liên quan trước, thay vì giảm chữ đến mức khó đọc.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-05",
+    "title": "Cách viết phần giới thiệu bản thân, học vấn và định hướng nghề nghiệp.",
+    "category": "Chương 2. Xây dựng CV cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Phần mở đầu nên cho biết bạn đang ở đâu và muốn làm công việc gì. Học vấn bổ sung nền tảng, còn định hướng giúp nối nền tảng đó với vị trí đang ứng tuyển.",
+    "sections": [
+      {
+        "title": "Viết phần giới thiệu bằng thông tin cụ thể",
+        "paragraphs": [
+          "Dùng hai hoặc ba câu ngắn về nền tảng, trải nghiệm liên quan và vị trí hướng tới. Không cần kể tính cách hoặc lặp lại toàn bộ danh sách công cụ ở đầu CV.",
+          "Nếu đang chuyển ngành, nói rõ kinh nghiệm cũ có điểm nào dùng được, chẳng hạn hiểu quy trình bán hàng hoặc từng làm báo cáo vận hành. Tránh tự nhận chuyên môn mà bạn chưa có cơ hội thực hành."
+        ],
+        "example": {
+          "question": "Thay “năng động, đam mê dữ liệu, chịu áp lực tốt” bằng gì?",
+          "answer": "Sinh viên năm cuối ngành Kinh tế, đã thực hiện dự án học tập tổng hợp đơn hàng bằng SQL và xây báo cáo bằng Excel. Mong muốn thực tập ở vị trí hỗ trợ kiểm tra dữ liệu và báo cáo kinh doanh.",
+          "note": "Tình huống minh họa. Hãy thay bằng dữ liệu và phần việc bạn thực sự đã làm."
+        }
+      },
+      {
+        "title": "Chọn thông tin học vấn phục vụ hồ sơ",
+        "paragraphs": [
+          "Ghi ngành, trường và mốc thời gian rõ ràng. Nếu chưa tốt nghiệp, ghi dự kiến. Chỉ thêm môn học, đồ án hoặc điểm số khi chúng có liên quan và bạn thấy phù hợp để chia sẻ.",
+          "Chứng chỉ nên có tên chính xác, đơn vị cấp và thời gian. Hoàn thành một khóa học không đồng nghĩa đã làm được mọi nhiệm vụ dùng công cụ đó; phần dự án sẽ giúp thể hiện mức áp dụng."
+        ]
+      },
+      {
+        "title": "Nối định hướng với việc bạn muốn được giao",
+        "paragraphs": [
+          "Một định hướng như “muốn hỗ trợ báo cáo doanh thu và cải thiện kỹ năng kiểm tra dữ liệu” cho thấy công việc bạn đang tìm. Câu “trở thành chuyên gia hàng đầu” thường chưa giúp xác định sự phù hợp hiện tại.",
+          "Đọc lại JD rồi chỉnh phần mở đầu cho đúng vị trí. Nếu JD viết bằng tiếng Anh và yêu cầu hồ sơ tiếng Anh, dùng câu ngắn bạn tự giải thích được; kiểm tra kỹ tên ngành và thuật ngữ."
+        ]
+      }
+    ],
+    "takeaway": "Phần giới thiệu nên nói đúng nền tảng hiện tại và công việc bạn muốn bắt đầu làm.",
+    "checklist": [
+      "Giới thiệu có nền tảng và một bằng chứng.",
+      "Mốc tốt nghiệp dự kiến được phân biệt với đã tốt nghiệp.",
+      "Định hướng gắn với nhiệm vụ cụ thể."
+    ],
+    "practice": [
+      {
+        "prompt": "Viết phần giới thiệu hai hoặc ba câu dựa trên nền tảng hiện tại của bạn.",
+        "answer": "Một câu về nền tảng, một câu về việc liên quan đã làm và một câu về nhiệm vụ muốn bắt đầu. Bỏ tính từ chung nếu không có ví dụ hỗ trợ."
+      },
+      {
+        "prompt": "Một đoạn giới thiệu có sáu tính từ nhưng không có ví dụ, sửa thế nào?",
+        "answer": "Giữ lại thông tin nền tảng rồi thêm một việc đã làm và vị trí muốn ứng tuyển. Bỏ các tính từ không có bằng chứng."
+      }
+    ],
+    "opening": {
+      "question": "Đọc phần mở đầu, người ta biết em đang tìm công việc gì chưa?",
+      "answer": "Em sẽ thêm vị trí muốn ứng tuyển và một việc đã làm liên quan, rồi bỏ bớt những tính từ chung.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-06",
+    "title": "Cách trình bày Technical Skills: SQL, Excel, Power BI, Python.",
+    "category": "Chương 2. Xây dựng CV cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Kỹ năng kỹ thuật nên cho thấy thao tác bạn có thể làm và nơi bạn đã dùng chúng. Các mức phần trăm hoặc ngôi sao thường không giúp người đọc hiểu mức thành thạo thực tế.",
+    "sections": [
+      {
+        "title": "Mỗi công cụ đi cùng nhóm thao tác",
+        "paragraphs": [
+          "Với SQL, nêu những phần đã dùng như JOIN, GROUP BY hoặc window function nếu bạn hiểu và tự viết được. Với Excel, có thể nêu Pivot Table, SUMIFS, tra cứu và các phép đối soát.",
+          "Với Power BI, mô tả mô hình quan hệ, Power Query và measure đã tạo. Với Python, ghi rõ cách dùng pandas để đọc, làm sạch hoặc tổng hợp dữ liệu. Không cần liệt kê tên thư viện chưa dùng trong một bài hoàn chỉnh."
+        ],
+        "table": {
+          "columns": [
+            "Cách ghi mơ hồ",
+            "Cách ghi có thể trao đổi tiếp"
+          ],
+          "rows": [
+            [
+              "SQL: 90%",
+              "SQL: JOIN, GROUP BY; tổng hợp đơn hàng và kiểm tra số dòng sau nối"
+            ],
+            [
+              "Excel: tốt",
+              "Excel: Pivot Table, SUMIFS; đối chiếu báo cáo theo tháng"
+            ],
+            [
+              "Power BI: nâng cao",
+              "Power BI: Power Query, quan hệ một–nhiều, measure doanh thu"
+            ],
+            [
+              "Python: thành thạo",
+              "Python/pandas: xử lý ngày, kiểm tra dữ liệu thiếu, groupby"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Giữ đúng mức bạn đã thực hành",
+        "paragraphs": [
+          "Phân biệt phần biết ở mức cơ bản và phần từng tự dùng trong dự án. Có thể ghi “đang học” khi cần, nhưng đừng để phần đang học chiếm hết chỗ của kỹ năng đã áp dụng.",
+          "Tự kiểm tra bằng một yêu cầu nhỏ: đổi kỳ báo cáo, thêm điều kiện lọc hoặc giải thích vì sao chọn khóa nối. Nếu chưa làm lại được, dành thời gian ôn trước khi viết mức thành thạo cao."
+        ]
+      },
+      {
+        "title": "Chọn kỹ năng theo JD và dẫn đến bằng chứng",
+        "paragraphs": [
+          "Nếu JD cần báo cáo Excel, đặt phần Excel và dự án liên quan ở vị trí dễ thấy. Giữ các công cụ khác nếu có giá trị, nhưng tránh biến CV thành danh sách mọi thứ từng nghe qua.",
+          "Trong portfolio, chỉ ra tệp hoặc phần báo cáo sử dụng kỹ năng đó. Người đọc không cần đoán đoạn SQL nào do bạn viết hoặc biểu đồ nào thể hiện thao tác bạn vừa nêu."
+        ]
+      }
+    ],
+    "takeaway": "Tên công cụ cần đi cùng thao tác thật và một ví dụ bạn có thể tự giải thích.",
+    "checklist": [
+      "Không dùng phần trăm kỹ năng không có cách đo.",
+      "Các thao tác nêu trong CV đã từng được thực hành.",
+      "Kỹ năng chính có dự án làm bằng chứng."
+    ],
+    "practice": [
+      {
+        "prompt": "Viết lại hai kỹ năng trên CV bằng tên công cụ và thao tác bạn đã thực hành.",
+        "answer": "Ví dụ SQL đi cùng JOIN/GROUP BY và dự án đã dùng. Chỉ giữ thao tác bạn có thể giải thích hoặc tự làm lại; không chép nguyên danh sách trong bài."
+      },
+      {
+        "prompt": "Bạn không biết Power BI nhưng JD ghi ưu tiên. Làm gì với CV?",
+        "answer": "Thể hiện đúng Excel hoặc công cụ bạn đã dùng, không thêm Power BI như kỹ năng đã có. Có thể nói kế hoạch học khi được hỏi."
+      }
+    ],
+    "opening": {
+      "question": "Em ghi SQL bốn sao. Nếu anh hỏi bốn sao nghĩa là gì thì sao?",
+      "answer": "Em chưa có cách đo rõ. Em sẽ thay bằng những thao tác đã thực hành và dự án dùng chúng.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-07",
+    "title": "Cách mô tả dự án Data Analysis trong CV để làm nổi bật năng lực.",
+    "category": "Chương 2. Xây dựng CV cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Mỗi dự án chỉ có vài dòng trên CV. Chọn phần cho thấy bạn giải quyết câu hỏi gì, đã làm bước nào và kiểm tra đầu ra ra sao.",
+    "sections": [
+      {
+        "title": "Đi từ câu hỏi đến hành động của bạn",
+        "paragraphs": [
+          "Đặt tên dự án theo vấn đề, chẳng hạn “Theo dõi doanh thu theo kênh”, rồi ghi công cụ và thời gian. Viết một hoặc hai gạch đầu dòng về phần việc quan trọng nhất.",
+          "Dùng động từ có đối tượng rõ như tổng hợp đơn đã thanh toán, kiểm tra khóa trùng, xây bảng đối chiếu hoặc phân tích chênh lệch. Câu “làm dự án Data Analysis bằng SQL” chưa cho thấy bạn đã xử lý điều gì."
+        ]
+      },
+      {
+        "title": "Chỉ dùng con số có căn cứ",
+        "paragraphs": [
+          "Bạn có thể ghi số bảng, số kỳ phân tích hoặc phạm vi dữ liệu khi đã kiểm tra được. Ghi đủ đơn vị và cách đếm nếu con số dễ gây hiểu nhầm, ví dụ số đơn khác số dòng chi tiết đơn.",
+          "Kết quả phân tích và tác động sau triển khai là hai thứ cần phân biệt. Với dữ liệu mô phỏng, mô tả đầu ra và đề xuất thay vì nhận đã tăng doanh thu cho một doanh nghiệp."
+        ],
+        "example": {
+          "question": "Dòng cũ: “Phân tích dữ liệu giúp tăng doanh thu 20%”. Chưa có triển khai thì sửa sao?",
+          "answer": "Dự án học tập: tổng hợp doanh thu đơn Paid theo kênh bằng SQL; đối chiếu tổng sau JOIN và xác định kênh đóng góp lớn nhất vào mức giảm trong bộ dữ liệu mô phỏng.",
+          "note": "Tình huống minh họa. Hãy thay bằng dữ liệu và phần việc bạn thực sự đã làm."
+        }
+      },
+      {
+        "title": "Dành một dòng cho điều đáng hỏi sâu",
+        "paragraphs": [
+          "Nếu đã tìm được lỗi nhân bản sau JOIN hoặc thống nhất định nghĩa chỉ số trong nhóm, đó có thể là điểm đáng kể hơn tên công cụ. Nêu ngắn vấn đề và bước bạn dùng để kiểm tra.",
+          "Gắn link đến đúng dự án, không chỉ trang chủ chứa nhiều tệp rời. Tự đọc lại mỗi dòng và chuẩn bị trả lời “bạn kiểm tra bằng cách nào?” trước khi gửi."
+        ]
+      }
+    ],
+    "takeaway": "Mô tả dự án bằng câu hỏi, hành động và đầu ra kiểm chứng được; không thêm tác động chưa đo.",
+    "checklist": [
+      "Tên dự án gợi được vấn đề phân tích.",
+      "Mỗi gạch đầu dòng thể hiện việc bạn làm.",
+      "Số liệu và link khớp với portfolio."
+    ],
+    "practice": [
+      {
+        "prompt": "Chọn một dự án và viết hai gạch đầu dòng để đưa vào CV.",
+        "answer": "Nêu câu hỏi hoặc phạm vi, hành động của bạn, đầu ra và một phép kiểm tra nếu có. Đối chiếu từng con số với tệp gốc trước khi dùng."
+      },
+      {
+        "prompt": "Một dự án nhóm có dashboard chung, bạn viết gì?",
+        "answer": "Nêu phần bạn trực tiếp làm, ví dụ chuẩn hóa dữ liệu và viết measure; không nhận toàn bộ quy trình nếu các phần khác do đồng đội thực hiện."
+      }
+    ],
+    "opening": {
+      "question": "Dự án chưa triển khai thì mình mô tả kết quả thế nào?",
+      "answer": "Em nói rõ bảng phân tích và đề xuất đã làm, không nhận đã tạo ra mức tăng doanh thu chưa đo được.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-08",
+    "title": "Những lỗi thường gặp khi viết CV và cách tối ưu CV thân thiện với ATS.",
+    "category": "Chương 2. Xây dựng CV cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "ATS là hệ thống hỗ trợ quản lý tuyển dụng; một số hệ thống trích xuất thông tin từ CV vào các trường dữ liệu. Bạn nên làm hồ sơ dễ đọc và kiểm tra tệp xuất ra, thay vì tìm một mẹo bảo đảm vượt mọi hệ thống.",
+    "sections": [
+      {
+        "title": "Phân biệt đọc được tệp và đánh giá ứng viên",
+        "paragraphs": [
+          "Tệp được trích xuất đúng chưa có nghĩa bạn phù hợp vị trí hoặc sẽ được chọn. Cách xử lý hồ sơ phụ thuộc hệ thống và quy trình của từng nhà tuyển dụng.",
+          "Bắt đầu bằng tên mục rõ, thông tin liên hệ ở phần nội dung và văn bản có thể chọn được. Làm theo định dạng tệp mà nơi ứng tuyển yêu cầu; không mặc định PDF luôn là lựa chọn đúng cho mọi biểu mẫu."
+        ]
+      },
+      {
+        "title": "Giảm những yếu tố khiến thông tin khó đọc",
+        "paragraphs": [
+          "Khi chưa cần bố cục đặc biệt, dùng một cột và tránh để nội dung quan trọng chỉ nằm trong hình, biểu tượng hoặc hộp trang trí. Một số trình đọc có thể hiểu sai thứ tự cột hoặc bỏ sót nội dung ở header/footer.",
+          "Các giới hạn về dung lượng và cách trích xuất tùy hệ thống. Kiểm tra hướng dẫn ngay tại nơi nộp. Không có một điểm ATS chung chứng nhận hồ sơ sẽ qua mọi quy trình."
+        ]
+      },
+      {
+        "title": "Kiểm tra văn bản và dùng từ khóa đúng ngữ cảnh",
+        "paragraphs": [
+          "Mở tệp đã xuất, thử chọn và sao chép chữ sang tài liệu thuần văn bản. Xem tên, email, tiêu đề và thứ tự dự án còn rõ không. Đây là phép kiểm tra cơ bản, không mô phỏng được toàn bộ cách một ATS xử lý.",
+          "Dùng tên kỹ năng trong JD nếu bạn thực sự có kỹ năng đó. Nêu SQL hoặc Power BI trong câu mô tả việc đã làm; không nhồi từ khóa, chèn chữ trắng hoặc thêm công cụ chưa biết."
+        ],
+        "bullets": [
+          "Kiểm tra dấu tiếng Việt và ký tự lạ sau khi xuất.",
+          "Xem link vẫn bấm được và có nhãn rõ.",
+          "Nếu form điền sẵn từ CV, đọc và sửa từng trường trước khi nộp."
+        ]
+      }
+    ],
+    "takeaway": "Hồ sơ rõ ràng và thông tin chính xác hữu ích cho cả người đọc lẫn hệ thống trích xuất; không có công thức bảo đảm qua ATS.",
+    "checklist": [
+      "Tệp đúng định dạng nơi tuyển dụng yêu cầu.",
+      "Có thể chọn và sao chép nội dung quan trọng.",
+      "Đã xem lại trường được form tự điền."
+    ],
+    "practice": [
+      {
+        "prompt": "Xuất CV và sao chép văn bản sang một tệp thuần chữ. Ghi lại một điểm cần sửa nếu có.",
+        "answer": "Xem thứ tự nội dung, tên, liên hệ và tiêu đề. Đây là kiểm tra sơ bộ; khi nộp vẫn xem lại trường do form tự trích xuất."
+      },
+      {
+        "prompt": "Copy chữ từ PDF thấy sai thứ tự thì làm gì?",
+        "answer": "Thử bố cục đơn giản hơn, chuyển thông tin chính về nội dung thường và xuất lại. Sau đó kiểm tra cả bằng mắt lẫn văn bản sao chép."
+      }
+    ],
+    "opening": {
+      "question": "Em đã thử xem phần chữ trong tệp CV sau khi xuất chưa?",
+      "answer": "Em sẽ sao chép thử, xem thứ tự và kiểm tra lại các trường form tự điền. Em không coi điểm của một công cụ là bảo đảm qua tuyển dụng.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-09",
+    "title": "Portfolio Data Analyst nên có những gì?",
+    "category": "Chương 3. Xây dựng Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Portfolio cần đủ thông tin để một người mới hiểu bạn đang tìm việc gì và xem được một dự án từ câu hỏi đến kết quả. Chưa cần nhiều trang hoặc nhiều hiệu ứng.",
+    "sections": [
+      {
+        "title": "Tạo lối vào ngắn và rõ",
+        "paragraphs": [
+          "Trang đầu có tên, vài câu giới thiệu, cách liên hệ và danh sách dự án đã chọn. Mỗi dự án nên có tên gợi vấn đề, một câu mô tả và link xem chi tiết.",
+          "Nếu có CV tải về, kiểm tra đó là bản hiện tại. Đừng để nhiều tệp mang tên “final” mà không biết bản nào nên đọc."
+        ]
+      },
+      {
+        "title": "Trong mỗi dự án, cho thấy cả đầu ra lẫn cách làm",
+        "paragraphs": [
+          "Mở đầu bằng câu hỏi và kết quả chính, rồi trình bày dữ liệu, xử lý, kiểm tra và giới hạn. Đưa ảnh báo cáo hoặc bảng kết quả cạnh đoạn giải thích tương ứng.",
+          "Tệp code, notebook hoặc mô hình là phần để xem sâu hơn. Ghi hướng dẫn chạy và đầu ra mong đợi nếu có thể tái hiện. Nếu không thể công khai dữ liệu, dùng bản mô phỏng được phép chia sẻ và nói rõ khác biệt."
+        ],
+        "table": {
+          "columns": [
+            "Phần",
+            "Người đọc tìm được gì"
+          ],
+          "rows": [
+            [
+              "Giới thiệu",
+              "Nền tảng, vị trí hướng tới, cách liên hệ"
+            ],
+            [
+              "Trang dự án",
+              "Câu hỏi, nguồn dữ liệu, cách làm, kết quả, giới hạn"
+            ],
+            [
+              "Tệp bổ sung",
+              "Truy vấn, notebook, ảnh báo cáo và hướng dẫn chạy"
+            ],
+            [
+              "Thông tin đóng góp",
+              "Phần tự làm, phần tham khảo, phần của nhóm"
+            ]
+          ]
+        },
+        "code": "# Theo dõi doanh thu theo kênh\n\n## Câu hỏi\nKênh nào đóng góp vào mức thay đổi doanh thu giữa hai kỳ?\n\n## Dữ liệu\n- Nguồn và quyền sử dụng: [điền thông tin đã xác minh]\n- Mỗi dòng: [một đơn hay một sản phẩm trong đơn?]\n- Kỳ, đơn vị và trạng thái được tính: [ghi rõ]\n\n## Cách làm và kiểm tra\n[Trình bày bước lọc, tổng hợp, kiểm tra khóa và đối soát]\n\n## Kết quả\n[Nhận xét có con số, đơn vị và kỳ làm căn cứ]\n\n## Giới hạn và bước tiếp theo\n[Điều chưa xác minh và dữ liệu cần bổ sung]\n\n## Cách xem hoặc chạy\n[Tệp bắt đầu, môi trường và đầu ra mong đợi]\n\n## Đóng góp và tham khảo\n[Phần tự làm, phần của nhóm, phần theo hướng dẫn]"
+      },
+      {
+        "title": "Kiểm tra khả năng truy cập trước khi chia sẻ",
+        "paragraphs": [
+          "Mở portfolio bằng trình duyệt chưa đăng nhập và bằng điện thoại. Thử từng link và tệp tải; ảnh cần có chữ đủ đọc, nội dung không tràn màn hình.",
+          "Chỉ công khai dữ liệu và nội dung bạn có quyền chia sẻ. Loại thông tin cá nhân, khóa truy cập và dữ liệu nội bộ; nếu phải giữ riêng, vẫn cần có một phần giới thiệu công khai đủ để người đọc hiểu dự án."
+        ]
+      }
+    ],
+    "takeaway": "Portfolio là một đường dẫn dễ theo từ giới thiệu đến bằng chứng, không chỉ là kho chứa tệp.",
+    "checklist": [
+      "Trang đầu có tên và cách liên hệ.",
+      "Dự án có phần giải thích kết quả.",
+      "Không cần đăng nhập để xem phần công khai."
+    ],
+    "practice": [
+      {
+        "prompt": "Lập mục lục cho portfolio cá nhân với một dự án được chọn.",
+        "answer": "Trang đầu có giới thiệu và liên hệ; dự án có câu hỏi, dữ liệu, cách làm, kết quả, giới hạn và tệp bằng chứng. Chưa cần làm thêm hiệu ứng."
+      },
+      {
+        "prompt": "Có nên đưa dữ liệu khách hàng công ty cũ lên làm bằng chứng?",
+        "answer": "Chỉ khi được phép chia sẻ. Nếu không, dùng tình huống và dữ liệu mô phỏng phù hợp, không mang thông tin riêng vào tệp công khai."
+      }
+    ],
+    "opening": {
+      "question": "Người mới mở portfolio của em thì nên đọc gì trước?",
+      "answer": "Em sẽ đặt phần giới thiệu ngắn và chọn một dự án chính, rồi chỉ rõ nơi xem kết quả và cách làm.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-10",
+    "title": "Cách lựa chọn dự án phù hợp để đưa vào Portfolio.",
+    "category": "Chương 3. Xây dựng Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Chọn dự án dựa trên điều nó giúp người đọc hiểu về năng lực của bạn. Ít dự án nhưng đủ quá trình và có thể giải thích thường dễ chuẩn bị hơn một danh sách dài chưa hoàn thiện.",
+    "sections": [
+      {
+        "title": "Đánh giá theo câu hỏi, cách làm và mức hiểu",
+        "paragraphs": [
+          "Một dự án nên có câu hỏi rõ, dữ liệu phù hợp và kết quả kiểm tra được. Bạn cần giải thích được vì sao chọn cách tính, dữ liệu thiếu ở đâu và kết luận giới hạn thế nào.",
+          "Nếu chưa tự giải thích được một dự án làm theo mẫu, dành thời gian làm lại một phần hoặc chọn dự án khác bạn hiểu hơn. Không cần chọn bài phức tạp nhất chỉ vì tên công nghệ nổi bật."
+        ]
+      },
+      {
+        "title": "Chọn các dự án bổ sung cho nhau",
+        "paragraphs": [
+          "Một dự án SQL có thể cho thấy cách tổng hợp và đối soát; một báo cáo Power BI thể hiện mô hình và cách giúp người dùng xem số. Hai dự án này bổ sung bằng chứng tốt hơn hai bản dashboard gần như giống nhau.",
+          "Đặt dự án gần nhiệm vụ trong JD lên trước. Nếu vị trí liên quan bán lẻ, dự án đơn hàng có thể dễ dẫn chuyện; vẫn cần giải thích được bối cảnh thay vì chỉ đổi tiêu đề ngành."
+        ],
+        "table": {
+          "columns": [
+            "Tiêu chí tự hỏi",
+            "Dấu hiệu nên chọn"
+          ],
+          "rows": [
+            [
+              "Câu hỏi có rõ không?",
+              "Nói được người dùng cần biết hoặc quyết định gì"
+            ],
+            [
+              "Tôi hiểu tới đâu?",
+              "Tự giải thích và sửa được một yêu cầu nhỏ"
+            ],
+            [
+              "Có kiểm tra kết quả không?",
+              "Có phép đối soát, ví dụ thử hoặc ghi chú chất lượng"
+            ],
+            [
+              "Có thể chia sẻ không?",
+              "Nguồn và quyền sử dụng phù hợp"
+            ],
+            [
+              "Có liên quan JD không?",
+              "Thể hiện một nhiệm vụ đang được tuyển"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Hoàn thiện dự án trước khi thêm dự án mới",
+        "paragraphs": [
+          "Sửa lỗi chạy, ghi định nghĩa chỉ số và bổ sung README cho dự án đã chọn. Nếu chỉ có thời gian một tuần, những việc này có thể giúp hồ sơ rõ hơn việc bắt đầu một chủ đề hoàn toàn mới.",
+          "Thử thay một giả định hoặc bộ lọc và xem kết quả có hợp lý không. Ghi lại điều phát hiện được; đó cũng là nội dung hữu ích khi được hỏi sâu trong buổi phỏng vấn."
+        ]
+      }
+    ],
+    "takeaway": "Chọn dự án bạn hiểu, kiểm tra được và có liên quan; sau đó hoàn thiện đường dẫn đọc cho nó.",
+    "checklist": [
+      "Dự án chính trả lời một câu hỏi rõ.",
+      "Các dự án không lặp hoàn toàn cùng một loại bằng chứng.",
+      "Đã kiểm tra lại tệp và kết quả."
+    ],
+    "practice": [
+      {
+        "prompt": "So hai dự án đang có và chọn dự án nên hoàn thiện trước, kèm lý do.",
+        "answer": "Dùng các tiêu chí liên quan JD, mức hiểu, khả năng kiểm tra và quyền chia sẻ. Chọn dự án bạn có thể tự giải thích, không chỉ dự án nhiều công cụ hơn."
+      },
+      {
+        "prompt": "Dự án chưa có mô hình học máy có đủ cho DA Intern không?",
+        "answer": "Tùy JD. Nếu dự án trả lời được câu hỏi, có SQL/báo cáo và kiểm tra dữ liệu phù hợp thì không cần thêm mô hình chỉ để tăng độ phức tạp."
+      }
+    ],
+    "opening": {
+      "question": "Hai dự án này, em muốn người tuyển dụng xem bài nào trước?",
+      "answer": "Em chọn bài gần nhiệm vụ trong JD và hiểu rõ hơn. Em sẽ hoàn thiện phần giải thích trước khi thêm bài mới.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-11",
+    "title": "Cách trình bày một dự án Data Analysis: Business Problem → Data → Analysis → Insights → Recommendations.",
+    "category": "Chương 3. Xây dựng Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Mạch trình bày này giúp người đọc theo được lý do và căn cứ của từng bước. Không phải dự án nào cũng cần một báo cáo dài, nhưng mỗi kết luận nên nối được về dữ liệu.",
+    "sections": [
+      {
+        "title": "Business Problem và Data: hỏi gì, dùng gì?",
+        "paragraphs": [
+          "Business Problem là vấn đề cần làm rõ, chẳng hạn doanh thu giảm ở kênh nào để ưu tiên điều tra. Nêu người dùng kết quả và kỳ so sánh, tránh bắt đầu bằng danh sách công cụ.",
+          "Data mô tả nguồn, đơn vị từng dòng, kỳ dữ liệu, khóa và các giới hạn. Với số liệu mô phỏng, ghi ngay đây là bài học tập; không gán cho một doanh nghiệp thật."
+        ]
+      },
+      {
+        "title": "Analysis và Insights: từ phép tính đến nhận xét",
+        "paragraphs": [
+          "Analysis trình bày bước lọc, tổng hợp và kiểm tra cần thiết để trả lời câu hỏi. Không cần chép mọi dòng code vào bài đọc; dẫn đến tệp đầy đủ cho người muốn xem sâu.",
+          "Insight nên có căn cứ và phạm vi. Trong ví dụ, web giảm từ 60 xuống 40 triệu, cửa hàng giữ 40 triệu. Tổng giảm từ 100 xuống 80 triệu; web đóng góp toàn bộ mức giảm ròng 20 triệu. Đây chưa phải lời giải thích nguyên nhân."
+        ],
+        "table": {
+          "columns": [
+            "Kênh",
+            "Kỳ trước, triệu VND",
+            "Kỳ này, triệu VND",
+            "Chênh lệch"
+          ],
+          "rows": [
+            [
+              "Web",
+              "60",
+              "40",
+              "−20"
+            ],
+            [
+              "Cửa hàng",
+              "40",
+              "40",
+              "0"
+            ],
+            [
+              "Tổng",
+              "100",
+              "80",
+              "−20"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Recommendations: đề xuất bước có thể kiểm tra",
+        "paragraphs": [
+          "Từ kết quả trên, đề xuất kiểm tra số đơn, tỷ lệ mua hàng và lỗi thanh toán ở web. Nêu cần thêm dữ liệu nào, ai có thể xác minh và dấu hiệu nào giúp đánh giá giả thuyết.",
+          "Nếu chưa thử giải pháp, gọi đó là đề xuất. Không chuyển mức giảm quan sát được thành mức tăng dự kiến hoặc tác động đã đạt. Cuối bài, viết ngắn phần chưa biết để người đọc hiểu giới hạn của kết luận."
+        ],
+        "example": {
+          "question": "Viết nhận xét và đề xuất từ bảng trên.",
+          "answer": "Web giảm 20 triệu và đóng góp toàn bộ mức giảm ròng của hai kênh. Cần xem số đơn, lượt truy cập và lỗi thanh toán trong cùng kỳ để chọn hướng điều tra; bảng doanh thu hiện tại chưa xác định được nguyên nhân.",
+          "note": "Tình huống minh họa. Hãy thay bằng dữ liệu và phần việc bạn thực sự đã làm."
+        }
+      }
+    ],
+    "takeaway": "Mỗi đề xuất cần đi từ một quan sát có căn cứ, đồng thời nói rõ phần chưa được xác minh.",
+    "checklist": [
+      "Có câu hỏi trước khi kể công cụ.",
+      "Dữ liệu có kỳ, đơn vị và định nghĩa.",
+      "Quan sát, giả thuyết và đề xuất được phân biệt."
+    ],
+    "practice": [
+      {
+        "prompt": "Dùng dự án của bạn để viết năm ý: Business Problem, Data, Analysis, Insights và Recommendations.",
+        "answer": "Mỗi ý một hoặc hai câu. Insight cần số làm căn cứ; recommendation phải ghi phần cần xác minh nếu chưa đủ dữ liệu kết luận nguyên nhân."
+      },
+      {
+        "prompt": "Phần Analysis có cần chép cả notebook?",
+        "answer": "Không. Trình bày các bước quyết định và phép kiểm tra chính, rồi dẫn đến notebook đầy đủ để xem sâu."
+      }
+    ],
+    "opening": {
+      "question": "Từ bảng doanh thu, em nói được gì và chưa nói được gì?",
+      "answer": "Em thấy web đóng góp vào mức giảm tổng. Nguyên nhân vẫn cần thêm dữ liệu để kiểm tra trước khi đề xuất giải pháp.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-12",
+    "title": "Nên trình bày Portfolio trên GitHub, Notion hay website cá nhân?",
+    "category": "Chương 3. Xây dựng Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Chọn nơi bạn có thể duy trì nội dung và chia sẻ dễ dàng. Chất lượng dự án và khả năng truy cập quan trọng hơn việc phải tự làm một website riêng.",
+    "sections": [
+      {
+        "title": "So sánh theo cách người đọc sử dụng",
+        "paragraphs": [
+          "GitHub phù hợp để lưu code, dữ liệu được phép chia sẻ và hướng dẫn chạy. README của dự án cần chỉ đường cho người chưa quen cấu trúc repository.",
+          "Notion có thể dùng để trình bày bài đọc và ảnh; website riêng cho phép bạn tổ chức giao diện theo ý mình. Với bất kỳ nền tảng nào, kiểm tra quyền công khai, link và tệp đính kèm trước khi gửi."
+        ],
+        "table": {
+          "columns": [
+            "Nơi trình bày",
+            "Điểm thuận tiện",
+            "Điều cần kiểm tra"
+          ],
+          "rows": [
+            [
+              "GitHub",
+              "Code, lịch sử thay đổi, README cạnh tệp",
+              "Repository dễ tìm, hướng dẫn chạy, không có khóa bí mật"
+            ],
+            [
+              "Notion",
+              "Bài viết, ảnh và mục lục trong một trang",
+              "Quyền xem trang và các trang/tệp được liên kết"
+            ],
+            [
+              "Website cá nhân",
+              "Trang giới thiệu và dự án theo bố cục riêng",
+              "Hiển thị điện thoại, link, tên miền và khả năng duy trì"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Một lối vào có thể dẫn đến nhiều loại bằng chứng",
+        "paragraphs": [
+          "Bạn có thể dùng một trang giới thiệu rồi dẫn đến repository cho code và ảnh báo cáo cho kết quả. Không cần sao chép toàn bộ nội dung sang ba nơi rồi để các phiên bản khác nhau.",
+          "Chọn một bản mô tả chính cho từng dự án. Những nơi còn lại dẫn đến bản đó để giảm công cập nhật và tránh số liệu không khớp."
+        ]
+      },
+      {
+        "title": "Chọn theo thời gian bạn thực sự có",
+        "paragraphs": [
+          "Nếu chưa có trang nào, bắt đầu bằng giải pháp quen thuộc nhất rồi hoàn thiện một dự án. Website riêng chỉ đáng đầu tư khi nó giúp người đọc xem dễ hơn và bạn có thời gian bảo trì.",
+          "Các tính năng, gói dịch vụ và cách công khai có thể thay đổi. Bài này không yêu cầu một gói trả phí; kiểm tra hướng dẫn của nền tảng khi thao tác và luôn thử link bằng cửa sổ chưa đăng nhập."
+        ]
+      }
+    ],
+    "takeaway": "Chọn nền tảng giúp nội dung dễ đọc, bằng chứng dễ mở và bạn dễ giữ bản mới nhất.",
+    "checklist": [
+      "Có một link chính để đưa vào CV.",
+      "Đã thử quyền truy cập khi đăng xuất.",
+      "Code và bài mô tả dẫn qua lại đúng dự án."
+    ],
+    "practice": [
+      {
+        "prompt": "Chọn một nơi làm link portfolio chính và viết đường dẫn đọc cho người mới.",
+        "answer": "Nêu trang bắt đầu, dự án nên xem trước và nơi mở code/ảnh. Thử bằng cửa sổ chưa đăng nhập, không chỉ bằng tài khoản chủ sở hữu."
+      },
+      {
+        "prompt": "Link chính mở được nhưng ảnh hoặc notebook cần xin quyền thì sao?",
+        "answer": "Kiểm tra từng tài nguyên con, điều chỉnh quyền nếu được phép hoặc thay bằng bản công khai phù hợp. Chỉ mở được trang đầu là chưa đủ."
+      }
+    ],
+    "opening": {
+      "question": "Em cần website riêng ngay hay chỉ cần một nơi đọc được dự án?",
+      "answer": "Em sẽ hoàn thiện nội dung ở nơi quen dùng trước, rồi kiểm tra link. Nếu website giúp xem dễ hơn thì em làm sau.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-13",
+    "title": "Những lỗi thường gặp khiến Portfolio thiếu sức thuyết phục.",
+    "category": "Chương 3. Xây dựng Portfolio cho Data Analyst",
+    "duration": "12–18 phút",
+    "intro": "Portfolio có thể đầy đủ ảnh nhưng vẫn khó đánh giá năng lực. Hãy tìm những chỗ người đọc phải đoán: dự án hỏi gì, số liệu tính thế nào và bạn trực tiếp làm phần nào.",
+    "sections": [
+      {
+        "title": "Có đầu ra nhưng thiếu câu hỏi và định nghĩa",
+        "paragraphs": [
+          "Một dashboard có nhiều biểu đồ chưa cho biết người dùng cần quyết định gì. Thiếu đơn vị, kỳ dữ liệu hoặc định nghĩa doanh thu cũng khiến người đọc không kiểm tra được nhận xét.",
+          "Viết lại câu hỏi ở đầu dự án và ghi rõ các chỉ số chính. Đặt ảnh cạnh nhận xét nó hỗ trợ; bỏ biểu đồ không phục vụ câu hỏi thay vì thêm ảnh cho trang dài hơn."
+        ]
+      },
+      {
+        "title": "Có code nhưng thiếu cách kiểm tra và phần đóng góp",
+        "paragraphs": [
+          "Nếu notebook chỉ chạy từ đầu đến cuối mà không có ghi chú về dữ liệu thiếu, khóa trùng hoặc phép nối, người đọc khó biết bạn đã kiểm tra gì. Thêm một vài kết quả đối soát có ý nghĩa.",
+          "Nêu phần tự làm, phần theo hướng dẫn và phần của nhóm. Không dùng câu “xây dựng toàn bộ hệ thống” cho một bài chỉ làm theo video từng bước."
+        ],
+        "table": {
+          "columns": [
+            "Dấu hiệu",
+            "Cách sửa"
+          ],
+          "rows": [
+            [
+              "Ảnh dashboard không có đơn vị",
+              "Thêm đơn vị, kỳ và định nghĩa chỉ số"
+            ],
+            [
+              "Notebook không chạy được",
+              "Ghi thư viện, đường dẫn tương đối và thứ tự chạy"
+            ],
+            [
+              "Kết luận nguyên nhân quá sớm",
+              "Tách quan sát khỏi giả thuyết cần kiểm tra"
+            ],
+            [
+              "Không rõ phần của cá nhân",
+              "Ghi trách nhiệm và tệp do bạn thực hiện"
+            ],
+            [
+              "Nhiều link hỏng",
+              "Mở thử từng link khi chưa đăng nhập"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Ưu tiên sửa lỗi cản trở việc xem",
+        "paragraphs": [
+          "Trước khi đổi màu hoặc thêm hiệu ứng, xử lý link hỏng, tệp thiếu và chữ không đọc được trên điện thoại. Người xem cần đến được nội dung trước khi đánh giá phân tích.",
+          "Nhờ một người chưa đọc dự án nói lại câu hỏi và kết quả sau khi xem. Nếu họ chưa hiểu, sửa cách giới thiệu và thứ tự nội dung rồi thử lại."
+        ]
+      }
+    ],
+    "takeaway": "Một portfolio thuyết phục giúp người đọc theo và kiểm tra được câu chuyện của dự án.",
+    "checklist": [
+      "Không có link hỏng hoặc ảnh mờ cản việc đọc.",
+      "Có phép kiểm tra và giới hạn kết luận.",
+      "Phần đóng góp cá nhân được ghi đúng."
+    ],
+    "practice": [
+      {
+        "prompt": "Nhờ một người đọc dự án của bạn và kể lại câu hỏi cùng kết quả. Ghi một điểm cần sửa.",
+        "answer": "Nếu họ không tìm được kết quả, sửa phần mở đầu hoặc thứ tự nội dung. Nếu họ không kiểm tra được số, bổ sung định nghĩa và bằng chứng; không chỉ đổi màu."
+      },
+      {
+        "prompt": "Sao chép notebook của người khác rồi đổi tên có đủ không?",
+        "answer": "Không. Giữ nguồn tham khảo, ghi đúng phần theo mẫu và bổ sung phần tự làm có thể giải thích; không nhận phần của người khác là của mình."
+      }
+    ],
+    "opening": {
+      "question": "Bạn em xem portfolio nhưng chưa hiểu dự án hỏi gì. Mình sửa đâu trước?",
+      "answer": "Em sửa phần mở đầu, câu hỏi và nhận xét chính. Thêm ảnh hay đổi màu chưa giải quyết chỗ thiếu bối cảnh.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-14",
+    "title": "Phân tích CV Data Analyst Intern: Điểm tốt và những điểm cần cải thiện.",
+    "category": "Chương 4. Phân tích các mẫu CV & Portfolio",
+    "duration": "12–18 phút",
+    "intro": "Cùng đọc một CV giả lập của Minh An, sinh viên năm cuối đang ứng tuyển DA Intern. Mục tiêu là tìm phần đã giúp người đọc hiểu ứng viên và sửa những câu còn thiếu bằng chứng.",
+    "sections": [
+      {
+        "title": "Đọc bản nháp như người mới gặp ứng viên",
+        "paragraphs": [
+          "Minh An có nền tảng học tập phù hợp và đã làm một dự án đơn hàng. Điểm tốt là có mốc thời gian và tên công cụ. Tuy vậy, các dòng tự đánh giá và kết quả chưa có căn cứ khiến người đọc khó biết mức thực hành.",
+          "Các dữ kiện dưới đây chỉ phục vụ bài học, không phải CV của một học viên thật. Chúng ta sẽ giữ thông tin có thể xác minh, còn những câu vượt quá bằng chứng cần viết lại."
+        ],
+        "table": {
+          "columns": [
+            "Mục trong bản nháp",
+            "Nội dung"
+          ],
+          "rows": [
+            [
+              "Học vấn",
+              "Sinh viên năm cuối ngành Kinh tế; tốt nghiệp dự kiến 06/2027"
+            ],
+            [
+              "Giới thiệu",
+              "Đam mê dữ liệu, năng động, chịu áp lực tốt"
+            ],
+            [
+              "Kỹ năng",
+              "SQL 90%, Excel 95%, Python 80%"
+            ],
+            [
+              "Dự án",
+              "Phân tích bán hàng bằng SQL, giúp tăng doanh thu 20%"
+            ],
+            [
+              "Bối cảnh dự án",
+              "Bài học tập dùng dữ liệu mô phỏng; chưa triển khai"
+            ],
+            [
+              "Portfolio",
+              "Link đến trang chủ có nhiều tệp, chưa có README"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Giữ điểm tốt và sửa từng chỗ chưa rõ",
+        "paragraphs": [
+          "Giữ ngành học và mốc tốt nghiệp dự kiến vì chúng mô tả tình trạng hiện tại. Thay phần giới thiệu chung bằng một câu về dự án và công việc mong muốn. Thay phần trăm kỹ năng bằng thao tác đã sử dụng.",
+          "Dự án chưa triển khai nên không được nhận tác động tăng doanh thu. Với link portfolio, dẫn thẳng đến dự án đã có mô tả thay vì để người đọc tự tìm giữa các tệp."
+        ],
+        "example": {
+          "question": "Viết lại phần dự án của An từ các dữ kiện đã có.",
+          "answer": "Dự án học tập phân tích đơn hàng mô phỏng bằng SQL: lọc đơn Paid, tổng hợp doanh thu theo tháng và kênh; đối chiếu tổng sau JOIN trước khi xuất bảng kết quả.",
+          "note": "Chỉ giữ các bước này nếu An thực sự đã làm; dữ kiện còn thiếu cần hỏi lại, không tự thêm vào CV."
+        }
+      },
+      {
+        "title": "Kiểm tra sau khi sửa",
+        "paragraphs": [
+          "Đọc lại CV và mở dự án tương ứng. Xem cách đếm đơn, kỳ phân tích và đầu ra có khớp lời mô tả không. Nếu chưa có phép đối soát như bản sửa gợi ý, An cần thực hiện và lưu lại trước khi nhận đó là việc đã làm.",
+          "Bản sửa tốt hơn vì cụ thể và trung thực hơn, không phải vì dùng nhiều thuật ngữ. Chưa thể kết luận An sẽ được tuyển chỉ từ việc chỉnh CV."
+        ]
+      }
+    ],
+    "takeaway": "Khi phân tích một CV, sửa mức khẳng định theo bằng chứng trước rồi mới tối ưu hình thức.",
+    "checklist": [
+      "Đã chỉ ra ít nhất một điểm nên giữ.",
+      "Mỗi dòng sửa có dữ kiện làm căn cứ.",
+      "Bỏ tác động kinh doanh chưa được đo."
+    ],
+    "practice": [
+      {
+        "prompt": "Từ CV giả lập của An, chọn hai dòng cần sửa và viết bản thay thế.",
+        "answer": "Một dòng kỹ năng có thể đổi phần trăm thành thao tác. Dòng dự án cần bỏ tác động tăng 20% chưa đo. Không nhận thêm phép đối soát nếu An chưa thực hiện."
+      },
+      {
+        "prompt": "Điểm nào trong bản nháp không cần bỏ?",
+        "answer": "Thông tin học vấn và tốt nghiệp dự kiến có thể giữ nếu đúng. Chỉ cần trình bày rõ, không sửa mọi thứ chỉ để CV khác đi."
+      }
+    ],
+    "opening": {
+      "question": "CV mẫu này có dòng tăng doanh thu 20%, nhưng chưa triển khai. Em sẽ sửa thế nào?",
+      "answer": "Em bỏ tác động chưa được đo và viết lại đúng đầu ra phân tích. Bước nào chưa rõ thì cần xác minh trước khi thêm.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-15",
+    "title": "Phân tích Portfolio dự án SQL và Data Analysis.",
+    "category": "Chương 4. Phân tích các mẫu CV & Portfolio",
+    "duration": "12–18 phút",
+    "intro": "Bài này xem một dự án SQL giả lập: báo cáo số đơn Paid và tổng tiền theo khách hàng. Cùng kiểm tra câu hỏi, truy vấn, kết quả và cách trình bày để người khác có thể đối chiếu.",
+    "sections": [
+      {
+        "title": "Đọc yêu cầu trước khi đánh giá câu SQL",
+        "paragraphs": [
+          "Yêu cầu là hiển thị mọi khách hàng, kể cả người chưa có đơn Paid. Bảng customers có một dòng mỗi khách; orders có một dòng mỗi đơn và order_id không NULL. Dữ liệu thử có An với hai đơn Paid, Bình chỉ có đơn Cancelled và Chi chưa có đơn.",
+          "Bản nháp dùng INNER JOIN rồi COUNT(*), chạy được nhưng bỏ mất Bình và Chi khi lọc Paid. Lỗi nằm ở việc chưa đáp ứng đủ yêu cầu, không phải thiếu một câu lệnh nâng cao."
+        ],
+        "table": {
+          "columns": [
+            "Khách",
+            "Đơn trong dữ liệu thử",
+            "Số đơn Paid mong đợi",
+            "Tổng tiền mong đợi"
+          ],
+          "rows": [
+            [
+              "An",
+              "Paid 100.000; Paid 200.000",
+              "2",
+              "300.000 VND"
+            ],
+            [
+              "Bình",
+              "Cancelled 900.000",
+              "0",
+              "0 VND"
+            ],
+            [
+              "Chi",
+              "Chưa có đơn",
+              "0",
+              "0 VND"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Sửa truy vấn và công khai phép kiểm tra",
+        "paragraphs": [
+          "Dùng LEFT JOIN để giữ khách, đặt điều kiện Paid trong ON và đếm order_id để không đếm dòng không có đơn phù hợp. COALESCE đưa tổng về 0 khi không có giá trị để cộng trong ví dụ này.",
+          "Truy vấn giả định amount là số tiền cần tính; dữ liệu thiếu tiền trong đơn Paid cần được kiểm tra riêng. Chưa nối thêm chi tiết sản phẩm nên không có bước nhân bản một đơn thành nhiều dòng."
+        ],
+        "code": "SELECT c.customer_id,\n       COUNT(o.order_id) AS paid_orders,\n       COALESCE(SUM(o.amount), 0) AS paid_amount\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.customer_id\n AND o.status = 'Paid'\nGROUP BY c.customer_id\nORDER BY c.customer_id;"
+      },
+      {
+        "title": "Biến tệp SQL thành một dự án có thể đọc",
+        "paragraphs": [
+          "README cần nêu yêu cầu giữ mọi khách, ý nghĩa từng bảng và ba trường hợp thử. Kèm cách tạo dữ liệu mẫu, chạy truy vấn và bảng kết quả mong đợi để người khác tự đối chiếu.",
+          "Nhận xét hợp lý ở đây là báo cáo trả đủ ba khách và chỉ cộng đơn Paid. Không suy ra khách Chi đã ngừng mua hay Bình là khách kém chất lượng; bộ dữ liệu nhỏ chưa đủ cho những kết luận đó."
+        ]
+      }
+    ],
+    "takeaway": "Portfolio SQL cần cho thấy truy vấn đáp ứng yêu cầu và đã được thử với trường hợp dễ gây sai.",
+    "checklist": [
+      "Yêu cầu giữ khách không có đơn được nêu rõ.",
+      "Có dữ liệu thử cùng kết quả mong đợi.",
+      "README hướng dẫn chạy và giải thích giả định."
+    ],
+    "practice": [
+      {
+        "prompt": "Tự tạo ba khách và các đơn theo bảng, chạy truy vấn rồi đối chiếu từng kết quả.",
+        "answer": "Kết quả cần giữ đủ ba khách, trả 2/0/0 đơn Paid và 300.000/0/0 VND. Nếu khác, kiểm tra vị trí điều kiện Paid và cột dùng trong COUNT."
+      },
+      {
+        "prompt": "COUNT(*) có đúng khi khách chưa có đơn sau LEFT JOIN không?",
+        "answer": "Không để đếm đơn: dòng của khách vẫn có mặt nên COUNT(*) trả 1. COUNT(o.order_id) bỏ qua order_id NULL và trả 0."
+      }
+    ],
+    "opening": {
+      "question": "Câu SQL chạy được rồi. Em sẽ thử trường hợp nào để biết đúng yêu cầu?",
+      "answer": "Em thử khách có hai đơn Paid, khách chỉ có đơn hủy và khách chưa có đơn. Báo cáo cần giữ đủ cả ba.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-16",
+    "title": "Phân tích Portfolio dự án Dashboard và Data Visualization.",
+    "category": "Chương 4. Phân tích các mẫu CV & Portfolio",
+    "duration": "12–18 phút",
+    "intro": "Cùng xem báo cáo doanh thu giả lập gồm hai kỳ và hai kênh. Một dashboard có sức thuyết phục khi số liệu đúng, biểu đồ phục vụ câu hỏi và người đọc biết nên xem gì tiếp.",
+    "sections": [
+      {
+        "title": "Bắt đầu từ người dùng và câu hỏi",
+        "paragraphs": [
+          "Giả sử người phụ trách kinh doanh cần biết kênh nào đóng góp vào doanh thu giảm để ưu tiên kiểm tra. Bản nháp có nhiều biểu đồ nhưng chưa ghi kỳ và đơn vị; một biểu đồ tròn cũng khó giúp so hai kỳ.",
+          "Chọn các thành phần trả lời trực tiếp câu hỏi: tổng doanh thu, chênh lệch so với kỳ trước và doanh thu theo kênh. Những phần khác chỉ thêm khi có câu hỏi cần chúng."
+        ],
+        "table": {
+          "columns": [
+            "Kênh",
+            "Kỳ trước, triệu VND",
+            "Kỳ này, triệu VND"
+          ],
+          "rows": [
+            [
+              "Web",
+              "60",
+              "40"
+            ],
+            [
+              "Cửa hàng",
+              "40",
+              "40"
+            ],
+            [
+              "Tổng",
+              "100",
+              "80"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Kiểm tra mô hình và chỉ số trước khi sửa biểu đồ",
+        "paragraphs": [
+          "Xác định doanh thu chỉ tính đơn Paid và hai kỳ có cùng độ dài. Đối chiếu tổng theo kênh với tổng chung; nếu nối orders với chi tiết đơn rồi cộng tiền đầu đơn, có thể làm lặp doanh thu.",
+          "Nếu là Power BI, chụp mô hình và giải thích quan hệ chính cùng measure dùng trong báo cáo. Thử đổi bộ lọc kênh và kỳ; xem tiêu đề, tổng và mức so sánh còn đúng phạm vi không."
+        ]
+      },
+      {
+        "title": "Viết nhận xét cạnh biểu đồ và nêu giới hạn",
+        "paragraphs": [
+          "Với bảng này, tổng giảm 20 triệu, tương ứng 20%; web giảm 20 triệu và cửa hàng không đổi. Biểu đồ cột so hai kỳ theo kênh có thể giúp nhìn thấy điều đó. Ghi rõ đơn vị và dùng màu nhất quán.",
+          "Portfolio nên có ảnh tổng quan, một ảnh có bộ lọc và đoạn giải thích ngắn. Cần dữ liệu bổ sung để biết vì sao web giảm; dashboard hiện tại mới chỉ ra nơi cần xem tiếp."
+        ],
+        "example": {
+          "question": "Đổi tiêu đề “Sales Dashboard” thành tiêu đề hữu ích hơn.",
+          "answer": "Doanh thu đơn Paid theo kênh — so sánh hai kỳ cùng độ dài, đơn vị triệu VND.",
+          "note": "Khi dùng dữ liệu thật, thay tên kỳ bằng mốc thời gian cụ thể."
+        }
+      }
+    ],
+    "takeaway": "Đánh giá dashboard từ câu hỏi, độ đúng của chỉ số và khả năng đọc kết quả trước khi đánh giá màu sắc.",
+    "checklist": [
+      "Dashboard có kỳ và đơn vị rõ.",
+      "Tổng theo kênh khớp tổng chung.",
+      "Đã thử bộ lọc và tình huống không có dữ liệu."
+    ],
+    "practice": [
+      {
+        "prompt": "Phác thảo dashboard từ bảng hai kênh và viết một nhận xét có đơn vị, kỳ so sánh.",
+        "answer": "Có thể dùng thẻ tổng 100→80 triệu và biểu đồ cột theo kênh. Nêu tổng giảm 20%, web đóng góp 20 triệu vào mức giảm ròng; chưa suy ra nguyên nhân."
+      },
+      {
+        "prompt": "Một dashboard rất đẹp nhưng tổng bị nhân sau JOIN nên sửa gì?",
+        "answer": "Sửa mô hình hoặc phép tính ở đúng cấp dữ liệu, đối soát lại rồi mới cập nhật ảnh và nhận xét trong portfolio."
+      }
+    ],
+    "opening": {
+      "question": "Trước khi chọn màu cho dashboard, em muốn kiểm tra gì?",
+      "answer": "Em kiểm tra định nghĩa doanh thu, tổng theo kênh và bộ lọc. Sau đó chọn biểu đồ giúp trả lời câu hỏi.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-17",
+    "title": "Cách đọc Job Description (JD) để xác định những nội dung cần đưa vào CV.",
+    "category": "Chương 5. Tối ưu hồ sơ trước khi ứng tuyển",
+    "duration": "12–18 phút",
+    "intro": "JD có thể dài và chứa nhiều yêu cầu ở các mức khác nhau. Tách nhiệm vụ, kỹ năng và điều kiện làm việc sẽ giúp bạn chọn bằng chứng phù hợp để đưa lên CV.",
+    "sections": [
+      {
+        "title": "Tách công việc khỏi danh sách công cụ",
+        "paragraphs": [
+          "Đọc phần nhiệm vụ trước và gạch chân các động từ: tổng hợp báo cáo, kiểm tra số, làm dashboard hoặc trao đổi yêu cầu. Sau đó đọc kỹ năng đi kèm để hiểu cách đội có thể thực hiện những việc đó.",
+          "Phân biệt phần bắt buộc và ưu tiên nếu JD ghi rõ. Nếu cách diễn đạt chưa rõ, ghi lại điều cần hỏi HR thay vì tự suy ra một điều kiện không có trong tin."
+        ]
+      },
+      {
+        "title": "Lập bảng yêu cầu và bằng chứng",
+        "paragraphs": [
+          "Với mỗi yêu cầu chính, ghi một việc bạn thực sự làm được và nơi có thể xem. Bằng chứng có thể là dự án, hoạt động hoặc kinh nghiệm liên quan; không phải yêu cầu nào cũng cần một dự án mới.",
+          "Nếu chưa có bằng chứng, đánh dấu khoảng trống để quyết định ôn hoặc tìm vị trí phù hợp hơn. Không điền một công cụ vào CV chỉ để bảng trông đầy."
+        ],
+        "table": {
+          "columns": [
+            "JD giả lập",
+            "Bằng chứng có thể dùng",
+            "Nơi thể hiện"
+          ],
+          "rows": [
+            [
+              "Tổng hợp báo cáo Excel hàng tuần",
+              "Pivot Table và phép đối soát đơn",
+              "Kỹ năng + dự án báo cáo"
+            ],
+            [
+              "Truy vấn SQL cơ bản",
+              "JOIN và GROUP BY trên dữ liệu đơn hàng",
+              "Dự án SQL + repository"
+            ],
+            [
+              "Trao đổi với kinh doanh",
+              "Làm rõ cách tính đơn hủy trong bài nhóm",
+              "Mô tả đóng góp + câu chuyện phỏng vấn"
+            ],
+            [
+              "Python là lợi thế",
+              "Chưa có bài tự làm hoàn chỉnh",
+              "Không nhận đã thành thạo; ghi kế hoạch ôn riêng"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Chọn thứ tự CV từ kết quả đối chiếu",
+        "paragraphs": [
+          "Đưa phần liên quan nhất lên trước trong giới thiệu, kỹ năng và dự án. Giữ tên công cụ chính xác và dùng từ ngữ gần JD khi chúng mô tả đúng việc đã làm.",
+          "Đọc lại toàn bộ hồ sơ sau khi sửa. Không để phần giới thiệu nói về marketing nhưng dự án và mục tiêu lại hướng tới một vị trí tài chính không liên quan chỉ vì dùng nhiều bản cũ."
+        ]
+      }
+    ],
+    "takeaway": "Đọc JD để chọn bằng chứng và thứ tự trình bày; phần chưa có cần được nhận diện thay vì điền cho đủ.",
+    "checklist": [
+      "Đã tách nhiệm vụ, kỹ năng và điều kiện.",
+      "Có bảng yêu cầu nối với bằng chứng.",
+      "Các khoảng trống được ghi nhận trung thực."
+    ],
+    "practice": [
+      {
+        "prompt": "Lập bảng hai cột từ một JD: yêu cầu chính và bằng chứng thực tế của bạn.",
+        "answer": "Chọn các nhiệm vụ trước, sau đó công cụ. Dòng chưa có bằng chứng cần đánh dấu; không điền từ khóa mà bạn chưa từng thực hành."
+      },
+      {
+        "prompt": "JD dùng từ “đối soát”, bạn chỉ viết “làm báo cáo”. Sửa gì?",
+        "answer": "Nếu thực sự từng kiểm tra số, mô tả cụ thể cách đối soát và nguồn so sánh. Nếu chưa làm thì không đổi từ chỉ để khớp JD."
+      }
+    ],
+    "opening": {
+      "question": "Đọc JD, em sẽ nối yêu cầu với hồ sơ của mình bằng cách nào?",
+      "answer": "Em ghi mỗi nhiệm vụ cạnh một bằng chứng thực tế. Phần chưa có thì đánh dấu để ôn, không thêm vào CV cho đủ.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-18",
+    "title": "Có nên sử dụng một CV cho tất cả vị trí Data Analyst?",
+    "category": "Chương 5. Tối ưu hồ sơ trước khi ứng tuyển",
+    "duration": "12–18 phút",
+    "intro": "Một bản hồ sơ gốc giúp bạn giữ dữ kiện nhất quán. Khi ứng tuyển, nên chọn và sắp xếp lại phần liên quan đến từng vị trí thay vì gửi mọi thông tin giống nhau.",
+    "sections": [
+      {
+        "title": "Giữ một bản gốc đầy đủ nhưng chưa dùng để gửi ngay",
+        "paragraphs": [
+          "Bản gốc chứa học vấn, các dự án, kỹ năng và hoạt động đã xác minh. Bạn có thể ghi thêm link và ghi chú để sau này chọn nhanh; bản này không cần ép thành CV một trang.",
+          "Mỗi thông tin nên có nguồn đối chiếu như tệp dự án hoặc mốc thời gian. Khi phát hiện lỗi, sửa trong bản gốc trước rồi cập nhật các bản ứng tuyển liên quan."
+        ]
+      },
+      {
+        "title": "Tùy chỉnh phần nhấn mạnh, giữ nguyên sự thật",
+        "paragraphs": [
+          "Với vị trí báo cáo, có thể đưa dự án Excel và Power BI lên trước. Với vị trí phân tích dữ liệu sản phẩm, ưu tiên dự án truy vấn và định nghĩa chỉ số nếu bạn đã có.",
+          "Không đổi tên vai trò, phóng đại đóng góp hay thêm công cụ để phù hợp. Phần thay đổi là thứ tự, mức chi tiết và câu giới thiệu công việc hướng tới."
+        ],
+        "table": {
+          "columns": [
+            "Có thể tùy chỉnh",
+            "Cần giữ đúng"
+          ],
+          "rows": [
+            [
+              "Thứ tự dự án và kỹ năng",
+              "Tên, thời gian, vai trò và đóng góp"
+            ],
+            [
+              "Câu giới thiệu ngắn theo nhiệm vụ",
+              "Trình độ và kinh nghiệm thực tế"
+            ],
+            [
+              "Link dẫn đến dự án liên quan nhất",
+              "Nguồn dữ liệu và kết quả đã kiểm tra"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Quản lý phiên bản để gửi đúng hồ sơ",
+        "paragraphs": [
+          "Đặt tên tệp rõ như HoTen_DAIntern_CongTy.pdf và lưu bản đã gửi cùng JD. Trong bảng theo dõi, ghi ngày gửi, link tin tuyển dụng và tên phiên bản.",
+          "Trước khi nộp, kiểm tra tên công ty và vị trí ở CV, email và form. Việc tùy chỉnh chỉ hữu ích nếu bạn gửi đúng bản và các thông tin vẫn khớp nhau."
+        ]
+      }
+    ],
+    "takeaway": "Dùng một nguồn dữ kiện gốc và chọn phần liên quan cho mỗi vị trí; đừng tạo nhiều phiên bản mâu thuẫn.",
+    "checklist": [
+      "Có bản gốc để đối chiếu thông tin.",
+      "Bản gửi ưu tiên phần phù hợp JD.",
+      "Tên công ty và tệp đính kèm đúng phiên bản."
+    ],
+    "practice": [
+      {
+        "prompt": "Từ hồ sơ gốc, ghi ba thay đổi sẽ làm cho hai JD khác nhau.",
+        "answer": "Có thể đổi thứ tự kỹ năng, dự án và link liên quan. Tên vai trò, mốc thời gian, đóng góp và số liệu phải nhất quán."
+      },
+      {
+        "prompt": "Bản A ghi dự án nhóm, bản B ghi làm độc lập để hợp JD. Có ổn không?",
+        "answer": "Không. Vai trò thực tế phải nhất quán. Chỉ nhấn mạnh phần bạn tự phụ trách trong dự án nhóm."
+      }
+    ],
+    "opening": {
+      "question": "Hai JD khác nhau thì em cần đổi toàn bộ CV không?",
+      "answer": "Em giữ dữ kiện gốc, chọn lại thứ tự kỹ năng và dự án phù hợp. Vai trò và kết quả đã làm vẫn phải nhất quán.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-19",
+    "title": "Kinh nghiệm gửi CV, Portfolio và những điều cần kiểm tra trước khi ứng tuyển.",
+    "category": "Chương 5. Tối ưu hồ sơ trước khi ứng tuyển",
+    "duration": "12–18 phút",
+    "intro": "Hồ sơ tốt vẫn có thể bị khó đọc nếu gửi sai tệp hoặc link yêu cầu xin quyền. Chuẩn bị một lượt kiểm tra cuối giúp bạn nộp đúng yêu cầu và có thông tin để theo dõi.",
+    "sections": [
+      {
+        "title": "Đọc cách nộp trước khi viết lời nhắn",
+        "paragraphs": [
+          "Kiểm tra vị trí, hạn nhận hồ sơ, định dạng tệp, ngôn ngữ và kênh nộp. Nếu yêu cầu qua form, hoàn thành đúng form; không mặc định gửi thêm email sẽ giúp hồ sơ được ưu tiên.",
+          "Xác minh thông tin tuyển dụng qua kênh phù hợp của đơn vị. Chỉ cung cấp dữ liệu cần cho việc ứng tuyển và không đặt khóa truy cập hoặc dữ liệu riêng trong tệp portfolio."
+        ]
+      },
+      {
+        "title": "Email ngắn nhưng đủ để người nhận mở hồ sơ",
+        "paragraphs": [
+          "Nếu nộp qua email, dùng tiêu đề có vị trí và tên. Nội dung nêu bạn ứng tuyển vai trò gì, một điểm liên quan và nơi xem CV/portfolio. Kiểm tra người nhận và tệp đính kèm trước khi bấm gửi.",
+          "Mẫu dưới đây là khung để tự sửa theo thông tin thật; không phải email sẽ được gửi tự động trong bài học."
+        ],
+        "code": "Tiêu đề: Ứng tuyển Data Analyst Intern – [Họ tên]\n\nChào anh/chị phụ trách tuyển dụng,\nEm gửi hồ sơ ứng tuyển vị trí Data Analyst Intern theo tin [nguồn tin].\nEm đã thực hiện [dự án liên quan và phần việc thực tế].\nCV được đính kèm; portfolio: [link công khai đã kiểm tra].\nEm có thể trao đổi thêm về [lịch tham gia nếu được yêu cầu].\nCảm ơn anh/chị đã xem hồ sơ.\n[Họ tên] – [Thông tin liên hệ]"
+      },
+      {
+        "title": "Lưu biên nhận và theo dõi theo mốc đã trao đổi",
+        "paragraphs": [
+          "Sau khi nộp, lưu bản hồ sơ, JD và email hoặc thông báo xác nhận nếu có. Ghi trạng thái để tránh nộp trùng mà không biết.",
+          "Nếu cần hỏi tiến độ, ưu tiên mốc và kênh nhà tuyển dụng đã cung cấp. Một lời nhắn ngắn cần đủ tên, vị trí và ngày nộp; không gửi dồn nhiều tin khi chưa có thông tin mới."
+        ]
+      }
+    ],
+    "takeaway": "Lượt kiểm tra cuối tập trung vào đúng yêu cầu, đúng tệp và link xem được.",
+    "checklist": [
+      "Đúng người nhận, kênh và vị trí.",
+      "CV đúng phiên bản và đã đính kèm.",
+      "Portfolio mở được khi chưa đăng nhập.",
+      "Đã lưu bản nộp và mốc theo dõi."
+    ],
+    "practice": [
+      {
+        "prompt": "Soạn bản nháp email hoặc thông tin điền form cho một vị trí, nhưng chưa gửi.",
+        "answer": "Kiểm tra yêu cầu nộp, người nhận, tiêu đề, tên tệp và quyền xem portfolio. Dùng thông tin thật thay cho chỗ trống; bài học không tự gửi hồ sơ."
+      },
+      {
+        "prompt": "Form tự lấy sai tên trường từ CV thì sao?",
+        "answer": "Sửa trường trong form và xem lại các thông tin khác trước khi nộp. Việc tải tệp thành công không bảo đảm mọi trường được đọc đúng."
+      }
+    ],
+    "opening": {
+      "question": "Em đã sẵn sàng gửi hồ sơ. Còn điều gì cần thử bằng tài khoản khác?",
+      "answer": "Em cần mở portfolio và từng tệp khi chưa đăng nhập, rồi kiểm tra đúng bản CV đính kèm.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  },
+  {
+    "id": "cv-portfolio-20",
+    "title": "Checklist hoàn thiện CV & Portfolio dành cho DA Intern/Fresher.",
+    "category": "Chương 5. Tối ưu hồ sơ trước khi ứng tuyển",
+    "duration": "12–18 phút",
+    "intro": "Bài cuối giúp bạn rà hồ sơ thành một bộ có thể gửi. Đánh dấu bằng việc đã kiểm tra được, không chỉ bằng cảm giác rằng hồ sơ trông đã đủ đẹp.",
+    "sections": [
+      {
+        "title": "Rà nội dung và bằng chứng",
+        "paragraphs": [
+          "Đọc JD cạnh CV, tìm bằng chứng cho các nhiệm vụ chính. Mỗi dự án cần ghi đúng bối cảnh, vai trò và kết quả; số liệu khớp với bản mô tả chi tiết.",
+          "Tự giải thích một truy vấn, một phép đối soát và một quyết định trình bày. Nếu chưa giải thích được, ghi việc cần ôn hoặc sửa cách nhận mức kỹ năng trước khi gửi."
+        ],
+        "bullets": [
+          "Thông tin liên hệ đúng và đang sử dụng.",
+          "Ngành học, mốc thời gian và vai trò không mâu thuẫn.",
+          "Kỹ năng có thao tác và dự án minh họa.",
+          "Không có thành tích, tác động hoặc kinh nghiệm tự thêm."
+        ]
+      },
+      {
+        "title": "Rà cách đọc và khả năng mở",
+        "paragraphs": [
+          "Mở PDF đã xuất, không chỉ nhìn bản đang chỉnh sửa. Xem dấu tiếng Việt, thứ tự chữ khi sao chép, link và kích thước đọc. Kiểm tra portfolio trên điện thoại và trình duyệt chưa đăng nhập.",
+          "Với dự án có code, thử theo đúng hướng dẫn chạy. Nếu có bước phụ thuộc môi trường, ghi điều kiện và đầu ra mẫu; người đọc cần biết phần nào có thể tái hiện."
+        ],
+        "bullets": [
+          "Không có link hỏng hoặc tài nguyên yêu cầu quyền ngoài dự kiến.",
+          "Có câu hỏi, dữ liệu, phân tích, nhận xét và giới hạn.",
+          "Nguồn dữ liệu và phần tham khảo được ghi đúng.",
+          "Đã bỏ thông tin riêng và nội dung không được phép chia sẻ."
+        ]
+      },
+      {
+        "title": "Chốt bản ứng tuyển và một việc cải thiện tiếp",
+        "paragraphs": [
+          "Chọn bản CV phù hợp JD, kiểm tra yêu cầu nộp và lưu lại tệp đã gửi. Ghi ngày, vị trí, kênh và mốc phản hồi nếu có.",
+          "Bạn không cần đợi hồ sơ hoàn hảo mới cân nhắc ứng tuyển. Sau khi kiểm tra những phần cần thiết, chọn một việc cụ thể để tiếp tục cải thiện trong lúc theo dõi cơ hội, như hoàn thiện README hoặc luyện giải thích dự án."
+        ],
+        "table": {
+          "columns": [
+            "Tình trạng",
+            "Việc tiếp theo"
+          ],
+          "rows": [
+            [
+              "Đủ thông tin, link mở được, đúng JD",
+              "Nộp theo hướng dẫn và lưu bản đã gửi"
+            ],
+            [
+              "Có kết quả nhưng thiếu phép kiểm tra",
+              "Làm và lưu bước đối soát trước khi nhận đã kiểm tra"
+            ],
+            [
+              "Link chứa dữ liệu không được chia sẻ",
+              "Gỡ khỏi bản công khai, thay bằng bản phù hợp"
+            ],
+            [
+              "Chưa giải thích được kỹ năng đã ghi",
+              "Ôn lại hoặc sửa mức mô tả cho đúng"
+            ]
+          ]
+        }
+      }
+    ],
+    "takeaway": "Hoàn thiện hồ sơ là kiểm tra tính đúng, mức liên quan và khả năng truy cập; sau đó tiếp tục cải thiện bằng phản hồi cụ thể.",
+    "checklist": [
+      "CV và portfolio khớp thông tin.",
+      "Đã thử mở toàn bộ bằng chứng quan trọng.",
+      "Bản nộp đúng yêu cầu và được lưu lại.",
+      "Có một việc cụ thể để luyện tiếp."
+    ],
+    "practice": [
+      {
+        "prompt": "Rà hồ sơ của bạn và ghi ba mục: đã kiểm tra, cần sửa trước khi nộp, có thể cải thiện sau.",
+        "answer": "Ưu tiên thông tin sai, tệp/link hỏng, quyền chia sẻ và yêu cầu bắt buộc trước khi nộp. Trang trí và mở rộng dự án có thể tiếp tục sau. Lưu đúng bản đã gửi."
+      },
+      {
+        "prompt": "Khi nào đánh dấu hồ sơ sẵn sàng?",
+        "answer": "Khi thông tin đúng, bằng chứng liên quan xem được, không có lỗi cản việc đọc và bản nộp đáp ứng yêu cầu. Điều đó không bảo đảm kết quả tuyển dụng nhưng giúp bạn gửi hồ sơ có trách nhiệm."
+      }
+    ],
+    "opening": {
+      "question": "Trước khi chốt bản nộp, em muốn kiểm tra những gì?",
+      "answer": "Em kiểm tra thông tin, bằng chứng, quyền xem và yêu cầu nộp. Sau khi lưu bản đã gửi, em chọn một việc để cải thiện tiếp.",
+      "description": "Tình huống học tập giữa Sếp Dưa và Dừa; các hồ sơ, công ty và số liệu trong bài đều là minh họa."
+    }
+  }
+]

@@ -1,0 +1,2113 @@
+[
+  {
+    "id": "sql-retail-banking-01",
+    "number": "01",
+    "track": "level-1",
+    "title": "Tài khoản VND đang hoạt động",
+    "concept": "Lấy mã tài khoản, mã khách hàng và loại tài khoản từ accounts cho các tài khoản đáp ứng điều kiện.",
+    "instruction": "Báo cáo vận hành cuối tháng chỉ cần các tài khoản tiền đồng còn đang hoạt động. Danh sách này sẽ được dùng để đối chiếu thông tin chủ tài khoản.\n\nYêu cầu: Lấy mã tài khoản, mã khách hàng và loại tài khoản từ accounts cho các tài khoản đáp ứng điều kiện.\n\nKết quả cần có các cột: account_id, customer_id, account_type.\n\nQuy tắc:\nChỉ lấy currency = 'VND' và account_status = 'ACTIVE' trong dữ liệu hiện có.\nMỗi tài khoản một dòng; chưa cần lấy số dư hoặc lịch sử giao dịch.",
+    "answer": "SELECT\n    account_id,\n    customer_id,\n    account_type\nFROM\n    accounts\nWHERE\n    currency = 'VND'\n    AND account_status = 'ACTIVE';",
+    "hint": "Lọc cả tiền tệ và trạng thái, không chỉ loại tài khoản.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo vận hành cuối tháng chỉ cần các tài khoản tiền đồng còn đang hoạt động. Danh sách này sẽ được dùng để đối chiếu thông tin chủ tài khoản.",
+      "task": "Lấy mã tài khoản, mã khách hàng và loại tài khoản từ accounts cho các tài khoản đáp ứng điều kiện.",
+      "rules": [
+        "Chỉ lấy currency = 'VND' và account_status = 'ACTIVE' trong dữ liệu hiện có.",
+        "Mỗi tài khoản một dòng; chưa cần lấy số dư hoặc lịch sử giao dịch."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "account_type",
+          "description": "Loại tài khoản."
+        }
+      ],
+      "sources": [
+        "accounts"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-02",
+    "number": "02",
+    "track": "level-1",
+    "title": "Quy mô từng phân khúc",
+    "concept": "Đếm số khách trong customers theo segment.",
+    "instruction": "Trước khi phân tích tiền gửi, bộ phận ngân hàng bán lẻ muốn biết mỗi phân khúc hiện có bao nhiêu khách hàng.\n\nYêu cầu: Đếm số khách trong customers theo segment.\n\nKết quả cần có các cột: segment, customers.\n\nQuy tắc:\nTính toàn bộ khách hàng đang lưu, không lọc trạng thái hay ngày tham gia.\nMỗi khách tính một lần, dù người đó có nhiều tài khoản. Chỉ trả về phân khúc có khách.",
+    "answer": "SELECT\n    segment,\n    COUNT(*) customers\nFROM\n    customers\nGROUP BY\n    segment;",
+    "hint": "Một khách có thể có nhiều tài khoản.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Trước khi phân tích tiền gửi, bộ phận ngân hàng bán lẻ muốn biết mỗi phân khúc hiện có bao nhiêu khách hàng.",
+      "task": "Đếm số khách trong customers theo segment.",
+      "rules": [
+        "Tính toàn bộ khách hàng đang lưu, không lọc trạng thái hay ngày tham gia.",
+        "Mỗi khách tính một lần, dù người đó có nhiều tài khoản. Chỉ trả về phân khúc có khách."
+      ],
+      "outputs": [
+        {
+          "name": "segment",
+          "description": "Phân khúc khách hàng theo yêu cầu của bài."
+        },
+        {
+          "name": "customers",
+          "description": "Số khách hàng thuộc nhóm đang xét."
+        }
+      ],
+      "sources": [
+        "customers"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-03",
+    "number": "03",
+    "track": "level-1",
+    "title": "Tài khoản theo chi nhánh",
+    "concept": "Với mỗi branch_id trong branches, đếm số tài khoản thuộc chi nhánh đó.",
+    "instruction": "Quản lý mạng lưới cần đối chiếu số tài khoản đã được mở tại từng chi nhánh, kể cả chi nhánh chưa có tài khoản nào.\n\nYêu cầu: Với mỗi branch_id trong branches, đếm số tài khoản thuộc chi nhánh đó.\n\nKết quả cần có các cột: branch_id, accounts.\n\nQuy tắc:\nGiữ tất cả chi nhánh; chi nhánh chưa có tài khoản nhận accounts = 0.\nTính mọi tài khoản, không lọc tiền tệ hoặc trạng thái.",
+    "answer": "SELECT\n    b.branch_id,\n    COUNT(a.account_id) accounts\nFROM\n    branches b\n    LEFT JOIN accounts a ON a.branch_id = b.branch_id\nGROUP BY\n    b.branch_id;",
+    "hint": "LEFT JOIN từ branches; COUNT khóa tài khoản thay vì COUNT(*).",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý mạng lưới cần đối chiếu số tài khoản đã được mở tại từng chi nhánh, kể cả chi nhánh chưa có tài khoản nào.",
+      "task": "Với mỗi branch_id trong branches, đếm số tài khoản thuộc chi nhánh đó.",
+      "rules": [
+        "Giữ tất cả chi nhánh; chi nhánh chưa có tài khoản nhận accounts = 0.",
+        "Tính mọi tài khoản, không lọc tiền tệ hoặc trạng thái."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "accounts",
+          "description": "Số tài khoản của chi nhánh."
+        }
+      ],
+      "sources": [
+        "branches",
+        "accounts"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-04",
+    "number": "04",
+    "track": "level-1",
+    "title": "Giao dịch có hiệu lực trong tháng ba",
+    "concept": "Liệt kê từng giao dịch đã ghi sổ trong account_transactions, gồm mã giao dịch, tài khoản, số tiền và chiều tiền.",
+    "instruction": "Đội đối soát cần danh sách các bút toán đã có hiệu lực trong tháng 3 để kiểm tra với sổ giao dịch.\n\nYêu cầu: Liệt kê từng giao dịch đã ghi sổ trong account_transactions, gồm mã giao dịch, tài khoản, số tiền và chiều tiền.\n\nKết quả cần có các cột: transaction_id, account_id, amount, direction.\n\nQuy tắc:\nChỉ lấy transaction_status = 'POSTED', transaction_time từ 01/03/2026 đến trước 01/04/2026.\nGiữ mọi loại tiền. Mỗi giao dịch một dòng, chưa cộng gộp.\ndirection cho biết tiền vào hoặc ra; amount ở bước này giữ nguyên giá trị đã lưu.",
+    "answer": "SELECT\n    t.transaction_id,\n    t.account_id,\n    t.amount,\n    t.direction\nFROM\n    account_transactions t\nWHERE\n    t.transaction_status = 'POSTED'\n    AND t.transaction_time >= '2026-03-01'\n    AND t.transaction_time < '2026-04-01';",
+    "hint": "Dùng khoảng ngày nửa mở và loại PENDING/REVERSED.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát cần danh sách các bút toán đã có hiệu lực trong tháng 3 để kiểm tra với sổ giao dịch.",
+      "task": "Liệt kê từng giao dịch đã ghi sổ trong account_transactions, gồm mã giao dịch, tài khoản, số tiền và chiều tiền.",
+      "rules": [
+        "Chỉ lấy transaction_status = 'POSTED', transaction_time từ 01/03/2026 đến trước 01/04/2026.",
+        "Giữ mọi loại tiền. Mỗi giao dịch một dòng, chưa cộng gộp.",
+        "direction cho biết tiền vào hoặc ra; amount ở bước này giữ nguyên giá trị đã lưu."
+      ],
+      "outputs": [
+        {
+          "name": "transaction_id",
+          "description": "Mã giao dịch."
+        },
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "amount",
+          "description": "Giá trị giao dịch giữ nguyên đơn vị tiền của tài khoản."
+        },
+        {
+          "name": "direction",
+          "description": "Chiều tiền: IN là tiền vào, OUT là tiền ra."
+        }
+      ],
+      "sources": [
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-05",
+    "number": "05",
+    "track": "level-1",
+    "title": "Dòng tiền ròng mỗi tài khoản",
+    "concept": "Tính dòng tiền ròng theo từng tài khoản VND bằng tiền vào trừ tiền ra.",
+    "instruction": "Chuyên viên muốn biết trong tháng 3, giao dịch đã làm tiền trên mỗi tài khoản tăng hay giảm bao nhiêu.\n\nYêu cầu: Tính dòng tiền ròng theo từng tài khoản VND bằng tiền vào trừ tiền ra.\n\nKết quả cần có các cột: account_id, net_flow_vnd.\n\nQuy tắc:\nChỉ lấy bút toán POSTED trong tháng 3/2026, trên accounts có currency = 'VND'.\ndirection = 'IN' thì cộng amount; direction = 'OUT' thì trừ amount.\nChỉ trả về tài khoản có ít nhất một giao dịch phù hợp, không lọc thêm trạng thái tài khoản.",
+    "answer": "SELECT\n    a.account_id,\n    SUM(\n        CASE\n            WHEN t.direction = 'IN' THEN t.amount\n            ELSE - t.amount\n        END\n    ) net_flow_vnd\nFROM\n    accounts a\n    JOIN account_transactions t ON t.account_id = a.account_id\nWHERE\n    a.currency = 'VND'\n    AND t.transaction_status = 'POSTED'\n    AND t.transaction_time >= '2026-03-01'\n    AND t.transaction_time < '2026-04-01'\nGROUP BY\n    a.account_id;",
+    "hint": "Không SUM(amount) trực tiếp: hướng giao dịch quyết định dấu.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Chuyên viên muốn biết trong tháng 3, giao dịch đã làm tiền trên mỗi tài khoản tăng hay giảm bao nhiêu.",
+      "task": "Tính dòng tiền ròng theo từng tài khoản VND bằng tiền vào trừ tiền ra.",
+      "rules": [
+        "Chỉ lấy bút toán POSTED trong tháng 3/2026, trên accounts có currency = 'VND'.",
+        "direction = 'IN' thì cộng amount; direction = 'OUT' thì trừ amount.",
+        "Chỉ trả về tài khoản có ít nhất một giao dịch phù hợp, không lọc thêm trạng thái tài khoản."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "net_flow_vnd",
+          "description": "Tiền vào trừ tiền ra của tài khoản trong phạm vi bài, VND."
+        }
+      ],
+      "example": "Một tài khoản có tiền vào 3.000.000 VND và tiền ra 800.000 VND trong tập bút toán phù hợp: dòng tiền ròng là 2.200.000 VND.",
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-06",
+    "number": "06",
+    "track": "level-1",
+    "title": "Chi tiêu thẻ theo nhóm cửa hàng",
+    "concept": "Cộng giá trị giao dịch thẻ thành công theo merchant_category.",
+    "instruction": "Khối thẻ cần biết khách hàng đã chi bao nhiêu cho từng nhóm cửa hàng trong quý I.\n\nYêu cầu: Cộng giá trị giao dịch thẻ thành công theo merchant_category.\n\nKết quả cần có các cột: merchant_category, spend_vnd.\n\nQuy tắc:\nChỉ lấy card_transactions có trạng thái SUCCESS, từ 01/01/2026 đến trước 01/04/2026.\nChỉ tính thẻ thuộc tài khoản VND; xác định tiền tệ qua tài khoản gắn với thẻ.\nĐây là chi tiêu từ nguồn giao dịch thẻ. Không cộng thêm account_transactions vào cùng chỉ số.",
+    "answer": "SELECT\n    t.merchant_category,\n    SUM(t.amount) spend_vnd\nFROM\n    card_transactions t\n    JOIN cards c ON c.card_id = t.card_id\n    JOIN accounts a ON a.account_id = c.account_id\nWHERE\n    t.transaction_status = 'SUCCESS'\n    AND t.transaction_time >= '2026-01-01'\n    AND t.transaction_time < '2026-04-01'\n    AND a.currency = 'VND'\nGROUP BY\n    t.merchant_category;",
+    "hint": "Theo khóa card → account để xác định tiền tệ.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối thẻ cần biết khách hàng đã chi bao nhiêu cho từng nhóm cửa hàng trong quý I.",
+      "task": "Cộng giá trị giao dịch thẻ thành công theo merchant_category.",
+      "rules": [
+        "Chỉ lấy card_transactions có trạng thái SUCCESS, từ 01/01/2026 đến trước 01/04/2026.",
+        "Chỉ tính thẻ thuộc tài khoản VND; xác định tiền tệ qua tài khoản gắn với thẻ.",
+        "Đây là chi tiêu từ nguồn giao dịch thẻ. Không cộng thêm account_transactions vào cùng chỉ số."
+      ],
+      "outputs": [
+        {
+          "name": "merchant_category",
+          "description": "Nhóm cửa hàng theo dữ liệu giao dịch thẻ."
+        },
+        {
+          "name": "spend_vnd",
+          "description": "Tổng chi tiêu thẻ phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "cards",
+        "card_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-07",
+    "number": "07",
+    "track": "level-1",
+    "title": "Tiết kiệm còn hiệu lực ngày báo cáo",
+    "concept": "Lấy mã sổ, chủ sổ và tiền gốc của các sổ VND còn hiệu lực ngày 31/03/2026.",
+    "instruction": "Khối huy động cần danh sách sổ tiết kiệm còn trong thời hạn gửi tại cuối ngày báo cáo.\n\nYêu cầu: Lấy mã sổ, chủ sổ và tiền gốc của các sổ VND còn hiệu lực ngày 31/03/2026.\n\nKết quả cần có các cột: deposit_id, customer_id, principal_amount.\n\nQuy tắc:\nSổ còn hiệu lực khi start_date <= 31/03/2026 và maturity_date > 31/03/2026.\nLoại sổ có trạng thái CANCELLED. Không chỉ dựa vào nhãn trạng thái để xác định thời hạn.\nMỗi sổ một dòng; principal_amount là tiền gốc, chưa cộng lãi.",
+    "answer": "SELECT\n    d.deposit_id,\n    d.customer_id,\n    d.principal_amount\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\nWHERE\n    a.currency = 'VND'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date > '2026-03-31'\n    AND d.deposit_status <> 'CANCELLED';",
+    "hint": "Đừng chỉ lọc ACTIVE: cần kiểm tra khoảng thời gian.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối huy động cần danh sách sổ tiết kiệm còn trong thời hạn gửi tại cuối ngày báo cáo.",
+      "task": "Lấy mã sổ, chủ sổ và tiền gốc của các sổ VND còn hiệu lực ngày 31/03/2026.",
+      "rules": [
+        "Sổ còn hiệu lực khi start_date <= 31/03/2026 và maturity_date > 31/03/2026.",
+        "Loại sổ có trạng thái CANCELLED. Không chỉ dựa vào nhãn trạng thái để xác định thời hạn.",
+        "Mỗi sổ một dòng; principal_amount là tiền gốc, chưa cộng lãi."
+      ],
+      "outputs": [
+        {
+          "name": "deposit_id",
+          "description": "Mã sổ tiết kiệm."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "principal_amount",
+          "description": "Tiền gốc của sổ tiết kiệm, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-08",
+    "number": "08",
+    "track": "level-1",
+    "title": "Số dư bình quân ngày tháng ba",
+    "concept": "Tính trung bình closing_balance của từng tài khoản VND trong tháng 3/2026.",
+    "instruction": "Đội phân tích cần số dư bình quân ngày của từng tài khoản tiền đồng để mô tả mức tiền khách duy trì trong tháng.\n\nYêu cầu: Tính trung bình closing_balance của từng tài khoản VND trong tháng 3/2026.\n\nKết quả cần có các cột: account_id, average_balance_vnd.\n\nQuy tắc:\nChỉ dùng các ngày có bản ghi trong account_balance_daily, từ 01/03 đến trước 01/04/2026.\nKhông tự thêm số dư 0 cho những ngày chưa mở tài khoản hoặc chưa có bản ghi.\nTrả average_balance_vnd với 2 chữ số thập phân; không lấy số dư cuối tháng thay cho bình quân.",
+    "answer": "SELECT\n    a.account_id,\n    CAST(AVG(b.closing_balance) AS DECIMAL(18, 2)) average_balance_vnd\nFROM\n    accounts a\n    JOIN account_balance_daily b ON b.account_id = a.account_id\nWHERE\n    a.currency = 'VND'\n    AND b.balance_date >= '2026-03-01'\n    AND b.balance_date < '2026-04-01'\nGROUP BY\n    a.account_id;",
+    "hint": "AVG trên từng ngày, không lấy trung bình tổng tháng của nhiều tài khoản.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội phân tích cần số dư bình quân ngày của từng tài khoản tiền đồng để mô tả mức tiền khách duy trì trong tháng.",
+      "task": "Tính trung bình closing_balance của từng tài khoản VND trong tháng 3/2026.",
+      "rules": [
+        "Chỉ dùng các ngày có bản ghi trong account_balance_daily, từ 01/03 đến trước 01/04/2026.",
+        "Không tự thêm số dư 0 cho những ngày chưa mở tài khoản hoặc chưa có bản ghi.",
+        "Trả average_balance_vnd với 2 chữ số thập phân; không lấy số dư cuối tháng thay cho bình quân."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "average_balance_vnd",
+          "description": "Số dư cuối ngày bình quân của tài khoản, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-09",
+    "number": "09",
+    "track": "level-1",
+    "title": "Sổ sắp đáo hạn đầu tháng tư",
+    "concept": "Liệt kê mã sổ, ngày đáo hạn và tiền gốc cho các sổ đủ điều kiện.",
+    "instruction": "Đội chăm sóc chuẩn bị liên hệ các khách có sổ tiết kiệm sắp đáo hạn trong tuần đầu tháng 4.\n\nYêu cầu: Liệt kê mã sổ, ngày đáo hạn và tiền gốc cho các sổ đủ điều kiện.\n\nKết quả cần có các cột: deposit_id, maturity_date, principal_amount.\n\nQuy tắc:\nChỉ sổ VND, chưa CANCELLED và đã bắt đầu gửi chậm nhất ngày 31/03/2026.\nNgày đáo hạn từ 01/04/2026 đến trước 08/04/2026.\nMỗi sổ một dòng; chưa cộng các sổ của cùng khách hàng.",
+    "answer": "SELECT\n    d.deposit_id,\n    d.maturity_date,\n    d.principal_amount\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\nWHERE\n    a.currency = 'VND'\n    AND d.deposit_status <> 'CANCELLED'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date >= '2026-04-01'\n    AND d.maturity_date < '2026-04-08';",
+    "hint": "Lịch đáo hạn là tương lai; không lấy sổ đã hủy.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc chuẩn bị liên hệ các khách có sổ tiết kiệm sắp đáo hạn trong tuần đầu tháng 4.",
+      "task": "Liệt kê mã sổ, ngày đáo hạn và tiền gốc cho các sổ đủ điều kiện.",
+      "rules": [
+        "Chỉ sổ VND, chưa CANCELLED và đã bắt đầu gửi chậm nhất ngày 31/03/2026.",
+        "Ngày đáo hạn từ 01/04/2026 đến trước 08/04/2026.",
+        "Mỗi sổ một dòng; chưa cộng các sổ của cùng khách hàng."
+      ],
+      "outputs": [
+        {
+          "name": "deposit_id",
+          "description": "Mã sổ tiết kiệm."
+        },
+        {
+          "name": "maturity_date",
+          "description": "Ngày sổ tiết kiệm đáo hạn."
+        },
+        {
+          "name": "principal_amount",
+          "description": "Tiền gốc của sổ tiết kiệm, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-10",
+    "number": "10",
+    "track": "level-1",
+    "title": "Khách hàng chưa mở tài khoản",
+    "concept": "Lấy mã và họ tên các khách trong customers chưa có bất kỳ dòng nào trong accounts.",
+    "instruction": "Một số khách đã có hồ sơ trong hệ thống nhưng chưa mở tài khoản. Đội chăm sóc cần danh sách này để rà soát bước đăng ký còn thiếu.\n\nYêu cầu: Lấy mã và họ tên các khách trong customers chưa có bất kỳ dòng nào trong accounts.\n\nKết quả cần có các cột: customer_id, full_name.\n\nQuy tắc:\nXét tất cả khách, không lọc trạng thái hoặc ngày tham gia.\nKhách có tài khoản số dư 0 vẫn là đã có tài khoản và không thuộc danh sách này.",
+    "answer": "SELECT\n    c.customer_id,\n    c.full_name\nFROM\n    customers c\nWHERE\n    NOT EXISTS (\n        SELECT\n            1\n        FROM\n            accounts a\n        WHERE\n            a.customer_id = c.customer_id\n    );",
+    "hint": "Không có tài khoản khác với tài khoản có số dư 0.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Một số khách đã có hồ sơ trong hệ thống nhưng chưa mở tài khoản. Đội chăm sóc cần danh sách này để rà soát bước đăng ký còn thiếu.",
+      "task": "Lấy mã và họ tên các khách trong customers chưa có bất kỳ dòng nào trong accounts.",
+      "rules": [
+        "Xét tất cả khách, không lọc trạng thái hoặc ngày tham gia.",
+        "Khách có tài khoản số dư 0 vẫn là đã có tài khoản và không thuộc danh sách này."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "full_name",
+          "description": "Họ tên khách hàng."
+        }
+      ],
+      "sources": [
+        "customers",
+        "accounts"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-11",
+    "number": "11",
+    "track": "level-2",
+    "title": "Tiền gửi kỳ hạn theo chi nhánh",
+    "concept": "Với mỗi chi nhánh, cộng tiền gốc các sổ VND còn hiệu lực ngày 31/03/2026.",
+    "instruction": "Khối huy động muốn phân bổ số tiền gửi kỳ hạn còn hiệu lực về chi nhánh quản lý tài khoản nguồn.\n\nYêu cầu: Với mỗi chi nhánh, cộng tiền gốc các sổ VND còn hiệu lực ngày 31/03/2026.\n\nKết quả cần có các cột: branch_id, term_principal_vnd.\n\nQuy tắc:\nSổ không CANCELLED, start_date <= 31/03 và maturity_date > 31/03/2026.\nXác định branch_id qua tài khoản nguồn của sổ; không yêu cầu tài khoản nguồn đang ACTIVE.\nGiữ mọi chi nhánh, chưa có tiền gửi phù hợp thì term_principal_vnd = 0.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            a.branch_id,\n            SUM(d.principal_amount) principal\n        FROM\n            term_deposits d\n            JOIN accounts a ON a.account_id = d.account_id\n        WHERE\n            a.currency = 'VND'\n            AND d.start_date <= '2026-03-31'\n            AND d.maturity_date > '2026-03-31'\n            AND d.deposit_status <> 'CANCELLED'\n        GROUP BY\n            a.branch_id\n    )\nSELECT\n    b.branch_id,\n    COALESCE(x.principal, 0) term_principal_vnd\nFROM\n    branches b\n    LEFT JOIN x ON x.branch_id = b.branch_id;",
+    "hint": "Tổng hợp tiền gửi trước, rồi LEFT JOIN vào danh sách chi nhánh.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối huy động muốn phân bổ số tiền gửi kỳ hạn còn hiệu lực về chi nhánh quản lý tài khoản nguồn.",
+      "task": "Với mỗi chi nhánh, cộng tiền gốc các sổ VND còn hiệu lực ngày 31/03/2026.",
+      "rules": [
+        "Sổ không CANCELLED, start_date <= 31/03 và maturity_date > 31/03/2026.",
+        "Xác định branch_id qua tài khoản nguồn của sổ; không yêu cầu tài khoản nguồn đang ACTIVE.",
+        "Giữ mọi chi nhánh, chưa có tiền gửi phù hợp thì term_principal_vnd = 0."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "term_principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm kỳ hạn phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "branches",
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-12",
+    "number": "12",
+    "track": "level-2",
+    "title": "Tổng tài sản huy động của từng khách",
+    "concept": "Tính số dư tài khoản, tiền gốc tiết kiệm và tổng hai khoản cho từng khách hàng.",
+    "instruction": "Đội chăm sóc cần một dòng cho mỗi khách, thể hiện số tiền đang nằm trên tài khoản và trong sổ tiết kiệm.\n\nYêu cầu: Tính số dư tài khoản, tiền gốc tiết kiệm và tổng hai khoản cho từng khách hàng.\n\nKết quả cần có các cột: customer_id, demand_balance_vnd, term_principal_vnd, total_assets_vnd.\n\nQuy tắc:\ndemand_balance_vnd lấy closing_balance ngày 31/03/2026 của tài khoản ACTIVE, VND.\nterm_principal_vnd là tiền gốc sổ VND không CANCELLED, đã bắt đầu và chưa đáo hạn tại 31/03; không yêu cầu tài khoản nguồn ACTIVE.\nGiữ mọi khách; nguồn nào chưa có dữ liệu thì tính 0. total_assets_vnd là tổng hai nguồn, không cộng chi tiêu thẻ.\nMỗi khoản tiền chỉ tính một lần dù khách có nhiều tài khoản và nhiều sổ.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            a.customer_id,\n            SUM(b.closing_balance) bal\n        FROM\n            accounts a\n            JOIN account_balance_daily b ON b.account_id = a.account_id\n            AND b.balance_date = '2026-03-31'\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n        GROUP BY\n            a.customer_id\n    ),\n    d AS (\n        SELECT\n            d.customer_id,\n            SUM(d.principal_amount) principal\n        FROM\n            term_deposits d\n            JOIN accounts a ON a.account_id = d.account_id\n        WHERE\n            a.currency = 'VND'\n            AND d.start_date <= '2026-03-31'\n            AND d.maturity_date > '2026-03-31'\n            AND d.deposit_status <> 'CANCELLED'\n        GROUP BY\n            d.customer_id\n    )\nSELECT\n    c.customer_id,\n    COALESCE(b.bal, 0) demand_balance_vnd,\n    COALESCE(d.principal, 0) term_principal_vnd,\n    COALESCE(b.bal, 0) + COALESCE(d.principal, 0) total_assets_vnd\nFROM\n    customers c\n    LEFT JOIN b ON b.customer_id = c.customer_id\n    LEFT JOIN d ON d.customer_id = c.customer_id;",
+    "hint": "Tổng hợp hai nguồn riêng theo customer trước khi nối.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc cần một dòng cho mỗi khách, thể hiện số tiền đang nằm trên tài khoản và trong sổ tiết kiệm.",
+      "task": "Tính số dư tài khoản, tiền gốc tiết kiệm và tổng hai khoản cho từng khách hàng.",
+      "rules": [
+        "demand_balance_vnd lấy closing_balance ngày 31/03/2026 của tài khoản ACTIVE, VND.",
+        "term_principal_vnd là tiền gốc sổ VND không CANCELLED, đã bắt đầu và chưa đáo hạn tại 31/03; không yêu cầu tài khoản nguồn ACTIVE.",
+        "Giữ mọi khách; nguồn nào chưa có dữ liệu thì tính 0. total_assets_vnd là tổng hai nguồn, không cộng chi tiêu thẻ.",
+        "Mỗi khoản tiền chỉ tính một lần dù khách có nhiều tài khoản và nhiều sổ."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "demand_balance_vnd",
+          "description": "Tổng số dư tài khoản phù hợp tại ngày báo cáo, VND."
+        },
+        {
+          "name": "term_principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm kỳ hạn phù hợp, VND."
+        },
+        {
+          "name": "total_assets_vnd",
+          "description": "Tổng số dư tài khoản và tiền gốc tiết kiệm phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "customers",
+        "accounts",
+        "term_deposits",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-13",
+    "number": "13",
+    "track": "level-2",
+    "title": "CASA theo chi nhánh",
+    "concept": "Với từng chi nhánh, tính tiền gửi không kỳ hạn, tiền gửi kỳ hạn và tỷ lệ CASA tại 31/03/2026.",
+    "instruction": "Quản lý chi nhánh muốn biết tiền gửi không kỳ hạn chiếm bao nhiêu trong tổng nguồn huy động theo định nghĩa của bài.\n\nYêu cầu: Với từng chi nhánh, tính tiền gửi không kỳ hạn, tiền gửi kỳ hạn và tỷ lệ CASA tại 31/03/2026.\n\nKết quả cần có các cột: branch_id, casa_balance_vnd, term_principal_vnd, casa_pct.\n\nQuy tắc:\nCASA trong bài là closing_balance của tài khoản CURRENT hoặc SAVINGS, đang ACTIVE và dùng VND, tại 31/03/2026.\nTiền kỳ hạn là tiền gốc sổ VND không CANCELLED, start_date <= 31/03 và maturity_date > 31/03, gắn về chi nhánh tài khoản nguồn.\ncasa_pct = 100 × casa_balance_vnd / (casa_balance_vnd + term_principal_vnd), làm tròn 2 chữ số thập phân.\nGiữ mọi chi nhánh, tiền chưa có tính 0. Tổng tiền bằng 0 thì tỷ lệ trả NULL.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            a.branch_id,\n            SUM(b.closing_balance) bal\n        FROM\n            accounts a\n            JOIN account_balance_daily b ON b.account_id = a.account_id\n            AND b.balance_date = '2026-03-31'\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n            AND a.account_type IN ('CURRENT', 'SAVINGS')\n        GROUP BY\n            a.branch_id\n    ),\n    d AS (\n        SELECT\n            a.branch_id,\n            SUM(d.principal_amount) principal\n        FROM\n            term_deposits d\n            JOIN accounts a ON a.account_id = d.account_id\n        WHERE\n            a.currency = 'VND'\n            AND d.start_date <= '2026-03-31'\n            AND d.maturity_date > '2026-03-31'\n            AND d.deposit_status <> 'CANCELLED'\n        GROUP BY\n            a.branch_id\n    )\nSELECT\n    x.branch_id,\n    COALESCE(b.bal, 0) casa_balance_vnd,\n    COALESCE(d.principal, 0) term_principal_vnd,\n    CAST(\n        100.0 * COALESCE(b.bal, 0) / NULLIF(COALESCE(b.bal, 0) + COALESCE(d.principal, 0), 0) AS DECIMAL(18, 2)\n    ) casa_pct\nFROM\n    branches x\n    LEFT JOIN b ON b.branch_id = x.branch_id\n    LEFT JOIN d ON d.branch_id = x.branch_id;",
+    "hint": "CASA là tỷ lệ số dư, không phải tỷ lệ số tài khoản.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý chi nhánh muốn biết tiền gửi không kỳ hạn chiếm bao nhiêu trong tổng nguồn huy động theo định nghĩa của bài.",
+      "task": "Với từng chi nhánh, tính tiền gửi không kỳ hạn, tiền gửi kỳ hạn và tỷ lệ CASA tại 31/03/2026.",
+      "rules": [
+        "CASA trong bài là closing_balance của tài khoản CURRENT hoặc SAVINGS, đang ACTIVE và dùng VND, tại 31/03/2026.",
+        "Tiền kỳ hạn là tiền gốc sổ VND không CANCELLED, start_date <= 31/03 và maturity_date > 31/03, gắn về chi nhánh tài khoản nguồn.",
+        "casa_pct = 100 × casa_balance_vnd / (casa_balance_vnd + term_principal_vnd), làm tròn 2 chữ số thập phân.",
+        "Giữ mọi chi nhánh, tiền chưa có tính 0. Tổng tiền bằng 0 thì tỷ lệ trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "casa_balance_vnd",
+          "description": "Tổng tiền gửi không kỳ hạn theo định nghĩa trong bài, VND."
+        },
+        {
+          "name": "term_principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm kỳ hạn phù hợp, VND."
+        },
+        {
+          "name": "casa_pct",
+          "description": "Tỷ lệ tiền gửi không kỳ hạn trên tổng hai nguồn huy động, %."
+        }
+      ],
+      "example": "Tiền không kỳ hạn 100 triệu, tiền gửi kỳ hạn 300 triệu: CASA = 100 / (100 + 300) × 100 = 25%.",
+      "sources": [
+        "branches",
+        "accounts",
+        "term_deposits",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-14",
+    "number": "14",
+    "track": "level-2",
+    "title": "Tài khoản không giao dịch trong 30 ngày",
+    "concept": "Lấy mã tài khoản và mã khách hàng của tài khoản VND, ACTIVE, mở trước 02/03/2026 và không có bút toán POSTED trong khoảng kiểm tra.",
+    "instruction": "Đội vận hành muốn rà soát các tài khoản đã mở đủ lâu nhưng không có giao dịch ghi sổ trong 30 ngày gần nhất.\n\nYêu cầu: Lấy mã tài khoản và mã khách hàng của tài khoản VND, ACTIVE, mở trước 02/03/2026 và không có bút toán POSTED trong khoảng kiểm tra.\n\nKết quả cần có các cột: account_id, customer_id.\n\nQuy tắc:\nKhoảng kiểm tra là từ 02/03/2026 đến trước 01/04/2026.\nTài khoản chưa từng giao dịch cũng được lấy nếu đã mở trước 02/03.\nChỉ bút toán POSTED mới được xem là có hoạt động; PENDING hoặc REVERSED không làm tài khoản bị loại.",
+    "answer": "SELECT\n    a.account_id,\n    a.customer_id\nFROM\n    accounts a\nWHERE\n    a.currency = 'VND'\n    AND a.account_status = 'ACTIVE'\n    AND a.opened_at < '2026-03-02'\n    AND NOT EXISTS (\n        SELECT\n            1\n        FROM\n            account_transactions t\n        WHERE\n            t.account_id = a.account_id\n            AND t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-03-02'\n            AND t.transaction_time < '2026-04-01'\n    );",
+    "hint": "Dùng NOT EXISTS, không để WHERE trên bảng phải làm mất khách không giao dịch.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành muốn rà soát các tài khoản đã mở đủ lâu nhưng không có giao dịch ghi sổ trong 30 ngày gần nhất.",
+      "task": "Lấy mã tài khoản và mã khách hàng của tài khoản VND, ACTIVE, mở trước 02/03/2026 và không có bút toán POSTED trong khoảng kiểm tra.",
+      "rules": [
+        "Khoảng kiểm tra là từ 02/03/2026 đến trước 01/04/2026.",
+        "Tài khoản chưa từng giao dịch cũng được lấy nếu đã mở trước 02/03.",
+        "Chỉ bút toán POSTED mới được xem là có hoạt động; PENDING hoặc REVERSED không làm tài khoản bị loại."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-15",
+    "number": "15",
+    "track": "level-2",
+    "title": "Thẻ có giao dịch trong 30 ngày đầu",
+    "concept": "Với các thẻ đủ thời gian theo dõi, lấy thời điểm giao dịch SUCCESS đầu tiên trong 30 ngày kể từ lúc phát hành.",
+    "instruction": "Khối thẻ muốn kiểm tra việc sử dụng trong tháng đầu sau phát hành, thay vì chỉ nhìn nhãn thẻ đang hoạt động.\n\nYêu cầu: Với các thẻ đủ thời gian theo dõi, lấy thời điểm giao dịch SUCCESS đầu tiên trong 30 ngày kể từ lúc phát hành.\n\nKết quả cần có các cột: card_id, first_success_time.\n\nQuy tắc:\nChỉ xét thẻ issued_at trước 02/03/2026 để đủ 30 ngày quan sát.\nGiao dịch phải từ issued_at trở đi và trước issued_at cộng 30 ngày, có trạng thái SUCCESS.\nGiữ mọi tiền tệ; chỉ trả về thẻ có giao dịch thỏa điều kiện, mỗi thẻ một dòng.",
+    "answer": "SELECT\n    c.card_id,\n    MIN(t.transaction_time) first_success_time\nFROM\n    cards c\n    JOIN card_transactions t ON t.card_id = c.card_id\n    AND t.transaction_time >= c.issued_at\n    AND t.transaction_time < DATEADD(day, 30, c.issued_at)\nWHERE\n    c.issued_at < '2026-03-02'\n    AND t.transaction_status = 'SUCCESS'\nGROUP BY\n    c.card_id;",
+    "hint": "Không coi card_status ACTIVE là đã giao dịch.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối thẻ muốn kiểm tra việc sử dụng trong tháng đầu sau phát hành, thay vì chỉ nhìn nhãn thẻ đang hoạt động.",
+      "task": "Với các thẻ đủ thời gian theo dõi, lấy thời điểm giao dịch SUCCESS đầu tiên trong 30 ngày kể từ lúc phát hành.",
+      "rules": [
+        "Chỉ xét thẻ issued_at trước 02/03/2026 để đủ 30 ngày quan sát.",
+        "Giao dịch phải từ issued_at trở đi và trước issued_at cộng 30 ngày, có trạng thái SUCCESS.",
+        "Giữ mọi tiền tệ; chỉ trả về thẻ có giao dịch thỏa điều kiện, mỗi thẻ một dòng."
+      ],
+      "outputs": [
+        {
+          "name": "card_id",
+          "description": "Mã thẻ."
+        },
+        {
+          "name": "first_success_time",
+          "description": "Thời điểm giao dịch thẻ SUCCESS đầu tiên phù hợp."
+        }
+      ],
+      "sources": [
+        "cards",
+        "card_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-16",
+    "number": "16",
+    "track": "level-2",
+    "title": "Ba khách có tiền gửi kỳ hạn lớn nhất",
+    "concept": "Cộng tiền gốc sổ hợp lệ theo khách rồi lấy tối đa 3 khách cao nhất.",
+    "instruction": "Đội chăm sóc khách hàng ưu tiên cần danh sách ba khách có tổng tiền gửi kỳ hạn lớn nhất tại cuối tháng.\n\nYêu cầu: Cộng tiền gốc sổ hợp lệ theo khách rồi lấy tối đa 3 khách cao nhất.\n\nKết quả cần có các cột: customer_id, principal_vnd.\n\nQuy tắc:\nChỉ sổ VND không CANCELLED, start_date <= 31/03/2026 và maturity_date > 31/03/2026.\nSắp principal_vnd giảm dần; nếu bằng nhau, customer_id tăng dần.\nKết quả phải theo đúng thứ tự này. Chọn theo tổng tiền của khách, không theo từng sổ riêng.",
+    "answer": "SELECT\n    TOP 3 d.customer_id,\n    SUM(d.principal_amount) principal_vnd\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\nWHERE\n    a.currency = 'VND'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date > '2026-03-31'\n    AND d.deposit_status <> 'CANCELLED'\nGROUP BY\n    d.customer_id\nORDER BY\n    principal_vnd DESC,\n    d.customer_id;",
+    "hint": "Tổng hợp theo khách rồi mới TOP; khóa phụ làm top ổn định.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": true,
+    "brief": {
+      "scenario": "Đội chăm sóc khách hàng ưu tiên cần danh sách ba khách có tổng tiền gửi kỳ hạn lớn nhất tại cuối tháng.",
+      "task": "Cộng tiền gốc sổ hợp lệ theo khách rồi lấy tối đa 3 khách cao nhất.",
+      "rules": [
+        "Chỉ sổ VND không CANCELLED, start_date <= 31/03/2026 và maturity_date > 31/03/2026.",
+        "Sắp principal_vnd giảm dần; nếu bằng nhau, customer_id tăng dần.",
+        "Kết quả phải theo đúng thứ tự này. Chọn theo tổng tiền của khách, không theo từng sổ riêng."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm của khách, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-17",
+    "number": "17",
+    "track": "level-2",
+    "title": "Tham chiếu bị lặp trên cùng tài khoản",
+    "concept": "Nhóm bút toán theo account_id, reference_id và direction; trả về nhóm có nhiều hơn một bút toán POSTED trong quý I.",
+    "instruction": "Đội đối soát muốn tìm các mã tham chiếu xuất hiện lặp trên cùng tài khoản và cùng chiều tiền để kiểm tra thêm.\n\nYêu cầu: Nhóm bút toán theo account_id, reference_id và direction; trả về nhóm có nhiều hơn một bút toán POSTED trong quý I.\n\nKết quả cần có các cột: account_id, reference_id, direction, posted_count.\n\nQuy tắc:\nXét transaction_time từ 01/01/2026 đến trước 01/04/2026, chỉ trạng thái POSTED, mọi tiền tệ.\nposted_count là số bút toán trong đúng bộ ba khóa này.\nMột reference_id xuất hiện ở hai tài khoản khác nhau chưa đáp ứng điều kiện lặp của bài. Kết quả chỉ là danh sách cần đối chiếu.",
+    "answer": "SELECT\n    account_id,\n    reference_id,\n    direction,\n    COUNT(*) posted_count\nFROM\n    account_transactions\nWHERE\n    transaction_status = 'POSTED'\n    AND transaction_time >= '2026-01-01'\n    AND transaction_time < '2026-04-01'\nGROUP BY\n    account_id,\n    reference_id,\n    direction\nHAVING\n    COUNT(*) > 1;",
+    "hint": "reference_id không phải khóa duy nhất toàn hệ thống.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát muốn tìm các mã tham chiếu xuất hiện lặp trên cùng tài khoản và cùng chiều tiền để kiểm tra thêm.",
+      "task": "Nhóm bút toán theo account_id, reference_id và direction; trả về nhóm có nhiều hơn một bút toán POSTED trong quý I.",
+      "rules": [
+        "Xét transaction_time từ 01/01/2026 đến trước 01/04/2026, chỉ trạng thái POSTED, mọi tiền tệ.",
+        "posted_count là số bút toán trong đúng bộ ba khóa này.",
+        "Một reference_id xuất hiện ở hai tài khoản khác nhau chưa đáp ứng điều kiện lặp của bài. Kết quả chỉ là danh sách cần đối chiếu."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "reference_id",
+          "description": "Mã tham chiếu được lưu trên bút toán."
+        },
+        {
+          "name": "direction",
+          "description": "Chiều tiền: IN là tiền vào, OUT là tiền ra."
+        },
+        {
+          "name": "posted_count",
+          "description": "Số bút toán POSTED trong nhóm khóa đang kiểm tra."
+        }
+      ],
+      "sources": [
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-18",
+    "number": "18",
+    "track": "level-2",
+    "title": "Dòng tiền theo tháng đủ ba kỳ",
+    "concept": "Trả về tháng 1, 2 và 3/2026, với tổng tiền vào và tổng tiền ra của tài khoản VND.",
+    "instruction": "Báo cáo dòng tiền quý I cần đủ ba tháng để người đọc thấy cả tháng không phát sinh giao dịch.\n\nYêu cầu: Trả về tháng 1, 2 và 3/2026, với tổng tiền vào và tổng tiền ra của tài khoản VND.\n\nKết quả cần có các cột: month_start, inflow_vnd, outflow_vnd.\n\nQuy tắc:\nChỉ tính bút toán POSTED trong quý I. IN và OUT được cộng riêng, đều biểu diễn bằng số tiền dương.\nmonth_start lần lượt là 01/01, 01/02 và 01/03/2026.\nTháng không có giao dịch phù hợp có inflow_vnd và outflow_vnd bằng 0.",
+    "answer": "SELECT\n    m.month_start,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN t.direction = 'IN' THEN t.amount\n                ELSE 0\n            END\n        ),\n        0\n    ) inflow_vnd,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN t.direction = 'OUT' THEN t.amount\n                ELSE 0\n            END\n        ),\n        0\n    ) outflow_vnd\nFROM\n    (\n        VALUES\n            (CAST('2026-01-01' AS DATE)),\n            (CAST('2026-02-01' AS DATE)),\n            (CAST('2026-03-01' AS DATE))\n    ) m (month_start)\n    LEFT JOIN (\n        SELECT\n            t.*\n        FROM\n            account_transactions t\n            JOIN accounts a ON a.account_id = t.account_id\n        WHERE\n            a.currency = 'VND'\n            AND t.transaction_status = 'POSTED'\n    ) t ON t.transaction_time >= m.month_start\n    AND t.transaction_time < DATEADD(month, 1, m.month_start)\nGROUP BY\n    m.month_start;",
+    "hint": "Dùng danh sách tháng làm gốc để giữ tháng 0 giao dịch.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo dòng tiền quý I cần đủ ba tháng để người đọc thấy cả tháng không phát sinh giao dịch.",
+      "task": "Trả về tháng 1, 2 và 3/2026, với tổng tiền vào và tổng tiền ra của tài khoản VND.",
+      "rules": [
+        "Chỉ tính bút toán POSTED trong quý I. IN và OUT được cộng riêng, đều biểu diễn bằng số tiền dương.",
+        "month_start lần lượt là 01/01, 01/02 và 01/03/2026.",
+        "Tháng không có giao dịch phù hợp có inflow_vnd và outflow_vnd bằng 0."
+      ],
+      "outputs": [
+        {
+          "name": "month_start",
+          "description": "Ngày đầu tháng báo cáo."
+        },
+        {
+          "name": "inflow_vnd",
+          "description": "Tổng tiền vào trong tháng, VND."
+        },
+        {
+          "name": "outflow_vnd",
+          "description": "Tổng tiền ra trong tháng, biểu diễn bằng số dương, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-19",
+    "number": "19",
+    "track": "level-2",
+    "title": "Lãi minh họa của sổ tiết kiệm",
+    "concept": "Với mỗi sổ VND còn hiệu lực ngày 31/03/2026, ước tính tiền lãi cả kỳ từ tiền gốc, lãi suất năm và số tháng gửi.",
+    "instruction": "Chuyên viên mới cần kiểm tra cách đọc lãi suất lưu trong dữ liệu bằng một phép tính lãi đơn minh họa.\n\nYêu cầu: Với mỗi sổ VND còn hiệu lực ngày 31/03/2026, ước tính tiền lãi cả kỳ từ tiền gốc, lãi suất năm và số tháng gửi.\n\nKết quả cần có các cột: deposit_id, estimated_interest_vnd.\n\nQuy tắc:\nSổ không CANCELLED, start_date <= 31/03 và maturity_date > 31/03/2026.\nestimated_interest_vnd = principal_amount × interest_rate × term_months / 12, làm tròn 2 chữ số thập phân.\ninterest_rate đã là tỷ lệ năm: 0,045 nghĩa là 4,5%, không chia thêm cho 100.\nPhép tính phục vụ bài thực hành, không thay cho công thức tất toán sản phẩm thực tế.",
+    "answer": "SELECT\n    d.deposit_id,\n    CAST(\n        d.principal_amount * d.interest_rate * d.term_months / 12.0 AS DECIMAL(18, 2)\n    ) estimated_interest_vnd\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\nWHERE\n    a.currency = 'VND'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date > '2026-03-31'\n    AND d.deposit_status <> 'CANCELLED';",
+    "hint": "0.045 nghĩa là 4,5%, không phải 0,045%.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Chuyên viên mới cần kiểm tra cách đọc lãi suất lưu trong dữ liệu bằng một phép tính lãi đơn minh họa.",
+      "task": "Với mỗi sổ VND còn hiệu lực ngày 31/03/2026, ước tính tiền lãi cả kỳ từ tiền gốc, lãi suất năm và số tháng gửi.",
+      "rules": [
+        "Sổ không CANCELLED, start_date <= 31/03 và maturity_date > 31/03/2026.",
+        "estimated_interest_vnd = principal_amount × interest_rate × term_months / 12, làm tròn 2 chữ số thập phân.",
+        "interest_rate đã là tỷ lệ năm: 0,045 nghĩa là 4,5%, không chia thêm cho 100.",
+        "Phép tính phục vụ bài thực hành, không thay cho công thức tất toán sản phẩm thực tế."
+      ],
+      "outputs": [
+        {
+          "name": "deposit_id",
+          "description": "Mã sổ tiết kiệm."
+        },
+        {
+          "name": "estimated_interest_vnd",
+          "description": "Tiền lãi minh họa tính cho cả kỳ gửi, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-20",
+    "number": "20",
+    "track": "level-2",
+    "title": "Kỳ hạn bình quân gia quyền",
+    "concept": "Tính kỳ hạn bình quân gia quyền theo tiền gốc cho mỗi segment có sổ phù hợp.",
+    "instruction": "Khối huy động muốn biết thời hạn gửi bình quân của từng phân khúc, có tính đến việc sổ lớn đóng góp nhiều tiền hơn sổ nhỏ.\n\nYêu cầu: Tính kỳ hạn bình quân gia quyền theo tiền gốc cho mỗi segment có sổ phù hợp.\n\nKết quả cần có các cột: segment, weighted_term_months.\n\nQuy tắc:\nChỉ dùng sổ VND không CANCELLED, start_date <= 31/03/2026 và maturity_date > 31/03/2026.\nweighted_term_months = tổng (principal_amount × term_months) / tổng principal_amount.\nKết quả là số tháng, làm tròn 2 chữ số thập phân; không dùng trung bình đơn giản của term_months.",
+    "answer": "SELECT\n    c.segment,\n    CAST(\n        SUM(d.principal_amount * d.term_months) / NULLIF(SUM(d.principal_amount), 0) AS DECIMAL(18, 2)\n    ) weighted_term_months\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\n    JOIN customers c ON c.customer_id = d.customer_id\nWHERE\n    a.currency = 'VND'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date > '2026-03-31'\n    AND d.deposit_status <> 'CANCELLED'\nGROUP BY\n    c.segment;",
+    "hint": "AVG(term_months) không phải bình quân gia quyền theo số tiền.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối huy động muốn biết thời hạn gửi bình quân của từng phân khúc, có tính đến việc sổ lớn đóng góp nhiều tiền hơn sổ nhỏ.",
+      "task": "Tính kỳ hạn bình quân gia quyền theo tiền gốc cho mỗi segment có sổ phù hợp.",
+      "rules": [
+        "Chỉ dùng sổ VND không CANCELLED, start_date <= 31/03/2026 và maturity_date > 31/03/2026.",
+        "weighted_term_months = tổng (principal_amount × term_months) / tổng principal_amount.",
+        "Kết quả là số tháng, làm tròn 2 chữ số thập phân; không dùng trung bình đơn giản của term_months."
+      ],
+      "outputs": [
+        {
+          "name": "segment",
+          "description": "Phân khúc khách hàng theo yêu cầu của bài."
+        },
+        {
+          "name": "weighted_term_months",
+          "description": "Kỳ hạn bình quân gia quyền theo tiền gốc, đơn vị tháng."
+        }
+      ],
+      "example": "Một sổ 10 triệu kỳ hạn 3 tháng và một sổ 90 triệu kỳ hạn 12 tháng: kỳ hạn gia quyền là (10 × 3 + 90 × 12) / 100 = 11,10 tháng, không phải 7,50 tháng.",
+      "sources": [
+        "customers",
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-21",
+    "number": "21",
+    "track": "level-3",
+    "title": "Biến động số dư so với ngày trước",
+    "concept": "Với mỗi bản ghi số dư tháng 3 của tài khoản VND, thêm số dư liền trước và chênh lệch số dư.",
+    "instruction": "Khi giải thích biến động tiền gửi, chuyên viên cần xem số dư mỗi ngày thay đổi bao nhiêu so với bản ghi liền trước trong tháng.\n\nYêu cầu: Với mỗi bản ghi số dư tháng 3 của tài khoản VND, thêm số dư liền trước và chênh lệch số dư.\n\nKết quả cần có các cột: account_id, balance_date, closing_balance, previous_balance, change_vnd.\n\nQuy tắc:\nChỉ dùng bản ghi từ 01/03 đến trước 01/04/2026, không lọc trạng thái tài khoản.\nTrong mỗi account_id, xếp theo balance_date tăng dần. previous_balance là closing_balance của bản ghi liền trước.\nchange_vnd = closing_balance − previous_balance. Bản ghi đầu tháng của tài khoản có hai cột này là NULL; không lấy số dư tháng 2.",
+    "answer": "SELECT\n    b.account_id,\n    b.balance_date,\n    b.closing_balance,\n    LAG(b.closing_balance) OVER (\n        PARTITION BY\n            b.account_id\n        ORDER BY\n            b.balance_date\n    ) previous_balance,\n    b.closing_balance - LAG(b.closing_balance) OVER (\n        PARTITION BY\n            b.account_id\n        ORDER BY\n            b.balance_date\n    ) change_vnd\nFROM\n    account_balance_daily b\n    JOIN accounts a ON a.account_id = b.account_id\nWHERE\n    a.currency = 'VND'\n    AND b.balance_date >= '2026-03-01'\n    AND b.balance_date < '2026-04-01';",
+    "hint": "Lọc tháng trước khi áp LAG nếu ngày đầu cần NULL.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khi giải thích biến động tiền gửi, chuyên viên cần xem số dư mỗi ngày thay đổi bao nhiêu so với bản ghi liền trước trong tháng.",
+      "task": "Với mỗi bản ghi số dư tháng 3 của tài khoản VND, thêm số dư liền trước và chênh lệch số dư.",
+      "rules": [
+        "Chỉ dùng bản ghi từ 01/03 đến trước 01/04/2026, không lọc trạng thái tài khoản.",
+        "Trong mỗi account_id, xếp theo balance_date tăng dần. previous_balance là closing_balance của bản ghi liền trước.",
+        "change_vnd = closing_balance − previous_balance. Bản ghi đầu tháng của tài khoản có hai cột này là NULL; không lấy số dư tháng 2."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "closing_balance",
+          "description": "Số dư cuối ngày đã lưu, VND."
+        },
+        {
+          "name": "previous_balance",
+          "description": "Số dư bản ghi liền trước trong phạm vi tháng; dòng đầu là NULL."
+        },
+        {
+          "name": "change_vnd",
+          "description": "Số dư hiện tại trừ số dư bản ghi liền trước, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-22",
+    "number": "22",
+    "track": "level-3",
+    "title": "Dòng tiền ròng lũy kế theo bút toán",
+    "concept": "Tại mỗi giao dịch hợp lệ, tính tổng tiền vào trừ tiền ra từ giao dịch đầu tháng đến giao dịch hiện tại của cùng tài khoản.",
+    "instruction": "Đội đối soát muốn lần theo đóng góp của từng bút toán vào dòng tiền ròng của một tài khoản trong tháng.\n\nYêu cầu: Tại mỗi giao dịch hợp lệ, tính tổng tiền vào trừ tiền ra từ giao dịch đầu tháng đến giao dịch hiện tại của cùng tài khoản.\n\nKết quả cần có các cột: account_id, transaction_id, cumulative_net_flow_vnd.\n\nQuy tắc:\nChỉ POSTED trong tháng 3/2026, trên tài khoản VND; IN cộng amount, OUT trừ amount.\nXếp trong từng tài khoản theo transaction_time tăng dần, rồi transaction_id tăng dần.\nTính lũy kế theo từng dòng; hai giao dịch cùng thời điểm vẫn có thứ tự riêng. Không cộng cả số dư đầu tháng vào kết quả.",
+    "answer": "SELECT\n    t.account_id,\n    t.transaction_id,\n    SUM(\n        CASE\n            WHEN t.direction = 'IN' THEN t.amount\n            ELSE - t.amount\n        END\n    ) OVER (\n        PARTITION BY\n            t.account_id\n        ORDER BY\n            t.transaction_time,\n            t.transaction_id ROWS UNBOUNDED PRECEDING\n    ) cumulative_net_flow_vnd\nFROM\n    account_transactions t\n    JOIN accounts a ON a.account_id = t.account_id\nWHERE\n    a.currency = 'VND'\n    AND t.transaction_status = 'POSTED'\n    AND t.transaction_time >= '2026-03-01'\n    AND t.transaction_time < '2026-04-01';",
+    "hint": "Window cần khóa phụ khi hai bút toán cùng timestamp.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát muốn lần theo đóng góp của từng bút toán vào dòng tiền ròng của một tài khoản trong tháng.",
+      "task": "Tại mỗi giao dịch hợp lệ, tính tổng tiền vào trừ tiền ra từ giao dịch đầu tháng đến giao dịch hiện tại của cùng tài khoản.",
+      "rules": [
+        "Chỉ POSTED trong tháng 3/2026, trên tài khoản VND; IN cộng amount, OUT trừ amount.",
+        "Xếp trong từng tài khoản theo transaction_time tăng dần, rồi transaction_id tăng dần.",
+        "Tính lũy kế theo từng dòng; hai giao dịch cùng thời điểm vẫn có thứ tự riêng. Không cộng cả số dư đầu tháng vào kết quả."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "transaction_id",
+          "description": "Mã giao dịch."
+        },
+        {
+          "name": "cumulative_net_flow_vnd",
+          "description": "Tiền vào trừ tiền ra cộng dồn đến bút toán hiện tại, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-23",
+    "number": "23",
+    "track": "level-3",
+    "title": "Xếp hạng số dư trong chi nhánh",
+    "concept": "Cộng số dư theo từng cặp chi nhánh–khách hàng tại 31/03/2026, rồi xếp hạng trong từng chi nhánh.",
+    "instruction": "Chi nhánh cần bảng xếp hạng khách hàng theo tổng tiền đang duy trì trên các tài khoản tiền đồng.\n\nYêu cầu: Cộng số dư theo từng cặp chi nhánh–khách hàng tại 31/03/2026, rồi xếp hạng trong từng chi nhánh.\n\nKết quả cần có các cột: branch_id, customer_id, balance_vnd, balance_rank.\n\nQuy tắc:\nChỉ closing_balance ngày 31/03 của tài khoản ACTIVE, VND.\nMột khách có nhiều tài khoản tại cùng chi nhánh được gộp thành một dòng.\nSố dư cao hơn xếp trước; bằng số dư thì cùng hạng và hạng kế tiếp không bỏ số. Chỉ trả về cặp có bản ghi số dư phù hợp.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            a.branch_id,\n            a.customer_id,\n            SUM(b.closing_balance) bal\n        FROM\n            accounts a\n            JOIN account_balance_daily b ON b.account_id = a.account_id\n            AND b.balance_date = '2026-03-31'\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n        GROUP BY\n            a.branch_id,\n            a.customer_id\n    )\nSELECT\n    branch_id,\n    customer_id,\n    bal balance_vnd,\n    DENSE_RANK() OVER (\n        PARTITION BY\n            branch_id\n        ORDER BY\n            bal DESC\n    ) balance_rank\nFROM\n    x;",
+    "hint": "Tổng hợp khách trước khi xếp hạng, không rank từng tài khoản.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Chi nhánh cần bảng xếp hạng khách hàng theo tổng tiền đang duy trì trên các tài khoản tiền đồng.",
+      "task": "Cộng số dư theo từng cặp chi nhánh–khách hàng tại 31/03/2026, rồi xếp hạng trong từng chi nhánh.",
+      "rules": [
+        "Chỉ closing_balance ngày 31/03 của tài khoản ACTIVE, VND.",
+        "Một khách có nhiều tài khoản tại cùng chi nhánh được gộp thành một dòng.",
+        "Số dư cao hơn xếp trước; bằng số dư thì cùng hạng và hạng kế tiếp không bỏ số. Chỉ trả về cặp có bản ghi số dư phù hợp."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "balance_vnd",
+          "description": "Tổng số dư tài khoản của khách tại chi nhánh, VND."
+        },
+        {
+          "name": "balance_rank",
+          "description": "Hạng số dư hoặc dư nợ trong chi nhánh, số nhỏ hơn đứng trước."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-24",
+    "number": "24",
+    "track": "level-3",
+    "title": "Khách từng nhóm tháng tham gia có giao dịch ra sao?",
+    "concept": "Nhóm khách theo tháng onboard_date; đếm khách có giao dịch ở từng độ tuổi tháng của nhóm.",
+    "instruction": "Đội phân tích muốn theo dõi các nhóm khách cùng tháng tham gia có phát sinh giao dịch ở những tháng nào sau đó.\n\nYêu cầu: Nhóm khách theo tháng onboard_date; đếm khách có giao dịch ở từng độ tuổi tháng của nhóm.\n\nKết quả cần có các cột: cohort_month, month_age, active_customers.\n\nQuy tắc:\nChỉ dùng bút toán POSTED trong tháng 1–3/2026, mọi tiền tệ.\nMột khách có nhiều giao dịch hoặc tài khoản vẫn chỉ tính một lần trong một tháng.\nmonth_age là số tháng từ tháng tham gia đến tháng giao dịch; bỏ hoạt động trước tháng tham gia.\nChỉ trả về những ô có khách hoạt động. Đây là số khách hoạt động, chưa phải tỷ lệ giữ chân.",
+    "answer": "WITH\n    c AS (\n        SELECT\n            customer_id,\n            DATEFROMPARTS(YEAR(onboard_date), MONTH(onboard_date), 1) cohort_month\n        FROM\n            customers\n    ),\n    a AS (\n        SELECT DISTINCT\n            x.customer_id,\n            DATEFROMPARTS(\n                YEAR(t.transaction_time),\n                MONTH(t.transaction_time),\n                1\n            ) activity_month\n        FROM\n            accounts x\n            JOIN account_transactions t ON t.account_id = x.account_id\n        WHERE\n            t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-01-01'\n            AND t.transaction_time < '2026-04-01'\n    )\nSELECT\n    c.cohort_month,\n    DATEDIFF(month, c.cohort_month, a.activity_month) month_age,\n    COUNT(*) active_customers\nFROM\n    c\n    JOIN a ON a.customer_id = c.customer_id\n    AND a.activity_month >= c.cohort_month\nGROUP BY\n    c.cohort_month,\n    DATEDIFF(month, c.cohort_month, a.activity_month);",
+    "hint": "COUNT giao dịch không phải COUNT khách active; khử trùng khách/tháng trước.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội phân tích muốn theo dõi các nhóm khách cùng tháng tham gia có phát sinh giao dịch ở những tháng nào sau đó.",
+      "task": "Nhóm khách theo tháng onboard_date; đếm khách có giao dịch ở từng độ tuổi tháng của nhóm.",
+      "rules": [
+        "Chỉ dùng bút toán POSTED trong tháng 1–3/2026, mọi tiền tệ.",
+        "Một khách có nhiều giao dịch hoặc tài khoản vẫn chỉ tính một lần trong một tháng.",
+        "month_age là số tháng từ tháng tham gia đến tháng giao dịch; bỏ hoạt động trước tháng tham gia.",
+        "Chỉ trả về những ô có khách hoạt động. Đây là số khách hoạt động, chưa phải tỷ lệ giữ chân."
+      ],
+      "outputs": [
+        {
+          "name": "cohort_month",
+          "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+        },
+        {
+          "name": "month_age",
+          "description": "Số tháng từ tháng tham gia đến tháng đang xét."
+        },
+        {
+          "name": "active_customers",
+          "description": "Số khách thuộc nhóm có ít nhất một bút toán POSTED trong tháng."
+        }
+      ],
+      "sources": [
+        "customers",
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-25",
+    "number": "25",
+    "track": "level-3",
+    "title": "Tỷ trọng chi tiêu theo nhóm cửa hàng",
+    "concept": "Cộng chi tiêu thẻ theo merchant_category và tính tỷ lệ của từng nhóm trên tổng chi tiêu hợp lệ.",
+    "instruction": "Khối thẻ muốn biết nhóm cửa hàng nào chiếm tỷ trọng cao trong tổng chi tiêu tiền đồng quý I.\n\nYêu cầu: Cộng chi tiêu thẻ theo merchant_category và tính tỷ lệ của từng nhóm trên tổng chi tiêu hợp lệ.\n\nKết quả cần có các cột: merchant_category, spend_vnd, spend_share_pct.\n\nQuy tắc:\nChỉ giao dịch thẻ SUCCESS trong khoảng 01/01/2026 đến trước 01/04/2026, thẻ thuộc tài khoản VND.\nspend_share_pct = 100 × spend_vnd của nhóm / tổng spend_vnd của mọi nhóm, làm tròn 2 chữ số thập phân.\nTính theo giá trị tiền, không theo số lượt giao dịch; chỉ trả về nhóm có chi tiêu phù hợp.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            t.merchant_category,\n            SUM(t.amount) spend\n        FROM\n            card_transactions t\n            JOIN cards c ON c.card_id = t.card_id\n            JOIN accounts a ON a.account_id = c.account_id\n        WHERE\n            a.currency = 'VND'\n            AND t.transaction_status = 'SUCCESS'\n            AND t.transaction_time >= '2026-01-01'\n            AND t.transaction_time < '2026-04-01'\n        GROUP BY\n            t.merchant_category\n    )\nSELECT\n    merchant_category,\n    spend spend_vnd,\n    CAST(\n        100.0 * spend / NULLIF(SUM(spend) OVER (), 0) AS DECIMAL(18, 2)\n    ) spend_share_pct\nFROM\n    x;",
+    "hint": "Tổng mẫu số được tính sau khi gom merchant, không trên số lượt giao dịch.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối thẻ muốn biết nhóm cửa hàng nào chiếm tỷ trọng cao trong tổng chi tiêu tiền đồng quý I.",
+      "task": "Cộng chi tiêu thẻ theo merchant_category và tính tỷ lệ của từng nhóm trên tổng chi tiêu hợp lệ.",
+      "rules": [
+        "Chỉ giao dịch thẻ SUCCESS trong khoảng 01/01/2026 đến trước 01/04/2026, thẻ thuộc tài khoản VND.",
+        "spend_share_pct = 100 × spend_vnd của nhóm / tổng spend_vnd của mọi nhóm, làm tròn 2 chữ số thập phân.",
+        "Tính theo giá trị tiền, không theo số lượt giao dịch; chỉ trả về nhóm có chi tiêu phù hợp."
+      ],
+      "outputs": [
+        {
+          "name": "merchant_category",
+          "description": "Nhóm cửa hàng theo dữ liệu giao dịch thẻ."
+        },
+        {
+          "name": "spend_vnd",
+          "description": "Tổng chi tiêu thẻ phù hợp, VND."
+        },
+        {
+          "name": "spend_share_pct",
+          "description": "Tỷ trọng chi tiêu nhóm cửa hàng trên tổng chi tiêu, %."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "cards",
+        "card_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-26",
+    "number": "26",
+    "track": "level-3",
+    "title": "Tái gửi trong bảy ngày sau đáo hạn",
+    "concept": "Liệt kê mọi cặp sổ cũ–mới của cùng khách đáp ứng khoảng thời gian tái gửi, kèm số ngày chênh lệch.",
+    "instruction": "Đội chăm sóc muốn tìm các lần khách mở sổ mới gần thời điểm một sổ cũ đáo hạn, để đọc tiếp hành vi tái gửi.\n\nYêu cầu: Liệt kê mọi cặp sổ cũ–mới của cùng khách đáp ứng khoảng thời gian tái gửi, kèm số ngày chênh lệch.\n\nKết quả cần có các cột: old_deposit_id, new_deposit_id, days_to_renew.\n\nQuy tắc:\nHai sổ khác deposit_id, đều VND và không CANCELLED.\nSổ cũ có maturity_date trước 01/04/2026. Sổ mới bắt đầu từ ngày sổ cũ đáo hạn đến hết ngày thứ 7 sau đó, đồng thời start_date trước 01/04/2026.\nCho phép khác tài khoản nguồn nếu cùng customer_id; trả về mọi cặp phù hợp, không chỉ cặp gần nhất.\ndays_to_renew là chênh lệch ngày từ đáo hạn sổ cũ đến mở sổ mới. Cặp gần nhau về thời gian chưa tự chứng minh tiền được chuyển trực tiếp giữa hai sổ.",
+    "answer": "SELECT\n    d.deposit_id old_deposit_id,\n    n.deposit_id new_deposit_id,\n    DATEDIFF(day, d.maturity_date, n.start_date) days_to_renew\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\n    JOIN term_deposits n ON n.customer_id = d.customer_id\n    AND n.deposit_id <> d.deposit_id\n    JOIN accounts b ON b.account_id = n.account_id\nWHERE\n    a.currency = 'VND'\n    AND b.currency = 'VND'\n    AND d.deposit_status <> 'CANCELLED'\n    AND n.deposit_status <> 'CANCELLED'\n    AND d.maturity_date < '2026-04-01'\n    AND n.start_date >= d.maturity_date\n    AND n.start_date <= DATEADD(day, 7, d.maturity_date)\n    AND n.start_date < '2026-04-01';",
+    "hint": "Tái gửi có thể dùng tài khoản khác của cùng khách.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn tìm các lần khách mở sổ mới gần thời điểm một sổ cũ đáo hạn, để đọc tiếp hành vi tái gửi.",
+      "task": "Liệt kê mọi cặp sổ cũ–mới của cùng khách đáp ứng khoảng thời gian tái gửi, kèm số ngày chênh lệch.",
+      "rules": [
+        "Hai sổ khác deposit_id, đều VND và không CANCELLED.",
+        "Sổ cũ có maturity_date trước 01/04/2026. Sổ mới bắt đầu từ ngày sổ cũ đáo hạn đến hết ngày thứ 7 sau đó, đồng thời start_date trước 01/04/2026.",
+        "Cho phép khác tài khoản nguồn nếu cùng customer_id; trả về mọi cặp phù hợp, không chỉ cặp gần nhất.",
+        "days_to_renew là chênh lệch ngày từ đáo hạn sổ cũ đến mở sổ mới. Cặp gần nhau về thời gian chưa tự chứng minh tiền được chuyển trực tiếp giữa hai sổ."
+      ],
+      "outputs": [
+        {
+          "name": "old_deposit_id",
+          "description": "Mã sổ cũ được dùng làm mốc đáo hạn."
+        },
+        {
+          "name": "new_deposit_id",
+          "description": "Mã sổ mới mở gần mốc đáo hạn sổ cũ."
+        },
+        {
+          "name": "days_to_renew",
+          "description": "Số ngày từ đáo hạn sổ cũ đến mở sổ mới."
+        }
+      ],
+      "example": "Sổ cũ đáo hạn 20/03, sổ mới cùng khách mở 27/03 thì days_to_renew = 7 và cặp được tính. Sổ mở 28/03 thì ngoài cửa sổ.",
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-27",
+    "number": "27",
+    "track": "level-3",
+    "title": "Chuỗi ngày số dư thấp",
+    "concept": "Liệt kê từng chuỗi ít nhất 7 ngày lịch liên tiếp có closing_balance dưới 100.000 VND trong tháng 3/2026.",
+    "instruction": "Đội vận hành cần tìm những đợt tài khoản duy trì số dư thấp nhiều ngày liên tiếp để xem xét thêm.\n\nYêu cầu: Liệt kê từng chuỗi ít nhất 7 ngày lịch liên tiếp có closing_balance dưới 100.000 VND trong tháng 3/2026.\n\nKết quả cần có các cột: account_id, start_date, end_date, consecutive_days.\n\nQuy tắc:\nChỉ tài khoản VND; không lọc account_status.\nNgày đúng 100.000 VND không thuộc chuỗi. Thiếu một ngày trong dữ liệu làm đứt chuỗi ngày lịch.\nMỗi chuỗi trả về account_id, ngày đầu, ngày cuối và số ngày; một tài khoản có thể có nhiều chuỗi.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            b.account_id,\n            b.balance_date,\n            DATEADD(\n                day,\n                - CAST(\n                    ROW_NUMBER() OVER (\n                        PARTITION BY\n                            b.account_id\n                        ORDER BY\n                            b.balance_date\n                    ) AS INT\n                ),\n                b.balance_date\n            ) g\n        FROM\n            account_balance_daily b\n            JOIN accounts a ON a.account_id = b.account_id\n        WHERE\n            a.currency = 'VND'\n            AND b.balance_date >= '2026-03-01'\n            AND b.balance_date < '2026-04-01'\n            AND b.closing_balance < 100000\n    )\nSELECT\n    account_id,\n    MIN(balance_date) start_date,\n    MAX(balance_date) end_date,\n    COUNT(*) consecutive_days\nFROM\n    x\nGROUP BY\n    account_id,\n    g\nHAVING\n    COUNT(*) >= 7;",
+    "hint": "Lọc ngày số dư thấp, rồi dùng kỹ thuật islands/gaps theo ngày và ROW_NUMBER.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành cần tìm những đợt tài khoản duy trì số dư thấp nhiều ngày liên tiếp để xem xét thêm.",
+      "task": "Liệt kê từng chuỗi ít nhất 7 ngày lịch liên tiếp có closing_balance dưới 100.000 VND trong tháng 3/2026.",
+      "rules": [
+        "Chỉ tài khoản VND; không lọc account_status.",
+        "Ngày đúng 100.000 VND không thuộc chuỗi. Thiếu một ngày trong dữ liệu làm đứt chuỗi ngày lịch.",
+        "Mỗi chuỗi trả về account_id, ngày đầu, ngày cuối và số ngày; một tài khoản có thể có nhiều chuỗi."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "start_date",
+          "description": "Ngày bắt đầu của kỳ hoặc chuỗi đang xét."
+        },
+        {
+          "name": "end_date",
+          "description": "Ngày kết thúc của kỳ hoặc chuỗi đang xét."
+        },
+        {
+          "name": "consecutive_days",
+          "description": "Số ngày lịch liên tiếp trong chuỗi số dư thấp."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-28",
+    "number": "28",
+    "track": "level-3",
+    "title": "Khách nhận lương đều ba tháng",
+    "concept": "Với các khách có nhận lương trong tháng 1, 2 và 3/2026, tính số tháng nhận lương và tổng tiền lương đã vào tài khoản.",
+    "instruction": "Bộ phận ngân hàng bán lẻ muốn nhận diện khách có tiền lương đi vào đều trong cả ba tháng của quý I.\n\nYêu cầu: Với các khách có nhận lương trong tháng 1, 2 và 3/2026, tính số tháng nhận lương và tổng tiền lương đã vào tài khoản.\n\nKết quả cần có các cột: customer_id, salary_months, salary_inflow_vnd.\n\nQuy tắc:\nChỉ bút toán POSTED, direction = 'IN', loại SALARY, trên tài khoản VND, từ 01/01 đến trước 01/04/2026.\nMột khách nhận nhiều lần hoặc qua nhiều tài khoản trong tháng vẫn chỉ tính một tháng ở salary_months.\nCộng toàn bộ amount phù hợp vào salary_inflow_vnd; chỉ giữ khách có đủ cả ba tháng.",
+    "answer": "SELECT\n    a.customer_id,\n    COUNT(DISTINCT MONTH(t.transaction_time)) salary_months,\n    SUM(t.amount) salary_inflow_vnd\nFROM\n    account_transactions t\n    JOIN accounts a ON a.account_id = t.account_id\nWHERE\n    a.currency = 'VND'\n    AND t.transaction_status = 'POSTED'\n    AND t.direction = 'IN'\n    AND t.transaction_type = 'SALARY'\n    AND t.transaction_time >= '2026-01-01'\n    AND t.transaction_time < '2026-04-01'\nGROUP BY\n    a.customer_id\nHAVING\n    COUNT(DISTINCT MONTH(t.transaction_time)) = 3;",
+    "hint": "Một khách nhận lương ở nhiều tài khoản vẫn chỉ tính một tháng.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Bộ phận ngân hàng bán lẻ muốn nhận diện khách có tiền lương đi vào đều trong cả ba tháng của quý I.",
+      "task": "Với các khách có nhận lương trong tháng 1, 2 và 3/2026, tính số tháng nhận lương và tổng tiền lương đã vào tài khoản.",
+      "rules": [
+        "Chỉ bút toán POSTED, direction = 'IN', loại SALARY, trên tài khoản VND, từ 01/01 đến trước 01/04/2026.",
+        "Một khách nhận nhiều lần hoặc qua nhiều tài khoản trong tháng vẫn chỉ tính một tháng ở salary_months.",
+        "Cộng toàn bộ amount phù hợp vào salary_inflow_vnd; chỉ giữ khách có đủ cả ba tháng."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "salary_months",
+          "description": "Số tháng khác nhau có tiền lương phù hợp."
+        },
+        {
+          "name": "salary_inflow_vnd",
+          "description": "Tổng tiền lương đã ghi có phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-29",
+    "number": "29",
+    "track": "level-3",
+    "title": "Ngày có nhiều giao dịch giá trị nhỏ",
+    "concept": "Theo tài khoản và ngày, đếm các giao dịch chuyển tiền ra dưới 100.000 VND; chỉ giữ ngày có ít nhất 3 giao dịch như vậy.",
+    "instruction": "Đội vận hành cần danh sách tài khoản có nhiều lần chuyển tiền nhỏ trong cùng một ngày để đọc lịch sử giao dịch.\n\nYêu cầu: Theo tài khoản và ngày, đếm các giao dịch chuyển tiền ra dưới 100.000 VND; chỉ giữ ngày có ít nhất 3 giao dịch như vậy.\n\nKết quả cần có các cột: account_id, transaction_date, transactions, total_amount_vnd.\n\nQuy tắc:\nChỉ POSTED, OUT, loại TRANSFER, tài khoản VND, trong tháng 3/2026.\nNgưỡng dưới 100.000 áp dụng cho từng giao dịch, không phải tổng tiền cả ngày.\ntransactions là số lượt phù hợp; total_amount_vnd là tổng amount của các lượt đó. Đây là dấu hiệu thống kê cần rà soát, không phải kết luận gian lận.",
+    "answer": "SELECT\n    t.account_id,\n    CAST(t.transaction_time AS DATE) transaction_date,\n    COUNT(*) transactions,\n    SUM(t.amount) total_amount_vnd\nFROM\n    account_transactions t\n    JOIN accounts a ON a.account_id = t.account_id\nWHERE\n    a.currency = 'VND'\n    AND t.transaction_status = 'POSTED'\n    AND t.transaction_time >= '2026-03-01'\n    AND t.transaction_time < '2026-04-01'\n    AND t.direction = 'OUT'\n    AND t.transaction_type = 'TRANSFER'\n    AND t.amount < 100000\nGROUP BY\n    t.account_id,\n    CAST(t.transaction_time AS DATE)\nHAVING\n    COUNT(*) >= 3;",
+    "hint": "Lọc từng giao dịch nhỏ trước khi GROUP BY; không dùng tổng ngày<100000.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành cần danh sách tài khoản có nhiều lần chuyển tiền nhỏ trong cùng một ngày để đọc lịch sử giao dịch.",
+      "task": "Theo tài khoản và ngày, đếm các giao dịch chuyển tiền ra dưới 100.000 VND; chỉ giữ ngày có ít nhất 3 giao dịch như vậy.",
+      "rules": [
+        "Chỉ POSTED, OUT, loại TRANSFER, tài khoản VND, trong tháng 3/2026.",
+        "Ngưỡng dưới 100.000 áp dụng cho từng giao dịch, không phải tổng tiền cả ngày.",
+        "transactions là số lượt phù hợp; total_amount_vnd là tổng amount của các lượt đó. Đây là dấu hiệu thống kê cần rà soát, không phải kết luận gian lận."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "transaction_date",
+          "description": "Ngày phát sinh giao dịch."
+        },
+        {
+          "name": "transactions",
+          "description": "Số giao dịch phù hợp trong ngày của tài khoản."
+        },
+        {
+          "name": "total_amount_vnd",
+          "description": "Tổng giá trị các giao dịch phù hợp trong ngày, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-30",
+    "number": "30",
+    "track": "level-3",
+    "title": "Giao dịch thành công đầu tiên của mỗi khách",
+    "concept": "Mỗi khách có giao dịch trong quý I trả về đúng một bút toán POSTED đầu tiên trong khoảng dữ liệu này.",
+    "instruction": "Đội sản phẩm cần một mốc bắt đầu sử dụng thực tế của khách, dựa vào giao dịch đã có hiệu lực.\n\nYêu cầu: Mỗi khách có giao dịch trong quý I trả về đúng một bút toán POSTED đầu tiên trong khoảng dữ liệu này.\n\nKết quả cần có các cột: customer_id, transaction_id, transaction_time.\n\nQuy tắc:\nXét từ 01/01/2026 đến trước 01/04/2026, mọi tiền tệ.\nChọn transaction_time sớm nhất trên tất cả tài khoản của khách; nếu trùng thời điểm, chọn transaction_id nhỏ nhất.\nKhách chưa có giao dịch phù hợp không xuất hiện. Đây là lần đầu trong kỳ, không nhất thiết là lần đầu trong toàn bộ lịch sử.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            a.customer_id,\n            t.transaction_id,\n            t.transaction_time,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    a.customer_id\n                ORDER BY\n                    t.transaction_time,\n                    t.transaction_id\n            ) rn\n        FROM\n            accounts a\n            JOIN account_transactions t ON t.account_id = a.account_id\n        WHERE\n            t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-01-01'\n            AND t.transaction_time < '2026-04-01'\n    )\nSELECT\n    customer_id,\n    transaction_id,\n    transaction_time\nFROM\n    x\nWHERE\n    rn = 1;",
+    "hint": "ROW_NUMBER trên customer, không trên account.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm cần một mốc bắt đầu sử dụng thực tế của khách, dựa vào giao dịch đã có hiệu lực.",
+      "task": "Mỗi khách có giao dịch trong quý I trả về đúng một bút toán POSTED đầu tiên trong khoảng dữ liệu này.",
+      "rules": [
+        "Xét từ 01/01/2026 đến trước 01/04/2026, mọi tiền tệ.",
+        "Chọn transaction_time sớm nhất trên tất cả tài khoản của khách; nếu trùng thời điểm, chọn transaction_id nhỏ nhất.",
+        "Khách chưa có giao dịch phù hợp không xuất hiện. Đây là lần đầu trong kỳ, không nhất thiết là lần đầu trong toàn bộ lịch sử."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "transaction_id",
+          "description": "Mã giao dịch."
+        },
+        {
+          "name": "transaction_time",
+          "description": "Thời điểm giao dịch."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-31",
+    "number": "31",
+    "track": "level-4",
+    "title": "Bảng điều hành huy động từng chi nhánh",
+    "concept": "Tổng hợp số khách có tài khoản phù hợp, số dư tài khoản, tiền gốc tiết kiệm và tổng hai nguồn cho từng chi nhánh.",
+    "instruction": "Giám đốc khối huy động cần một bảng cuối tháng, mỗi chi nhánh một dòng, có số khách và hai nguồn tiền gửi.\n\nYêu cầu: Tổng hợp số khách có tài khoản phù hợp, số dư tài khoản, tiền gốc tiết kiệm và tổng hai nguồn cho từng chi nhánh.\n\nKết quả cần có các cột: branch_id, active_customers, demand_balance_vnd, term_principal_vnd, total_assets_vnd.\n\nQuy tắc:\nactive_customers đếm khách khác nhau có ít nhất một tài khoản ACTIVE, VND ở chi nhánh; demand_balance_vnd là closing_balance của các tài khoản đó ngày 31/03/2026.\nterm_principal_vnd là tiền gốc sổ VND không CANCELLED, start_date <= 31/03 và maturity_date > 31/03, theo chi nhánh tài khoản nguồn; không yêu cầu tài khoản nguồn ACTIVE.\nGiữ mọi chi nhánh, chỉ tiêu thiếu dữ liệu tính 0; total_assets_vnd bằng tổng hai nguồn tiền.\nTổng hợp riêng các nguồn để mỗi tài khoản, khách và sổ không bị nhân số lần khi kết hợp.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            a.branch_id,\n            SUM(b.closing_balance) bal\n        FROM\n            accounts a\n            JOIN account_balance_daily b ON b.account_id = a.account_id\n            AND b.balance_date = '2026-03-31'\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n            AND a.account_type IN ('CURRENT', 'SAVINGS')\n        GROUP BY\n            a.branch_id\n    ),\n    d AS (\n        SELECT\n            a.branch_id,\n            SUM(d.principal_amount) principal\n        FROM\n            term_deposits d\n            JOIN accounts a ON a.account_id = d.account_id\n        WHERE\n            a.currency = 'VND'\n            AND d.start_date <= '2026-03-31'\n            AND d.maturity_date > '2026-03-31'\n            AND d.deposit_status <> 'CANCELLED'\n        GROUP BY\n            a.branch_id\n    ),\n    c AS (\n        SELECT\n            branch_id,\n            COUNT(DISTINCT customer_id) n\n        FROM\n            accounts\n        WHERE\n            currency = 'VND'\n            AND account_status = 'ACTIVE'\n        GROUP BY\n            branch_id\n    )\nSELECT\n    x.branch_id,\n    COALESCE(c.n, 0) active_customers,\n    COALESCE(b.bal, 0) demand_balance_vnd,\n    COALESCE(d.principal, 0) term_principal_vnd,\n    COALESCE(b.bal, 0) + COALESCE(d.principal, 0) total_assets_vnd\nFROM\n    branches x\n    LEFT JOIN b ON b.branch_id = x.branch_id\n    LEFT JOIN d ON d.branch_id = x.branch_id\n    LEFT JOIN c ON c.branch_id = x.branch_id;",
+    "hint": "Mỗi nguồn phải về một dòng/branch trước khi JOIN.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Giám đốc khối huy động cần một bảng cuối tháng, mỗi chi nhánh một dòng, có số khách và hai nguồn tiền gửi.",
+      "task": "Tổng hợp số khách có tài khoản phù hợp, số dư tài khoản, tiền gốc tiết kiệm và tổng hai nguồn cho từng chi nhánh.",
+      "rules": [
+        "active_customers đếm khách khác nhau có ít nhất một tài khoản ACTIVE, VND ở chi nhánh; demand_balance_vnd là closing_balance của các tài khoản đó ngày 31/03/2026.",
+        "term_principal_vnd là tiền gốc sổ VND không CANCELLED, start_date <= 31/03 và maturity_date > 31/03, theo chi nhánh tài khoản nguồn; không yêu cầu tài khoản nguồn ACTIVE.",
+        "Giữ mọi chi nhánh, chỉ tiêu thiếu dữ liệu tính 0; total_assets_vnd bằng tổng hai nguồn tiền.",
+        "Tổng hợp riêng các nguồn để mỗi tài khoản, khách và sổ không bị nhân số lần khi kết hợp."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "active_customers",
+          "description": "Số khách có ít nhất một tài khoản ACTIVE, VND tại chi nhánh."
+        },
+        {
+          "name": "demand_balance_vnd",
+          "description": "Tổng số dư tài khoản phù hợp tại ngày báo cáo, VND."
+        },
+        {
+          "name": "term_principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm kỳ hạn phù hợp, VND."
+        },
+        {
+          "name": "total_assets_vnd",
+          "description": "Tổng số dư tài khoản và tiền gốc tiết kiệm phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "branches",
+        "accounts",
+        "term_deposits",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-32",
+    "number": "32",
+    "track": "level-4",
+    "title": "CASA toàn hàng theo từng ngày tháng ba",
+    "concept": "Với từng ngày có bản ghi số dư trong tháng 3/2026, tính CASA, tiền gửi kỳ hạn còn hiệu lực ngày đó và tỷ lệ CASA toàn ngân hàng.",
+    "instruction": "Khối huy động cần theo dõi tỷ trọng tiền gửi không kỳ hạn từng ngày trong tháng, thay vì chỉ xem ngày cuối tháng.\n\nYêu cầu: Với từng ngày có bản ghi số dư trong tháng 3/2026, tính CASA, tiền gửi kỳ hạn còn hiệu lực ngày đó và tỷ lệ CASA toàn ngân hàng.\n\nKết quả cần có các cột: balance_date, casa_balance_vnd, term_principal_vnd, casa_pct.\n\nQuy tắc:\nCASA là closing_balance của tài khoản CURRENT hoặc SAVINGS, ACTIVE, VND; trạng thái tài khoản dùng nhãn hiện có tại mốc chốt dữ liệu.\nTiền kỳ hạn là tiền gốc sổ VND không CANCELLED, start_date <= ngày đang xét và maturity_date > ngày đó.\ncasa_pct = 100 × casa_balance_vnd / (casa_balance_vnd + term_principal_vnd), làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nTính tiền kỳ hạn theo từng ngày một lần, không lặp tiền gốc theo số tài khoản hay số bản ghi số dư.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            b.balance_date,\n            SUM(b.closing_balance) bal\n        FROM\n            account_balance_daily b\n            JOIN accounts a ON a.account_id = b.account_id\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n            AND a.account_type IN ('CURRENT', 'SAVINGS')\n            AND b.balance_date >= '2026-03-01'\n            AND b.balance_date < '2026-04-01'\n        GROUP BY\n            b.balance_date\n    ),\n    d AS (\n        SELECT\n            x.balance_date,\n            COALESCE(SUM(d.principal_amount), 0) principal\n        FROM\n            b x\n            LEFT JOIN (\n                SELECT\n                    d.*\n                FROM\n                    term_deposits d\n                    JOIN accounts a ON a.account_id = d.account_id\n                WHERE\n                    a.currency = 'VND'\n                    AND d.deposit_status <> 'CANCELLED'\n            ) d ON d.start_date <= x.balance_date\n            AND d.maturity_date > x.balance_date\n        GROUP BY\n            x.balance_date\n    )\nSELECT\n    b.balance_date,\n    b.bal casa_balance_vnd,\n    d.principal term_principal_vnd,\n    CAST(\n        100.0 * b.bal / NULLIF(b.bal + d.principal, 0) AS DECIMAL(18, 2)\n    ) casa_pct\nFROM\n    b\n    JOIN d ON d.balance_date = b.balance_date;",
+    "hint": "Không gắn toàn bộ tiền gửi vào mọi account_balance_daily trước khi SUM.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối huy động cần theo dõi tỷ trọng tiền gửi không kỳ hạn từng ngày trong tháng, thay vì chỉ xem ngày cuối tháng.",
+      "task": "Với từng ngày có bản ghi số dư trong tháng 3/2026, tính CASA, tiền gửi kỳ hạn còn hiệu lực ngày đó và tỷ lệ CASA toàn ngân hàng.",
+      "rules": [
+        "CASA là closing_balance của tài khoản CURRENT hoặc SAVINGS, ACTIVE, VND; trạng thái tài khoản dùng nhãn hiện có tại mốc chốt dữ liệu.",
+        "Tiền kỳ hạn là tiền gốc sổ VND không CANCELLED, start_date <= ngày đang xét và maturity_date > ngày đó.",
+        "casa_pct = 100 × casa_balance_vnd / (casa_balance_vnd + term_principal_vnd), làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Tính tiền kỳ hạn theo từng ngày một lần, không lặp tiền gốc theo số tài khoản hay số bản ghi số dư."
+      ],
+      "outputs": [
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "casa_balance_vnd",
+          "description": "Tổng tiền gửi không kỳ hạn theo định nghĩa trong bài, VND."
+        },
+        {
+          "name": "term_principal_vnd",
+          "description": "Tổng tiền gốc tiết kiệm kỳ hạn phù hợp, VND."
+        },
+        {
+          "name": "casa_pct",
+          "description": "Tỷ lệ tiền gửi không kỳ hạn trên tổng hai nguồn huy động, %."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-33",
+    "number": "33",
+    "track": "level-4",
+    "title": "Khách có quay lại ở tháng tiếp theo?",
+    "concept": "Tính tỷ lệ giữ chân cho các nhóm khách theo tháng onboard_date, tại month_age 1 và 2 đã đủ thời gian theo dõi.",
+    "instruction": "Đội phân tích muốn biết bao nhiêu khách trong mỗi nhóm tháng tham gia còn giao dịch ở tháng kế tiếp và tháng thứ hai.\n\nYêu cầu: Tính tỷ lệ giữ chân cho các nhóm khách theo tháng onboard_date, tại month_age 1 và 2 đã đủ thời gian theo dõi.\n\nKết quả cần có các cột: cohort_month, month_age, cohort_customers, retained_customers, retention_pct.\n\nQuy tắc:\nMẫu số là toàn bộ khách thuộc tháng tham gia, kể cả chưa từng giao dịch.\nMột khách được giữ chân khi có ít nhất một bút toán POSTED, mọi tiền tệ, trong tháng mục tiêu; mỗi khách tính một lần trong tháng.\nChỉ giữ tháng mục tiêu trước 01/04/2026. Ô đủ quan sát nhưng chưa có khách giao dịch vẫn xuất hiện với retained_customers = 0.\nretention_pct = 100 × retained_customers / cohort_customers, làm tròn 2 chữ số thập phân.",
+    "answer": "WITH\n    c AS (\n        SELECT\n            customer_id,\n            DATEFROMPARTS(YEAR(onboard_date), MONTH(onboard_date), 1) cohort_month\n        FROM\n            customers\n    ),\n    a AS (\n        SELECT DISTINCT\n            x.customer_id,\n            DATEFROMPARTS(\n                YEAR(t.transaction_time),\n                MONTH(t.transaction_time),\n                1\n            ) activity_month\n        FROM\n            accounts x\n            JOIN account_transactions t ON t.account_id = x.account_id\n        WHERE\n            t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-01-01'\n            AND t.transaction_time < '2026-04-01'\n    )\nSELECT\n    c.cohort_month,\n    v.age month_age,\n    COUNT(*) cohort_customers,\n    COUNT(a.customer_id) retained_customers,\n    CAST(\n        100.0 * COUNT(a.customer_id) / COUNT(*) AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    c\n    CROSS JOIN (\n        VALUES\n            (1),\n            (2)\n    ) v (age)\n    LEFT JOIN a ON a.customer_id = c.customer_id\n    AND a.activity_month = DATEADD(month, v.age, c.cohort_month)\nWHERE\n    DATEADD(month, v.age, c.cohort_month) < '2026-04-01'\nGROUP BY\n    c.cohort_month,\n    v.age;",
+    "hint": "Khách chưa đủ thời gian theo dõi không được coi là churn.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội phân tích muốn biết bao nhiêu khách trong mỗi nhóm tháng tham gia còn giao dịch ở tháng kế tiếp và tháng thứ hai.",
+      "task": "Tính tỷ lệ giữ chân cho các nhóm khách theo tháng onboard_date, tại month_age 1 và 2 đã đủ thời gian theo dõi.",
+      "rules": [
+        "Mẫu số là toàn bộ khách thuộc tháng tham gia, kể cả chưa từng giao dịch.",
+        "Một khách được giữ chân khi có ít nhất một bút toán POSTED, mọi tiền tệ, trong tháng mục tiêu; mỗi khách tính một lần trong tháng.",
+        "Chỉ giữ tháng mục tiêu trước 01/04/2026. Ô đủ quan sát nhưng chưa có khách giao dịch vẫn xuất hiện với retained_customers = 0.",
+        "retention_pct = 100 × retained_customers / cohort_customers, làm tròn 2 chữ số thập phân."
+      ],
+      "outputs": [
+        {
+          "name": "cohort_month",
+          "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+        },
+        {
+          "name": "month_age",
+          "description": "Số tháng từ tháng tham gia đến tháng đang xét."
+        },
+        {
+          "name": "cohort_customers",
+          "description": "Tổng số khách thuộc nhóm, dùng làm mẫu số."
+        },
+        {
+          "name": "retained_customers",
+          "description": "Số khách thuộc nhóm có giao dịch ở tháng mục tiêu."
+        },
+        {
+          "name": "retention_pct",
+          "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+        }
+      ],
+      "example": "Nhóm tháng 1 có 100 khách, trong đó 30 khách có giao dịch POSTED ở tháng 2: ô month_age = 1 có tỷ lệ 30%. Mười giao dịch của một người vẫn chỉ đóng góp một khách.",
+      "sources": [
+        "customers",
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-34",
+    "number": "34",
+    "track": "level-4",
+    "title": "Dòng tiền vào lũy kế bảy ngày",
+    "concept": "Trả về tiền vào của ngày và tổng tiền vào của ngày đó cùng sáu ngày trước trong tháng.",
+    "instruction": "Đội quản lý dòng tiền cần thấy tổng tiền vào trong bảy ngày gần nhất ở từng ngày của tháng 3.\n\nYêu cầu: Trả về tiền vào của ngày và tổng tiền vào của ngày đó cùng sáu ngày trước trong tháng.\n\nKết quả cần có các cột: balance_date, daily_inflow_vnd, rolling_7d_inflow_vnd.\n\nQuy tắc:\nGiữ đủ các ngày 01/03–31/03/2026 từ lịch ngày trong bảng số dư; ngày không có giao dịch phù hợp có daily_inflow_vnd = 0.\nChỉ bút toán POSTED, IN, trên tài khoản VND.\nĐầu tháng chỉ cộng các ngày từ 01/03 trở đi, không lấy tiền vào tháng 2. rolling_7d_inflow_vnd là tổng theo ngày lịch, không phải bảy ngày có giao dịch gần nhất.",
+    "answer": "WITH\n    days AS (\n        SELECT DISTINCT\n            balance_date\n        FROM\n            account_balance_daily\n        WHERE\n            balance_date >= '2026-03-01'\n            AND balance_date < '2026-04-01'\n    ),\n    f AS (\n        SELECT\n            CAST(t.transaction_time AS DATE) dt,\n            SUM(t.amount) amount\n        FROM\n            account_transactions t\n            JOIN accounts a ON a.account_id = t.account_id\n        WHERE\n            a.currency = 'VND'\n            AND t.transaction_status = 'POSTED'\n            AND t.direction = 'IN'\n            AND t.transaction_time >= '2026-03-01'\n            AND t.transaction_time < '2026-04-01'\n        GROUP BY\n            CAST(t.transaction_time AS DATE)\n    ),\n    x AS (\n        SELECT\n            d.balance_date,\n            COALESCE(f.amount, 0) amount\n        FROM\n            days d\n            LEFT JOIN f ON f.dt = d.balance_date\n    )\nSELECT\n    balance_date,\n    amount daily_inflow_vnd,\n    SUM(amount) OVER (\n        ORDER BY\n            balance_date ROWS BETWEEN 6 PRECEDING\n            AND CURRENT ROW\n    ) rolling_7d_inflow_vnd\nFROM\n    x;",
+    "hint": "ROWS 6 PRECEDING chỉ tương đương 7 ngày khi đã tạo đủ lịch ngày.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội quản lý dòng tiền cần thấy tổng tiền vào trong bảy ngày gần nhất ở từng ngày của tháng 3.",
+      "task": "Trả về tiền vào của ngày và tổng tiền vào của ngày đó cùng sáu ngày trước trong tháng.",
+      "rules": [
+        "Giữ đủ các ngày 01/03–31/03/2026 từ lịch ngày trong bảng số dư; ngày không có giao dịch phù hợp có daily_inflow_vnd = 0.",
+        "Chỉ bút toán POSTED, IN, trên tài khoản VND.",
+        "Đầu tháng chỉ cộng các ngày từ 01/03 trở đi, không lấy tiền vào tháng 2. rolling_7d_inflow_vnd là tổng theo ngày lịch, không phải bảy ngày có giao dịch gần nhất."
+      ],
+      "outputs": [
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "daily_inflow_vnd",
+          "description": "Tiền vào của ngày đang xét, VND."
+        },
+        {
+          "name": "rolling_7d_inflow_vnd",
+          "description": "Tổng tiền vào của cửa sổ bảy ngày lịch theo đề, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-35",
+    "number": "35",
+    "track": "level-4",
+    "title": "Top ba khách theo tài sản tại mỗi chi nhánh",
+    "concept": "Với mỗi cặp chi nhánh–khách hàng có nguồn tiền phù hợp, tính tổng tài sản huy động rồi giữ ba hạng cao nhất trong chi nhánh.",
+    "instruction": "Quản lý muốn chọn những khách có tổng tiền gửi lớn nhất ở từng chi nhánh, tính cả tiền trên tài khoản và sổ tiết kiệm.\n\nYêu cầu: Với mỗi cặp chi nhánh–khách hàng có nguồn tiền phù hợp, tính tổng tài sản huy động rồi giữ ba hạng cao nhất trong chi nhánh.\n\nKết quả cần có các cột: branch_id, customer_id, total_assets_vnd, asset_rank.\n\nQuy tắc:\nNguồn thứ nhất là closing_balance ngày 31/03/2026 của tài khoản ACTIVE, VND. Nguồn thứ hai là tiền gốc sổ VND không CANCELLED, còn hiệu lực cùng ngày, tại chi nhánh tài khoản nguồn.\nCộng hai nguồn theo đúng branch_id và customer_id; không lặp tiền khi khách có nhiều tài khoản hoặc sổ.\nXếp giảm dần total_assets_vnd; bằng tiền thì cùng hạng, hạng kế tiếp không bỏ số. Giữ asset_rank <= 3 nên có thể có hơn 3 khách khi đồng hạng.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            a.branch_id,\n            a.customer_id,\n            b.closing_balance amount\n        FROM\n            accounts a\n            JOIN account_balance_daily b ON b.account_id = a.account_id\n            AND b.balance_date = '2026-03-31'\n        WHERE\n            a.currency = 'VND'\n            AND a.account_status = 'ACTIVE'\n        UNION ALL\n        SELECT\n            a.branch_id,\n            d.customer_id,\n            d.principal_amount\n        FROM\n            term_deposits d\n            JOIN accounts a ON a.account_id = d.account_id\n        WHERE\n            a.currency = 'VND'\n            AND d.start_date <= '2026-03-31'\n            AND d.maturity_date > '2026-03-31'\n            AND d.deposit_status <> 'CANCELLED'\n    ),\n    y AS (\n        SELECT\n            branch_id,\n            customer_id,\n            SUM(amount) total_assets_vnd\n        FROM\n            x\n        GROUP BY\n            branch_id,\n            customer_id\n    ),\n    z AS (\n        SELECT\n            *,\n            DENSE_RANK() OVER (\n                PARTITION BY\n                    branch_id\n                ORDER BY\n                    total_assets_vnd DESC\n            ) asset_rank\n        FROM\n            y\n    )\nSELECT\n    branch_id,\n    customer_id,\n    total_assets_vnd,\n    asset_rank\nFROM\n    z\nWHERE\n    asset_rank <= 3;",
+    "hint": "UNION ALL hai nguồn tiền đã độc lập, rồi tổng hợp và rank.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn chọn những khách có tổng tiền gửi lớn nhất ở từng chi nhánh, tính cả tiền trên tài khoản và sổ tiết kiệm.",
+      "task": "Với mỗi cặp chi nhánh–khách hàng có nguồn tiền phù hợp, tính tổng tài sản huy động rồi giữ ba hạng cao nhất trong chi nhánh.",
+      "rules": [
+        "Nguồn thứ nhất là closing_balance ngày 31/03/2026 của tài khoản ACTIVE, VND. Nguồn thứ hai là tiền gốc sổ VND không CANCELLED, còn hiệu lực cùng ngày, tại chi nhánh tài khoản nguồn.",
+        "Cộng hai nguồn theo đúng branch_id và customer_id; không lặp tiền khi khách có nhiều tài khoản hoặc sổ.",
+        "Xếp giảm dần total_assets_vnd; bằng tiền thì cùng hạng, hạng kế tiếp không bỏ số. Giữ asset_rank <= 3 nên có thể có hơn 3 khách khi đồng hạng."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "total_assets_vnd",
+          "description": "Tổng số dư tài khoản và tiền gốc tiết kiệm phù hợp, VND."
+        },
+        {
+          "name": "asset_rank",
+          "description": "Hạng tổng tài sản huy động của khách trong chi nhánh."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits",
+        "account_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-36",
+    "number": "36",
+    "track": "level-4",
+    "title": "Hành trình từ mở tài khoản đến chi tiêu thẻ",
+    "concept": "Trả về một dòng gồm số khách đủ quan sát và số khách đạt từng bước trên cùng một hành trình hợp lệ.",
+    "instruction": "Đội sản phẩm muốn đo khách đi được đến đâu trong 30 ngày đầu: mở tài khoản, nhận thẻ rồi có giao dịch thẻ thành công.\n\nYêu cầu: Trả về một dòng gồm số khách đủ quan sát và số khách đạt từng bước trên cùng một hành trình hợp lệ.\n\nKết quả cần có các cột: eligible_customers, account_customers, card_customers, transacting_customers.\n\nQuy tắc:\nChỉ khách onboard_date trước 02/03/2026; cửa sổ theo dõi từ onboard_date đến trước onboard_date cộng 30 ngày.\nBước tài khoản: có account mở trong cửa sổ. Bước thẻ: thẻ thuộc tài khoản đó, phát hành không trước lúc mở tài khoản và trước khi hết cửa sổ.\nBước giao dịch: có SUCCESS trên đúng thẻ đó, từ lúc phát hành và trước khi hết cửa sổ. Giữ mọi tiền tệ.\nMỗi khách tính tối đa một lần ở mỗi bước; không ghép tài khoản của một nhánh với thẻ hoặc giao dịch của nhánh khác để tạo hành trình giả.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            c.customer_id,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        accounts a\n                    WHERE\n                        a.customer_id = c.customer_id\n                        AND a.opened_at >= c.onboard_date\n                        AND a.opened_at < DATEADD(day, 30, c.onboard_date)\n                ) THEN 1\n                ELSE 0\n            END has_account,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        accounts a\n                        JOIN cards k ON k.account_id = a.account_id\n                    WHERE\n                        a.customer_id = c.customer_id\n                        AND a.opened_at >= c.onboard_date\n                        AND a.opened_at < DATEADD(day, 30, c.onboard_date)\n                        AND k.issued_at >= a.opened_at\n                        AND k.issued_at < DATEADD(day, 30, c.onboard_date)\n                ) THEN 1\n                ELSE 0\n            END has_card,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        accounts a\n                        JOIN cards k ON k.account_id = a.account_id\n                        JOIN card_transactions t ON t.card_id = k.card_id\n                    WHERE\n                        a.customer_id = c.customer_id\n                        AND a.opened_at >= c.onboard_date\n                        AND a.opened_at < DATEADD(day, 30, c.onboard_date)\n                        AND k.issued_at >= a.opened_at\n                        AND k.issued_at < DATEADD(day, 30, c.onboard_date)\n                        AND t.transaction_status = 'SUCCESS'\n                        AND t.transaction_time >= k.issued_at\n                        AND t.transaction_time < DATEADD(day, 30, c.onboard_date)\n                ) THEN 1\n                ELSE 0\n            END has_tx\n        FROM\n            customers c\n        WHERE\n            c.onboard_date < '2026-03-02'\n    )\nSELECT\n    COUNT(*) eligible_customers,\n    COALESCE(SUM(has_account), 0) account_customers,\n    COALESCE(SUM(has_card), 0) card_customers,\n    COALESCE(SUM(has_tx), 0) transacting_customers\nFROM\n    x;",
+    "hint": "Không đếm card của account A với giao dịch ở account B để ghép một funnel giả.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn đo khách đi được đến đâu trong 30 ngày đầu: mở tài khoản, nhận thẻ rồi có giao dịch thẻ thành công.",
+      "task": "Trả về một dòng gồm số khách đủ quan sát và số khách đạt từng bước trên cùng một hành trình hợp lệ.",
+      "rules": [
+        "Chỉ khách onboard_date trước 02/03/2026; cửa sổ theo dõi từ onboard_date đến trước onboard_date cộng 30 ngày.",
+        "Bước tài khoản: có account mở trong cửa sổ. Bước thẻ: thẻ thuộc tài khoản đó, phát hành không trước lúc mở tài khoản và trước khi hết cửa sổ.",
+        "Bước giao dịch: có SUCCESS trên đúng thẻ đó, từ lúc phát hành và trước khi hết cửa sổ. Giữ mọi tiền tệ.",
+        "Mỗi khách tính tối đa một lần ở mỗi bước; không ghép tài khoản của một nhánh với thẻ hoặc giao dịch của nhánh khác để tạo hành trình giả."
+      ],
+      "outputs": [
+        {
+          "name": "eligible_customers",
+          "description": "Số khách đã đủ thời gian theo dõi hành trình."
+        },
+        {
+          "name": "account_customers",
+          "description": "Số khách đạt bước mở tài khoản hợp lệ."
+        },
+        {
+          "name": "card_customers",
+          "description": "Số khách có thẻ trên nhánh tài khoản hợp lệ."
+        },
+        {
+          "name": "transacting_customers",
+          "description": "Số khách có giao dịch thẻ thành công trên hành trình hợp lệ."
+        }
+      ],
+      "sources": [
+        "customers",
+        "accounts",
+        "cards",
+        "card_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-37",
+    "number": "37",
+    "track": "level-4",
+    "title": "Dự báo tiền gốc đáo hạn 30 ngày tới",
+    "concept": "Chia các sổ đến hạn thành từng khoảng bảy ngày bắt đầu từ 01/04/2026, rồi tính tổng tiền gốc và số sổ trong mỗi khoảng.",
+    "instruction": "Đội huy động cần dự kiến lượng tiền gốc sẽ đáo hạn trong tháng 4 để chủ động kế hoạch chăm sóc và nguồn vốn.\n\nYêu cầu: Chia các sổ đến hạn thành từng khoảng bảy ngày bắt đầu từ 01/04/2026, rồi tính tổng tiền gốc và số sổ trong mỗi khoảng.\n\nKết quả cần có các cột: week_start, principal_due_vnd, deposits_due.\n\nQuy tắc:\nChỉ sổ VND không CANCELLED, đã bắt đầu chậm nhất 31/03/2026, có maturity_date từ 01/04 đến trước 01/05/2026.\nCác khoảng bắt đầu 01/04, 08/04, 15/04, 22/04 và 29/04; không dùng tuần theo thứ Hai hoặc cấu hình DATEFIRST.\nChỉ trả về khoảng có sổ; principal_due_vnd là tiền gốc, chưa cộng lãi dự kiến.",
+    "answer": "SELECT\n    DATEADD(\n        day,\n        7 * (DATEDIFF(day, '2026-04-01', d.maturity_date) / 7),\n        CAST('2026-04-01' AS DATE)\n    ) week_start,\n    SUM(d.principal_amount) principal_due_vnd,\n    COUNT(*) deposits_due\nFROM\n    term_deposits d\n    JOIN accounts a ON a.account_id = d.account_id\nWHERE\n    a.currency = 'VND'\n    AND d.deposit_status <> 'CANCELLED'\n    AND d.start_date <= '2026-03-31'\n    AND d.maturity_date >= '2026-04-01'\n    AND d.maturity_date < '2026-05-01'\nGROUP BY\n    DATEADD(\n        day,\n        7 * (DATEDIFF(day, '2026-04-01', d.maturity_date) / 7),\n        CAST('2026-04-01' AS DATE)\n    );",
+    "hint": "Chia kỳ theo 7 ngày từ mốc cố định để không lệ thuộc cấu hình tuần SQL Server.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội huy động cần dự kiến lượng tiền gốc sẽ đáo hạn trong tháng 4 để chủ động kế hoạch chăm sóc và nguồn vốn.",
+      "task": "Chia các sổ đến hạn thành từng khoảng bảy ngày bắt đầu từ 01/04/2026, rồi tính tổng tiền gốc và số sổ trong mỗi khoảng.",
+      "rules": [
+        "Chỉ sổ VND không CANCELLED, đã bắt đầu chậm nhất 31/03/2026, có maturity_date từ 01/04 đến trước 01/05/2026.",
+        "Các khoảng bắt đầu 01/04, 08/04, 15/04, 22/04 và 29/04; không dùng tuần theo thứ Hai hoặc cấu hình DATEFIRST.",
+        "Chỉ trả về khoảng có sổ; principal_due_vnd là tiền gốc, chưa cộng lãi dự kiến."
+      ],
+      "outputs": [
+        {
+          "name": "week_start",
+          "description": "Ngày bắt đầu khoảng tuần theo quy tắc trong đề."
+        },
+        {
+          "name": "principal_due_vnd",
+          "description": "Tổng tiền gốc sẽ đáo hạn trong khoảng tuần, VND."
+        },
+        {
+          "name": "deposits_due",
+          "description": "Số sổ tiết kiệm đáo hạn trong khoảng tuần."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "term_deposits"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-38",
+    "number": "38",
+    "track": "level-4",
+    "title": "Thu phí tài khoản theo tháng",
+    "concept": "Cộng amount của các bút toán thu phí phù hợp, giữ đủ tháng 1, 2 và 3/2026.",
+    "instruction": "Bộ phận tài chính cần thống kê số phí tài khoản đã ghi nhận theo từng tháng quý I.\n\nYêu cầu: Cộng amount của các bút toán thu phí phù hợp, giữ đủ tháng 1, 2 và 3/2026.\n\nKết quả cần có các cột: month_start, fee_income_vnd.\n\nQuy tắc:\nChỉ tài khoản VND; bút toán POSTED, OUT, loại FEE.\nVới tài khoản khách, phí là tiền ra; trong báo cáo này cộng giá trị phí thành số thu dương.\nTháng không có phí phù hợp nhận fee_income_vnd = 0. Không cộng lãi tiết kiệm hay các giao dịch thẻ vào chỉ tiêu.",
+    "answer": "SELECT\n    m.month_start,\n    COALESCE(SUM(t.amount), 0) fee_income_vnd\nFROM\n    (\n        VALUES\n            (CAST('2026-01-01' AS DATE)),\n            (CAST('2026-02-01' AS DATE)),\n            (CAST('2026-03-01' AS DATE))\n    ) m (month_start)\n    LEFT JOIN (\n        SELECT\n            t.*\n        FROM\n            account_transactions t\n            JOIN accounts a ON a.account_id = t.account_id\n        WHERE\n            a.currency = 'VND'\n            AND t.transaction_status = 'POSTED'\n            AND t.transaction_type = 'FEE'\n            AND t.direction = 'OUT'\n    ) t ON t.transaction_time >= m.month_start\n    AND t.transaction_time < DATEADD(month, 1, m.month_start)\nGROUP BY\n    m.month_start;",
+    "hint": "Phí khách trả là OUT ở tài khoản khách, nhưng là số thu phí dương trong báo cáo.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Bộ phận tài chính cần thống kê số phí tài khoản đã ghi nhận theo từng tháng quý I.",
+      "task": "Cộng amount của các bút toán thu phí phù hợp, giữ đủ tháng 1, 2 và 3/2026.",
+      "rules": [
+        "Chỉ tài khoản VND; bút toán POSTED, OUT, loại FEE.",
+        "Với tài khoản khách, phí là tiền ra; trong báo cáo này cộng giá trị phí thành số thu dương.",
+        "Tháng không có phí phù hợp nhận fee_income_vnd = 0. Không cộng lãi tiết kiệm hay các giao dịch thẻ vào chỉ tiêu."
+      ],
+      "outputs": [
+        {
+          "name": "month_start",
+          "description": "Ngày đầu tháng báo cáo."
+        },
+        {
+          "name": "fee_income_vnd",
+          "description": "Tổng phí tài khoản đã ghi nhận trong tháng, VND."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-39",
+    "number": "39",
+    "track": "level-4",
+    "title": "RFM giao dịch tiền đồng",
+    "concept": "Với mỗi khách có bút toán phù hợp trong quý I, tính số ngày từ lần giao dịch gần nhất, số giao dịch, tổng giá trị giao dịch và ba điểm R, F, M.",
+    "instruction": "Đội chăm sóc muốn có ba chỉ số mô tả việc giao dịch của khách để tham khảo khi chia nhóm liên hệ.\n\nYêu cầu: Với mỗi khách có bút toán phù hợp trong quý I, tính số ngày từ lần giao dịch gần nhất, số giao dịch, tổng giá trị giao dịch và ba điểm R, F, M.\n\nKết quả cần có các cột: customer_id, recency_days, frequency, monetary_vnd, r_score, f_score, m_score.\n\nQuy tắc:\nChỉ POSTED trên tài khoản VND từ 01/01 đến trước 01/04/2026. Recency tính từ ngày giao dịch cuối đến 01/04/2026; Frequency là số bút toán; Monetary cộng amount cả IN và OUT.\nChia từng chỉ số thành 3 nhóm bằng NTILE(3): Recency xếp giảm dần, Frequency và Monetary xếp tăng dần; các trường hợp bằng nhau dùng customer_id tăng dần làm khóa phụ.\nĐiểm 3 là nhóm cao nhất theo cách chia của bài. Tổng tiền cả hai chiều là tổng giá trị giao dịch, không phải thu nhập của khách.\nChỉ trả về khách có giao dịch phù hợp; chưa yêu cầu gán nhãn phân khúc.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            a.customer_id,\n            DATEDIFF(\n                day,\n                CAST(MAX(t.transaction_time) AS DATE),\n                '2026-04-01'\n            ) recency_days,\n            COUNT(*) frequency,\n            SUM(t.amount) monetary_vnd\n        FROM\n            accounts a\n            JOIN account_transactions t ON t.account_id = a.account_id\n        WHERE\n            a.currency = 'VND'\n            AND t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-01-01'\n            AND t.transaction_time < '2026-04-01'\n        GROUP BY\n            a.customer_id\n    )\nSELECT\n    *,\n    NTILE(3) OVER (\n        ORDER BY\n            recency_days DESC,\n            customer_id\n    ) r_score,\n    NTILE(3) OVER (\n        ORDER BY\n            frequency,\n            customer_id\n    ) f_score,\n    NTILE(3) OVER (\n        ORDER BY\n            monetary_vnd,\n            customer_id\n    ) m_score\nFROM\n    x;",
+    "hint": "Recency nhỏ là mới giao dịch nên sắp DESC để người mới được điểm 3.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn có ba chỉ số mô tả việc giao dịch của khách để tham khảo khi chia nhóm liên hệ.",
+      "task": "Với mỗi khách có bút toán phù hợp trong quý I, tính số ngày từ lần giao dịch gần nhất, số giao dịch, tổng giá trị giao dịch và ba điểm R, F, M.",
+      "rules": [
+        "Chỉ POSTED trên tài khoản VND từ 01/01 đến trước 01/04/2026. Recency tính từ ngày giao dịch cuối đến 01/04/2026; Frequency là số bút toán; Monetary cộng amount cả IN và OUT.",
+        "Chia từng chỉ số thành 3 nhóm bằng NTILE(3): Recency xếp giảm dần, Frequency và Monetary xếp tăng dần; các trường hợp bằng nhau dùng customer_id tăng dần làm khóa phụ.",
+        "Điểm 3 là nhóm cao nhất theo cách chia của bài. Tổng tiền cả hai chiều là tổng giá trị giao dịch, không phải thu nhập của khách.",
+        "Chỉ trả về khách có giao dịch phù hợp; chưa yêu cầu gán nhãn phân khúc."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "recency_days",
+          "description": "Số ngày từ ngày giao dịch cuối đến 01/04/2026."
+        },
+        {
+          "name": "frequency",
+          "description": "Số bút toán POSTED phù hợp của khách."
+        },
+        {
+          "name": "monetary_vnd",
+          "description": "Tổng giá trị giao dịch phù hợp của khách, VND."
+        },
+        {
+          "name": "r_score",
+          "description": "Điểm mức độ gần đây theo cách chia nhóm trong đề; điểm cao là giao dịch gần hơn."
+        },
+        {
+          "name": "f_score",
+          "description": "Điểm tần suất theo cách chia nhóm trong đề; điểm cao là có nhiều lượt hơn."
+        },
+        {
+          "name": "m_score",
+          "description": "Điểm giá trị theo cách chia nhóm trong đề; điểm cao là tổng tiền lớn hơn."
+        }
+      ],
+      "sources": [
+        "accounts",
+        "account_transactions"
+      ]
+    }
+  },
+  {
+    "id": "sql-retail-banking-40",
+    "number": "40",
+    "track": "level-4",
+    "title": "Đối soát số dư với bút toán ngày",
+    "concept": "Với từng bản ghi số dư tháng 3 của tài khoản VND, tính số dư cuối kỳ vọng và chênh lệch với closing_balance thực tế.",
+    "instruction": "Đội đối soát muốn kiểm tra số dư cuối ngày đã lưu có khớp với số dư đầu ngày cộng các bút toán trong ngày hay không.\n\nYêu cầu: Với từng bản ghi số dư tháng 3 của tài khoản VND, tính số dư cuối kỳ vọng và chênh lệch với closing_balance thực tế.\n\nKết quả cần có các cột: account_id, balance_date, opening_balance, net_flow_vnd, expected_closing_vnd, actual_closing_vnd, gap_vnd.\n\nQuy tắc:\nChỉ cộng bút toán POSTED của đúng account_id và đúng ngày; IN cộng amount, OUT trừ amount. Không có bút toán thì net_flow_vnd = 0.\nexpected_closing_vnd = opening_balance + net_flow_vnd; gap_vnd = actual_closing_vnd − expected_closing_vnd.\nGiữ mọi bản ghi số dư tháng 3, cả khớp và lệch, không lọc trạng thái tài khoản.\nKhông cộng card_transactions vào phép tính vì đó là nguồn giao dịch riêng, có thể làm sai đối soát tài khoản.",
+    "answer": "WITH\n    f AS (\n        SELECT\n            t.account_id,\n            CAST(t.transaction_time AS DATE) dt,\n            SUM(\n                CASE\n                    WHEN t.direction = 'IN' THEN t.amount\n                    ELSE - t.amount\n                END\n            ) net\n        FROM\n            account_transactions t\n        WHERE\n            t.transaction_status = 'POSTED'\n            AND t.transaction_time >= '2026-03-01'\n            AND t.transaction_time < '2026-04-01'\n        GROUP BY\n            t.account_id,\n            CAST(t.transaction_time AS DATE)\n    )\nSELECT\n    b.account_id,\n    b.balance_date,\n    b.opening_balance,\n    COALESCE(f.net, 0) net_flow_vnd,\n    b.opening_balance + COALESCE(f.net, 0) expected_closing_vnd,\n    b.closing_balance actual_closing_vnd,\n    b.closing_balance - b.opening_balance - COALESCE(f.net, 0) gap_vnd\nFROM\n    account_balance_daily b\n    JOIN accounts a ON a.account_id = b.account_id\n    LEFT JOIN f ON f.account_id = b.account_id\n    AND f.dt = b.balance_date\nWHERE\n    a.currency = 'VND'\n    AND b.balance_date >= '2026-03-01'\n    AND b.balance_date < '2026-04-01';",
+    "hint": "Chỉ tổng hợp bút toán đã POSTED; không thêm card_transactions vào cùng phép đối soát.",
+    "starter": "-- Đọc tình huống, chọn bảng và khóa nối trước khi viết truy vấn.\n",
+    "engine": "sqlserver",
+    "datasetId": "retail-banking",
+    "tables": [
+      "branches",
+      "customers",
+      "accounts",
+      "term_deposits",
+      "account_transactions",
+      "account_balance_daily",
+      "cards",
+      "card_transactions"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát muốn kiểm tra số dư cuối ngày đã lưu có khớp với số dư đầu ngày cộng các bút toán trong ngày hay không.",
+      "task": "Với từng bản ghi số dư tháng 3 của tài khoản VND, tính số dư cuối kỳ vọng và chênh lệch với closing_balance thực tế.",
+      "rules": [
+        "Chỉ cộng bút toán POSTED của đúng account_id và đúng ngày; IN cộng amount, OUT trừ amount. Không có bút toán thì net_flow_vnd = 0.",
+        "expected_closing_vnd = opening_balance + net_flow_vnd; gap_vnd = actual_closing_vnd − expected_closing_vnd.",
+        "Giữ mọi bản ghi số dư tháng 3, cả khớp và lệch, không lọc trạng thái tài khoản.",
+        "Không cộng card_transactions vào phép tính vì đó là nguồn giao dịch riêng, có thể làm sai đối soát tài khoản."
+      ],
+      "outputs": [
+        {
+          "name": "account_id",
+          "description": "Mã tài khoản."
+        },
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "opening_balance",
+          "description": "Số dư đầu ngày đã lưu, VND."
+        },
+        {
+          "name": "net_flow_vnd",
+          "description": "Tiền vào trừ tiền ra của tài khoản trong phạm vi bài, VND."
+        },
+        {
+          "name": "expected_closing_vnd",
+          "description": "Số dư cuối ngày tính lại từ đầu ngày và dòng tiền, VND."
+        },
+        {
+          "name": "actual_closing_vnd",
+          "description": "Số dư cuối ngày thực tế được ghi trong nguồn số dư, VND."
+        },
+        {
+          "name": "gap_vnd",
+          "description": "Số dư thực tế trừ số dư tính lại; có thể âm hoặc dương, VND."
+        }
+      ],
+      "example": "Số dư đầu ngày 2 triệu, tiền vào đã ghi sổ 500 nghìn, tiền ra 200 nghìn: số dư kỳ vọng 2,3 triệu. Nếu số đã lưu là 2,35 triệu thì gap_vnd = 50 nghìn.",
+      "sources": [
+        "accounts",
+        "account_transactions",
+        "account_balance_daily"
+      ]
+    }
+  }
+]

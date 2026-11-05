@@ -1,0 +1,62 @@
+/* SQL visualizations and runnable theory examples share the classroom palette. */
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-advanced-visual,.sql-visual-table-wrap,.knowledge-table,.theory-editor,.theory-output){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-table caption,.sql-visual-table thead,.sql-visual-table th,.data-table-title,.knowledge-table th){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-table td,.knowledge-table td){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-table caption span,.sql-visual-position span,.sql-visual-row-label,.sql-visual-intro,.data-table-count,.data-table-kind,.theory-run-status,.theory-run-controls>span){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-row.sql-visual-active td{background:#354e2e;color:#effadb;box-shadow:none}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-row.sql-visual-active{box-shadow:inset 3px 0 #c4e9a7}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-row.sql-visual-included td{background:#293e2d;color:#edf5e8}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-row.sql-visual-excluded td{background:#2e302b;color:#cbd1c6}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-row.sql-visual-excluded .sql-visual-row-label{color:#ebc9b6}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-controls button,.sql-visual-controls select,.theory-run-controls button){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-controls label,.sql-visual-empty,.sql-visual-null,.sql-empty){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-controls .sql-visual-play,.theory-run-controls .theory-run){background:#b3d990;color:#192711;border-color:#cee8b3}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-controls button:disabled,.theory-run-controls button:disabled){background:#29362c;color:#b5c4af;border-color:var(--theme-border);opacity:1}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-code,.sql-visual-operators span,.theory-output pre){background:var(--theme-raised);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-visual-code .sql-inline-code,.sql-visual-caption .sql-inline-code){background:transparent;color:#d9eebb}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-position progress{accent-color:#b3d990;background:#40513c}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-changed{animation-name:sql-dark-cell-change}
+@keyframes sql-dark-cell-change{from{background:#4b6038;transform:translateY(-4px)}to{background:transparent;transform:translateY(0)}}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-data>summary{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground{--code-keyword:#dfb4ff;--code-string:#b1e59b;--code-number:#ffce93;--code-comment:#b5c4af;--code-function:#9ed7ff;--code-operator:#ffb8ac}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground :is(.editor-area,.cm-editor,.cm-scroller,.cm-content,.cm-gutters){background:#111b16;color:#eef4e9;border-color:#617566}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground :is(.cm-gutters,.cm-lineNumbers){color:#b5c4af}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground :is(.cm-activeLine,.cm-activeLineGutter){background:#263b2d}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground .cm-cursor{border-left-color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground :is(.cm-selectionBackground,.cm-focused .cm-selectionBackground){background:#3e5b46}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground .cm-tooltip{background:#27392d;color:#eef4e9;border-color:#8aaa72}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground .cm-tooltip-autocomplete>ul>li[aria-selected]{background:#354e2e;color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-playground .cm-matchingBracket{background:#405b35;outline:1px solid #b1d68b;color:#fff}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-run-controls{background:var(--theme-surface);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-run-error{background:#382621;color:#ffd2c5;border-color:#c08a79}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-visual-excluded td>span{opacity:1}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .knowledge-table h3{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+
+/* Shared SQL reading blocks, including the JOIN component's independent UI. */
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-basic-article,.sql-advanced-article){--code-keyword:#dfb4ff;--code-string:#b1e59b;--code-number:#ffce93;--code-comment:#b5c4af;--code-function:#9ed7ff;--code-operator:#ffb8ac}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-advanced-article .sql-business-case{background:#303327;color:var(--theme-text);border-color:#c6ab70}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-advanced-article .sql-business-case :is(h2,p,strong){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .sql-business-case .sql-business-case-label{color:#f1d591}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-lesson-reading,.sql-lesson-exercise,.join-visual-demo,.cte-demo,.window-demo,.worked-example){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo{--join-a-active:#4a3047;--join-b-active:#243f50;--join-neutral:#1e2c25;--join-match:#2c513d;--join-a-line:#c693c4;--join-b-line:#8bbdd8;--join-a-text:#f0b5e8;--join-b-text:#afe0fc;--join-match-text:#c5f2d4;--join-a-meta:#dcc0dd;--join-b-meta:#bbd8e8}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo :is(.join-description,.demo-explanation,.knowledge-section-heading h2){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo :is(.eyebrow,.join-venn figcaption,.join-color-legend span,.knowledge-caption,.demo-controls>span){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.join-kind-tabs button,.demo-controls button,.join-visual-demo .demo-badge){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-kind-tabs button.selected{background:#b3d990;color:#192711;border-color:#cee8b3}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo :is(.demo-controls button:disabled){background:#29362c;color:#b5c4af;opacity:1}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-output :is(td.a-cell,th.a-cell){background:#382c39;color:#f3dfef}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-output :is(td.b-cell,th.b-cell){background:#243b48;color:#dceffc}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-output td.null-cell{background:repeating-linear-gradient(135deg,#3b2d3f,#3b2d3f 4px,#302534 4px,#302534 8px);color:#f0c5ef}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-output td.null-cell em{color:#f0c5ef}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo .knowledge-table .row-highlight td{background:#354e2e;color:#effadb}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-output-arrow{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sql-basic-article,.sql-advanced-article) :is(.knowledge-code,.sql-inline-code){background:#16231b;color:#e7f0df;border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.code-keyword,.sql-inline-code .tok-keyword){color:var(--code-keyword)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.code-string,.sql-inline-code .tok-string){color:var(--code-string)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.code-number,.sql-inline-code .tok-number,.sql-inline-code .tok-bool,.sql-inline-code .tok-null){color:var(--code-number)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.code-comment,.sql-inline-code .tok-comment){color:var(--code-comment)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .code-function{color:var(--code-function)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.code-operator,.sql-inline-code .tok-operator){color:var(--code-operator)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .knowledge-table .data-table-title code{color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .python-lesson-paging :is(span,button>span){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo .demo-explanation{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}

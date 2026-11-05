@@ -184,3 +184,78 @@ The original garden is `meadow` (Đồng cỏ). After opening all 40 meadow plot
 POST actions `buy-garden` and `switch-garden` take a `garden` catalog ID and the existing optimistic `version`. Ownership, meadow completion, funds and species restrictions are checked on the server within the existing SQLite transaction. Repeated purchases and stale requests cannot debit twice. Visits expose only the active garden, with its theme, and do not expose stored snapshots or private balances.
 
 Validation: `node --test server/garden-worlds.test.mjs` on Node 22+; Playwright garden tests matching `garden worlds` cover unlock messaging, scenery, animal initialization, and seed/shop filtering at desktop and mobile widths.
+
+### Thung lũng hoa — danh mục mở rộng
+
+Thung lũng có 8 loại cây/hoa và 8 vật nuôi: Hồng ngọc, Nho hoàng gia, Anh đào, Mộc lan, Tử đằng, Phượng tím, Quế hoa và Sen; Công, Hươu, Cáo, Cú, Gấu, Voi, Thiên nga và Koi. Sen/Koi là hai loài dùng chung với Đồng cỏ; các loài phổ thông khác chỉ còn bán và gieo mới ở Đồng cỏ. Cây và vật nuôi cũ đã có tại Thung lũng được giữ nguyên, tiếp tục lớn, thu hoạch/bán bình thường. Không tự chuyển hoặc xóa tài sản. Frontend và server cùng kiểm tra catalog để chặn mua mới các loài đã rút khỏi Thung lũng.
+
+Hồ trống có nút **Thả cá vào hồ**, mở cửa hàng ở tab Động vật. Cá mua tại Thung lũng bơi trong hồ của khu đó và dùng cơ chế lớn/bán hiện có. Kiểm thử: `server/garden-worlds.test.mjs` và các bài `valley diversity` trong `tests/garden.spec.ts`.
+
+### Năm lead mới và cây lâu năm ở Thung lũng hoa
+
+Bổ sung riêng cho valley, không thay đổi tiến độ hoặc vật phẩm của Đồng cỏ:
+
+| Vật nuôi | Vai trò | Giá mua DUA | Thời gian | Bán DUA |
+| --- | --- | ---: | ---: | ---: |
+| Cáo chiến lược | Lead Chiến lược | 1.800 | 36 giờ | 2.800 |
+| Cú thông thái | Lead Data | 2.400 | 48 giờ | 3.700 |
+| Gấu ấm áp | Lead Nhân sự | 3.000 | 60 giờ | 4.600 |
+| Thiên nga thanh lịch | Lead Sản phẩm | 3.600 | 72 giờ | 5.500 |
+| Voi vững vàng | Lead Kỹ thuật | 4.800 | 96 giờ | 7.300 |
+
+Mỗi lead có SVG riêng với ba giai đoạn baby/growing/adult: con non có tỷ lệ đầu lớn, má hồng; đang lớn có áo; trưởng thành thêm cà vạt/huy hiệu và kính cho Cú. Dùng chung khớp chân, chuyển hướng, dừng/ngó và chuyển động đầu/đuôi hiện có. Cú và Thiên nga có hai chân, ba loài còn lại bốn chân. Thoại tôn trọng giới hạn chung hai con trên desktop, một con trên mobile.
+
+| Cây | Giá hạt DUA | Thời gian | Thu hoạch DUA |
+| --- | ---: | ---: | ---: |
+| Anh đào hồng | 600 | 24 giờ | 1.050 |
+| Mộc lan trắng | 850 | 36 giờ | 1.480 |
+| Tử đằng tím | 1.100 | 48 giờ | 1.900 |
+| Phượng tím | 1.450 | 60 giờ | 2.500 |
+| Quế hoa vàng | 1.800 | 72 giờ | 3.100 |
+
+Cây đi từ hạt → mầm → nụ → nở, lớn theo đồng hồ server khi rời vườn; hỗ trợ tưới/bón và thu hoạch như cây cũ. Tán hoa có chuyển động nhẹ, tắt khi người dùng chọn giảm chuyển động. Không thêm yêu cầu hoàn thành khóa học để mua các hạt mới. Kiểm thử lifecycle ở server/garden-worlds.test.mjs; hình dáng, ba tuổi, chuyển động khớp và cửa hàng desktop/mobile ở tests/garden.spec.ts. Bản này chỉ build local.
+
+### Map 3 và 4 — C-level và thiên đường hoàng kim
+
+Hai map có cảnh nền SVG riêng, shop và danh sách hạt riêng; mỗi map có đúng 6 con vật và 6 cây/hoa, không lặp danh mục phổ thông. Tạo hình gồm con non, đang lớn và trưởng thành; khớp chân đi, đầu/đuôi chuyển động, trang phục và phụ kiện thay đổi theo tuổi. Hiệu ứng hào quang ở map 4 tắt theo reduced-motion. Mão dùng Ngọc Miêu theo con giáp Việt Nam.
+
+| Map | Giá mở | Điều kiện |
+| --- | ---: | --- |
+| Đỉnh cao C-level | 45.000 DUA | Đã sở hữu Thung lũng hoa và mở đủ 40 ô ở đó |
+| Thiên đường hoàng kim | 150.000 DUA | Đã sở hữu Đỉnh cao C-level và mở đủ 40 ô ở đó |
+
+Điều kiện predecessor nằm trong catalog và được kiểm tra lại trên server trước khi trừ tiền. Không áp lại điều kiện cho map đã sở hữu. Ví và túi hạt dùng chung; cây, vật nuôi, đồ trang trí và thời gian phát triển vẫn riêng mỗi map. Hồ ở hai map mới là hồ cảnh quan, không hiện nút mua cá khi shop không bán cá.
+
+| C-level | Vai trò | Mua DUA | Nuôi | Bán DUA |
+| --- | --- | ---: | ---: | ---: |
+| Sư tử Chủ tịch | CEO | 12.000 | 120 giờ | 18.000 |
+| Đại bàng Điều hành | COO | 15.000 | 144 giờ | 22.500 |
+| Sói Công nghệ | CTO | 18.000 | 168 giờ | 27.000 |
+| Hạc Tài chính | CFO | 21.000 | 192 giờ | 31.500 |
+| Gấu trúc Sản phẩm | CPO | 24.000 | 216 giờ | 36.000 |
+| Rùa Nhân sự | CHRO | 28.000 | 240 giờ | 42.000 |
+
+Cây map 3: Lan quân vương, Trà mi đỏ, Tùng la hán, Bách ngọc, Đỗ quyên hoàng gia, Mẫu đơn cung đình. Giá 4.500–10.000 DUA, trồng 96–180 giờ, thu 7.600–17.000 DUA.
+
+| Thiên đường | Con giáp | Mua DUA | Nuôi | Bán DUA |
+| --- | --- | ---: | ---: | ---: |
+| Thiên Long | Thìn | 65.000 | 360 giờ | 97.500 |
+| Bạch Hổ | Dần | 48.000 | 288 giờ | 72.000 |
+| Thiên Mã | Ngọ | 55.000 | 312 giờ | 82.500 |
+| Kim Dương | Mùi | 42.000 | 264 giờ | 63.000 |
+| Ngọc Miêu | Mão | 36.000 | 252 giờ | 54.000 |
+| Kim Kê | Dậu | 32.000 | 246 giờ | 48.000 |
+
+Cây map 4: Thiên liên, Lan pha lê, Trúc hoàng kim, Đào tiên, Tùng ngọc bích, Hồng tinh tú. Giá 18.000–36.000 DUA, trồng 216–336 giờ, thu 30.000–61.000 DUA.
+
+Kiểm thử giá/thời gian cao hơn map trước, mua một lần, chặn bán sớm, trưởng thành, thu hoạch, quyền truy cập và bảo toàn snapshot ở server/garden-worlds.test.mjs. Test prestige và four world cards ở tests/garden.spec.ts kiểm tra giao diện, ba tuổi, bước chân, shop và mobile. Chỉ bàn giao local.
+
+### Chỉnh tạo hình động vật mới
+
+Các SVG Thung lũng (`valley-lead-v2`) và C-level/thiên đường (`prestige-growth-v2`) đặt chân, thân, cổ và đầu dưới cùng một nhóm thu phóng neo tại mặt đất. Không thu nhỏ riêng thân của con non trong khi giữ đầu/chân ở tọa độ trưởng thành. Điểm khớp chân giữ cùng hệ tọa độ cho shop và cơ chế đi dạo; các vị trí chân của từng nhóm được chỉnh để nằm dưới thân.
+
+Voi được vẽ lại tai lớn, một góc mặt nghiêng, vòi có đường viền liên tục và bàn chân có móng. Cú có mặt tim/cánh, Thiên nga có cổ liền thân; thêm đặc trưng bờm Sư tử, mỏ quặp Đại bàng, cổ thấp của Rùa, đuôi Sói, mõm Ngựa và râu/tai Dê. Trang phục nằm trên thân, không thay thế các phần cơ thể. Kiểm tra trực quan 51 hình ở ba tuổi và kiểm tra khớp chân ở nhiều thời điểm chuyển động trên desktop/mobile. Chỉ local.
+
+### Phong cách chibi tự nhiên đã duyệt
+
+Sau khi duyệt hai mẫu Voi Lead và Sư tử CEO, áp dụng phong cách tương ứng cho toàn bộ 19 loài riêng ở ba khu vườn mới, gồm cả Công/Hươu: màu lông tự nhiên, đường nét và mắt mềm hơn, con non nhỏ và lớn dần, không còn áo che thân. Chỉ dùng phụ kiện nhỏ như kính/nơ của Cú, dây chuyền Thiên nga, huy hiệu vai và vương miện thu gọn cho linh vật thiên đường. GardenAnimalKeepsake thay thế bộ áo đã bỏ; hai mẫu được duyệt giữ nguyên trong GardenChibiPrototype. Công/Hươu cũng nhận growth để hiển thị ba giai đoạn thay vì luôn vẽ trưởng thành. Giá, thời gian, vai trò và dữ liệu sở hữu giữ nguyên. Chỉ local.

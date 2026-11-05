@@ -27,13 +27,13 @@ export default function JoinDemo({ kind, onKindChange }: { kind: JoinKind; onKin
       <div className="knowledge-table join-table-a"><h3>Table A · Products</h3><table><thead><tr><th>ID</th><th>Product</th></tr></thead><tbody>{joinProducts.map((product) => <tr key={product.id} className={active?.aId === product.id ? 'row-highlight' : ''}><td>{product.id}</td><td>{product.product}</td></tr>)}</tbody></table></div>
       <figure className="join-venn"><svg viewBox="0 0 360 205" role="img" aria-label={`${sqlKind} JOIN: ${descriptions[kind]}`}>
         <defs><clipPath id={clipId}><circle cx="235" cy="98" r="85" /></clipPath></defs>
-        <circle cx="125" cy="98" r="85" fill={kind === 'LEFT' || kind === 'FULL' ? '#f7def4' : '#f4f6f5'} />
-        <circle cx="235" cy="98" r="85" fill={kind === 'RIGHT' || kind === 'FULL' ? '#dbeefa' : '#f4f6f5'} />
-        <circle cx="125" cy="98" r="85" clipPath={`url(#${clipId})`} fill="#c9ebd7" />
-        <circle cx="125" cy="98" r="85" fill="none" stroke="#826580" strokeWidth="1.5" /><circle cx="235" cy="98" r="85" fill="none" stroke="#648498" strokeWidth="1.5" />
-        <text x="96" y="93" textAnchor="middle" fill="#a13d99" fontSize="17" fontWeight="700">Table A</text><text x="96" y="116" textAnchor="middle" fill="#826580" fontSize="12">ID 3, 5</text>
-        <text x="265" y="93" textAnchor="middle" fill="#317dac" fontSize="17" fontWeight="700">Table B</text><text x="265" y="116" textAnchor="middle" fill="#648498" fontSize="12">ID 6</text>
-        <text x="180" y="92" textAnchor="middle" fill="#19765c" fontSize="12" fontWeight="600">Khớp</text><text x="180" y="114" textAnchor="middle" fill="#19765c" fontSize="11">1, 2, 4</text>
+        <circle cx="125" cy="98" r="85" fill={kind === 'LEFT' || kind === 'FULL' ? 'var(--join-a-active, #f7def4)' : 'var(--join-neutral, #f4f6f5)'} />
+        <circle cx="235" cy="98" r="85" fill={kind === 'RIGHT' || kind === 'FULL' ? 'var(--join-b-active, #dbeefa)' : 'var(--join-neutral, #f4f6f5)'} />
+        <circle cx="125" cy="98" r="85" clipPath={`url(#${clipId})`} fill="var(--join-match, #c9ebd7)" />
+        <circle cx="125" cy="98" r="85" fill="none" stroke="var(--join-a-line, #826580)" strokeWidth="1.5" /><circle cx="235" cy="98" r="85" fill="none" stroke="var(--join-b-line, #648498)" strokeWidth="1.5" />
+        <text x="96" y="93" textAnchor="middle" fill="var(--join-a-text, #a13d99)" fontSize="17" fontWeight="700">Table A</text><text x="96" y="116" textAnchor="middle" fill="var(--join-a-meta, #826580)" fontSize="12">ID 3, 5</text>
+        <text x="265" y="93" textAnchor="middle" fill="var(--join-b-text, #317dac)" fontSize="17" fontWeight="700">Table B</text><text x="265" y="116" textAnchor="middle" fill="var(--join-b-meta, #648498)" fontSize="12">ID 6</text>
+        <text x="180" y="92" textAnchor="middle" fill="var(--join-match-text, #19765c)" fontSize="12" fontWeight="600">Khớp</text><text x="180" y="114" textAnchor="middle" fill="var(--join-match-text, #19765c)" fontSize="11">1, 2, 4</text>
       </svg><figcaption>Vùng tô màu là các nhóm khóa được giữ lại.</figcaption><CodeBlock code={joinQuery(kind)} className="join-query" /><ArrowDown className="join-output-arrow" size={30} aria-hidden="true" /></figure>
       <div className="knowledge-table join-table-b"><h3>Table B · Prices</h3><table><thead><tr><th>ID</th><th>Price</th></tr></thead><tbody>{joinPrices.map((price) => <tr key={price.id} className={active?.bId === price.id ? 'row-highlight' : ''}><td>{price.id}</td><td>${price.price}</td></tr>)}</tbody></table></div>
     </div>

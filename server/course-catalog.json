@@ -1,38 +1,87 @@
 [
   {
+    "id": "theory/data-storytelling",
+    "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
+    "kind": "Lý thuyết",
+    "path": "/theory/data-storytelling",
+    "mode": "open"
+  },
+  {
+    "id": "theory/business-thinking",
+    "title": "Business Thinking for Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/business-thinking",
+    "mode": "open"
+  },
+  {
+    "id": "theory/kpi-metrics",
+    "title": "KPI & Metrics Fundamentals",
+    "kind": "Lý thuyết",
+    "path": "/theory/kpi-metrics",
+    "mode": "open"
+  },
+  {
+    "id": "theory/cv-portfolio-da",
+    "title": "CV & Portfolio for Data Analyst",
+    "kind": "Tự học",
+    "path": "/theory/cv-portfolio-da",
+    "mode": "open",
+    "pricing": "free"
+  },
+  {
+    "id": "theory/da-interview-intern",
+    "title": "DA Interview Handbook - Intern",
+    "kind": "Tự học",
+    "path": "/theory/da-interview-intern",
+    "mode": "open",
+    "pricing": "free"
+  },
+  {
+    "id": "theory/excel",
+    "title": "Excel for Data Analyst",
+    "kind": "Lý thuyết",
+    "path": "/theory/excel",
+    "mode": "open"
+  },
+  {
     "id": "theory/product-analytics",
     "title": "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/product-analytics",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/operations-analytics",
     "title": "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/operations-analytics",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/ecommerce-analytics",
     "title": "E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/ecommerce-analytics",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/banking-analytics",
     "title": "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/banking-analytics",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/financial-analytics",
     "title": "Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/financial-analytics",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/data-driven-marketing",
@@ -46,7 +95,8 @@
     "title": "Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst",
     "kind": "Lý thuyết",
     "path": "/theory/domain-knowledge",
-    "mode": "open"
+    "mode": "approval",
+    "pricing": "members"
   },
   {
     "id": "theory/growth-analytics",
@@ -57,10 +107,10 @@
   },
   {
     "id": "theory/data-driven",
-    "title": "Data-Driven cho người mới bắt đầu",
+    "title": "Data Mindset & Data-Driven",
     "kind": "Lý thuyết",
     "path": "/theory/data-driven",
-    "mode": "approval"
+    "mode": "open"
   },
   {
     "id": "theory/applied-math",
@@ -164,14 +214,62 @@
   },
   {
     "id": "practice/sql",
-    "title": "SQL Cơ bản",
+    "title": "Thực chiến SQL cơ bản",
     "kind": "Thực hành",
     "path": "/practice/sql",
     "mode": "open"
   },
   {
+    "id": "practice/sql-banking-fraud",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Banking Fraud Analytics",
+    "kind": "Thực hành",
+    "path": "/practice/sql-banking-fraud",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "practice/sql-banking-debt-collection",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Banking Debt Collection",
+    "kind": "Thực hành",
+    "path": "/practice/sql-banking-debt-collection",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "practice/sql-digital-banking",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Digital Banking Analytics",
+    "kind": "Thực hành",
+    "path": "/practice/sql-digital-banking",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "practice/sql-credit",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Credit Analytics",
+    "kind": "Thực hành",
+    "path": "/practice/sql-credit",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "practice/sql-retail-banking",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Retail Banking",
+    "kind": "Thực hành",
+    "path": "/practice/sql-retail-banking",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
+    "id": "practice/sql-product",
+    "title": "Thực chiến SQL trên bộ dữ liệu Product Analytics",
+    "kind": "Thực hành",
+    "path": "/practice/sql-product",
+    "mode": "approval",
+    "pricing": "members"
+  },
+  {
     "id": "practice/sql-marketing",
-    "title": "Thực hành SQL trên bộ dữ liệu Marketing",
+    "title": "Thực chiến SQL trên bộ dữ liệu Marketing",
     "kind": "Thực hành",
     "path": "/practice/sql-marketing",
     "mode": "approval",
@@ -179,7 +277,7 @@
   },
   {
     "id": "practice/sql-advanced",
-    "title": "SQL nâng cao",
+    "title": "Thực chiến SQL nâng cao",
     "kind": "Thực hành",
     "path": "/practice/sql-advanced",
     "mode": "approval",
@@ -208,7 +306,7 @@
   },
   {
     "id": "theory/google-sheets",
-    "title": "Google Sheets cho Data",
+    "title": "Google Sheet cho Data Analyst (Cơ bản)",
     "kind": "Lý thuyết",
     "path": "/theory/google-sheets",
     "mode": "open"
@@ -225,13 +323,6 @@
     "title": "Machine Learning nền tảng",
     "kind": "Lý thuyết",
     "path": "/theory/machine-learning",
-    "mode": "open"
-  },
-  {
-    "id": "theory/data-mindset",
-    "title": "Data Mindset",
-    "kind": "Lý thuyết",
-    "path": "/theory/data-mindset",
     "mode": "open"
   },
   {
@@ -277,7 +368,7 @@
     "priceVnd": 5000000,
     "originalPriceVnd": 5000000,
     "earlyPriceVnd": 3900000,
-    "discountBefore": "2026-10-25",
+    "discountBefore": "2026-10-31",
     "startDate": "2026-10-22"
   },
   {

@@ -120,3 +120,68 @@ const koiOfficeLines=[
  'Chúc bạn thuận buồm. Mình thì thuận vây.',
 ]
 export const animalOfficeLines:Record<string,readonly string[]>={snake:snakeOfficeLines,cow:cowOfficeLines,chicken:chickenOfficeLines,duck:duckOfficeLines,pig:pigOfficeLines,sheep:sheepOfficeLines,cat:catOfficeLines,rabbit:rabbitOfficeLines,goldfish:goldfishOfficeLines,koi:koiOfficeLines}
+
+export const valleyAnimalRoles:Record<string,{name:string;role:string}>={
+ peacock:{name:'Quý cô Khổng Tước',role:'MKT'},
+ deer:{name:'Ngài Hươu',role:'Lead · Vận hành'},
+}
+animalOfficeLines.peacock=[
+ 'Chiến dịch hôm nay: khiến cả thung lũng nở hoa.',
+ 'Đẹp thôi chưa đủ, phải đúng tinh thần thương hiệu.',
+ 'Xin một chiếc brief thanh lịch và một deadline tử tế.',
+ 'Bộ lông này là nhận diện thương hiệu của tôi đấy.',
+ 'Mời dùng trà. Ý tưởng lớn thường bắt đầu từ chuyện nhỏ.',
+ 'Nội dung đã duyệt. Mời các quý vị cùng tỏa sáng!',
+]
+animalOfficeLines.deer=[
+ 'Mời cả đội thong thả. Lộ trình đã có tôi lo.',
+ 'Một quý tộc luôn giữ lời, nhất là lời hẹn deadline.',
+ 'Ưu tiên rõ ràng, cả thung lũng sẽ vận hành êm ái.',
+ 'Có vướng mắc cứ nói, chúng ta cùng gỡ từng nút.',
+ 'Lịch tưới hoa đã chốt. Lịch nghỉ cũng phải có nhé.',
+ 'Dẫn đội là giúp mọi người có chỗ để tỏa sáng.',
+]
+
+Object.assign(valleyAnimalRoles,{
+ fox:{name:'Ngài Cáo',role:'Lead · Chiến lược'},
+ owl:{name:'Giáo sư Cú',role:'Lead · Data'},
+ bear:{name:'Quý ngài Gấu',role:'Lead · Nhân sự'},
+ elephant:{name:'Ngài Voi',role:'Lead · Kỹ thuật'},
+ swan:{name:'Quý cô Thiên Nga',role:'Lead · Sản phẩm'}
+})
+Object.assign(animalOfficeLines,{
+ fox:['Chọn đúng hướng trước, rồi cả đội cùng bước.','Chiến lược tốt phải chừa chỗ cho một buổi trà chiều.','Mỗi ưu tiên mới cần một việc được bỏ xuống.','Quý vị cứ nêu ý tưởng, tôi lo nối thành đường đi.'],
+ owl:['Trước khi chốt, xin cho tôi xem mẫu số.','Biểu đồ đẹp rồi. Giờ ta kiểm tra cách đếm nhé.','Dữ liệu chưa đủ thì nói chưa đủ, cũng là một kết luận.','Đêm nay tôi trực dashboard, cả đội cứ ngủ ngon.'],
+ bear:['Deadline có thể gấp, lời nói vẫn nên dịu dàng.','Hôm nay đội mình có ai cần được giúp không?','Một lời cảm ơn đúng lúc cũng nuôi cả khu vườn.','Lịch nghỉ đã duyệt. Nghỉ cho tử tế nhé cả nhà.'],
+ elephant:['Nền móng vững thì hoa mới nở lâu.','Tôi nhớ bản thiết kế, nhưng vẫn viết tài liệu nhé.','Sửa gốc rễ trước, đừng chỉ sơn lại hàng rào.','Triển khai từng bước. Bản dự phòng tôi đã chuẩn bị.'],
+ swan:['Trải nghiệm tốt là khi mọi người thấy mọi thứ thật tự nhiên.','Tính năng hay phải giải quyết đúng điều người dùng cần.','Mình thử một bước nhỏ trước khi đổi cả dòng sông.','Ưu tiên hôm nay: bớt một bước để khách thấy nhẹ nhàng hơn.']
+})
+
+Object.assign(valleyAnimalRoles,{
+ lionCEO:{name:'Chủ tịch Sư Tử',role:'CEO · Tầm nhìn'},
+ eagleCOO:{name:'Ngài Đại Bàng',role:'COO · Điều hành'},
+ wolfCTO:{name:'Ngài Sói Bạc',role:'CTO · Công nghệ'},
+ craneCFO:{name:'Quý ngài Hạc',role:'CFO · Tài chính'},
+ pandaCPO:{name:'Ngài Gấu Trúc',role:'CPO · Sản phẩm'},
+ tortoiseCHRO:{name:'Cụ Rùa Ngọc',role:'CHRO · Con người'},
+ heavenDragon:{name:'Thiên Long',role:'Thìn · Chủ nhân mây vàng'},
+ heavenTiger:{name:'Bạch Hổ',role:'Dần · Quý tộc ngân vân'},
+ heavenHorse:{name:'Thiên Mã',role:'Ngọ · Du ngoạn tầng mây'},
+ heavenGoat:{name:'Kim Dương',role:'Mùi · Điền chủ vườn ngọc'},
+ heavenCat:{name:'Ngọc Miêu',role:'Mão · Tiệc trà cung trăng'},
+ heavenRooster:{name:'Kim Kê',role:'Dậu · Đón nắng hoàng kim'}
+})
+Object.assign(animalOfficeLines,{
+ lionCEO:['Tầm nhìn lớn bắt đầu từ một việc nhỏ làm đến nơi.','Doanh thu quan trọng, niềm tin của cả đội cũng vậy.','Mời cả nhà uống trà. Hôm nay ta chốt điều đáng làm.','Mục tiêu rõ rồi, tôi nhường sân cho các bạn tỏa sáng.'],
+ eagleCOO:['Nhìn từ trên cao, tôi vẫn nhớ từng lối đi nhỏ.','Chiến lược đã có, giờ biến nó thành lịch làm được.','Vướng ở đâu cứ báo, ta gỡ trước khi thành núi.','Vận hành êm là khi cả đội không phải chạy chữa cháy.'],
+ wolfCTO:['Hệ thống vững thì cả vườn ngủ ngon.','Ta thử nhỏ trước, đo kỹ rồi mới nhân rộng.','Tài liệu tử tế là món quà cho đồng đội tương lai.','Có bản dự phòng rồi, giờ mới đến lúc triển khai.'],
+ craneCFO:['Đẹp cả doanh thu lẫn dòng tiền thì tôi mới yên tâm.','Chiếc hồ này có ngân sách bảo trì riêng nhé.','Bớt một khoản lãng phí, thêm một khoảng để lớn.','Tôi xem chi phí, nhưng không tiếc đầu tư cho con người.'],
+ pandaCPO:['Người dùng cần nhẹ nhàng hơn, không cần thêm mười nút.','Sản phẩm tốt giúp người ta giải quyết được việc thật.','Hôm nay tôi dành lịch để nghe người dùng kể chuyện.','Chốt ưu tiên rồi thì nhớ giữ chỗ cho phản hồi.'],
+ tortoiseCHRO:['Đi xa cần người đồng hành, không chỉ người chạy nhanh.','Cả đội nghỉ đủ rồi hãy bàn chuyện bứt phá.','Lắng nghe chậm một chút, hiểu nhau nhanh hơn nhiều.','Vườn có lớn đến đâu cũng phải có chỗ cho người mới.'],
+ heavenDragon:['Hôm nay mây đẹp, ta mở một bữa trà trên tầng trời.','Kho báu đáng quý nhất là một ngày thật thảnh thơi.','Dinh thự đã sẵn, mời quý vị ghé ngắm hoa.','Bay cao vẫn nhớ chăm từng mầm cây nhỏ.'],
+ heavenTiger:['Bộ lông trắng này hợp với ánh trăng hơn đèn flash.','Lịch hôm nay: dạo mây, uống trà, ngắm vườn.','Quý tộc đích thực luôn chừa lối cho người khác.','Có vàng trong vườn, nhưng tôi thích bình yên hơn.'],
+ heavenHorse:['Xe sang của tôi là một dải ngân hà.','Chuyến du ngoạn hôm nay không cần mang deadline.','Mây bên kia đẹp lắm, mình thong thả qua nhé.','Một vòng trời xanh, đủ nạp đầy năng lượng.'],
+ heavenGoat:['Điền trang nhỏ thôi, vừa đủ một biển hoa.','Tôi sưu tầm những buổi chiều không vội.','Ngọc quý phải được chăm, cây cỏ cũng thế.','Mời ghé vườn, trà hoa hôm nay rất thơm.'],
+ heavenCat:['Tiệc trà cung trăng còn một chỗ dành cho bạn.','Tủ đồ dát vàng, lịch nghỉ thì để trống.','Giàu có nhất là được ngủ một giấc yên lành.','Hôm nay chỉ nhận lời mời đi ngắm hoa thôi nhé.'],
+ heavenRooster:['Bình minh này đã được dát một lớp vàng nhẹ.','Tôi đánh thức mặt trời, không đánh thức deadline.','Ánh nắng đẹp rồi, mời cả nhà ra vườn.','Sang trọng là đúng giờ, rồi thong thả uống trà.']
+})

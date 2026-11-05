@@ -1,0 +1,30 @@
+/* Chat is a global overlay and follows the navbar theme on every page. */
+html[data-theme=dark] .world-chat{--chat-bg:#142019;--chat-panel:#1b2920;--chat-raised:#2b3e30;--chat-border:#738879;--chat-text:#f1f5ed;--chat-muted:#c0cdbc;--chat-link:#c4e9a7;color:var(--chat-text);color-scheme:dark}
+html[data-theme=dark] .world-chat :is(.world-chat-toggle,.world-chat-panel,.inbox-panel){background:var(--chat-panel);color:var(--chat-text);border-color:var(--chat-border)}
+html[data-theme=dark] .world-chat :is(.world-chat-panel>header,.inbox-thread-heading,.chat-tabs,.world-chat-compose,.world-chat-panel form,.inbox-compose,.world-chat-emoji-picker,.inbox-emoji-picker,.world-chat-image-preview,.world-chat-image-status){background:var(--chat-raised);color:var(--chat-text);border-color:var(--chat-border)}
+html[data-theme=dark] .world-chat :is(h2,h3,strong,.world-chat-empty strong,.inbox-empty strong,.world-chat-author strong){color:var(--chat-text)}
+html[data-theme=dark] .world-chat :is(.world-chat-panel header p,.world-chat-empty,.world-chat-empty p,.world-chat-toggle span,.world-chat-author time,.inbox-empty,.inbox-empty p,.inbox-bubble time,.inbox-bubble>small,.inbox-thread-heading small,.inbox-contact-copy small,.inbox-contact-copy time,.inbox-directory-heading p,.inbox-image-status){color:var(--chat-muted)}
+html[data-theme=dark] .world-chat :is(.world-chat-globe,.inbox-directory-icon,.inbox-support-icon){background:#354e2e;color:#e2facb}
+html[data-theme=dark] .world-chat :is(.world-chat-panel header button,.chat-tabs button,.world-chat-reply-button,.world-chat-pin-actions button,.inbox-message-actions button,.inbox-message-actions>span,.inbox-thread-heading>button,.world-chat-emoji-heading,.world-chat-emoji-heading button){background:transparent;color:var(--chat-link)}
+html[data-theme=dark] .world-chat .chat-tabs button[aria-selected=true]{background:#354e2e;color:#e2facb;box-shadow:inset 0 0 0 1px #a5c58d}
+html[data-theme=dark] .world-chat :is(.world-chat-messages,.inbox-messages){background:var(--chat-bg);color:var(--chat-text);scrollbar-color:#8b9d8e var(--chat-bg)}
+html[data-theme=dark] .world-chat :is(.world-chat-messages article p,.world-chat-pins article p,.inbox-bubble p,.inbox-pin p){color:var(--chat-text)}
+html[data-theme=dark] .world-chat :is(.world-chat-messages article p a,.world-chat-pins a,.inbox-bubble a,.inbox-pin a){color:var(--chat-link)}
+html[data-theme=dark] .world-chat :is(.world-chat-panel input,.inbox-compose textarea,.inbox-search){background:var(--chat-bg);color:var(--chat-text);border-color:var(--chat-border);caret-color:#e2facb}
+html[data-theme=dark] .world-chat :is(input,textarea)::placeholder{color:var(--chat-muted);opacity:1}
+html[data-theme=dark] .world-chat .world-chat-panel form button[type=submit]{background:#b3d990;color:#192711}
+html[data-theme=dark] .world-chat .world-chat-panel form button[type=submit]:disabled{background:#3d5140;color:#bacbb3;opacity:1}
+html[data-theme=dark] .world-chat .world-chat-panel form :is(.world-chat-emoji-toggle,.world-chat-image-toggle,.inbox-compose-tools button){background:transparent;color:var(--chat-link)}
+html[data-theme=dark] .world-chat :is(.world-chat-quote,.world-chat-reply-compose,.inbox-reply-compose,.inbox-bubble blockquote,.world-chat-pins,.inbox-pins){background:var(--chat-raised);color:var(--chat-text);border-color:var(--chat-border)}
+html[data-theme=dark] .world-chat :is(.world-chat-reply-compose span,.world-chat-reply-compose>button,.inbox-reply-compose button,.inbox-attachment-preview span,.inbox-attachment-preview button){color:var(--chat-muted)}
+html[data-theme=dark] .world-chat :is(.world-chat-pins-title,.world-chat-pins-title>span,.world-chat-pinned-badge,.inbox-pins-toggle,.inbox-pins-toggle>span,.inbox-pin>button){background:transparent;color:#ffe5ac}
+html[data-theme=dark] .world-chat .inbox-bubble{background:#25392c;color:var(--chat-text);border-color:var(--chat-border)}
+html[data-theme=dark] .world-chat .is-mine .inbox-bubble{background:#354e2e;border-color:#8aaa72}
+html[data-theme=dark] .world-chat .inbox-contacts>button:hover{background:var(--chat-raised)}
+html[data-theme=dark] .world-chat .inbox-search input{background:transparent}
+html[data-theme=dark] .world-chat .inbox-load-older{background:var(--chat-raised);color:var(--chat-text)}
+html[data-theme=dark] .world-chat :is(.world-chat-reaction-picker,.world-chat-reaction-chips>button){background:var(--chat-raised);color:var(--chat-text);border-color:var(--chat-border)}
+html[data-theme=dark] .world-chat :is(.world-chat-reaction-chips>button.is-selected,.world-chat-reaction-picker>button:hover,.world-chat-reaction-picker>button[aria-pressed=true],.world-chat-emoji-grid button:hover,.inbox-emoji-picker button:hover){background:#354e2e;color:#e2facb;border-color:#a5c58d}
+html[data-theme=dark] .world-chat :is(.world-chat-error,.inbox-error){background:#382621;color:#ffd2c5;border-color:#c08a79}
+html[data-theme=dark] .world-chat :is(button,input,textarea,a):focus-visible{outline:3px solid #e2facb;outline-offset:2px}
+html[data-theme=dark] .world-chat .world-chat-toggle b,html[data-theme=dark] .world-chat .chat-tabs b{background:#8f2f28;color:#fff1ec}

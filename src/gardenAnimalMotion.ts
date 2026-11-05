@@ -6,7 +6,7 @@ type Joints={carriage:string;upper:string;lower:string;foot:string}
 type Sample={at:number;position:FarmPoint;direction:number;head:number;tail:number}
 type Step={from:number;to:number;cycle:number;cycles:number;stride:number;dx:number;dy:number}
 export function gardenAnimalMotion({species,seed,width,start,routes}:{species:string;seed:string;width:number;start:FarmPoint;routes:FarmPoint[][]}){
- const random=farmRandom(seed),profile=gardenAnimalProfiles[species]??gardenAnimalProfiles.chicken,rig=animalLegRig(species),scale=width/120
+ const random=farmRandom(seed),profile=gardenAnimalProfiles[species]??gardenAnimalProfiles.chicken,rig=animalLegRig(species),scale=width/rig.viewWidth
  const stride=profile.stride*width/profile.width,speed=profile.speed*width/profile.width
  let point=start,direction=random()>.5?1:-1,time=0,cycles=0
  const samples:Sample[]=[],steps:Step[]=[],schedule:{activity:string;from:number;to:number}[]=[]
@@ -15,7 +15,7 @@ export function gardenAnimalMotion({species,seed,width,start,routes}:{species:st
   const distance=Math.min(rig.length*2-.01,Math.max(1,Math.hypot(x,y))),bend=Math.acos(distance/(2*rig.length)),upper=(Math.atan2(-x,y)-bend)*180/Math.PI,lower=bend*360/Math.PI
   return {carriage:`translateY(${carriage}px)`,upper:`rotate(${upper}deg)`,lower:`rotate(${lower}deg)`,foot:`rotate(${-upper-lower}deg)`}
  }
- const neutral=()=>rig.phases.map(()=>solve(0,104-rig.hip))
+ const neutral=()=>rig.phases.map(()=>solve(0,rig.ground-rig.hip))
  const idle=(index:number)=>{
   const activity=(species==='chicken'?['look','peck','scratch','stretch']:['look','graze','rest','sniff'])[index%4],duration=1.3+random()*1.5,begin=time
   schedule.push({activity,from:begin,to:begin+duration})
@@ -69,10 +69,10 @@ export function gardenAnimalMotion({species,seed,width,start,routes}:{species:st
    while(lo<=hi){const mid=(lo+hi)>>1,current=steps[mid];if(t<current.from)hi=mid-1;else if(t>current.to)lo=mid+1;else{step=current;break}}
    if(!step)return neutral()
    const progress=(t-step.from)/(step.to-step.from),cycle=step.cycle+step.cycles*progress
-   if(species==='rabbit'){const pose=rabbitHop(cycle);return rig.phases.map(()=>solve(pose.reach,104-rig.hip-pose.tuck))}
+   if(species==='rabbit'){const pose=rabbitHop(cycle);return rig.phases.map(()=>solve(pose.reach,rig.ground-rig.hip-pose.tuck))}
    return rig.phases.map(offset=>{
     const p=(cycle+offset)%1,stance=.6,swing=p<stance?0:Math.sin((p-stance)/(1-stance)*Math.PI),travel=p<stance?-1+2*p/stance:Math.cos((p-stance)/(1-stance)*Math.PI),amplitude=step.stride*stance/(2*scale)
-    return solve(amplitude*Math.abs(step.dx)*travel,104-rig.hip-swing*(species==='rabbit'?2.5:2),-amplitude*step.dy*travel)
+    return solve(amplitude*Math.abs(step.dx)*travel,rig.ground-rig.hip-swing*(species==='rabbit'?2.5:2),-amplitude*step.dy*travel)
    })
   },
  }

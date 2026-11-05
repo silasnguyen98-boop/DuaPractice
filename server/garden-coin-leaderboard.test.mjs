@@ -84,3 +84,31 @@ test('wealth top ten ranks lifetime earned DUA, preserves spending, ties and per
   assert.equal(board.currentUser.rank,1)
  }finally{store.close()}
 })
+
+test('wealth periods use Vietnam Monday boundaries and count positive earnings only',()=>{
+ const store=createStore(':memory:')
+ try{
+  const user=signIn(store,'weekly-wealth'),other=signIn(store,'weekly-other')
+  const now=Date.parse('2026-10-26T12:00:00+07:00')
+  const monday=Date.parse('2026-10-26T00:00:00+07:00')
+  const previous=monday-7*86400000
+  const insert=store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)')
+  insert.run(user.id,'opening',1000,0)
+  insert.run(user.id,'before',70,previous-1)
+  insert.run(user.id,'previous-start',20,previous)
+  insert.run(user.id,'previous-end',30,monday-1)
+  insert.run(user.id,'current-start',40,monday)
+  insert.run(user.id,'spent',-35,monday+1)
+  insert.run(user.id,'next-week',90,monday+7*86400000)
+  insert.run(other.id,'previous',80,previous)
+  assert.equal(store.wealthLeaderboard(user.id,'week',now).currentUser.points,40)
+  const board=store.wealthLeaderboard(user.id,'previous-week',now)
+  assert.equal(board.currentUser.points,50)
+  assert.equal(board.currentUser.rank,2)
+  assert.equal(board.periodStart,previous)
+  assert.equal(board.periodEnd,monday)
+  assert.equal(board.period,'previous-week')
+  assert.equal(store.wealthLeaderboard(user.id,'all',now).currentUser.points,1250)
+  assert.throws(()=>store.wealthLeaderboard(user.id,'invalid',now),/INVALID_PERIOD/)
+ }finally{store.close()}
+})

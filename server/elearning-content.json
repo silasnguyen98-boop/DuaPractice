@@ -898,7 +898,12 @@
         ]
       }
     ],
-    "resources": [],
+    "resources": [
+      {
+        "title": "Tài liệu thực hành SQL vỡ lòng (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1CuSpy2WpUmSb_Acx_L_1tMY3hRR15ebo?usp=drive_link"
+      }
+    ],
     "image": "/images/elearning/nen-tang-sql-cho-nguoi-moi-bat-dau.png",
     "enrollmentRequirement": ""
   },

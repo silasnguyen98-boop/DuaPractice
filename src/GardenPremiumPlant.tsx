@@ -1,4 +1,6 @@
+import GardenValleyPlant from './GardenValleyPlant'
 export default function GardenPremiumPlant({plant,ratio}:{plant:string;ratio:number}){
+ if(['cherryBlossom','magnolia','wisteria','jacaranda','osmanthus'].includes(plant))return <GardenValleyPlant plant={plant} ratio={ratio}/>
  const mature=ratio>=1
  return <svg className="garden-flower garden-flat-flower" viewBox="0 0 160 170" aria-hidden="true" data-flower={plant}>
  <ellipse cx="80" cy="151" rx="28" ry="5" fill="#65505b" opacity=".12"/>

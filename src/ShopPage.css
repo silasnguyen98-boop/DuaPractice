@@ -37,3 +37,10 @@
 @media(max-width:700px){.shop-heading h1 svg{width:30px;top:-7px;right:-18px}}
 
 @media(max-width:700px){.shop-heading h1 svg{width:24px;height:24px;right:-29px;top:8px}.shop-heading .shop-hero-tagline{font-size:11px}.shop-awning>span{border-radius:0 0 8px 8px}.shop-card{border-radius:12px}.shop-card footer button{font-size:11px;min-height:36px}.shop-item-halo{box-shadow:0 0 0 7px #fff3,0 0 0 13px #fff1}}
+
+.shop-item-plus-7d{--item-bg:#dcebc5;--item-color:#9fbc69;--item-dark:#466b39;--item-border:#b0c98b}
+.shop-plus-pass{display:grid;justify-items:center;gap:5px;padding:18px 24px;border:1px solid #a5be7e;border-radius:14px;background:#fffef0;box-shadow:0 5px 0 #b5cb9066;color:#496c37;transform:rotate(-4deg);margin-top:14px}
+.shop-plus-pass>span{font-size:9px;letter-spacing:1px;font-weight:650}.shop-plus-pass strong{font-size:56px;line-height:1;font-weight:750}.shop-card-body>.shop-plus-expiry{font-size:11px;line-height:1.7;color:#426743;padding:9px;border-radius:8px;background:#edf4e4;overflow-wrap:anywhere}
+@media(max-width:700px){.shop-tabs button{min-width:0;white-space:normal}.shop-tabs button>span{white-space:normal}.shop-plus-pass{padding:12px 13px;gap:4px;border-radius:10px}.shop-plus-pass>svg{width:22px;height:22px}.shop-plus-pass strong{font-size:38px}.shop-plus-pass>span{font-size:6px;letter-spacing:.6px}.shop-card-body>.shop-plus-expiry{font-size:9px;padding:6px}}
+
+.shop-course-link{color:#2d7450;text-decoration:underline;text-underline-offset:3px;font-weight:600}.shop-course-link:hover{color:#1b5137}.shop-course-link:focus-visible{outline:2px solid #759c55;outline-offset:3px}

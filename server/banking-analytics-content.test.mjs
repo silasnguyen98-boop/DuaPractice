@@ -2,10 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const content=JSON.parse(readFileSync(new URL('./banking-analytics.json',import.meta.url),'utf8'))
-const ls=content.lessons
+const ls=[...content.lessons].sort((a,b)=>a.id.localeCompare(b.id))
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`)
-test('banking syllabus has 14 complete independently tracked lessons',()=>{
- assert.deepEqual(ls.map(l=>l.id),Array.from({length:14},(_,i)=>`banking-${String(i+1).padStart(2,'0')}`))
+test('banking syllabus has 16 complete independently tracked lessons',()=>{
+ assert.deepEqual(ls.map(l=>l.id),Array.from({length:16},(_,i)=>`banking-${String(i+1).padStart(2,'0')}`))
  for(const l of ls){
   assert.ok(l.goals.length>=2,l.id)
   assert.ok(l.story.question&&l.story.answer,l.id)

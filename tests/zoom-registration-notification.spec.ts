@@ -9,7 +9,7 @@ for(const width of [1440,390])test(`Zoom registration gives contact instructions
  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:classes}}))
  await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
  await page.route('**/api/learning/enrollments',r=>{
-  if(r.request().method()==='PUT'){expect(r.request().postDataJSON().course).toBe(course.id);enrolled=true;return r.fulfill({json:{enrollment:{course:course.id,status:'pending',enrolledAt:1}}})}
+  if(r.request().method()==='PUT'){expect(r.request().postDataJSON()).toEqual({course:course.id,zaloPhone:'0912345678'});enrolled=true;return r.fulfill({json:{enrollment:{course:course.id,status:'pending',enrolledAt:1}}})}
   return r.fulfill({json:{enrollments:enrolled?[{course:course.id,status:'pending',enrolledAt:1}]:[]}})
  })
  await page.route('**/api/notifications**',r=>{
@@ -18,7 +18,8 @@ for(const width of [1440,390])test(`Zoom registration gives contact instructions
  })
  await page.goto('/courses')
  await page.getByRole('tab',{name:/Tháng 11\/2026/}).click()
- await page.getByRole('button',{name:`Ghi danh sớm: ${course.title}`,exact:true}).click()
+ await page.getByRole('button',{name:`Ghi danh ngay: ${course.title}`,exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Ghi danh lớp học',exact:true}).getByRole('radio')).toHaveCount(0)
  await page.getByRole('textbox',{name:'Để lại SĐT Zalo (liên hệ)'}).fill('0912345678')
  await page.getByRole('button',{name:'Xác nhận ghi danh',exact:true}).click()
  const receipt=page.getByRole('dialog',{name:'Đã nhận yêu cầu ghi danh',exact:true})

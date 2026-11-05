@@ -21,3 +21,15 @@
 @media(max-width:600px) { .practice-ranking-dialog { padding: 16px; } .practice-ranking-dialog h2 { font-size: 17px; } }
 
 .theory-course-context .practice-ranking-trigger:hover { background: #125b46; }
+/* This dialog is part of the navbar, outside the practice workspace element. */
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog{background:#1b2720;color:#f1f5ed;border-color:#617566;box-shadow:0 20px 70px #0006;color-scheme:dark}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog :is(h2,h3,th,td){color:#f1f5ed}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog :is(p,small){color:#c0cdbc}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog :is(button,header>button){background:#2a3a2f;color:#f1f5ed;border-color:#8aaa72}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog button:hover{background:#354e2e;color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog :is(th,td,.practice-ranking-position){border-color:#617566}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog thead{background:#2a3a2f}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog .practice-ranking-you{background:#354e2e}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog .practice-ranking-you :is(th,td,small){color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog button:focus-visible{outline:3px solid #e2facb;outline-offset:3px}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .practice-ranking-dialog::backdrop{background:#06100bc4}

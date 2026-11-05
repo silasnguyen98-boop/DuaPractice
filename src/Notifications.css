@@ -3,7 +3,7 @@
 .notification-trigger { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #dce5d6; border-radius: 9px; color: #4d6b43; background: #fff; cursor: pointer; }
 .notification-trigger:hover, .notification-trigger[aria-expanded=true] { background: #edf4e7; border-color: #b9cfaa; }
 .notification-badge { position: absolute; right: -5px; top: -5px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border: 2px solid #fff; border-radius: 12px; background: #c95043; color: white; font-size: 9px; font-weight: 700; }
-.notification-panel { position: fixed; z-index: 300; top: 72px; right: 20px; width: 400px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 90px); display: flex; flex-direction: column; background: white; border: 1px solid #dce5d6; border-radius: 12px; box-shadow: 0 16px 60px #25392120; overflow: hidden; outline: none; color: #324a36; text-align: left; }
+.notification-panel { position: fixed; z-index: 300; top: 72px; right: 20px; width: 400px; max-width: calc(100% - 24px); max-height: calc(100dvh - 90px); display: flex; flex-direction: column; background: white; border: 1px solid #dce5d6; border-radius: 12px; box-shadow: 0 16px 60px #25392120; overflow: hidden; outline: none; color: #324a36; text-align: left; }
 .notification-panel > header { display: flex; align-items: center; gap: 8px; padding: 15px 14px 10px; }
 .notification-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .notification-panel h2 { margin: 0; font-size: 14px; font-weight: 650; color: #202923; }
@@ -79,3 +79,29 @@
 .notification-item a:hover { text-decoration: underline; }
 .notification-history button { font-size: 12px; }
 .notification-item-icon.is-membership { background: #fff4df; color: #986b20; }
+
+.notification-claim-reward{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 13px;border:1px solid #dac078;border-radius:9px;background:#fff4d5;color:#79551e;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.notification-claim-reward:disabled{opacity:.65;cursor:wait}
+.ranking-gift-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:32px 24px;border:1px solid #dcc58c;border-radius:24px;background:linear-gradient(145deg,#fff9e7,#fff);color:#37463e;text-align:center;box-shadow:0 24px 80px #283a3233}.ranking-gift-dialog::backdrop{background:#182c2966}.ranking-gift-close{position:absolute;right:12px;top:12px;display:grid;place-items:center;padding:7px;border:0;border-radius:50%;background:#eee9dc;cursor:pointer}.ranking-gift-kicker{display:flex;align-items:center;justify-content:center;gap:8px;color:#9a7126;font-size:12px;letter-spacing:1px;font-weight:700}.ranking-gift-portrait{display:flex;justify-content:center;margin:42px 0 32px}.ranking-gift-portrait .user-avatar{width:110px;height:110px}.ranking-gift-dialog h2{font-size:23px}.ranking-gift-dialog p{font-size:14px;line-height:1.7}.ranking-gift-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}.ranking-gift-actions button,.ranking-gift-actions a{padding:11px 16px;border:0;border-radius:10px;background:#217b63;color:#fff;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}.ranking-gift-actions a{background:#eee8d9;color:#715625}.ranking-gift-actions button:disabled{opacity:.55;cursor:default}
+/* Notifications belong to the navbar and stay dark even on light content pages. */
+html[data-theme=dark] .navigation-refresh .notification-panel{background:#1b2720;color:#f1f5ed;border-color:#617566;box-shadow:0 16px 60px #0006}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(h2,.notification-item strong){color:#f1f5ed}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(.notification-item p,.notification-item time,.notification-day,.notification-empty,.notification-empty p,.notification-panel footer span){color:#c0cdbc}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(.notification-close,.notification-back,.notification-read-all,.notification-history button,.notification-item a,.notification-body-toggle){color:#c4e9a7}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(.notification-tabs,.notification-history,footer){border-color:#617566}
+html[data-theme=dark] .navigation-refresh .notification-tabs button{background:transparent;color:#c0cdbc;border:1px solid #617566}
+html[data-theme=dark] .navigation-refresh .notification-tabs button[aria-selected=true]{background:#354e2e;color:#e2facb;border-color:#a5c58d}
+html[data-theme=dark] .navigation-refresh .notification-new-count{background:#354e2e;color:#e2facb}
+html[data-theme=dark] .navigation-refresh .notification-item{background:transparent;border-color:#617566}
+html[data-theme=dark] .navigation-refresh .notification-item.is-unread{background:#2b3f30;border-left:3px solid #b1d68b}
+html[data-theme=dark] .navigation-refresh .notification-panel .notification-item-icon{background:#344739;color:#d2edbe}
+html[data-theme=dark] .navigation-refresh .notification-unread-dot{background:#c4e9a7}
+html[data-theme=dark] .navigation-refresh .notification-panel .notification-claim-reward{background:#f0d791;color:#352607;border-color:#ffe8af;opacity:1}
+html[data-theme=dark] .navigation-refresh .notification-panel .notification-error{background:#382621;color:#ffd2c5;border-color:#c08a79}
+html[data-theme=dark] .navigation-refresh .notification-panel .notification-error p{color:#ffd2c5}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(.notification-error button,footer button){background:#2a3a2f;color:#f1f5ed;border-color:#8aaa72}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(button,a):hover{filter:brightness(1.15)}
+html[data-theme=dark] .navigation-refresh .notification-panel :is(button,a,article):focus-visible{outline:3px solid #e2facb;outline-offset:3px}
+html[data-theme=dark] .navigation-refresh .notification-feed{scrollbar-color:#8b9d8e #1b2720}
+html[data-theme=dark] .navigation-refresh .ranking-gift-dialog{background:#1b2720;color:#f1f5ed;border-color:#617566}
+html[data-theme=dark] .navigation-refresh .ranking-gift-dialog :is(h2,p,strong){color:#f1f5ed}
+html[data-theme=dark] .navigation-refresh .notification-panel .notification-expand{background:transparent;color:#c4e9a7}

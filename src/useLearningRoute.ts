@@ -1,11 +1,23 @@
+import thinkingMerge from '../server/thinking-course-merge.json'
 import { useEffect, useState } from 'react'
 import { normalizeRoute, parseRoute, routePath, type LearningRoute } from './routeModel'
 
 export default function useLearningRoute() {
-  const [route, setRoute] = useState(() => parseRoute(window.location.pathname))
+  function readRoute(){
+    const pathname=window.location.pathname
+    if(/^\/theory\/(data-mindset|data-driven)\/?$/.test(pathname)){
+      const url=new URL(window.location.href),course=pathname.includes('data-mindset')?thinkingMerge.source:thinkingMerge.target
+      const lesson=url.searchParams.get('lesson'),map=thinkingMerge.mapping[course as keyof typeof thinkingMerge.mapping] as Record<string,string>
+      if(lesson&&map[lesson])url.searchParams.set('lesson',map[lesson])
+      url.pathname='/theory/data-driven'
+      if(url.pathname+url.search!==pathname+window.location.search)window.history.replaceState(null,'',url.pathname+url.search+url.hash)
+    }
+    return parseRoute(window.location.pathname)
+  }
+  const [route, setRoute] = useState(readRoute)
   useEffect(() => {
     const readLocation = () => {
-      const next = parseRoute(window.location.pathname)
+      const next = readRoute()
       const canonical = routePath(next)
       if (window.location.pathname !== canonical) window.history.replaceState(null, '', canonical + window.location.search + window.location.hash)
       setRoute(next)

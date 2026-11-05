@@ -1,0 +1,2141 @@
+[
+  {
+    "id": "sql-product-01",
+    "number": "01",
+    "track": "acquisition",
+    "title": "Người dùng mới tại Việt Nam",
+    "concept": "Lấy user_id, thời điểm đăng ký và kênh thu hút của người dùng tại Việt Nam đăng ký trong tháng 2/2026.",
+    "instruction": "Đội tăng trưởng chuẩn bị đọc hồ sơ người đăng ký mới ở thị trường Việt Nam trong tháng 2 để xem họ đến từ những nguồn nào.\n\nYêu cầu: Lấy user_id, thời điểm đăng ký và kênh thu hút của người dùng tại Việt Nam đăng ký trong tháng 2/2026.\n\nKết quả cần có các cột: user_id, signup_at, acquisition_channel.\n\nQuy tắc:\nDùng users có country = 'VN', signup_at từ 01/02/2026 đến trước 01/03/2026.\nMỗi người một dòng; chưa cần kiểm tra họ đã sử dụng sản phẩm hay chưa.\nCác mốc thời gian trong lớp dùng UTC.",
+    "answer": "SELECT\n    user_id,\n    signup_at,\n    acquisition_channel\nFROM\n    users\nWHERE\n    country = 'VN'\n    AND signup_at >= '20260201'\n    AND signup_at < '20260301';",
+    "hint": "Dùng cận dưới bao gồm và cận trên loại trừ để không bỏ sót giờ trong ngày cuối tháng.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng chuẩn bị đọc hồ sơ người đăng ký mới ở thị trường Việt Nam trong tháng 2 để xem họ đến từ những nguồn nào.",
+      "task": "Lấy user_id, thời điểm đăng ký và kênh thu hút của người dùng tại Việt Nam đăng ký trong tháng 2/2026.",
+      "rules": [
+        "Dùng users có country = 'VN', signup_at từ 01/02/2026 đến trước 01/03/2026.",
+        "Mỗi người một dòng; chưa cần kiểm tra họ đã sử dụng sản phẩm hay chưa.",
+        "Các mốc thời gian trong lớp dùng UTC."
+      ],
+      "outputs": [
+        {
+          "name": "user_id",
+          "description": "Mã người dùng."
+        },
+        {
+          "name": "signup_at",
+          "description": "Thời điểm người dùng đăng ký, UTC."
+        },
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        }
+      ],
+      "sources": [
+        "users"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-02",
+    "number": "02",
+    "track": "acquisition",
+    "title": "Số người đăng ký từ từng kênh",
+    "concept": "Đếm số users theo acquisition_channel.",
+    "instruction": "Đội tăng trưởng muốn biết mỗi nguồn thu hút đã mang về bao nhiêu tài khoản trong dữ liệu.\n\nYêu cầu: Đếm số users theo acquisition_channel.\n\nKết quả cần có các cột: acquisition_channel, new_users.\n\nQuy tắc:\nTính toàn bộ người dùng đang lưu, không giới hạn tháng hoặc quốc gia.\nMột người tính một lần, không nối thêm phiên hay sự kiện làm tăng số dòng.\nnew_users ở bài này là số tài khoản theo kênh trong toàn bộ dữ liệu.",
+    "answer": "SELECT\n    acquisition_channel,\n    COUNT(*) new_users\nFROM\n    users\nGROUP BY\n    acquisition_channel;",
+    "hint": "Nhóm theo kênh đăng ký; không cần nối phiên hoặc sự kiện.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn biết mỗi nguồn thu hút đã mang về bao nhiêu tài khoản trong dữ liệu.",
+      "task": "Đếm số users theo acquisition_channel.",
+      "rules": [
+        "Tính toàn bộ người dùng đang lưu, không giới hạn tháng hoặc quốc gia.",
+        "Một người tính một lần, không nối thêm phiên hay sự kiện làm tăng số dòng.",
+        "new_users ở bài này là số tài khoản theo kênh trong toàn bộ dữ liệu."
+      ],
+      "outputs": [
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "new_users",
+          "description": "Số tài khoản trong nhóm ở toàn bộ dữ liệu."
+        }
+      ],
+      "sources": [
+        "users"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-03",
+    "number": "03",
+    "track": "acquisition",
+    "title": "Nguồn đăng ký theo quốc gia",
+    "concept": "Đếm số người dùng cho từng cặp country và acquisition_channel xuất hiện trong users.",
+    "instruction": "Người phụ trách thị trường muốn so sánh cơ cấu nguồn đăng ký giữa các quốc gia.\n\nYêu cầu: Đếm số người dùng cho từng cặp country và acquisition_channel xuất hiện trong users.\n\nKết quả cần có các cột: country, acquisition_channel, new_users.\n\nQuy tắc:\nXét toàn bộ tài khoản, không giới hạn ngày đăng ký.\nMỗi cặp quốc gia–kênh một dòng; chưa cần tạo các cặp không có người dùng.",
+    "answer": "SELECT\n    country,\n    acquisition_channel,\n    COUNT(*) new_users\nFROM\n    users\nGROUP BY\n    country,\n    acquisition_channel;",
+    "hint": "Hai chiều phân tích phải cùng nằm trong GROUP BY.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Người phụ trách thị trường muốn so sánh cơ cấu nguồn đăng ký giữa các quốc gia.",
+      "task": "Đếm số người dùng cho từng cặp country và acquisition_channel xuất hiện trong users.",
+      "rules": [
+        "Xét toàn bộ tài khoản, không giới hạn ngày đăng ký.",
+        "Mỗi cặp quốc gia–kênh một dòng; chưa cần tạo các cặp không có người dùng."
+      ],
+      "outputs": [
+        {
+          "name": "country",
+          "description": "Quốc gia được lưu trên tài khoản người dùng."
+        },
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "new_users",
+          "description": "Số tài khoản trong nhóm ở toàn bộ dữ liệu."
+        }
+      ],
+      "sources": [
+        "users"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-04",
+    "number": "04",
+    "track": "acquisition",
+    "title": "Tăng trưởng đăng ký theo tháng",
+    "concept": "Tính số tài khoản mới mỗi tháng, số của tháng trước và tỷ lệ tăng trưởng so với tháng trước.",
+    "instruction": "Báo cáo tăng trưởng quý I cần nhìn đủ cả ba tháng để tháng không có đăng ký cũng không bị mất khỏi bảng.\n\nYêu cầu: Tính số tài khoản mới mỗi tháng, số của tháng trước và tỷ lệ tăng trưởng so với tháng trước.\n\nKết quả cần có các cột: month_start, new_users, previous_users, growth_pct.\n\nQuy tắc:\nGiữ đủ tháng 1, 2, 3/2026; tháng không có đăng ký nhận new_users = 0.\nprevious_users lấy tháng lịch liền trước trong bảng ba tháng. Tháng 1 không có giá trị tháng trước nên là NULL.\ngrowth_pct = 100 × (new_users − previous_users) / previous_users, làm tròn 2 chữ số thập phân.\nTháng đầu hoặc previous_users = 0 thì tỷ lệ NULL, không tự coi tăng từ 0 là 100%.",
+    "answer": "WITH\n    m AS (\n        SELECT\n            CAST(v AS DATE) month_start\n        FROM\n            (\n                VALUES\n                    ('20260101'),\n                    ('20260201'),\n                    ('20260301')\n            ) x (v)\n    ),\n    b AS (\n        SELECT\n            m.month_start,\n            COUNT(u.user_id) new_users\n        FROM\n            m\n            LEFT JOIN users u ON u.signup_at >= m.month_start\n            AND u.signup_at < DATEADD(month, 1, m.month_start)\n        GROUP BY\n            m.month_start\n    ),\n    w AS (\n        SELECT\n            *,\n            LAG(new_users) OVER (\n                ORDER BY\n                    month_start\n            ) previous_users\n        FROM\n            b\n    )\nSELECT\n    *,\n    CAST(\n        100.0 * (new_users - previous_users) / NULLIF(previous_users, 0) AS DECIMAL(18, 2)\n    ) growth_pct\nFROM\n    w;",
+    "hint": "Tạo trục tháng, LEFT JOIN rồi dùng LAG trên kết quả tổng hợp.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo tăng trưởng quý I cần nhìn đủ cả ba tháng để tháng không có đăng ký cũng không bị mất khỏi bảng.",
+      "task": "Tính số tài khoản mới mỗi tháng, số của tháng trước và tỷ lệ tăng trưởng so với tháng trước.",
+      "rules": [
+        "Giữ đủ tháng 1, 2, 3/2026; tháng không có đăng ký nhận new_users = 0.",
+        "previous_users lấy tháng lịch liền trước trong bảng ba tháng. Tháng 1 không có giá trị tháng trước nên là NULL.",
+        "growth_pct = 100 × (new_users − previous_users) / previous_users, làm tròn 2 chữ số thập phân.",
+        "Tháng đầu hoặc previous_users = 0 thì tỷ lệ NULL, không tự coi tăng từ 0 là 100%."
+      ],
+      "outputs": [
+        {
+          "name": "month_start",
+          "description": "Ngày đầu tháng báo cáo."
+        },
+        {
+          "name": "new_users",
+          "description": "Số người đăng ký trong nhóm hoặc tháng được xét."
+        },
+        {
+          "name": "previous_users",
+          "description": "Số người đăng ký của tháng lịch liền trước; tháng đầu là NULL."
+        },
+        {
+          "name": "growth_pct",
+          "description": "Tỷ lệ tăng giảm so với tháng liền trước, %; mẫu số 0 hoặc thiếu trả NULL."
+        }
+      ],
+      "sources": [
+        "users"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-05",
+    "number": "05",
+    "track": "acquisition",
+    "title": "Hoàn tất onboarding trong 7 ngày đầu",
+    "concept": "Theo acquisition_channel, đếm người đủ thời gian theo dõi, số hoàn tất onboarding trong 7 ngày và tỷ lệ kích hoạt.",
+    "instruction": "Đội tăng trưởng muốn đánh giá người mới có hoàn tất bước làm quen sản phẩm trong tuần đầu hay chỉ tạo tài khoản rồi dừng lại.\n\nYêu cầu: Theo acquisition_channel, đếm người đủ thời gian theo dõi, số hoàn tất onboarding trong 7 ngày và tỷ lệ kích hoạt.\n\nKết quả cần có các cột: acquisition_channel, eligible_users, activated_users, activation_pct.\n\nQuy tắc:\nChỉ người có signup_at <= 25/03/2026 00:00 UTC, để cửa sổ 7 ngày không vượt mốc 01/04/2026.\nKích hoạt khi có event_name = 'onboarding_complete', event_time từ signup_at trở đi và trước signup_at cộng 7 ngày.\nMỗi người tính một lần dù có nhiều sự kiện hoàn tất. Chỉ trả về kênh có người đủ điều kiện.\nactivation_pct = 100 × activated_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            u.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = u.user_id\n                        AND e.event_name = 'onboarding_complete'\n                        AND e.event_time >= u.signup_at\n                        AND e.event_time < DATEADD(day, 7, u.signup_at)\n                ) THEN 1\n                ELSE 0\n            END activated\n        FROM\n            users u\n        WHERE\n            u.signup_at <= CAST('20260325' AS DATETIME)\n    )\nSELECT\n    acquisition_channel,\n    COUNT(*) eligible_users,\n    SUM(activated) activated_users,\n    CAST(\n        100.0 * SUM(activated) / COUNT(*) AS DECIMAL(18, 2)\n    ) activation_pct\nFROM\n    b\nGROUP BY\n    acquisition_channel;",
+    "hint": "EXISTS tránh nhân đôi người có nhiều sự kiện; loại cohort chưa đủ thời gian quan sát.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn đánh giá người mới có hoàn tất bước làm quen sản phẩm trong tuần đầu hay chỉ tạo tài khoản rồi dừng lại.",
+      "task": "Theo acquisition_channel, đếm người đủ thời gian theo dõi, số hoàn tất onboarding trong 7 ngày và tỷ lệ kích hoạt.",
+      "rules": [
+        "Chỉ người có signup_at <= 25/03/2026 00:00 UTC, để cửa sổ 7 ngày không vượt mốc 01/04/2026.",
+        "Kích hoạt khi có event_name = 'onboarding_complete', event_time từ signup_at trở đi và trước signup_at cộng 7 ngày.",
+        "Mỗi người tính một lần dù có nhiều sự kiện hoàn tất. Chỉ trả về kênh có người đủ điều kiện.",
+        "activation_pct = 100 × activated_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "eligible_users",
+          "description": "Số người đủ điều kiện thời gian theo dõi của bài."
+        },
+        {
+          "name": "activated_users",
+          "description": "Số người hoàn tất onboarding trong cửa sổ kích hoạt."
+        },
+        {
+          "name": "activation_pct",
+          "description": "Tỷ lệ người được kích hoạt trên số người trong mẫu số của bài, %."
+        }
+      ],
+      "example": "Đăng ký lúc 10:00 ngày 01/03: sự kiện hoàn tất onboarding phải từ lúc đó đến trước 10:00 ngày 08/03. Sự kiện đúng 10:00 ngày 08/03 nằm ngoài cửa sổ.",
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-06",
+    "number": "06",
+    "track": "engagement",
+    "title": "Số người hoạt động mỗi ngày (DAU)",
+    "concept": "Với mỗi ngày có events, đếm số user_id khác nhau đã phát sinh ít nhất một sự kiện trong ngày.",
+    "instruction": "Đội sản phẩm cần biểu đồ số người dùng hoạt động từng ngày để đọc nhịp sử dụng sản phẩm.\n\nYêu cầu: Với mỗi ngày có events, đếm số user_id khác nhau đã phát sinh ít nhất một sự kiện trong ngày.\n\nKết quả cần có các cột: activity_date, dau.\n\nQuy tắc:\nHoạt động ở lớp này được xác định bằng events, không phải trạng thái tài khoản hay chỉ riêng đăng nhập.\nDùng phần ngày UTC của event_time; một người có nhiều sự kiện hoặc nhiều phiên trong ngày vẫn tính một lần.\nXét mọi loại sự kiện trong dữ liệu; chỉ trả về ngày có sự kiện. DAU nghĩa là số người hoạt động trong ngày.",
+    "answer": "SELECT\n    CAST(event_time AS DATE) activity_date,\n    COUNT(DISTINCT user_id) dau\nFROM\n    events\nGROUP BY\n    CAST(event_time AS DATE);",
+    "hint": "DISTINCT user_id quan trọng vì một phiên có nhiều event.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm cần biểu đồ số người dùng hoạt động từng ngày để đọc nhịp sử dụng sản phẩm.",
+      "task": "Với mỗi ngày có events, đếm số user_id khác nhau đã phát sinh ít nhất một sự kiện trong ngày.",
+      "rules": [
+        "Hoạt động ở lớp này được xác định bằng events, không phải trạng thái tài khoản hay chỉ riêng đăng nhập.",
+        "Dùng phần ngày UTC của event_time; một người có nhiều sự kiện hoặc nhiều phiên trong ngày vẫn tính một lần.",
+        "Xét mọi loại sự kiện trong dữ liệu; chỉ trả về ngày có sự kiện. DAU nghĩa là số người hoạt động trong ngày."
+      ],
+      "outputs": [
+        {
+          "name": "activity_date",
+          "description": "Ngày UTC có hoạt động."
+        },
+        {
+          "name": "dau",
+          "description": "Số người khác nhau có sự kiện trong ngày."
+        }
+      ],
+      "sources": [
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-07",
+    "number": "07",
+    "track": "engagement",
+    "title": "Số người hoạt động mỗi tuần (WAU)",
+    "concept": "Nhóm events vào tuần bắt đầu thứ Hai và đếm số người khác nhau của mỗi tuần.",
+    "instruction": "Đội sản phẩm muốn theo dõi số người hoạt động theo tuần để giảm dao động giữa các ngày.\n\nYêu cầu: Nhóm events vào tuần bắt đầu thứ Hai và đếm số người khác nhau của mỗi tuần.\n\nKết quả cần có các cột: week_start, wau.\n\nQuy tắc:\nXét mọi sự kiện trong dữ liệu; mỗi người tối đa một lần trong một tuần.\nweek_start là ngày thứ Hai của tuần chứa event_time theo UTC.\nKết quả phải giữ cùng cách chia tuần dù cấu hình SET DATEFIRST thay đổi. Chỉ trả về tuần có sự kiện; WAU là số người hoạt động trong tuần.",
+    "answer": "SELECT\n    DATEADD(\n        day,\n        - DATEDIFF(\n            day,\n            CAST('19000101' AS DATE),\n            CAST(event_time AS DATE)\n        ) % 7,\n        CAST(event_time AS DATE)\n    ) week_start,\n    COUNT(DISTINCT user_id) wau\nFROM\n    events\nGROUP BY\n    DATEADD(\n        day,\n        - DATEDIFF(\n            day,\n            CAST('19000101' AS DATE),\n            CAST(event_time AS DATE)\n        ) % 7,\n        CAST(event_time AS DATE)\n    );",
+    "hint": "Dùng mốc thứ Hai 01/01/1900 và modulo 7.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn theo dõi số người hoạt động theo tuần để giảm dao động giữa các ngày.",
+      "task": "Nhóm events vào tuần bắt đầu thứ Hai và đếm số người khác nhau của mỗi tuần.",
+      "rules": [
+        "Xét mọi sự kiện trong dữ liệu; mỗi người tối đa một lần trong một tuần.",
+        "week_start là ngày thứ Hai của tuần chứa event_time theo UTC.",
+        "Kết quả phải giữ cùng cách chia tuần dù cấu hình SET DATEFIRST thay đổi. Chỉ trả về tuần có sự kiện; WAU là số người hoạt động trong tuần."
+      ],
+      "outputs": [
+        {
+          "name": "week_start",
+          "description": "Ngày bắt đầu khoảng tuần theo quy tắc trong đề."
+        },
+        {
+          "name": "wau",
+          "description": "Số người khác nhau có sự kiện trong tuần."
+        }
+      ],
+      "sources": [
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-08",
+    "number": "08",
+    "track": "engagement",
+    "title": "Số người hoạt động mỗi tháng (MAU)",
+    "concept": "Trả về MAU của tháng 1, 2 và 3/2026.",
+    "instruction": "Báo cáo quý I cần số người sử dụng sản phẩm theo tháng, kể cả tháng không có hoạt động.\n\nYêu cầu: Trả về MAU của tháng 1, 2 và 3/2026.\n\nKết quả cần có các cột: month_start, mau.\n\nQuy tắc:\nMAU là số user_id khác nhau có ít nhất một events trong tháng UTC, tính mọi event_name.\nGiữ đủ ba month_start là 01/01, 01/02 và 01/03/2026; tháng không có sự kiện nhận mau = 0.\nMột người có nhiều phiên hoặc nhiều sự kiện chỉ tính một lần trong tháng.",
+    "answer": "WITH\n    m AS (\n        SELECT\n            CAST(v AS DATE) month_start\n        FROM\n            (\n                VALUES\n                    ('20260101'),\n                    ('20260201'),\n                    ('20260301')\n            ) x (v)\n    )\nSELECT\n    m.month_start,\n    COUNT(DISTINCT e.user_id) mau\nFROM\n    m\n    LEFT JOIN events e ON e.event_time >= m.month_start\n    AND e.event_time < DATEADD(month, 1, m.month_start)\nGROUP BY\n    m.month_start;",
+    "hint": "LEFT JOIN events vào trục tháng và đếm DISTINCT người.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo quý I cần số người sử dụng sản phẩm theo tháng, kể cả tháng không có hoạt động.",
+      "task": "Trả về MAU của tháng 1, 2 và 3/2026.",
+      "rules": [
+        "MAU là số user_id khác nhau có ít nhất một events trong tháng UTC, tính mọi event_name.",
+        "Giữ đủ ba month_start là 01/01, 01/02 và 01/03/2026; tháng không có sự kiện nhận mau = 0.",
+        "Một người có nhiều phiên hoặc nhiều sự kiện chỉ tính một lần trong tháng."
+      ],
+      "outputs": [
+        {
+          "name": "month_start",
+          "description": "Ngày đầu tháng báo cáo."
+        },
+        {
+          "name": "mau",
+          "description": "Số người khác nhau có sự kiện trong tháng."
+        }
+      ],
+      "sources": [
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-09",
+    "number": "09",
+    "track": "engagement",
+    "title": "Mức độ sử dụng thường xuyên trong tháng 3",
+    "concept": "Tính DAU bình quân đủ 31 ngày tháng 3, MAU tháng 3 và tỷ lệ stickiness.",
+    "instruction": "Đội sản phẩm muốn xem mức sử dụng thường xuyên: số người hoạt động trong một ngày bình quân chiếm bao nhiêu trong nhóm hoạt động cả tháng.\n\nYêu cầu: Tính DAU bình quân đủ 31 ngày tháng 3, MAU tháng 3 và tỷ lệ stickiness.\n\nKết quả cần có các cột: avg_dau, mau, stickiness_pct.\n\nQuy tắc:\nHoạt động tính bằng events theo ngày UTC; một người tính một lần/ngày ở DAU và một lần/tháng ở MAU.\nNgày không có sự kiện có DAU = 0 và vẫn nằm trong 31 ngày tính bình quân.\nstickiness_pct = 100 × avg_dau / mau. avg_dau và tỷ lệ làm tròn 2 chữ số thập phân, nhưng tính tỷ lệ từ bình quân chưa làm tròn.\nMAU bằng 0 thì tỷ lệ NULL. Không chỉ lấy bình quân các ngày có dữ liệu.",
+    "answer": "WITH\n    d AS (\n        SELECT\n            CAST('20260301' AS DATE) day\n        UNION ALL\n        SELECT\n            DATEADD(day, 1, day)\n        FROM\n            d\n        WHERE\n            day < '20260331'\n    ),\n    b AS (\n        SELECT\n            d.day,\n            COUNT(DISTINCT e.user_id) dau\n        FROM\n            d\n            LEFT JOIN events e ON e.event_time >= d.day\n            AND e.event_time < DATEADD(day, 1, d.day)\n        GROUP BY\n            d.day\n    ),\n    m AS (\n        SELECT\n            COUNT(DISTINCT user_id) mau\n        FROM\n            events\n        WHERE\n            event_time >= '20260301'\n            AND event_time < '20260401'\n    )\nSELECT\n    CAST(AVG(CAST(dau AS FLOAT)) AS DECIMAL(18, 2)) avg_dau,\n    m.mau,\n    CAST(\n        100.0 * AVG(CAST(dau AS FLOAT)) / NULLIF(m.mau, 0) AS DECIMAL(18, 2)\n    ) stickiness_pct\nFROM\n    b\n    CROSS JOIN m\nGROUP BY\n    m.mau;",
+    "hint": "Bổ sung ngày không hoạt động trước khi lấy trung bình; không lấy AVG chỉ các ngày có event.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn xem mức sử dụng thường xuyên: số người hoạt động trong một ngày bình quân chiếm bao nhiêu trong nhóm hoạt động cả tháng.",
+      "task": "Tính DAU bình quân đủ 31 ngày tháng 3, MAU tháng 3 và tỷ lệ stickiness.",
+      "rules": [
+        "Hoạt động tính bằng events theo ngày UTC; một người tính một lần/ngày ở DAU và một lần/tháng ở MAU.",
+        "Ngày không có sự kiện có DAU = 0 và vẫn nằm trong 31 ngày tính bình quân.",
+        "stickiness_pct = 100 × avg_dau / mau. avg_dau và tỷ lệ làm tròn 2 chữ số thập phân, nhưng tính tỷ lệ từ bình quân chưa làm tròn.",
+        "MAU bằng 0 thì tỷ lệ NULL. Không chỉ lấy bình quân các ngày có dữ liệu."
+      ],
+      "outputs": [
+        {
+          "name": "avg_dau",
+          "description": "DAU bình quân tính trên đủ 31 ngày tháng 3."
+        },
+        {
+          "name": "mau",
+          "description": "Số người khác nhau có sự kiện trong tháng."
+        },
+        {
+          "name": "stickiness_pct",
+          "description": "DAU bình quân chia MAU rồi nhân 100, %."
+        }
+      ],
+      "example": "Hai ngày có DAU 10 và 21, các ngày còn lại bằng 0: DAU bình quân tháng 3 là (10 + 21) / 31 = 1, không chia cho hai ngày có hoạt động.",
+      "sources": [
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-10",
+    "number": "10",
+    "track": "engagement",
+    "title": "Thời lượng phiên theo thiết bị",
+    "concept": "Theo device_type, đếm phiên hợp lệ và tính thời lượng bình quân bằng giây.",
+    "instruction": "Đội trải nghiệm muốn so sánh thời gian sử dụng trong các phiên đã kết thúc trên từng loại thiết bị.\n\nYêu cầu: Theo device_type, đếm phiên hợp lệ và tính thời lượng bình quân bằng giây.\n\nKết quả cần có các cột: device_type, completed_sessions, avg_duration_seconds.\n\nQuy tắc:\nDùng sessions có ended_at không NULL và ended_at >= started_at, xét mọi thời điểm.\nThời lượng mỗi phiên dùng DATEDIFF(second, started_at, ended_at).\navg_duration_seconds làm tròn 2 chữ số thập phân. Không biến phiên chưa kết thúc thành phiên 0 giây.\nChỉ trả về loại thiết bị có phiên phù hợp.",
+    "answer": "SELECT\n    device_type,\n    COUNT(*) completed_sessions,\n    CAST(\n        AVG(\n            CAST(DATEDIFF(second, started_at, ended_at) AS FLOAT)\n        ) AS DECIMAL(18, 2)\n    ) avg_duration_seconds\nFROM\n    sessions\nWHERE\n    ended_at IS NOT NULL\n    AND ended_at >= started_at\nGROUP BY\n    device_type;",
+    "hint": "Không biến phiên chưa kết thúc thành phiên có thời lượng 0.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội trải nghiệm muốn so sánh thời gian sử dụng trong các phiên đã kết thúc trên từng loại thiết bị.",
+      "task": "Theo device_type, đếm phiên hợp lệ và tính thời lượng bình quân bằng giây.",
+      "rules": [
+        "Dùng sessions có ended_at không NULL và ended_at >= started_at, xét mọi thời điểm.",
+        "Thời lượng mỗi phiên dùng DATEDIFF(second, started_at, ended_at).",
+        "avg_duration_seconds làm tròn 2 chữ số thập phân. Không biến phiên chưa kết thúc thành phiên 0 giây.",
+        "Chỉ trả về loại thiết bị có phiên phù hợp."
+      ],
+      "outputs": [
+        {
+          "name": "device_type",
+          "description": "Loại thiết bị của phiên."
+        },
+        {
+          "name": "completed_sessions",
+          "description": "Số phiên đã kết thúc có thời gian hợp lệ."
+        },
+        {
+          "name": "avg_duration_seconds",
+          "description": "Thời lượng bình quân của phiên hợp lệ, đơn vị giây."
+        }
+      ],
+      "sources": [
+        "sessions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-11",
+    "number": "11",
+    "track": "funnel",
+    "title": "Người hoàn tất onboarding",
+    "concept": "Với mỗi người có sự kiện onboarding_complete hợp lệ, lấy thời điểm đầu tiên xảy ra sau khi đăng ký.",
+    "instruction": "Đội chăm sóc cần biết ai đã hoàn tất các bước làm quen sản phẩm và thời điểm hoàn tất đầu tiên.\n\nYêu cầu: Với mỗi người có sự kiện onboarding_complete hợp lệ, lấy thời điểm đầu tiên xảy ra sau khi đăng ký.\n\nKết quả cần có các cột: user_id, first_onboarding_at.\n\nQuy tắc:\nChỉ events có event_name = 'onboarding_complete' và event_time >= signup_at của đúng người dùng.\nMỗi người một dòng; người chưa hoàn tất không xuất hiện.\nKhông yêu cầu sự kiện thuộc một phiên cụ thể hoặc trong 7 ngày đầu ở bài này.",
+    "answer": "SELECT\n    u.user_id,\n    MIN(e.event_time) first_onboarding_at\nFROM\n    users u\n    JOIN events e ON e.user_id = u.user_id\n    AND e.event_time >= u.signup_at\n    AND e.event_name = 'onboarding_complete'\nGROUP BY\n    u.user_id;",
+    "hint": "Lọc sự kiện và lấy MIN theo người dùng.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc cần biết ai đã hoàn tất các bước làm quen sản phẩm và thời điểm hoàn tất đầu tiên.",
+      "task": "Với mỗi người có sự kiện onboarding_complete hợp lệ, lấy thời điểm đầu tiên xảy ra sau khi đăng ký.",
+      "rules": [
+        "Chỉ events có event_name = 'onboarding_complete' và event_time >= signup_at của đúng người dùng.",
+        "Mỗi người một dòng; người chưa hoàn tất không xuất hiện.",
+        "Không yêu cầu sự kiện thuộc một phiên cụ thể hoặc trong 7 ngày đầu ở bài này."
+      ],
+      "outputs": [
+        {
+          "name": "user_id",
+          "description": "Mã người dùng."
+        },
+        {
+          "name": "first_onboarding_at",
+          "description": "Thời điểm hoàn tất onboarding hợp lệ sớm nhất."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-12",
+    "number": "12",
+    "track": "funnel",
+    "title": "Tỷ lệ bắt đầu dùng thử",
+    "concept": "Trả về tổng số người đăng ký, số người có trial_started sau đăng ký và tỷ lệ bắt đầu dùng thử.",
+    "instruction": "Đội tăng trưởng muốn biết trong số tài khoản đã đăng ký, có bao nhiêu người từng bắt đầu dùng thử.\n\nYêu cầu: Trả về tổng số người đăng ký, số người có trial_started sau đăng ký và tỷ lệ bắt đầu dùng thử.\n\nKết quả cần có các cột: registered_users, trial_users, trial_pct.\n\nQuy tắc:\nMẫu số registered_users là toàn bộ users.\ntrial_users đếm người có ít nhất một event_name = 'trial_started' với event_time >= signup_at; nhiều sự kiện của một người vẫn chỉ tính một lần.\ntrial_pct = 100 × trial_users / registered_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nXét toàn bộ dữ liệu, chưa yêu cầu một cửa sổ chuyển đổi theo ngày.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            u.user_id,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = u.user_id\n                        AND e.event_name = 'trial_started'\n                        AND e.event_time >= u.signup_at\n                ) THEN 1\n                ELSE 0\n            END has_trial\n        FROM\n            users u\n    )\nSELECT\n    COUNT(*) registered_users,\n    SUM(has_trial) trial_users,\n    CAST(\n        100.0 * SUM(has_trial) / NULLIF(COUNT(*), 0) AS DECIMAL(18, 2)\n    ) trial_pct\nFROM\n    b;",
+    "hint": "Không JOIN nhiều trial rồi COUNT(*) vì sẽ tăng mẫu số.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn biết trong số tài khoản đã đăng ký, có bao nhiêu người từng bắt đầu dùng thử.",
+      "task": "Trả về tổng số người đăng ký, số người có trial_started sau đăng ký và tỷ lệ bắt đầu dùng thử.",
+      "rules": [
+        "Mẫu số registered_users là toàn bộ users.",
+        "trial_users đếm người có ít nhất một event_name = 'trial_started' với event_time >= signup_at; nhiều sự kiện của một người vẫn chỉ tính một lần.",
+        "trial_pct = 100 × trial_users / registered_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Xét toàn bộ dữ liệu, chưa yêu cầu một cửa sổ chuyển đổi theo ngày."
+      ],
+      "outputs": [
+        {
+          "name": "registered_users",
+          "description": "Tổng số người đăng ký dùng làm mẫu số."
+        },
+        {
+          "name": "trial_users",
+          "description": "Số người đạt bước bắt đầu dùng thử theo quy tắc bài."
+        },
+        {
+          "name": "trial_pct",
+          "description": "Tỷ lệ người từng bắt đầu dùng thử trên toàn bộ người đăng ký, %."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-13",
+    "number": "13",
+    "track": "funnel",
+    "title": "Hành trình từ đăng ký đến bước đăng ký gói",
+    "concept": "Trả về số người ở từng bước của chuỗi signup → onboarding_complete → trial_started → subscription_started đúng thứ tự.",
+    "instruction": "Đội sản phẩm muốn xem người dùng dừng ở bước nào trong hành trình đăng ký, làm quen, dùng thử rồi bắt đầu đăng ký gói.\n\nYêu cầu: Trả về số người ở từng bước của chuỗi signup → onboarding_complete → trial_started → subscription_started đúng thứ tự.\n\nKết quả cần có các cột: registered_users, onboarding_users, trial_users, paid_users.\n\nQuy tắc:\nChuỗi phải thuộc cùng user_id, không yêu cầu cùng session. onboarding_complete không trước signup_at; mỗi bước sự kiện tiếp theo phải muộn hơn bước trước.\nChọn thời điểm hợp lệ sớm nhất cho từng bước sau mốc bước trước. Mỗi người tối đa một lần ở mỗi chỉ tiêu.\nregistered_users giữ mọi users; các bước sau chỉ đếm người đã đi qua các bước trước trên chuỗi hợp lệ.\npaid_users ở bài này dựa vào sự kiện subscription_started, không khẳng định đã thu tiền thành công từ payments.",
+    "answer": "WITH\n    f AS (\n        SELECT\n            u.user_id,\n            u.signup_at,\n            a.onboard_at,\n            t.trial_at,\n            p.paid_at\n        FROM\n            users u\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) onboard_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'onboarding_complete'\n                    AND event_time >= u.signup_at\n            ) a\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) trial_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'trial_started'\n                    AND event_time > a.onboard_at\n            ) t\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) paid_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'subscription_started'\n                    AND event_time > t.trial_at\n            ) p\n    )\nSELECT\n    COUNT(*) registered_users,\n    COUNT(onboard_at) onboarding_users,\n    COUNT(trial_at) trial_users,\n    COUNT(paid_at) paid_users\nFROM\n    f;",
+    "hint": "Tìm lần xuất hiện đầu tiên hợp lệ của từng bước sau mốc bước trước.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn xem người dùng dừng ở bước nào trong hành trình đăng ký, làm quen, dùng thử rồi bắt đầu đăng ký gói.",
+      "task": "Trả về số người ở từng bước của chuỗi signup → onboarding_complete → trial_started → subscription_started đúng thứ tự.",
+      "rules": [
+        "Chuỗi phải thuộc cùng user_id, không yêu cầu cùng session. onboarding_complete không trước signup_at; mỗi bước sự kiện tiếp theo phải muộn hơn bước trước.",
+        "Chọn thời điểm hợp lệ sớm nhất cho từng bước sau mốc bước trước. Mỗi người tối đa một lần ở mỗi chỉ tiêu.",
+        "registered_users giữ mọi users; các bước sau chỉ đếm người đã đi qua các bước trước trên chuỗi hợp lệ.",
+        "paid_users ở bài này dựa vào sự kiện subscription_started, không khẳng định đã thu tiền thành công từ payments."
+      ],
+      "outputs": [
+        {
+          "name": "registered_users",
+          "description": "Tổng số người đăng ký dùng làm mẫu số."
+        },
+        {
+          "name": "onboarding_users",
+          "description": "Số người đạt bước onboarding trên chuỗi hợp lệ."
+        },
+        {
+          "name": "trial_users",
+          "description": "Số người đạt bước bắt đầu dùng thử theo quy tắc bài."
+        },
+        {
+          "name": "paid_users",
+          "description": "Số người đạt bước sự kiện subscription_started trên chuỗi hợp lệ; chưa phải số đã trả tiền."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-14",
+    "number": "14",
+    "track": "funnel",
+    "title": "Chuyển đổi trong 7 ngày",
+    "concept": "Trả về số người đủ 7 ngày quan sát, số hoàn tất chuỗi chuyển đổi trong 7 ngày từ đăng ký và tỷ lệ.",
+    "instruction": "Đội tăng trưởng muốn biết người mới có đi hết hành trình đến bước đăng ký gói trong tuần đầu hay không.\n\nYêu cầu: Trả về số người đủ 7 ngày quan sát, số hoàn tất chuỗi chuyển đổi trong 7 ngày từ đăng ký và tỷ lệ.\n\nKết quả cần có các cột: eligible_users, converted_users, conversion_pct.\n\nQuy tắc:\nChỉ signup_at <= 25/03/2026 00:00 UTC.\nCần chuỗi cùng người theo đúng thứ tự: onboarding_complete không trước đăng ký, trial_started muộn hơn onboarding, subscription_started muộn hơn trial.\nThời điểm subscription_started hợp lệ phải trước signup_at cộng 7 ngày. Mỗi người tính một lần.\nconversion_pct = 100 × converted_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Không thay bước sự kiện bằng khoản thanh toán.",
+    "answer": "WITH\n    f AS (\n        SELECT\n            u.user_id,\n            u.signup_at,\n            a.onboard_at,\n            t.trial_at,\n            p.paid_at\n        FROM\n            users u\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) onboard_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'onboarding_complete'\n                    AND event_time >= u.signup_at\n            ) a\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) trial_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'trial_started'\n                    AND event_time > a.onboard_at\n            ) t\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) paid_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'subscription_started'\n                    AND event_time > t.trial_at\n            ) p\n    )\nSELECT\n    COUNT(*) eligible_users,\n    SUM(\n        CASE\n            WHEN paid_at < DATEADD(day, 7, signup_at) THEN 1\n            ELSE 0\n        END\n    ) converted_users,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN paid_at < DATEADD(day, 7, signup_at) THEN 1\n                ELSE 0\n            END\n        ) / NULLIF(COUNT(*), 0) AS DECIMAL(18, 2)\n    ) conversion_pct\nFROM\n    f\nWHERE\n    signup_at <= CAST('20260325' AS DATETIME);",
+    "hint": "Đủ từng bước đúng thứ tự rồi mới kiểm tra cửa sổ chuyển đổi.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn biết người mới có đi hết hành trình đến bước đăng ký gói trong tuần đầu hay không.",
+      "task": "Trả về số người đủ 7 ngày quan sát, số hoàn tất chuỗi chuyển đổi trong 7 ngày từ đăng ký và tỷ lệ.",
+      "rules": [
+        "Chỉ signup_at <= 25/03/2026 00:00 UTC.",
+        "Cần chuỗi cùng người theo đúng thứ tự: onboarding_complete không trước đăng ký, trial_started muộn hơn onboarding, subscription_started muộn hơn trial.",
+        "Thời điểm subscription_started hợp lệ phải trước signup_at cộng 7 ngày. Mỗi người tính một lần.",
+        "conversion_pct = 100 × converted_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Không thay bước sự kiện bằng khoản thanh toán."
+      ],
+      "outputs": [
+        {
+          "name": "eligible_users",
+          "description": "Số người đủ điều kiện thời gian theo dõi của bài."
+        },
+        {
+          "name": "converted_users",
+          "description": "Số người đáp ứng điều kiện chuyển đổi trong bài."
+        },
+        {
+          "name": "conversion_pct",
+          "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-15",
+    "number": "15",
+    "track": "funnel",
+    "title": "Thời gian đến chuyển đổi theo kênh",
+    "concept": "Theo acquisition_channel, đếm người hoàn tất chuỗi và tính số giờ bình quân từ đăng ký đến bước subscription_started hợp lệ.",
+    "instruction": "Đội tăng trưởng muốn so sánh các kênh không chỉ ở số người chuyển đổi mà còn ở thời gian người dùng cần để đi hết hành trình.\n\nYêu cầu: Theo acquisition_channel, đếm người hoàn tất chuỗi và tính số giờ bình quân từ đăng ký đến bước subscription_started hợp lệ.\n\nKết quả cần có các cột: acquisition_channel, converted_users, avg_hours_to_paid.\n\nQuy tắc:\nChuỗi cùng người: onboarding_complete từ signup_at trở đi, trial_started sau onboarding và subscription_started sau trial; lấy bước hợp lệ sớm nhất theo thứ tự.\nChỉ người đi hết chuỗi trong dữ liệu, không yêu cầu phải trong 7 ngày ở bài này.\nThời gian mỗi người = số giây từ signup_at đến bước subscription_started / 3600.0; avg_hours_to_paid làm tròn 2 chữ số thập phân.\nChỉ trả về kênh có người hoàn tất chuỗi. Chỉ tiêu đo sự kiện đăng ký gói, chưa đo tiền đã thu.",
+    "answer": "WITH\n    f AS (\n        SELECT\n            u.user_id,\n            u.signup_at,\n            a.onboard_at,\n            t.trial_at,\n            p.paid_at\n        FROM\n            users u\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) onboard_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'onboarding_complete'\n                    AND event_time >= u.signup_at\n            ) a\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) trial_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'trial_started'\n                    AND event_time > a.onboard_at\n            ) t\n            OUTER APPLY (\n                SELECT\n                    MIN(event_time) paid_at\n                FROM\n                    events\n                WHERE\n                    user_id = u.user_id\n                    AND event_name = 'subscription_started'\n                    AND event_time > t.trial_at\n            ) p\n    )\nSELECT\n    u.acquisition_channel,\n    COUNT(*) converted_users,\n    CAST(\n        AVG(DATEDIFF(second, f.signup_at, f.paid_at) / 3600.0) AS DECIMAL(18, 2)\n    ) avg_hours_to_paid\nFROM\n    f\n    JOIN users u ON u.user_id = f.user_id\nWHERE\n    f.paid_at IS NOT NULL\nGROUP BY\n    u.acquisition_channel;",
+    "hint": "Tính thời gian trên mỗi người trước khi lấy trung bình theo kênh.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn so sánh các kênh không chỉ ở số người chuyển đổi mà còn ở thời gian người dùng cần để đi hết hành trình.",
+      "task": "Theo acquisition_channel, đếm người hoàn tất chuỗi và tính số giờ bình quân từ đăng ký đến bước subscription_started hợp lệ.",
+      "rules": [
+        "Chuỗi cùng người: onboarding_complete từ signup_at trở đi, trial_started sau onboarding và subscription_started sau trial; lấy bước hợp lệ sớm nhất theo thứ tự.",
+        "Chỉ người đi hết chuỗi trong dữ liệu, không yêu cầu phải trong 7 ngày ở bài này.",
+        "Thời gian mỗi người = số giây từ signup_at đến bước subscription_started / 3600.0; avg_hours_to_paid làm tròn 2 chữ số thập phân.",
+        "Chỉ trả về kênh có người hoàn tất chuỗi. Chỉ tiêu đo sự kiện đăng ký gói, chưa đo tiền đã thu."
+      ],
+      "outputs": [
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "converted_users",
+          "description": "Số người đáp ứng điều kiện chuyển đổi trong bài."
+        },
+        {
+          "name": "avg_hours_to_paid",
+          "description": "Số giờ bình quân từ đăng ký đến sự kiện đăng ký gói hợp lệ."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-16",
+    "number": "16",
+    "track": "retention",
+    "title": "Quay lại đúng ngày sau đăng ký (D1)",
+    "concept": "Trả về số người đủ điều kiện quan sát ngày kế tiếp, số có events trong ngày đó và tỷ lệ D1 retention.",
+    "instruction": "Đội sản phẩm muốn biết người dùng có quay lại đúng ngày hôm sau đăng ký hay không.\n\nYêu cầu: Trả về số người đủ điều kiện quan sát ngày kế tiếp, số có events trong ngày đó và tỷ lệ D1 retention.\n\nKết quả cần có các cột: eligible_users, retained_users, retention_pct.\n\nQuy tắc:\nEligible khi ngày UTC của signup_at trước 31/03/2026, để ngày kế tiếp vẫn quan sát được trong kỳ.\nD1 là ngày lịch bằng ngày đăng ký cộng 1, không phải khoảng 24–48 giờ sau thời điểm đăng ký.\nChỉ cần một sự kiện bất kỳ trong ngày mục tiêu; mỗi người tính một lần.\nretention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            u.user_id,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = u.user_id\n                        AND CAST(e.event_time AS DATE) = DATEADD(day, 1, CAST(u.signup_at AS DATE))\n                ) THEN 1\n                ELSE 0\n            END retained\n        FROM\n            users u\n        WHERE\n            u.signup_at < '20260331'\n    )\nSELECT\n    COUNT(*) eligible_users,\n    SUM(retained) retained_users,\n    CAST(\n        100.0 * SUM(retained) / NULLIF(COUNT(*), 0) AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    b;",
+    "hint": "Định nghĩa retention theo ngày lịch UTC; đếm người bằng EXISTS.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn biết người dùng có quay lại đúng ngày hôm sau đăng ký hay không.",
+      "task": "Trả về số người đủ điều kiện quan sát ngày kế tiếp, số có events trong ngày đó và tỷ lệ D1 retention.",
+      "rules": [
+        "Eligible khi ngày UTC của signup_at trước 31/03/2026, để ngày kế tiếp vẫn quan sát được trong kỳ.",
+        "D1 là ngày lịch bằng ngày đăng ký cộng 1, không phải khoảng 24–48 giờ sau thời điểm đăng ký.",
+        "Chỉ cần một sự kiện bất kỳ trong ngày mục tiêu; mỗi người tính một lần.",
+        "retention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "eligible_users",
+          "description": "Số người đủ điều kiện thời gian theo dõi của bài."
+        },
+        {
+          "name": "retained_users",
+          "description": "Số người có sự kiện đúng ngày mục tiêu theo định nghĩa bài."
+        },
+        {
+          "name": "retention_pct",
+          "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+        }
+      ],
+      "example": "Đăng ký lúc 23:50 ngày 10/03 và có sự kiện lúc 00:10 ngày 11/03 vẫn là quay lại D1, dù mới cách nhau 20 phút, vì hai thời điểm ở hai ngày lịch liên tiếp.",
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-17",
+    "number": "17",
+    "track": "retention",
+    "title": "Quay lại đúng ngày thứ 7 theo kênh",
+    "concept": "Theo acquisition_channel, tính số người đủ điều kiện, số có sự kiện đúng ngày thứ 7 và tỷ lệ giữ chân.",
+    "instruction": "Đội tăng trưởng muốn so sánh người đến từ các kênh có quay lại đúng một tuần sau ngày đăng ký hay không.\n\nYêu cầu: Theo acquisition_channel, tính số người đủ điều kiện, số có sự kiện đúng ngày thứ 7 và tỷ lệ giữ chân.\n\nKết quả cần có các cột: acquisition_channel, eligible_users, retained_users, retention_pct.\n\nQuy tắc:\nChỉ người có ngày UTC của signup_at <= 24/03/2026, để quan sát đủ ngày thứ 7 đến hết 31/03.\nD7 là ngày lịch đăng ký cộng 7; một sự kiện bất kỳ trong đúng ngày đó là đáp ứng điều kiện.\nMỗi người tính một lần. retention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nĐừng dùng chung cửa sổ 7 × 24 giờ của bài kích hoạt, vì bài này xét đúng một ngày lịch.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            u.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = u.user_id\n                        AND CAST(e.event_time AS DATE) = DATEADD(day, 7, CAST(u.signup_at AS DATE))\n                ) THEN 1\n                ELSE 0\n            END retained\n        FROM\n            users u\n        WHERE\n            u.signup_at < '20260325'\n    )\nSELECT\n    acquisition_channel,\n    COUNT(*) eligible_users,\n    SUM(retained) retained_users,\n    CAST(\n        100.0 * SUM(retained) / COUNT(*) AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    b\nGROUP BY\n    acquisition_channel;",
+    "hint": "Mẫu số chỉ người đủ bảy ngày quan sát, khác cửa sổ 7×24 giờ của activation.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn so sánh người đến từ các kênh có quay lại đúng một tuần sau ngày đăng ký hay không.",
+      "task": "Theo acquisition_channel, tính số người đủ điều kiện, số có sự kiện đúng ngày thứ 7 và tỷ lệ giữ chân.",
+      "rules": [
+        "Chỉ người có ngày UTC của signup_at <= 24/03/2026, để quan sát đủ ngày thứ 7 đến hết 31/03.",
+        "D7 là ngày lịch đăng ký cộng 7; một sự kiện bất kỳ trong đúng ngày đó là đáp ứng điều kiện.",
+        "Mỗi người tính một lần. retention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Đừng dùng chung cửa sổ 7 × 24 giờ của bài kích hoạt, vì bài này xét đúng một ngày lịch."
+      ],
+      "outputs": [
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "eligible_users",
+          "description": "Số người đủ điều kiện thời gian theo dõi của bài."
+        },
+        {
+          "name": "retained_users",
+          "description": "Số người có sự kiện đúng ngày mục tiêu theo định nghĩa bài."
+        },
+        {
+          "name": "retention_pct",
+          "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-18",
+    "number": "18",
+    "track": "retention",
+    "title": "Quay lại ngày thứ 30 theo tháng đăng ký",
+    "concept": "Nhóm người đủ thời gian quan sát theo tháng signup_at; tính số có sự kiện đúng ngày đăng ký cộng 30 và tỷ lệ.",
+    "instruction": "Đội sản phẩm muốn so sánh khả năng giữ chân sau 30 ngày giữa các nhóm người cùng tháng đăng ký.\n\nYêu cầu: Nhóm người đủ thời gian quan sát theo tháng signup_at; tính số có sự kiện đúng ngày đăng ký cộng 30 và tỷ lệ.\n\nKết quả cần có các cột: cohort_month, eligible_users, retained_users, retention_pct.\n\nQuy tắc:\nChỉ ngày đăng ký <= 01/03/2026 để ngày thứ 30 không sau 31/03/2026.\ncohort_month là ngày đầu tháng đăng ký. Một người có nhiều sự kiện trong ngày mục tiêu vẫn tính một lần.\nGiữ mọi nhóm có người đủ điều kiện, kể cả retained_users = 0.\nretention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            DATEFROMPARTS(YEAR(u.signup_at), MONTH(u.signup_at), 1) cohort_month,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = u.user_id\n                        AND CAST(e.event_time AS DATE) = DATEADD(day, 30, CAST(u.signup_at AS DATE))\n                ) THEN 1\n                ELSE 0\n            END retained\n        FROM\n            users u\n        WHERE\n            u.signup_at < '20260302'\n    )\nSELECT\n    cohort_month,\n    COUNT(*) eligible_users,\n    SUM(retained) retained_users,\n    CAST(\n        100.0 * SUM(retained) / COUNT(*) AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    b\nGROUP BY\n    cohort_month;",
+    "hint": "Loại người chưa đủ D30 trước khi tổng hợp theo cohort.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn so sánh khả năng giữ chân sau 30 ngày giữa các nhóm người cùng tháng đăng ký.",
+      "task": "Nhóm người đủ thời gian quan sát theo tháng signup_at; tính số có sự kiện đúng ngày đăng ký cộng 30 và tỷ lệ.",
+      "rules": [
+        "Chỉ ngày đăng ký <= 01/03/2026 để ngày thứ 30 không sau 31/03/2026.",
+        "cohort_month là ngày đầu tháng đăng ký. Một người có nhiều sự kiện trong ngày mục tiêu vẫn tính một lần.",
+        "Giữ mọi nhóm có người đủ điều kiện, kể cả retained_users = 0.",
+        "retention_pct = 100 × retained_users / eligible_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "cohort_month",
+          "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+        },
+        {
+          "name": "eligible_users",
+          "description": "Số người đủ điều kiện thời gian theo dõi của bài."
+        },
+        {
+          "name": "retained_users",
+          "description": "Số người có sự kiện đúng ngày mục tiêu theo định nghĩa bài."
+        },
+        {
+          "name": "retention_pct",
+          "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-19",
+    "number": "19",
+    "track": "retention",
+    "title": "Ma trận retention theo tháng",
+    "concept": "Với các nhóm đăng ký tháng 1–3/2026, tính quy mô nhóm, số người có events trong tháng mục tiêu và tỷ lệ theo độ tuổi tháng.",
+    "instruction": "Đội sản phẩm cần một ma trận để đọc các nhóm đăng ký cùng tháng tiếp tục hoạt động ở những tháng nào.\n\nYêu cầu: Với các nhóm đăng ký tháng 1–3/2026, tính quy mô nhóm, số người có events trong tháng mục tiêu và tỷ lệ theo độ tuổi tháng.\n\nKết quả cần có các cột: cohort_month, month_index, cohort_users, active_users, retention_pct.\n\nQuy tắc:\ncohort_month là tháng signup_at; month_index = 0 là tháng đăng ký, 1 là tháng kế tiếp. Chỉ tạo ô có tháng mục tiêu đã quan sát hết đến 31/03/2026.\nMẫu số cohort_users là toàn bộ người trong nhóm. active_users đếm người khác nhau có sự kiện trong tháng mục tiêu, không đếm số sự kiện.\nGiữ ô đủ quan sát nhưng không có hoạt động với active_users = 0. Tháng đăng ký không tự được gán tỷ lệ 100%.\nretention_pct = 100 × active_users / cohort_users, làm tròn 2 chữ số thập phân.",
+    "answer": "WITH\n    c AS (\n        SELECT\n            DATEFROMPARTS(YEAR(signup_at), MONTH(signup_at), 1) cohort_month,\n            COUNT(*) cohort_users\n        FROM\n            users\n        GROUP BY\n            DATEFROMPARTS(YEAR(signup_at), MONTH(signup_at), 1)\n    ),\n    g AS (\n        SELECT\n            c.*,\n            v.n month_index,\n            DATEADD(month, v.n, c.cohort_month) activity_month\n        FROM\n            c\n            CROSS JOIN (\n                VALUES\n                    (0),\n                    (1),\n                    (2)\n            ) v (n)\n        WHERE\n            DATEADD(month, v.n, c.cohort_month) < '20260401'\n    ),\n    a AS (\n        SELECT DISTINCT\n            DATEFROMPARTS(YEAR(u.signup_at), MONTH(u.signup_at), 1) cohort_month,\n            DATEFROMPARTS(YEAR(e.event_time), MONTH(e.event_time), 1) activity_month,\n            u.user_id\n        FROM\n            users u\n            JOIN events e ON e.user_id = u.user_id\n    )\nSELECT\n    g.cohort_month,\n    g.month_index,\n    g.cohort_users,\n    COUNT(a.user_id) active_users,\n    CAST(\n        100.0 * COUNT(a.user_id) / g.cohort_users AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    g\n    LEFT JOIN a ON a.cohort_month = g.cohort_month\n    AND a.activity_month = g.activity_month\nGROUP BY\n    g.cohort_month,\n    g.month_index,\n    g.cohort_users;",
+    "hint": "Tạo lưới cohort × tháng hợp lệ và khử trùng người trong mỗi ô trước khi nối.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm cần một ma trận để đọc các nhóm đăng ký cùng tháng tiếp tục hoạt động ở những tháng nào.",
+      "task": "Với các nhóm đăng ký tháng 1–3/2026, tính quy mô nhóm, số người có events trong tháng mục tiêu và tỷ lệ theo độ tuổi tháng.",
+      "rules": [
+        "cohort_month là tháng signup_at; month_index = 0 là tháng đăng ký, 1 là tháng kế tiếp. Chỉ tạo ô có tháng mục tiêu đã quan sát hết đến 31/03/2026.",
+        "Mẫu số cohort_users là toàn bộ người trong nhóm. active_users đếm người khác nhau có sự kiện trong tháng mục tiêu, không đếm số sự kiện.",
+        "Giữ ô đủ quan sát nhưng không có hoạt động với active_users = 0. Tháng đăng ký không tự được gán tỷ lệ 100%.",
+        "retention_pct = 100 × active_users / cohort_users, làm tròn 2 chữ số thập phân."
+      ],
+      "outputs": [
+        {
+          "name": "cohort_month",
+          "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+        },
+        {
+          "name": "month_index",
+          "description": "Số tháng tính từ tháng đăng ký; tháng đăng ký là 0."
+        },
+        {
+          "name": "cohort_users",
+          "description": "Tổng người trong nhóm tháng đăng ký, dùng làm mẫu số."
+        },
+        {
+          "name": "active_users",
+          "description": "Số người khác nhau có hoạt động trong tháng mục tiêu."
+        },
+        {
+          "name": "retention_pct",
+          "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-20",
+    "number": "20",
+    "track": "retention",
+    "title": "Người tái hoạt động tháng 3",
+    "concept": "Lấy user_id có ít nhất một events trong tháng 1, không có events trong tháng 2 và lại có events trong tháng 3/2026.",
+    "instruction": "Đội chăm sóc muốn tìm những người đã từng sử dụng sản phẩm, ngừng một tháng rồi quay lại, để đọc thêm hành vi tái sử dụng.\n\nYêu cầu: Lấy user_id có ít nhất một events trong tháng 1, không có events trong tháng 2 và lại có events trong tháng 3/2026.\n\nKết quả cần có các cột: user_id.\n\nQuy tắc:\nDùng các tháng UTC đầy đủ, mỗi tháng từ ngày đầu tháng đến trước ngày đầu tháng kế tiếp.\nMọi loại sự kiện được tính là hoạt động; mỗi người chỉ xuất hiện một dòng.\nKhông dùng trạng thái tài khoản để suy ra người đã quay lại.",
+    "answer": "SELECT\n    u.user_id\nFROM\n    users u\nWHERE\n    EXISTS (\n        SELECT\n            1\n        FROM\n            events\n        WHERE\n            user_id = u.user_id\n            AND event_time >= '20260101'\n            AND event_time < '20260201'\n    )\n    AND NOT EXISTS (\n        SELECT\n            1\n        FROM\n            events\n        WHERE\n            user_id = u.user_id\n            AND event_time >= '20260201'\n            AND event_time < '20260301'\n    )\n    AND EXISTS (\n        SELECT\n            1\n        FROM\n            events\n        WHERE\n            user_id = u.user_id\n            AND event_time >= '20260301'\n            AND event_time < '20260401'\n    );",
+    "hint": "Kết hợp hai EXISTS và một NOT EXISTS thay vì so sánh tổng số event.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn tìm những người đã từng sử dụng sản phẩm, ngừng một tháng rồi quay lại, để đọc thêm hành vi tái sử dụng.",
+      "task": "Lấy user_id có ít nhất một events trong tháng 1, không có events trong tháng 2 và lại có events trong tháng 3/2026.",
+      "rules": [
+        "Dùng các tháng UTC đầy đủ, mỗi tháng từ ngày đầu tháng đến trước ngày đầu tháng kế tiếp.",
+        "Mọi loại sự kiện được tính là hoạt động; mỗi người chỉ xuất hiện một dòng.",
+        "Không dùng trạng thái tài khoản để suy ra người đã quay lại."
+      ],
+      "outputs": [
+        {
+          "name": "user_id",
+          "description": "Mã người dùng."
+        }
+      ],
+      "sources": [
+        "users",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-21",
+    "number": "21",
+    "track": "adoption",
+    "title": "Độ phủ từng tính năng",
+    "concept": "Với mọi FeatureID trong features, đếm số người khác nhau có sự kiện feature_used gắn với tính năng.",
+    "instruction": "Đội sản phẩm muốn rà soát cả tính năng đã được dùng lẫn tính năng chưa có ai dùng trong dữ liệu.\n\nYêu cầu: Với mọi FeatureID trong features, đếm số người khác nhau có sự kiện feature_used gắn với tính năng.\n\nKết quả cần có các cột: feature_id, feature_name, feature_users.\n\nQuy tắc:\nChỉ event_name = 'feature_used'; xét mọi thời điểm trong dữ liệu.\nGiữ mọi tính năng, chưa có người dùng thì feature_users = 0.\nMột người dùng tính năng nhiều lần hoặc qua nhiều phiên vẫn chỉ tính một lần cho tính năng đó.",
+    "answer": "SELECT\n    f.feature_id,\n    f.feature_name,\n    COUNT(DISTINCT e.user_id) feature_users\nFROM\n    features f\n    LEFT JOIN events e ON e.feature_id = f.feature_id\n    AND e.event_name = 'feature_used'\nGROUP BY\n    f.feature_id,\n    f.feature_name;",
+    "hint": "Điều kiện event phải nằm trong ON để không làm mất tính năng chưa được dùng.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn rà soát cả tính năng đã được dùng lẫn tính năng chưa có ai dùng trong dữ liệu.",
+      "task": "Với mọi FeatureID trong features, đếm số người khác nhau có sự kiện feature_used gắn với tính năng.",
+      "rules": [
+        "Chỉ event_name = 'feature_used'; xét mọi thời điểm trong dữ liệu.",
+        "Giữ mọi tính năng, chưa có người dùng thì feature_users = 0.",
+        "Một người dùng tính năng nhiều lần hoặc qua nhiều phiên vẫn chỉ tính một lần cho tính năng đó."
+      ],
+      "outputs": [
+        {
+          "name": "feature_id",
+          "description": "Mã tính năng."
+        },
+        {
+          "name": "feature_name",
+          "description": "Tên tính năng."
+        },
+        {
+          "name": "feature_users",
+          "description": "Số người khác nhau đã dùng tính năng theo phạm vi bài."
+        }
+      ],
+      "sources": [
+        "features",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-22",
+    "number": "22",
+    "track": "adoption",
+    "title": "Tỷ lệ người dùng từng tính năng trong tháng 3",
+    "concept": "Với mọi tính năng, tính MAU tháng 3, số người dùng tính năng trong tháng và tỷ lệ adoption.",
+    "instruction": "Đội sản phẩm muốn biết trong nhóm hoạt động tháng 3, mỗi tính năng được bao nhiêu phần trăm người sử dụng.\n\nYêu cầu: Với mọi tính năng, tính MAU tháng 3, số người dùng tính năng trong tháng và tỷ lệ adoption.\n\nKết quả cần có các cột: feature_id, active_users, feature_users, adoption_pct.\n\nQuy tắc:\nactive_users là số user_id khác nhau có bất kỳ events trong tháng 3/2026.\nfeature_users chỉ đếm người có feature_used gắn đúng feature_id trong cùng tháng.\nadoption_pct = 100 × feature_users / active_users, làm tròn 2 chữ số thập phân; MAU = 0 trả NULL.\nGiữ cả tính năng chưa được dùng với feature_users = 0. Không lấy người dùng tính năng cả lịch sử so với MAU một tháng.",
+    "answer": "WITH\n    m AS (\n        SELECT\n            COUNT(DISTINCT user_id) active_users\n        FROM\n            events\n        WHERE\n            event_time >= '20260301'\n            AND event_time < '20260401'\n    )\nSELECT\n    f.feature_id,\n    m.active_users,\n    COUNT(DISTINCT e.user_id) feature_users,\n    CAST(\n        100.0 * COUNT(DISTINCT e.user_id) / NULLIF(m.active_users, 0) AS DECIMAL(18, 2)\n    ) adoption_pct\nFROM\n    features f\n    CROSS JOIN m\n    LEFT JOIN events e ON e.feature_id = f.feature_id\n    AND e.event_name = 'feature_used'\n    AND e.event_time >= '20260301'\n    AND e.event_time < '20260401'\nGROUP BY\n    f.feature_id,\n    m.active_users;",
+    "hint": "Tử số và mẫu số phải cùng cửa sổ thời gian.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn biết trong nhóm hoạt động tháng 3, mỗi tính năng được bao nhiêu phần trăm người sử dụng.",
+      "task": "Với mọi tính năng, tính MAU tháng 3, số người dùng tính năng trong tháng và tỷ lệ adoption.",
+      "rules": [
+        "active_users là số user_id khác nhau có bất kỳ events trong tháng 3/2026.",
+        "feature_users chỉ đếm người có feature_used gắn đúng feature_id trong cùng tháng.",
+        "adoption_pct = 100 × feature_users / active_users, làm tròn 2 chữ số thập phân; MAU = 0 trả NULL.",
+        "Giữ cả tính năng chưa được dùng với feature_users = 0. Không lấy người dùng tính năng cả lịch sử so với MAU một tháng."
+      ],
+      "outputs": [
+        {
+          "name": "feature_id",
+          "description": "Mã tính năng."
+        },
+        {
+          "name": "active_users",
+          "description": "MAU tháng 3: số người khác nhau có bất kỳ sự kiện trong tháng."
+        },
+        {
+          "name": "feature_users",
+          "description": "Số người khác nhau đã dùng tính năng theo phạm vi bài."
+        },
+        {
+          "name": "adoption_pct",
+          "description": "Tỷ lệ người hoạt động tháng 3 có dùng tính năng trong tháng, %."
+        }
+      ],
+      "sources": [
+        "features",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-23",
+    "number": "23",
+    "track": "adoption",
+    "title": "Tính năng được dùng lặp lại",
+    "concept": "Với mọi tính năng, đếm người từng dùng, người dùng trong ít nhất hai ngày khác nhau và tỷ lệ dùng lặp lại.",
+    "instruction": "Đội sản phẩm muốn phân biệt người chỉ thử một lần với người quay lại dùng tính năng ở ngày khác.\n\nYêu cầu: Với mọi tính năng, đếm người từng dùng, người dùng trong ít nhất hai ngày khác nhau và tỷ lệ dùng lặp lại.\n\nKết quả cần có các cột: feature_id, feature_users, repeat_users, repeat_pct.\n\nQuy tắc:\nChỉ sự kiện feature_used gắn đúng feature_id, xét toàn bộ dữ liệu.\nrepeat_users là người có hoạt động phù hợp vào ít nhất 2 ngày UTC khác nhau; nhiều lần trong cùng một ngày chưa đủ.\nrepeat_pct = 100 × repeat_users / feature_users, làm tròn 2 chữ số thập phân; chưa có người dùng thì tỷ lệ NULL.\nGiữ tính năng chưa được dùng với hai số đếm bằng 0.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            feature_id,\n            user_id,\n            COUNT(DISTINCT CAST(event_time AS DATE)) days\n        FROM\n            events\n        WHERE\n            event_name = 'feature_used'\n            AND feature_id IS NOT NULL\n        GROUP BY\n            feature_id,\n            user_id\n    )\nSELECT\n    f.feature_id,\n    COUNT(b.user_id) feature_users,\n    SUM(\n        CASE\n            WHEN b.days >= 2 THEN 1\n            ELSE 0\n        END\n    ) repeat_users,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN b.days >= 2 THEN 1\n                ELSE 0\n            END\n        ) / NULLIF(COUNT(b.user_id), 0) AS DECIMAL(18, 2)\n    ) repeat_pct\nFROM\n    features f\n    LEFT JOIN b ON b.feature_id = f.feature_id\nGROUP BY\n    f.feature_id;",
+    "hint": "Hai lần bấm trong cùng ngày không phải sử dụng lặp qua nhiều ngày.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn phân biệt người chỉ thử một lần với người quay lại dùng tính năng ở ngày khác.",
+      "task": "Với mọi tính năng, đếm người từng dùng, người dùng trong ít nhất hai ngày khác nhau và tỷ lệ dùng lặp lại.",
+      "rules": [
+        "Chỉ sự kiện feature_used gắn đúng feature_id, xét toàn bộ dữ liệu.",
+        "repeat_users là người có hoạt động phù hợp vào ít nhất 2 ngày UTC khác nhau; nhiều lần trong cùng một ngày chưa đủ.",
+        "repeat_pct = 100 × repeat_users / feature_users, làm tròn 2 chữ số thập phân; chưa có người dùng thì tỷ lệ NULL.",
+        "Giữ tính năng chưa được dùng với hai số đếm bằng 0."
+      ],
+      "outputs": [
+        {
+          "name": "feature_id",
+          "description": "Mã tính năng."
+        },
+        {
+          "name": "feature_users",
+          "description": "Số người khác nhau đã dùng tính năng theo phạm vi bài."
+        },
+        {
+          "name": "repeat_users",
+          "description": "Số người dùng tính năng vào ít nhất hai ngày UTC khác nhau."
+        },
+        {
+          "name": "repeat_pct",
+          "description": "Số người dùng lặp lại chia số người từng dùng tính năng, %."
+        }
+      ],
+      "sources": [
+        "features",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-24",
+    "number": "24",
+    "track": "adoption",
+    "title": "Xếp hạng tính năng theo nhóm",
+    "concept": "Đếm người dùng từng tính năng và xếp hạng trong feature_category.",
+    "instruction": "Mỗi nhóm tính năng cần biết tính năng nào có nhiều người dùng nhất để chọn nội dung phân tích tiếp.\n\nYêu cầu: Đếm người dùng từng tính năng và xếp hạng trong feature_category.\n\nKết quả cần có các cột: feature_category, feature_id, feature_users, adoption_rank.\n\nQuy tắc:\nChỉ đếm user_id khác nhau từ sự kiện feature_used, xét toàn bộ thời gian.\nGiữ mọi features, kể cả số người dùng bằng 0.\nXếp số người dùng giảm dần trong từng nhóm; bằng nhau cùng hạng và hạng kế tiếp không bỏ số.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            f.feature_category,\n            f.feature_id,\n            COUNT(DISTINCT e.user_id) feature_users\n        FROM\n            features f\n            LEFT JOIN events e ON e.feature_id = f.feature_id\n            AND e.event_name = 'feature_used'\n        GROUP BY\n            f.feature_category,\n            f.feature_id\n    )\nSELECT\n    *,\n    DENSE_RANK() OVER (\n        PARTITION BY\n            feature_category\n        ORDER BY\n            feature_users DESC\n    ) adoption_rank\nFROM\n    b;",
+    "hint": "Tính số người trước khi áp dụng window ranking.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Mỗi nhóm tính năng cần biết tính năng nào có nhiều người dùng nhất để chọn nội dung phân tích tiếp.",
+      "task": "Đếm người dùng từng tính năng và xếp hạng trong feature_category.",
+      "rules": [
+        "Chỉ đếm user_id khác nhau từ sự kiện feature_used, xét toàn bộ thời gian.",
+        "Giữ mọi features, kể cả số người dùng bằng 0.",
+        "Xếp số người dùng giảm dần trong từng nhóm; bằng nhau cùng hạng và hạng kế tiếp không bỏ số."
+      ],
+      "outputs": [
+        {
+          "name": "feature_category",
+          "description": "Nhóm tính năng trong danh mục."
+        },
+        {
+          "name": "feature_id",
+          "description": "Mã tính năng."
+        },
+        {
+          "name": "feature_users",
+          "description": "Số người khác nhau đã dùng tính năng theo phạm vi bài."
+        },
+        {
+          "name": "adoption_rank",
+          "description": "Hạng độ phủ trong nhóm tính năng, số nhỏ hơn đứng trước."
+        }
+      ],
+      "sources": [
+        "features",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-25",
+    "number": "25",
+    "track": "adoption",
+    "title": "Nguồn truy cập tính năng từ JSON",
+    "concept": "Đọc thuộc tính source trong event_params, rồi đếm lượt dùng và số người dùng khác nhau theo nguồn.",
+    "instruction": "Đội trải nghiệm muốn xem người dùng đi vào tính năng qua menu, phím tắt hay nguồn khác được ghi trong dữ liệu sự kiện.\n\nYêu cầu: Đọc thuộc tính source trong event_params, rồi đếm lượt dùng và số người dùng khác nhau theo nguồn.\n\nKết quả cần có các cột: source, usage_events, feature_users.\n\nQuy tắc:\nChỉ event_name = 'feature_used', xét toàn bộ dữ liệu.\nsource lấy từ JSON trong event_params bằng JSON_VALUE; mỗi event_id là một lượt.\nusage_events đếm sự kiện, feature_users đếm người không trùng. Trả về các nguồn thực sự có phát sinh; nguồn thiếu được giữ theo kết quả NULL của JSON_VALUE.\nKhông đếm số mã tính năng thay cho số người.",
+    "answer": "SELECT\n    JSON_VALUE(event_params, '$.source') source,\n    COUNT(*) usage_events,\n    COUNT(DISTINCT user_id) feature_users\nFROM\n    events\nWHERE\n    event_name = 'feature_used'\nGROUP BY\n    JSON_VALUE(event_params, '$.source');",
+    "hint": "SQL Server lưu JSON trong NVARCHAR; dùng JSON_VALUE lấy thuộc tính scalar.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội trải nghiệm muốn xem người dùng đi vào tính năng qua menu, phím tắt hay nguồn khác được ghi trong dữ liệu sự kiện.",
+      "task": "Đọc thuộc tính source trong event_params, rồi đếm lượt dùng và số người dùng khác nhau theo nguồn.",
+      "rules": [
+        "Chỉ event_name = 'feature_used', xét toàn bộ dữ liệu.",
+        "source lấy từ JSON trong event_params bằng JSON_VALUE; mỗi event_id là một lượt.",
+        "usage_events đếm sự kiện, feature_users đếm người không trùng. Trả về các nguồn thực sự có phát sinh; nguồn thiếu được giữ theo kết quả NULL của JSON_VALUE.",
+        "Không đếm số mã tính năng thay cho số người."
+      ],
+      "outputs": [
+        {
+          "name": "source",
+          "description": "Nguồn truy cập đọc từ thuộc tính source trong JSON của sự kiện."
+        },
+        {
+          "name": "usage_events",
+          "description": "Số lượt sự kiện feature_used theo nguồn."
+        },
+        {
+          "name": "feature_users",
+          "description": "Số người khác nhau đã dùng tính năng theo phạm vi bài."
+        }
+      ],
+      "sources": [
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-26",
+    "number": "26",
+    "track": "subscription",
+    "title": "Thuê bao trả phí tại ngày chốt",
+    "concept": "Lấy mã thuê bao, người dùng và tên gói của các subscription trả phí còn hiệu lực ngày 31/03/2026.",
+    "instruction": "Đội vận hành cần danh sách thuê bao có quyền dùng gói trả phí tại ngày cuối tháng.\n\nYêu cầu: Lấy mã thuê bao, người dùng và tên gói của các subscription trả phí còn hiệu lực ngày 31/03/2026.\n\nKết quả cần có các cột: subscription_id, user_id, plan_name.\n\nQuy tắc:\nGói phải là paid và thuê bao không phải trial.\nstart_date <= 31/03/2026; end_date là NULL hoặc > 31/03/2026.\nDùng khoảng hiệu lực, không chỉ lọc nhãn status hiện tại. Một người có nhiều thuê bao phù hợp có thể có nhiều dòng.",
+    "answer": "SELECT\n    s.subscription_id,\n    s.user_id,\n    p.plan_name\nFROM\n    subscriptions s\n    JOIN plans p ON p.plan_id = s.plan_id\nWHERE\n    p.plan_type = 'paid'\n    AND s.status <> 'trial'\n    AND s.start_date <= '20260331'\n    AND (\n        s.end_date IS NULL\n        OR s.end_date > '20260331'\n    );",
+    "hint": "Dùng khoảng hiệu lực nửa mở thay vì dựa hoàn toàn vào trạng thái hiện tại.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành cần danh sách thuê bao có quyền dùng gói trả phí tại ngày cuối tháng.",
+      "task": "Lấy mã thuê bao, người dùng và tên gói của các subscription trả phí còn hiệu lực ngày 31/03/2026.",
+      "rules": [
+        "Gói phải là paid và thuê bao không phải trial.",
+        "start_date <= 31/03/2026; end_date là NULL hoặc > 31/03/2026.",
+        "Dùng khoảng hiệu lực, không chỉ lọc nhãn status hiện tại. Một người có nhiều thuê bao phù hợp có thể có nhiều dòng."
+      ],
+      "outputs": [
+        {
+          "name": "subscription_id",
+          "description": "Mã thuê bao."
+        },
+        {
+          "name": "user_id",
+          "description": "Mã người dùng."
+        },
+        {
+          "name": "plan_name",
+          "description": "Tên gói sản phẩm."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-27",
+    "number": "27",
+    "track": "subscription",
+    "title": "Chuyển đổi trial sang gói trả phí",
+    "concept": "Trả về số người đủ 14 ngày theo dõi từ trial đầu tiên, số chuyển sang thuê bao trả phí và tỷ lệ.",
+    "instruction": "Đội kinh doanh muốn đo người bắt đầu dùng thử có đăng ký gói trả phí thực tế trong hai tuần tiếp theo hay không.\n\nYêu cầu: Trả về số người đủ 14 ngày theo dõi từ trial đầu tiên, số chuyển sang thuê bao trả phí và tỷ lệ.\n\nKết quả cần có các cột: eligible_trial_users, converted_users, conversion_pct.\n\nQuy tắc:\nLấy trial_started đầu tiên của mỗi người; chỉ trial_at <= 18/03/2026 00:00 UTC.\nThuê bao phù hợp thuộc gói paid, không trial; start_date từ ngày UTC của trial_at đến trước ngày đó cộng 14 ngày.\nMỗi người tối đa một lần dù có nhiều thuê bao. conversion_pct = 100 × converted_users / eligible_trial_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nBài này dùng subscriptions thực tế, không dùng sự kiện subscription_started thay thế.",
+    "answer": "WITH\n    t AS (\n        SELECT\n            user_id,\n            MIN(event_time) trial_at\n        FROM\n            events\n        WHERE\n            event_name = 'trial_started'\n        GROUP BY\n            user_id\n    ),\n    b AS (\n        SELECT\n            t.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        subscriptions s\n                        JOIN plans p ON p.plan_id = s.plan_id\n                    WHERE\n                        s.user_id = t.user_id\n                        AND p.plan_type = 'paid'\n                        AND s.status <> 'trial'\n                        AND s.start_date >= CAST(t.trial_at AS DATE)\n                        AND s.start_date < DATEADD(day, 14, CAST(t.trial_at AS DATE))\n                ) THEN 1\n                ELSE 0\n            END converted\n        FROM\n            t\n        WHERE\n            trial_at <= CAST('20260318' AS DATETIME)\n    )\nSELECT\n    COUNT(*) eligible_trial_users,\n    SUM(converted) converted_users,\n    CAST(\n        100.0 * SUM(converted) / NULLIF(COUNT(*), 0) AS DECIMAL(18, 2)\n    ) conversion_pct\nFROM\n    b;",
+    "hint": "Chốt mẫu số người đủ quan sát và đo đăng ký gói thực tế, không thay bằng event chuyển đổi.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội kinh doanh muốn đo người bắt đầu dùng thử có đăng ký gói trả phí thực tế trong hai tuần tiếp theo hay không.",
+      "task": "Trả về số người đủ 14 ngày theo dõi từ trial đầu tiên, số chuyển sang thuê bao trả phí và tỷ lệ.",
+      "rules": [
+        "Lấy trial_started đầu tiên của mỗi người; chỉ trial_at <= 18/03/2026 00:00 UTC.",
+        "Thuê bao phù hợp thuộc gói paid, không trial; start_date từ ngày UTC của trial_at đến trước ngày đó cộng 14 ngày.",
+        "Mỗi người tối đa một lần dù có nhiều thuê bao. conversion_pct = 100 × converted_users / eligible_trial_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Bài này dùng subscriptions thực tế, không dùng sự kiện subscription_started thay thế."
+      ],
+      "outputs": [
+        {
+          "name": "eligible_trial_users",
+          "description": "Số người có lần dùng thử đầu đủ 14 ngày quan sát."
+        },
+        {
+          "name": "converted_users",
+          "description": "Số người đáp ứng điều kiện chuyển đổi trong bài."
+        },
+        {
+          "name": "conversion_pct",
+          "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-28",
+    "number": "28",
+    "track": "subscription",
+    "title": "Lý do yêu cầu hủy",
+    "concept": "Theo cancel_reason, đếm số thuê bao trả phí có yêu cầu hủy trong tháng 3/2026.",
+    "instruction": "Đội chăm sóc muốn biết những lý do được lưu khi khách yêu cầu hủy thuê bao để chọn nhóm vấn đề cần tìm hiểu.\n\nYêu cầu: Theo cancel_reason, đếm số thuê bao trả phí có yêu cầu hủy trong tháng 3/2026.\n\nKết quả cần có các cột: cancel_reason, cancellation_requests.\n\nQuy tắc:\nChỉ gói paid, thuê bao không trial, cancel_at từ 01/03 đến trước 01/04/2026.\nMỗi subscription_id tính một lần. Không có cancel_at trong khoảng này thì không tính.\nNgày yêu cầu hủy khác ngày quyền sử dụng kết thúc; không dùng end_date để đếm yêu cầu.",
+    "answer": "SELECT\n    s.cancel_reason,\n    COUNT(*) cancellation_requests\nFROM\n    subscriptions s\n    JOIN plans p ON p.plan_id = s.plan_id\nWHERE\n    p.plan_type = 'paid'\n    AND s.status <> 'trial'\n    AND s.cancel_at >= '20260301'\n    AND s.cancel_at < '20260401'\nGROUP BY\n    s.cancel_reason;",
+    "hint": "Yêu cầu hủy là cancel_at; không dùng end_date để đếm yêu cầu.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn biết những lý do được lưu khi khách yêu cầu hủy thuê bao để chọn nhóm vấn đề cần tìm hiểu.",
+      "task": "Theo cancel_reason, đếm số thuê bao trả phí có yêu cầu hủy trong tháng 3/2026.",
+      "rules": [
+        "Chỉ gói paid, thuê bao không trial, cancel_at từ 01/03 đến trước 01/04/2026.",
+        "Mỗi subscription_id tính một lần. Không có cancel_at trong khoảng này thì không tính.",
+        "Ngày yêu cầu hủy khác ngày quyền sử dụng kết thúc; không dùng end_date để đếm yêu cầu."
+      ],
+      "outputs": [
+        {
+          "name": "cancel_reason",
+          "description": "Lý do yêu cầu hủy đã được lưu."
+        },
+        {
+          "name": "cancellation_requests",
+          "description": "Số thuê bao có yêu cầu hủy phù hợp trong tháng."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-29",
+    "number": "29",
+    "track": "subscription",
+    "title": "Tỷ lệ thuê bao đầu kỳ kết thúc trong tháng 3",
+    "concept": "Trả về số thuê bao đầu kỳ, số kết thúc trong tháng và tỷ lệ subscription churn.",
+    "instruction": "Quản lý muốn biết trong số thuê bao trả phí đã có ngay trước tháng 3, bao nhiêu thuê bao kết thúc trong tháng.\n\nYêu cầu: Trả về số thuê bao đầu kỳ, số kết thúc trong tháng và tỷ lệ subscription churn.\n\nKết quả cần có các cột: opening_subscriptions, churned_subscriptions, churn_pct.\n\nQuy tắc:\nChỉ gói paid, không trial. Đầu kỳ có start_date < 01/03/2026 và end_date NULL hoặc >= 01/03/2026.\nTrong tập đầu kỳ, thuê bao churn khi end_date từ 01/03 đến trước 01/04/2026; thuê bao kết thúc đúng 01/03 vẫn thuộc tập đầu kỳ theo quy ước ngay trước ranh giới.\nĐơn vị là subscription_id, không phải người dùng; không đưa thuê bao mới giữa tháng vào mẫu số.\nchurn_pct = 100 × churned_subscriptions / opening_subscriptions, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    b AS (\n        SELECT\n            s.*\n        FROM\n            subscriptions s\n            JOIN plans p ON p.plan_id = s.plan_id\n        WHERE\n            p.plan_type = 'paid'\n            AND s.status <> 'trial'\n            AND s.start_date < '20260301'\n            AND (\n                s.end_date IS NULL\n                OR s.end_date >= '20260301'\n            )\n    )\nSELECT\n    COUNT(*) opening_subscriptions,\n    SUM(\n        CASE\n            WHEN end_date >= '20260301'\n            AND end_date < '20260401' THEN 1\n            ELSE 0\n        END\n    ) churned_subscriptions,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN end_date >= '20260301'\n                AND end_date < '20260401' THEN 1\n                ELSE 0\n            END\n        ) / NULLIF(COUNT(*), 0) AS DECIMAL(18, 2)\n    ) churn_pct\nFROM\n    b;",
+    "hint": "Mẫu số đo ngay trước đầu tháng, không gồm thuê bao mới giữa tháng; ngày kết thúc 01/03 vẫn thuộc opening trước ranh giới.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn biết trong số thuê bao trả phí đã có ngay trước tháng 3, bao nhiêu thuê bao kết thúc trong tháng.",
+      "task": "Trả về số thuê bao đầu kỳ, số kết thúc trong tháng và tỷ lệ subscription churn.",
+      "rules": [
+        "Chỉ gói paid, không trial. Đầu kỳ có start_date < 01/03/2026 và end_date NULL hoặc >= 01/03/2026.",
+        "Trong tập đầu kỳ, thuê bao churn khi end_date từ 01/03 đến trước 01/04/2026; thuê bao kết thúc đúng 01/03 vẫn thuộc tập đầu kỳ theo quy ước ngay trước ranh giới.",
+        "Đơn vị là subscription_id, không phải người dùng; không đưa thuê bao mới giữa tháng vào mẫu số.",
+        "churn_pct = 100 × churned_subscriptions / opening_subscriptions, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "opening_subscriptions",
+          "description": "Số thuê bao trả phí thuộc tập đầu tháng theo định nghĩa bài."
+        },
+        {
+          "name": "churned_subscriptions",
+          "description": "Số thuê bao thuộc tập đầu kỳ kết thúc trong tháng 3."
+        },
+        {
+          "name": "churn_pct",
+          "description": "Số thuê bao kết thúc chia số thuê bao đầu kỳ, %."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-30",
+    "number": "30",
+    "track": "subscription",
+    "title": "Báo cáo gói chưa có thuê bao",
+    "concept": "Với mỗi plan_id, đếm số thuê bao không trial còn hiệu lực tại 31/03/2026.",
+    "instruction": "Đội vận hành muốn rà soát toàn bộ danh mục gói, kể cả gói chưa có người đang sử dụng.\n\nYêu cầu: Với mỗi plan_id, đếm số thuê bao không trial còn hiệu lực tại 31/03/2026.\n\nKết quả cần có các cột: plan_id, plan_name, active_subscriptions.\n\nQuy tắc:\nGiữ mọi plans, kể cả free.\nThuê bao phù hợp có start_date <= 31/03 và end_date NULL hoặc > 31/03/2026.\nGói chưa có thuê bao phù hợp nhận active_subscriptions = 0. Không loại gói chỉ vì chưa có dòng subscription.",
+    "answer": "SELECT\n    p.plan_id,\n    p.plan_name,\n    COUNT(s.subscription_id) active_subscriptions\nFROM\n    plans p\n    LEFT JOIN subscriptions s ON s.plan_id = p.plan_id\n    AND s.status <> 'trial'\n    AND s.start_date <= '20260331'\n    AND (\n        s.end_date IS NULL\n        OR s.end_date > '20260331'\n    )\nGROUP BY\n    p.plan_id,\n    p.plan_name;",
+    "hint": "Điều kiện hiệu lực ở ON giữ lại gói không có người dùng.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành muốn rà soát toàn bộ danh mục gói, kể cả gói chưa có người đang sử dụng.",
+      "task": "Với mỗi plan_id, đếm số thuê bao không trial còn hiệu lực tại 31/03/2026.",
+      "rules": [
+        "Giữ mọi plans, kể cả free.",
+        "Thuê bao phù hợp có start_date <= 31/03 và end_date NULL hoặc > 31/03/2026.",
+        "Gói chưa có thuê bao phù hợp nhận active_subscriptions = 0. Không loại gói chỉ vì chưa có dòng subscription."
+      ],
+      "outputs": [
+        {
+          "name": "plan_id",
+          "description": "Mã gói sản phẩm."
+        },
+        {
+          "name": "plan_name",
+          "description": "Tên gói sản phẩm."
+        },
+        {
+          "name": "active_subscriptions",
+          "description": "Số thuê bao không trial còn hiệu lực tại ngày chốt."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-31",
+    "number": "31",
+    "track": "revenue",
+    "title": "Doanh thu thu tiền theo tháng",
+    "concept": "Trả về tổng amount của payments thành công cho đủ tháng 1, 2 và 3/2026.",
+    "instruction": "Bộ phận tài chính cần báo cáo số tiền USD đã thu thành công theo tháng để đối chiếu dòng tiền quý I.\n\nYêu cầu: Trả về tổng amount của payments thành công cho đủ tháng 1, 2 và 3/2026.\n\nKết quả cần có các cột: month_start, revenue_usd.\n\nQuy tắc:\nChỉ payment_status = 'succeeded' và currency = 'USD', phân tháng theo paid_at.\nfailed và refunded không được cộng; cũng không tự trừ bút toán refunded khỏi tổng succeeded.\nTháng không có khoản phù hợp nhận revenue_usd = 0. Đây là tổng tiền thu thành công theo định nghĩa bài, không phải doanh thu kế toán sau điều chỉnh.",
+    "answer": "WITH\n    m AS (\n        SELECT\n            CAST(v AS DATE) month_start\n        FROM\n            (\n                VALUES\n                    ('20260101'),\n                    ('20260201'),\n                    ('20260301')\n            ) x (v)\n    )\nSELECT\n    m.month_start,\n    COALESCE(SUM(p.amount), 0) revenue_usd\nFROM\n    m\n    LEFT JOIN payments p ON p.paid_at >= m.month_start\n    AND p.paid_at < DATEADD(month, 1, m.month_start)\n    AND p.payment_status = 'succeeded'\n    AND p.currency = 'USD'\nGROUP BY\n    m.month_start;",
+    "hint": "Phân biệt gross cash với revenue kế toán hoặc dòng tiền sau refund.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Bộ phận tài chính cần báo cáo số tiền USD đã thu thành công theo tháng để đối chiếu dòng tiền quý I.",
+      "task": "Trả về tổng amount của payments thành công cho đủ tháng 1, 2 và 3/2026.",
+      "rules": [
+        "Chỉ payment_status = 'succeeded' và currency = 'USD', phân tháng theo paid_at.",
+        "failed và refunded không được cộng; cũng không tự trừ bút toán refunded khỏi tổng succeeded.",
+        "Tháng không có khoản phù hợp nhận revenue_usd = 0. Đây là tổng tiền thu thành công theo định nghĩa bài, không phải doanh thu kế toán sau điều chỉnh."
+      ],
+      "outputs": [
+        {
+          "name": "month_start",
+          "description": "Ngày đầu tháng báo cáo."
+        },
+        {
+          "name": "revenue_usd",
+          "description": "Tổng tiền USD thu thành công theo phạm vi của bài."
+        }
+      ],
+      "sources": [
+        "payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-32",
+    "number": "32",
+    "track": "revenue",
+    "title": "Doanh thu định kỳ quy tháng (MRR)",
+    "concept": "Trả về một dòng mrr_usd tại ngày 31/03/2026.",
+    "instruction": "Quản lý muốn biết giá trị doanh thu định kỳ quy tháng của các thuê bao đang có quyền trả phí, tránh nhầm với khoản thu tiền cả năm.\n\nYêu cầu: Trả về một dòng mrr_usd tại ngày 31/03/2026.\n\nKết quả cần có các cột: mrr_usd.\n\nQuy tắc:\nChỉ thuê bao không trial thuộc gói paid, start_date <= 31/03 và end_date NULL hoặc > 31/03/2026.\nCộng monthly_price của gói cho từng thuê bao phù hợp. monthly_price đã là USD/tháng, kể cả gói thanh toán năm; không chia thêm cho 12.\nMRR là doanh thu định kỳ quy tháng theo giá gói; không nối payments để lấy tiền thu làm MRR.",
+    "answer": "SELECT\n    COALESCE(SUM(p.monthly_price), 0) mrr_usd\nFROM\n    subscriptions s\n    JOIN plans p ON p.plan_id = s.plan_id\nWHERE\n    p.plan_type = 'paid'\n    AND s.status <> 'trial'\n    AND s.start_date <= '20260331'\n    AND (\n        s.end_date IS NULL\n        OR s.end_date > '20260331'\n    );",
+    "hint": "MRR từ hiệu lực thuê bao và giá tháng; dòng tiền payment không phải MRR.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn biết giá trị doanh thu định kỳ quy tháng của các thuê bao đang có quyền trả phí, tránh nhầm với khoản thu tiền cả năm.",
+      "task": "Trả về một dòng mrr_usd tại ngày 31/03/2026.",
+      "rules": [
+        "Chỉ thuê bao không trial thuộc gói paid, start_date <= 31/03 và end_date NULL hoặc > 31/03/2026.",
+        "Cộng monthly_price của gói cho từng thuê bao phù hợp. monthly_price đã là USD/tháng, kể cả gói thanh toán năm; không chia thêm cho 12.",
+        "MRR là doanh thu định kỳ quy tháng theo giá gói; không nối payments để lấy tiền thu làm MRR."
+      ],
+      "outputs": [
+        {
+          "name": "mrr_usd",
+          "description": "Tổng doanh thu định kỳ đã quy tháng tại 31/03/2026, USD/tháng."
+        }
+      ],
+      "example": "Một thuê bao gói năm có monthly_price = 20 USD/tháng thì đóng góp 20 USD vào MRR, dù khách thanh toán cả năm trong một lần.",
+      "sources": [
+        "plans",
+        "subscriptions"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-33",
+    "number": "33",
+    "track": "revenue",
+    "title": "MRR trên mỗi người hoạt động tháng 3",
+    "concept": "Tính MRR tại 31/03/2026, MAU tháng 3 và ARPU theo công thức MRR chia MAU.",
+    "instruction": "Đội sản phẩm cần một chỉ số doanh thu định kỳ trên mỗi người hoạt động để so sánh với quy mô sử dụng tháng 3.\n\nYêu cầu: Tính MRR tại 31/03/2026, MAU tháng 3 và ARPU theo công thức MRR chia MAU.\n\nKết quả cần có các cột: mrr_usd, mau, arpu_usd.\n\nQuy tắc:\nMRR cộng monthly_price đã quy tháng của thuê bao paid, không trial, có hiệu lực 31/03; start_date bao gồm, end_date NULL hoặc sau 31/03.\nMAU là số người khác nhau có bất kỳ events trong tháng 3/2026, gồm cả người dùng free.\narpu_usd = mrr_usd / mau, làm tròn 2 chữ số thập phân; MAU = 0 trả NULL.\nĐây là biến thể ARPU dùng MRR. Tổng hợp doanh thu và hoạt động riêng trước khi kết hợp.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            COALESCE(SUM(p.monthly_price), 0) mrr_usd\n        FROM\n            subscriptions s\n            JOIN plans p ON p.plan_id = s.plan_id\n        WHERE\n            p.plan_type = 'paid'\n            AND s.status <> 'trial'\n            AND s.start_date <= '20260331'\n            AND (\n                s.end_date IS NULL\n                OR s.end_date > '20260331'\n            )\n    ),\n    m AS (\n        SELECT\n            COUNT(DISTINCT user_id) mau\n        FROM\n            events\n        WHERE\n            event_time >= '20260301'\n            AND event_time < '20260401'\n    )\nSELECT\n    r.mrr_usd,\n    m.mau,\n    CAST(r.mrr_usd / NULLIF(m.mau, 0) AS DECIMAL(18, 2)) arpu_usd\nFROM\n    r\n    CROSS JOIN m;",
+    "hint": "Ghi rõ biến thể ARPU theo MRR; tổng hợp hai nguồn độc lập trước khi nối.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm cần một chỉ số doanh thu định kỳ trên mỗi người hoạt động để so sánh với quy mô sử dụng tháng 3.",
+      "task": "Tính MRR tại 31/03/2026, MAU tháng 3 và ARPU theo công thức MRR chia MAU.",
+      "rules": [
+        "MRR cộng monthly_price đã quy tháng của thuê bao paid, không trial, có hiệu lực 31/03; start_date bao gồm, end_date NULL hoặc sau 31/03.",
+        "MAU là số người khác nhau có bất kỳ events trong tháng 3/2026, gồm cả người dùng free.",
+        "arpu_usd = mrr_usd / mau, làm tròn 2 chữ số thập phân; MAU = 0 trả NULL.",
+        "Đây là biến thể ARPU dùng MRR. Tổng hợp doanh thu và hoạt động riêng trước khi kết hợp."
+      ],
+      "outputs": [
+        {
+          "name": "mrr_usd",
+          "description": "Tổng doanh thu định kỳ đã quy tháng tại 31/03/2026, USD/tháng."
+        },
+        {
+          "name": "mau",
+          "description": "Số người khác nhau có sự kiện trong tháng."
+        },
+        {
+          "name": "arpu_usd",
+          "description": "MRR chia số người hoạt động tháng 3, USD/người."
+        }
+      ],
+      "sources": [
+        "plans",
+        "subscriptions",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-34",
+    "number": "34",
+    "track": "revenue",
+    "title": "Tiền thu thành công theo nguồn đăng ký",
+    "concept": "Với mỗi acquisition_channel có người đăng ký, tính số người đã trả tiền thành công và tổng tiền USD phù hợp.",
+    "instruction": "Đội tăng trưởng muốn xem từng kênh thu hút đã mang lại bao nhiêu người trả tiền và bao nhiêu tiền thu được trong toàn bộ dữ liệu.\n\nYêu cầu: Với mỗi acquisition_channel có người đăng ký, tính số người đã trả tiền thành công và tổng tiền USD phù hợp.\n\nKết quả cần có các cột: acquisition_channel, paying_users, revenue_usd.\n\nQuy tắc:\nChỉ payments succeeded, currency = 'USD'; xét mọi paid_at trong dữ liệu.\nMột người có nhiều khoản thanh toán vẫn chỉ tính một lần trong paying_users, nhưng mọi khoản phù hợp đều được cộng vào revenue_usd.\nGiữ kênh chưa có thanh toán với hai chỉ tiêu bằng 0; không làm mất người chưa trả tiền khi nối nguồn.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            s.user_id,\n            SUM(p.amount) revenue_usd\n        FROM\n            subscriptions s\n            JOIN payments p ON p.subscription_id = s.subscription_id\n            AND p.payment_status = 'succeeded'\n            AND p.currency = 'USD'\n        GROUP BY\n            s.user_id\n    )\nSELECT\n    u.acquisition_channel,\n    COUNT(r.user_id) paying_users,\n    COALESCE(SUM(r.revenue_usd), 0) revenue_usd\nFROM\n    users u\n    LEFT JOIN r ON r.user_id = u.user_id\nGROUP BY\n    u.acquisition_channel;",
+    "hint": "Gom payments về một dòng mỗi user trước khi nối users, tránh đếm người theo số giao dịch.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội tăng trưởng muốn xem từng kênh thu hút đã mang lại bao nhiêu người trả tiền và bao nhiêu tiền thu được trong toàn bộ dữ liệu.",
+      "task": "Với mỗi acquisition_channel có người đăng ký, tính số người đã trả tiền thành công và tổng tiền USD phù hợp.",
+      "rules": [
+        "Chỉ payments succeeded, currency = 'USD'; xét mọi paid_at trong dữ liệu.",
+        "Một người có nhiều khoản thanh toán vẫn chỉ tính một lần trong paying_users, nhưng mọi khoản phù hợp đều được cộng vào revenue_usd.",
+        "Giữ kênh chưa có thanh toán với hai chỉ tiêu bằng 0; không làm mất người chưa trả tiền khi nối nguồn."
+      ],
+      "outputs": [
+        {
+          "name": "acquisition_channel",
+          "description": "Kênh thu hút được gán khi người dùng đăng ký."
+        },
+        {
+          "name": "paying_users",
+          "description": "Số người khác nhau có thanh toán USD thành công."
+        },
+        {
+          "name": "revenue_usd",
+          "description": "Tổng tiền USD thu thành công theo phạm vi của bài."
+        }
+      ],
+      "sources": [
+        "users",
+        "subscriptions",
+        "payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-35",
+    "number": "35",
+    "track": "revenue",
+    "title": "Tỷ lệ thanh toán thành công",
+    "concept": "Theo payment_method, đếm lần thử, số thành công, tính tỷ lệ thành công và tổng tiền thu USD.",
+    "instruction": "Đội thanh toán muốn so sánh hiệu quả thu tiền giữa các phương thức, có tính cả những lần thử thất bại.\n\nYêu cầu: Theo payment_method, đếm lần thử, số thành công, tính tỷ lệ thành công và tổng tiền thu USD.\n\nKết quả cần có các cột: payment_method, attempts, successful_payments, success_pct, revenue_usd.\n\nQuy tắc:\nChỉ currency = 'USD'. attempts gồm succeeded và failed; loại refunded vì đó là bút toán hoàn tiền, không phải lần thử thu.\nMỗi payment_id là một lần thử; thử lại vẫn được tính thành một lần riêng.\nsuccessful_payments đếm succeeded; revenue_usd cộng amount chỉ từ succeeded.\nsuccess_pct = 100 × successful_payments / attempts, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "SELECT\n    payment_method,\n    COUNT(*) attempts,\n    SUM(\n        CASE\n            WHEN payment_status = 'succeeded' THEN 1\n            ELSE 0\n        END\n    ) successful_payments,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN payment_status = 'succeeded' THEN 1\n                ELSE 0\n            END\n        ) / COUNT(*) AS DECIMAL(18, 2)\n    ) success_pct,\n    SUM(\n        CASE\n            WHEN payment_status = 'succeeded' THEN amount\n            ELSE 0\n        END\n    ) revenue_usd\nFROM\n    payments\nWHERE\n    currency = 'USD'\n    AND payment_status IN ('failed', 'succeeded')\nGROUP BY\n    payment_method;",
+    "hint": "Không gộp retry thành một lần thử; refund không phải một nỗ lực thu tiền.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thanh toán muốn so sánh hiệu quả thu tiền giữa các phương thức, có tính cả những lần thử thất bại.",
+      "task": "Theo payment_method, đếm lần thử, số thành công, tính tỷ lệ thành công và tổng tiền thu USD.",
+      "rules": [
+        "Chỉ currency = 'USD'. attempts gồm succeeded và failed; loại refunded vì đó là bút toán hoàn tiền, không phải lần thử thu.",
+        "Mỗi payment_id là một lần thử; thử lại vẫn được tính thành một lần riêng.",
+        "successful_payments đếm succeeded; revenue_usd cộng amount chỉ từ succeeded.",
+        "success_pct = 100 × successful_payments / attempts, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "payment_method",
+          "description": "Phương thức thanh toán."
+        },
+        {
+          "name": "attempts",
+          "description": "Số lần thử thu tiền USD, không gồm bút toán hoàn tiền."
+        },
+        {
+          "name": "successful_payments",
+          "description": "Số lần thanh toán thành công thuộc phạm vi bài."
+        },
+        {
+          "name": "success_pct",
+          "description": "Tỷ lệ lần thử thanh toán thành công, %."
+        },
+        {
+          "name": "revenue_usd",
+          "description": "Tổng tiền USD thu thành công theo phạm vi của bài."
+        }
+      ],
+      "sources": [
+        "payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-36",
+    "number": "36",
+    "track": "experiment",
+    "title": "Quy mô phân nhóm A/B",
+    "concept": "Với mỗi experiment_id, trả về số người được phân nhóm hợp lệ ở cả hai variant A và B.",
+    "instruction": "Trước khi đọc kết quả thử nghiệm, đội sản phẩm cần kiểm tra mỗi nhánh A và B có bao nhiêu người được phân vào.\n\nYêu cầu: Với mỗi experiment_id, trả về số người được phân nhóm hợp lệ ở cả hai variant A và B.\n\nKết quả cần có các cột: experiment_id, variant, assigned_users.\n\nQuy tắc:\nPhân nhóm hợp lệ khi assigned_at từ start_date của thử nghiệm đến trước end_date cộng 1 ngày.\nMỗi người tối đa một phân nhóm trong một thử nghiệm theo dữ liệu; không nối events vào bước đếm này.\nGiữ cả nhánh chưa có ai với assigned_users = 0, kể cả thử nghiệm chưa có phân nhóm hợp lệ.",
+    "answer": "SELECT\n    x.experiment_id,\n    v.variant,\n    COUNT(a.assignment_id) assigned_users\nFROM\n    experiments x\n    CROSS JOIN (\n        VALUES\n            ('A'),\n            ('B')\n    ) v (variant)\n    LEFT JOIN experiment_assignments a ON a.experiment_id = x.experiment_id\n    AND a.variant = v.variant\n    AND a.assigned_at >= x.start_date\n    AND a.assigned_at < DATEADD(day, 1, x.end_date)\nGROUP BY\n    x.experiment_id,\n    v.variant;",
+    "hint": "Không nối events vào bước đếm mẫu phân nhóm.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Trước khi đọc kết quả thử nghiệm, đội sản phẩm cần kiểm tra mỗi nhánh A và B có bao nhiêu người được phân vào.",
+      "task": "Với mỗi experiment_id, trả về số người được phân nhóm hợp lệ ở cả hai variant A và B.",
+      "rules": [
+        "Phân nhóm hợp lệ khi assigned_at từ start_date của thử nghiệm đến trước end_date cộng 1 ngày.",
+        "Mỗi người tối đa một phân nhóm trong một thử nghiệm theo dữ liệu; không nối events vào bước đếm này.",
+        "Giữ cả nhánh chưa có ai với assigned_users = 0, kể cả thử nghiệm chưa có phân nhóm hợp lệ."
+      ],
+      "outputs": [
+        {
+          "name": "experiment_id",
+          "description": "Mã thử nghiệm."
+        },
+        {
+          "name": "variant",
+          "description": "Nhánh được phân trong thử nghiệm: A hoặc B."
+        },
+        {
+          "name": "assigned_users",
+          "description": "Số người được phân vào nhánh trong thời gian thử nghiệm hợp lệ."
+        }
+      ],
+      "sources": [
+        "experiments",
+        "experiment_assignments"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-37",
+    "number": "37",
+    "track": "experiment",
+    "title": "Người có hoạt động sau khi phân nhánh",
+    "concept": "Theo thử nghiệm và nhánh có phân nhóm hợp lệ, đếm số người được phân, số có tiếp xúc qua sự kiện và tỷ lệ.",
+    "instruction": "Đội thử nghiệm cần biết trong số đã được phân nhánh, bao nhiêu người thực sự có hoạt động sau thời điểm phân nhóm.\n\nYêu cầu: Theo thử nghiệm và nhánh có phân nhóm hợp lệ, đếm số người được phân, số có tiếp xúc qua sự kiện và tỷ lệ.\n\nKết quả cần có các cột: experiment_id, variant, assigned_users, exposed_users, exposure_pct.\n\nQuy tắc:\nAssignment hợp lệ có assigned_at trong khoảng từ start_date đến trước end_date cộng 1 ngày.\nExposed khi có bất kỳ events của đúng người từ assigned_at đến trước end_date cộng 1 ngày; sự kiện trước lúc phân nhóm không được tính.\nMột người có nhiều sự kiện vẫn tính một lần. exposure_pct = 100 × exposed_users / assigned_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nChỉ trả về nhánh có ít nhất một assignment hợp lệ.",
+    "answer": "WITH\n    a AS (\n        SELECT\n            a.*,\n            x.end_date\n        FROM\n            experiment_assignments a\n            JOIN experiments x ON x.experiment_id = a.experiment_id\n        WHERE\n            a.assigned_at >= x.start_date\n            AND a.assigned_at < DATEADD(day, 1, x.end_date)\n    ),\n    b AS (\n        SELECT\n            a.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = a.user_id\n                        AND e.event_time >= a.assigned_at\n                        AND e.event_time < DATEADD(day, 1, a.end_date)\n                ) THEN 1\n                ELSE 0\n            END exposed\n        FROM\n            a\n    )\nSELECT\n    experiment_id,\n    variant,\n    COUNT(*) assigned_users,\n    SUM(exposed) exposed_users,\n    CAST(100.0 * SUM(exposed) / COUNT(*) AS DECIMAL(18, 2)) exposure_pct\nFROM\n    b\nGROUP BY\n    experiment_id,\n    variant;",
+    "hint": "Events trước assigned_at không thể là exposure của thử nghiệm.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thử nghiệm cần biết trong số đã được phân nhánh, bao nhiêu người thực sự có hoạt động sau thời điểm phân nhóm.",
+      "task": "Theo thử nghiệm và nhánh có phân nhóm hợp lệ, đếm số người được phân, số có tiếp xúc qua sự kiện và tỷ lệ.",
+      "rules": [
+        "Assignment hợp lệ có assigned_at trong khoảng từ start_date đến trước end_date cộng 1 ngày.",
+        "Exposed khi có bất kỳ events của đúng người từ assigned_at đến trước end_date cộng 1 ngày; sự kiện trước lúc phân nhóm không được tính.",
+        "Một người có nhiều sự kiện vẫn tính một lần. exposure_pct = 100 × exposed_users / assigned_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Chỉ trả về nhánh có ít nhất một assignment hợp lệ."
+      ],
+      "outputs": [
+        {
+          "name": "experiment_id",
+          "description": "Mã thử nghiệm."
+        },
+        {
+          "name": "variant",
+          "description": "Nhánh được phân trong thử nghiệm: A hoặc B."
+        },
+        {
+          "name": "assigned_users",
+          "description": "Số người được phân vào nhánh trong thời gian thử nghiệm hợp lệ."
+        },
+        {
+          "name": "exposed_users",
+          "description": "Số người có ít nhất một sự kiện sau phân nhóm trong cửa sổ thử nghiệm."
+        },
+        {
+          "name": "exposure_pct",
+          "description": "Số người có tiếp xúc sau phân nhóm chia số đã được phân, %."
+        }
+      ],
+      "sources": [
+        "experiments",
+        "experiment_assignments",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-38",
+    "number": "38",
+    "track": "experiment",
+    "title": "Chuyển đổi A/B trên toàn bộ người được phân",
+    "concept": "Theo experiment_id và variant có phân nhóm hợp lệ, tính số người được phân, số chuyển đổi và tỷ lệ chuyển đổi.",
+    "instruction": "Đội sản phẩm muốn so sánh chuyển đổi giữa A và B trên toàn bộ người đã được phân, kể cả người chưa tương tác, để tránh chọn mẫu chỉ gồm người tích cực.\n\nYêu cầu: Theo experiment_id và variant có phân nhóm hợp lệ, tính số người được phân, số chuyển đổi và tỷ lệ chuyển đổi.\n\nKết quả cần có các cột: experiment_id, variant, assigned_users, converted_users, conversion_pct.\n\nQuy tắc:\nAssignment phải có assigned_at từ start_date đến trước end_date cộng 1 ngày.\nChuyển đổi khi có subscription_started của đúng người, event_time >= assigned_at và trước end_date cộng 1 ngày; mỗi người tối đa một lần.\nMẫu số giữ mọi assignment hợp lệ dù không có events. Cách tính này gọi là intent-to-treat, viết tắt ITT.\nconversion_pct = 100 × converted_users / assigned_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Chỉ trả về nhánh có người được phân hợp lệ.",
+    "answer": "WITH\n    a AS (\n        SELECT\n            a.*,\n            x.end_date\n        FROM\n            experiment_assignments a\n            JOIN experiments x ON x.experiment_id = a.experiment_id\n        WHERE\n            a.assigned_at >= x.start_date\n            AND a.assigned_at < DATEADD(day, 1, x.end_date)\n    ),\n    b AS (\n        SELECT\n            a.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = a.user_id\n                        AND e.event_name = 'subscription_started'\n                        AND e.event_time >= a.assigned_at\n                        AND e.event_time < DATEADD(day, 1, a.end_date)\n                ) THEN 1\n                ELSE 0\n            END converted\n        FROM\n            a\n    )\nSELECT\n    experiment_id,\n    variant,\n    COUNT(*) assigned_users,\n    SUM(converted) converted_users,\n    CAST(\n        100.0 * SUM(converted) / COUNT(*) AS DECIMAL(18, 2)\n    ) conversion_pct\nFROM\n    b\nGROUP BY\n    experiment_id,\n    variant;",
+    "hint": "Giữ người không có event trong mẫu số; không chỉ phân tích người đã tương tác.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm muốn so sánh chuyển đổi giữa A và B trên toàn bộ người đã được phân, kể cả người chưa tương tác, để tránh chọn mẫu chỉ gồm người tích cực.",
+      "task": "Theo experiment_id và variant có phân nhóm hợp lệ, tính số người được phân, số chuyển đổi và tỷ lệ chuyển đổi.",
+      "rules": [
+        "Assignment phải có assigned_at từ start_date đến trước end_date cộng 1 ngày.",
+        "Chuyển đổi khi có subscription_started của đúng người, event_time >= assigned_at và trước end_date cộng 1 ngày; mỗi người tối đa một lần.",
+        "Mẫu số giữ mọi assignment hợp lệ dù không có events. Cách tính này gọi là intent-to-treat, viết tắt ITT.",
+        "conversion_pct = 100 × converted_users / assigned_users, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Chỉ trả về nhánh có người được phân hợp lệ."
+      ],
+      "outputs": [
+        {
+          "name": "experiment_id",
+          "description": "Mã thử nghiệm."
+        },
+        {
+          "name": "variant",
+          "description": "Nhánh được phân trong thử nghiệm: A hoặc B."
+        },
+        {
+          "name": "assigned_users",
+          "description": "Số người được phân vào nhánh trong thời gian thử nghiệm hợp lệ."
+        },
+        {
+          "name": "converted_users",
+          "description": "Số người đáp ứng điều kiện chuyển đổi trong bài."
+        },
+        {
+          "name": "conversion_pct",
+          "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+        }
+      ],
+      "sources": [
+        "experiments",
+        "experiment_assignments",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-39",
+    "number": "39",
+    "track": "experiment",
+    "title": "Chuyển đổi B chênh lệch A bao nhiêu?",
+    "concept": "Mỗi thử nghiệm có đủ hai nhánh hợp lệ trả về tỷ lệ A, tỷ lệ B, chênh lệch điểm phần trăm và phần trăm thay đổi tương đối.",
+    "instruction": "Đội sản phẩm cần một bảng so sánh tỷ lệ chuyển đổi A và B, phân biệt mức chênh lệch tuyệt đối với mức tăng tương đối.\n\nYêu cầu: Mỗi thử nghiệm có đủ hai nhánh hợp lệ trả về tỷ lệ A, tỷ lệ B, chênh lệch điểm phần trăm và phần trăm thay đổi tương đối.\n\nKết quả cần có các cột: experiment_id, rate_a_pct, rate_b_pct, absolute_lift_pp, relative_lift_pct.\n\nQuy tắc:\nDùng mẫu số ITT: mọi assignment trong kỳ thử nghiệm. Chuyển đổi là subscription_started từ assigned_at đến trước end_date cộng 1 ngày; mỗi người một lần.\nabsolute_lift_pp = rate_b_pct − rate_a_pct, đơn vị điểm phần trăm.\nrelative_lift_pct = 100 × (tỷ lệ B − tỷ lệ A) / tỷ lệ A; A bằng 0 thì trả NULL.\nCác cột tỷ lệ và chênh lệch làm tròn 2 chữ số thập phân, nhưng tính lift từ tỷ lệ chưa làm tròn. Chưa kết luận nhánh thắng hoặc ý nghĩa thống kê chỉ từ bảng này.",
+    "answer": "WITH\n    a AS (\n        SELECT\n            a.*,\n            x.end_date\n        FROM\n            experiment_assignments a\n            JOIN experiments x ON x.experiment_id = a.experiment_id\n        WHERE\n            a.assigned_at >= x.start_date\n            AND a.assigned_at < DATEADD(day, 1, x.end_date)\n    ),\n    b AS (\n        SELECT\n            a.*,\n            CASE\n                WHEN EXISTS (\n                    SELECT\n                        1\n                    FROM\n                        events e\n                    WHERE\n                        e.user_id = a.user_id\n                        AND e.event_name = 'subscription_started'\n                        AND e.event_time >= a.assigned_at\n                        AND e.event_time < DATEADD(day, 1, a.end_date)\n                ) THEN 1\n                ELSE 0\n            END converted\n        FROM\n            a\n    ),\n    r AS (\n        SELECT\n            experiment_id,\n            variant,\n            100.0 * SUM(converted) / COUNT(*) rate\n        FROM\n            b\n        GROUP BY\n            experiment_id,\n            variant\n    ),\n    p AS (\n        SELECT\n            experiment_id,\n            MAX(\n                CASE\n                    WHEN variant = 'A' THEN rate\n                END\n            ) a,\n            MAX(\n                CASE\n                    WHEN variant = 'B' THEN rate\n                END\n            ) b\n        FROM\n            r\n        GROUP BY\n            experiment_id\n    )\nSELECT\n    experiment_id,\n    CAST(a AS DECIMAL(18, 2)) rate_a_pct,\n    CAST(b AS DECIMAL(18, 2)) rate_b_pct,\n    CAST(b - a AS DECIMAL(18, 2)) absolute_lift_pp,\n    CAST(100.0 * (b - a) / NULLIF(a, 0) AS DECIMAL(18, 2)) relative_lift_pct\nFROM\n    p\nWHERE\n    a IS NOT NULL\n    AND b IS NOT NULL;",
+    "hint": "Đừng nhầm điểm phần trăm với phần trăm tăng tương đối; A bằng 0 không thể tính relative lift.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội sản phẩm cần một bảng so sánh tỷ lệ chuyển đổi A và B, phân biệt mức chênh lệch tuyệt đối với mức tăng tương đối.",
+      "task": "Mỗi thử nghiệm có đủ hai nhánh hợp lệ trả về tỷ lệ A, tỷ lệ B, chênh lệch điểm phần trăm và phần trăm thay đổi tương đối.",
+      "rules": [
+        "Dùng mẫu số ITT: mọi assignment trong kỳ thử nghiệm. Chuyển đổi là subscription_started từ assigned_at đến trước end_date cộng 1 ngày; mỗi người một lần.",
+        "absolute_lift_pp = rate_b_pct − rate_a_pct, đơn vị điểm phần trăm.",
+        "relative_lift_pct = 100 × (tỷ lệ B − tỷ lệ A) / tỷ lệ A; A bằng 0 thì trả NULL.",
+        "Các cột tỷ lệ và chênh lệch làm tròn 2 chữ số thập phân, nhưng tính lift từ tỷ lệ chưa làm tròn. Chưa kết luận nhánh thắng hoặc ý nghĩa thống kê chỉ từ bảng này."
+      ],
+      "outputs": [
+        {
+          "name": "experiment_id",
+          "description": "Mã thử nghiệm."
+        },
+        {
+          "name": "rate_a_pct",
+          "description": "Tỷ lệ chuyển đổi của nhánh A theo mẫu số ITT, %."
+        },
+        {
+          "name": "rate_b_pct",
+          "description": "Tỷ lệ chuyển đổi của nhánh B theo mẫu số ITT, %."
+        },
+        {
+          "name": "absolute_lift_pp",
+          "description": "Tỷ lệ B trừ tỷ lệ A, đơn vị điểm phần trăm."
+        },
+        {
+          "name": "relative_lift_pct",
+          "description": "Mức tăng giảm tương đối của B so với A, %; A bằng 0 trả NULL."
+        }
+      ],
+      "example": "A chuyển đổi 10%, B chuyển đổi 12%: chênh lệch tuyệt đối là 2 điểm phần trăm; mức tăng tương đối là (12 − 10) / 10 × 100 = 20%.",
+      "sources": [
+        "experiments",
+        "experiment_assignments",
+        "events"
+      ]
+    }
+  },
+  {
+    "id": "sql-product-40",
+    "number": "40",
+    "track": "experiment",
+    "title": "Doanh thu trên mỗi người được phân nhóm",
+    "concept": "Theo experiment_id và variant có assignment hợp lệ, tính số người được phân, tổng tiền USD thành công sau phân nhóm và tiền bình quân mỗi người.",
+    "instruction": "Đội thử nghiệm muốn so sánh giá trị thu tiền trên mỗi người được phân nhánh, không chỉ nhìn nhóm đã trả tiền.\n\nYêu cầu: Theo experiment_id và variant có assignment hợp lệ, tính số người được phân, tổng tiền USD thành công sau phân nhóm và tiền bình quân mỗi người.\n\nKết quả cần có các cột: experiment_id, variant, assigned_users, revenue_usd, revenue_per_assigned_user.\n\nQuy tắc:\nAssignment trong khoảng từ start_date đến trước end_date cộng 1 ngày.\nChỉ payments succeeded, USD, paid_at từ assigned_at đến trước end_date cộng 1 ngày; tính mọi subscription của đúng người.\nGiữ người chưa trả tiền trong assigned_users và cho tiền của họ bằng 0. Cộng tiền theo từng assignment trước, không nối thêm events làm lặp tiền.\nrevenue_per_assigned_user = revenue_usd / assigned_users, làm tròn 2 chữ số thập phân.",
+    "answer": "WITH\n    a AS (\n        SELECT\n            a.*,\n            x.end_date\n        FROM\n            experiment_assignments a\n            JOIN experiments x ON x.experiment_id = a.experiment_id\n        WHERE\n            a.assigned_at >= x.start_date\n            AND a.assigned_at < DATEADD(day, 1, x.end_date)\n    ),\n    r AS (\n        SELECT\n            a.assignment_id,\n            a.experiment_id,\n            a.variant,\n            COALESCE(SUM(p.amount), 0) revenue_usd\n        FROM\n            a\n            LEFT JOIN subscriptions s ON s.user_id = a.user_id\n            LEFT JOIN payments p ON p.subscription_id = s.subscription_id\n            AND p.payment_status = 'succeeded'\n            AND p.currency = 'USD'\n            AND p.paid_at >= a.assigned_at\n            AND p.paid_at < DATEADD(day, 1, a.end_date)\n        GROUP BY\n            a.assignment_id,\n            a.experiment_id,\n            a.variant\n    )\nSELECT\n    experiment_id,\n    variant,\n    COUNT(*) assigned_users,\n    SUM(revenue_usd) revenue_usd,\n    CAST(AVG(revenue_usd) AS DECIMAL(18, 2)) revenue_per_assigned_user\nFROM\n    r\nGROUP BY\n    experiment_id,\n    variant;",
+    "hint": "Lấy assignment làm gốc LEFT JOIN; tổng hợp payments theo assignment trước khi tính trung bình.",
+    "starter": "-- Tự xác định bảng, khóa nối và viết truy vấn tại đây.\n",
+    "engine": "sqlserver",
+    "datasetId": "product",
+    "tables": [
+      "users",
+      "sessions",
+      "features",
+      "plans",
+      "subscriptions",
+      "payments",
+      "experiments",
+      "experiment_assignments",
+      "events"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thử nghiệm muốn so sánh giá trị thu tiền trên mỗi người được phân nhánh, không chỉ nhìn nhóm đã trả tiền.",
+      "task": "Theo experiment_id và variant có assignment hợp lệ, tính số người được phân, tổng tiền USD thành công sau phân nhóm và tiền bình quân mỗi người.",
+      "rules": [
+        "Assignment trong khoảng từ start_date đến trước end_date cộng 1 ngày.",
+        "Chỉ payments succeeded, USD, paid_at từ assigned_at đến trước end_date cộng 1 ngày; tính mọi subscription của đúng người.",
+        "Giữ người chưa trả tiền trong assigned_users và cho tiền của họ bằng 0. Cộng tiền theo từng assignment trước, không nối thêm events làm lặp tiền.",
+        "revenue_per_assigned_user = revenue_usd / assigned_users, làm tròn 2 chữ số thập phân."
+      ],
+      "outputs": [
+        {
+          "name": "experiment_id",
+          "description": "Mã thử nghiệm."
+        },
+        {
+          "name": "variant",
+          "description": "Nhánh được phân trong thử nghiệm: A hoặc B."
+        },
+        {
+          "name": "assigned_users",
+          "description": "Số người được phân vào nhánh trong thời gian thử nghiệm hợp lệ."
+        },
+        {
+          "name": "revenue_usd",
+          "description": "Tổng tiền USD thu thành công theo phạm vi của bài."
+        },
+        {
+          "name": "revenue_per_assigned_user",
+          "description": "Tiền USD thu thành công bình quân trên toàn bộ người được phân nhánh."
+        }
+      ],
+      "sources": [
+        "subscriptions",
+        "payments",
+        "experiments",
+        "experiment_assignments"
+      ]
+    }
+  }
+]

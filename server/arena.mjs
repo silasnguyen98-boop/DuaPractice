@@ -206,7 +206,7 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
         FROM arena_answers a JOIN arena_rounds r ON r.match_id=a.match_id AND r.room_id=a.room_id AND r.question_index=a.question_index
         LEFT JOIN arena_match_questions p ON p.match_id=a.match_id AND p.room_id=a.room_id AND p.question_index=a.question_index
         JOIN users u ON u.id=a.user_id
-        WHERE r.reveal_at IS NOT NULL AND r.reveal_at<=? AND r.reveal_at>=? AND u.disabled=0 AND a.room_id NOT LIKE 'friend-%'
+        WHERE r.reveal_at IS NOT NULL AND r.reveal_at<=? AND r.reveal_at>=? AND u.disabled=0 AND u.role<>'admin' AND a.room_id NOT LIKE 'friend-%'
         GROUP BY u.id ORDER BY score DESC,u.name,u.id`).all(now,now-7*86400000)
       let rank = 0, previousScore = null
       boardCache = boardCache.map((player,index) => {

@@ -1,5 +1,6 @@
+import {feedbackCampaign as campaign} from './feedbackCampaign'
 import {useEffect,useState} from 'react'
-import {ArrowRight,Gift,CalendarDays,Users,CheckCircle2} from 'lucide-react'
+import {ArrowRight,Gift,CheckCircle2} from 'lucide-react'
 import {useAuth} from './authState'
 import './CommunityMissions.css'
 export type MissionClaim={userId:string;postUrl:string;status:'pending'|'approved'|'rejected';requestedAt:number;note:string;expiresAt:number|null}
@@ -11,13 +12,6 @@ export function useCommunityMission(){
  return {data,error,reload:()=>setVersion(v=>v+1)}
 }
 export function CommunityMissionCard({featured=false}:{featured?:boolean}={}){
- const {data}=useCommunityMission()
- const {user}=useAuth()
- if(!data)return null
- if(featured){
- const label=data.claim?.status==='approved'?'Xem phần thưởng':data.claim?'Xem bài đã gửi':data.status==='ended'?'Xem kết quả sự kiện':data.status==='upcoming'?'Khám phá sự kiện':'Tham gia nhận Plus'
- return <a className="mission-featured" href="/community/missions" aria-label="Chia sẻ trên Threads, nhận 1 tháng Plus"><div className="mission-featured-copy"><span className="mission-featured-kicker"><Gift size={16}/> SỰ KIỆN ĐẶC BIỆT · DUA EDU</span><h2>Chia sẻ trải nghiệm.<br/><strong>Nhận miễn phí 30 ngày Plus.</strong></h2><p>Chụp màn hình nội dung bạn thích trên DUA Edu, chia sẻ cảm nhận lên Threads và gửi bài để nhận quà.</p><div className="mission-featured-meta"><span><CalendarDays size={16}/>22/10–23/11/2026</span><span><Users size={16}/>Giới hạn {data.quantity} bạn</span></div><div className="mission-featured-actions"><span className="mission-featured-cta">{label}<ArrowRight size={18}/></span><span className="mission-featured-remaining">{data.status==='ended'?'Đã kết thúc':data.status==='upcoming'?'Mở từ ngày 22/10':!data.remaining?'Đã hết suất':`Còn ${data.remaining}/${data.quantity} suất`}</span></div></div><div className="mission-featured-art"><div className="mission-featured-medal"><Gift size={34}/><span>PLUS</span><strong>30 ngày</strong></div><img src="/images/profile/pineapple-simple-v2.png" alt="Dứa mời bạn nhận quà Plus" width="1254" height="1254"/><span className="mission-featured-reward"><CheckCircle2 size={16}/>Tự học & thực hành Plus</span></div></a>
- }
- if(data.claim?.status==='approved'||['student','admin'].includes(user?.role??'')||(!data.remaining&&!data.claim))return null
- return <a className="mission-home-card" href="/community/missions"><span className="mission-card-icon"><Gift size={26}/></span><div><small>NHIỆM VỤ CỘNG ĐỒNG</small><h2>{data.claim?'Xem trạng thái nhận Plus':'Chia sẻ trên Threads, nhận 1 tháng Plus'}</h2><p>{data.claim?.status==='pending'?'Bài chia sẻ của bạn đang chờ duyệt.':data.claim?.status==='rejected'?'Xem góp ý và bổ sung bài chia sẻ của bạn.':`22/10–23/11/2026 · Còn ${data.remaining}/${data.quantity} suất`}</p></div><ArrowRight size={22}/></a>
+ if(featured)return <a className="mission-featured" href={campaign.path} aria-label="Góp ý trải nghiệm, nhận tới 30 ngày Plus"><div className="mission-featured-copy"><span className="mission-featured-kicker"><Gift size={16}/> SỰ KIỆN FEEDBACK · DUA EDU</span><h2>Góp ý trải nghiệm.<br/><strong>Nhận tới 30 ngày Plus.</strong></h2><p>Điền form feedback nhận 14 ngày Plus. Góp ý chi tiết, hữu ích, có tâm được tặng thêm 16 ngày.</p><div className="mission-featured-actions"><span className="mission-featured-cta">Gửi feedback<ArrowRight size={18}/></span><span className="mission-featured-remaining">Đang diễn ra</span></div></div><div className="mission-featured-art"><div className="mission-featured-medal"><Gift size={34}/><span>PLUS</span><strong>14 + 16 ngày</strong></div><img src="/images/profile/pineapple-simple-v2.png" alt="Dứa mời bạn góp ý trải nghiệm" width="1254" height="1254"/><span className="mission-featured-reward"><CheckCircle2 size={16}/>Góp ý thật, trải nghiệm tốt hơn</span></div></a>
+ return <a className="mission-home-card" href={campaign.path}><span className="mission-card-icon"><Gift size={26}/></span><div><small>SỰ KIỆN FEEDBACK</small><h2>Góp ý trải nghiệm, nhận tới 30 ngày Plus</h2><p>Điền form nhận 14 ngày · Góp ý hữu ích thêm 16 ngày</p></div><ArrowRight size={22}/></a>
 }

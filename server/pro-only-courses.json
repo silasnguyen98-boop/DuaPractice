@@ -1,4 +1,6 @@
 [
+  "theory/domain-knowledge",
+  "theory/financial-analytics",
   "theory/python-data-analyst-advanced",
   "theory/sql-advanced",
   "theory/python-intermediate",
@@ -9,5 +11,15 @@
   "practice/sql-advanced",
   "certification/hackerrank-sql",
   "certification/hackerrank-sql-advanced",
-  "practice/sql-marketing"
+  "practice/sql-marketing",
+  "theory/banking-analytics",
+  "theory/ecommerce-analytics",
+  "theory/operations-analytics",
+  "theory/product-analytics",
+  "practice/sql-product",
+  "practice/sql-retail-banking",
+  "practice/sql-credit",
+  "practice/sql-banking-fraud",
+  "practice/sql-banking-debt-collection",
+  "practice/sql-digital-banking"
 ]

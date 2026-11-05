@@ -3,7 +3,7 @@ import nodemailer from 'nodemailer'
 import { randomUUID } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 
-export const welcomeSender = { name: 'DUA Edu - DataLab', address: 'datalab@duaedu.net' }
+export const welcomeSender = { name: 'DUA Edu - DataLab', address: 'noreply@duaedu.net' }
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))
 export function popularWelcomeCourses(store) {
   const cards = new Map(store.libraryCourses().filter(c => c.visible && !isAdminOnlyCourse(c.course) && !['sheets-case','powerbi-case','python-cases'].includes(c.id)).map(c => [c.course,c]))
@@ -12,7 +12,7 @@ export function popularWelcomeCourses(store) {
     .sort((a,b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0) || a.id.localeCompare(b.id))
     .slice(0,3).map(c => ({id:c.id,title:c.title,path:c.path,description:cards.get(c.id).description}))
 }
-export function welcomeMessage({ email, name, courses = [] }, origin = 'https://learn.duadata.net', messageId = randomUUID()) {
+export function welcomeMessage({ email, name, courses = [] }, origin = 'https://duaedu.net', messageId = randomUUID()) {
   if (!/^[^\s<>@,;\r\n]+@[^\s<>@,;\r\n]+\.[^\s<>@,;\r\n]+$/.test(email)) throw new Error('INVALID_WELCOME_RECIPIENT')
   const site = new URL(origin).origin
   const greeting = `Chào ${String(name || 'bạn').replace(/[\r\n]/g, ' ')},`
@@ -23,7 +23,7 @@ export function welcomeMessage({ email, name, courses = [] }, origin = 'https://
   const follow = 'Theo dõi fanpage DUA Edu để cập nhật bài học mới, lịch mở lớp và những chia sẻ về phân tích dữ liệu.'
   const footer = 'Bạn nhận email này vì vừa tạo tài khoản bằng lần đăng nhập đầu tiên trên DataLab.'
   return {
-    from: welcomeSender, to: {address: email}, replyTo: welcomeSender.address,
+    from: welcomeSender, to: {address: email}, replyTo: 'datalab@duaedu.net',
     messageId: `<${messageId}@duaedu.net>`, subject: 'Chào mừng bạn đến với DataLab - DUA Edu',
     text: `${greeting}\n\n${intro}\n\n${note}\n\n${links.map(([title,path,description])=>`${title}\n${description}\n${site}${path}`).join('\n\n')}\n\n${follow}\n${contact}\n\nCần hỗ trợ? Nhắn DUA Edu qua fanpage trên nhé.\n\nHẹn gặp bạn trong lớp!\nDUA Edu\n\n${footer}`,
     html: `<!doctype html><html lang="vi"><body style="margin:0;background:#f5f7f3;color:#273b30;font:16px/1.7 Arial,sans-serif"><table role="presentation" style="width:100%;max-width:600px;margin:auto;background:#fff;border-spacing:0"><tr><td style="padding:32px"><p style="color:#397359;font-weight:bold">DUA Edu / DataLab</p><h1 style="font-size:26px;line-height:1.4">Rất vui được gặp bạn ở đây!</h1><p>${escapeHtml(greeting)}</p><p>${intro}</p><p>${note}</p>${links.map(([title,path,description])=>`<div style="padding:16px 0;border-top:1px solid #e4ebe2"><a style="color:#21654d;font-weight:bold" href="${escapeHtml(site+path)}">${escapeHtml(title)}</a><p style="margin:6px 0">${escapeHtml(description)}</p></div>`).join('')}<p><a href="${escapeHtml(site)}" style="display:inline-block;padding:12px 22px;background:#21654d;color:#fff;text-decoration:none;border-radius:6px">Vào DataLab</a></p><div style="padding:20px;background:#f0f5ed;border-radius:8px"><p style="margin:0 0 12px">${follow}</p><a href="${escapeHtml(contact)}" style="color:#21654d;text-decoration:underline">Theo dõi DUA Edu trên Facebook</a></div><p>Cần hỗ trợ? Bạn cứ nhắn DUA Edu qua fanpage nhé.</p><p>Hẹn gặp bạn trong lớp!<br>DUA Edu</p><p style="font-size:12px;color:#738076;border-top:1px solid #e4ebe2;padding-top:16px">${footer}</p></td></tr></table></body></html>`,

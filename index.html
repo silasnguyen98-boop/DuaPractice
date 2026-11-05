@@ -3,10 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" href="/duaedu-favicon.png?v=1" />
-    <link rel="apple-touch-icon" href="/duaedu-favicon.png?v=1" />
+    <link rel="apple-touch-icon" href="/images/push/icon-192.png" />
     <meta name="theme-color" content="#f7f8f5" />
     <meta name="description" content="DataLab — Một sản phẩm của DUA Edu. Học kiến thức Python và SQL qua hình minh họa, mô phỏng tương tác. Luyện tập riêng với dữ liệu mẫu, kiểm thử và đáp án." />
+    <script>
+      (() => {
+        let preference = null;
+        try { preference = localStorage.getItem('dua-color-theme'); } catch {}
+        const dark = preference === 'dark' || (preference !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        const darkContent = /^\/(theory|practice)(\/|$)/.test(window.location.pathname);
+        document.documentElement.dataset.darkContent = String(darkContent);
+        document.documentElement.style.colorScheme = dark && darkContent ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#141b18' : '#f7f8f5');
+      })();
+    </script>
     <link rel="stylesheet" href="/src/LoadingScreen.css" />
     <title>DataLab by DUA Edu · Học & thực hành phân tích dữ liệu</title>
   </head>

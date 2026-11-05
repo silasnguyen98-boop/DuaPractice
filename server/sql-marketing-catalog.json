@@ -18365,8 +18365,8 @@
       "number": "01",
       "track": "level-1",
       "title": "Danh sách khách hàng",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Bộ phận Marketing muốn xem danh sách khách hàng gồm họ tên, email, số điện thoại và thành phố đang sinh sống. Hãy lấy các thông tin này.\n\nKết quả cần có các cột: full_name, email, phone, city. Mỗi khách hàng một dòng.",
+      "concept": "Lấy họ tên, email, số điện thoại và thành phố từ customers.",
+      "instruction": "Đội marketing cần một danh sách thông tin liên hệ để đối chiếu hồ sơ trước khi chọn đối tượng cho chương trình chăm sóc.\n\nYêu cầu: Lấy họ tên, email, số điện thoại và thành phố từ customers.\n\nKết quả cần có các cột: full_name, email, phone, city.\n\nQuy tắc:\nMỗi khách hàng một dòng, lấy toàn bộ khách đang lưu.\nChỉ chọn các cột được yêu cầu; chưa cần nối đơn hàng hoặc tương tác.",
       "hint": "Xác định bảng lưu thông tin cá nhân, chỉ chọn các cột được yêu cầu.",
       "answer": "SELECT\n    full_name,\n    email,\n    phone,\n    city\nFROM\n    customers;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18386,15 +18386,44 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing cần một danh sách thông tin liên hệ để đối chiếu hồ sơ trước khi chọn đối tượng cho chương trình chăm sóc.",
+        "task": "Lấy họ tên, email, số điện thoại và thành phố từ customers.",
+        "rules": [
+          "Mỗi khách hàng một dòng, lấy toàn bộ khách đang lưu.",
+          "Chỉ chọn các cột được yêu cầu; chưa cần nối đơn hàng hoặc tương tác."
+        ],
+        "outputs": [
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "email",
+            "description": "Email liên hệ."
+          },
+          {
+            "name": "phone",
+            "description": "Số điện thoại liên hệ."
+          },
+          {
+            "name": "city",
+            "description": "Thành phố được lưu trong hồ sơ."
+          }
+        ],
+        "sources": [
+          "customers"
+        ]
+      }
     },
     {
       "id": "sql-marketing-02",
       "number": "02",
       "track": "level-1",
       "title": "Khách hàng tại Hà Nội",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Công ty chuẩn bị triển khai chương trình ưu đãi dành riêng cho Hà Nội. Hãy tìm những khách hàng đang sinh sống tại thành phố này.\n\nKết quả cần có các cột: customer_id, full_name, email, phone, city. Giữ nguyên thành phố có dấu.",
+      "concept": "Lấy mã khách, họ tên và thông tin liên hệ của customers có city là Hà Nội.",
+      "instruction": "Đội marketing chuẩn bị chương trình tại Hà Nội và cần xác định nhóm khách đang được lưu ở thành phố này.\n\nYêu cầu: Lấy mã khách, họ tên và thông tin liên hệ của customers có city là Hà Nội.\n\nKết quả cần có các cột: customer_id, full_name, email, phone, city.\n\nQuy tắc:\nLọc đúng chuỗi Unicode N'Hà Nội', giữ nguyên dấu tiếng Việt trong kết quả.\nKhông yêu cầu khách đã mua hàng hay tương tác; mỗi khách phù hợp một dòng.",
       "hint": "Dùng chuỗi Unicode N'Hà Nội' để lọc đúng tiếng Việt.",
       "answer": "SELECT\n    customer_id,\n    full_name,\n    email,\n    phone,\n    city\nFROM\n    customers\nWHERE\n    city = N'Hà Nội';",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18414,15 +18443,48 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing chuẩn bị chương trình tại Hà Nội và cần xác định nhóm khách đang được lưu ở thành phố này.",
+        "task": "Lấy mã khách, họ tên và thông tin liên hệ của customers có city là Hà Nội.",
+        "rules": [
+          "Lọc đúng chuỗi Unicode N'Hà Nội', giữ nguyên dấu tiếng Việt trong kết quả.",
+          "Không yêu cầu khách đã mua hàng hay tương tác; mỗi khách phù hợp một dòng."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "email",
+            "description": "Email liên hệ."
+          },
+          {
+            "name": "phone",
+            "description": "Số điện thoại liên hệ."
+          },
+          {
+            "name": "city",
+            "description": "Thành phố được lưu trong hồ sơ."
+          }
+        ],
+        "sources": [
+          "customers"
+        ]
+      }
     },
     {
       "id": "sql-marketing-03",
       "number": "03",
       "track": "level-1",
       "title": "Chiến dịch đang hoạt động",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Trưởng phòng Marketing muốn biết các chiến dịch nào đang triển khai. Hãy lấy tên chiến dịch, ngân sách, ngày bắt đầu và ngày kết thúc.\n\nKết quả cần có các cột: campaign_name, budget, start_date, end_date. Đang triển khai là status = Active.",
+      "concept": "Lấy tên, ngân sách, ngày bắt đầu và ngày kết thúc của campaigns có status = 'Active'.",
+      "instruction": "Trưởng nhóm cần danh sách các chiến dịch được đánh dấu đang triển khai để chuẩn bị buổi họp vận hành.\n\nYêu cầu: Lấy tên, ngân sách, ngày bắt đầu và ngày kết thúc của campaigns có status = 'Active'.\n\nKết quả cần có các cột: campaign_name, budget, start_date, end_date.\n\nQuy tắc:\nDùng trạng thái đã lưu để xác định đang triển khai, không tính lại theo ngày hiện tại.\nMỗi chiến dịch một dòng; chưa yêu cầu có lead, chi phí hoặc doanh thu.",
       "hint": "Không suy trạng thái bằng ngày hệ thống; dữ liệu đã có trạng thái chiến dịch.",
       "answer": "SELECT\n    campaign_name,\n    budget,\n    start_date,\n    end_date\nFROM\n    campaigns\nWHERE\n    status = 'Active';",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18442,15 +18504,44 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Trưởng nhóm cần danh sách các chiến dịch được đánh dấu đang triển khai để chuẩn bị buổi họp vận hành.",
+        "task": "Lấy tên, ngân sách, ngày bắt đầu và ngày kết thúc của campaigns có status = 'Active'.",
+        "rules": [
+          "Dùng trạng thái đã lưu để xác định đang triển khai, không tính lại theo ngày hiện tại.",
+          "Mỗi chiến dịch một dòng; chưa yêu cầu có lead, chi phí hoặc doanh thu."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "budget",
+            "description": "Ngân sách được duyệt của toàn chiến dịch, VND."
+          },
+          {
+            "name": "start_date",
+            "description": "Ngày bắt đầu chiến dịch."
+          },
+          {
+            "name": "end_date",
+            "description": "Ngày kết thúc chiến dịch."
+          }
+        ],
+        "sources": [
+          "campaigns"
+        ]
+      }
     },
     {
       "id": "sql-marketing-04",
       "number": "04",
       "track": "level-1",
       "title": "Chiến dịch có ngân sách lớn",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Hãy tìm các chiến dịch có ngân sách trên 50 triệu đồng và sắp xếp theo ngân sách từ cao xuống thấp.\n\nKết quả cần có các cột: campaign_id, campaign_name, budget. Ngân sách > 50000000; giảm dần theo budget, hòa thì campaign_id tăng dần.",
+      "concept": "Lấy campaign_id, campaign_name và budget của các chiến dịch vượt ngưỡng ngân sách.",
+      "instruction": "Trước khi rà soát chi tiêu, quản lý muốn xem các chiến dịch có ngân sách được duyệt trên 50 triệu đồng, từ lớn đến nhỏ.\n\nYêu cầu: Lấy campaign_id, campaign_name và budget của các chiến dịch vượt ngưỡng ngân sách.\n\nKết quả cần có các cột: campaign_id, campaign_name, budget.\n\nQuy tắc:\nChỉ budget > 50.000.000 VND; đúng 50 triệu chưa đáp ứng điều kiện.\nTrả theo budget giảm dần, nếu bằng nhau thì campaign_id tăng dần.\nKhông lọc trạng thái chiến dịch ở bài này.",
       "hint": "Lọc trước, sắp xếp sau; dùng mã để phá hòa.",
       "answer": "SELECT\n    campaign_id,\n    campaign_name,\n    budget\nFROM\n    campaigns\nWHERE\n    budget > 50000000\nORDER BY\n    budget DESC,\n    campaign_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18470,15 +18561,41 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Trước khi rà soát chi tiêu, quản lý muốn xem các chiến dịch có ngân sách được duyệt trên 50 triệu đồng, từ lớn đến nhỏ.",
+        "task": "Lấy campaign_id, campaign_name và budget của các chiến dịch vượt ngưỡng ngân sách.",
+        "rules": [
+          "Chỉ budget > 50.000.000 VND; đúng 50 triệu chưa đáp ứng điều kiện.",
+          "Trả theo budget giảm dần, nếu bằng nhau thì campaign_id tăng dần.",
+          "Không lọc trạng thái chiến dịch ở bài này."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_id",
+            "description": "Mã chiến dịch."
+          },
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "budget",
+            "description": "Ngân sách được duyệt của toàn chiến dịch, VND."
+          }
+        ],
+        "sources": [
+          "campaigns"
+        ]
+      }
     },
     {
       "id": "sql-marketing-05",
       "number": "05",
       "track": "level-1",
       "title": "Sản phẩm giá cao",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Bộ phận kinh doanh muốn quảng bá 5 sản phẩm có giá bán cao nhất. Hãy lập danh sách 5 sản phẩm này.\n\nKết quả cần có các cột: product_id, product_name, price. Đúng 5 sản phẩm, kể cả sản phẩm Inactive; giá giảm dần, hòa thì product_id tăng dần.",
+      "concept": "Lấy mã, tên và giá của 5 sản phẩm đứng đầu theo price.",
+      "instruction": "Đội kinh doanh cần danh sách năm sản phẩm có giá niêm yết cao nhất để tham khảo khi chuẩn bị nội dung quảng bá.\n\nYêu cầu: Lấy mã, tên và giá của 5 sản phẩm đứng đầu theo price.\n\nKết quả cần có các cột: product_id, product_name, price.\n\nQuy tắc:\nTính cả sản phẩm có trạng thái Inactive, vì câu hỏi đang rà soát danh mục giá.\nSắp price giảm dần, nếu bằng giá thì product_id tăng dần; lấy đúng 5 dòng theo thứ tự này.\nChưa cần tính sản phẩm đã bán được bao nhiêu.",
       "hint": "TOP (5) cần đi kèm ORDER BY có khóa phụ để kết quả ổn định.",
       "answer": "SELECT\n    TOP (5) product_id,\n    product_name,\n    price\nFROM\n    products\nORDER BY\n    price DESC,\n    product_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18498,15 +18615,41 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội kinh doanh cần danh sách năm sản phẩm có giá niêm yết cao nhất để tham khảo khi chuẩn bị nội dung quảng bá.",
+        "task": "Lấy mã, tên và giá của 5 sản phẩm đứng đầu theo price.",
+        "rules": [
+          "Tính cả sản phẩm có trạng thái Inactive, vì câu hỏi đang rà soát danh mục giá.",
+          "Sắp price giảm dần, nếu bằng giá thì product_id tăng dần; lấy đúng 5 dòng theo thứ tự này.",
+          "Chưa cần tính sản phẩm đã bán được bao nhiêu."
+        ],
+        "outputs": [
+          {
+            "name": "product_id",
+            "description": "Mã sản phẩm."
+          },
+          {
+            "name": "product_name",
+            "description": "Tên sản phẩm."
+          },
+          {
+            "name": "price",
+            "description": "Giá bán niêm yết của sản phẩm, VND."
+          }
+        ],
+        "sources": [
+          "products"
+        ]
+      }
     },
     {
       "id": "sql-marketing-06",
       "number": "06",
       "track": "level-1",
       "title": "Tổng số khách hàng",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Ban lãnh đạo muốn biết hệ thống hiện có bao nhiêu khách hàng. Hãy tính tổng số khách hàng đang được lưu trữ.\n\nKết quả cần có các cột: total_customers. Trả đúng một dòng.",
+      "concept": "Đếm tổng số dòng trong customers và trả về một dòng total_customers.",
+      "instruction": "Báo cáo quy mô tệp khách hàng cần một con số tổng để đối chiếu với dữ liệu nguồn.\n\nYêu cầu: Đếm tổng số dòng trong customers và trả về một dòng total_customers.\n\nKết quả cần có các cột: total_customers.\n\nQuy tắc:\nTính toàn bộ khách, không lọc thành phố, ngày đăng ký hoặc lịch sử mua.\nKhông nối thêm bảng khác làm một khách bị đếm nhiều lần.",
       "hint": "COUNT(*) đếm số dòng của bảng khách hàng.",
       "answer": "SELECT\n    COUNT(*) AS total_customers\nFROM\n    customers;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18526,15 +18669,32 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Báo cáo quy mô tệp khách hàng cần một con số tổng để đối chiếu với dữ liệu nguồn.",
+        "task": "Đếm tổng số dòng trong customers và trả về một dòng total_customers.",
+        "rules": [
+          "Tính toàn bộ khách, không lọc thành phố, ngày đăng ký hoặc lịch sử mua.",
+          "Không nối thêm bảng khác làm một khách bị đếm nhiều lần."
+        ],
+        "outputs": [
+          {
+            "name": "total_customers",
+            "description": "Tổng số khách hàng đang được lưu."
+          }
+        ],
+        "sources": [
+          "customers"
+        ]
+      }
     },
     {
       "id": "sql-marketing-07",
       "number": "07",
       "track": "level-1",
       "title": "Các kênh Marketing",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Công ty muốn rà soát các kênh quảng cáo hiện có. Hãy lấy danh sách tên kênh và loại kênh, không hiển thị các tên kênh trùng lặp.\n\nKết quả cần có các cột: channel_name, channel_type. Mỗi cặp tên–loại kênh xuất hiện một lần.",
+      "concept": "Lấy danh sách channel_name và channel_type không trùng cặp trong channels.",
+      "instruction": "Đội marketing muốn kiểm kê các tên kênh và loại kênh đang được lưu, loại các cặp bị nhập lặp.\n\nYêu cầu: Lấy danh sách channel_name và channel_type không trùng cặp trong channels.\n\nKết quả cần có các cột: channel_name, channel_type.\n\nQuy tắc:\nMột cặp tên–loại xuất hiện một lần dù có nhiều channel_id.\nTên giống nhau nhưng channel_type khác vẫn là hai dòng; không chỉ khử trùng riêng tên.",
       "hint": "DISTINCT loại trùng trên toàn bộ các cột được chọn.",
       "answer": "SELECT DISTINCT\n    channel_name,\n    channel_type\nFROM\n    channels;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18554,15 +18714,36 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn kiểm kê các tên kênh và loại kênh đang được lưu, loại các cặp bị nhập lặp.",
+        "task": "Lấy danh sách channel_name và channel_type không trùng cặp trong channels.",
+        "rules": [
+          "Một cặp tên–loại xuất hiện một lần dù có nhiều channel_id.",
+          "Tên giống nhau nhưng channel_type khác vẫn là hai dòng; không chỉ khử trùng riêng tên."
+        ],
+        "outputs": [
+          {
+            "name": "channel_name",
+            "description": "Tên kênh marketing."
+          },
+          {
+            "name": "channel_type",
+            "description": "Loại kênh marketing."
+          }
+        ],
+        "sources": [
+          "channels"
+        ]
+      }
     },
     {
       "id": "sql-marketing-08",
       "number": "08",
       "track": "level-1",
       "title": "Giá trung bình sản phẩm",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Bộ phận Marketing cần một mức giá tham khảo để xây dựng chương trình khuyến mãi. Hãy tính giá bán trung bình của tất cả sản phẩm.\n\nKết quả cần có các cột: average_price. Làm tròn 2 chữ số thập phân.",
+      "concept": "Tính trung bình price của tất cả sản phẩm trong products.",
+      "instruction": "Đội marketing cần một mức giá bình quân của danh mục để tham khảo khi chuẩn bị chương trình khuyến mãi.\n\nYêu cầu: Tính trung bình price của tất cả sản phẩm trong products.\n\nKết quả cần có các cột: average_price.\n\nQuy tắc:\nKhông lọc trạng thái hoặc lịch sử bán sản phẩm.\nTrả một dòng average_price với 2 chữ số thập phân.\nĐây là bình quân giá sản phẩm trong danh mục, chưa gia quyền theo số lượng bán.",
       "hint": "AVG trên cột DECIMAL giữ phần thập phân; ép kết quả về 2 chữ số.",
       "answer": "SELECT\n    CAST(AVG(price) AS DECIMAL(18, 2)) AS average_price\nFROM\n    products;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18582,15 +18763,33 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing cần một mức giá bình quân của danh mục để tham khảo khi chuẩn bị chương trình khuyến mãi.",
+        "task": "Tính trung bình price của tất cả sản phẩm trong products.",
+        "rules": [
+          "Không lọc trạng thái hoặc lịch sử bán sản phẩm.",
+          "Trả một dòng average_price với 2 chữ số thập phân.",
+          "Đây là bình quân giá sản phẩm trong danh mục, chưa gia quyền theo số lượng bán."
+        ],
+        "outputs": [
+          {
+            "name": "average_price",
+            "description": "Giá niêm yết bình quân của danh mục sản phẩm, VND."
+          }
+        ],
+        "sources": [
+          "products"
+        ]
+      }
     },
     {
       "id": "sql-marketing-09",
       "number": "09",
       "track": "level-1",
       "title": "Doanh thu đơn hàng",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Hãy tính tổng giá trị các đơn hàng có trạng thái Completed trong hệ thống.\n\nKết quả cần có các cột: total_revenue. Nếu không có đơn hoàn thành thì trả 0.",
+      "concept": "Cộng total_amount của orders có status = 'Completed'.",
+      "instruction": "Bộ phận kinh doanh cần đối chiếu tổng giá trị đơn đã hoàn thành trong toàn bộ dữ liệu.\n\nYêu cầu: Cộng total_amount của orders có status = 'Completed'.\n\nKết quả cần có các cột: total_revenue.\n\nQuy tắc:\nChỉ tính đơn Completed, không cộng đơn đang chờ hoặc đã hủy.\ntotal_amount đã phản ánh giảm giá dòng hàng; không trừ discount thêm lần nữa.\nTrả một dòng total_revenue; không có đơn phù hợp thì giá trị bằng 0.",
       "hint": "Lọc trạng thái đơn trước khi SUM. Tổng đầu đơn đã trừ giảm giá dòng.",
       "answer": "SELECT\n    COALESCE(SUM(total_amount), 0) AS total_revenue\nFROM\n    orders\nWHERE\n    status = 'Completed';",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18610,15 +18809,33 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Bộ phận kinh doanh cần đối chiếu tổng giá trị đơn đã hoàn thành trong toàn bộ dữ liệu.",
+        "task": "Cộng total_amount của orders có status = 'Completed'.",
+        "rules": [
+          "Chỉ tính đơn Completed, không cộng đơn đang chờ hoặc đã hủy.",
+          "total_amount đã phản ánh giảm giá dòng hàng; không trừ discount thêm lần nữa.",
+          "Trả một dòng total_revenue; không có đơn phù hợp thì giá trị bằng 0."
+        ],
+        "outputs": [
+          {
+            "name": "total_revenue",
+            "description": "Tổng giá trị đơn Completed phù hợp, VND."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-10",
       "number": "10",
       "track": "level-1",
       "title": "Khách hàng mới theo tháng",
-      "concept": "Dễ · Làm quen với dữ liệu",
-      "instruction": "Marketing muốn theo dõi tốc độ tăng trưởng khách hàng. Hãy thống kê số lượng khách hàng đăng ký trong từng tháng của năm 2026.\n\nKết quả cần có các cột: month_start, new_customers. Chỉ tháng có đăng ký trong 2026; month_start là ngày đầu tháng.",
+      "concept": "Nhóm customers theo tháng created_at và đếm số khách đăng ký.",
+      "instruction": "Đội tăng trưởng muốn biết tệp khách hàng mới tăng thêm ở những tháng nào trong năm 2026.\n\nYêu cầu: Nhóm customers theo tháng created_at và đếm số khách đăng ký.\n\nKết quả cần có các cột: month_start, new_customers.\n\nQuy tắc:\nChỉ created_at từ 01/01/2026 đến trước 01/01/2027.\nmonth_start là ngày đầu của tháng đăng ký; mỗi khách tính một lần.\nChỉ trả về tháng có khách mới, chưa cần thêm tháng trống.",
       "hint": "Dùng khoảng nửa mở cho năm và gom theo ngày đầu tháng.",
       "answer": "SELECT\n    DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1) AS month_start,\n    COUNT(*) AS new_customers\nFROM\n    customers\nWHERE\n    created_at >= '20260101'\n    AND created_at < '20270101'\nGROUP BY\n    DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1);",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18638,15 +18855,37 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội tăng trưởng muốn biết tệp khách hàng mới tăng thêm ở những tháng nào trong năm 2026.",
+        "task": "Nhóm customers theo tháng created_at và đếm số khách đăng ký.",
+        "rules": [
+          "Chỉ created_at từ 01/01/2026 đến trước 01/01/2027.",
+          "month_start là ngày đầu của tháng đăng ký; mỗi khách tính một lần.",
+          "Chỉ trả về tháng có khách mới, chưa cần thêm tháng trống."
+        ],
+        "outputs": [
+          {
+            "name": "month_start",
+            "description": "Ngày đầu tháng báo cáo."
+          },
+          {
+            "name": "new_customers",
+            "description": "Số khách đăng ký mới trong tháng."
+          }
+        ],
+        "sources": [
+          "customers"
+        ]
+      }
     },
     {
       "id": "sql-marketing-11",
       "number": "11",
       "track": "level-2",
       "title": "Lịch sử mua hàng",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Nhân viên chăm sóc khách hàng muốn xem danh sách khách hàng cùng những đơn hàng đã đặt. Hãy hiển thị tên khách hàng, mã đơn hàng, ngày mua và giá trị đơn hàng.\n\nKết quả cần có các cột: customer_id, full_name, order_id, order_date, total_amount. Mỗi đơn một dòng, mọi trạng thái; chỉ khách có đơn.",
+      "concept": "Lấy tên khách, mã đơn, ngày đặt và total_amount cho từng đơn trong orders.",
+      "instruction": "Nhân viên chăm sóc cần đọc lịch sử đơn hàng của khách trước khi trao đổi về một lần mua.\n\nYêu cầu: Lấy tên khách, mã đơn, ngày đặt và total_amount cho từng đơn trong orders.\n\nKết quả cần có các cột: customer_id, full_name, order_id, order_date, total_amount.\n\nQuy tắc:\nMỗi đơn một dòng, giữ mọi trạng thái đơn.\nChỉ khách có đơn xuất hiện; chưa cần chi tiết từng sản phẩm trong đơn.\nLấy customer_id theo quan hệ giữa khách và đơn, tránh nối order_items làm lặp tổng tiền đầu đơn.",
       "hint": "Xác định quan hệ một khách hàng có nhiều đơn; không JOIN dòng hàng khi chưa cần.",
       "answer": "SELECT\n    c.customer_id,\n    c.full_name,\n    o.order_id,\n    o.order_date,\n    o.total_amount\nFROM\n    customers c\n    JOIN orders o ON o.customer_id = c.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18666,15 +18905,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Nhân viên chăm sóc cần đọc lịch sử đơn hàng của khách trước khi trao đổi về một lần mua.",
+        "task": "Lấy tên khách, mã đơn, ngày đặt và total_amount cho từng đơn trong orders.",
+        "rules": [
+          "Mỗi đơn một dòng, giữ mọi trạng thái đơn.",
+          "Chỉ khách có đơn xuất hiện; chưa cần chi tiết từng sản phẩm trong đơn.",
+          "Lấy customer_id theo quan hệ giữa khách và đơn, tránh nối order_items làm lặp tổng tiền đầu đơn."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "order_id",
+            "description": "Mã đơn hàng."
+          },
+          {
+            "name": "order_date",
+            "description": "Thời điểm đặt đơn."
+          },
+          {
+            "name": "total_amount",
+            "description": "Tổng tiền đầu đơn đã tính giảm giá, VND."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-12",
       "number": "12",
       "track": "level-2",
       "title": "Khách hàng chưa mua hàng",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Marketing muốn triển khai chiến dịch kích hoạt mua hàng lần đầu. Hãy tìm những khách hàng đã đăng ký tài khoản nhưng chưa từng đặt đơn hàng.\n\nKết quả cần có các cột: customer_id, full_name, email. Chưa từng đặt bất cứ đơn nào, kể cả đơn hủy.",
+      "concept": "Lấy mã, họ tên và email của những customers không có bất kỳ orders nào.",
+      "instruction": "Đội marketing muốn chuẩn bị danh sách khách chưa từng đặt đơn để xây dựng chương trình mua lần đầu.\n\nYêu cầu: Lấy mã, họ tên và email của những customers không có bất kỳ orders nào.\n\nKết quả cần có các cột: customer_id, full_name, email.\n\nQuy tắc:\nChưa từng đặt nghĩa là không có dòng đơn hàng, kể cả đơn bị hủy.\nKhách đã có đơn nhưng chưa có đơn Completed không thuộc danh sách này.\nKhông cần lọc ngày đăng ký của khách.",
       "hint": "NOT EXISTS kiểm tra sự vắng mặt của mọi đơn theo khách hàng.",
       "answer": "SELECT\n    c.customer_id,\n    c.full_name,\n    c.email\nFROM\n    customers c\nWHERE\n    NOT EXISTS (\n        SELECT\n            1\n        FROM\n            orders o\n        WHERE\n            o.customer_id = c.customer_id\n    );",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18694,15 +18968,42 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn chuẩn bị danh sách khách chưa từng đặt đơn để xây dựng chương trình mua lần đầu.",
+        "task": "Lấy mã, họ tên và email của những customers không có bất kỳ orders nào.",
+        "rules": [
+          "Chưa từng đặt nghĩa là không có dòng đơn hàng, kể cả đơn bị hủy.",
+          "Khách đã có đơn nhưng chưa có đơn Completed không thuộc danh sách này.",
+          "Không cần lọc ngày đăng ký của khách."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "email",
+            "description": "Email liên hệ."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-13",
       "number": "13",
       "track": "level-2",
       "title": "Top khách hàng chi tiêu nhiều nhất",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Hãy tìm 10 khách hàng có tổng giá trị các đơn hàng hoàn thành cao nhất, kèm số lượng đơn hàng đã mua.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend. Tối đa 10 khách có đơn Completed. total_spend giảm dần, hòa thì customer_id tăng dần.",
+      "concept": "Theo khách, đếm đơn Completed và cộng total_amount, rồi lấy tối đa 10 người chi tiêu cao nhất.",
+      "instruction": "Đội chăm sóc cần danh sách mười khách chi tiêu cao nhất để đọc hồ sơ trước khi lên kế hoạch liên hệ.\n\nYêu cầu: Theo khách, đếm đơn Completed và cộng total_amount, rồi lấy tối đa 10 người chi tiêu cao nhất.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend.\n\nQuy tắc:\nChỉ khách có ít nhất một đơn Completed, xét toàn bộ thời gian.\nSắp total_spend giảm dần; bằng tiền thì customer_id tăng dần.\nTrả đúng thứ tự này; một khách nhiều đơn vẫn chỉ một dòng.",
       "hint": "Tổng hợp ở cấp khách hàng trước; không nối với nhiều dòng tương tác.",
       "answer": "SELECT\n    TOP (10) c.customer_id,\n    c.full_name,\n    COUNT(*) AS completed_orders,\n    SUM(o.total_amount) AS total_spend\nFROM\n    customers c\n    JOIN orders o ON o.customer_id = c.customer_id\nWHERE\n    o.status = 'Completed'\nGROUP BY\n    c.customer_id,\n    c.full_name\nORDER BY\n    total_spend DESC,\n    c.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18722,15 +19023,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc cần danh sách mười khách chi tiêu cao nhất để đọc hồ sơ trước khi lên kế hoạch liên hệ.",
+        "task": "Theo khách, đếm đơn Completed và cộng total_amount, rồi lấy tối đa 10 người chi tiêu cao nhất.",
+        "rules": [
+          "Chỉ khách có ít nhất một đơn Completed, xét toàn bộ thời gian.",
+          "Sắp total_spend giảm dần; bằng tiền thì customer_id tăng dần.",
+          "Trả đúng thứ tự này; một khách nhiều đơn vẫn chỉ một dòng."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-14",
       "number": "14",
       "track": "level-2",
       "title": "Doanh thu theo danh mục",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Công ty muốn biết danh mục sản phẩm nào đang mang lại doanh thu tốt nhất. Hãy tính doanh thu của từng danh mục từ các đơn hàng hoàn thành.\n\nKết quả cần có các cột: category_id, category_name, revenue. Hiển thị cả danh mục chưa có doanh thu với 0. Doanh thu = quantity*unit_price-discount, chỉ đơn Completed.",
+      "concept": "Với từng danh mục, cộng doanh thu dòng hàng thuộc các đơn Completed.",
+      "instruction": "Quản lý danh mục muốn so sánh doanh thu các nhóm sản phẩm, kể cả nhóm chưa bán được hàng.\n\nYêu cầu: Với từng danh mục, cộng doanh thu dòng hàng thuộc các đơn Completed.\n\nKết quả cần có các cột: category_id, category_name, revenue.\n\nQuy tắc:\nDoanh thu một dòng = quantity × unit_price − discount; discount là số tiền giảm cho cả dòng, không phải tỷ lệ.\nGiữ mọi product_categories; chưa có doanh thu phù hợp thì revenue = 0.\nKhông cộng orders.total_amount ở mức dòng hàng, vì một đơn có thể thuộc nhiều danh mục.",
       "hint": "Bắt đầu từ danh mục để giữ nhóm rỗng; cộng tiền theo dòng hàng, không cộng lại total_amount.",
       "answer": "SELECT\n    c.category_id,\n    c.category_name,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN o.status = 'Completed' THEN i.quantity * i.unit_price - i.discount\n                ELSE 0\n            END\n        ),\n        0\n    ) AS revenue\nFROM\n    product_categories c\n    LEFT JOIN products p ON p.category_id = c.category_id\n    LEFT JOIN order_items i ON i.product_id = p.product_id\n    LEFT JOIN orders o ON o.order_id = i.order_id\nGROUP BY\n    c.category_id,\n    c.category_name;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18750,15 +19082,45 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Quản lý danh mục muốn so sánh doanh thu các nhóm sản phẩm, kể cả nhóm chưa bán được hàng.",
+        "task": "Với từng danh mục, cộng doanh thu dòng hàng thuộc các đơn Completed.",
+        "rules": [
+          "Doanh thu một dòng = quantity × unit_price − discount; discount là số tiền giảm cho cả dòng, không phải tỷ lệ.",
+          "Giữ mọi product_categories; chưa có doanh thu phù hợp thì revenue = 0.",
+          "Không cộng orders.total_amount ở mức dòng hàng, vì một đơn có thể thuộc nhiều danh mục."
+        ],
+        "outputs": [
+          {
+            "name": "category_id",
+            "description": "Mã danh mục sản phẩm."
+          },
+          {
+            "name": "category_name",
+            "description": "Tên danh mục sản phẩm."
+          },
+          {
+            "name": "revenue",
+            "description": "Doanh thu phù hợp theo cấp tổng hợp trong đề, VND."
+          }
+        ],
+        "example": "Một dòng bán 2 sản phẩm, đơn giá 500.000 VND, giảm cho cả dòng 50.000 VND: doanh thu dòng là 950.000 VND.",
+        "sources": [
+          "product_categories",
+          "products",
+          "orders",
+          "order_items"
+        ]
+      }
     },
     {
       "id": "sql-marketing-15",
       "number": "15",
       "track": "level-2",
       "title": "Hiệu quả thu hút Lead",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Hãy thống kê mỗi kênh Marketing mang về bao nhiêu Lead, sắp xếp từ kênh có nhiều Lead nhất đến ít nhất.\n\nKết quả cần có các cột: channel_id, channel_name, lead_count. Giữ kênh 0 lead; đếm bản ghi lead. lead_count giảm dần, hòa thì channel_id tăng dần.",
+      "concept": "Với mỗi kênh, đếm số dòng marketing_leads và sắp từ nhiều đến ít.",
+      "instruction": "Đội marketing muốn so sánh các nguồn mang về thông tin khách tiềm năng để chuẩn bị phân bổ nguồn lực.\n\nYêu cầu: Với mỗi kênh, đếm số dòng marketing_leads và sắp từ nhiều đến ít.\n\nKết quả cần có các cột: channel_id, channel_name, lead_count.\n\nQuy tắc:\nLead ở bài này là một bản ghi khách tiềm năng trong marketing_leads; không phải số customer_id khác nhau.\nGiữ kênh chưa có lead với lead_count = 0, không lọc trạng thái lead.\nSắp lead_count giảm dần; bằng nhau thì channel_id tăng dần.",
       "hint": "LEFT JOIN và COUNT(khóa con) giúp giữ nhóm có 0 bản ghi.",
       "answer": "SELECT\n    c.channel_id,\n    c.channel_name,\n    COUNT(l.lead_id) AS lead_count\nFROM\n    channels c\n    LEFT JOIN marketing_leads l ON l.source_channel_id = c.channel_id\nGROUP BY\n    c.channel_id,\n    c.channel_name\nORDER BY\n    lead_count DESC,\n    c.channel_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18778,15 +19140,42 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn so sánh các nguồn mang về thông tin khách tiềm năng để chuẩn bị phân bổ nguồn lực.",
+        "task": "Với mỗi kênh, đếm số dòng marketing_leads và sắp từ nhiều đến ít.",
+        "rules": [
+          "Lead ở bài này là một bản ghi khách tiềm năng trong marketing_leads; không phải số customer_id khác nhau.",
+          "Giữ kênh chưa có lead với lead_count = 0, không lọc trạng thái lead.",
+          "Sắp lead_count giảm dần; bằng nhau thì channel_id tăng dần."
+        ],
+        "outputs": [
+          {
+            "name": "channel_id",
+            "description": "Mã kênh marketing."
+          },
+          {
+            "name": "channel_name",
+            "description": "Tên kênh marketing."
+          },
+          {
+            "name": "lead_count",
+            "description": "Số dòng lead thuộc đối tượng đang xét."
+          }
+        ],
+        "sources": [
+          "channels",
+          "marketing_leads"
+        ]
+      }
     },
     {
       "id": "sql-marketing-16",
       "number": "16",
       "track": "level-2",
       "title": "Chiến dịch vượt ngân sách",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Hãy tính tổng chi phí phân bổ theo kênh của từng chiến dịch và xác định những chiến dịch có tổng chi phí lớn hơn ngân sách được phê duyệt.\n\nKết quả cần có các cột: campaign_id, campaign_name, budget, total_spend. Chỉ chiến dịch có tổng spend > budget.",
+      "concept": "Cộng spend trong campaign_channels theo chiến dịch, rồi lấy chiến dịch có tổng lớn hơn budget.",
+      "instruction": "Quản lý cần tìm các chiến dịch mà tổng chi phí ghi nhận ở các kênh đã vượt ngân sách được duyệt.\n\nYêu cầu: Cộng spend trong campaign_channels theo chiến dịch, rồi lấy chiến dịch có tổng lớn hơn budget.\n\nKết quả cần có các cột: campaign_id, campaign_name, budget, total_spend.\n\nQuy tắc:\nSo sánh tổng chi phí của toàn chiến dịch với campaigns.budget, không so từng kênh riêng.\nChỉ total_spend > budget; đúng bằng ngân sách không bị lấy.\nMỗi chiến dịch một dòng, không lọc thêm trạng thái chiến dịch hoặc thời gian ở bài này.",
       "hint": "Chi phí nằm ở cấp chiến dịch–kênh; HAVING lọc sau khi cộng.",
       "answer": "SELECT\n    c.campaign_id,\n    c.campaign_name,\n    c.budget,\n    SUM(cc.spend) AS total_spend\nFROM\n    campaigns c\n    JOIN campaign_channels cc ON cc.campaign_id = c.campaign_id\nGROUP BY\n    c.campaign_id,\n    c.campaign_name,\n    c.budget\nHAVING\n    SUM(cc.spend) > c.budget;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18806,15 +19195,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Quản lý cần tìm các chiến dịch mà tổng chi phí ghi nhận ở các kênh đã vượt ngân sách được duyệt.",
+        "task": "Cộng spend trong campaign_channels theo chiến dịch, rồi lấy chiến dịch có tổng lớn hơn budget.",
+        "rules": [
+          "So sánh tổng chi phí của toàn chiến dịch với campaigns.budget, không so từng kênh riêng.",
+          "Chỉ total_spend > budget; đúng bằng ngân sách không bị lấy.",
+          "Mỗi chiến dịch một dòng, không lọc thêm trạng thái chiến dịch hoặc thời gian ở bài này."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_id",
+            "description": "Mã chiến dịch."
+          },
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "budget",
+            "description": "Ngân sách được duyệt của toàn chiến dịch, VND."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng chi phí chiến dịch, VND."
+          }
+        ],
+        "sources": [
+          "campaigns",
+          "campaign_channels"
+        ]
+      }
     },
     {
       "id": "sql-marketing-17",
       "number": "17",
       "track": "level-2",
       "title": "Sản phẩm chưa từng được mua",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Bộ phận Marketing muốn xác định những sản phẩm chưa có giao dịch để lên kế hoạch quảng bá. Hãy tìm danh sách này.\n\nKết quả cần có các cột: product_id, product_name. Chưa xuất hiện trong bất cứ order_items nào, không phụ thuộc trạng thái đơn.",
+      "concept": "Lấy product_id và product_name của products không có dòng tương ứng trong order_items.",
+      "instruction": "Đội kinh doanh muốn tìm các sản phẩm chưa xuất hiện trong bất kỳ đơn hàng nào để rà soát nội dung quảng bá.\n\nYêu cầu: Lấy product_id và product_name của products không có dòng tương ứng trong order_items.\n\nKết quả cần có các cột: product_id, product_name.\n\nQuy tắc:\nKiểm tra toàn bộ order_items, không phụ thuộc trạng thái đơn.\nSản phẩm chỉ xuất hiện ở đơn hủy vẫn là đã có dòng đặt hàng và không thuộc kết quả.\nKhông yêu cầu lọc sản phẩm Active.",
       "hint": "Phân biệt chưa từng mua với chưa có đơn hoàn thành; đề yêu cầu không có dòng giao dịch nào.",
       "answer": "SELECT\n    p.product_id,\n    p.product_name\nFROM\n    products p\nWHERE\n    NOT EXISTS (\n        SELECT\n            1\n        FROM\n            order_items i\n        WHERE\n            i.product_id = p.product_id\n    );",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18834,15 +19254,38 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội kinh doanh muốn tìm các sản phẩm chưa xuất hiện trong bất kỳ đơn hàng nào để rà soát nội dung quảng bá.",
+        "task": "Lấy product_id và product_name của products không có dòng tương ứng trong order_items.",
+        "rules": [
+          "Kiểm tra toàn bộ order_items, không phụ thuộc trạng thái đơn.",
+          "Sản phẩm chỉ xuất hiện ở đơn hủy vẫn là đã có dòng đặt hàng và không thuộc kết quả.",
+          "Không yêu cầu lọc sản phẩm Active."
+        ],
+        "outputs": [
+          {
+            "name": "product_id",
+            "description": "Mã sản phẩm."
+          },
+          {
+            "name": "product_name",
+            "description": "Tên sản phẩm."
+          }
+        ],
+        "sources": [
+          "products",
+          "order_items"
+        ]
+      }
     },
     {
       "id": "sql-marketing-18",
       "number": "18",
       "track": "level-2",
       "title": "Khách hàng mua nhiều lần",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Hãy tìm những khách hàng có ít nhất 3 đơn hàng hoàn thành và tính tổng số tiền họ đã chi tiêu.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend. Chỉ số đơn Completed >= 3.",
+      "concept": "Theo khách, đếm đơn Completed và cộng giá trị mua; chỉ giữ người có ít nhất 3 đơn hoàn thành.",
+      "instruction": "Đội chăm sóc muốn nhận diện các khách đã mua thành công nhiều lần, thay vì chỉ có một đơn.\n\nYêu cầu: Theo khách, đếm đơn Completed và cộng giá trị mua; chỉ giữ người có ít nhất 3 đơn hoàn thành.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend.\n\nQuy tắc:\nXét mọi thời điểm, chỉ orders.status = 'Completed'.\ncompleted_orders đếm đơn, total_spend cộng total_amount của các đơn này.\nMỗi khách một dòng; không đếm số sản phẩm trong giỏ thay cho số đơn.",
       "hint": "Lọc Completed trước GROUP BY; dùng HAVING để lọc số lần mua.",
       "answer": "SELECT\n    c.customer_id,\n    c.full_name,\n    COUNT(*) AS completed_orders,\n    SUM(o.total_amount) AS total_spend\nFROM\n    customers c\n    JOIN orders o ON o.customer_id = c.customer_id\nWHERE\n    o.status = 'Completed'\nGROUP BY\n    c.customer_id,\n    c.full_name\nHAVING\n    COUNT(*) >= 3;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18862,15 +19305,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc muốn nhận diện các khách đã mua thành công nhiều lần, thay vì chỉ có một đơn.",
+        "task": "Theo khách, đếm đơn Completed và cộng giá trị mua; chỉ giữ người có ít nhất 3 đơn hoàn thành.",
+        "rules": [
+          "Xét mọi thời điểm, chỉ orders.status = 'Completed'.",
+          "completed_orders đếm đơn, total_spend cộng total_amount của các đơn này.",
+          "Mỗi khách một dòng; không đếm số sản phẩm trong giỏ thay cho số đơn."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-19",
       "number": "19",
       "track": "level-2",
       "title": "Phân loại khách hàng",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Dựa trên tổng giá trị đơn hàng hoàn thành, hãy phân loại khách hàng theo 3 nhóm:\n- VIP: Từ 20 triệu đồng trở lên.\n- Tiềm năng: Từ 5 triệu đến dưới 20 triệu đồng.\n- Phổ thông: Dưới 5 triệu đồng.\n\nKết quả cần có các cột: customer_id, full_name, total_spend, segment. Gồm tất cả khách; không mua có tổng 0. Nhãn: VIP, Tiềm năng, Phổ thông.",
+      "concept": "Với mọi khách, tính tổng giá trị đơn Completed rồi gán một nhãn VIP, Tiềm năng hoặc Phổ thông.",
+      "instruction": "Đội marketing muốn dùng một quy tắc chi tiêu đơn giản để chia tệp khách thành ba nhóm phục vụ báo cáo.\n\nYêu cầu: Với mọi khách, tính tổng giá trị đơn Completed rồi gán một nhãn VIP, Tiềm năng hoặc Phổ thông.\n\nKết quả cần có các cột: customer_id, full_name, total_spend, segment.\n\nQuy tắc:\nXét mọi thời điểm; khách chưa có đơn Completed có total_spend = 0.\nVIP khi tổng từ 20.000.000 VND trở lên. Tiềm năng khi từ 5.000.000 đến dưới 20.000.000. Phổ thông khi dưới 5.000.000.\nGiữ đúng nhãn tiếng Việt và mỗi khách một dòng. Quy tắc này được quy định sẵn trong bài, không yêu cầu tự đặt ngưỡng.",
       "hint": "Tổng chi tiêu trước, LEFT JOIN về khách hàng rồi CASE theo ngưỡng từ cao xuống thấp.",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            SUM(total_amount) total_spend\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n        GROUP BY\n            customer_id\n    )\nSELECT\n    c.customer_id,\n    c.full_name,\n    COALESCE(s.total_spend, 0) AS total_spend,\n    CASE\n        WHEN COALESCE(s.total_spend, 0) >= 20000000 THEN N'VIP'\n        WHEN COALESCE(s.total_spend, 0) >= 5000000 THEN N'Tiềm năng'\n        ELSE N'Phổ thông'\n    END AS segment\nFROM\n    customers c\n    LEFT JOIN s ON s.customer_id = c.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18890,15 +19364,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn dùng một quy tắc chi tiêu đơn giản để chia tệp khách thành ba nhóm phục vụ báo cáo.",
+        "task": "Với mọi khách, tính tổng giá trị đơn Completed rồi gán một nhãn VIP, Tiềm năng hoặc Phổ thông.",
+        "rules": [
+          "Xét mọi thời điểm; khách chưa có đơn Completed có total_spend = 0.",
+          "VIP khi tổng từ 20.000.000 VND trở lên. Tiềm năng khi từ 5.000.000 đến dưới 20.000.000. Phổ thông khi dưới 5.000.000.",
+          "Giữ đúng nhãn tiếng Việt và mỗi khách một dòng. Quy tắc này được quy định sẵn trong bài, không yêu cầu tự đặt ngưỡng."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          },
+          {
+            "name": "segment",
+            "description": "Phân khúc khách hàng theo yêu cầu của bài."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-20",
       "number": "20",
       "track": "level-2",
       "title": "Báo cáo tương tác nội dung",
-      "concept": "Trung bình · Kết nối nhiều bảng",
-      "instruction": "Hãy thống kê số lượt tương tác của từng nội dung Marketing, kèm tên chiến dịch và tên kênh đăng tải. Những nội dung chưa có tương tác vẫn phải xuất hiện trong báo cáo.\n\nKết quả cần có các cột: content_id, title, campaign_name, channel_name, interaction_count. Mỗi nội dung một dòng, giữ nội dung 0 tương tác.",
+      "concept": "Với mỗi content_id, trả về tiêu đề, tên chiến dịch, tên kênh và số dòng interactions của nội dung đó.",
+      "instruction": "Đội nội dung cần một bảng kiểm kê bài đăng, chiến dịch, kênh đăng tải và số lượt tương tác đã ghi nhận.\n\nYêu cầu: Với mỗi content_id, trả về tiêu đề, tên chiến dịch, tên kênh và số dòng interactions của nội dung đó.\n\nKết quả cần có các cột: content_id, title, campaign_name, channel_name, interaction_count.\n\nQuy tắc:\nGiữ nội dung chưa có tương tác với interaction_count = 0.\nTính mọi loại tương tác và mọi thời điểm trong dữ liệu.\nMỗi nội dung một dòng, không trả riêng từng lượt tương tác.",
       "hint": "COUNT khóa tương tác thay COUNT(*) để nội dung chưa có tương tác nhận giá trị 0.",
       "answer": "SELECT\n    c.content_id,\n    c.title,\n    p.campaign_name,\n    h.channel_name,\n    COUNT(i.interaction_id) AS interaction_count\nFROM\n    content c\n    JOIN campaigns p ON p.campaign_id = c.campaign_id\n    JOIN channels h ON h.channel_id = c.channel_id\n    LEFT JOIN interactions i ON i.content_id = c.content_id\nGROUP BY\n    c.content_id,\n    c.title,\n    p.campaign_name,\n    h.channel_name;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18918,15 +19423,52 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội nội dung cần một bảng kiểm kê bài đăng, chiến dịch, kênh đăng tải và số lượt tương tác đã ghi nhận.",
+        "task": "Với mỗi content_id, trả về tiêu đề, tên chiến dịch, tên kênh và số dòng interactions của nội dung đó.",
+        "rules": [
+          "Giữ nội dung chưa có tương tác với interaction_count = 0.",
+          "Tính mọi loại tương tác và mọi thời điểm trong dữ liệu.",
+          "Mỗi nội dung một dòng, không trả riêng từng lượt tương tác."
+        ],
+        "outputs": [
+          {
+            "name": "content_id",
+            "description": "Mã nội dung marketing."
+          },
+          {
+            "name": "title",
+            "description": "Tiêu đề nội dung marketing."
+          },
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "channel_name",
+            "description": "Tên kênh marketing."
+          },
+          {
+            "name": "interaction_count",
+            "description": "Số lượt tương tác đã ghi nhận cho đối tượng trong bài."
+          }
+        ],
+        "sources": [
+          "channels",
+          "campaigns",
+          "content",
+          "interactions"
+        ]
+      }
     },
     {
       "id": "sql-marketing-21",
       "number": "21",
       "track": "level-3",
       "title": "Tăng trưởng doanh thu theo tháng",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Ban lãnh đạo muốn đánh giá hiệu quả kinh doanh trong năm 2026. Hãy tính doanh thu từng tháng, doanh thu tháng trước và tỷ lệ tăng trưởng so với tháng trước.\n\nKết quả cần có các cột: month_start, revenue, previous_revenue, growth_pct. Đủ 12 tháng 2026, tháng không bán = 0. Tháng 1 và tháng trước có doanh thu 0: growth_pct=NULL. Làm tròn 2 số thập phân.",
+      "concept": "Trả về đủ 12 tháng với doanh thu, doanh thu tháng trước và tỷ lệ tăng trưởng.",
+      "instruction": "Ban lãnh đạo muốn nhìn doanh thu từng tháng trong năm 2026 và mức tăng giảm so với tháng ngay trước đó.\n\nYêu cầu: Trả về đủ 12 tháng với doanh thu, doanh thu tháng trước và tỷ lệ tăng trưởng.\n\nKết quả cần có các cột: month_start, revenue, previous_revenue, growth_pct.\n\nQuy tắc:\nDoanh thu chỉ từ orders Completed, phân tháng theo order_date; tháng không có đơn phù hợp nhận revenue = 0.\nprevious_revenue lấy tháng lịch liền trước; tháng 1 không có dữ liệu trước trong bảng nên là NULL.\ngrowth_pct = 100 × (revenue − previous_revenue) / previous_revenue, làm tròn 2 chữ số thập phân.\nTháng đầu và trường hợp doanh thu tháng trước bằng 0 có tỷ lệ NULL. Không bỏ tháng trống rồi so với tháng bán hàng gần nhất.",
       "hint": "Tạo đủ lịch tháng rồi mới LAG; tháng vắng dữ liệu vẫn phải là tháng trước liền kề.",
       "answer": "WITH\n    months AS (\n        SELECT\n            CAST('20260101' AS DATE) month_start\n        UNION ALL\n        SELECT\n            DATEADD(month, 1, month_start)\n        FROM\n            months\n        WHERE\n            month_start < '20261201'\n    ),\n    r AS (\n        SELECT\n            DATEFROMPARTS(YEAR(order_date), MONTH(order_date), 1) month_start,\n            SUM(total_amount) revenue\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date >= '20260101'\n            AND order_date < '20270101'\n        GROUP BY\n            DATEFROMPARTS(YEAR(order_date), MONTH(order_date), 1)\n    ),\n    s AS (\n        SELECT\n            m.month_start,\n            COALESCE(r.revenue, 0) revenue\n        FROM\n            months m\n            LEFT JOIN r ON r.month_start = m.month_start\n    ),\n    p AS (\n        SELECT\n            *,\n            LAG(revenue) OVER (\n                ORDER BY\n                    month_start\n            ) previous_revenue\n        FROM\n            s\n    )\nSELECT\n    month_start,\n    revenue,\n    previous_revenue,\n    CAST(\n        100.0 * (revenue - previous_revenue) / NULLIF(previous_revenue, 0) AS DECIMAL(18, 2)\n    ) growth_pct\nFROM\n    p;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18946,15 +19488,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Ban lãnh đạo muốn nhìn doanh thu từng tháng trong năm 2026 và mức tăng giảm so với tháng ngay trước đó.",
+        "task": "Trả về đủ 12 tháng với doanh thu, doanh thu tháng trước và tỷ lệ tăng trưởng.",
+        "rules": [
+          "Doanh thu chỉ từ orders Completed, phân tháng theo order_date; tháng không có đơn phù hợp nhận revenue = 0.",
+          "previous_revenue lấy tháng lịch liền trước; tháng 1 không có dữ liệu trước trong bảng nên là NULL.",
+          "growth_pct = 100 × (revenue − previous_revenue) / previous_revenue, làm tròn 2 chữ số thập phân.",
+          "Tháng đầu và trường hợp doanh thu tháng trước bằng 0 có tỷ lệ NULL. Không bỏ tháng trống rồi so với tháng bán hàng gần nhất."
+        ],
+        "outputs": [
+          {
+            "name": "month_start",
+            "description": "Ngày đầu tháng báo cáo."
+          },
+          {
+            "name": "revenue",
+            "description": "Doanh thu phù hợp theo cấp tổng hợp trong đề, VND."
+          },
+          {
+            "name": "previous_revenue",
+            "description": "Doanh thu tháng lịch liền trước; tháng đầu là NULL, VND."
+          },
+          {
+            "name": "growth_pct",
+            "description": "Tỷ lệ tăng giảm so với tháng liền trước, %; mẫu số 0 hoặc thiếu trả NULL."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-22",
       "number": "22",
       "track": "level-3",
       "title": "Xếp hạng sản phẩm theo danh mục",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy tìm 3 sản phẩm có doanh thu cao nhất trong mỗi danh mục. Nếu có sản phẩm đồng hạng, hãy giữ nguyên thứ hạng tương ứng.\n\nKết quả cần có các cột: category_id, product_id, product_name, revenue, revenue_rank. Chỉ sản phẩm đã bán qua đơn Completed; dùng RANK, giữ các dòng có hạng <=3, không ép đúng 3 dòng khi hòa.",
+      "concept": "Tính doanh thu sản phẩm từ đơn Completed, xếp hạng trong danh mục và giữ revenue_rank <= 3.",
+      "instruction": "Mỗi quản lý ngành hàng cần danh sách sản phẩm dẫn đầu doanh thu trong danh mục của mình, có giữ các trường hợp đồng hạng.\n\nYêu cầu: Tính doanh thu sản phẩm từ đơn Completed, xếp hạng trong danh mục và giữ revenue_rank <= 3.\n\nKết quả cần có các cột: category_id, product_id, product_name, revenue, revenue_rank.\n\nQuy tắc:\nDoanh thu dòng = quantity × unit_price − discount; xét mọi thời điểm.\nChỉ sản phẩm có dòng bán qua đơn Completed. Không đưa sản phẩm chưa bán vào bảng xếp hạng.\nDùng quy tắc RANK: bằng doanh thu thì cùng hạng, hạng sau bỏ số tương ứng. Vì đồng hạng, kết quả không nhất thiết đúng 3 sản phẩm.\nKhông dùng product_id để phá hòa trong hạng doanh thu.",
       "hint": "Tổng hợp doanh thu từng sản phẩm trước; không đưa product_id vào ORDER BY của RANK vì sẽ phá đồng hạng.",
       "answer": "WITH\n    sales AS (\n        SELECT\n            p.product_id,\n            p.product_name,\n            p.category_id,\n            SUM(i.quantity * i.unit_price - i.discount) revenue\n        FROM\n            products p\n            JOIN order_items i ON i.product_id = p.product_id\n            JOIN orders o ON o.order_id = i.order_id\n            AND o.status = 'Completed'\n        GROUP BY\n            p.product_id,\n            p.product_name,\n            p.category_id\n    ),\n    r AS (\n        SELECT\n            *,\n            RANK() OVER (\n                PARTITION BY\n                    category_id\n                ORDER BY\n                    revenue DESC\n            ) revenue_rank\n        FROM\n            sales\n    )\nSELECT\n    category_id,\n    product_id,\n    product_name,\n    revenue,\n    revenue_rank\nFROM\n    r\nWHERE\n    revenue_rank <= 3;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -18974,15 +19547,52 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Mỗi quản lý ngành hàng cần danh sách sản phẩm dẫn đầu doanh thu trong danh mục của mình, có giữ các trường hợp đồng hạng.",
+        "task": "Tính doanh thu sản phẩm từ đơn Completed, xếp hạng trong danh mục và giữ revenue_rank <= 3.",
+        "rules": [
+          "Doanh thu dòng = quantity × unit_price − discount; xét mọi thời điểm.",
+          "Chỉ sản phẩm có dòng bán qua đơn Completed. Không đưa sản phẩm chưa bán vào bảng xếp hạng.",
+          "Dùng quy tắc RANK: bằng doanh thu thì cùng hạng, hạng sau bỏ số tương ứng. Vì đồng hạng, kết quả không nhất thiết đúng 3 sản phẩm.",
+          "Không dùng product_id để phá hòa trong hạng doanh thu."
+        ],
+        "outputs": [
+          {
+            "name": "category_id",
+            "description": "Mã danh mục sản phẩm."
+          },
+          {
+            "name": "product_id",
+            "description": "Mã sản phẩm."
+          },
+          {
+            "name": "product_name",
+            "description": "Tên sản phẩm."
+          },
+          {
+            "name": "revenue",
+            "description": "Doanh thu phù hợp theo cấp tổng hợp trong đề, VND."
+          },
+          {
+            "name": "revenue_rank",
+            "description": "Hạng doanh thu sản phẩm trong danh mục theo RANK."
+          }
+        ],
+        "sources": [
+          "products",
+          "orders",
+          "order_items"
+        ]
+      }
     },
     {
       "id": "sql-marketing-23",
       "number": "23",
       "track": "level-3",
       "title": "Phân tích khách hàng quay lại",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy tìm những khách hàng có ít nhất 2 đơn hàng hoàn thành và tính số ngày giữa đơn hàng hoàn thành đầu tiên và đơn hàng hoàn thành thứ hai.\n\nKết quả cần có các cột: customer_id, full_name, first_order_date, second_order_date, days_to_second. Đơn Completed sắp theo order_date rồi order_id. Tính DATEDIFF(day); bỏ khách chưa có lần 2.",
+      "concept": "Với khách có ít nhất hai đơn Completed, lấy ngày mua đầu, ngày mua thứ hai và chênh lệch ngày.",
+      "instruction": "Đội chăm sóc muốn biết khách quay lại mua lần thứ hai sau lần mua đầu bao nhiêu ngày.\n\nYêu cầu: Với khách có ít nhất hai đơn Completed, lấy ngày mua đầu, ngày mua thứ hai và chênh lệch ngày.\n\nKết quả cần có các cột: customer_id, full_name, first_order_date, second_order_date, days_to_second.\n\nQuy tắc:\nXét mọi thời điểm; sắp đơn của từng khách theo order_date tăng dần, rồi order_id tăng dần.\ndays_to_second dùng DATEDIFF(day, first_order_date, second_order_date). Hai đơn cùng ngày có thể cho khoảng cách 0 ngày.\nChỉ trả về khách có lần thứ hai; mỗi khách một dòng.",
       "hint": "Đánh số các đơn của mỗi khách; mã đơn là khóa phụ khi hai đơn cùng thời điểm.",
       "answer": "WITH\n    r AS (\n        SELECT\n            customer_id,\n            order_date,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    customer_id\n                ORDER BY\n                    order_date,\n                    order_id\n            ) rn\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n    ),\n    d AS (\n        SELECT\n            customer_id,\n            MAX(\n                CASE\n                    WHEN rn = 1 THEN order_date\n                END\n            ) first_order_date,\n            MAX(\n                CASE\n                    WHEN rn = 2 THEN order_date\n                END\n            ) second_order_date\n        FROM\n            r\n        GROUP BY\n            customer_id\n    )\nSELECT\n    c.customer_id,\n    c.full_name,\n    d.first_order_date,\n    d.second_order_date,\n    DATEDIFF(day, d.first_order_date, d.second_order_date) days_to_second\nFROM\n    d\n    JOIN customers c ON c.customer_id = d.customer_id\nWHERE\n    d.second_order_date IS NOT NULL;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19002,15 +19612,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc muốn biết khách quay lại mua lần thứ hai sau lần mua đầu bao nhiêu ngày.",
+        "task": "Với khách có ít nhất hai đơn Completed, lấy ngày mua đầu, ngày mua thứ hai và chênh lệch ngày.",
+        "rules": [
+          "Xét mọi thời điểm; sắp đơn của từng khách theo order_date tăng dần, rồi order_id tăng dần.",
+          "days_to_second dùng DATEDIFF(day, first_order_date, second_order_date). Hai đơn cùng ngày có thể cho khoảng cách 0 ngày.",
+          "Chỉ trả về khách có lần thứ hai; mỗi khách một dòng."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "first_order_date",
+            "description": "Thời điểm đơn Completed đầu tiên phù hợp."
+          },
+          {
+            "name": "second_order_date",
+            "description": "Thời điểm đơn Completed thứ hai theo thứ tự của bài."
+          },
+          {
+            "name": "days_to_second",
+            "description": "Số ngày giữa đơn Completed đầu và thứ hai."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-24",
       "number": "24",
       "track": "level-3",
       "title": "Phân tích tỷ lệ chuyển đổi Lead",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Mỗi chiến dịch có nhiều Lead với các trạng thái khác nhau. Giả sử trạng thái Converted biểu thị Lead đã chuyển đổi thành công, hãy tính số Lead, số Lead chuyển đổi và tỷ lệ chuyển đổi của từng chiến dịch.\n\nKết quả cần có các cột: campaign_id, campaign_name, lead_count, converted_leads, conversion_pct. Gồm chiến dịch 0 lead; tỷ lệ phần trăm 2 số thập phân, NULL nếu 0 lead.",
+      "concept": "Với mọi campaign_id, đếm lead, đếm lead có status = 'Converted' và tính tỷ lệ chuyển đổi.",
+      "instruction": "Quản lý chiến dịch muốn biết tỷ lệ khách tiềm năng được chuyển trạng thái thành công trong từng chiến dịch.\n\nYêu cầu: Với mọi campaign_id, đếm lead, đếm lead có status = 'Converted' và tính tỷ lệ chuyển đổi.\n\nKết quả cần có các cột: campaign_id, campaign_name, lead_count, converted_leads, conversion_pct.\n\nQuy tắc:\nLead được tính theo từng dòng marketing_leads, không khử trùng theo khách.\nGiữ chiến dịch chưa có lead với lead_count và converted_leads bằng 0.\nconversion_pct = 100 × converted_leads / lead_count, làm tròn 2 chữ số thập phân; không có lead thì tỷ lệ NULL.\nXét toàn bộ dữ liệu, không tự nối đơn hàng để xác định chuyển đổi.",
       "hint": "Chuyển đổi tính theo bản ghi lead, không phải số khách hàng phân biệt; chia cho NULLIF(mẫu số,0).",
       "answer": "SELECT\n    c.campaign_id,\n    c.campaign_name,\n    COUNT(l.lead_id) lead_count,\n    SUM(\n        CASE\n            WHEN l.status = 'Converted' THEN 1\n            ELSE 0\n        END\n    ) converted_leads,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN l.status = 'Converted' THEN 1\n                ELSE 0\n            END\n        ) / NULLIF(COUNT(l.lead_id), 0) AS DECIMAL(18, 2)\n    ) conversion_pct\nFROM\n    campaigns c\n    LEFT JOIN marketing_leads l ON l.campaign_id = c.campaign_id\nGROUP BY\n    c.campaign_id,\n    c.campaign_name;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19030,15 +19675,51 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Quản lý chiến dịch muốn biết tỷ lệ khách tiềm năng được chuyển trạng thái thành công trong từng chiến dịch.",
+        "task": "Với mọi campaign_id, đếm lead, đếm lead có status = 'Converted' và tính tỷ lệ chuyển đổi.",
+        "rules": [
+          "Lead được tính theo từng dòng marketing_leads, không khử trùng theo khách.",
+          "Giữ chiến dịch chưa có lead với lead_count và converted_leads bằng 0.",
+          "conversion_pct = 100 × converted_leads / lead_count, làm tròn 2 chữ số thập phân; không có lead thì tỷ lệ NULL.",
+          "Xét toàn bộ dữ liệu, không tự nối đơn hàng để xác định chuyển đổi."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_id",
+            "description": "Mã chiến dịch."
+          },
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "lead_count",
+            "description": "Số dòng lead thuộc đối tượng đang xét."
+          },
+          {
+            "name": "converted_leads",
+            "description": "Số dòng lead có trạng thái Converted trong phạm vi bài."
+          },
+          {
+            "name": "conversion_pct",
+            "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+          }
+        ],
+        "sources": [
+          "campaigns",
+          "marketing_leads"
+        ]
+      }
     },
     {
       "id": "sql-marketing-25",
       "number": "25",
       "track": "level-3",
       "title": "Chiến dịch có chi phí trên mỗi Lead thấp nhất",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy xác định tổng chi phí từng chiến dịch, số Lead thu được và chi phí trung bình để tạo ra một Lead (CPL). Xếp hạng các chiến dịch có CPL thấp nhất.\n\nKết quả cần có các cột: campaign_id, campaign_name, total_spend, lead_count, cpl, cpl_rank. Chỉ chiến dịch có lead; tổng chi phí thiếu = 0; CPL 2 số thập phân. RANK theo CPL tăng dần, hòa giữ cùng hạng.",
+      "concept": "Theo chiến dịch có lead, tính tổng chi phí, số lead, CPL và hạng CPL từ thấp đến cao.",
+      "instruction": "Đội marketing muốn so sánh chi phí tạo ra một lead giữa các chiến dịch để chọn những chiến dịch cần đọc sâu hơn.\n\nYêu cầu: Theo chiến dịch có lead, tính tổng chi phí, số lead, CPL và hạng CPL từ thấp đến cao.\n\nKết quả cần có các cột: campaign_id, campaign_name, total_spend, lead_count, cpl, cpl_rank.\n\nQuy tắc:\nCPL nghĩa là chi phí trên một lead: total_spend / lead_count, làm tròn 2 chữ số thập phân.\nChi phí cộng từ campaign_channels; lead đếm dòng marketing_leads. Tổng hợp hai nguồn riêng để không nhân chi phí theo số lead.\nChỉ chiến dịch có ít nhất một lead; thiếu chi phí thì total_spend = 0.\nDùng RANK theo giá trị CPL trả về tăng dần; bằng CPL thì cùng hạng và hạng sau bỏ số tương ứng.",
       "hint": "Chi phí và lead là hai quan hệ 1–N độc lập; tổng hợp riêng để không nhân đôi chi phí.",
       "answer": "WITH\n    s AS (\n        SELECT\n            campaign_id,\n            SUM(spend) total_spend\n        FROM\n            campaign_channels\n        GROUP BY\n            campaign_id\n    ),\n    l AS (\n        SELECT\n            campaign_id,\n            COUNT(*) lead_count\n        FROM\n            marketing_leads\n        GROUP BY\n            campaign_id\n    ),\n    b AS (\n        SELECT\n            c.campaign_id,\n            c.campaign_name,\n            COALESCE(s.total_spend, 0) total_spend,\n            l.lead_count,\n            CAST(\n                COALESCE(s.total_spend, 0) / NULLIF(l.lead_count, 0) AS DECIMAL(18, 2)\n            ) cpl\n        FROM\n            campaigns c\n            JOIN l ON l.campaign_id = c.campaign_id\n            LEFT JOIN s ON s.campaign_id = c.campaign_id\n    )\nSELECT\n    *,\n    RANK() OVER (\n        ORDER BY\n            cpl\n    ) cpl_rank\nFROM\n    b;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19058,15 +19739,57 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn so sánh chi phí tạo ra một lead giữa các chiến dịch để chọn những chiến dịch cần đọc sâu hơn.",
+        "task": "Theo chiến dịch có lead, tính tổng chi phí, số lead, CPL và hạng CPL từ thấp đến cao.",
+        "rules": [
+          "CPL nghĩa là chi phí trên một lead: total_spend / lead_count, làm tròn 2 chữ số thập phân.",
+          "Chi phí cộng từ campaign_channels; lead đếm dòng marketing_leads. Tổng hợp hai nguồn riêng để không nhân chi phí theo số lead.",
+          "Chỉ chiến dịch có ít nhất một lead; thiếu chi phí thì total_spend = 0.",
+          "Dùng RANK theo giá trị CPL trả về tăng dần; bằng CPL thì cùng hạng và hạng sau bỏ số tương ứng."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_id",
+            "description": "Mã chiến dịch."
+          },
+          {
+            "name": "campaign_name",
+            "description": "Tên chiến dịch."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng chi phí chiến dịch, VND."
+          },
+          {
+            "name": "lead_count",
+            "description": "Số dòng lead thuộc đối tượng đang xét."
+          },
+          {
+            "name": "cpl",
+            "description": "Chi phí trên một lead, VND/lead; chưa có lead trả NULL."
+          },
+          {
+            "name": "cpl_rank",
+            "description": "Hạng CPL từ thấp đến cao theo RANK."
+          }
+        ],
+        "example": "Chiến dịch có 2 dòng chi phí tổng 6 triệu và 3 lead thì CPL là 2 triệu. Nếu nối hai dòng chi phí với ba lead rồi cộng, chi phí sẽ bị lặp ba lần.",
+        "sources": [
+          "campaigns",
+          "marketing_leads",
+          "campaign_channels"
+        ]
+      }
     },
     {
       "id": "sql-marketing-26",
       "number": "26",
       "track": "level-3",
       "title": "Phân tích Pareto 80/20",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Marketing nghi ngờ phần lớn doanh thu đến từ một nhóm nhỏ khách hàng. Hãy xếp hạng khách hàng theo tổng chi tiêu và tính tỷ trọng doanh thu tích lũy để xác định nhóm khách hàng tạo ra 80% doanh thu.\n\nKết quả cần có các cột: customer_id, full_name, total_spend, spend_rank, cumulative_pct, in_top_80. Khách có đơn Completed đến hết 22/10/2026. ROW_NUMBER theo chi tiêu giảm, hòa customer_id tăng. Tỷ lệ tích lũy 2 số; in_top_80=1 nếu tổng trước khách này <80%, bao gồm khách vượt ngưỡng.",
+      "concept": "Xếp khách theo tổng chi tiêu giảm dần, tính phần trăm doanh thu tích lũy và đánh dấu nhóm cần thiết để đạt ít nhất 80% doanh thu.",
+      "instruction": "Quản lý muốn kiểm tra doanh thu có tập trung vào một nhóm nhỏ khách hàng hay không, với ranh giới tích lũy 80%.\n\nYêu cầu: Xếp khách theo tổng chi tiêu giảm dần, tính phần trăm doanh thu tích lũy và đánh dấu nhóm cần thiết để đạt ít nhất 80% doanh thu.\n\nKết quả cần có các cột: customer_id, full_name, total_spend, spend_rank, cumulative_pct, in_top_80.\n\nQuy tắc:\nChỉ khách có đơn Completed với order_date trước 23/10/2026, tức gồm cả ngày 22/10.\nspend_rank là số thứ tự không trùng: tổng chi tiêu giảm dần, customer_id tăng dần khi bằng nhau.\ncumulative_pct là 100 × tổng chi tiêu đến khách hiện tại / tổng chi tiêu mọi khách, làm tròn 2 chữ số thập phân.\nin_top_80 = 1 khi tổng chi tiêu trước khách hiện tại còn dưới 80% tổng doanh thu. Vì vậy phải tính cả khách làm tổng lần đầu vượt 80%, không cắt ngay ở dòng có cumulative_pct <= 80.",
       "hint": "Cần tính tỷ lệ cộng dồn và cả tổng trước dòng hiện tại; khách vượt ngưỡng vẫn cần để đạt đủ 80%.",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            COUNT(*) frequency,\n            SUM(total_amount) monetary,\n            MIN(order_date) first_order_date,\n            MAX(order_date) last_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    ),\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                ORDER BY\n                    monetary DESC,\n                    customer_id\n            ) spend_rank,\n            SUM(monetary) OVER (\n                ORDER BY\n                    monetary DESC,\n                    customer_id ROWS UNBOUNDED PRECEDING\n            ) cumulative,\n            SUM(monetary) OVER () total\n        FROM\n            s\n    )\nSELECT\n    r.customer_id,\n    c.full_name,\n    r.monetary total_spend,\n    r.spend_rank,\n    CAST(\n        100.0 * r.cumulative / NULLIF(r.total, 0) AS DECIMAL(18, 2)\n    ) cumulative_pct,\n    CASE\n        WHEN 1.0 * (r.cumulative - r.monetary) / NULLIF(r.total, 0) < 0.8 THEN 1\n        ELSE 0\n    END in_top_80\nFROM\n    r\n    JOIN customers c ON c.customer_id = r.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19086,15 +19809,56 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Quản lý muốn kiểm tra doanh thu có tập trung vào một nhóm nhỏ khách hàng hay không, với ranh giới tích lũy 80%.",
+        "task": "Xếp khách theo tổng chi tiêu giảm dần, tính phần trăm doanh thu tích lũy và đánh dấu nhóm cần thiết để đạt ít nhất 80% doanh thu.",
+        "rules": [
+          "Chỉ khách có đơn Completed với order_date trước 23/10/2026, tức gồm cả ngày 22/10.",
+          "spend_rank là số thứ tự không trùng: tổng chi tiêu giảm dần, customer_id tăng dần khi bằng nhau.",
+          "cumulative_pct là 100 × tổng chi tiêu đến khách hiện tại / tổng chi tiêu mọi khách, làm tròn 2 chữ số thập phân.",
+          "in_top_80 = 1 khi tổng chi tiêu trước khách hiện tại còn dưới 80% tổng doanh thu. Vì vậy phải tính cả khách làm tổng lần đầu vượt 80%, không cắt ngay ở dòng có cumulative_pct <= 80."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          },
+          {
+            "name": "spend_rank",
+            "description": "Số thứ tự khách theo tổng tiền mua giảm dần, không trùng."
+          },
+          {
+            "name": "cumulative_pct",
+            "description": "Tỷ trọng tiền mua cộng dồn đến khách hiện tại trên tổng doanh thu, %."
+          },
+          {
+            "name": "in_top_80",
+            "description": "1 nếu khách cần nằm trong nhóm để đạt ngưỡng 80%; ngược lại 0."
+          }
+        ],
+        "example": "Sau khách thứ nhất tổng tích lũy là 70%, sau khách thứ hai là 85%: cả hai đều thuộc nhóm cần để đạt ngưỡng 80%.",
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-27",
       "number": "27",
       "track": "level-3",
-      "title": "RFM Analysis",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy phân tích khách hàng theo ba tiêu chí: số ngày kể từ lần mua gần nhất (Recency), số lần mua hàng (Frequency) và tổng số tiền chi tiêu (Monetary). Sau đó chia mỗi chỉ số thành 5 nhóm điểm để hỗ trợ phân khúc khách hàng.\n\nKết quả cần có các cột: customer_id, recency_days, frequency, monetary, r_score, f_score, m_score. Chỉ khách có đơn Completed đến hết 22/10/2026. Điểm 5 tốt nhất: Recency nhỏ, Frequency/Monetary lớn. NTILE(5), phá hòa bằng customer_id tăng dần.",
+      "title": "Mức độ gần đây, tần suất và giá trị mua (RFM)",
+      "concept": "Tính ba chỉ số RFM và chia mỗi chỉ số thành 5 nhóm điểm cho các khách đã mua thành công.",
+      "instruction": "Đội chăm sóc muốn mô tả khách theo mức độ gần đây, số lần mua và giá trị mua để chuẩn bị phân nhóm liên hệ.\n\nYêu cầu: Tính ba chỉ số RFM và chia mỗi chỉ số thành 5 nhóm điểm cho các khách đã mua thành công.\n\nKết quả cần có các cột: customer_id, recency_days, frequency, monetary, r_score, f_score, m_score.\n\nQuy tắc:\nChỉ đơn Completed trước 23/10/2026. Recency là số ngày từ lần mua gần nhất đến 23/10/2026; Frequency là số đơn; Monetary là tổng total_amount.\nChia bằng NTILE(5): Recency xếp giảm dần, Frequency và Monetary xếp tăng dần; khi bằng nhau dùng customer_id tăng dần.\nĐiểm 5 là nhóm cao nhất: mua gần đây hơn, nhiều đơn hơn hoặc chi nhiều hơn. Chỉ người có đơn phù hợp được chấm điểm.\nMỗi khách một dòng, chưa yêu cầu gán nhãn hành vi từ tổng điểm.",
       "hint": "Tính RFM ở cấp khách hàng rồi mới chia NTILE. Đảo thứ tự Recency để khách mua gần nhận điểm cao.",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            COUNT(*) frequency,\n            SUM(total_amount) monetary,\n            MIN(order_date) first_order_date,\n            MAX(order_date) last_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    ),\n    r AS (\n        SELECT\n            customer_id,\n            DATEDIFF(day, CAST(last_order_date AS DATE), '20261022') recency_days,\n            frequency,\n            monetary\n        FROM\n            s\n    ),\n    scores AS (\n        SELECT\n            *,\n            NTILE(5) OVER (\n                ORDER BY\n                    recency_days DESC,\n                    customer_id\n            ) r_score,\n            NTILE(5) OVER (\n                ORDER BY\n                    frequency,\n                    customer_id\n            ) f_score,\n            NTILE(5) OVER (\n                ORDER BY\n                    monetary,\n                    customer_id\n            ) m_score\n        FROM\n            r\n    )\nSELECT\n    customer_id,\n    recency_days,\n    frequency,\n    monetary,\n    r_score,\n    f_score,\n    m_score\nFROM\n    scores;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19114,15 +19878,58 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc muốn mô tả khách theo mức độ gần đây, số lần mua và giá trị mua để chuẩn bị phân nhóm liên hệ.",
+        "task": "Tính ba chỉ số RFM và chia mỗi chỉ số thành 5 nhóm điểm cho các khách đã mua thành công.",
+        "rules": [
+          "Chỉ đơn Completed trước 23/10/2026. Recency là số ngày từ lần mua gần nhất đến 23/10/2026; Frequency là số đơn; Monetary là tổng total_amount.",
+          "Chia bằng NTILE(5): Recency xếp giảm dần, Frequency và Monetary xếp tăng dần; khi bằng nhau dùng customer_id tăng dần.",
+          "Điểm 5 là nhóm cao nhất: mua gần đây hơn, nhiều đơn hơn hoặc chi nhiều hơn. Chỉ người có đơn phù hợp được chấm điểm.",
+          "Mỗi khách một dòng, chưa yêu cầu gán nhãn hành vi từ tổng điểm."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "recency_days",
+            "description": "Số ngày từ lần mua Completed cuối đến 23/10/2026."
+          },
+          {
+            "name": "frequency",
+            "description": "Số đơn Completed phù hợp của khách."
+          },
+          {
+            "name": "monetary",
+            "description": "Tổng giá trị đơn Completed của khách theo phạm vi bài, VND."
+          },
+          {
+            "name": "r_score",
+            "description": "Điểm mức độ gần đây theo cách chia nhóm trong đề; điểm cao là giao dịch gần hơn."
+          },
+          {
+            "name": "f_score",
+            "description": "Điểm tần suất theo cách chia nhóm trong đề; điểm cao là có nhiều lượt hơn."
+          },
+          {
+            "name": "m_score",
+            "description": "Điểm giá trị theo cách chia nhóm trong đề; điểm cao là tổng tiền lớn hơn."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-28",
       "number": "28",
       "track": "level-3",
       "title": "Nhận diện khách hàng có nguy cơ rời bỏ",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy tìm những khách hàng từng mua ít nhất 2 đơn hàng hoàn thành nhưng không có đơn hàng hoàn thành nào trong 90 ngày gần nhất, tính đến ngày 22/10/2026.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, last_order_date. Đủ >=2 đơn Completed đến hết 22/10/2026; không mua từ 25/07/2026 00:00 (DATEADD(day,-90,23/10/2026)) đến trước 23/10/2026.",
+      "concept": "Lấy các khách có ít nhất hai đơn Completed tính đến hết 22/10/2026 nhưng không có đơn Completed trong cửa sổ gần nhất.",
+      "instruction": "Đội chăm sóc cần danh sách khách từng mua nhiều lần nhưng đã không mua lại trong 90 ngày gần nhất để xem xét liên hệ.\n\nYêu cầu: Lấy các khách có ít nhất hai đơn Completed tính đến hết 22/10/2026 nhưng không có đơn Completed trong cửa sổ gần nhất.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, last_order_date.\n\nQuy tắc:\nĐơn được xét có order_date < 23/10/2026. completed_orders là số đơn phù hợp toàn lịch sử đến mốc đó; last_order_date là lần gần nhất.\nCửa sổ 90 ngày là từ 25/07/2026 00:00 đến trước 23/10/2026.\nChỉ giữ khách có completed_orders >= 2 và không mua trong cửa sổ này. Đây là nhóm cần rà soát, chưa kết luận chắc chắn đã rời bỏ.",
       "hint": "Dùng cận trên loại trừ 23/10 để gồm cả ngày 22/10; cửa sổ 90 ngày bắt đầu bằng DATEADD(day,-90,cận trên).",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            COUNT(*) frequency,\n            SUM(total_amount) monetary,\n            MIN(order_date) first_order_date,\n            MAX(order_date) last_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    )\nSELECT\n    s.customer_id,\n    c.full_name,\n    s.frequency completed_orders,\n    s.last_order_date\nFROM\n    s\n    JOIN customers c ON c.customer_id = s.customer_id\nWHERE\n    s.frequency >= 2\n    AND s.last_order_date < DATEADD(day, -90, CAST('20261023' AS DATE));",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19142,15 +19949,46 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc cần danh sách khách từng mua nhiều lần nhưng đã không mua lại trong 90 ngày gần nhất để xem xét liên hệ.",
+        "task": "Lấy các khách có ít nhất hai đơn Completed tính đến hết 22/10/2026 nhưng không có đơn Completed trong cửa sổ gần nhất.",
+        "rules": [
+          "Đơn được xét có order_date < 23/10/2026. completed_orders là số đơn phù hợp toàn lịch sử đến mốc đó; last_order_date là lần gần nhất.",
+          "Cửa sổ 90 ngày là từ 25/07/2026 00:00 đến trước 23/10/2026.",
+          "Chỉ giữ khách có completed_orders >= 2 và không mua trong cửa sổ này. Đây là nhóm cần rà soát, chưa kết luận chắc chắn đã rời bỏ."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "last_order_date",
+            "description": "Thời điểm đơn Completed gần nhất phù hợp."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-29",
       "number": "29",
       "track": "level-3",
       "title": "Phân tích hiệu suất nội dung",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy tính tổng lượt tương tác của từng nội dung Marketing và xếp hạng nội dung trong phạm vi từng kênh. Hiển thị cả những nội dung không có tương tác.\n\nKết quả cần có các cột: channel_id, content_id, title, interaction_count, interaction_rank. Gồm nội dung 0 tương tác. RANK giảm dần số tương tác trong từng kênh, giữ đồng hạng.",
+      "concept": "Với mọi nội dung, đếm số interactions và xếp hạng số tương tác giảm dần trong channel_id.",
+      "instruction": "Đội nội dung muốn biết bài đăng nào có nhiều tương tác nhất trong từng kênh để chọn mẫu phân tích.\n\nYêu cầu: Với mọi nội dung, đếm số interactions và xếp hạng số tương tác giảm dần trong channel_id.\n\nKết quả cần có các cột: channel_id, content_id, title, interaction_count, interaction_rank.\n\nQuy tắc:\nGiữ nội dung chưa có tương tác với interaction_count = 0, xét mọi loại tương tác và thời điểm.\nDùng RANK: bằng số tương tác thì cùng hạng, hạng sau bỏ số tương ứng.\nMỗi content_id một dòng; không chỉ trả về ba hạng đầu ở bài này.",
       "hint": "Tổng hợp tương tác từng nội dung trước khi xếp hạng trong kênh.",
       "answer": "WITH\n    c AS (\n        SELECT\n            p.channel_id,\n            p.content_id,\n            p.title,\n            COUNT(i.interaction_id) interaction_count\n        FROM\n            content p\n            LEFT JOIN interactions i ON i.content_id = p.content_id\n        GROUP BY\n            p.channel_id,\n            p.content_id,\n            p.title\n    )\nSELECT\n    *,\n    RANK() OVER (\n        PARTITION BY\n            channel_id\n        ORDER BY\n            interaction_count DESC\n    ) interaction_rank\nFROM\n    c;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19170,15 +20008,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội nội dung muốn biết bài đăng nào có nhiều tương tác nhất trong từng kênh để chọn mẫu phân tích.",
+        "task": "Với mọi nội dung, đếm số interactions và xếp hạng số tương tác giảm dần trong channel_id.",
+        "rules": [
+          "Giữ nội dung chưa có tương tác với interaction_count = 0, xét mọi loại tương tác và thời điểm.",
+          "Dùng RANK: bằng số tương tác thì cùng hạng, hạng sau bỏ số tương ứng.",
+          "Mỗi content_id một dòng; không chỉ trả về ba hạng đầu ở bài này."
+        ],
+        "outputs": [
+          {
+            "name": "channel_id",
+            "description": "Mã kênh marketing."
+          },
+          {
+            "name": "content_id",
+            "description": "Mã nội dung marketing."
+          },
+          {
+            "name": "title",
+            "description": "Tiêu đề nội dung marketing."
+          },
+          {
+            "name": "interaction_count",
+            "description": "Số lượt tương tác đã ghi nhận cho đối tượng trong bài."
+          },
+          {
+            "name": "interaction_rank",
+            "description": "Hạng số lượt tương tác trong kênh theo RANK."
+          }
+        ],
+        "sources": [
+          "content",
+          "interactions"
+        ]
+      }
     },
     {
       "id": "sql-marketing-30",
       "number": "30",
       "track": "level-3",
-      "title": "Cohort khách hàng mới",
-      "concept": "Khó · Phân tích Marketing",
-      "instruction": "Hãy nhóm khách hàng theo tháng đăng ký tài khoản. Với mỗi nhóm, thống kê số khách hàng và số người phát sinh đơn hàng hoàn thành đầu tiên trong vòng 30 ngày kể từ ngày đăng ký.\n\nKết quả cần có các cột: cohort_month, customers, activated_30d, activation_pct. Nhóm theo tháng đăng ký năm 2026. Đơn Completed đầu tiên phải >=created_at và <DATEADD(day,30,created_at). Tỷ lệ phần trăm 2 số.",
+      "title": "Mua lần đầu trong 30 ngày từ đăng ký",
+      "concept": "Nhóm khách đăng ký năm 2026 theo tháng, đếm tổng khách và số có lần mua Completed đầu tiên trong cửa sổ 30 ngày.",
+      "instruction": "Đội tăng trưởng muốn biết người đăng ký trong từng tháng có phát sinh lần mua đầu trong 30 ngày đầu hay không.\n\nYêu cầu: Nhóm khách đăng ký năm 2026 theo tháng, đếm tổng khách và số có lần mua Completed đầu tiên trong cửa sổ 30 ngày.\n\nKết quả cần có các cột: cohort_month, customers, activated_30d, activation_pct.\n\nQuy tắc:\nChỉ customers.created_at từ 01/01/2026 đến trước 01/01/2027; mỗi khách thuộc một cohort_month.\nTìm lần mua Completed đầu tiên của khách trong dữ liệu. Chỉ tính kích hoạt nếu thời điểm đó >= created_at và < created_at cộng 30 ngày.\nGiữ khách chưa mua trong mẫu số. activation_pct = 100 × activated_30d / customers, làm tròn 2 chữ số thập phân.\nBài này dùng các sự kiện mua đang có để kiểm tra cửa sổ, không tự thêm điều kiện loại nhóm đăng ký chưa đủ thời gian theo dõi.",
       "hint": "Lấy lần mua hoàn thành đầu tiên cho mỗi khách; phải bảo toàn khách chưa mua trong mẫu số.",
       "answer": "WITH\n    firsts AS (\n        SELECT\n            customer_id,\n            MIN(order_date) first_order\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n        GROUP BY\n            customer_id\n    ),\n    b AS (\n        SELECT\n            DATEFROMPARTS(YEAR(c.created_at), MONTH(c.created_at), 1) cohort_month,\n            CASE\n                WHEN f.first_order >= c.created_at\n                AND f.first_order < DATEADD(day, 30, c.created_at) THEN 1\n                ELSE 0\n            END activated\n        FROM\n            customers c\n            LEFT JOIN firsts f ON f.customer_id = c.customer_id\n        WHERE\n            c.created_at >= '20260101'\n            AND c.created_at < '20270101'\n    )\nSELECT\n    cohort_month,\n    COUNT(*) customers,\n    SUM(activated) activated_30d,\n    CAST(\n        100.0 * SUM(activated) / COUNT(*) AS DECIMAL(18, 2)\n    ) activation_pct\nFROM\n    b\nGROUP BY\n    cohort_month;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19198,15 +20071,47 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội tăng trưởng muốn biết người đăng ký trong từng tháng có phát sinh lần mua đầu trong 30 ngày đầu hay không.",
+        "task": "Nhóm khách đăng ký năm 2026 theo tháng, đếm tổng khách và số có lần mua Completed đầu tiên trong cửa sổ 30 ngày.",
+        "rules": [
+          "Chỉ customers.created_at từ 01/01/2026 đến trước 01/01/2027; mỗi khách thuộc một cohort_month.",
+          "Tìm lần mua Completed đầu tiên của khách trong dữ liệu. Chỉ tính kích hoạt nếu thời điểm đó >= created_at và < created_at cộng 30 ngày.",
+          "Giữ khách chưa mua trong mẫu số. activation_pct = 100 × activated_30d / customers, làm tròn 2 chữ số thập phân.",
+          "Bài này dùng các sự kiện mua đang có để kiểm tra cửa sổ, không tự thêm điều kiện loại nhóm đăng ký chưa đủ thời gian theo dõi."
+        ],
+        "outputs": [
+          {
+            "name": "cohort_month",
+            "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+          },
+          {
+            "name": "customers",
+            "description": "Số khách hàng thuộc nhóm đang xét."
+          },
+          {
+            "name": "activated_30d",
+            "description": "Số khách có lần mua đầu trong 30 ngày từ đăng ký."
+          },
+          {
+            "name": "activation_pct",
+            "description": "Tỷ lệ người được kích hoạt trên số người trong mẫu số của bài, %."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-31",
       "number": "31",
       "track": "level-4",
-      "title": "Customer Lifetime Value (CLV)",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Hãy tính tổng giá trị mua hàng đã hoàn thành của từng khách hàng, số lần mua, giá trị đơn hàng trung bình và khoảng thời gian từ lần mua đầu tiên đến lần mua gần nhất. Dựa trên kết quả, xác định những khách hàng mang lại giá trị cao nhất.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend, average_order_value, active_days. Khách có đơn Completed đến hết 22/10/2026; active_days=DATEDIFF(day,lần đầu,lần cuối). AOV 2 số thập phân.",
+      "title": "Giá trị mua hàng tích lũy của từng khách",
+      "concept": "Với mỗi khách có đơn Completed trước mốc báo cáo, tính số đơn, tổng chi tiêu, giá trị đơn bình quân và số ngày giữa hai mốc mua.",
+      "instruction": "Đội chăm sóc muốn đọc giá trị mua hàng đã tích lũy của khách và khoảng thời gian giữa lần mua đầu với lần gần nhất.\n\nYêu cầu: Với mỗi khách có đơn Completed trước mốc báo cáo, tính số đơn, tổng chi tiêu, giá trị đơn bình quân và số ngày giữa hai mốc mua.\n\nKết quả cần có các cột: customer_id, full_name, completed_orders, total_spend, average_order_value, active_days.\n\nQuy tắc:\nChỉ order_date trước 23/10/2026, gồm cả ngày 22/10.\naverage_order_value = total_spend / completed_orders, làm tròn 2 chữ số thập phân.\nactive_days = DATEDIFF(day, ngày mua đầu, ngày mua cuối); một đơn duy nhất có active_days = 0.\nĐây là giá trị khách hàng quan sát từ lịch sử, không dự báo giá trị trọn đời tương lai. Bài chưa yêu cầu lọc top hoặc sắp xếp khách.",
       "hint": "Đây là CLV lịch sử, không dự báo tương lai; tổng hợp đơn theo khách trước khi thêm thông tin cá nhân.",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            COUNT(*) frequency,\n            SUM(total_amount) monetary,\n            MIN(order_date) first_order_date,\n            MAX(order_date) last_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    )\nSELECT\n    s.customer_id,\n    c.full_name,\n    s.frequency completed_orders,\n    s.monetary total_spend,\n    CAST(s.monetary / s.frequency AS DECIMAL(18, 2)) average_order_value,\n    DATEDIFF(day, s.first_order_date, s.last_order_date) active_days\nFROM\n    s\n    JOIN customers c ON c.customer_id = s.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19226,15 +20131,55 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc muốn đọc giá trị mua hàng đã tích lũy của khách và khoảng thời gian giữa lần mua đầu với lần gần nhất.",
+        "task": "Với mỗi khách có đơn Completed trước mốc báo cáo, tính số đơn, tổng chi tiêu, giá trị đơn bình quân và số ngày giữa hai mốc mua.",
+        "rules": [
+          "Chỉ order_date trước 23/10/2026, gồm cả ngày 22/10.",
+          "average_order_value = total_spend / completed_orders, làm tròn 2 chữ số thập phân.",
+          "active_days = DATEDIFF(day, ngày mua đầu, ngày mua cuối); một đơn duy nhất có active_days = 0.",
+          "Đây là giá trị khách hàng quan sát từ lịch sử, không dự báo giá trị trọn đời tương lai. Bài chưa yêu cầu lọc top hoặc sắp xếp khách."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          },
+          {
+            "name": "average_order_value",
+            "description": "Tổng tiền mua chia số đơn Completed của khách, VND/đơn."
+          },
+          {
+            "name": "active_days",
+            "description": "Số ngày từ đơn Completed đầu đến đơn Completed cuối, không phải số ngày có mua."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-32",
       "number": "32",
       "track": "level-4",
-      "title": "Customer Retention theo Cohort",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Nhóm khách hàng theo tháng phát sinh đơn hàng hoàn thành đầu tiên. Sau đó tính tỷ lệ khách hàng quay lại mua hàng ở tháng thứ 1, 2, 3 sau tháng mua đầu tiên. Kết quả phải có cả những tháng có tỷ lệ giữ chân bằng 0.\n\nKết quả cần có các cột: cohort_month, month_number, cohort_customers, returning_customers, retention_pct. Cohort theo tháng mua Completed đầu tiên. Hiện cả tháng 1,2,3 với số quay lại 0. Chỉ cửa sổ tháng đã kết thúc trước 01/10/2026; tỷ lệ 2 số, mỗi khách tối đa một lần/tháng.",
+      "title": "Khách có quay lại sau tháng mua đầu?",
+      "concept": "Nhóm khách theo tháng mua Completed đầu tiên, rồi tính số quay lại và tỷ lệ ở month_number 1, 2, 3 đã đủ thời gian quan sát.",
+      "instruction": "Đội marketing muốn theo dõi những nhóm có lần mua đầu cùng tháng có tiếp tục mua ở ba tháng sau hay không.\n\nYêu cầu: Nhóm khách theo tháng mua Completed đầu tiên, rồi tính số quay lại và tỷ lệ ở month_number 1, 2, 3 đã đủ thời gian quan sát.\n\nKết quả cần có các cột: cohort_month, month_number, cohort_customers, returning_customers, retention_pct.\n\nQuy tắc:\nXác định lần mua đầu từ đơn Completed trước 23/10/2026; cohort_customers là số khách thuộc tháng đó.\nChỉ trả về tháng mục tiêu đã kết thúc trước 01/10/2026, không dùng tháng 10 đang quan sát dở.\nKhách quay lại khi có đơn Completed trong tháng mục tiêu; mỗi khách tối đa một lần/tháng.\nGiữ ô hợp lệ dù returning_customers = 0. retention_pct = 100 × returning_customers / cohort_customers, làm tròn 2 chữ số thập phân.",
       "hint": "Tạo lưới cohort × tháng 1–3, LEFT JOIN các cặp khách–tháng phân biệt. Loại tháng 10 đang quan sát dở để không nhầm chưa quan sát với 0%.",
       "answer": "WITH\n    firsts AS (\n        SELECT\n            customer_id,\n            DATEFROMPARTS(YEAR(MIN(order_date)), MONTH(MIN(order_date)), 1) cohort_month\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    ),\n    size AS (\n        SELECT\n            cohort_month,\n            COUNT(*) cohort_customers\n        FROM\n            firsts\n        GROUP BY\n            cohort_month\n    ),\n    retention_offsets AS (\n        SELECT\n            n\n        FROM\n            (\n                VALUES\n                    (1),\n                    (2),\n                    (3)\n            ) x (n)\n    ),\n    activity AS (\n        SELECT DISTINCT\n            f.cohort_month,\n            o.customer_id,\n            DATEDIFF(month, f.cohort_month, o.order_date) month_number\n        FROM\n            firsts f\n            JOIN orders o ON o.customer_id = f.customer_id\n            AND o.status = 'Completed'\n            AND o.order_date < '20261001'\n    )\nSELECT\n    s.cohort_month,\n    x.n month_number,\n    s.cohort_customers,\n    COUNT(a.customer_id) returning_customers,\n    CAST(\n        100.0 * COUNT(a.customer_id) / s.cohort_customers AS DECIMAL(18, 2)\n    ) retention_pct\nFROM\n    size s\n    CROSS JOIN retention_offsets x\n    LEFT JOIN activity a ON a.cohort_month = s.cohort_month\n    AND a.month_number = x.n\nWHERE\n    DATEADD(month, x.n, s.cohort_month) < '20261001'\nGROUP BY\n    s.cohort_month,\n    x.n,\n    s.cohort_customers;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19254,15 +20199,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn theo dõi những nhóm có lần mua đầu cùng tháng có tiếp tục mua ở ba tháng sau hay không.",
+        "task": "Nhóm khách theo tháng mua Completed đầu tiên, rồi tính số quay lại và tỷ lệ ở month_number 1, 2, 3 đã đủ thời gian quan sát.",
+        "rules": [
+          "Xác định lần mua đầu từ đơn Completed trước 23/10/2026; cohort_customers là số khách thuộc tháng đó.",
+          "Chỉ trả về tháng mục tiêu đã kết thúc trước 01/10/2026, không dùng tháng 10 đang quan sát dở.",
+          "Khách quay lại khi có đơn Completed trong tháng mục tiêu; mỗi khách tối đa một lần/tháng.",
+          "Giữ ô hợp lệ dù returning_customers = 0. retention_pct = 100 × returning_customers / cohort_customers, làm tròn 2 chữ số thập phân."
+        ],
+        "outputs": [
+          {
+            "name": "cohort_month",
+            "description": "Ngày đầu tháng dùng để xác định nhóm khách hoặc người dùng."
+          },
+          {
+            "name": "month_number",
+            "description": "Số tháng kể từ tháng mua đầu tiên; tháng kế tiếp là 1."
+          },
+          {
+            "name": "cohort_customers",
+            "description": "Tổng số khách thuộc nhóm, dùng làm mẫu số."
+          },
+          {
+            "name": "returning_customers",
+            "description": "Số khách trong nhóm quay lại mua ở tháng mục tiêu."
+          },
+          {
+            "name": "retention_pct",
+            "description": "Số khách hoặc người dùng quay lại chia quy mô nhóm đủ điều kiện, %."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-33",
       "number": "33",
       "track": "level-4",
       "title": "Phân tích hành trình mua hàng",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Với từng khách hàng có đơn hàng, hãy xác định các lần tương tác nội dung Marketing trước thời điểm mua hàng đầu tiên, thời gian từ tương tác đầu đến khi mua và số lượt tương tác trước khi chuyển đổi.\n\nKết quả cần có các cột: customer_id, full_name, first_order_date, first_interaction_date, touch_count, days_to_purchase. Lần mua đầu là Completed đến hết 22/10; chỉ tương tác <lần mua. Mỗi khách có mua một dòng; không có touch thì touch_count=0, các ngày tương tác và khoảng cách là NULL.",
+      "concept": "Mỗi khách có đơn Completed đầu tiên trước mốc báo cáo trả về ngày mua đầu, ngày tương tác đầu trước mua, số tương tác và số ngày chênh lệch.",
+      "instruction": "Đội marketing muốn xem trước lần mua đầu, khách đã có bao nhiêu lần tương tác nội dung và mất bao lâu từ lần tương tác sớm nhất đến khi mua.\n\nYêu cầu: Mỗi khách có đơn Completed đầu tiên trước mốc báo cáo trả về ngày mua đầu, ngày tương tác đầu trước mua, số tương tác và số ngày chênh lệch.\n\nKết quả cần có các cột: customer_id, full_name, first_order_date, first_interaction_date, touch_count, days_to_purchase.\n\nQuy tắc:\nLần mua đầu lấy từ orders Completed có order_date < 23/10/2026.\nChỉ interactions có interaction_date < thời điểm mua đầu; tương tác cùng thời điểm chưa tính là trước mua.\nGiữ người mua chưa có tương tác: touch_count = 0, first_interaction_date và days_to_purchase là NULL.\ndays_to_purchase dùng DATEDIFF(day) từ tương tác đầu trước mua tới lần mua đầu; mỗi khách một dòng.",
       "hint": "Lấy lần mua đầu trước; đặt điều kiện thời gian trong ON để giữ khách không có touch.",
       "answer": "WITH\n    firsts AS (\n        SELECT\n            customer_id,\n            MIN(order_date) first_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    )\nSELECT\n    c.customer_id,\n    c.full_name,\n    f.first_order_date,\n    MIN(i.interaction_date) first_interaction_date,\n    COUNT(i.interaction_id) touch_count,\n    DATEDIFF(day, MIN(i.interaction_date), f.first_order_date) days_to_purchase\nFROM\n    firsts f\n    JOIN customers c ON c.customer_id = f.customer_id\n    LEFT JOIN interactions i ON i.customer_id = f.customer_id\n    AND i.interaction_date < f.first_order_date\nGROUP BY\n    c.customer_id,\n    c.full_name,\n    f.first_order_date;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19282,15 +20262,56 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn xem trước lần mua đầu, khách đã có bao nhiêu lần tương tác nội dung và mất bao lâu từ lần tương tác sớm nhất đến khi mua.",
+        "task": "Mỗi khách có đơn Completed đầu tiên trước mốc báo cáo trả về ngày mua đầu, ngày tương tác đầu trước mua, số tương tác và số ngày chênh lệch.",
+        "rules": [
+          "Lần mua đầu lấy từ orders Completed có order_date < 23/10/2026.",
+          "Chỉ interactions có interaction_date < thời điểm mua đầu; tương tác cùng thời điểm chưa tính là trước mua.",
+          "Giữ người mua chưa có tương tác: touch_count = 0, first_interaction_date và days_to_purchase là NULL.",
+          "days_to_purchase dùng DATEDIFF(day) từ tương tác đầu trước mua tới lần mua đầu; mỗi khách một dòng."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "first_order_date",
+            "description": "Thời điểm đơn Completed đầu tiên phù hợp."
+          },
+          {
+            "name": "first_interaction_date",
+            "description": "Thời điểm tương tác sớm nhất trước lần mua đầu; chưa có thì NULL."
+          },
+          {
+            "name": "touch_count",
+            "description": "Số lượt tương tác xảy ra trước lần mua đầu."
+          },
+          {
+            "name": "days_to_purchase",
+            "description": "Số ngày từ tương tác đầu trước mua đến lần mua đầu; chưa có tương tác thì NULL."
+          }
+        ],
+        "sources": [
+          "customers",
+          "orders",
+          "interactions"
+        ]
+      }
     },
     {
       "id": "sql-marketing-34",
       "number": "34",
       "track": "level-4",
-      "title": "Marketing Attribution",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Công ty muốn xác định kênh Marketing nào đóng góp nhiều nhất vào doanh thu. Hãy xây dựng báo cáo theo mô hình First-touch và Last-touch, gán giá trị đơn hàng hoàn thành cho kênh của lượt tương tác hợp lệ đầu tiên và cuối cùng trước khi đặt hàng. So sánh kết quả giữa hai mô hình.\n\nKết quả cần có các cột: channel_id, channel_name, first_touch_revenue, last_touch_revenue. Mỗi đơn Completed đến hết 22/10 được gán độc lập cho touch đầu/cuối trước order_date, không giới hạn lookback. Hòa thời điểm: interaction_id nhỏ nhất cho first, lớn nhất cho last. Đơn không có touch vào kênh 0/Không xác định; hiện mọi kênh kể cả 0 doanh thu.",
+      "title": "Phân bổ doanh thu theo tương tác đầu và cuối",
+      "concept": "Với mỗi đơn Completed trước mốc báo cáo, gán toàn bộ total_amount cho kênh của tương tác đầu và riêng cho kênh của tương tác cuối; tổng hợp hai mô hình theo kênh.",
+      "instruction": "Đội marketing muốn xem doanh thu được phân bổ cho từng kênh khác nhau ra sao khi ghi nhận theo tương tác đầu hoặc tương tác cuối trước mua.\n\nYêu cầu: Với mỗi đơn Completed trước mốc báo cáo, gán toàn bộ total_amount cho kênh của tương tác đầu và riêng cho kênh của tương tác cuối; tổng hợp hai mô hình theo kênh.\n\nKết quả cần có các cột: channel_id, channel_name, first_touch_revenue, last_touch_revenue.\n\nQuy tắc:\nChỉ order_date < 23/10/2026. Tương tác hợp lệ thuộc cùng khách và có interaction_date < order_date; không giới hạn số ngày nhìn ngược.\nFirst-touch chọn tương tác sớm nhất, trùng thời điểm lấy interaction_id nhỏ nhất. Last-touch chọn muộn nhất, trùng thời điểm lấy interaction_id lớn nhất.\nMỗi đơn chỉ góp tiền một lần trong mỗi mô hình. Đơn chưa có tương tác vào channel_id = 0, channel_name = 'Không xác định'.\nGiữ mọi kênh và kênh 0, kể cả doanh thu bằng 0. Phân bổ theo quy tắc không chứng minh kênh gây ra giao dịch mua.",
       "hint": "Mỗi đơn cần đúng 1 first touch và 1 last touch. OUTER APPLY TOP(1) tránh nhân doanh thu; đừng loại đơn không có touch.",
       "answer": "WITH\n    attributed AS (\n        SELECT\n            o.order_id,\n            o.total_amount,\n            COALESCE(f.channel_id, 0) first_channel,\n            COALESCE(l.channel_id, 0) last_channel\n        FROM\n            orders o\n            OUTER APPLY (\n                SELECT\n                    TOP (1) c.channel_id\n                FROM\n                    interactions i\n                    JOIN content c ON c.content_id = i.content_id\n                WHERE\n                    i.customer_id = o.customer_id\n                    AND i.interaction_date < o.order_date\n                ORDER BY\n                    i.interaction_date,\n                    i.interaction_id\n            ) f\n            OUTER APPLY (\n                SELECT\n                    TOP (1) c.channel_id\n                FROM\n                    interactions i\n                    JOIN content c ON c.content_id = i.content_id\n                WHERE\n                    i.customer_id = o.customer_id\n                    AND i.interaction_date < o.order_date\n                ORDER BY\n                    i.interaction_date DESC,\n                    i.interaction_id DESC\n            ) l\n        WHERE\n            o.status = 'Completed'\n            AND o.order_date < '20261023'\n    ),\n    ch AS (\n        SELECT\n            channel_id,\n            channel_name\n        FROM\n            channels\n        UNION ALL\n        SELECT\n            0,\n            N'Không xác định'\n    )\nSELECT\n    ch.channel_id,\n    ch.channel_name,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN a.first_channel = ch.channel_id THEN a.total_amount\n                ELSE 0\n            END\n        ),\n        0\n    ) first_touch_revenue,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN a.last_channel = ch.channel_id THEN a.total_amount\n                ELSE 0\n            END\n        ),\n        0\n    ) last_touch_revenue\nFROM\n    ch\n    LEFT JOIN attributed a ON a.first_channel = ch.channel_id\n    OR a.last_channel = ch.channel_id\nGROUP BY\n    ch.channel_id,\n    ch.channel_name;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19310,15 +20331,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội marketing muốn xem doanh thu được phân bổ cho từng kênh khác nhau ra sao khi ghi nhận theo tương tác đầu hoặc tương tác cuối trước mua.",
+        "task": "Với mỗi đơn Completed trước mốc báo cáo, gán toàn bộ total_amount cho kênh của tương tác đầu và riêng cho kênh của tương tác cuối; tổng hợp hai mô hình theo kênh.",
+        "rules": [
+          "Chỉ order_date < 23/10/2026. Tương tác hợp lệ thuộc cùng khách và có interaction_date < order_date; không giới hạn số ngày nhìn ngược.",
+          "First-touch chọn tương tác sớm nhất, trùng thời điểm lấy interaction_id nhỏ nhất. Last-touch chọn muộn nhất, trùng thời điểm lấy interaction_id lớn nhất.",
+          "Mỗi đơn chỉ góp tiền một lần trong mỗi mô hình. Đơn chưa có tương tác vào channel_id = 0, channel_name = 'Không xác định'.",
+          "Giữ mọi kênh và kênh 0, kể cả doanh thu bằng 0. Phân bổ theo quy tắc không chứng minh kênh gây ra giao dịch mua."
+        ],
+        "outputs": [
+          {
+            "name": "channel_id",
+            "description": "Mã kênh marketing."
+          },
+          {
+            "name": "channel_name",
+            "description": "Tên kênh marketing."
+          },
+          {
+            "name": "first_touch_revenue",
+            "description": "Tiền đơn hàng phân bổ cho kênh tương tác đầu trước mua, VND."
+          },
+          {
+            "name": "last_touch_revenue",
+            "description": "Tiền đơn hàng phân bổ cho kênh tương tác cuối trước mua, VND."
+          }
+        ],
+        "example": "Một đơn 1 triệu có tương tác Email đầu tiên và Google Ads cuối cùng: mô hình first-touch ghi 1 triệu cho Email, mô hình last-touch ghi 1 triệu cho Google Ads. Không cộng hai mô hình thành 2 triệu doanh thu bán hàng.",
+        "sources": [
+          "channels",
+          "content",
+          "orders",
+          "interactions"
+        ]
+      }
     },
     {
       "id": "sql-marketing-35",
       "number": "35",
       "track": "level-4",
       "title": "Phân tích khách hàng có dấu hiệu rời bỏ",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Xây dựng một bộ quy tắc để phát hiện khách hàng giảm tần suất mua hàng hoặc giảm chi tiêu trong 90 ngày gần nhất so với 90 ngày trước đó. Phân loại nguy cơ thành Thấp, Trung bình và Cao theo các ngưỡng do bạn đề xuất.\n\nKết quả cần có các cột: customer_id, previous_orders, recent_orders, previous_spend, recent_spend, risk. Hai cửa sổ 90 ngày liền nhau kết thúc tại 23/10/2026 (loại trừ). Chỉ khách có >=1 đơn Completed ở cửa sổ trước. Cao nếu recent_orders=0 hoặc recent_spend<50% previous_spend; Trung bình nếu số đơn hoặc tiền gần đây giảm; còn lại Thấp.",
+      "concept": "Tính số đơn và chi tiêu ở hai cửa sổ 90 ngày liên tiếp, rồi gán mức nguy cơ theo quy tắc đã cho.",
+      "instruction": "Đội chăm sóc muốn so sánh hoạt động mua gần đây với giai đoạn trước của cùng khách để chọn danh sách cần tìm hiểu.\n\nYêu cầu: Tính số đơn và chi tiêu ở hai cửa sổ 90 ngày liên tiếp, rồi gán mức nguy cơ theo quy tắc đã cho.\n\nKết quả cần có các cột: customer_id, previous_orders, recent_orders, previous_spend, recent_spend, risk.\n\nQuy tắc:\nChỉ orders Completed trong khoảng từ 180 ngày trước 23/10/2026 đến trước 23/10/2026; cửa sổ gần là từ 25/07/2026, cửa sổ trước kết thúc ngay trước mốc này.\nChỉ khách có ít nhất một đơn ở cửa sổ trước. previous_orders và previous_spend thuộc cửa sổ trước; recent_orders và recent_spend thuộc cửa sổ gần.\nNhãn Cao nếu recent_orders = 0 hoặc recent_spend < 50% previous_spend. Nếu chưa vào Cao, nhãn Trung bình khi số đơn hoặc số tiền giảm; còn lại là Thấp.\nGiữ đúng ba nhãn này; không yêu cầu tự đặt ngưỡng. Đây là quy tắc rà soát của bài, không phải kết luận dự báo rời bỏ.",
       "hint": "Chỉ so sánh khách đã mua ở giai đoạn trước. Tách tổng số đơn và số tiền của hai cửa sổ, rồi áp dụng ngưỡng nguy cơ theo thứ tự Cao, Trung bình, Thấp.",
       "answer": "WITH\n    b AS (\n        SELECT\n            customer_id,\n            SUM(\n                CASE\n                    WHEN order_date < DATEADD(day, -90, CAST('20261023' AS DATE)) THEN 1\n                    ELSE 0\n                END\n            ) previous_orders,\n            SUM(\n                CASE\n                    WHEN order_date >= DATEADD(day, -90, CAST('20261023' AS DATE)) THEN 1\n                    ELSE 0\n                END\n            ) recent_orders,\n            SUM(\n                CASE\n                    WHEN order_date < DATEADD(day, -90, CAST('20261023' AS DATE)) THEN total_amount\n                    ELSE 0\n                END\n            ) previous_spend,\n            SUM(\n                CASE\n                    WHEN order_date >= DATEADD(day, -90, CAST('20261023' AS DATE)) THEN total_amount\n                    ELSE 0\n                END\n            ) recent_spend\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date >= DATEADD(day, -180, CAST('20261023' AS DATE))\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    )\nSELECT\n    *,\n    CASE\n        WHEN recent_orders = 0\n        OR recent_spend < 0.5 * previous_spend THEN N'Cao'\n        WHEN recent_orders < previous_orders\n        OR recent_spend < previous_spend THEN N'Trung bình'\n        ELSE N'Thấp'\n    END risk\nFROM\n    b\nWHERE\n    previous_orders > 0;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19338,15 +20394,54 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc muốn so sánh hoạt động mua gần đây với giai đoạn trước của cùng khách để chọn danh sách cần tìm hiểu.",
+        "task": "Tính số đơn và chi tiêu ở hai cửa sổ 90 ngày liên tiếp, rồi gán mức nguy cơ theo quy tắc đã cho.",
+        "rules": [
+          "Chỉ orders Completed trong khoảng từ 180 ngày trước 23/10/2026 đến trước 23/10/2026; cửa sổ gần là từ 25/07/2026, cửa sổ trước kết thúc ngay trước mốc này.",
+          "Chỉ khách có ít nhất một đơn ở cửa sổ trước. previous_orders và previous_spend thuộc cửa sổ trước; recent_orders và recent_spend thuộc cửa sổ gần.",
+          "Nhãn Cao nếu recent_orders = 0 hoặc recent_spend < 50% previous_spend. Nếu chưa vào Cao, nhãn Trung bình khi số đơn hoặc số tiền giảm; còn lại là Thấp.",
+          "Giữ đúng ba nhãn này; không yêu cầu tự đặt ngưỡng. Đây là quy tắc rà soát của bài, không phải kết luận dự báo rời bỏ."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "previous_orders",
+            "description": "Số đơn Completed trong cửa sổ 90 ngày trước."
+          },
+          {
+            "name": "recent_orders",
+            "description": "Số đơn Completed trong cửa sổ 90 ngày gần nhất."
+          },
+          {
+            "name": "previous_spend",
+            "description": "Tiền đơn Completed trong cửa sổ 90 ngày trước, VND."
+          },
+          {
+            "name": "recent_spend",
+            "description": "Tiền đơn Completed trong cửa sổ 90 ngày gần nhất, VND."
+          },
+          {
+            "name": "risk",
+            "description": "Nhãn Cao, Trung bình hoặc Thấp theo thứ tự quy tắc đã cho."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-36",
       "number": "36",
       "track": "level-4",
       "title": "Phân tích hiệu quả chiến dịch đa kênh",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Với mỗi chiến dịch, hãy tổng hợp ngân sách, chi phí từng kênh, số Lead và số Lead chuyển đổi. Tính CPL, tỷ lệ chuyển đổi và chi phí trên mỗi Lead chuyển đổi; xác định các kênh hoạt động hiệu quả nhất trong từng chiến dịch.\n\nKết quả cần có các cột: campaign_id, channel_id, budget, spend, lead_count, converted_leads, cpl, conversion_pct, cost_per_conversion, efficiency_rank. Tất cả dòng đã phân bổ chiến dịch–kênh. Tổng hợp lead theo đúng cặp. Các tỷ lệ 2 số; mẫu số 0 trả NULL. DENSE_RANK theo cost_per_conversion thấp nhất trong chiến dịch; kênh chưa chuyển đổi xếp cuối, đồng hạng giữ nguyên.",
+      "concept": "Với mỗi cặp đã có trong campaign_channels, báo cáo chi phí, số lead, số chuyển đổi, các tỷ lệ và hạng hiệu quả trong chiến dịch.",
+      "instruction": "Quản lý chiến dịch cần so sánh các kênh trong cùng chiến dịch, thay vì cộng chung kết quả của tất cả kênh.\n\nYêu cầu: Với mỗi cặp đã có trong campaign_channels, báo cáo chi phí, số lead, số chuyển đổi, các tỷ lệ và hạng hiệu quả trong chiến dịch.\n\nKết quả cần có các cột: campaign_id, channel_id, budget, spend, lead_count, converted_leads, cpl, conversion_pct, cost_per_conversion, efficiency_rank.\n\nQuy tắc:\nbudget lấy ngân sách toàn chiến dịch; spend lấy chi phí của đúng cặp chiến dịch–kênh. Lead nối theo campaign_id và source_channel_id; không có lead thì hai số đếm bằng 0.\nCPL = spend / lead_count; conversion_pct = 100 × converted_leads / lead_count; cost_per_conversion = spend / converted_leads. Chuyển đổi là status = 'Converted'.\nCác chỉ số chia làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nXếp hạng cost_per_conversion trả về tăng dần trong chiến dịch, giá trị NULL xếp cuối; bằng nhau cùng hạng và hạng kế tiếp không bỏ số.",
       "hint": "Tổng hợp lead trước khi nối với spend. Xếp NULL cuối một cách tường minh trong window ORDER BY.",
       "answer": "WITH\n    l AS (\n        SELECT\n            campaign_id,\n            source_channel_id channel_id,\n            COUNT(*) lead_count,\n            SUM(\n                CASE\n                    WHEN status = 'Converted' THEN 1\n                    ELSE 0\n                END\n            ) converted_leads\n        FROM\n            marketing_leads\n        GROUP BY\n            campaign_id,\n            source_channel_id\n    ),\n    b AS (\n        SELECT\n            cc.campaign_id,\n            cc.channel_id,\n            c.budget,\n            cc.spend,\n            COALESCE(l.lead_count, 0) lead_count,\n            COALESCE(l.converted_leads, 0) converted_leads,\n            CAST(\n                cc.spend / NULLIF(l.lead_count, 0) AS DECIMAL(18, 2)\n            ) cpl,\n            CAST(\n                100.0 * l.converted_leads / NULLIF(l.lead_count, 0) AS DECIMAL(18, 2)\n            ) conversion_pct,\n            CAST(\n                cc.spend / NULLIF(l.converted_leads, 0) AS DECIMAL(18, 2)\n            ) cost_per_conversion\n        FROM\n            campaign_channels cc\n            JOIN campaigns c ON c.campaign_id = cc.campaign_id\n            LEFT JOIN l ON l.campaign_id = cc.campaign_id\n            AND l.channel_id = cc.channel_id\n    )\nSELECT\n    *,\n    DENSE_RANK() OVER (\n        PARTITION BY\n            campaign_id\n        ORDER BY\n            CASE\n                WHEN cost_per_conversion IS NULL THEN 1\n                ELSE 0\n            END,\n            cost_per_conversion\n    ) efficiency_rank\nFROM\n    b;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19366,15 +20461,72 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Quản lý chiến dịch cần so sánh các kênh trong cùng chiến dịch, thay vì cộng chung kết quả của tất cả kênh.",
+        "task": "Với mỗi cặp đã có trong campaign_channels, báo cáo chi phí, số lead, số chuyển đổi, các tỷ lệ và hạng hiệu quả trong chiến dịch.",
+        "rules": [
+          "budget lấy ngân sách toàn chiến dịch; spend lấy chi phí của đúng cặp chiến dịch–kênh. Lead nối theo campaign_id và source_channel_id; không có lead thì hai số đếm bằng 0.",
+          "CPL = spend / lead_count; conversion_pct = 100 × converted_leads / lead_count; cost_per_conversion = spend / converted_leads. Chuyển đổi là status = 'Converted'.",
+          "Các chỉ số chia làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+          "Xếp hạng cost_per_conversion trả về tăng dần trong chiến dịch, giá trị NULL xếp cuối; bằng nhau cùng hạng và hạng kế tiếp không bỏ số."
+        ],
+        "outputs": [
+          {
+            "name": "campaign_id",
+            "description": "Mã chiến dịch."
+          },
+          {
+            "name": "channel_id",
+            "description": "Mã kênh marketing."
+          },
+          {
+            "name": "budget",
+            "description": "Ngân sách được duyệt của toàn chiến dịch, VND."
+          },
+          {
+            "name": "spend",
+            "description": "Chi phí của cặp chiến dịch–kênh, VND."
+          },
+          {
+            "name": "lead_count",
+            "description": "Số dòng lead thuộc đối tượng đang xét."
+          },
+          {
+            "name": "converted_leads",
+            "description": "Số dòng lead có trạng thái Converted trong phạm vi bài."
+          },
+          {
+            "name": "cpl",
+            "description": "Chi phí trên một lead, VND/lead; chưa có lead trả NULL."
+          },
+          {
+            "name": "conversion_pct",
+            "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+          },
+          {
+            "name": "cost_per_conversion",
+            "description": "Chi phí trên một lead Converted, VND; chưa có chuyển đổi thì NULL."
+          },
+          {
+            "name": "efficiency_rank",
+            "description": "Hạng chi phí trên chuyển đổi trong chiến dịch; NULL xếp cuối."
+          }
+        ],
+        "sources": [
+          "campaigns",
+          "marketing_leads",
+          "campaign_channels"
+        ]
+      }
     },
     {
       "id": "sql-marketing-37",
       "number": "37",
       "track": "level-4",
-      "title": "Phân tích giỏ hàng (Market Basket Analysis)",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Hãy tìm các cặp sản phẩm thường xuất hiện cùng nhau trong một đơn hàng hoàn thành. Tính số đơn hàng cùng chứa hai sản phẩm, Support, Confidence và Lift cho từng cặp sản phẩm.\n\nKết quả cần có các cột: product_a, product_b, pair_orders, support_pct, confidence_a_to_b_pct, lift_a_to_b. Cặp không thứ tự product_a<product_b, chỉ đơn Completed đến hết 22/10. Mỗi sản phẩm chỉ tính một lần/đơn. Support=đơn có cặp/tổng đơn; Confidence A→B=đơn có cặp/đơn có A; Lift=Confidence/(đơn có B/tổng đơn). Làm tròn 4 chữ số.",
+      "title": "Các sản phẩm thường mua cùng nhau",
+      "concept": "Với mỗi cặp sản phẩm cùng xuất hiện trong đơn Completed, tính số đơn chứa cặp và ba chỉ số support, confidence A→B, lift A→B.",
+      "instruction": "Đội kinh doanh muốn tìm các cặp sản phẩm thường được mua cùng một giỏ để tham khảo khi xây gợi ý bán kèm.\n\nYêu cầu: Với mỗi cặp sản phẩm cùng xuất hiện trong đơn Completed, tính số đơn chứa cặp và ba chỉ số support, confidence A→B, lift A→B.\n\nKết quả cần có các cột: product_a, product_b, pair_orders, support_pct, confidence_a_to_b_pct, lift_a_to_b.\n\nQuy tắc:\nChỉ đơn Completed có order_date < 23/10/2026. Một sản phẩm chỉ tính một lần trong một đơn dù có nhiều dòng; chỉ giữ cặp product_a < product_b để không lặp A–B và B–A.\nSupport = 100 × số đơn có cả A và B / tổng mọi đơn hợp lệ, kể cả đơn chỉ có một sản phẩm.\nConfidence A→B = 100 × số đơn có cặp / số đơn có A. Lift = tỷ lệ đơn có cặp chia số đơn có A, rồi chia cho tỷ lệ đơn có B trên tổng đơn.\nCác chỉ số làm tròn 4 chữ số thập phân; mẫu số 0 trả NULL. Chỉ trả về cặp thực sự xuất hiện, không tự gán quan hệ nhân quả từ việc mua chung.",
       "hint": "Khử trùng sản phẩm trong từng giỏ trước self join; mẫu số Support là mọi đơn hợp lệ, không chỉ đơn có ít nhất hai sản phẩm.",
       "answer": "WITH\n    valid AS (\n        SELECT\n            order_id\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n    ),\n    baskets AS (\n        SELECT DISTINCT\n            i.order_id,\n            i.product_id\n        FROM\n            order_items i\n            JOIN valid v ON v.order_id = i.order_id\n    ),\n    pairs AS (\n        SELECT\n            a.product_id product_a,\n            b.product_id product_b,\n            COUNT(*) pair_orders\n        FROM\n            baskets a\n            JOIN baskets b ON b.order_id = a.order_id\n            AND a.product_id < b.product_id\n        GROUP BY\n            a.product_id,\n            b.product_id\n    ),\n    frequency AS (\n        SELECT\n            product_id,\n            COUNT(*) n\n        FROM\n            baskets\n        GROUP BY\n            product_id\n    ),\n    total AS (\n        SELECT\n            COUNT(*) n\n        FROM\n            valid\n    )\nSELECT\n    p.product_a,\n    p.product_b,\n    p.pair_orders,\n    CAST(\n        100.0 * p.pair_orders / NULLIF(t.n, 0) AS DECIMAL(18, 4)\n    ) support_pct,\n    CAST(\n        100.0 * p.pair_orders / NULLIF(a.n, 0) AS DECIMAL(18, 4)\n    ) confidence_a_to_b_pct,\n    CAST(\n        1.0 * p.pair_orders * t.n / NULLIF(1.0 * a.n * b.n, 0) AS DECIMAL(18, 4)\n    ) lift_a_to_b\nFROM\n    pairs p\n    JOIN frequency a ON a.product_id = p.product_a\n    JOIN frequency b ON b.product_id = p.product_b\n    CROSS JOIN total t;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19394,15 +20546,56 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội kinh doanh muốn tìm các cặp sản phẩm thường được mua cùng một giỏ để tham khảo khi xây gợi ý bán kèm.",
+        "task": "Với mỗi cặp sản phẩm cùng xuất hiện trong đơn Completed, tính số đơn chứa cặp và ba chỉ số support, confidence A→B, lift A→B.",
+        "rules": [
+          "Chỉ đơn Completed có order_date < 23/10/2026. Một sản phẩm chỉ tính một lần trong một đơn dù có nhiều dòng; chỉ giữ cặp product_a < product_b để không lặp A–B và B–A.",
+          "Support = 100 × số đơn có cả A và B / tổng mọi đơn hợp lệ, kể cả đơn chỉ có một sản phẩm.",
+          "Confidence A→B = 100 × số đơn có cặp / số đơn có A. Lift = tỷ lệ đơn có cặp chia số đơn có A, rồi chia cho tỷ lệ đơn có B trên tổng đơn.",
+          "Các chỉ số làm tròn 4 chữ số thập phân; mẫu số 0 trả NULL. Chỉ trả về cặp thực sự xuất hiện, không tự gán quan hệ nhân quả từ việc mua chung."
+        ],
+        "outputs": [
+          {
+            "name": "product_a",
+            "description": "Mã sản phẩm thứ nhất trong cặp, nhỏ hơn product_b."
+          },
+          {
+            "name": "product_b",
+            "description": "Mã sản phẩm thứ hai trong cặp."
+          },
+          {
+            "name": "pair_orders",
+            "description": "Số đơn hợp lệ cùng chứa hai sản phẩm."
+          },
+          {
+            "name": "support_pct",
+            "description": "Số đơn có cặp trên tổng mọi đơn hợp lệ, %."
+          },
+          {
+            "name": "confidence_a_to_b_pct",
+            "description": "Số đơn có cặp trên số đơn có sản phẩm A, %."
+          },
+          {
+            "name": "lift_a_to_b",
+            "description": "Confidence dưới dạng tỷ lệ chia tỷ lệ đơn có B; không có đơn vị %."
+          }
+        ],
+        "example": "Có 100 đơn hợp lệ, 20 đơn có A, 30 đơn có B, 10 đơn có cả hai: support = 10%, confidence A→B = 50%, lift = 0,5 / 0,3 ≈ 1,6667.",
+        "sources": [
+          "orders",
+          "order_items"
+        ]
+      }
     },
     {
       "id": "sql-marketing-38",
       "number": "38",
       "track": "level-4",
       "title": "Phát hiện doanh thu bất thường",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Tính doanh thu theo ngày, sau đó sử dụng mức trung bình động và độ lệch chuẩn của 30 ngày trước để phát hiện những ngày có doanh thu tăng hoặc giảm bất thường. Không sử dụng dữ liệu tương lai khi đánh giá một ngày.\n\nKết quả cần có các cột: revenue_date, revenue, previous_30d_mean, previous_30d_stddev, is_anomaly. Đủ ngày 01/01–22/10/2026, ngày không bán =0. Chỉ 30 ngày lịch trước, loại ngày đang xét; STDEV mẫu. Chỉ đánh dấu khi đủ 30 ngày và |revenue-mean|>2*stddev; nếu stddev=0 thì mọi khác biệt được đánh dấu. Mean/stddev làm tròn 2 số, cờ tính trên giá trị chưa làm tròn.",
+      "concept": "Lập doanh thu từng ngày từ 01/01 đến hết 22/10/2026, tính bình quân và độ lệch chuẩn mẫu của 30 ngày trước, rồi đánh dấu ngày cần rà soát.",
+      "instruction": "Đội vận hành cần một cờ để chọn những ngày doanh thu khác rõ rệt so với nền của 30 ngày ngay trước đó.\n\nYêu cầu: Lập doanh thu từng ngày từ 01/01 đến hết 22/10/2026, tính bình quân và độ lệch chuẩn mẫu của 30 ngày trước, rồi đánh dấu ngày cần rà soát.\n\nKết quả cần có các cột: revenue_date, revenue, previous_30d_mean, previous_30d_stddev, is_anomaly.\n\nQuy tắc:\nChỉ orders Completed; ngày không bán có revenue = 0 và vẫn nằm trong lịch.\nVới ngày đang xét, cửa sổ thống kê là đúng 30 ngày lịch trước, không gồm ngày đó hoặc ngày tương lai.\nis_anomaly = 1 khi có đủ 30 ngày trước và độ lệch tuyệt đối so với bình quân > 2 × độ lệch chuẩn; chưa đủ ngày thì cờ 0. Nếu độ lệch chuẩn 0 thì mọi chênh lệch khác 0 thỏa điều kiện.\nprevious_30d_mean và previous_30d_stddev làm tròn 2 chữ số thập phân, nhưng so ngưỡng từ giá trị chưa làm tròn. Cờ là tiêu chí rà soát, không giải thích nguyên nhân doanh thu đổi.",
       "hint": "Bổ sung ngày doanh thu 0 trước khi window; frame kết thúc ở 1 PRECEDING để tránh lấy chính ngày cần phát hiện.",
       "answer": "WITH\n    days AS (\n        SELECT\n            CAST('20260101' AS DATE) revenue_date\n        UNION ALL\n        SELECT\n            DATEADD(day, 1, revenue_date)\n        FROM\n            days\n        WHERE\n            revenue_date < '20261022'\n    ),\n    sales AS (\n        SELECT\n            CAST(order_date AS DATE) revenue_date,\n            SUM(total_amount) revenue\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date >= '20260101'\n            AND order_date < '20261023'\n        GROUP BY\n            CAST(order_date AS DATE)\n    ),\n    b AS (\n        SELECT\n            d.revenue_date,\n            COALESCE(s.revenue, 0) revenue\n        FROM\n            days d\n            LEFT JOIN sales s ON s.revenue_date = d.revenue_date\n    ),\n    w AS (\n        SELECT\n            *,\n            AVG(CAST(revenue AS FLOAT)) OVER (\n                ORDER BY\n                    revenue_date ROWS BETWEEN 30 PRECEDING\n                    AND 1 PRECEDING\n            ) mean,\n            STDEV(CAST(revenue AS FLOAT)) OVER (\n                ORDER BY\n                    revenue_date ROWS BETWEEN 30 PRECEDING\n                    AND 1 PRECEDING\n            ) deviation,\n            COUNT(*) OVER (\n                ORDER BY\n                    revenue_date ROWS BETWEEN 30 PRECEDING\n                    AND 1 PRECEDING\n            ) n\n        FROM\n            b\n    )\nSELECT\n    revenue_date,\n    revenue,\n    CAST(mean AS DECIMAL(18, 2)) previous_30d_mean,\n    CAST(deviation AS DECIMAL(18, 2)) previous_30d_stddev,\n    CASE\n        WHEN n = 30\n        AND ABS(revenue - mean) > 2 * deviation THEN 1\n        ELSE 0\n    END is_anomaly\nFROM\n    w\nOPTION\n    (MAXRECURSION 400);",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19422,15 +20615,50 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội vận hành cần một cờ để chọn những ngày doanh thu khác rõ rệt so với nền của 30 ngày ngay trước đó.",
+        "task": "Lập doanh thu từng ngày từ 01/01 đến hết 22/10/2026, tính bình quân và độ lệch chuẩn mẫu của 30 ngày trước, rồi đánh dấu ngày cần rà soát.",
+        "rules": [
+          "Chỉ orders Completed; ngày không bán có revenue = 0 và vẫn nằm trong lịch.",
+          "Với ngày đang xét, cửa sổ thống kê là đúng 30 ngày lịch trước, không gồm ngày đó hoặc ngày tương lai.",
+          "is_anomaly = 1 khi có đủ 30 ngày trước và độ lệch tuyệt đối so với bình quân > 2 × độ lệch chuẩn; chưa đủ ngày thì cờ 0. Nếu độ lệch chuẩn 0 thì mọi chênh lệch khác 0 thỏa điều kiện.",
+          "previous_30d_mean và previous_30d_stddev làm tròn 2 chữ số thập phân, nhưng so ngưỡng từ giá trị chưa làm tròn. Cờ là tiêu chí rà soát, không giải thích nguyên nhân doanh thu đổi."
+        ],
+        "outputs": [
+          {
+            "name": "revenue_date",
+            "description": "Ngày UTC được dùng tổng hợp doanh thu."
+          },
+          {
+            "name": "revenue",
+            "description": "Doanh thu phù hợp theo cấp tổng hợp trong đề, VND."
+          },
+          {
+            "name": "previous_30d_mean",
+            "description": "Doanh thu bình quân của tối đa 30 ngày lịch trước, VND."
+          },
+          {
+            "name": "previous_30d_stddev",
+            "description": "Độ lệch chuẩn mẫu doanh thu các ngày trước trong cửa sổ, VND."
+          },
+          {
+            "name": "is_anomaly",
+            "description": "1 nếu đủ 30 ngày trước và vượt ngưỡng lệch; ngược lại 0."
+          }
+        ],
+        "sources": [
+          "orders"
+        ]
+      }
     },
     {
       "id": "sql-marketing-39",
       "number": "39",
       "track": "level-4",
-      "title": "Tạo bảng phân tích khách hàng 360°",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Xây dựng một truy vấn duy nhất trả về mỗi khách hàng đúng một dòng, bao gồm thông tin cá nhân, tổng đơn hàng, tổng chi tiêu, ngày mua gần nhất, số lượt tương tác, số chiến dịch từng tương tác, RFM và phân khúc khách hàng. Đảm bảo không nhân đôi doanh thu khi JOIN nhiều bảng 1–N.\n\nKết quả cần có các cột: customer_id, full_name, email, city, completed_orders, total_spend, last_order_date, interaction_count, campaign_count, recency_days, r_score, f_score, m_score, segment. Mọi khách đúng 1 dòng. Mua/tương tác đến hết 22/10/2026. RFM như bài 27; khách chưa mua có score/recency NULL, tổng tiền/số đơn 0, segment=Chưa mua. Khách đã mua phân loại như bài 19.",
+      "title": "Tổng hợp mua hàng và tương tác theo khách",
+      "concept": "Với mọi khách, trả về thông tin liên hệ, số đơn, tiền mua, ngày mua cuối, số tương tác, số chiến dịch, chỉ số RFM và nhãn chi tiêu.",
+      "instruction": "Đội chăm sóc cần một bảng theo khách để không phải mở riêng lịch sử mua, lịch sử tương tác và điểm hành vi.\n\nYêu cầu: Với mọi khách, trả về thông tin liên hệ, số đơn, tiền mua, ngày mua cuối, số tương tác, số chiến dịch, chỉ số RFM và nhãn chi tiêu.\n\nKết quả cần có các cột: customer_id, full_name, email, city, completed_orders, total_spend, last_order_date, interaction_count, campaign_count, recency_days, r_score, f_score, m_score, segment.\n\nQuy tắc:\nChỉ đơn Completed và tương tác trước 23/10/2026. Tính riêng đơn và tương tác theo khách trước khi nối; không để hai nguồn nhiều dòng nhân tiền của nhau.\nKhách chưa mua có số đơn và tiền bằng 0, ngày mua cuối, Recency và ba điểm là NULL; segment = 'Chưa mua'. Số tương tác và số chiến dịch chưa có thì bằng 0.\nVới khách đã mua, Recency là số ngày từ mua cuối đến 23/10; Frequency là số đơn, Monetary là tổng tiền. Chia NTILE(5) trên người đã mua: Recency giảm, Frequency/Monetary tăng, khóa phụ customer_id tăng; điểm 5 là cao nhất.\nNhãn VIP khi tiền từ 20 triệu, Tiềm năng khi từ 5 đến dưới 20 triệu, còn lại Phổ thông. campaign_count đếm chiến dịch khác nhau từ nội dung đã tương tác.",
       "hint": "Tổng hợp đơn và tương tác thành một dòng/khách riêng biệt rồi mới nối. NTILE chỉ tính trên người đã mua.",
       "answer": "WITH\n    s AS (\n        SELECT\n            customer_id,\n            COUNT(*) frequency,\n            SUM(total_amount) monetary,\n            MIN(order_date) first_order_date,\n            MAX(order_date) last_order_date\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date < '20261023'\n        GROUP BY\n            customer_id\n    ),\n    r AS (\n        SELECT\n            customer_id,\n            DATEDIFF(day, CAST(last_order_date AS DATE), '20261022') recency_days,\n            frequency,\n            monetary\n        FROM\n            s\n    ),\n    scores AS (\n        SELECT\n            *,\n            NTILE(5) OVER (\n                ORDER BY\n                    recency_days DESC,\n                    customer_id\n            ) r_score,\n            NTILE(5) OVER (\n                ORDER BY\n                    frequency,\n                    customer_id\n            ) f_score,\n            NTILE(5) OVER (\n                ORDER BY\n                    monetary,\n                    customer_id\n            ) m_score\n        FROM\n            r\n    ),\n    i AS (\n        SELECT\n            i.customer_id,\n            COUNT(*) interaction_count,\n            COUNT(DISTINCT c.campaign_id) campaign_count\n        FROM\n            interactions i\n            JOIN content c ON c.content_id = i.content_id\n        WHERE\n            i.interaction_date < '20261023'\n        GROUP BY\n            i.customer_id\n    )\nSELECT\n    c.customer_id,\n    c.full_name,\n    c.email,\n    c.city,\n    COALESCE(s.frequency, 0) completed_orders,\n    COALESCE(s.monetary, 0) total_spend,\n    s.last_order_date,\n    COALESCE(i.interaction_count, 0) interaction_count,\n    COALESCE(i.campaign_count, 0) campaign_count,\n    r.recency_days,\n    r.r_score,\n    r.f_score,\n    r.m_score,\n    CASE\n        WHEN s.customer_id IS NULL THEN N'Chưa mua'\n        WHEN s.monetary >= 20000000 THEN N'VIP'\n        WHEN s.monetary >= 5000000 THEN N'Tiềm năng'\n        ELSE N'Phổ thông'\n    END segment\nFROM\n    customers c\n    LEFT JOIN s ON s.customer_id = c.customer_id\n    LEFT JOIN scores r ON r.customer_id = c.customer_id\n    LEFT JOIN i ON i.customer_id = c.customer_id;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19450,15 +20678,89 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Đội chăm sóc cần một bảng theo khách để không phải mở riêng lịch sử mua, lịch sử tương tác và điểm hành vi.",
+        "task": "Với mọi khách, trả về thông tin liên hệ, số đơn, tiền mua, ngày mua cuối, số tương tác, số chiến dịch, chỉ số RFM và nhãn chi tiêu.",
+        "rules": [
+          "Chỉ đơn Completed và tương tác trước 23/10/2026. Tính riêng đơn và tương tác theo khách trước khi nối; không để hai nguồn nhiều dòng nhân tiền của nhau.",
+          "Khách chưa mua có số đơn và tiền bằng 0, ngày mua cuối, Recency và ba điểm là NULL; segment = 'Chưa mua'. Số tương tác và số chiến dịch chưa có thì bằng 0.",
+          "Với khách đã mua, Recency là số ngày từ mua cuối đến 23/10; Frequency là số đơn, Monetary là tổng tiền. Chia NTILE(5) trên người đã mua: Recency giảm, Frequency/Monetary tăng, khóa phụ customer_id tăng; điểm 5 là cao nhất.",
+          "Nhãn VIP khi tiền từ 20 triệu, Tiềm năng khi từ 5 đến dưới 20 triệu, còn lại Phổ thông. campaign_count đếm chiến dịch khác nhau từ nội dung đã tương tác."
+        ],
+        "outputs": [
+          {
+            "name": "customer_id",
+            "description": "Mã khách hàng."
+          },
+          {
+            "name": "full_name",
+            "description": "Họ tên khách hàng."
+          },
+          {
+            "name": "email",
+            "description": "Email liên hệ."
+          },
+          {
+            "name": "city",
+            "description": "Thành phố được lưu trong hồ sơ."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "total_spend",
+            "description": "Tổng giá trị đơn Completed của khách, VND."
+          },
+          {
+            "name": "last_order_date",
+            "description": "Thời điểm đơn Completed gần nhất phù hợp."
+          },
+          {
+            "name": "interaction_count",
+            "description": "Số lượt tương tác đã ghi nhận cho đối tượng trong bài."
+          },
+          {
+            "name": "campaign_count",
+            "description": "Số chiến dịch khác nhau mà khách đã tương tác qua nội dung."
+          },
+          {
+            "name": "recency_days",
+            "description": "Số ngày từ lần mua Completed cuối đến 23/10/2026."
+          },
+          {
+            "name": "r_score",
+            "description": "Điểm mức độ gần đây theo cách chia nhóm trong đề; điểm cao là giao dịch gần hơn."
+          },
+          {
+            "name": "f_score",
+            "description": "Điểm tần suất theo cách chia nhóm trong đề; điểm cao là có nhiều lượt hơn."
+          },
+          {
+            "name": "m_score",
+            "description": "Điểm giá trị theo cách chia nhóm trong đề; điểm cao là tổng tiền lớn hơn."
+          },
+          {
+            "name": "segment",
+            "description": "Phân khúc khách hàng theo yêu cầu của bài."
+          }
+        ],
+        "sources": [
+          "customers",
+          "content",
+          "orders",
+          "interactions"
+        ]
+      }
     },
     {
       "id": "sql-marketing-40",
       "number": "40",
       "track": "level-4",
       "title": "Báo cáo tổng hợp cho Marketing Director",
-      "concept": "Siêu khó · Data Analyst thực chiến",
-      "instruction": "Hãy xây dựng một báo cáo SQL theo tháng gồm số khách hàng mới, số Lead mới, số Lead chuyển đổi, số đơn hàng hoàn thành, tổng doanh thu, chi phí Marketing, CPL, tỷ lệ chuyển đổi Lead và tăng trưởng doanh thu theo tháng. Báo cáo phải hiển thị cả tháng không có dữ liệu và tránh cộng trùng các chỉ tiêu khi kết hợp nhiều bảng.\n\nKết quả cần có các cột: month_start, new_customers, new_leads, converted_leads, completed_orders, revenue, marketing_spend, cpl, conversion_pct, revenue_growth_pct. Đủ 12 tháng 2026. Lead chuyển đổi tính theo created_at của lead (không có converted_at). Chi phí tính theo campaign_channels.created_at, mỗi khoản ghi nhận một lần. Tổng hợp mỗi nguồn theo tháng riêng trước khi JOIN; tỷ lệ 2 số, chia 0 =NULL.",
+      "concept": "Trả về đủ 12 tháng năm 2026 với các số đếm, doanh thu, chi phí, CPL, tỷ lệ chuyển đổi lead và tăng trưởng doanh thu.",
+      "instruction": "Giám đốc marketing cần một báo cáo tháng kết hợp tăng trưởng khách, lead, bán hàng và chi phí để đọc cùng nhau.\n\nYêu cầu: Trả về đủ 12 tháng năm 2026 với các số đếm, doanh thu, chi phí, CPL, tỷ lệ chuyển đổi lead và tăng trưởng doanh thu.\n\nKết quả cần có các cột: month_start, new_customers, new_leads, converted_leads, completed_orders, revenue, marketing_spend, cpl, conversion_pct, revenue_growth_pct.\n\nQuy tắc:\nKhách mới phân tháng theo customers.created_at. Lead mới và lead Converted đều phân theo marketing_leads.created_at vì dữ liệu không có converted_at.\nĐơn chỉ lấy Completed, phân tháng theo order_date. Chi phí cộng campaign_channels.spend theo created_at của khoản phân bổ, mỗi khoản một lần, không trải chi phí ra nhiều tháng.\nTháng thiếu nguồn nào thì số đếm và tiền nguồn đó bằng 0. Tổng hợp riêng từng nguồn theo tháng trước khi kết hợp.\nCPL = marketing_spend / new_leads; conversion_pct = 100 × converted_leads / new_leads; revenue_growth_pct = 100 × (doanh thu tháng này − tháng trước) / doanh thu tháng trước.\nCác chỉ số chia làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Tăng trưởng tháng 1 là NULL; tháng trước là tháng lịch liền trước kể cả khi doanh thu 0.",
       "hint": "Không JOIN trực tiếp bốn bảng chi tiết rồi SUM. Mỗi CTE phải có duy nhất một dòng cho mỗi tháng trước khi kết hợp.",
       "answer": "WITH\n    months AS (\n        SELECT\n            CAST('20260101' AS DATE) month_start\n        UNION ALL\n        SELECT\n            DATEADD(month, 1, month_start)\n        FROM\n            months\n        WHERE\n            month_start < '20261201'\n    ),\n    c AS (\n        SELECT\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1) m,\n            COUNT(*) n\n        FROM\n            customers\n        WHERE\n            created_at >= '20260101'\n            AND created_at < '20270101'\n        GROUP BY\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1)\n    ),\n    l AS (\n        SELECT\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1) m,\n            COUNT(*) n,\n            SUM(\n                CASE\n                    WHEN status = 'Converted' THEN 1\n                    ELSE 0\n                END\n            ) converted\n        FROM\n            marketing_leads\n        WHERE\n            created_at >= '20260101'\n            AND created_at < '20270101'\n        GROUP BY\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1)\n    ),\n    o AS (\n        SELECT\n            DATEFROMPARTS(YEAR(order_date), MONTH(order_date), 1) m,\n            COUNT(*) n,\n            SUM(total_amount) revenue\n        FROM\n            orders\n        WHERE\n            status = 'Completed'\n            AND order_date >= '20260101'\n            AND order_date < '20270101'\n        GROUP BY\n            DATEFROMPARTS(YEAR(order_date), MONTH(order_date), 1)\n    ),\n    s AS (\n        SELECT\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1) m,\n            SUM(spend) spend\n        FROM\n            campaign_channels\n        WHERE\n            created_at >= '20260101'\n            AND created_at < '20270101'\n        GROUP BY\n            DATEFROMPARTS(YEAR(created_at), MONTH(created_at), 1)\n    ),\n    b AS (\n        SELECT\n            m.month_start,\n            COALESCE(c.n, 0) new_customers,\n            COALESCE(l.n, 0) new_leads,\n            COALESCE(l.converted, 0) converted_leads,\n            COALESCE(o.n, 0) completed_orders,\n            COALESCE(o.revenue, 0) revenue,\n            COALESCE(s.spend, 0) marketing_spend\n        FROM\n            months m\n            LEFT JOIN c ON c.m = m.month_start\n            LEFT JOIN l ON l.m = m.month_start\n            LEFT JOIN o ON o.m = m.month_start\n            LEFT JOIN s ON s.m = m.month_start\n    ),\n    p AS (\n        SELECT\n            *,\n            LAG(revenue) OVER (\n                ORDER BY\n                    month_start\n            ) previous_revenue\n        FROM\n            b\n    )\nSELECT\n    month_start,\n    new_customers,\n    new_leads,\n    converted_leads,\n    completed_orders,\n    revenue,\n    marketing_spend,\n    CAST(\n        marketing_spend / NULLIF(new_leads, 0) AS DECIMAL(18, 2)\n    ) cpl,\n    CAST(\n        100.0 * converted_leads / NULLIF(new_leads, 0) AS DECIMAL(18, 2)\n    ) conversion_pct,\n    CAST(\n        100.0 * (revenue - previous_revenue) / NULLIF(previous_revenue, 0) AS DECIMAL(18, 2)\n    ) revenue_growth_pct\nFROM\n    p;",
       "starter": "-- Đọc tình huống, xác định bảng và tự viết truy vấn T-SQL.\n",
@@ -19478,7 +20780,67 @@
         "order_items",
         "interactions"
       ],
-      "checks": []
+      "checks": [],
+      "brief": {
+        "scenario": "Giám đốc marketing cần một báo cáo tháng kết hợp tăng trưởng khách, lead, bán hàng và chi phí để đọc cùng nhau.",
+        "task": "Trả về đủ 12 tháng năm 2026 với các số đếm, doanh thu, chi phí, CPL, tỷ lệ chuyển đổi lead và tăng trưởng doanh thu.",
+        "rules": [
+          "Khách mới phân tháng theo customers.created_at. Lead mới và lead Converted đều phân theo marketing_leads.created_at vì dữ liệu không có converted_at.",
+          "Đơn chỉ lấy Completed, phân tháng theo order_date. Chi phí cộng campaign_channels.spend theo created_at của khoản phân bổ, mỗi khoản một lần, không trải chi phí ra nhiều tháng.",
+          "Tháng thiếu nguồn nào thì số đếm và tiền nguồn đó bằng 0. Tổng hợp riêng từng nguồn theo tháng trước khi kết hợp.",
+          "CPL = marketing_spend / new_leads; conversion_pct = 100 × converted_leads / new_leads; revenue_growth_pct = 100 × (doanh thu tháng này − tháng trước) / doanh thu tháng trước.",
+          "Các chỉ số chia làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Tăng trưởng tháng 1 là NULL; tháng trước là tháng lịch liền trước kể cả khi doanh thu 0."
+        ],
+        "outputs": [
+          {
+            "name": "month_start",
+            "description": "Ngày đầu tháng báo cáo."
+          },
+          {
+            "name": "new_customers",
+            "description": "Số khách đăng ký mới trong tháng."
+          },
+          {
+            "name": "new_leads",
+            "description": "Số dòng lead được tạo trong tháng."
+          },
+          {
+            "name": "converted_leads",
+            "description": "Số dòng lead có trạng thái Converted trong phạm vi bài."
+          },
+          {
+            "name": "completed_orders",
+            "description": "Số đơn có trạng thái Completed trong phạm vi bài."
+          },
+          {
+            "name": "revenue",
+            "description": "Doanh thu phù hợp theo cấp tổng hợp trong đề, VND."
+          },
+          {
+            "name": "marketing_spend",
+            "description": "Tổng chi phí được ghi nhận trong tháng, VND."
+          },
+          {
+            "name": "cpl",
+            "description": "Chi phí trên một lead, VND/lead; chưa có lead trả NULL."
+          },
+          {
+            "name": "conversion_pct",
+            "description": "Số chuyển đổi chia số đối tượng đủ điều kiện của bài, %."
+          },
+          {
+            "name": "revenue_growth_pct",
+            "description": "Tăng giảm doanh thu so với tháng lịch liền trước, %; mẫu số thiếu hoặc 0 trả NULL."
+          }
+        ],
+        "example": "Một khoản chi phí 5 triệu có created_at trong tháng 2 thì toàn bộ 5 triệu nằm ở tháng 2, không tự chia đều cho mọi tháng chiến dịch diễn ra.",
+        "sources": [
+          "customers",
+          "marketing_leads",
+          "campaign_channels",
+          "orders"
+        ]
+      }
     }
   ]
 }

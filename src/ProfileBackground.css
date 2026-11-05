@@ -1,0 +1,57 @@
+/* Shared themes for profile pages, cover art and shop previews. */
+[data-profile-background="background-meadow"]{--profile-landscape:linear-gradient(90deg,#f9fcf7 5%,#f9fcf7e8 40%,#f9fcf700 80%),radial-gradient(circle at 88% 23%,#fff2b0 0 27px,transparent 28px),radial-gradient(ellipse at 100% 125%,#729c64 0 46%,transparent 46.5%),radial-gradient(ellipse at 58% 130%,#b9d2a0 0 51%,transparent 51.5%),linear-gradient(#dceddc,#f0f5d9)}
+[data-profile-background="background-sunset"]{--profile-landscape:linear-gradient(90deg,#fffbf6 5%,#fffbf6ed 40%,#fffbf600 80%),radial-gradient(circle at 83% 37%,#f6bf74 0 35px,transparent 36px),radial-gradient(ellipse at 108% 135%,#ba877c 0 49%,transparent 49.5%),radial-gradient(ellipse at 59% 135%,#deb399 0 50%,transparent 50.5%),linear-gradient(#f2d6d2,#fae7cb)}
+[data-profile-background="background-starlight"]{--profile-landscape:linear-gradient(90deg,#f8f8ff 5%,#f8f8fff0 40%,#f8f8ff00 83%),radial-gradient(circle at 85% 24%,#fff0bc 0 20px,transparent 21px),radial-gradient(circle at 72% 18%,#fff2c7 0 2px,transparent 3px),radial-gradient(circle at 94% 49%,#fff2c7 0 2px,transparent 3px),radial-gradient(circle at 65% 42%,#fff2c7 0 1px,transparent 2px),radial-gradient(ellipse at 100% 140%,#515879 0 48%,transparent 48.5%),radial-gradient(ellipse at 50% 140%,#8585a9 0 48%,transparent 48.5%),linear-gradient(#404c78,#a2a1bd)}
+.profile-scenic .profile-identity[data-profile-background],.member-identity[data-profile-background],.profile-background-preview[data-profile-background]{background:var(--profile-landscape,#fff);background-size:cover;background-repeat:no-repeat}
+.profile-background-preview{width:100%;height:190px;min-width:0;position:relative;overflow:hidden;border-radius:12px;border:1px solid #ffffff80;box-sizing:border-box}
+.profile-background-preview-card{display:flex;align-items:center;gap:12px;position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);color:#2b4037;text-align:left}
+.shop-background-avatar{width:48px;height:48px;flex-shrink:0}
+.profile-background-preview-card>span{font-weight:700;font-size:14px;max-width:155px}
+.profile-background-preview-card small{display:block;margin-top:6px;font-size:10px;font-weight:400;line-height:1.6}
+.shop-preview:has(.profile-background-preview){padding:18px;box-sizing:border-box}
+.shop-confirm-preview:has(.profile-background-preview){width:100%;height:140px;padding:0;background:none}
+.shop-confirm-preview .profile-background-preview{height:140px}
+@media(max-width:480px){.profile-background-preview-card{left:12px;right:12px;gap:8px}.profile-background-preview-card>span{font-size:12px}.shop-background-avatar{width:40px;height:40px}}
+@media(max-width:480px){.profile-background-preview-card{flex-direction:column;align-items:flex-start;gap:10px}.profile-background-preview-card>span{font-size:11px;line-height:1.5}.profile-background-preview-card small{display:none}.shop-background-avatar{width:34px;height:34px}.shop-preview:has(.profile-background-preview){padding:12px}}
+/* Give names their own readable surface over every landscape. */
+.profile-background-preview-card{background:#fffffff2;border:1px solid #fff;border-radius:10px;padding:10px;left:10px;right:10px;box-sizing:border-box;gap:8px}
+.profile-background-preview-card>span{min-width:0;overflow-wrap:anywhere}
+.profile-scenic .profile-identity[data-profile-background] .profile-bio,.member-identity[data-profile-background]>div{background:#fffffff2;border:1px solid #fff;border-radius:10px;padding:12px 16px;box-sizing:border-box;width:fit-content;max-width:100%}
+.profile-scenic .profile-identity[data-profile-background] .profile-hero-progress{background:#fffffff2;border-radius:8px;padding:7px 10px;box-sizing:border-box}
+.shop-background-demo-button{width:100%;padding:9px 10px;margin-bottom:14px;border:1px solid #76905b;border-radius:8px;background:#fffdf5;color:#35532f;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.shop-background-demo{width:min(780px,calc(100vw - 28px));max-height:calc(100dvh - 32px);padding:28px;border:1px solid #c9d7bc;border-radius:18px;box-sizing:border-box;background:#fbfcf8;color:#263f30;overflow:auto}
+.shop-background-demo::backdrop{background:#1f332b85}
+.shop-background-demo>h2{margin:12px 32px 20px 0;font-size:24px}
+.shop-background-demo-close{position:absolute;right:14px;top:14px;display:grid;place-items:center;padding:8px;background:white;color:#35532f;border:1px solid #d9e1d1;border-radius:50%;cursor:pointer}
+.shop-background-demo-profile[data-profile-background]{display:flex;align-items:center;gap:20px;padding:32px;min-height:200px;border:1px solid #dce4d4;border-radius:14px;background:var(--profile-landscape);box-sizing:border-box}
+.shop-background-demo-avatar{width:80px;height:80px;flex-shrink:0}
+.shop-background-demo-bio{background:#fffffff2;border:1px solid #fff;border-radius:10px;padding:16px;min-width:0;max-width:350px}
+.shop-background-demo-bio strong{display:block;font-size:23px;line-height:1.4;overflow-wrap:anywhere}
+.shop-background-demo-bio>span{display:block;color:#536658;font-size:12px;line-height:1.7;margin-top:8px}
+.shop-background-demo-note{font-size:13px;color:#5d7062;line-height:1.7}
+.shop-background-demo-options{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.shop-background-demo-options>button,.shop-background-demo-done{font:inherit;font-size:13px;padding:10px 14px;border:1px solid #c6d6bb;border-radius:8px;background:white;color:#35532f;cursor:pointer}
+.shop-background-demo-options>button[aria-pressed="true"],.shop-background-demo-done{background:#355b40;color:white;border-color:#355b40}
+.shop-background-demo button:focus-visible,.shop-background-demo-button:focus-visible{outline:3px solid #8ba973;outline-offset:3px}
+@media(max-width:480px){.profile-background-preview-card{padding:8px;left:6px;right:6px;gap:6px}.shop-background-demo{padding:22px 16px}.shop-background-demo-profile[data-profile-background]{padding:22px 16px;gap:12px;min-height:220px;align-items:flex-start;flex-direction:column}.shop-background-demo-avatar{width:60px;height:60px}.shop-background-demo-bio{padding:12px;max-width:100%}.shop-background-demo-bio strong{font-size:20px}.profile-scenic .profile-identity[data-profile-background] .profile-bio{padding:10px}}
+
+/* Extend each equipped theme across the entire profile page. */
+[data-profile-background="background-meadow"] {
+ --profile-page-background:radial-gradient(ellipse at 90% 10%,#d4e8bd 0,transparent 55%),linear-gradient(135deg,#eff6df,#e0edda 55%,#f4f5d9);
+}
+[data-profile-background="background-sunset"] {
+ --profile-page-background:radial-gradient(ellipse at 90% 10%,#efc2b1 0,transparent 55%),linear-gradient(135deg,#fbeddf,#f2d8cf 55%,#f8e6cf);
+}
+[data-profile-background="background-starlight"] {
+ --profile-page-background:radial-gradient(ellipse at 90% 10%,#adb5d9 0,transparent 55%),linear-gradient(135deg,#eeecfa,#cdd2e8 55%,#e2dcf0);
+}
+.profile-scenic-shell[data-profile-background],
+.member-shell[data-profile-background],
+.shop-background-demo[data-profile-background] {
+ background:var(--profile-page-background,#f6f8f4);
+ background-repeat:no-repeat;
+ background-size:cover;
+}
+.profile-scenic-shell[data-profile-background],.member-shell[data-profile-background] {
+ min-height:100dvh;
+}

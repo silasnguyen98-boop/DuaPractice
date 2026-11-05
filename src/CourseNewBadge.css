@@ -1,0 +1,15 @@
+.course-new-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0 6px 7px 0;
+  padding: 2px 8px;
+  border: 1px solid #b9dfca;
+  border-radius: 20px;
+  background: #e7f5ed;
+  color: #17613e;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: middle;
+}

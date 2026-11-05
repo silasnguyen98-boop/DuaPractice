@@ -1,0 +1,20 @@
+.practice-problem,.practice-workspace-shell .challenge-block.practice-problem{margin:20px 0;padding:22px;border:1px solid #b9cdb2;border-left:4px solid #578248;border-radius:12px;background:#fffef8;box-shadow:0 4px 16px #36503508;min-width:0}
+.practice-problem h2,.practice-problem .block-heading h2{margin:0;font-size:19px;line-height:1.4;color:#2f5138}
+.practice-problem>.block-heading{margin-bottom:16px}.practice-problem>h2{margin-bottom:16px}
+.practice-problem-task{padding:16px;background:#f0f5e9;border-radius:9px}
+.practice-problem .practice-problem-task h3{margin:0 0 8px;font-size:12px;letter-spacing:.04em;color:#486839}
+.practice-problem .practice-problem-task p{margin:0;font-size:15px;line-height:1.95;font-weight:550;color:#2d4633;white-space:pre-line;overflow-wrap:anywhere}
+.practice-problem .practice-problem-task p+p{margin-top:12px}
+.practice-problem .practice-problem-data{font-size:13px;line-height:1.8;color:#526647;margin:16px 0 0;overflow-wrap:anywhere}.practice-problem-data code{font-size:12px}
+.practice-problem .expected-note,.practice-problem-note{padding-top:13px;border-top:1px dashed #d9e1d0;margin:15px 0 0;font-size:12px;line-height:1.8;color:#576b4b}
+.practice-problem .sql-marketing-brief{margin:0;gap:12px}
+@media(max-width:600px){.practice-problem,.practice-workspace-shell .challenge-block.practice-problem{padding:16px 13px;margin:16px 0}.practice-problem-task{padding:12px}.practice-problem h2,.practice-problem .block-heading h2{font-size:18px}.practice-problem .practice-problem-task p{font-size:14px}}
+.sql-case-brief .sql-case-task{background:#edf5ee;border-color:#c8ddcd}
+.sql-case-brief .sql-case-task>p:first-of-type{font-weight:550}
+.sql-case-brief .sql-case-sources{margin-top:12px;font-size:13px;line-height:1.8;color:#526647}
+.sql-case-outputs{margin:0;display:grid;gap:12px;min-width:0}
+.sql-case-outputs>div{display:grid;gap:4px;min-width:0}
+.sql-case-outputs dt{margin:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.sql-case-outputs dt code{background:#fff;padding:3px 6px;border:1px solid #d7e5de;border-radius:5px;box-decoration-break:clone}
+.sql-case-outputs dd{margin:0;font-size:14px;line-height:1.8;color:#344d42;overflow-wrap:anywhere}
+.sql-case-brief .sql-case-example{background:#fffbef;border-color:#eadfc1}

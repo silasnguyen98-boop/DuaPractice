@@ -1,4 +1,5 @@
-export const growthLessons = [
+import {growthJourney} from './growthJourney'
+const growthBaseLessons = [
   {
     "id": "growth-01",
     "title": "Growth Analytics là gì?",
@@ -384,3 +385,5 @@ export const growthLessons = [
     ]
   }
 ]
+
+export const growthLessons = growthBaseLessons.map(lesson=>({...lesson,...growthJourney[lesson.id]}))

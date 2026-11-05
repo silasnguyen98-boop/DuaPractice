@@ -27,7 +27,7 @@ export default function PracticeLeaderboard({course,title}:{course:string;title:
     {!user ? <div className="practice-ranking-empty"><p>Đăng nhập để xem top 10 và vị trí của bạn.</p><button onClick={()=>{dialog.current?.close();requestLogin()}}>Đăng nhập</button></div> : error ? <div role="alert"><p>{error}</p><button onClick={()=>{setError('');setBoard(null);setRetry(value=>value+1)}}>Thử lại</button></div> : !board ? <p role="status">Đang tải bảng xếp hạng…</p> : <>
       <p className="practice-ranking-note">{board.total.toLocaleString('vi-VN')} người đã thực hành · Mỗi bài thực hành hoàn thành được {experience.practice} XP. Cùng điểm xếp cùng hạng.</p>
       {board.entries.length ? <div className="practice-ranking-table"><table aria-label="Top 10 của lớp"><thead><tr><th>Hạng</th><th>Người học</th><th>Bài xong</th><th>XP</th></tr></thead><tbody>{board.entries.slice(0,10).map(row)}</tbody></table></div> : <p className="practice-ranking-empty">Chưa có ai thực hành lớp này. Hãy là người đầu tiên!</p>}
-      <section className="practice-ranking-position" aria-label="Vị trí của bạn"><h3>Vị trí của bạn</h3>{board.currentUser ? <div className="practice-ranking-table"><table><tbody>{row(board.currentUser)}</tbody></table></div> : <p>Bạn chưa có vị trí. Bắt đầu thực hành để tham gia bảng xếp hạng.</p>}</section>
+      {user.role==='admin'?<p className="practice-ranking-note">Tài khoản admin không tham gia xếp hạng.</p>:<section className="practice-ranking-position" aria-label="Vị trí của bạn"><h3>Vị trí của bạn</h3>{board.currentUser ? <div className="practice-ranking-table"><table><tbody>{row(board.currentUser)}</tbody></table></div> : <p>Bạn chưa có vị trí. Bắt đầu thực hành để tham gia bảng xếp hạng.</p>}</section>}
     </>}
   </dialog></>
 }

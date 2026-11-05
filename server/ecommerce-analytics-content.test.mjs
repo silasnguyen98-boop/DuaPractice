@@ -1,10 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-const {lessons:ls}=JSON.parse(readFileSync(new URL('./ecommerce-analytics.json',import.meta.url),'utf8'))
+const {lessons:published}=JSON.parse(readFileSync(new URL('./ecommerce-analytics.json',import.meta.url),'utf8'))
+const ls=[...published].sort((a,b)=>a.id.localeCompare(b.id))
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`)
-test('14 ecommerce lessons have complete worked teaching material',()=>{
- assert.deepEqual(ls.map(l=>l.id),Array.from({length:14},(_,i)=>`ecommerce-${String(i+1).padStart(2,'0')}`))
+test('16 ecommerce lessons have complete worked teaching material',()=>{
+ assert.deepEqual(ls.map(l=>l.id),Array.from({length:16},(_,i)=>`ecommerce-${String(i+1).padStart(2,'0')}`))
  for(const l of ls){
   assert.ok(l.goals.length>=2&&l.story.question&&l.story.answer,l.id)
   assert.equal(l.sections.length,4)

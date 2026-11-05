@@ -1,3 +1,4 @@
+import useEditableLessons from './useEditableLessons'
 import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
 import { Fragment, useState } from 'react'
 import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react'
@@ -15,10 +16,11 @@ const aiTopics = aiTheoryLessons.map(lesson => ({ id: lesson.id, title: lesson.t
 const groups = [...new Set(aiTheoryLessons.map(item => item.group))]
 
 export default function AiLab({ section, onLanguage, onSection }: { section: LearningRoute['section']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
+  const editedLessons = useEditableLessons('theory/ai', aiTheoryLessons)
   const { entries } = useLearningProgress()
-  const [activeId, setActiveId] = useState(() => initialLesson('theory/ai', aiTheoryLessons, entries))
-  const lesson = aiTheoryLessons.find(item => item.id === activeId) ?? aiTheoryLessons[0]
-  const lessonIndex = aiTheoryLessons.findIndex(item => item.id === activeId)
+  const [activeId, setActiveId] = useState(() => initialLesson('theory/ai', editedLessons, entries))
+  const lesson = editedLessons.find(item => item.id === activeId) ?? editedLessons[0]
+  const lessonIndex = editedLessons.findIndex(item => item.id === activeId)
   const articleImage = aiArticleImages[lesson.id]
   const referenceImage = aiReferenceImages[lesson.id]
   const illustrationTitle = getAiIllustrationTitle(lesson.id)
@@ -37,19 +39,19 @@ export default function AiLab({ section, onLanguage, onSection }: { section: Lea
   }
 
   function moveLesson(direction: -1 | 1) {
-    const next = aiTheoryLessons[lessonIndex + direction]
+    const next = editedLessons[lessonIndex + direction]
     if (next) changeLesson(next.id)
   }
 
   return (
     <div className="app-shell ai-shell ai-docs-shell ai-sharing-shell">
       <aside className="sidebar ai-sidebar">
-        <div className="sidebar-heading"><span>AI cho Data Analyst</span><span>{lessonIndex + 1}/{aiTheoryLessons.length}</span></div>
-        <KnowledgeTopicNav topics={aiTopics} selected={aiTopics[lessonIndex]} onSelect={changeLesson} />
+        <div className="sidebar-heading"><span>AI cho Data Analyst</span><span>{lessonIndex + 1}/{editedLessons.length}</span></div>
+        <KnowledgeTopicNav topics={editedLessons.map(lesson=>({id:lesson.id,title:lesson.title,category:lesson.group}))} selected={aiTopics[lessonIndex]} onSelect={changeLesson} />
       </aside>
       <main className="main-area">
         <AppNavigation language="ai" section={section} onLanguage={onLanguage} onSection={onSection} trail={lesson.group} />
-        <div className="ai-mobile-lesson-picker"><label htmlFor="ai-lesson-picker">AI cho Data Analyst · Chọn chủ đề</label><select id="ai-lesson-picker" value={activeId} onChange={event => changeLesson(event.target.value)}>{groups.map(group => <optgroup label={group} key={group}>{aiTheoryLessons.filter(item => item.group === group).map(item => <option value={item.id} key={item.id}>{String(aiTheoryLessons.indexOf(item) + 1).padStart(2, '0')} · {item.title}</option>)}</optgroup>)}</select></div>
+        <div className="ai-mobile-lesson-picker"><label htmlFor="ai-lesson-picker">AI cho Data Analyst · Chọn chủ đề</label><select id="ai-lesson-picker" value={activeId} onChange={event => changeLesson(event.target.value)}>{groups.map(group => <optgroup label={group} key={group}>{editedLessons.filter(item => item.group === group).map(item => <option value={item.id} key={item.id}>{String(editedLessons.indexOf(item) + 1).padStart(2, '0')} · {item.title}</option>)}</optgroup>)}</select></div>
         <div className="ai-docs-layout">
           <article className="ai-doc-article" id="ai-article">
             <header className="ai-doc-header">
@@ -68,8 +70,8 @@ export default function AiLab({ section, onLanguage, onSection }: { section: Lea
               <div className="ai-case-table"><table><caption>Bảng minh họa</caption><thead><tr>{lesson.caseStudy.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{lesson.caseStudy.rows.map((row, index) => <tr key={index}>{row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>
               {lesson.caseStudy.note && <aside className="ai-doc-note"><strong>Đọc cùng bảng</strong><p>{lesson.caseStudy.note}</p></aside>}
             </section>}
-            <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button onClick={() => moveLesson(-1)} disabled={lessonIndex === 0}><ArrowLeft size={16} /><span><small>Bài trước</small>{aiTheoryLessons[lessonIndex - 1]?.title ?? 'Bắt đầu lộ trình'}</span></button><button onClick={() => moveLesson(1)} disabled={lessonIndex === aiTheoryLessons.length - 1}><span><small>Bài tiếp</small>{aiTheoryLessons[lessonIndex + 1]?.title ?? 'Hết lộ trình'}</span><ArrowRight size={16} /></button></nav>
-          <TheoryProgress course="theory/ai" lesson={activeId} /></article>
+            <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button onClick={() => moveLesson(-1)} disabled={lessonIndex === 0}><ArrowLeft size={16} /><span><small>Bài trước</small>{editedLessons[lessonIndex - 1]?.title ?? 'Bắt đầu lộ trình'}</span></button><button onClick={() => moveLesson(1)} disabled={lessonIndex === editedLessons.length - 1}><span><small>Bài tiếp</small>{editedLessons[lessonIndex + 1]?.title ?? 'Hết lộ trình'}</span><ArrowRight size={16} /></button></nav>
+          <TheoryProgress course="theory/ai" lesson={activeId} onComplete={() => { const next = editedLessons[lessonIndex + 1]; if (next) changeLesson(next.id) }} /></article>
         </div>
       </main>
     </div>

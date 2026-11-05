@@ -33,7 +33,7 @@ test('Plus unlocks self-study and practice while preserving Pro and admin restri
   const elearning=store.coursePolicies().find(c=>c.id.startsWith('elearning/'))
   if(elearning){
    assert.throws(()=>store.enroll(account.user.id,elearning.id),/PRO_REQUIRED/)
-   store.db.prepare("INSERT INTO course_enrollments(user_id,course,enrolled_at,status) VALUES(?,?,?,'approved')").run(account.user.id,elearning.id,Date.now())
+   store.db.prepare("INSERT OR REPLACE INTO course_enrollments(user_id,course,enrolled_at,status) VALUES(?,?,?,'approved')").run(account.user.id,elearning.id,Date.now())
    assert.equal(store.hasCourseAccess(account.user,elearning.id),false)
    assert.equal((await call('/api/learning/enrollments',{course:elearning.id})).status,403)
   }

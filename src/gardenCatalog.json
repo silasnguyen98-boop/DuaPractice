@@ -53,7 +53,10 @@
       "price": 45,
       "coins": 90,
       "rare": false,
-      "durationSeconds": 3600
+      "durationSeconds": 3600,
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "lavender",
@@ -64,7 +67,10 @@
       "price": 70,
       "coins": 140,
       "rare": false,
-      "durationSeconds": 7200
+      "durationSeconds": 7200,
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "hydrangea",
@@ -75,7 +81,10 @@
       "price": 100,
       "coins": 220,
       "rare": false,
-      "durationSeconds": 14400
+      "durationSeconds": 14400,
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "peony",
@@ -86,7 +95,10 @@
       "price": 160,
       "coins": 360,
       "rare": false,
-      "durationSeconds": 28800
+      "durationSeconds": 28800,
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "lotus",
@@ -97,7 +109,11 @@
       "price": 240,
       "coins": 550,
       "rare": false,
-      "durationSeconds": 43200
+      "durationSeconds": 43200,
+      "gardens": [
+        "meadow",
+        "valley"
+      ]
     },
     {
       "id": "watermelon",
@@ -109,7 +125,10 @@
       "coins": 260,
       "rare": false,
       "durationSeconds": 21600,
-      "kind": "crop"
+      "kind": "crop",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "pineapple",
@@ -121,7 +140,10 @@
       "coins": 800,
       "rare": false,
       "durationSeconds": 86400,
-      "kind": "crop"
+      "kind": "crop",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "coconut",
@@ -133,7 +155,10 @@
       "coins": 450,
       "rare": false,
       "durationSeconds": 36000,
-      "kind": "crop"
+      "kind": "crop",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "rubyRose",
@@ -158,6 +183,210 @@
       "rare": false,
       "durationSeconds": 57600,
       "garden": "valley"
+    },
+    {
+      "id": "cherryBlossom",
+      "name": "Anh đào hồng",
+      "color": "#f2a4bb",
+      "center": "#ffe7b1",
+      "growth": 20,
+      "price": 600,
+      "coins": 1050,
+      "rare": false,
+      "durationSeconds": 86400,
+      "garden": "valley"
+    },
+    {
+      "id": "magnolia",
+      "name": "Mộc lan trắng",
+      "color": "#fff5e5",
+      "center": "#d9af62",
+      "growth": 20,
+      "price": 850,
+      "coins": 1480,
+      "rare": false,
+      "durationSeconds": 129600,
+      "garden": "valley"
+    },
+    {
+      "id": "wisteria",
+      "name": "Tử đằng tím",
+      "color": "#b99bdf",
+      "center": "#f5df93",
+      "growth": 20,
+      "price": 1100,
+      "coins": 1900,
+      "rare": false,
+      "durationSeconds": 172800,
+      "garden": "valley"
+    },
+    {
+      "id": "jacaranda",
+      "name": "Phượng tím",
+      "color": "#9583d8",
+      "center": "#f4d19a",
+      "growth": 20,
+      "price": 1450,
+      "coins": 2500,
+      "rare": false,
+      "durationSeconds": 216000,
+      "garden": "valley"
+    },
+    {
+      "id": "osmanthus",
+      "name": "Quế hoa vàng",
+      "color": "#efc569",
+      "center": "#aa7840",
+      "growth": 20,
+      "price": 1800,
+      "coins": 3100,
+      "rare": false,
+      "durationSeconds": 259200,
+      "garden": "valley"
+    },
+    {
+      "id": "royalOrchid",
+      "name": "Lan quân vương",
+      "color": "#c6a1e2",
+      "center": "#f5df9a",
+      "growth": 30,
+      "price": 4500,
+      "coins": 7600,
+      "rare": false,
+      "durationSeconds": 345600,
+      "garden": "executive"
+    },
+    {
+      "id": "camellia",
+      "name": "Trà mi đỏ",
+      "color": "#ce7486",
+      "center": "#efd287",
+      "growth": 30,
+      "price": 5500,
+      "coins": 9300,
+      "rare": false,
+      "durationSeconds": 388800,
+      "garden": "executive"
+    },
+    {
+      "id": "podocarpus",
+      "name": "Tùng la hán",
+      "color": "#739a78",
+      "center": "#e1c78b",
+      "growth": 30,
+      "price": 6500,
+      "coins": 11000,
+      "rare": false,
+      "durationSeconds": 432000,
+      "garden": "executive"
+    },
+    {
+      "id": "cypress",
+      "name": "Bách ngọc",
+      "color": "#86aca0",
+      "center": "#e2c487",
+      "growth": 30,
+      "price": 7500,
+      "coins": 12700,
+      "rare": false,
+      "durationSeconds": 518400,
+      "garden": "executive"
+    },
+    {
+      "id": "azalea",
+      "name": "Đỗ quyên hoàng gia",
+      "color": "#d891bf",
+      "center": "#ffe5a1",
+      "growth": 30,
+      "price": 8500,
+      "coins": 14400,
+      "rare": false,
+      "durationSeconds": 561600,
+      "garden": "executive"
+    },
+    {
+      "id": "royalPeony",
+      "name": "Mẫu đơn cung đình",
+      "color": "#edb3c9",
+      "center": "#ebcf86",
+      "growth": 30,
+      "price": 10000,
+      "coins": 17000,
+      "rare": false,
+      "durationSeconds": 648000,
+      "garden": "executive"
+    },
+    {
+      "id": "cloudLotus",
+      "name": "Thiên liên",
+      "color": "#f0d3ed",
+      "center": "#e7c770",
+      "growth": 30,
+      "price": 18000,
+      "coins": 30000,
+      "rare": false,
+      "durationSeconds": 777600,
+      "garden": "heaven"
+    },
+    {
+      "id": "crystalOrchid",
+      "name": "Lan pha lê",
+      "color": "#b9e6e8",
+      "center": "#f7e6a8",
+      "growth": 30,
+      "price": 21000,
+      "coins": 35000,
+      "rare": false,
+      "durationSeconds": 864000,
+      "garden": "heaven"
+    },
+    {
+      "id": "goldenBamboo",
+      "name": "Trúc hoàng kim",
+      "color": "#d7c169",
+      "center": "#fff0b5",
+      "growth": 30,
+      "price": 24000,
+      "coins": 40000,
+      "rare": false,
+      "durationSeconds": 950400,
+      "garden": "heaven"
+    },
+    {
+      "id": "celestialPeach",
+      "name": "Đào tiên",
+      "color": "#ecbad0",
+      "center": "#e4c686",
+      "growth": 30,
+      "price": 28000,
+      "coins": 47000,
+      "rare": false,
+      "durationSeconds": 1036800,
+      "garden": "heaven"
+    },
+    {
+      "id": "jadePine",
+      "name": "Tùng ngọc bích",
+      "color": "#85b9a8",
+      "center": "#e0c778",
+      "growth": 30,
+      "price": 32000,
+      "coins": 54000,
+      "rare": false,
+      "durationSeconds": 1123200,
+      "garden": "heaven"
+    },
+    {
+      "id": "starlightRose",
+      "name": "Hồng tinh tú",
+      "color": "#b9b0e6",
+      "center": "#fff0b5",
+      "growth": 30,
+      "price": 36000,
+      "coins": 61000,
+      "rare": false,
+      "durationSeconds": 1209600,
+      "garden": "heaven"
     }
   ],
   "decorations": [
@@ -213,7 +442,10 @@
       "price": 60,
       "durationSeconds": 2700,
       "sellCoins": 95,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "duck",
@@ -221,7 +453,10 @@
       "price": 70,
       "durationSeconds": 3600,
       "sellCoins": 110,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "cow",
@@ -237,7 +472,10 @@
       "price": 55,
       "durationSeconds": 2400,
       "sellCoins": 85,
-      "habitat": "pond"
+      "habitat": "pond",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "koi",
@@ -245,7 +483,11 @@
       "price": 120,
       "durationSeconds": 5400,
       "sellCoins": 185,
-      "habitat": "pond"
+      "habitat": "pond",
+      "gardens": [
+        "meadow",
+        "valley"
+      ]
     },
     {
       "id": "pig",
@@ -253,7 +495,10 @@
       "price": 95,
       "durationSeconds": 4200,
       "sellCoins": 145,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "sheep",
@@ -261,7 +506,10 @@
       "price": 110,
       "durationSeconds": 4800,
       "sellCoins": 170,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "cat",
@@ -269,7 +517,10 @@
       "price": 85,
       "durationSeconds": 3600,
       "sellCoins": 130,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "snake",
@@ -277,7 +528,10 @@
       "price": 90,
       "durationSeconds": 4200,
       "sellCoins": 140,
-      "habitat": "land"
+      "habitat": "land",
+      "gardens": [
+        "meadow"
+      ]
     },
     {
       "id": "peacock",
@@ -296,6 +550,159 @@
       "sellCoins": 1900,
       "habitat": "land",
       "garden": "valley"
+    },
+    {
+      "id": "fox",
+      "name": "Cáo chiến lược",
+      "price": 1800,
+      "durationSeconds": 129600,
+      "sellCoins": 2800,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "owl",
+      "name": "Cú thông thái",
+      "price": 2400,
+      "durationSeconds": 172800,
+      "sellCoins": 3700,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "bear",
+      "name": "Gấu ấm áp",
+      "price": 3000,
+      "durationSeconds": 216000,
+      "sellCoins": 4600,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "elephant",
+      "name": "Voi vững vàng",
+      "price": 4800,
+      "durationSeconds": 345600,
+      "sellCoins": 7300,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "swan",
+      "name": "Thiên nga thanh lịch",
+      "price": 3600,
+      "durationSeconds": 259200,
+      "sellCoins": 5500,
+      "habitat": "land",
+      "garden": "valley"
+    },
+    {
+      "id": "lionCEO",
+      "name": "Sư tử Chủ tịch",
+      "price": 12000,
+      "durationSeconds": 432000,
+      "sellCoins": 18000,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "eagleCOO",
+      "name": "Đại bàng Điều hành",
+      "price": 15000,
+      "durationSeconds": 518400,
+      "sellCoins": 22500,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "wolfCTO",
+      "name": "Sói Công nghệ",
+      "price": 18000,
+      "durationSeconds": 604800,
+      "sellCoins": 27000,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "craneCFO",
+      "name": "Hạc Tài chính",
+      "price": 21000,
+      "durationSeconds": 691200,
+      "sellCoins": 31500,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "pandaCPO",
+      "name": "Gấu trúc Sản phẩm",
+      "price": 24000,
+      "durationSeconds": 777600,
+      "sellCoins": 36000,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "tortoiseCHRO",
+      "name": "Rùa Nhân sự",
+      "price": 28000,
+      "durationSeconds": 864000,
+      "sellCoins": 42000,
+      "habitat": "land",
+      "garden": "executive"
+    },
+    {
+      "id": "heavenDragon",
+      "name": "Thiên Long",
+      "price": 65000,
+      "durationSeconds": 1296000,
+      "sellCoins": 97500,
+      "habitat": "land",
+      "garden": "heaven"
+    },
+    {
+      "id": "heavenTiger",
+      "name": "Bạch Hổ",
+      "price": 48000,
+      "durationSeconds": 1036800,
+      "sellCoins": 72000,
+      "habitat": "land",
+      "garden": "heaven"
+    },
+    {
+      "id": "heavenHorse",
+      "name": "Thiên Mã",
+      "price": 55000,
+      "durationSeconds": 1123200,
+      "sellCoins": 82500,
+      "habitat": "land",
+      "garden": "heaven"
+    },
+    {
+      "id": "heavenGoat",
+      "name": "Kim Dương",
+      "price": 42000,
+      "durationSeconds": 950400,
+      "sellCoins": 63000,
+      "habitat": "land",
+      "garden": "heaven"
+    },
+    {
+      "id": "heavenCat",
+      "name": "Ngọc Miêu",
+      "price": 36000,
+      "durationSeconds": 907200,
+      "sellCoins": 54000,
+      "habitat": "land",
+      "garden": "heaven"
+    },
+    {
+      "id": "heavenRooster",
+      "name": "Kim Kê",
+      "price": 32000,
+      "durationSeconds": 885600,
+      "sellCoins": 48000,
+      "habitat": "land",
+      "garden": "heaven"
     }
   ],
   "gardens": [
@@ -304,14 +711,32 @@
       "name": "Đồng cỏ",
       "price": 0,
       "description": "Nắng ấm, hoa nhỏ và những người bạn quen thuộc.",
-      "image": "/images/garden/world-shop-v5.png"
+      "image": "/images/garden/world-shop-v5.png",
+      "previousGarden": ""
     },
     {
       "id": "valley",
       "name": "Thung lũng hoa",
       "price": 5000,
-      "description": "Vườn hồng ngọc, nho tím, công xanh và hươu sao.",
-      "image": "/images/garden/valley.svg"
+      "description": "10 loại cây và hoa, 10 vật nuôi; cá vàng và Koi bơi trong hồ, công xanh và hươu sao dạo trong sân.",
+      "image": "/images/garden/valley.svg",
+      "previousGarden": "meadow"
+    },
+    {
+      "id": "executive",
+      "name": "Đỉnh cao C-level",
+      "description": "Dinh thự trên đỉnh núi, nơi sáu lãnh đạo cùng chăm một khu vườn lớn.",
+      "price": 45000,
+      "image": "/images/garden/executive.svg",
+      "previousGarden": "valley"
+    },
+    {
+      "id": "heaven",
+      "name": "Thiên đường hoàng kim",
+      "description": "Dinh thự giữa biển mây, sáu linh vật con giáp và khu vườn ngọc dát vàng.",
+      "price": 150000,
+      "image": "/images/garden/heaven.svg",
+      "previousGarden": "executive"
     }
   ]
 }

@@ -1,0 +1,34 @@
+.interview-reading,.interview-checklist,.interview-practice{max-width:780px}
+.interview-section pre{padding:20px;background:#f3f6f3;border:1px solid #dce5dd;border-radius:6px;overflow:auto;max-width:100%;font-size:13px;line-height:1.9;color:#284a37}
+.interview-table-scroll{overflow-x:auto;margin:24px 0;border:1px solid #dce5db;border-radius:6px}
+.interview-table-scroll table{width:100%;border-collapse:collapse;min-width:410px;text-align:left;font-size:14px;line-height:1.8}
+.interview-table-scroll th{padding:13px 16px;background:#f3f6f0;color:#355038;font-weight:600}
+.interview-table-scroll td{padding:14px 16px;border-top:1px solid #e2e9df;vertical-align:top;color:#486047}
+.interview-example{margin:28px 0;padding-left:20px;border-left:2px solid #b89c69}
+.interview-example h3{font-size:16px;margin:0 0 14px;color:#355038}
+.interview-example blockquote{margin:16px 0;font-size:15px;line-height:1.95;color:#48544b}
+.interview-example>p:last-child{font-size:13px;color:#6c756c}
+.interview-checklist{margin:36px 0;padding-top:24px;border-top:1px solid #e1e7de}
+.interview-practice details{padding:16px 0;border-bottom:1px solid #e1e7de}
+.interview-practice summary{font-size:15px;font-weight:600;line-height:1.85;cursor:pointer;color:#355038}
+.interview-practice details>p{margin-top:16px}
+.interview-article :is(summary,pre,.interview-table-scroll):focus-visible{outline:3px solid #7ba589;outline-offset:3px}
+.interview-article .thinking-character-story{max-width:780px;margin:26px 0;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+@media(max-width:600px){.interview-section pre{padding:14px;font-size:12px}.interview-example{padding-left:14px}.interview-article .ai-doc-pagination button{overflow-wrap:anywhere}.interview-article .thinking-character-story{grid-template-columns:1fr}.interview-article .thinking-character-drawing{width:190px;max-width:100%;justify-self:center}}
+
+/* Keep prose, lists and nested examples on the same reading scale. */
+.interview-handbook-shell .interview-article{font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:2;letter-spacing:normal}
+.interview-handbook-shell .interview-article :is(h1,h2,h3){font-family:inherit}
+.interview-handbook-shell .interview-article .thinking-prose :is(p,li,blockquote,summary){font-size:15px;line-height:2;letter-spacing:normal}
+.interview-handbook-shell .interview-article .thinking-prose :is(p,li,blockquote){font-weight:400}
+.interview-handbook-shell .interview-article .thinking-prose :is(ul,ol){padding-left:24px;margin:18px 0}
+.interview-handbook-shell .interview-article .thinking-prose li{margin:8px 0}
+.interview-handbook-shell .interview-article .thinking-prose p{margin:0 0 18px}
+.interview-handbook-shell .interview-article .thinking-prose>h2{font-size:21px;font-weight:600;line-height:1.5}
+.interview-handbook-shell .interview-article .classroom-lesson-header h1{font-size:28px;line-height:1.4}
+.interview-handbook-shell .interview-article pre code{font-family:'IBM Plex Mono',monospace;font-size:inherit;line-height:inherit}
+@media(max-width:700px){
+ .interview-handbook-shell .interview-article{font-size:14px;line-height:1.95}
+ .interview-handbook-shell .interview-article .thinking-prose :is(p,li,blockquote,summary){font-size:14px;line-height:1.95}
+}
+@media(max-width:850px){.interview-handbook-shell .interview-article .classroom-lesson-header h1{font-size:25px}}

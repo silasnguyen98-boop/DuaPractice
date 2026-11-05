@@ -1,0 +1,22 @@
+import {useEffect,useState} from 'react'
+import './LessonFeedback.css'
+type Feedback={id:string;course:string;lesson:string;courseTitle:string;lessonTitle:string;userName:string;stars:number;comment:string;tags:string[];status:'new'|'resolved';updatedAt:number}
+type Feed={items:Feedback[];total:number;average:number|null;pageSize:number;courses:{id:string;title:string}[]}
+export default function AdminLessonFeedback(){
+ const [status,setStatus]=useState('new'),[low,setLow]=useState(false),[course,setCourse]=useState(''),[page,setPage]=useState(1),[version,setVersion]=useState(0)
+ const [data,setData]=useState<Feed|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false)
+ function refresh(){setLoading(true);setError('')}
+ useEffect(()=>{
+  const controller=new AbortController()
+  void fetch(`/api/admin/lesson-feedback?${new URLSearchParams({status,course,low:String(low),page:String(page)})}`,{signal:controller.signal,cache:'no-store'}).then(async response=>{const value=await response.json();if(!response.ok)throw Error(value.error??'Chưa tải được phản hồi.');if(!controller.signal.aborted)setData(value)}).catch(reason=>{if(!controller.signal.aborted)setError(reason instanceof Error?reason.message:'Chưa tải được phản hồi.')}).finally(()=>{if(!controller.signal.aborted)setLoading(false)})
+  return()=>controller.abort()
+ },[status,low,course,page,version])
+ async function review(item:Feedback){
+  setBusy(true);setError('')
+  try{const response=await fetch('/api/admin/lesson-feedback',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:item.status==='new'?'resolved':'new'})});const value=await response.json();if(!response.ok)throw Error(value.error??'Chưa lưu được trạng thái.');refresh();setVersion(v=>v+1)}catch(reason){setError(reason instanceof Error?reason.message:'Chưa lưu được trạng thái.')}finally{setBusy(false)}
+ }
+ return <section className="admin-panel lesson-feedback-admin"><header className="admin-panel-heading"><div><h2>Phản hồi bài học</h2><p>Đánh giá mức độ dễ hiểu của các bài tự học. Chỉ góp ý có nội dung hoặc báo lỗi kỹ thuật mới báo cho admin.</p></div></header>
+  <div className="lesson-feedback-admin-filters"><label>Trạng thái<select value={status} onChange={e=>{refresh();setStatus(e.target.value);setPage(1)}}><option value="">Tất cả</option><option value="new">Chưa xử lý</option><option value="resolved">Đã xử lý</option></select></label><label>Lớp học<select value={course} onChange={e=>{refresh();setCourse(e.target.value);setPage(1)}}><option value="">Tất cả lớp tự học</option>{data?.courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select></label><label><input type="checkbox" checked={low} onChange={e=>{refresh();setLow(e.target.checked);setPage(1)}}/>Đánh giá thấp (1-3 sao)</label><button type="button" onClick={()=>{refresh();setVersion(v=>v+1)}}>Tải lại</button></div>
+  {error&&<p role="alert">{error}</p>}{loading?<p role="status">Đang tải phản hồi…</p>:data&&<><p>{data.total} phản hồi · Điểm dễ hiểu trung bình: {data.average===null?'Chưa có':`${data.average.toFixed(1)}/5`} (theo bộ lọc hiện tại)</p><div className="admin-users-scroll"><table className="admin-users-table"><thead><tr><th>Bài học</th><th>Người học</th><th>Đánh giá và góp ý</th><th>Xử lý</th></tr></thead><tbody>{data.items.map(item=><tr key={item.id}><td><strong>{item.courseTitle}</strong><a href={`/${item.course}?lesson=${encodeURIComponent(item.lesson)}`}>{item.lessonTitle}</a></td><td>{item.userName}<time>{new Date(item.updatedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</time></td><td><strong>{item.stars}/5 sao</strong>{item.tags.length>0&&<p>{item.tags.join(' · ')}</p>}<p className="lesson-feedback-admin-comment">{item.comment||'Không có góp ý bằng chữ.'}</p></td><td><span>{item.status==='new'?'Chưa xử lý':'Đã xử lý'}</span><button type="button" disabled={busy} onClick={()=>void review(item)}>{item.status==='new'?'Đánh dấu đã xử lý':'Mở lại'}</button></td></tr>)}</tbody></table>{data.items.length===0&&<p>Không có phản hồi phù hợp.</p>}</div><div className="admin-pagination"><button disabled={page<=1||busy} onClick={()=>{refresh();setPage(p=>p-1)}}>Trang trước</button><span>Trang {page}</span><button disabled={page*data.pageSize>=data.total||busy} onClick={()=>{refresh();setPage(p=>p+1)}}>Trang sau</button></div></>}
+ </section>
+}

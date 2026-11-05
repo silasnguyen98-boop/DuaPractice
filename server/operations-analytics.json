@@ -1,8 +1,8 @@
 {
   "title": "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst",
   "domain": "Business Operations Analytics",
-  "subtitle": "Đo hiệu quả quy trình, phát hiện điểm nghẽn và sử dụng nguồn lực có căn cứ",
-  "description": "15 bài phân tích vận hành doanh nghiệp qua bộ phận hỗ trợ nội bộ Mầm: quy trình, năng suất, SLA, chất lượng, công suất và chi phí.",
+  "subtitle": "Học theo 6 phần với 17 bài: hiểu nghiệp vụ, kiểm tra dữ liệu, phân tích và hoàn thành dự án. Mỗi bài giải nghĩa thuật ngữ và có gợi ý, lời giải để tự học.",
+  "description": "6 phần, 17 bài học có thuật ngữ, ví dụ từng bước, dữ liệu thực hành và câu hỏi tự kiểm tra.",
   "audience": "Người học Data Analyst; sinh viên Kinh tế, Quản trị kinh doanh, Hệ thống thông tin; người muốn làm Operations Data Analyst hoặc Business Operations Analyst.",
   "objective": "Hiểu dữ liệu vận hành, KPI đặc thù; phân tích quy trình, khối lượng công việc, thời gian xử lý, chất lượng dịch vụ và hiệu quả sử dụng nguồn lực. Tập trung Business Operations, không đi sâu sản xuất, logistics hay chuỗi cung ứng.",
   "tools": "Excel, SQL cơ bản; Power BI để xây báo cáo và dashboard. Python là phần mở rộng.",
@@ -10,11 +10,11 @@
   "lessons": [
     {
       "id": "operations-01",
-      "title": "Introduction to Operations Analytics",
+      "title": "Introduction to Operations Analytics — Nhập môn phân tích dữ liệu vận hành",
       "heading": "Tổng quan hoạt động vận hành doanh nghiệp, vai trò của Data Analyst, các bài toán phân tích phổ biến",
       "intro": "Bộ phận hỗ trợ nội bộ của Mầm tiếp nhận yêu cầu mua sắm, cấp quyền và hỗ trợ hành chính. Sếp Dưa thấy nhóm đóng được 90 yêu cầu trong ngày; Dừa kiểm tra cả lượng việc mới và việc còn tồn.",
       "goals": [
-        "Tổng quan hoạt động vận hành doanh nghiệp, vai trò của Data Analyst, các bài toán phân tích phổ biến.",
+        "Nhập môn phân tích vận hành.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -80,15 +80,32 @@
           50
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Việc tồn",
+            "meaning": "Số việc chưa hoàn tất tại một mốc."
+          },
+          {
+            "term": "Lượng hoàn tất",
+            "meaning": "Số việc hoàn thành trong một khoảng thời gian."
+          }
+        ],
+        "explanation": "Hình dung một hàng chờ: việc mới vào làm hàng dài hơn, việc xong làm hàng ngắn đi. Muốn biết đội có đang theo kịp không, cần cả đầu vào, đầu ra và tồn đầu/cuối kỳ. Định nghĩa việc mở lại hoặc chuyển đội để không tạo chênh lệch giả. Không cộng ảnh chụp tồn của nhiều ngày như số việc mới.",
+        "question": "Đầu kỳ 20 việc, nhận 100, xong 90; cuối kỳ còn bao nhiêu nếu không có chuyển hoặc mở lại?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "20 + 100 − 90 = 30 việc. Đây là phép đối soát tồn trong phạm vi các giả định đã nêu."
+      },
+      "category": "Phần 1 · Nền tảng quy trình và chỉ số"
     },
     {
       "id": "operations-02",
-      "title": "Operations Data Fundamentals",
+      "title": "Operations Data Fundamentals — Nền tảng dữ liệu vận hành",
       "heading": "Dữ liệu quy trình, tác vụ, nhân sự, thời gian, trạng thái xử lý, cấu trúc dữ liệu vận hành",
       "intro": "Dừa nhận bảng yêu cầu, lịch sử trạng thái, phân công và lịch làm việc. Sếp Dưa muốn nối lại để đo thời gian và năng suất.",
       "goals": [
-        "Dữ liệu quy trình, tác vụ, nhân sự, thời gian, trạng thái xử lý, cấu trúc dữ liệu vận hành.",
+        "Hiểu dữ liệu tác vụ, sự kiện và nguồn lực.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -156,15 +173,32 @@
           "JOIN cùng grain và đối soát"
         ],
         "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Sự kiện",
+            "meaning": "Một lần đổi trạng thái hoặc thao tác trên tác vụ."
+          },
+          {
+            "term": "Nguồn lực",
+            "meaning": "Người, giờ làm hoặc thiết bị có thể dùng cho công việc."
+          }
+        ],
+        "explanation": "Một yêu cầu có thể tạo nhiều sự kiện; một nhân viên có lịch giờ làm riêng. Nếu ghép lịch vào mỗi sự kiện rồi cộng giờ, công suất sẽ bị nhân lên. Trước tiên chốt cấp dữ liệu và tổng hợp về cùng ngày–nhóm hoặc mức phù hợp. Thử một yêu cầu để xem mỗi dòng có nghĩa gì.",
+        "question": "Một yêu cầu có 5 lần đổi trạng thái có phải 5 yêu cầu?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Đó là 5 sự kiện của một yêu cầu. Đếm yêu cầu bằng mã duy nhất theo quy tắc dữ liệu."
+      },
+      "category": "Phần 1 · Nền tảng quy trình và chỉ số"
     },
     {
       "id": "operations-03",
-      "title": "Operations Metrics & KPIs",
+      "title": "Operations Metrics & KPIs — Chỉ số vận hành và KPI",
       "heading": "Throughput, Lead Time, Cycle Time, SLA Compliance, Backlog, Utilization, Error Rate",
       "intro": "Sếp Dưa muốn một bảng KPI cho bộ phận hỗ trợ. Dừa thống nhất tên gọi và mẫu số để tránh trộn việc đã xong với việc đến hạn.",
       "goals": [
-        "Throughput, Lead Time, Cycle Time, SLA Compliance, Backlog, Utilization, Error Rate.",
+        "Đọc thời gian xử lý, năng suất và SLA.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -244,15 +278,32 @@
           10
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "SLA",
+            "meaning": "Mức cam kết dịch vụ theo mốc, đối tượng và quy tắc đã thỏa thuận."
+          },
+          {
+            "term": "Lead time",
+            "meaning": "Thời gian từ đầu đến cuối hành trình đã định."
+          }
+        ],
+        "explanation": "Tên chỉ số chưa đủ: phải nêu bắt đầu lúc nào, kết thúc lúc nào, có loại giờ nghỉ không. Tỷ lệ đúng hạn trên việc đã xong khác tỷ lệ trên việc đến hạn, vì cách thứ nhất có thể bỏ mất việc đang trễ. Hãy viết một dòng định nghĩa và một ví dụ trước khi làm dashboard.",
+        "question": "Chỉ đo SLA trên việc đã xong có thể bỏ qua điều gì?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Có thể bỏ việc đến hạn nhưng vẫn chưa xong. Cần chọn mẫu số theo câu hỏi và hiển thị rõ việc đang quá hạn."
+      },
+      "category": "Phần 1 · Nền tảng quy trình và chỉ số"
     },
     {
       "id": "operations-04",
-      "title": "Operations Data Preparation",
+      "title": "Operations Data Preparation — Chuẩn bị dữ liệu vận hành",
       "heading": "Làm sạch dữ liệu, xử lý timestamp, tính thời gian xử lý, kết hợp nhiều bảng dữ liệu",
       "intro": "Lịch sử R01 được xuất từ hai hệ thống với múi giờ khác nhau. Dừa kiểm tra timestamp và sự kiện trước khi tính thời gian xử lý.",
       "goals": [
-        "Làm sạch dữ liệu, xử lý timestamp, tính thời gian xử lý, kết hợp nhiều bảng dữ liệu.",
+        "Chuẩn hóa thời gian và làm sạch dữ liệu tác vụ.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -315,15 +366,123 @@
           "Kiểm tra thời gian âm, thiếu và mở lại"
         ],
         "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Timestamp",
+            "meaning": "Mốc ngày giờ của sự kiện."
+          },
+          {
+            "term": "Giờ công",
+            "meaning": "Thời gian lao động của người, có thể cộng khi nhiều người làm song song."
+          }
+        ],
+        "explanation": "Kiểm tra múi giờ và thứ tự mốc trước khi lấy hiệu. Một tác vụ chưa đóng không có thời gian hoàn tất bằng 0. Hai người làm song song một giờ tạo hai giờ công nhưng chỉ một giờ trôi qua. Không lấy giờ công cộng dồn trừ trực tiếp thời gian hành trình để tính thời gian chờ.",
+        "question": "Hai người cùng xử lý một giờ có nghĩa khách chờ hai giờ không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Hai giờ công và một giờ thời gian trôi qua là hai đại lượng khác. Cần log bắt đầu–kết thúc để đo hành trình."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu"
+    },
+    {
+      "id": "operations-16",
+      "title": "Backlog Reconciliation — Đối soát công việc tồn đầu kỳ và cuối kỳ",
+      "heading": "Kiểm tra lượng việc trước khi đánh giá năng suất đội.",
+      "intro": "Kiểm tra lượng việc trước khi đánh giá năng suất đội. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Kiểm tra lượng việc trước khi đánh giá năng suất đội.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Kiểm tra lượng việc trước khi đánh giá năng suất đội.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: quy ước việc mở lại là việc trước đó đã ra khỏi tồn, nay trở lại hàng chờ; không có chuyển nhóm.\n\nBước 2: tồn cuối = 20 + 100 − 90 + 5 = 35 việc. So với đầu kỳ, tồn tăng 15 việc.\n\nBước 3: đối chiếu danh sách mã việc cuối kỳ. Không suy ra nguyên nhân tồn tăng chỉ từ tổng; cần xem độ khó, thời điểm đến và nguồn lực."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Thực hành đối soát việc tồn đầu và cuối kỳ · Số liệu giả lập",
+        "columns": [
+          "Khoản",
+          "Số việc"
+        ],
+        "rows": [
+          [
+            "Tồn đầu",
+            20
+          ],
+          [
+            "Nhận mới",
+            100
+          ],
+          [
+            "Hoàn tất",
+            90
+          ],
+          [
+            "Mở lại",
+            5
+          ]
+        ]
+      },
+      "pitfall": "Thiếu 5 việc: chỉ còn 30 thay vì 35. Phải kiểm tra quy tắc đếm mở lại để không cộng hai lần.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thực hành đối soát việc tồn đầu và cuối kỳ · Đối chiếu kết quả",
+        "labels": [
+          "Tồn đầu",
+          "Tồn cuối"
+        ],
+        "values": [
+          20,
+          35
+        ],
+        "unit": "việc",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Mở lại",
+            "meaning": "Việc đã hoàn tất nhưng trở lại tập cần xử lý theo quy ước."
+          },
+          {
+            "term": "Đối soát tồn",
+            "meaning": "Liên kết số đầu, phát sinh và số cuối."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Kiểm tra lượng việc trước khi đánh giá năng suất đội. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Nếu bỏ qua 5 việc mở lại, báo cáo thiếu bao nhiêu việc tồn?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "Thiếu 5 việc: chỉ còn 30 thay vì 35. Phải kiểm tra quy tắc đếm mở lại để không cộng hai lần."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu"
     },
     {
       "id": "operations-05",
-      "title": "Process Performance Analytics",
+      "title": "Process Performance Analytics — Phân tích hiệu suất quy trình",
       "heading": "Phân tích hiệu suất từng bước, thời gian chờ, thời gian hoàn thành và tiến độ công việc",
       "intro": "Nhóm Mầm xử lý một loại hồ sơ nội bộ qua tiếp nhận, phê duyệt và thực hiện. Dừa tách thời gian chờ khỏi thời gian làm của cùng tập yêu cầu.",
       "goals": [
-        "Phân tích hiệu suất từng bước, thời gian chờ, thời gian hoàn thành và tiến độ công việc.",
+        "Tách thời gian làm việc và thời gian chờ.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -391,15 +550,32 @@
           25
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Thời gian chờ",
+            "meaning": "Khoảng tác vụ chưa được xử lý giữa các mốc đã định."
+          },
+          {
+            "term": "Trung vị",
+            "meaning": "Giá trị giữa khi sắp thứ tự các quan sát."
+          }
+        ],
+        "explanation": "Vẽ một tác vụ trên trục thời gian để thấy chờ ở đâu trước khi tổng hợp toàn bộ. Các nhóm có thể có phân bố rất khác nhau. Trung vị từng bước không cộng thành trung vị toàn trình vì những tác vụ chậm ở bước này không nhất thiết chậm ở bước khác. Tính thời gian toàn trình cho từng tác vụ rồi tổng hợp.",
+        "question": "Có thể cộng trung vị ba bước để công bố trung vị toàn quy trình không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không nói chung. Cần tính tổng thời gian theo từng tác vụ, sau đó lấy trung vị của các tổng phù hợp."
+      },
+      "category": "Phần 3 · Hiệu suất và điểm nghẽn"
     },
     {
       "id": "operations-06",
-      "title": "Bottleneck Analysis",
+      "title": "Bottleneck Analysis — Phân tích điểm nghẽn",
       "heading": "Phát hiện điểm nghẽn, phân tích tình trạng ùn tắc, công việc tồn đọng và nguyên nhân chậm trễ",
       "intro": "Sếp Dưa muốn thêm người ở bước tiếp nhận vì hồ sơ ùn. Dừa xem số vào và ra tại từng bước, đặc biệt hàng chờ phê duyệt.",
       "goals": [
-        "Phát hiện điểm nghẽn, phân tích tình trạng ùn tắc, công việc tồn đọng và nguyên nhân chậm trễ.",
+        "Tìm điểm nghẽn và hàng chờ.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -475,15 +651,32 @@
           80
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Điểm nghẽn",
+            "meaning": "Bước giới hạn đầu ra của quy trình trong điều kiện đang xét."
+          },
+          {
+            "term": "Công suất",
+            "meaning": "Khả năng xử lý theo thời gian với giả định nguồn lực."
+          }
+        ],
+        "explanation": "Một quy trình giống nhiều đoạn đường nối tiếp: mở rộng đoạn đầu không giúp nếu đoạn sau vẫn tắc. So tốc độ đến và khả năng xử lý của từng bước, rồi nhìn tồn đang tích ở đâu. Đừng chỉ nhìn bước có thời gian trung bình cao; kiểm tra lượng việc và cơ cấu độ khó để chọn chỗ thử cải tiến.",
+        "question": "Tăng gấp đôi đầu vào khi bước nghẽn không đổi có chắc tăng số việc hoàn tất gấp đôi?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Hàng chờ có thể tăng trong khi đầu ra vẫn bị giới hạn bởi bước nghẽn."
+      },
+      "category": "Phần 3 · Hiệu suất và điểm nghẽn"
     },
     {
       "id": "operations-07",
-      "title": "Productivity & Efficiency Analytics",
+      "title": "Productivity & Efficiency Analytics — Phân tích năng suất và hiệu quả",
       "heading": "Phân tích năng suất nhân viên, bộ phận, ca làm việc và hiệu quả sử dụng thời gian",
       "intro": "Nhóm A và B cùng đóng 45 yêu cầu. Sếp Dưa muốn so năng suất theo giờ để xếp hạng, nhưng Dừa thấy cơ cấu công việc khác nhau.",
       "goals": [
-        "Phân tích năng suất nhân viên, bộ phận, ca làm việc và hiệu quả sử dụng thời gian.",
+        "Đo năng suất cùng độ khó và chất lượng.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -549,15 +742,32 @@
           3.3333333333333335
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Năng suất",
+            "meaning": "Đầu ra hợp lệ trên nguồn lực phù hợp."
+          },
+          {
+            "term": "Cơ cấu việc",
+            "meaning": "Tỷ trọng các loại việc có độ khó hoặc thời gian khác nhau."
+          }
+        ],
+        "explanation": "Đếm số việc xong là điểm khởi đầu, không phải đánh giá đầy đủ con người. Một người nhận việc khó có thể đóng ít nhưng tạo giá trị lớn. So trong cùng nhóm độ khó hoặc dùng trọng số được thống nhất; kiểm tra cả lỗi và mở lại. Trọng số cần xuất phát từ nghiệp vụ, không chọn sau để hợp thức hóa thứ hạng.",
+        "question": "Người đóng nhiều việc nhất có chắc năng suất tốt nhất không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Chưa chắc. Cần giờ làm, độ khó, chất lượng và quy tắc đếm việc hợp lệ. Không dùng số đóng đơn lẻ để kết luận."
+      },
+      "category": "Phần 3 · Hiệu suất và điểm nghẽn"
     },
     {
       "id": "operations-08",
-      "title": "Workload & Capacity Analytics",
+      "title": "Workload & Capacity Analytics — Phân tích khối lượng công việc và công suất",
       "heading": "Phân tích khối lượng công việc, năng lực xử lý, phân bổ nguồn lực và tình trạng quá tải",
       "intro": "Nhóm Mầm có 5 người, mỗi người còn 6 giờ khả dụng sau các phần lịch đã loại. Sếp Dưa hỏi có thể nhận ổn định 100 yêu cầu mỗi ngày không.",
       "goals": [
-        "Phân tích khối lượng công việc, năng lực xử lý, phân bổ nguồn lực và tình trạng quá tải.",
+        "So khối lượng việc với công suất thực tế.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -629,15 +839,32 @@
           100
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tải công việc",
+            "meaning": "Lượng việc hoặc giờ công cần xử lý."
+          },
+          {
+            "term": "Mức sử dụng",
+            "meaning": "Tỷ lệ nguồn lực được dùng theo định nghĩa đã chọn."
+          }
+        ],
+        "explanation": "Đổi lượng việc thành nhu cầu giờ công nếu các loại việc khác nhau. Trừ thời gian không sẵn sàng theo phạm vi như họp hoặc nghỉ trước khi tính công suất. Không đặt mục tiêu 100% chỉ vì nhìn đẹp: khi việc đến không đều, thiếu phần dự phòng có thể làm chờ tăng. Kiểm tra riêng bước nghẽn thay vì chỉ tổng đội.",
+        "question": "100 việc, mỗi việc 15 phút cần bao nhiêu giờ công theo giả định đồng nhất?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "100 × 15/60 = 25 giờ công. Đây là nhu cầu xử lý, chưa cộng dự phòng hoặc thời gian ngoài phạm vi."
+      },
+      "category": "Phần 4 · Nguồn lực và chất lượng dịch vụ"
     },
     {
       "id": "operations-09",
-      "title": "Service Level Analytics",
+      "title": "Service Level Analytics — Phân tích mức độ đáp ứng cam kết dịch vụ",
       "heading": "Phân tích SLA, tỷ lệ hoàn thành đúng hạn, thời gian phản hồi và tỷ lệ xử lý trễ",
       "intro": "Báo cáo hoàn tất của Mầm trông khá tốt, nhưng còn nhiều việc đã quá hạn chưa đóng. Dừa chọn cohort đến hạn để không bỏ sót các việc này.",
       "goals": [
-        "Phân tích SLA, tỷ lệ hoàn thành đúng hạn, thời gian phản hồi và tỷ lệ xử lý trễ.",
+        "Đo đúng hạn và phản hồi khách hàng.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -701,15 +928,32 @@
           10
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phản hồi đầu tiên",
+            "meaning": "Mốc lần đầu trả lời theo quy tắc."
+          },
+          {
+            "term": "Giải quyết",
+            "meaning": "Mốc hoàn tất kết quả được cam kết, có thể muộn hơn phản hồi."
+          }
+        ],
+        "explanation": "Đọc cam kết trước khi viết truy vấn. “Trả lời trong hai giờ” khác “giải quyết trong hai giờ”. Chốt ngày nghỉ, giờ phục vụ và việc dừng đồng hồ khi chờ khách nếu có. Với việc chưa xong, vẫn cần theo dõi đã qua hạn chưa thay vì để biến mất khỏi báo cáo.",
+        "question": "Trả lời khách sau 10 phút có chứng minh giải quyết trong 10 phút không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Phản hồi và giải quyết là hai mốc. Chỉ dùng mốc được định nghĩa trong cam kết đang đo."
+      },
+      "category": "Phần 4 · Nguồn lực và chất lượng dịch vụ"
     },
     {
       "id": "operations-10",
-      "title": "Quality & Error Analytics",
+      "title": "Quality & Error Analytics — Phân tích chất lượng và lỗi",
       "heading": "Phân tích tỷ lệ lỗi, công việc phải xử lý lại, xu hướng lỗi và chất lượng đầu ra",
       "intro": "Mầm kiểm tra chất lượng 90 yêu cầu hoàn tất. Có 9 yêu cầu cần làm lại, nhưng một yêu cầu có thể có nhiều lỗi và nhiều lần sửa.",
       "goals": [
-        "Phân tích tỷ lệ lỗi, công việc phải xử lý lại, xu hướng lỗi và chất lượng đầu ra.",
+        "Phân tích lỗi và việc phải làm lại.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -767,15 +1011,32 @@
           9
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Làm lại",
+            "meaning": "Việc cần xử lý thêm sau một bước trước đó theo quy ước."
+          },
+          {
+            "term": "Lỗi đầu ra",
+            "meaning": "Kết quả không đạt tiêu chí chất lượng đã nêu."
+          }
+        ],
+        "explanation": "Một yêu cầu mở lại có thể vì nhân viên làm sai, nhưng cũng vì khách thay đổi nhu cầu. Chốt danh mục nguyên nhân trước khi tính tỷ lệ lỗi. Đặt số lỗi cạnh số việc được kiểm tra; mẫu kiểm tra thay đổi có thể khiến tỷ lệ đổi dù chất lượng thật không đổi. Giữ mã gốc để tránh đếm cùng lỗi nhiều lần.",
+        "question": "Khách đổi yêu cầu làm tác vụ mở lại: có luôn tính là lỗi nhân viên không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần phân loại theo tiêu chí; mở lại và lỗi chất lượng không đồng nghĩa."
+      },
+      "category": "Phần 4 · Nguồn lực và chất lượng dịch vụ"
     },
     {
       "id": "operations-11",
-      "title": "Operational Cost Analytics",
+      "title": "Operational Cost Analytics — Phân tích chi phí vận hành",
       "heading": "Phân tích chi phí vận hành, chi phí trên mỗi tác vụ và hiệu quả sử dụng nguồn lực",
       "intro": "Sếp Dưa muốn giảm chi phí xử lý tại Mầm. Dừa tính chi phí trên đầu ra đạt yêu cầu, đồng thời kiểm tra phần chi phí nào thực sự thay đổi khi cải tiến.",
       "goals": [
-        "Phân tích chi phí vận hành, chi phí trên mỗi tác vụ và hiệu quả sử dụng nguồn lực.",
+        "Tính chi phí vận hành trên đầu ra hợp lệ.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -839,15 +1100,32 @@
           2
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Chi phí đơn vị",
+            "meaning": "Chi phí thuộc phạm vi chia đầu ra hợp lệ tương ứng."
+          },
+          {
+            "term": "Chi phí toàn trình",
+            "meaning": "Chi phí của các bước liên quan trong quy trình được xét."
+          }
+        ],
+        "explanation": "Một bước giảm chi bằng cách đẩy việc sang bước khác chưa chắc giúp toàn quy trình. Theo tiền, giờ công và chất lượng riêng để tránh cộng lợi ích hai lần. Nếu tính chi phí trên việc hoàn tất, hãy nói rõ cách xử lý việc tồn và làm lại. Một mẫu số tăng do đếm lại có thể làm chi phí đơn vị giảm giả.",
+        "question": "Nhóm A bớt 5 giờ nhưng nhóm B thêm 7 giờ: tổng giờ đã tiết kiệm chưa?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Chưa. Theo phạm vi chỉ có hai nhóm, giờ công tăng ròng 2 giờ. Cần xem thêm chất lượng và chi phí mỗi loại nguồn lực."
+      },
+      "category": "Phần 5 · Chi phí, dự báo và nguyên nhân"
     },
     {
       "id": "operations-12",
-      "title": "Operational Trend & Forecasting",
+      "title": "Operational Trend & Forecasting — Phân tích xu hướng và dự báo vận hành",
       "heading": "Phân tích xu hướng khối lượng công việc, giờ cao điểm và dự báo nhu cầu xử lý",
       "intro": "Mầm có bốn tuần số yêu cầu mới tăng dần. Sếp Dưa muốn dùng mức tăng gần nhất để cam kết công suất tháng tới.",
       "goals": [
-        "Phân tích xu hướng khối lượng công việc, giờ cao điểm và dự báo nhu cầu xử lý.",
+        "Dự báo lượng việc và nhu cầu nhân lực.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -915,15 +1193,32 @@
           195
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Dự báo nhu cầu",
+            "meaning": "Ước tính lượng việc tương lai từ thông tin có tại lúc dự báo."
+          },
+          {
+            "term": "Kiểm tra quá khứ",
+            "meaning": "Đánh giá dự báo trên giai đoạn chưa được dùng khi lập mô hình."
+          }
+        ],
+        "explanation": "Bắt đầu bằng trung bình hoặc cùng ngày tuần trước làm mốc so. Sau đó xem lịch chiến dịch, mùa vụ và cơ cấu việc. Dự báo số tác vụ không tự cho số giờ công nếu độ khó thay đổi. Khi thử trên dữ liệu quá khứ, chỉ dùng phần đã biết tại thời điểm đó để tránh kết quả chính xác giả.",
+        "question": "Dự báo đúng 100 việc có bảo đảm dự báo đúng giờ công không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần thời gian hoặc độ khó của mỗi loại việc. Một trăm việc phức tạp có thể tốn nhiều giờ hơn một trăm việc đơn giản."
+      },
+      "category": "Phần 5 · Chi phí, dự báo và nguyên nhân"
     },
     {
       "id": "operations-13",
-      "title": "Root Cause Analysis",
+      "title": "Root Cause Analysis — Phân tích nguyên nhân gốc rễ",
       "heading": "Pareto Analysis, 5 Whys, phân tích nguyên nhân và đánh giá các yếu tố ảnh hưởng",
       "intro": "Nhóm Mầm ghi nhận 20 yêu cầu trễ và chọn một nguyên nhân chính sau rà soát cho mỗi yêu cầu. Dừa dùng Pareto để chọn việc điều tra trước.",
       "goals": [
-        "Pareto Analysis, 5 Whys, phân tích nguyên nhân và đánh giá các yếu tố ảnh hưởng.",
+        "Tìm nguyên nhân bằng bằng chứng.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -993,15 +1288,32 @@
           1
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Pareto",
+            "meaning": "Cách sắp nhóm theo mức đóng góp để ưu tiên kiểm tra."
+          },
+          {
+            "term": "Giả thuyết nguyên nhân",
+            "meaning": "Giải thích cần được xác minh bằng dữ liệu hoặc quan sát."
+          }
+        ],
+        "explanation": "Đếm số vụ để biết nơi phổ biến; đo giờ chậm hoặc chi phí để biết nơi ảnh hưởng lớn. Hai cách có thể cho ưu tiên khác nhau. Hỏi “vì sao” giúp hình thành giả thuyết nhưng câu trả lời phải được kiểm chứng, không dừng ở cảm nhận. Chọn một nguyên nhân có thể thử và nêu cách biết thay đổi có tác dụng.",
+        "question": "Nhóm lỗi nhiều vụ nhất có chắc gây tổn thất lớn nhất?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần mức độ và tác động mỗi vụ. Nhóm ít vụ nhưng mỗi vụ nghiêm trọng có thể cần ưu tiên cao hơn."
+      },
+      "category": "Phần 5 · Chi phí, dự báo và nguyên nhân"
     },
     {
       "id": "operations-14",
-      "title": "Operations Dashboard & Reporting",
+      "title": "Operations Dashboard & Reporting — Dashboard và báo cáo vận hành",
       "heading": "Thiết kế KPI Dashboard, báo cáo vận hành bằng Power BI, Data Storytelling",
       "intro": "Sếp Dưa muốn xem luồng việc, thời gian, SLA và chất lượng trên Power BI. Dừa tách số dư việc mở khỏi số việc hoàn tất trong kỳ.",
       "goals": [
-        "Thiết kế KPI Dashboard, báo cáo vận hành bằng Power BI, Data Storytelling.",
+        "Thiết kế Dashboard vận hành.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -1076,15 +1388,119 @@
           "Nguồn lực, chi phí và đối soát"
         ],
         "note": "Giữ cùng đơn vị, lịch và phạm vi ở từng bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tồn cuối kỳ",
+            "meaning": "Số việc chưa xong tại mốc cuối kỳ."
+          },
+          {
+            "term": "Chỉ số tổng",
+            "meaning": "Tính lại từ dữ liệu đúng cấp, không tùy tiện cộng tỷ lệ."
+          }
+        ],
+        "explanation": "Trang tổng quan nên nối được đầu vào, đầu ra và tồn; trang chẩn đoán chỉ chỗ trễ, lỗi và nguồn lực. Ghi rõ thời điểm cập nhật vì hàng chờ thay đổi nhanh. Với SLA, đặt mẫu số ngay cạnh tỷ lệ để người đọc biết có tính việc chưa xong không. Giữ đường truy từ số tổng về các mã việc.",
+        "question": "Cộng tồn của bảy ngày có ra tồn cuối tuần không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Một việc có thể tồn ở nhiều ngày. Tồn cuối tuần phải lấy ảnh chụp hoặc tái lập trạng thái tại mốc cuối tuần."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
+    },
+    {
+      "id": "operations-17",
+      "title": "Capacity Allocation — Phân bổ nguồn lực tại điểm nghẽn",
+      "heading": "Tính đầu ra kỳ vọng và nêu điều kiện để đạt được.",
+      "intro": "Tính đầu ra kỳ vọng và nêu điều kiện để đạt được. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Tính đầu ra kỳ vọng và nêu điều kiện để đạt được.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Tính đầu ra kỳ vọng và nêu điều kiện để đạt được.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: giả định đủ đầu vào, một việc đi qua ba bước, không có lỗi và công suất ổn định. Bước kiểm tra 60 là giới hạn nhỏ nhất.\n\nBước 2: tăng tiếp nhận từ 100 lên 120 không đổi giới hạn 60. Nếu tăng kiểm tra lên 80, giới hạn mới là 80 vì bước cuối làm được 90.\n\nBước 3: đây là mô hình công suất đơn giản. Khi thử thật phải theo thời gian chờ, lỗi, cơ cấu và lượng việc; không cam kết đầu ra đúng 80 mỗi ngày."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Dự án: thử phân bổ nguồn lực ở bước nghẽn · Số liệu giả lập",
+        "columns": [
+          "Bước",
+          "Công suất việc/ngày"
+        ],
+        "rows": [
+          [
+            "Tiếp nhận",
+            100
+          ],
+          [
+            "Kiểm tra",
+            60
+          ],
+          [
+            "Hoàn tất",
+            90
+          ]
+        ]
+      },
+      "pitfall": "90 việc/ngày ở bước hoàn tất trong mô hình: min(100,110,90) = 90. Điểm nghẽn có thể chuyển sang bước khác.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dự án: thử phân bổ nguồn lực ở bước nghẽn · Đối chiếu kết quả",
+        "labels": [
+          "Trước cải tiến",
+          "Sau tăng kiểm tra lên 80"
+        ],
+        "values": [
+          60,
+          80
+        ],
+        "unit": "việc/ngày",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Công suất nút thắt",
+            "meaning": "Khả năng của bước giới hạn quy trình theo giả định."
+          },
+          {
+            "term": "Đầu ra kỳ vọng",
+            "meaning": "Kết quả mô hình, cần kiểm chứng khi triển khai."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Tính đầu ra kỳ vọng và nêu điều kiện để đạt được. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Nếu nâng kiểm tra lên 110, giới hạn mới là bao nhiêu?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "90 việc/ngày ở bước hoàn tất trong mô hình: min(100,110,90) = 90. Điểm nghẽn có thể chuyển sang bước khác."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
     },
     {
       "id": "operations-15",
-      "title": "Operations Analytics Case Study",
+      "title": "Operations Analytics Case Study — Bài toán phân tích vận hành tổng hợp",
       "heading": "Phân tích dữ liệu vận hành hoàn chỉnh, phát hiện vấn đề và đề xuất giải pháp tối ưu",
       "intro": "Mầm muốn giảm tồn mà vẫn giữ SLA và chất lượng. Dừa tổng hợp luồng việc, rework và nguồn lực để chọn một phương án thử có thể đánh giá.",
       "goals": [
-        "Phân tích dữ liệu vận hành hoàn chỉnh, phát hiện vấn đề và đề xuất giải pháp tối ưu.",
+        "Dự án: cải tiến một bước và đo lại.",
         "Tái lập phép tính, đối soát luồng việc và nêu giới hạn của đề xuất."
       ],
       "story": {
@@ -1168,7 +1584,24 @@
           94.5
         ],
         "note": "Đọc cùng bảng nguồn và các giả định trong lời giải; kịch bản chưa phải kết quả đã được kiểm chứng."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Lợi ích dự kiến",
+            "meaning": "Kết quả tính theo giả định trước thử nghiệm."
+          },
+          {
+            "term": "Lợi ích ghi nhận",
+            "meaning": "Kết quả đã đo với phạm vi và nguồn rõ ràng."
+          }
+        ],
+        "explanation": "Chọn một bước cần cải tiến, nêu vấn đề, cách thay đổi và chỉ số trước/sau. Tách giờ có thể giải phóng khỏi tiền thực giảm và đầu ra thực tăng. Nếu giờ tiết kiệm được dùng để làm thêm việc, đừng cộng cả giá trị giờ và giá trị đầu ra như hai lợi ích độc lập nếu chúng cùng nguồn. Bàn giao cả giả định và cách đo lại.",
+        "question": "Giải phóng 10 giờ có nghĩa tiền lương chi ra giảm ngay không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Có thể chỉ tăng thời gian sẵn sàng. Tiết kiệm tiền cần thay đổi chi thực tế; giá trị sử dụng giờ thêm phải được đánh giá riêng."
+      },
+      "category": "Phần 6 · Báo cáo và dự án thực tế"
     }
   ],
   "exercises": [

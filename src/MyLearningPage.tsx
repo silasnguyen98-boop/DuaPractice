@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import { useAuth } from './authState'
 import { useLearningProgress } from './LearningProgress'
-import { learningCourses } from './learningCourses'
+import learningCourses from './courseSummaries.json'
 import type { LearningRoute } from './routeModel'
 export default function MyLearningPage({ language, onLanguage, onSection }: { language: LearningRoute['language']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
   const { user, requestLogin } = useAuth()

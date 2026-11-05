@@ -32,3 +32,47 @@
 @media(max-width:620px) { .practice-workspace-shell .learning-overview { margin: 14px 12px 0; padding: 16px; } .practice-workspace-shell .learning-overview h2 { font-size: 21px; } .practice-workspace-shell .workspace { padding: 16px 12px 24px; gap: 16px; } .practice-workspace-shell .lesson-panel { padding: 18px; } .practice-workspace-shell .challenge-block { padding: 14px; } .practice-workspace-shell .dataset-heading { flex-wrap: wrap; gap: 5px; } }
 .practice-workspace-shell .learning-overview { width: calc(100% - 52px); }
 @media(max-width:620px) { .practice-workspace-shell .learning-overview { width: calc(100% - 24px); } }
+
+/* Data and instructions must remain readable in every practice course. */
+.practice-workspace-shell .dataset-heading strong{font-size:15px;line-height:1.6;color:#294b3b}
+.practice-workspace-shell .dataset-heading span{font-size:13px;line-height:1.6;color:#52685c}
+.practice-workspace-shell .dataset-block :is(th,td){font-size:14px;line-height:1.7;padding:12px 16px;color:#304739}
+.practice-workspace-shell .lesson-intro,.practice-workspace-shell .challenge-block p{font-size:14px;line-height:1.85;color:#425c4c}
+.practice-workspace-shell .sql-schema-note{font-size:14px;line-height:1.85;color:#4d6255}
+.practice-workspace-shell .dataset-relations{padding:16px;background:#f7faf7;color:#385c46}
+.practice-workspace-shell .dataset-relations summary{font-size:14px;color:#365c45}
+.practice-workspace-shell .dataset-relations p{font-size:14px;line-height:1.9;color:#445e4e}
+.practice-workspace-shell .hint-button{font-size:14px;min-height:42px}
+.practice-editor-size{display:flex;justify-content:flex-end;padding:6px 12px;background:#f8fbf8;border-bottom:1px solid #dce8df}
+.practice-editor-size button{padding:6px 10px;border:1px solid #b7ccbd;border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
+.practice-editor-size button:focus-visible{outline:3px solid #91b978;outline-offset:2px}
+.practice-workspace-shell .practice-code-editor:has(>.practice-editor-size)>.editor-area{height:300px;min-height:112px;resize:vertical;overflow:hidden}
+.practice-workspace-shell .practice-code-editor.is-compact>.editor-area{height:132px}
+.practice-workspace-shell .practice-code-editor:has(>.practice-editor-size) .editor-area .cm-editor{height:100%;min-height:0}
+.practice-expected{margin:22px 0;padding:16px;border:1px solid #dce8df;border-radius:10px;min-width:0}
+.practice-expected h2{font-size:16px;margin:0 0 14px;color:inherit}
+.practice-expected p,.practice-data-note{font-size:13px;line-height:1.8;padding:0 12px}
+
+/* Hints are reading material; reserve the monospace font for code examples. */
+.practice-workspace-shell .hint-content{
+ margin-top:12px;padding:18px 20px;border:1px solid #d9e3d7;border-left:3px solid #72956b;border-radius:8px;
+ background:var(--theme-surface,#f7faf5);color:var(--theme-text,#344b3d);font:inherit;font-size:15px;line-height:1.85;overflow-wrap:break-word;
+}
+.practice-workspace-shell .hint-content :is(.sql-before-practice,.sql-step-guide,.python-beginner-guide){
+ margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.practice-workspace-shell .hint-content .sql-beginner-guide{margin:0}
+.practice-workspace-shell .hint-content .sql-step-guide{margin-top:22px;padding-top:18px;border-top:1px solid var(--theme-border,#d9e3d7)}
+.practice-workspace-shell .hint-content :is(.sql-beginner-kicker,.python-beginner-kicker){display:none}
+.practice-workspace-shell .hint-content :is(h2,h3){font-family:inherit;font-size:17px;line-height:1.5;color:inherit;margin:0 0 12px}
+.practice-workspace-shell .hint-content :is(p,li){font-family:inherit;font-size:15px;line-height:1.85;color:inherit}
+.practice-workspace-shell .hint-content p{margin:0 0 14px;white-space:pre-line}
+.practice-workspace-shell .hint-content :is(small,.sql-first-note,.python-beginner-check-note){font-size:14px;line-height:1.8;color:inherit;opacity:1}
+.practice-workspace-shell .hint-content ol{padding-left:24px;line-height:1.85;color:inherit;gap:12px}
+.practice-workspace-shell .hint-content summary{font-family:inherit;font-size:14px;line-height:1.8;color:inherit;padding:6px 0}
+.practice-workspace-shell .hint-content pre{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.8;padding:14px;background:var(--theme-raised,#fff);color:var(--theme-text,#294d3b);border-color:var(--theme-border,#d9e3d7);white-space:pre-wrap;overflow-wrap:anywhere}
+.practice-workspace-shell .hint-content .python-beginner-hints ol{background:transparent;border:0;padding-top:0;padding-bottom:0}
+@media(max-width:620px){.practice-workspace-shell .hint-content{padding:16px}}
+@media(min-width:1101px){
+ .practice-workspace-shell:not(.python-practice-shell) .workspace:has(>.lab-panel .practice-code-editor.is-compact){grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}
+}

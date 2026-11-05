@@ -6,7 +6,7 @@ import { useAuth } from './authState'
 import PythonEditor from './PythonEditor'
 import type { KnowledgeTopic } from './knowledgeTopics'
 import { theoryTables } from './theoryDatasets'
-import { executeSqlExample, executeSqlServerExample, type SqlResult } from './sqlRuntime'
+import type {SqlResult} from './sqlRuntime'
 
 export default function TheoryPlayground({ topic }: { topic: KnowledgeTopic }) {
   const { requireAccess } = useAuth()
@@ -51,9 +51,11 @@ export default function TheoryPlayground({ topic }: { topic: KnowledgeTopic }) {
     }
     try {
       if (topic.sqlServerLessonId) {
+        const {executeSqlServerExample}=await import('./sqlRuntime')
         const response = await executeSqlServerExample(code, topic.sqlServerLessonId)
         if (mounted.current) { setResults([response.result]); setPlans(response.plans ?? []); setMessages(response.messages ?? []) }
       } else {
+        const {executeSqlExample}=await import('./sqlRuntime')
         const response = await executeSqlExample(code, tables)
         if (mounted.current) setResults(response)
       }

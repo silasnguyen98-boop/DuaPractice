@@ -1,6 +1,8 @@
-# Nhiệm vụ cộng đồng — Threads
+# Nhiệm vụ cộng đồng — Threads (đã kết thúc)
 
-- Trang nhiệm vụ: `/community/missions`. Lối vào tại trang chủ, trang cộng đồng, menu tài khoản và trang nâng cấp.
+Sự kiện Threads đóng nhận bài mới ngày 29/10/2026. Sự kiện hiện tại là feedback trải nghiệm, xem [feedback-event.md](feedback-event.md). Trang `/community/missions` chỉ hiển thị lịch sử; admin vẫn duyệt được bài đã gửi trong tab **Threads · Đã kết thúc**.
+
+- Trang nhiệm vụ: `/community/missions`. Lối vào tại mục sự kiện đã kết thúc. Các lối vào chính trên trang chủ, cộng đồng, menu tài khoản và nâng cấp đã chuyển sang feedback.
 - Duyệt bài tại `/admin?tab=community-missions`. Admin mở link, xác minh tác giả, nội dung trải nghiệm thật, ảnh chụp trên trang DUA Edu và tên DUA Edu trong bài. Không yêu cầu khen hoặc lượt tương tác.
 - Đợt đầu giới hạn 100 suất (hằng `limit` trong `server/community-missions.mjs`). Gửi thành công giữ suất; yêu cầu bổ sung trả suất. Người dùng có thể gửi lại nếu còn suất.
 - Plus được cấp 30 ngày từ lúc duyệt. Plus có thời hạn được cộng 30 ngày, Plus vĩnh viễn hoặc quyền Pro có sẵn được giữ nguyên. Pro/admin không được gửi yêu cầu mới.
@@ -20,6 +22,6 @@ npm run build
 
 Trang nhiệm vụ hiển thị tối đa 10 người được duyệt gần nhất (tên, avatar, ngày nhận), ẩn mục khi chưa có người nhận. API công khai không trả email, ID, link bài hay thời hạn tài khoản của người nhận; tài khoản bị khóa không xuất hiện. Admin xem danh sách đầy đủ qua bộ lọc “Đã nhận thưởng”, có email, ngày duyệt và thời hạn phần thưởng đã cấp. Danh sách chỉ tính nhiệm vụ Threads này, không liệt kê các tài khoản được cấp Plus bằng cách khác.
 
-Chương trình diễn ra từ 00:00 ngày 22/10/2026 đến hết ngày 23/11/2026 (Asia/Ho_Chi_Minh). API chặn yêu cầu mới ngoài thời gian này; admin vẫn có thể duyệt bài đã gửi trong đợt.
+Chương trình bắt đầu ngày 22/10/2026 và kết thúc lúc 22:37:18 ngày 29/10/2026 (Asia/Ho_Chi_Minh), sớm hơn lịch dự kiến ban đầu. API chặn yêu cầu mới ngoài thời gian này; admin vẫn có thể duyệt bài đã gửi trong đợt.
 
 Link gửi bài hỗ trợ cả `/@tên/post/ID` và link rút gọn `/share/TOKEN` trên `threads.com`/`threads.net` (có hoặc không `www`). Chuẩn hóa sang `https://www.threads.com`, bỏ query theo dõi, fragment và dấu `/` cuối; token chia sẻ được giữ nguyên. Không tự tải hay đi theo URL người dùng nhập. Link được lưu cho BTC mở kiểm tra trong quy trình duyệt hiện có; vẫn giới hạn HTTPS, tên miền và đường dẫn hợp lệ. Kiểm thử có gửi link share qua API, duyệt/cấp Plus, chống trùng cùng token và gửi từ form mobile.

@@ -5,3 +5,7 @@
 .garden-pond-water>.garden-animal-speech{bottom:calc(100% + 22px);left:10px;width:172px;background:#f5fff7;border-color:#91b8a1;color:#426e5c}
 .garden-pond-water>.garden-animal-speech:after{left:36px;background:#f5fff7;border-color:#91b8a1}
 .garden-pond-water>.garden-animal-speech>strong{display:block;margin-bottom:3px;font-size:9px;color:#63967c}
+
+.garden-pond-stock{position:absolute;left:12%;top:0;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid #80a69c;border-radius:18px;background:#f2fff4ee;color:#2d6558;font:inherit;font-size:11px;font-weight:650;white-space:nowrap;box-shadow:0 3px 8px #244d4530;pointer-events:auto;cursor:pointer}
+.garden-pond-stock:hover{background:#fff}.garden-pond-stock:focus-visible{outline:3px solid #397b66;outline-offset:3px}.garden-pond-stock:disabled{opacity:.6;cursor:wait}
+.garden-valley-world>.garden-pond .garden-pond-water{left:0;top:81%;width:19%;height:7%}

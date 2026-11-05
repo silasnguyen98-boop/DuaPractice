@@ -1,3 +1,10 @@
+import {getBankingCourse} from './sqlBankingCourses'
+import creditFixtures from './sqlCreditData.json' with {type:'json'}
+import creditSchema from './sqlCreditSchema.json' with {type:'json'}
+import retailBankingFixtures from './sqlRetailBankingData.json' with {type:'json'}
+import retailBankingSchema from './sqlRetailBankingSchema.json' with {type:'json'}
+import productFixtures from './sqlProductData.json' with {type:'json'}
+import productSchema from './sqlProductSchema.json' with {type:'json'}
 import marketingFixtures from './sqlMarketingData.json' with {type:'json'}
 import marketingSchema from './sqlMarketingSchema.json' with {type:'json'}
 import advancedFixtures from './sqlAdvancedData.json' with { type: 'json' }
@@ -9,6 +16,11 @@ const relations = [
   { tables: ['Regions','Customers'], text: 'Regions.RegionID → Customers.Region' },
 ]
 export function getSqlDataset(lesson: SqlLesson) {
+  const banking=getBankingCourse(lesson.datasetId)
+  if(banking)return {id:banking.datasetId,title:'Bộ dữ liệu '+banking.subject+' · 9 bảng',tables:banking.fixtures[0].tables,relations:banking.schema.relations,units:banking.schema.conventions}
+  if(lesson.datasetId==='credit')return {id:'credit',title:'Bộ dữ liệu Credit Analytics · 9 bảng',tables:creditFixtures[0].tables,relations:creditSchema.relations,units:creditSchema.conventions}
+  if(lesson.datasetId==='retail-banking')return {id:'retail-banking',title:'Bộ dữ liệu Retail Banking · 8 bảng',tables:retailBankingFixtures[0].tables,relations:retailBankingSchema.relations,units:retailBankingSchema.conventions}
+  if(lesson.datasetId==='product')return {id:'product',title:'Bộ dữ liệu Product Analytics · 9 bảng',tables:productFixtures[0].tables,relations:productSchema.relations,units:productSchema.conventions}
   if(lesson.datasetId==='marketing')return {id:'marketing',title:'Bộ dữ liệu Marketing · 11 bảng',tables:marketingFixtures[0].tables,relations:marketingSchema.relations,units:marketingSchema.conventions}
   const source = lesson.engine === 'sqlserver' ? advancedFixtures[0].tables : sqlTables
   const names = lesson.tables ?? source.map(table => table.name)
@@ -19,7 +31,7 @@ export function getSqlDataset(lesson: SqlLesson) {
 }
 export function getSqlFixtures(lesson: SqlLesson) {
   const names = getSqlDataset(lesson).tables.map(table => table.name)
-  return (lesson.datasetId==='marketing'?marketingFixtures:lesson.engine === 'sqlserver' ? advancedFixtures : sqlFixtures).map(fixture => ({ ...fixture, tables: fixture.tables.filter(table => names.includes(table.name)) }))
+  return (getBankingCourse(lesson.datasetId)?.fixtures??(lesson.datasetId==='credit'?creditFixtures:lesson.datasetId==='retail-banking'?retailBankingFixtures:lesson.datasetId==='product'?productFixtures:lesson.datasetId==='marketing'?marketingFixtures:lesson.engine === 'sqlserver' ? advancedFixtures : sqlFixtures)).map(fixture => ({ ...fixture, tables: fixture.tables.filter(table => names.includes(table.name)) }))
 }
 const schemaCache = new Map<string, Record<string,string[]>>()
 export function getSqlSchema(lesson: SqlLesson) {

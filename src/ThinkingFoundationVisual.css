@@ -1,0 +1,17 @@
+.foundation-figure figcaption>p{margin:-12px 0 18px;font-size:12px;color:#65736a}
+.foundation-chart-scroll{max-width:100%;overflow-x:auto;margin-top:20px}
+.foundation-chart-scroll svg{display:block;width:100%;min-width:560px;height:auto;overflow:visible}
+.foundation-chart-scroll text{font-family:inherit;font-size:12px;fill:#41564a}
+.foundation-chart-scroll .foundation-label{font-size:12px;font-weight:500}
+.foundation-grid{stroke:#dfe7dc;stroke-width:1}
+.foundation-zero{stroke:#87988b;stroke-width:1.4}
+.foundation-chart-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.foundation-chart-controls button{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 11px;border:1px solid #cad8cb;border-radius:5px;background:#fff;color:#405d49;font:inherit;font-size:12px;line-height:1.6;text-align:left;cursor:pointer}
+.foundation-chart-controls button[aria-pressed=true]{border-color:#55846a;background:#edf4ed}
+.foundation-chart-controls button[aria-pressed=false]{color:#778178}
+.foundation-chart-controls button span{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.foundation-chart-controls button:focus-visible{outline:3px solid #7ba589;outline-offset:3px}
+.foundation-reading .thinking-data-table{max-width:100%}
+.foundation-reading .thinking-data-table table{min-width:480px}
+.foundation-reading .thinking-prose>p{font-size:15px;line-height:1.85}
+@media(max-width:700px){.foundation-reading .thinking-prose>p{font-size:14px;line-height:1.95}.foundation-figure{padding:18px}.foundation-chart-controls button{font-size:11px}}

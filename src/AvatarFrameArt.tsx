@@ -1,5 +1,16 @@
-type Frame='frame-leaf'|'frame-sun'|'frame-sky'
+type Frame='frame-leaf'|'frame-sun'|'frame-sky'|'frame-champion-level'|'frame-champion-wealth'
 export default function AvatarFrameArt({frame}:{frame:Frame}){
+ if(frame==='frame-champion-level'||frame==='frame-champion-wealth'){
+  const wealth=frame==='frame-champion-wealth',color=wealth?'#e6ac34':'#7b72d9',edge=wealth?'#9c681c':'#504397'
+  return <svg className={`avatar-frame-art art-${frame}`} viewBox="0 0 160 160" fill="none" aria-hidden="true">
+   <circle cx="80" cy="80" r="59" stroke={edge} strokeWidth="11"/><circle cx="80" cy="80" r="59" stroke={color} strokeWidth="6"/><circle cx="80" cy="80" r="52" stroke="#fff0bb" strokeWidth="2"/>
+   {[0,1,2,3,4].map(i=><g key={i}><ellipse cx={24+i*1.6} cy={69+i*11} rx="4" ry="8" transform={`rotate(${-35-i*8} ${24+i*1.6} ${69+i*11})`} fill="#f4d27a" stroke={edge}/><ellipse cx={136-i*1.6} cy={69+i*11} rx="4" ry="8" transform={`rotate(${35+i*8} ${136-i*1.6} ${69+i*11})`} fill="#f4d27a" stroke={edge}/></g>)}
+   <path d="m58 29-5-19 17 10L80 4l10 16 17-10-5 19Z" fill="#f6cc64" stroke={edge} strokeWidth="2.5" strokeLinejoin="round"/><circle cx="80" cy="19" r="3" fill={color}/>
+   <path d="m60 129-5 23 25-8 25 8-5-23" fill={color} stroke={edge} strokeWidth="2"/><rect x="58" y="124" width="44" height="21" rx="8" fill="#fff0bb" stroke={edge} strokeWidth="2"/>
+   <path d="M77 131l4-2v10m-4 0h8" stroke={edge} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+   <path d="m132 36 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#f4d27a" stroke={edge}/>
+  </svg>
+ }
  const green=frame==='frame-leaf',sun=frame==='frame-sun'
  const color=green?'#70ad55':sun?'#efb33c':'#58a6bd',edge=green?'#447b3d':sun?'#b8802f':'#377e96'
  return <svg className={`avatar-frame-art art-${frame}`} viewBox="0 0 160 160" fill="none" aria-hidden="true">

@@ -1,212 +1,229 @@
 type Foundation = {title:string;intro:string;knowledge:string[];contrastTitle:string;contrast:string[];scope:string}
 const lessons:Foundation[] = [
- {
- title:'Phân tích dữ liệu bắt đầu từ câu hỏi cần trả lời',
- intro:'Hiểu phân tích dữ liệu là gì, cách số liệu hỗ trợ quyết định và vì sao một ví dụ chưa đủ để tạo thành quy tắc chung.',
- knowledge:[
- 'Phân tích dữ liệu là quá trình dùng thông tin đã ghi nhận để trả lời một câu hỏi. Dữ liệu có thể là đơn hàng, thời gian giao, lượt sử dụng sản phẩm hoặc phản hồi khách. Công việc gồm xác định câu hỏi, kiểm tra dữ liệu, tìm những khác biệt có ý nghĩa và giải thích kết quả trong đúng bối cảnh. Vẽ biểu đồ hay viết truy vấn là phương tiện trong quá trình đó.',
- 'Có những câu hỏi chỉ cần mô tả: bán được bao nhiêu, nhóm nào giảm. Câu hỏi “vì sao” cần thêm bằng chứng về các khả năng giải thích. Dự báo cần giả định về tương lai và có sai số. Đề xuất hành động còn cần xem chi phí, nguồn lực và mục tiêu. Không nên dùng một bảng mô tả để trả lời thay cả bốn loại câu hỏi.'
- ],
- contrastTitle:'Nếu doanh thu giảm nhưng lợi nhuận tăng thì sao?',
- contrast:[
- 'Xét một cửa hàng khác: doanh thu từ 100 xuống 90 triệu, nhưng chi phí liên quan từ 90 xuống 70 triệu. Theo mô hình đơn giản chỉ gồm các khoản này, lợi nhuận tăng từ 10 lên 20 triệu. Cửa hàng chủ động dừng nhóm hàng doanh thu cao nhưng ít lãi. Nếu mục tiêu là lợi nhuận, việc doanh thu giảm chưa đủ để kết luận hoạt động xấu đi.',
- 'Còn nếu doanh nghiệp cần giữ quy mô khách mới để mở thị trường, mức giảm có thể đáng lo theo một cách khác. Cùng một hướng biến động, quyết định phụ thuộc mục tiêu. Bởi vậy, từ case Web giảm ở trên chỉ rút ra được cách khoanh vùng vấn đề; không thể suy thành “doanh thu giảm thì luôn kiểm tra website trước”.'
- ],scope:'Điều có thể áp dụng rộng hơn là bắt đầu từ câu hỏi và mục tiêu, chọn dữ liệu phù hợp rồi tách điều đã đo được khỏi điều còn cần giải thích. Chỉ số tăng hay giảm chưa tự quyết định hành động.'
- },
- {
- title:'Nghề phân tích là tạo ra câu trả lời có thể sử dụng',
- intro:'Tìm hiểu các đầu việc của người phân tích, cách chọn đầu ra và vì sao một lịch làm việc không đại diện cho mọi vị trí.',
- knowledge:[
- 'Một yêu cầu phân tích thường có người sử dụng kết quả và một quyết định cần hỗ trợ. Người phân tích làm rõ hai điều đó, kiểm tra nguồn, xử lý dữ liệu và trao đổi phát hiện. Đầu ra có thể là một bảng ngắn, một báo cáo định kỳ, một dashboard hoặc một phân tích sâu. Không phải yêu cầu nào cũng cần một sản phẩm trực quan mới.',
- 'Độ sâu của câu trả lời phụ thuộc thời hạn, mức ảnh hưởng và bằng chứng sẵn có. Phân tích trong vài giờ có thể chỉ khoanh vùng được nơi cần kiểm tra; quyết định đầu tư lớn thường đòi hỏi thêm kiểm chứng. Điều cần giữ là trình bày rõ phần nào đã xác nhận, phần nào còn tạm thời và ai sẽ dùng kết quả để làm gì.'
- ],
- contrastTitle:'Một báo cáo định kỳ khác yêu cầu điều tra đột xuất thế nào?',
- contrast:[
- 'Nếu nhóm vận hành cần danh sách đơn giao trễ mỗi sáng, công việc chủ yếu là thống nhất tiêu chí, bảo đảm dữ liệu cập nhật và đưa đúng danh sách cho người xử lý. Không cần mỗi ngày viết lại một câu chuyện vì sao toàn bộ doanh thu biến động. Giá trị nằm ở tính đúng giờ và khả năng dùng danh sách để làm việc.',
- 'Ngược lại, khi một chỉ số bất ngờ giảm, một báo cáo cố định có thể chưa đủ. Dừa phải đặt thêm câu hỏi, chia nhóm và phối hợp điều tra. Hai loại công việc dùng chung nền tảng kiểm tra dữ liệu nhưng khác cách tổ chức thời gian và đầu ra; lịch 9 giờ đến 16 giờ trong ví dụ chỉ minh họa một yêu cầu cụ thể.'
- ],scope:'Để hiểu một công việc phân tích, hãy xem người nhận cần quyết định gì và đầu ra nào giúp họ thực hiện. Không đánh giá mức độ hoàn thành chỉ bằng số biểu đồ, số dòng SQL hoặc thời gian ngồi xử lý file.'
- },
- {
- title:'Các vai trò khác nhau ở trách nhiệm và đầu ra',
- intro:'Phân biệt vai trò trong ngành dữ liệu qua phần việc họ chịu trách nhiệm, thay vì học thuộc tên chức danh.',
- knowledge:[
- 'Data Engineer thường phụ trách đưa dữ liệu từ nguồn tới nơi sử dụng, theo dõi việc cập nhật và độ tin cậy của luồng xử lý. Data Analyst dùng dữ liệu để trả lời câu hỏi và theo dõi hoạt động. Business Analyst làm rõ nhu cầu, quy trình và yêu cầu thay đổi của nghiệp vụ; công việc có thể bao gồm dữ liệu nhưng không đồng nghĩa với chỉ phân tích bảng số.',
- 'Data Scientist thường dùng thống kê, lập trình và mô hình để giải những bài toán như dự báo hoặc phân loại. Ranh giới này không tuyệt đối: tùy công ty, một người có thể kiêm nhiều phần, hoặc từng phần có đội riêng. Cách phân biệt hữu ích là hỏi đầu vào của công việc là gì, đầu ra cần bàn giao là gì và ai chịu trách nhiệm khi đầu ra có vấn đề.'
- ],
- contrastTitle:'Nếu công ty nhỏ chỉ có một người làm data?',
- contrast:[
- 'Một người có thể vừa lấy dữ liệu đơn hàng bằng lịch chạy tự động, vừa tính chỉ số và viết báo cáo. Khi lịch chạy hỏng, người đó đang xử lý phần cung cấp dữ liệu; khi giải thích tỷ lệ mua giảm, họ đang làm phần phân tích. Cùng một người thực hiện không khiến hai trách nhiệm trở thành một.',
- 'Vì vậy, JD ghi “Data Analyst” nhưng yêu cầu vận hành hệ thống đồng bộ cần được đọc khác với JD tập trung nghiên cứu hành vi khách hàng. Người mới nên tìm hiểu nhiệm vụ, người phối hợp và đầu ra thực tế trước khi lựa chọn lộ trình kỹ năng. Bốn vai trò trong case là cách nhìn để trao đổi, không phải sơ đồ bắt buộc cho mọi doanh nghiệp.'
- ],scope:'Dùng vai trò để làm rõ trách nhiệm và bàn giao. Tên chức danh là thông tin định hướng; không đủ để suy ra toàn bộ công việc hoặc xếp mức độ quan trọng giữa các vị trí.'
- },
- {
- title:'Tư duy phân tích là kiểm tra cách hình thành một nhận định',
- intro:'Tập phân biệt con số quan sát được, cách so sánh và nhận định mà con số đó thực sự hỗ trợ.',
- knowledge:[
- 'Một nhận định thường có ba phần: điều được quan sát, mốc dùng để so và cách diễn giải. “Doanh thu 120 triệu” là một số đo; “tăng 20%” đã cần một mốc; “chiến dịch hiệu quả” còn cần tiêu chí và bằng chứng về tác động. Khi đọc báo cáo, hãy thử xác định ba phần này trước khi đồng ý với nhận định.',
- 'So sánh có ý nghĩa khi các nhóm hoặc thời kỳ đủ tương đồng với câu hỏi đang hỏi. Cùng số ngày, cách tính và phạm vi là các kiểm tra cơ bản, nhưng không bảo đảm mọi điều kiện khác giống nhau. Chia theo ngày, theo khách hay theo giờ công là các cách đổi góc nhìn; chọn cách nào phải gắn với điều muốn đánh giá.'
- ],
- contrastTitle:'Nếu số ngày bằng nhau nhưng điều kiện bán khác nhau?',
- contrast:[
- 'Hai kỳ đều 30 ngày, kỳ trước thu 100 triệu và kỳ sau thu 120 triệu. Lúc này không còn vấn đề chênh lệch độ dài, nhưng nếu kỳ sau có một đợt lễ lớn thì vẫn chưa thể nói chiến dịch đã tạo toàn bộ 20 triệu tăng thêm. Cần xem lịch bán, giá, nguồn khách và các hoạt động khác.',
- 'Ngược lại, nếu câu hỏi chỉ là tháng này có đủ tiền thu để đáp ứng một khoản chi hay không, tổng tiền có thể là thông tin cần dùng trước, còn bình quân theo ngày không thay thế được nó. Không có một phép chuẩn hóa luôn tốt hơn; có phép đo phù hợp hoặc chưa phù hợp với câu hỏi.'
- ],scope:'Trước một nhận định, kiểm tra mốc so sánh và giả định ngầm. Nếu thay mốc hoặc phạm vi mà cách diễn giải đổi, cần đưa điều kiện đó vào báo cáo thay vì chỉ giữ một kết luận thuận tai.'
- },
- {
- title:'Câu hỏi phân tích cần có đối tượng, cách đo và thời gian',
- intro:'Biến yêu cầu chung thành câu hỏi đo được mà vẫn giữ đúng quyết định kinh doanh cần hỗ trợ.',
- knowledge:[
- 'Một câu hỏi phân tích đủ rõ thường xác định ai hoặc cái gì được xem, đo kết quả nào, trong khoảng thời gian nào và dùng kết quả để quyết định việc gì. Ví dụ “khách có quay lại không” chưa nói quay lại truy cập hay quay lại mua, đếm người hay đếm lần, theo dõi trong bao lâu. Mỗi lựa chọn dẫn tới dữ liệu và phép tính khác nhau.',
- 'Định nghĩa nên được chốt với người sử dụng kết quả, không chỉ do người phân tích tự chọn vì dữ liệu dễ lấy. Có khi câu hỏi mong muốn chưa trả lời được từ nguồn hiện có. Khi đó cần nói rõ điều đo được thay thế khác với điều muốn biết ở đâu, thay vì đổi câu hỏi âm thầm.'
- ],
- contrastTitle:'Quay lại ứng dụng có giống mua lại không?',
- contrast:[
- 'Trong 100 khách mua lần đầu, giả sử 60 người mở lại ứng dụng trong 30 ngày nhưng chỉ 20 người mua thêm. Tỷ lệ quay lại mở ứng dụng là 60%, còn tỷ lệ khách mua lại là 20%. Không có con số nào tự sai; chúng đo hai hành vi khác nhau và phục vụ hai quyết định khác nhau.',
- 'Nếu đang đánh giá nhu cầu chăm sóc để tăng mua lại, dùng tỷ lệ mở ứng dụng làm kết quả cuối có thể đánh giá quá cao thành công. Nhưng với mục tiêu khách tiếp tục đọc nội dung, mở lại có thể là bước liên quan nếu được định nghĩa đúng. Phải quay về mục tiêu trước khi chọn sự kiện thuận tiện để đếm.'
- ],scope:'Trước khi lấy dữ liệu, hãy viết câu hỏi sao cho người khác nhận ra đối tượng, hành vi, đơn vị đếm và thời gian theo dõi. Nếu chưa thống nhất những điều này, chưa có cơ sở cho một tỷ lệ duy nhất.'
- },
- {
- title:'Chỉ số là một cách đo, chưa phải một đánh giá',
- intro:'Hiểu số đếm, tổng tiền, tỷ lệ và bình quân, cùng cách đọc nhiều chỉ số để tránh đánh giá từ một con số.',
- knowledge:[
- 'Chỉ số là đại lượng có định nghĩa đo lường. Số đơn là một số đếm; doanh thu là tổng tiền theo quy tắc ghi nhận; tỷ lệ mua đặt số đơn cạnh số lượt có cơ hội mua; giá trị đơn bình quân chia tổng tiền cho số đơn. Mỗi loại giữ lại một phần thông tin và bỏ bớt phần khác.',
- 'Để dùng được một chỉ số, cần biết tử số, mẫu số nếu có, đơn vị, kỳ quan sát và trường hợp bị loại. KPI là chỉ số được chọn để theo dõi một mục tiêu cụ thể, thường đi cùng mốc đánh giá và người phụ trách. Một chỉ số không tự trở thành KPI chỉ vì xuất hiện trên dashboard.'
- ],
- contrastTitle:'Tỷ lệ mua tăng mà số đơn vẫn giảm được không?',
- contrast:[
- 'Có. Một kênh từ 1.000 lượt, 50 đơn chuyển sang 400 lượt, 40 đơn. Tỷ lệ mua tăng từ 5% lên 10% nhưng số đơn giảm từ 50 xuống 40. Nếu chỉ báo tỷ lệ, sếp có thể tưởng quy mô bán hàng đang tăng trong khi lượng khách vào đã giảm nhiều.',
- 'Ngược lại, số đơn tăng có thể đi cùng tiền mỗi đơn giảm hoặc chi phí thu hút tăng. Muốn đánh giá tăng trưởng có ích, phải xem chỉ số phù hợp với mục tiêu và các chỉ số liên quan. Case hai kênh có cùng doanh thu cho thấy vai trò của phép phân rã, không chứng minh kênh có tỷ lệ cao hơn luôn nên được ưu tiên.'
- ],scope:'Dùng chỉ số để mô tả một khía cạnh rõ ràng, rồi đọc cùng quy mô và bối cảnh. Trước khi gọi một kết quả là tốt, cần biết mục tiêu, chi phí và điều kiện so sánh.'
- },
- {
- title:'Giải thích biến động khác với xác nhận nguyên nhân',
- intro:'Học cách tách một mức thay đổi thành các phần, lập giả thuyết và tìm bằng chứng phân biệt chúng.',
- knowledge:[
- 'Phân rã là biểu diễn một tổng hoặc chỉ số bằng các phần có quan hệ rõ ràng, như doanh thu bằng số đơn nhân tiền bình quân mỗi đơn. Nó giúp xác định thành phần nào thay đổi và kiểm tra chênh lệch về số học. Bước này không tự cho biết cơ chế khiến thành phần đó thay đổi.',
- 'Giả thuyết là một lời giải thích có thể kiểm tra. Để điều tra, cần hỏi nếu giả thuyết đúng thì sẽ nhìn thấy bằng chứng gì, và có khả năng nào khác tạo dấu hiệu tương tự không. Hai việc cùng xảy ra hoặc một chỉ số đổi sau một lần cập nhật mới là lý do để kiểm tra, chưa đủ xác nhận quan hệ nhân quả.'
- ],
- contrastTitle:'Nếu tỷ lệ mua giảm vì cơ cấu khách thay đổi?',
- contrast:[
- 'Giả sử nhóm khách quen luôn mua với tỷ lệ 10%, khách mới luôn mua với tỷ lệ 2%. Kỳ trước hai nhóm đều có 500 lượt: có 50 + 10 = 60 đơn, tỷ lệ chung 6%. Kỳ sau khách quen có 200 lượt và khách mới có 800 lượt: có 20 + 16 = 36 đơn, tỷ lệ chung 3,6%. Tổng lượt vẫn 1.000 và tỷ lệ từng nhóm không đổi.',
- 'Tỷ lệ chung giảm trong ví dụ này do cơ cấu khách đổi, dù không có bằng chứng về lỗi giao diện. Vì vậy, điều tra case Web cần xem cả chất lượng và cơ cấu khách, không chỉ nhật ký lỗi. Lỗi được tái hiện là bằng chứng hữu ích, nhưng vẫn cần đo phạm vi ảnh hưởng trước khi quy toàn bộ mức giảm cho nó.'
- ],scope:'Dùng phân rã để khoanh vùng và giả thuyết để tổ chức kiểm tra. Chỉ kết luận về nguyên nhân ở mức bằng chứng cho phép; số học giải thích một chênh lệch không thay thế được kiểm chứng cơ chế.'
- },
- {
- title:'Bảng dữ liệu mô tả đối tượng và quan hệ giữa các đối tượng',
- intro:'Làm quen với dòng, cột, mã định danh và quan hệ giữa các bảng trước khi gộp thông tin.',
- knowledge:[
- 'Một bảng thường có các cột mô tả thuộc tính và các dòng biểu diễn một loại đối tượng hoặc sự kiện. Bảng khách có thể có một dòng cho mỗi khách, bảng đơn một dòng cho mỗi đơn. Mã định danh dùng để phân biệt đối tượng; tên thường không đủ duy nhất và có thể thay đổi.',
- 'Các bảng liên hệ qua mã tham chiếu, chẳng hạn đơn mang mã khách đặt đơn. Nhưng một mã có thể xuất hiện nhiều lần tùy ý nghĩa bảng: một khách có nhiều đơn là bình thường; bảng thông tin khách được kỳ vọng một dòng cho mỗi khách lại cần kiểm tra tính duy nhất. Nối bảng phải dựa vào quan hệ và ý nghĩa dòng, không chỉ cột trùng tên.'
- ],
- contrastTitle:'Nếu một khách có nhiều dòng địa chỉ?',
- contrast:[
- 'K01 có hai địa chỉ lưu trong bảng địa chỉ, và có hai đơn tổng 500.000 đồng. Nối từng đơn với mọi địa chỉ của K01 sẽ tạo bốn dòng. Nếu cộng tiền ở kết quả đó, tổng thành một triệu dù dữ liệu nguồn không có đơn nào bị ghi lặp.',
- 'Đây không nhất thiết là lỗi của bảng địa chỉ: bảng đó có một dòng cho mỗi địa chỉ, không phải mỗi khách. Muốn biết nơi giao thực tế, cần nối theo mã địa chỉ trên đơn hoặc quy tắc tương ứng. Muốn chỉ xem tên khách, nên dùng bảng có cấp độ phù hợp. Thay mục đích gộp thông tin có thể làm cách nối thay đổi.'
- ],scope:'Trước khi gộp bảng, xác định mỗi dòng và mỗi mã đại diện cho gì, một dòng có thể khớp bao nhiêu dòng ở bảng kia. Sau nối, đối chiếu số dòng và tổng ở đúng cấp cần phân tích.'
- },
- {
- title:'Cấp độ dữ liệu quyết định cách đếm và cách cộng',
- intro:'Hiểu vì sao một bảng không có sẵn một phép tổng hợp đúng cho mọi câu hỏi.',
- knowledge:[
- 'Cấp độ dữ liệu là điều một dòng đại diện: một khách, một đơn, một sản phẩm trong đơn hoặc một ngày theo kênh. Hai bảng đều có mã đơn nhưng có thể có cấp độ khác nhau. Đếm dòng chỉ cho số đối tượng nếu đúng một dòng cho mỗi đối tượng trong phạm vi đã chọn.',
- 'Khi tổng hợp, cần chọn đại lượng cộng được ở cấp hiện tại. Tiền của từng dòng sản phẩm có thể cộng thành tiền hàng; tổng tiền cả đơn lặp trên mỗi dòng không thể cộng trực tiếp. Tỷ lệ và bình quân cũng không cộng như số tiền: thường cần quay về tổng tử số và tổng mẫu số trước khi tính lại.'
- ],
- contrastTitle:'Nếu câu hỏi đổi từ số đơn sang số sản phẩm?',
- contrast:[
- 'Một đơn gồm hai dòng: dòng áo có số lượng 3 và dòng mũ có số lượng 1. Đếm mã đơn duy nhất cho một đơn, đếm dòng cho hai dòng hàng, còn tổng số lượng là bốn sản phẩm. Cả ba kết quả đều có thể đúng, nhưng mỗi kết quả trả lời một câu hỏi khác.',
- 'Nếu muốn biết bao nhiêu khách đã mua, mã đơn cũng chưa đủ: cần mã khách và quy tắc xử lý khách không đăng nhập. Vì vậy, không có thao tác “xóa trùng” chung cho mọi mục tiêu. Trước mỗi phép đếm cần nói rõ đang đếm loại đối tượng nào.'
- ],scope:'Hãy viết được một câu “mỗi dòng là…” trước khi tính. Chọn mã để đếm và cột để cộng theo câu hỏi; kiểm tra cách tổng hợp lại mỗi khi chuyển sang một cấp độ khác.'
- },
- {
- title:'Chất lượng dữ liệu là mức phù hợp để trả lời câu hỏi',
- intro:'Phân biệt thiếu, trùng, không hợp lệ và không nhất quán, cùng cách xử lý mà không tạo ra sự chắc chắn giả.',
- knowledge:[
- 'Dữ liệu có thể thiếu ngày, lặp giao dịch, dùng sai đơn vị hoặc không khớp giữa hai nguồn. Đây là các dạng vấn đề khác nhau, cần cách kiểm tra khác nhau. Một bảng không có ô trống vẫn có thể sai phạm vi, ghi tiền theo đơn vị khác hoặc chưa cập nhật đủ.',
- 'Làm sạch không đơn giản là xóa các dòng lạ. Cần hiểu nguồn tạo dữ liệu, quy tắc nghiệp vụ và ảnh hưởng của lỗi đến câu hỏi. Giữ bản gốc, ghi cách xử lý và đối chiếu kết quả giúp người khác kiểm tra lại. Khi chưa xác nhận được một phần, có thể trình bày phần đã chắc và phần đang chờ thay vì ép thành một tổng duy nhất.'
- ],
- contrastTitle:'Hai dòng cùng mã có luôn là dữ liệu trùng?',
- contrast:[
- 'Trong bảng lịch sử, một đơn có thể có hai dòng: 9 giờ “chờ thanh toán”, 10 giờ “đã thanh toán”. Hai dòng cùng mã mô tả hai thời điểm hợp lệ. Muốn tính trạng thái mới nhất, cần chọn bản cập nhật phù hợp; muốn nghiên cứu thời gian xử lý, lại cần cả hai dòng.',
- 'Nếu xóa một dòng tùy ý, báo cáo có thể giữ trạng thái cũ hoặc làm mất thông tin về quá trình. Khác với bản xuất lặp hoàn toàn trong case, đây là vấn đề hiểu cấu trúc bảng. Cùng dấu hiệu “mã lặp” nhưng cách xử lý phụ thuộc ý nghĩa và mục đích sử dụng.'
- ],scope:'Kiểm tra chất lượng theo câu hỏi và cách nguồn ghi nhận. Không coi mọi ô trống là 0, mọi mã lặp là lỗi hoặc mọi giá trị lớn là cần xóa; mỗi thay đổi phải có căn cứ và có thể kiểm tra lại.'
- },
- {
- title:'Quy trình phân tích là các bước kiểm chứng có liên hệ',
- intro:'Hiểu mục đích từng chặng và cách quay lại bước trước khi dữ liệu chưa đủ hỗ trợ quyết định.',
- knowledge:[
- 'Một quy trình thường gồm làm rõ câu hỏi, lấy và kiểm tra dữ liệu, khám phá và phân tích, trao đổi kết quả, rồi theo dõi hành động. Mỗi chặng tạo điều kiện cho chặng tiếp theo: định nghĩa chỉ số quyết định dữ liệu cần lấy, chất lượng dữ liệu quyết định phép so sánh nào đáng tin.',
- 'Đây là một vòng có thể lặp, không phải đường thẳng phải đi hết một lần. Khám phá có thể lộ vấn đề nguồn; trao đổi với nghiệp vụ có thể làm rõ lại câu hỏi. Công việc cần để lại dấu vết về phạm vi, cách tính, giả định và phiên bản dữ liệu để khi thay đổi còn biết kết quả khác vì điều gì.'
- ],
- contrastTitle:'Nếu phát hiện lỗi dữ liệu sau khi đã làm xong biểu đồ?',
- contrast:[
- 'Giả sử Dừa đã vẽ doanh thu theo ngày rồi nhận ra nguồn chỉ ghi một nửa đơn của tuần cuối. Lúc này, việc đúng là sửa hoặc giới hạn phạm vi phân tích và báo cho người nhận, không phải tiếp tục viết lý do doanh thu giảm vì đã tới hạn làm báo cáo.',
- 'Một đầu ra tạm thời vẫn có thể hữu ích: báo số của các ngày đã đủ, đánh dấu phần chưa dùng được và hẹn thời điểm cập nhật. Với quyết định khó đảo ngược, có thể cần chờ thêm bằng chứng; với việc kiểm tra kỹ thuật, tín hiệu tạm thời có thể đủ để bắt đầu. Mức kiểm chứng phải gắn với quyết định.'
- ],scope:'Dùng quy trình để kiểm tra mình đã có đủ điều kiện cho bước tiếp theo chưa. Khi phát hiện bằng chứng mới, cập nhật cả phạm vi và kết luận, thay vì giữ một câu chuyện chỉ vì đã làm gần xong.'
- },
- {
- title:'Khám phá dữ liệu giúp hiểu những gì con số tổng đang che',
- intro:'Làm quen với phân bố, điểm bất thường và cách chia nhóm trước khi giải thích hoặc dùng kết quả để lập kế hoạch.',
- knowledge:[
- 'Phân tích khám phá, thường gọi là EDA, là xem dữ liệu được tổ chức thế nào, giá trị trải từ đâu đến đâu, nhóm nào khác nhau và chỗ nào cần kiểm tra. Nó giúp nhận ra câu hỏi hoặc giả thuyết đáng theo đuổi. Một dấu hiệu tìm thấy trong quá trình khám phá chưa tự là kết luận đã được xác nhận.',
- 'Trung bình lấy tổng chia số quan sát; trung vị là giá trị giữa sau khi sắp xếp, hoặc trung bình hai giá trị giữa nếu số quan sát chẵn. Trung bình nhạy với giá trị rất lớn hoặc nhỏ; trung vị thể hiện vị trí giữa nhưng không giữ thông tin về tổng. Nên chọn cách tóm tắt theo câu hỏi và xem thêm dữ liệu chi tiết khi cần.'
- ],
- contrastTitle:'Nếu cùng mức trung bình nhưng dữ liệu phân tán khác nhau?',
- contrast:[
- 'Nhóm A có ba đơn 100, 100, 100 nghìn; nhóm B có ba đơn 10, 100, 190 nghìn. Cả hai cùng trung bình 100 nghìn và cùng trung vị 100 nghìn, nhưng B có giá trị biến động lớn hơn nhiều. Chỉ dùng hai số tóm tắt đó vẫn bỏ lỡ đặc điểm quan trọng.',
- 'Nếu cần chuẩn bị hạn mức xử lý cho từng đơn, các giá trị lớn và độ biến động đáng quan tâm. Nếu chỉ đối chiếu tổng doanh thu, tổng tiền có vai trò khác. Case đơn mua sỉ cho thấy trung bình có thể bị kéo lên; ví dụ này cho thấy thêm rằng không có một cặp số tóm tắt nào thay được mọi góc nhìn.'
- ],scope:'Khám phá để hiểu cấu trúc và nhận ra điều cần kiểm tra. Xem cả số quan sát, phạm vi và cách chia nhóm trước khi chọn một con số đại diện hoặc coi điểm khác thường là lỗi.'
- },
- {
- title:'Quan sát, phát hiện và đề xuất là ba bước lập luận khác nhau',
- intro:'Đi từ điều đã đo được đến điều đáng quan tâm, rồi xây đề xuất có căn cứ và có người thực hiện.',
- knowledge:[
- 'Quan sát kể điều nhìn thấy trong dữ liệu, như một mức giảm hoặc khác biệt. Phát hiện giải thích vì sao quan sát đó đáng chú ý đối với câu hỏi, chẳng hạn nơi cần tập trung. Đề xuất chọn việc nên làm tiếp dựa trên bằng chứng, mục tiêu và các ràng buộc. Không phải quan sát nào cũng cần biến thành một hành động ngay.',
- 'Một đề xuất có thể là kiểm tra thêm dữ liệu, sửa một lỗi đã xác nhận hoặc thử một thay đổi trong phạm vi nhỏ. Để sử dụng được, cần người phụ trách, thời hạn và cách xem kết quả. Mức chắc chắn của lời đề xuất phải tương xứng với bằng chứng; phân biệt rõ “ưu tiên kiểm tra” với “đã tìm được nguyên nhân”.'
- ],
- contrastTitle:'Nếu số liệu cho thấy vấn đề nằm ở đâu nhưng chưa nên sửa ngay?',
- contrast:[
- 'Giả sử tỷ lệ hủy đơn của một nhóm hàng cao hơn phần còn lại, nhưng nhóm này chỉ có 5 đơn, trong đó 2 đơn hủy. Con số 40% đáng kiểm tra, song chưa đủ để dừng bán toàn bộ nhóm hàng hoặc khẳng định chất lượng kém. Dừa nên tra hai đơn, lý do hủy và quan sát thêm phạm vi phù hợp.',
- 'Trong trường hợp này, đề xuất tốt là bước xác minh có mục đích, không phải một thay đổi lớn. Nếu kiểm tra cho thấy cả hai đơn cùng bị ghi hủy nhầm, hành động cần làm sẽ là sửa cách ghi nhận. Phát hiện chỉ có ích khi dẫn tới bước hợp lý, không phải khi nghe có vẻ mạnh mẽ.'
- ],scope:'Khi đưa đề xuất, nêu rõ bằng chứng đang hỗ trợ điều gì và còn thiếu gì. Hành động tiếp theo cần giải quyết đúng mức bất định, có thể là kiểm chứng trước khi can thiệp.'
- },
- {
- title:'Trình bày dữ liệu là giúp người nhận hiểu và kiểm tra được',
- intro:'Chọn cách kể, bảng và biểu đồ theo nhu cầu người nhận, đồng thời giữ nguyên bằng chứng và giới hạn.',
- knowledge:[
- 'Một báo cáo hữu ích kết nối câu hỏi, kết quả, bằng chứng và bước tiếp theo. Người đọc cần biết số liệu thuộc phạm vi nào, cập nhật lúc nào và cách tính có thể kiểm tra ở đâu. Viết ngắn không đồng nghĩa bỏ điều kiện khiến kết luận đúng.',
- 'Biểu đồ đường thường giúp xem diễn biến theo thời gian; cột thường giúp so giá trị giữa các nhóm. Tên trục, đơn vị và thang đo ảnh hưởng cách người xem cảm nhận. Không cần dùng biểu đồ cho mọi câu hỏi: nếu người nhận cần tra giá trị chính xác của vài mục, bảng có thể phù hợp hơn.'
- ],
- contrastTitle:'Khi nào nên dùng bảng thay vì một biểu đồ đẹp?',
- contrast:[
- 'Nhóm vận hành cần tra mã đơn, giờ hẹn và người giao để xử lý đơn trễ. Một bảng danh sách có bộ lọc giúp họ làm việc trực tiếp; biểu đồ tổng số đơn trễ không thay thế được danh sách. Ngược lại, sếp cần thấy số đơn trễ tăng dần qua các tuần sẽ đọc xu hướng dễ hơn từ biểu đồ theo thời gian.',
- 'Hai đầu ra có thể dùng cùng nguồn nhưng phục vụ công việc khác nhau. Cần thay đổi thứ tự và mức chi tiết theo người nhận, không bỏ số liệu bất lợi hoặc biến một giả thuyết thành kết luận chắc chắn để câu chuyện gọn hơn.'
- ],scope:'Chọn hình thức theo việc người nhận cần làm. Giữ kết luận dễ tìm, bằng chứng dễ kiểm tra và điều chưa biết rõ ràng; độ đẹp của báo cáo không thay thế được tính đúng.'
- },
- {
- title:'Chọn chỉ số theo hoạt động và quyết định cần hỗ trợ',
- intro:'Hiểu vì sao cùng nghề phân tích nhưng mỗi nhóm cần cách đo khác nhau, và một chỉ số tốt lên vẫn cần được xem cùng tác động liên quan.',
- knowledge:[
- 'Chỉ số nên xuất phát từ mục tiêu hoạt động và điều người nhận có thể tác động. Kho cần biết tồn và thiếu hàng để nhập; nhóm giao hàng cần biết đơn trễ để xử lý; nhóm sản phẩm cần biết khách hoàn thành tác vụ hay không. Một chỉ số doanh thu chung không đủ chỉ ra việc cần làm ở từng khâu.',
- 'Định nghĩa cần gồm đối tượng, thời điểm và cách ghi nhận. Ngoài chỉ số mục tiêu, thường cần chỉ số đi kèm để nhận ra tác dụng phụ. Giảm thời gian xử lý có thể đáng mong muốn, nhưng nếu làm tăng lỗi hoặc việc phải làm lại thì chưa chắc tạo ra cải thiện cho toàn hệ thống.'
- ],
- contrastTitle:'Nếu chỉ số của một nhóm tốt lên nhưng khách chờ lâu hơn?',
- contrast:[
- 'Một nhóm hỗ trợ rút thời gian đóng yêu cầu từ 10 xuống 5 phút, nhưng nhiều khách phải mở lại yêu cầu. Tốc độ đóng tốt hơn không đồng nghĩa vấn đề được giải quyết nhanh hơn. Có thể cần xem tỷ lệ liên hệ lại và tổng thời gian đến khi giải quyết xong.',
- 'Tương tự, kho giảm tồn quá mạnh có thể làm tăng ngày hết hàng; giao hàng nhanh hơn bằng cách từ chối ca khó có thể thay đổi phạm vi so sánh. Người phân tích cần hỏi hành vi nào chỉ số đang khuyến khích và kết quả ở khâu khác có thay đổi không.'
- ],scope:'Một bộ chỉ số có ích phải gắn với quyết định và được định nghĩa nhất quán. Đánh giá cải thiện bằng kết quả của hoạt động cùng các ảnh hưởng liên quan, thay vì tối ưu từng con số riêng lẻ.'
- },
- {
- title:'Một phân tích hoàn chỉnh cần nối bằng chứng với quyết định',
- intro:'Tổng hợp cách làm rõ yêu cầu, kiểm tra dữ liệu, giải thích biến động và chọn hành động có điều kiện.',
- knowledge:[
- 'Trong bài tổng hợp, cần giữ ba lớp riêng: điều dữ liệu cho thấy, các khả năng giải thích và quyết định đang cân nhắc. Tách ba lớp này giúp tránh dùng một phép tính đúng để bảo đảm cho một nguyên nhân chưa xác nhận. Cũng giúp người nhận biết bước tiếp theo là cần thêm thông tin hay đã đủ để thực hiện.',
- 'Một câu trả lời hoàn chỉnh không nhất thiết tìm được mọi nguyên nhân. Nó cần cho biết mức ảnh hưởng, phần nào đã được kiểm tra, giới hạn nào còn tồn tại và vì sao hành động được chọn hợp lý trong điều kiện đó. Sau hành động, phải dùng cách đo nhất quán và ghi các thay đổi khác để đánh giá kết quả.'
- ],
- contrastTitle:'Nếu lượng khách vào giảm, quyết định có đổi không?',
- contrast:[
- 'Xét một Web khác: kỳ trước 10.000 lượt, tỷ lệ mua 5%, tiền mỗi đơn 200.000 đồng; kỳ sau 6.000 lượt, tỷ lệ vẫn 5% và tiền mỗi đơn không đổi. Doanh thu cũng từ 100 xuống 60 triệu, nhưng lần này mức giảm nằm ở lượng truy cập. Kiểm tra nguồn khách và các thay đổi chiến dịch là hướng cần ưu tiên hơn việc mặc định luồng mua gặp lỗi.',
- 'Ngay cả vậy, chưa thể lập tức tăng ngân sách: lượng khách giảm có thể do chủ động dừng nguồn kém lợi nhuận. Cần xem chi phí, mục tiêu và khả năng tạo thêm kết quả. Cùng mức hụt 40 triệu có thể dẫn tới các bước kiểm tra khác nhau; đó là lý do phải học cách lập luận, không ghi nhớ một kết luận cho mọi tình huống.'
- ],scope:'Khi gặp bài toán mới, giữ cách làm: chốt quyết định, xác nhận cách đo, phân tích thành phần, so các lời giải thích và chọn bước có căn cứ. Thay dữ liệu hoặc mục tiêu thì hành động có thể đổi, dù hình thức báo cáo và mức giảm nhìn bên ngoài giống nhau.'
- }
+  {
+    "title": "Từ một con số đến một việc nên làm",
+    "intro": "Cửa hàng Dưa hụt 40 triệu doanh thu. Sếp muốn tăng quảng cáo ngay. Nếu là người được hỏi ý kiến, bạn sẽ nhìn vào đâu trước? Hãy cùng Dừa tìm một câu trả lời có căn cứ.",
+    "knowledge": [
+      "Khi nghe “doanh thu giảm”, ta rất dễ nghĩ ngay đến một cách sửa: chạy quảng cáo, giảm giá hoặc gọi khách cũ. Nhưng mỗi cách đều tốn công và tiền. Trước khi chọn, ta cần biết chuyện gì đang xảy ra. Đây là lúc phân tích dữ liệu giúp ích: dùng thông tin đã ghi lại để trả lời một câu hỏi cụ thể.",
+      "Trong lớp này, Dừa là người phân tích ở cửa hàng Dưa. Sếp cần quyết định có nên tăng quảng cáo; Dừa cần xem số tiền giảm nằm ở website hay ứng dụng. Bạn chưa phải học code hay vẽ biểu đồ ở bước này. Chỉ cần đọc bảng dưới đây và thử trả lời: mình nên kiểm tra phần nào trước?",
+      "Từ một tình huống, ta có thể đi qua bốn câu hỏi: chuyện gì đã xảy ra, vì sao có thể xảy ra, sắp tới có thể thế nào và nên làm gì tiếp. Chúng thường được gọi là mô tả, tìm lời giải thích, dự báo và đề xuất hành động. Bài đầu này chỉ cần trả lời câu hỏi thứ nhất để chọn nơi kiểm tra; một bảng doanh thu chưa tự trả lời được cả bốn."
+    ],
+    "contrastTitle": "Thử đổi mục tiêu: doanh thu giảm có luôn là xấu?",
+    "contrast": [
+      "Một cửa hàng khác thu từ 100 xuống 90 triệu, nhưng chi phí liên quan cũng giảm từ 90 xuống 70 triệu. Trong ví dụ đơn giản này, phần còn lại tăng từ 10 lên 20 triệu. Nếu chủ cửa hàng đang muốn tăng lợi nhuận, doanh thu giảm chưa chắc là một kết quả xấu.",
+      "Vì vậy, hãy hỏi “người xem số liệu cần quyết định điều gì?” trước khi kết luận một con số là tốt hay xấu. Với cửa hàng Dưa, việc trước mắt là chọn nơi cần kiểm tra để quyết định ngân sách quảng cáo."
+    ],
+    "scope": "Phân tích dữ liệu bắt đầu từ một câu hỏi cần trả lời. Công cụ giúp xử lý số liệu; mục tiêu mới giúp chọn số liệu nào đáng xem."
+  },
+  {
+    "title": "Một ngày làm việc bắt đầu bằng hỏi, không phải bằng vẽ",
+    "intro": "Ở bài trước, Dừa đã khoanh vùng được phần doanh thu giảm. Nhưng để có câu trả lời đó trước 16 giờ, Dừa thực sự làm những việc gì? Ta cùng đi qua một ngày làm việc.",
+    "knowledge": [
+      "Bạn có thể hình dung người phân tích dữ liệu, hay Data Analyst, là người giúp đồng nghiệp hiểu số liệu để làm việc. Khi nhận yêu cầu “xem vì sao doanh thu giảm”, Dừa chưa mở biểu đồ ngay. Dừa hỏi sếp đang so hai khoảng thời gian nào, tính những đơn nào và chiều nay cần chốt việc gì.",
+      "Sau đó mới đến lấy dữ liệu, kiểm tra, so sánh và trao đổi kết quả. Mỗi việc phục vụ câu hỏi ban đầu. Nếu thời gian chỉ đủ khoanh vùng website, Dừa cần nói rõ điều đó thay vì hứa tìm được mọi nguyên nhân. Bảng lịch dưới đây cho thấy từng chặng tạo ra đầu ra gì."
+    ],
+    "contrastTitle": "Không phải ngày nào cũng cần tìm một phát hiện mới",
+    "contrast": [
+      "Có hôm nhóm giao hàng chỉ cần danh sách đơn trễ trước 9 giờ để gọi khách. Khi đó, công việc có ích là đưa đúng danh sách, đủ thông tin và đúng giờ. Không cần thêm một dashboard, tức bảng báo cáo trực quan, nếu nó không giúp nhóm xử lý đơn.",
+      "Có hôm sếp lại cần điều tra một biến động bất thường. Dừa phải dành nhiều thời gian hỏi và kiểm tra hơn. Cùng nghề phân tích, cách làm thay đổi theo câu hỏi và người dùng kết quả."
+    ],
+    "scope": "Đầu ra tốt là thứ người nhận dùng được: một bảng, một lời giải thích hoặc một bước kiểm tra rõ ràng. Không nhất thiết là một báo cáo dài."
+  },
+  {
+    "title": "Ai làm phần nào khi cùng giải một vấn đề dữ liệu?",
+    "intro": "Dừa vừa mở báo cáo thì phát hiện số liệu chưa cập nhật. Lúc này nên tiếp tục phân tích hay nhờ ai kiểm tra nguồn? Bài này giúp bạn phân biệt những phần việc thường gặp trong một nhóm data.",
+    "knowledge": [
+      "Hãy tách hai câu hỏi: “Đã có đủ dữ liệu chưa?” và “Dữ liệu đang nói điều gì?”. Nếu đơn hôm nay chưa vào báo cáo, ta cần xử lý việc đưa dữ liệu về trước. Data Engineer, thường gọi là kỹ sư dữ liệu, làm những việc như lấy dữ liệu từ các hệ thống, kiểm tra và cập nhật bảng đúng giờ.",
+      "Khi dữ liệu đã dùng được, Data Analyst tìm các thay đổi và giải thích chúng cho người cần quyết định. Business Analyst thường làm rõ yêu cầu và quy trình làm việc; Data Scientist có thể xây mô hình dự báo hoặc phân loại. Đây là cách nhận diện phần việc, không phải ranh giới cố định ở mọi công ty. Cùng xem ai có thể hỗ trợ Dừa trong bảng dưới."
+    ],
+    "contrastTitle": "Nếu một người kiêm cả việc lấy và phân tích dữ liệu?",
+    "contrast": [
+      "Ở cửa hàng nhỏ, Dừa có thể tự lấy file đơn hàng mỗi sáng rồi tính doanh thu. Khi sửa lịch lấy file bị lỗi, Dừa đang lo phần cung cấp dữ liệu. Khi so website với ứng dụng, Dừa đang làm phần phân tích.",
+      "Một người kiêm nhiều việc không làm mất nhu cầu bàn giao rõ ràng. Dù ai làm, vẫn cần biết dữ liệu cập nhật đến lúc nào và kết quả phân tích đang dựa trên phạm vi nào."
+    ],
+    "scope": "Khi tìm hiểu một vị trí, hãy hỏi công việc và đầu ra thực tế. Tên chức danh chỉ là điểm bắt đầu để hiểu trách nhiệm."
+  },
+  {
+    "title": "Trước khi tin một mức tăng, hãy nhìn lại cách so",
+    "intro": "Bạn đã biết người phân tích cần hỏi và kiểm tra. Giờ thử một bảng mới: doanh thu tăng từ 100 lên 120 triệu. Nghe có vẻ tốt, nhưng Dừa nhận ra một chi tiết khiến câu trả lời đổi khác.",
+    "knowledge": [
+      "Để nói một kết quả tăng hay giảm, ta luôn đặt nó cạnh một mốc khác. Nhưng hai mốc phải so được với nhau. Một tháng bán 30 ngày thường có lợi thế hơn một kỳ chỉ bán 20 ngày. Nếu bỏ qua điều này, ta có thể khen một chiến dịch chỉ vì nó diễn ra lâu hơn.",
+      "Cách bắt đầu rất đơn giản: đọc tên chỉ số, đơn vị và khoảng thời gian trước khi đọc phần trăm thay đổi. Với bảng dưới đây, hãy thử tính cả tổng doanh thu lẫn doanh thu mỗi ngày. Hai con số không mâu thuẫn; chúng trả lời hai câu hỏi khác nhau."
+    ],
+    "contrastTitle": "Chia cho số ngày rồi đã so công bằng chưa?",
+    "contrast": [
+      "Chưa hẳn. Nếu kỳ này có nhiều ngày cuối tuần, trong khi cửa hàng thường bán mạnh vào cuối tuần, bình quân ngày vẫn chịu ảnh hưởng của lịch bán. Có thể cần xem riêng ngày thường và cuối tuần, hoặc so các khoảng tương đương.",
+      "Bạn chưa cần kiểm tra mọi điều cùng lúc. Hãy bắt đầu từ khác biệt rõ nhất, tính lại và nói điều còn chưa chắc. Đây là cách tư duy phân tích: kiểm tra lời giải thích trước khi tin nó."
+    ],
+    "scope": "Trước một mức tăng hoặc giảm, hỏi: đang so cái gì, trong bao lâu và theo cùng cách tính chưa?"
+  },
+  {
+    "title": "Biến một yêu cầu mơ hồ thành câu hỏi có thể trả lời",
+    "intro": "“Xem giúp anh khách hàng có ổn không.” Nếu nhận câu này, bạn có biết phải lấy bảng nào chưa? Dừa sẽ hỏi thêm vài điều để biến yêu cầu rộng thành một việc cụ thể.",
+    "knowledge": [
+      "Một yêu cầu mơ hồ không có nghĩa người hỏi làm sai. Họ thường biết mình đang lo chuyện gì nhưng chưa diễn đạt thành câu hỏi về dữ liệu. Việc của Dừa là nối mối lo đó với quyết định: sếp muốn dành người gọi chăm sóc khách cũ, nên cần biết khách có quay lại mua hay không.",
+      "Để trả lời, hai bên cần thống nhất đang xem ai, xem hành vi gì và theo dõi bao lâu. Ví dụ: trong nhóm mua lần đầu tháng 6, có bao nhiêu khách mua thêm trong 30 ngày sau lần đầu? Từ câu này, Dừa biết cần mã khách và ngày mua, thay vì gom mọi thông tin có thể tìm được."
+    ],
+    "contrastTitle": "Nếu khách mua hôm qua chưa quay lại thì sao?",
+    "contrast": [
+      "Một khách mới mua hôm qua chưa có đủ 30 ngày để quay lại. Nếu đưa họ vào phép so với khách đã được theo dõi cả tháng, tỷ lệ của nhóm mới có thể thấp chỉ vì chưa đủ thời gian.",
+      "Với câu hỏi trong bài, Dừa chờ mọi khách đủ 30 ngày theo dõi. Một người mua thêm ba lần vẫn chỉ được tính là một khách quay lại. Như vậy, cả thời gian lẫn cách đếm đều bám đúng câu hỏi."
+    ],
+    "scope": "Viết câu hỏi bằng một câu có đủ nhóm người, hành vi và thời gian. Nếu chưa viết được, hãy hỏi thêm trước khi lấy dữ liệu."
+  },
+  {
+    "title": "Đọc doanh thu cùng số đơn và tiền mỗi đơn",
+    "intro": "Sau khi chốt câu hỏi, Dừa cần chọn con số để trả lời. Trong ví dụ mới, website và ứng dụng cùng thu 20 triệu. Liệu hai kênh đang bán giống nhau? Ta thử tách tổng tiền thành những phần dễ hiểu.",
+    "knowledge": [
+      "Chỉ số là một con số được dùng để theo dõi một việc. Ở cửa hàng, doanh thu cho biết thu được bao nhiêu tiền; số đơn cho biết có bao nhiêu lần mua. Tiền trung bình mỗi đơn được tính bằng doanh thu chia số đơn. Chẳng hạn 20 triệu từ 100 đơn nghĩa là trung bình 200 nghìn mỗi đơn.",
+      "Ta còn muốn biết trong những lượt ghé vào, có bao nhiêu lượt tạo đơn. Trong ví dụ này, mỗi lượt tạo tối đa một đơn đã thanh toán, nên tỷ lệ mua bằng số đơn chia số lượt truy cập. Hãy đọc ba số cùng nhau: bao nhiêu lượt vào, bao nhiêu đơn và mỗi đơn bao nhiêu tiền."
+    ],
+    "contrastTitle": "Tỷ lệ mua cao hơn có nghĩa nên dồn tiền vào kênh đó?",
+    "contrast": [
+      "App có tỷ lệ mua 10%, còn Web là 5%. Nhưng khách cài App có thể đã quen cửa hàng hơn. So hai tỷ lệ chưa cho biết điều gì sẽ xảy ra nếu chuyển ngân sách từ Web sang App.",
+      "Khi quyết định ngân sách, Dừa cần xem thêm chi phí và số tiền còn lại sau chi phí liên quan. Ở bước nhập môn, điều cần nhớ là một chỉ số không kể hết câu chuyện; hãy đọc nó cùng cách tính và các số đi kèm."
+    ],
+    "scope": "Doanh thu = số đơn × tiền trung bình mỗi đơn. Tỷ lệ mua giúp nhìn thêm mối liên hệ giữa số lượt vào và số đơn."
+  },
+  {
+    "title": "Tìm chỗ thay đổi trước, tìm nguyên nhân sau",
+    "intro": "Quay lại cửa hàng Dưa: doanh thu website giảm đúng lúc đổi banner. Có phải banner làm khách bỏ mua? Dừa dùng các chỉ số vừa học để tách điều đã thấy khỏi điều mới nghi ngờ.",
+    "knowledge": [
+      "Hãy xem lần lượt lượng truy cập, tỷ lệ mua và tiền mỗi đơn. Lượng truy cập không đổi nhưng đơn giảm, nên tỷ lệ mua giảm. Điều này giúp Dừa biết cần tìm hiểu quá trình từ lúc khách vào đến lúc mua, thay vì lập tức tìm cách kéo thêm khách.",
+      "Tuy nhiên, “giảm ở bước mua” chưa trả lời được “vì sao giảm”. Có thể khách gặp lỗi, hàng hết, nhóm khách thay đổi hoặc dữ liệu chưa được ghi đủ. Mỗi khả năng là một giả thuyết: lời giải thích cần được kiểm tra bằng thông tin phù hợp."
+    ],
+    "contrastTitle": "Cùng 10.000 lượt vào nhưng nhóm khách có thể đã khác",
+    "contrast": [
+      "Ví dụ minh họa riêng: Web trước đây có nhiều khách quen, kỳ này có thêm khách mới và ít khách quen hơn. Dù tổng lượt vào giữ nguyên, tỷ lệ mua chung vẫn có thể đổi vì hai nhóm có hành vi khác nhau.",
+      "Vì thế, Dừa xem thêm nguồn khách, thiết bị, tồn kho và nhật ký lỗi. Thời điểm đổi banner là một dấu hiệu để hỏi tiếp, không phải bằng chứng đủ để quy toàn bộ phần giảm cho banner."
+    ],
+    "scope": "Phép tính giúp khoanh vùng. Muốn giải thích nguyên nhân, cần thông tin phân biệt các khả năng đang cạnh tranh với nhau."
+  },
+  {
+    "title": "Bắt đầu từ bảng, dòng, cột và mã",
+    "intro": "Muốn kiểm tra sâu hơn, Dừa phải mở dữ liệu chi tiết. Trong đó có hai khách cùng tên Mai. Làm sao biết mỗi người đã mua bao nhiêu? Đây là lúc bạn cần hiểu cách thông tin được tổ chức.",
+    "knowledge": [
+      "Một bảng có các cột và các dòng. Cột cho biết từng thông tin, như mã đơn, mã khách và số tiền. Dòng ghi lại một đối tượng hoặc sự kiện; trong ví dụ dưới, mỗi dòng là một đơn hàng. Hãy đọc tên cột rồi thử kể lại một dòng bằng lời của mình.",
+      "Tên người có thể trùng, nên hệ thống dùng mã để phân biệt: K01 và K02 là hai khách khác nhau dù đều tên Mai. Bảng đơn có thể lưu mã khách để tìm thêm thông tin từ bảng khách. Việc ghép thông tin đó thường được gọi là nối bảng; bạn chưa cần viết SQL để hiểu ý tưởng này."
+    ],
+    "contrastTitle": "Tại sao nối thêm tên khách lại có thể làm tăng số dòng?",
+    "contrast": [
+      "Giả sử bảng khách có hai dòng cho K01. Khi một đơn của K01 được ghép với cả hai dòng ấy, đơn có thể xuất hiện hai lần trong kết quả. Cộng tiền ngay sau đó sẽ làm tăng doanh thu trên báo cáo, dù cửa hàng không bán thêm gì.",
+      "Trước khi ghép, Dừa kiểm tra bảng khách có đúng một dòng cho mỗi mã khách không. Sau khi ghép, Dừa kiểm tra ba đơn ban đầu vẫn là ba dòng và tổng tiền không đổi."
+    ],
+    "scope": "Mã giúp nhận diện đối tượng; ý nghĩa của mỗi dòng giúp biết nên nối và tính thế nào. Đừng dùng tên thay cho mã chỉ vì dễ đọc hơn."
+  },
+  {
+    "title": "Hai dòng chưa chắc là hai đơn hàng",
+    "intro": "Ở bài trước, mỗi dòng là một đơn. Nhưng file tiếp theo lại có hai dòng cùng mã O01. Đây có phải hai đơn, hay chỉ là hai sản phẩm trong một đơn? Câu trả lời quyết định cách cộng tiền.",
+    "knowledge": [
+      "Trước khi đếm hay cộng, hãy hoàn thành câu “mỗi dòng trong bảng này là…”. Một bảng có thể ghi từng khách, từng đơn hoặc từng sản phẩm trong đơn. Cách gọi chuyên môn là cấp độ dữ liệu; bạn có thể hiểu đơn giản là bảng đang kể chi tiết đến mức nào.",
+      "Trong bảng dưới đây, đơn O01 có một áo và một mũ. Tiền của từng dòng lần lượt là 200 nghìn và 100 nghìn, còn tổng đơn 300 nghìn được ghi lại trên cả hai dòng. Chúng ta cần chọn cột đúng, không phải cứ thấy cột tiền là cộng tất cả."
+    ],
+    "contrastTitle": "Đổi câu hỏi thì cách đếm cũng đổi",
+    "contrast": [
+      "Một đơn có hai dòng hàng: áo với số lượng 3, mũ với số lượng 1. Có một đơn, hai dòng hàng và bốn sản phẩm. Ba kết quả đều đúng, nhưng mỗi kết quả trả lời một câu hỏi khác.",
+      "Nếu muốn biết số khách, ta còn cần mã khách. Do đó, không có thao tác “đếm dòng” hay “xóa trùng” đúng cho mọi báo cáo. Hãy gọi tên đối tượng cần đếm trước."
+    ],
+    "scope": "Viết “mỗi dòng là gì?” trước khi tính. Đếm mã đơn để tìm số đơn; chỉ cộng những khoản tiền không bị lặp ở cấp dữ liệu đang dùng."
+  },
+  {
+    "title": "Dữ liệu chưa rõ thì đừng vội làm cho nó có vẻ đúng",
+    "intro": "Dừa đã biết cách đọc một dòng. Nhưng file mới có đơn lặp và đơn chưa có trạng thái. Cộng tất cả sẽ sai; xóa tất cả những dòng lạ cũng có thể sai. Ta nên làm gì trước?",
+    "knowledge": [
+      "Kiểm tra chất lượng dữ liệu là xem nó có đủ đáng tin cho câu hỏi đang trả lời không. Với doanh thu đã thanh toán, Dừa cần biết đơn nào thực sự thanh toán, có bị ghi lặp và có thiếu ngày nào không. Một bảng nhìn gọn, không có ô trống vẫn có thể thiếu cả một phần dữ liệu.",
+      "Đừng biến điều chưa biết thành một con số chắc chắn. Nếu chưa rõ trạng thái một đơn, ta không tự coi nó là đã thanh toán hoặc là 0. Giữ file gốc, hỏi lại nguồn và ghi cách xử lý sẽ giúp báo cáo có thể kiểm tra lại. Bảng dưới đây cho thấy phần nào dùng được ngay, phần nào cần chờ."
+    ],
+    "contrastTitle": "Hai dòng cùng mã có phải lúc nào cũng nên xóa bớt?",
+    "contrast": [
+      "Một bảng lịch sử có thể ghi O01 lúc 9 giờ đang chờ thanh toán, lúc 10 giờ đã thanh toán. Hai dòng này mô tả hai thời điểm hợp lệ. Nếu cần trạng thái mới nhất, Dừa phải chọn đúng lần cập nhật, không xóa ngẫu nhiên.",
+      "Vì vậy, “mã lặp” là tín hiệu để kiểm tra, chưa đủ để kết luận có lỗi. Cần biết hệ thống tạo dòng như thế nào và mình đang muốn tính điều gì."
+    ],
+    "scope": "Phần chắc thì dùng, phần chưa chắc thì nêu rõ và xác minh. Làm sạch dữ liệu không có nghĩa xóa mọi điểm khác thường."
+  },
+  {
+    "title": "Ghép những việc đã học thành một quy trình",
+    "intro": "Bạn đã biết hỏi, chọn chỉ số, đọc bảng và kiểm tra lỗi. Bài này nối các việc ấy thành một hành trình: từ câu hỏi của sếp đến một việc có người thực hiện và được theo dõi.",
+    "knowledge": [
+      "Hãy xem quy trình như một chuỗi câu hỏi: cần quyết định gì, dữ liệu đã đủ chưa, thay đổi nằm ở đâu, nên kiểm tra hay làm gì tiếp? Mỗi câu trả lời chuẩn bị cho câu sau. Nhờ vậy, Dừa biết mình đang làm một phép tính để phục vụ việc gì.",
+      "Một vòng làm việc thường gồm làm rõ yêu cầu, chuẩn bị dữ liệu, phân tích, trao đổi và theo dõi. Bạn không cần học thuộc tên từng bước. Quan trọng hơn là nhận ra khi nào chưa đủ điều kiện đi tiếp. Nếu số đơn chưa khớp nguồn, hãy quay lại kiểm tra trước khi giải thích mức giảm."
+    ],
+    "contrastTitle": "Đã vẽ xong rồi mới thấy dữ liệu thiếu thì sao?",
+    "contrast": [
+      "Giả sử biểu đồ cho thấy tuần cuối bán rất ít, nhưng Dừa phát hiện file mới lấy được một nửa số đơn. Việc cần làm là sửa hoặc giới hạn phần dữ liệu sử dụng, rồi báo lại cho người nhận. Không nên giữ một lời giải thích chỉ vì đã viết gần xong báo cáo.",
+      "Nếu chưa sửa kịp, Dừa có thể báo phần đã xác nhận, ghi phần còn thiếu và hẹn cập nhật. Kết quả tạm thời vẫn hữu ích nếu người dùng hiểu rõ giới hạn của nó."
+    ],
+    "scope": "Quy trình giúp bạn biết bước tiếp theo và biết lúc nào phải quay lại. Đích đến là một quyết định có căn cứ, không phải một biểu đồ đã hoàn thành."
+  },
+  {
+    "title": "Một con số trung bình có thể che mất điều gì?",
+    "intro": "Dữ liệu đã được kiểm tra, Dừa bắt đầu nhìn kỹ hơn. Trong năm đơn có một đơn rất lớn. Nếu chỉ báo tiền trung bình mỗi đơn, người nghe sẽ hình dung việc bán hàng ra sao?",
+    "knowledge": [
+      "Khám phá dữ liệu, thường viết tắt là EDA, là nhìn dữ liệu từ vài góc trước khi giải thích: có bao nhiêu dòng, giá trị nhỏ và lớn ra sao, nhóm nào khác nhau, điều gì cần kiểm tra? Mục đích là hiểu mình đang cầm bảng gì, thay vì vội chọn một con số đại diện.",
+      "Bạn đã biết trung bình là tổng chia số quan sát. Thêm một cách nhìn là trung vị: sắp các giá trị từ nhỏ đến lớn rồi lấy giá trị ở giữa; nếu có hai giá trị giữa thì lấy trung bình của chúng. Với năm đơn dưới đây, hãy thử đoán đơn thường gặp gần 200 nghìn hay gần 2 triệu, rồi đối chiếu hai phép tính."
+    ],
+    "contrastTitle": "Trung bình và trung vị giống nhau thì đã đủ hiểu dữ liệu chưa?",
+    "contrast": [
+      "Nhóm A có ba đơn 100, 100, 100 nghìn; nhóm B có ba đơn 10, 100, 190 nghìn. Cả hai có trung bình và trung vị 100 nghìn. Nhưng nhóm B có đơn chênh nhau nhiều hơn, nên hai số tóm tắt chưa kể hết đặc điểm của nhóm.",
+      "Tương tự, một đơn lớn có thể là khách mua sỉ thật. Dừa cần kiểm tra hóa đơn và đơn vị tiền trước khi sửa hoặc loại bỏ. Khám phá là để tìm điều đáng hỏi tiếp, không phải để xóa mọi số khác số đông."
+    ],
+    "scope": "Đọc con số tóm tắt cùng các giá trị bên dưới nó. Chọn cách mô tả theo câu hỏi, đừng để một mức trung bình thay cho cả bức tranh."
+  },
+  {
+    "title": "Từ “tôi thấy gì” đến “chúng ta nên làm gì”",
+    "intro": "Dừa đã tính và kiểm tra được nhiều con số. Bây giờ sếp hỏi: “Vậy anh nên làm gì?”. Bài này giúp bạn nối kết quả với hành động mà không nói quá điều dữ liệu cho phép.",
+    "knowledge": [
+      "Hãy chia câu trả lời thành ba phần. Quan sát là điều đo được: doanh thu giảm 40 triệu. Phát hiện là điều đáng chú ý với câu hỏi: phần giảm nằm ở Web, trong khi lượng truy cập không đổi. Đề xuất là bước tiếp theo: ưu tiên kiểm tra quá trình mua trước khi quyết định tăng quảng cáo.",
+      "Ba phần này nối nhau nhưng không thay thế nhau. “Cần bán nhiều hơn” chỉ nhắc lại mong muốn, chưa chỉ ra ai làm gì. Một đề xuất dùng được cần có người phụ trách, việc cụ thể và lúc xem lại kết quả. Nếu chưa biết nguyên nhân, bước hợp lý có thể là kiểm tra thêm, chưa phải thay đổi lớn."
+    ],
+    "contrastTitle": "Thấy tỷ lệ cao có nên can thiệp ngay không?",
+    "contrast": [
+      "Một nhóm hàng có 2 đơn hủy trên tổng 5 đơn, tức 40%. Tỷ lệ này đáng chú ý, nhưng số đơn còn ít. Dừng bán cả nhóm hàng ngay có thể là một quyết định quá mạnh so với bằng chứng đang có.",
+      "Dừa có thể tra hai đơn, xem lý do hủy và hỏi người xử lý trước. Nếu phát hiện trạng thái bị ghi nhầm, việc cần làm sẽ là sửa ghi nhận. Đề xuất tốt giúp giảm điều chưa biết, không nhất thiết phải nghe thật quyết liệt."
+    ],
+    "scope": "Nêu điều đã thấy, vì sao nó đáng chú ý và bước cụ thể tiếp theo. Giữ mức chắc chắn của câu nói ngang với mức chắc chắn của bằng chứng."
+  },
+  {
+    "title": "Giúp người đọc hiểu điều quan trọng trước",
+    "intro": "Dừa sắp gửi kết quả. Sếp có ba phút để đọc, còn nhóm website cần chi tiết để kiểm tra. Cùng một phân tích, ta nên kể thế nào để mỗi người biết việc của mình?",
+    "knowledge": [
+      "Đặt câu trả lời người nhận cần lên trước: kết quả chính và việc đề nghị làm. Sau đó mới đưa bảng hoặc biểu đồ làm bằng chứng. Người đọc không cần đi qua mọi thao tác xử lý file mới được biết doanh thu giảm ở đâu.",
+      "Với sếp, Dừa mở bằng mức ảnh hưởng và ưu tiên kiểm tra. Với nhóm kỹ thuật, Dừa đưa thời gian, thiết bị và bước mua cần xem. Phạm vi và số liệu phải nhất quán ở cả hai bản; chỉ thứ tự và mức chi tiết thay đổi. Bảng dưới đây giúp bạn thử chọn thông tin cho từng người."
+    ],
+    "contrastTitle": "Có phải báo cáo nào cũng cần biểu đồ?",
+    "contrast": [
+      "Nếu nhóm vận hành cần mã đơn trễ và người giao để gọi xử lý, một bảng danh sách sẽ giúp họ làm việc trực tiếp. Nếu sếp cần xem số đơn trễ thay đổi qua các tuần, biểu đồ đường có thể giúp đọc xu hướng nhanh hơn.",
+      "Chọn hình thức theo việc người nhận cần làm. Khi so doanh thu bằng cột, bắt đầu trục từ 0 để không phóng đại mức chênh lệch. Dù dùng bảng hay biểu đồ, hãy ghi đơn vị, thời gian và điều còn chưa xác nhận."
+    ],
+    "scope": "Câu trả lời ở đầu, bằng chứng ngay sau, việc cần làm thật rõ. Viết ngắn bằng cách chọn đúng thông tin, không bằng cách bỏ các điều kiện quan trọng."
+  },
+  {
+    "title": "Đổi người nhận, đổi cả con số cần theo dõi",
+    "intro": "Bạn đã biết trình bày cho từng người. Vậy nhóm kho, giao hàng và chăm sóc khách có cần cùng một bộ chỉ số không? Ta rời bài toán doanh thu một lúc để xem dữ liệu giúp từng nhóm làm việc ra sao.",
+    "knowledge": [
+      "Hãy bắt đầu từ quyết định của mỗi nhóm. Kho cần biết nhập gì; giao hàng cần biết tuyến nào đang trễ; chăm sóc khách cần biết có phải thêm người trực. Doanh thu tổng không tự trả lời được những việc này. Vì vậy, người phân tích chọn chỉ số theo hoạt động và điều người nhận có thể tác động.",
+      "Tên chỉ số chưa đủ để tính giống nhau. “Giao trễ” phải nói trễ so với giờ hẹn nào và tính trên những đơn nào. Ta cũng cần xem tác dụng phụ: xử lý nhanh hơn nhưng nhiều lỗi hơn chưa chắc là cải thiện. Bảng dưới đây nối mỗi quyết định với những số nên xem."
+    ],
+    "contrastTitle": "Đóng yêu cầu nhanh gấp đôi có nghĩa hỗ trợ tốt hơn?",
+    "contrast": [
+      "Một nhóm rút thời gian đóng yêu cầu từ 10 xuống 5 phút, nhưng khách phải mở lại yêu cầu nhiều hơn. Chỉ số tốc độ tốt lên, trong khi vấn đề của khách có thể chưa được giải quyết.",
+      "Dừa xem thêm tỷ lệ liên hệ lại và thời gian đến khi xử lý xong. Tương tự, giảm tồn kho quá mạnh có thể làm tăng ngày hết hàng. Cần đọc kết quả của một khâu cùng ảnh hưởng đến các khâu khác."
+    ],
+    "scope": "Chọn số liệu theo việc cần quyết định. Đọc chỉ số mục tiêu cùng các dấu hiệu về chất lượng và tác dụng phụ."
+  },
+  {
+    "title": "Tự nối toàn bộ câu chuyện của cửa hàng Dưa",
+    "intro": "Quay lại câu hỏi mở đầu lớp: doanh thu hụt 40 triệu, có nên tăng quảng cáo? Lần này bạn đã có đủ cách đặt câu hỏi, đọc bảng và lập luận để tự chuẩn bị một câu trả lời.",
+    "knowledge": [
+      "Trước khi xem lời giải, hãy thử ghi ba dòng: điều bảng số liệu xác nhận, điều còn phải kiểm tra và việc nên làm tiếp. Dùng đúng phạm vi của case: hai kỳ đều đủ 30 ngày, chỉ tính đơn đã thanh toán; Web và App không tính trùng nhau, tiền trung bình mỗi đơn giữ ở 200 nghìn.",
+      "Bạn không cần đoán trúng một nguyên nhân được giấu sẵn. Mục tiêu là giải thích từng bước vì sao mình ưu tiên một việc. Bảng dưới chỉ đủ khoanh vùng; khi có thêm bằng chứng từ kỹ thuật, hãy nói rõ đó là thông tin mới. Đừng biến điều mới biết thành điều đã suy ra từ đầu."
+    ],
+    "contrastTitle": "Cũng hụt 40 triệu, nhưng lượng khách vào giảm thì sao?",
+    "contrast": [
+      "Thử một Web khác: lượt vào giảm từ 10.000 xuống 6.000; tỷ lệ mua vẫn 5%, tiền mỗi đơn vẫn 200 nghìn. Doanh thu cũng từ 100 xuống 60 triệu, nhưng lần này phần thay đổi nằm ở lượng truy cập. Dừa sẽ ưu tiên xem nguồn khách và lịch thay đổi quảng cáo.",
+      "Ngay cả vậy, vẫn cần hỏi vì sao lượng khách giảm: có thể cửa hàng chủ động dừng một nguồn tốn tiền mà ít lãi. Bạn vừa thấy cùng một mức giảm có thể dẫn tới các câu hỏi khác nhau. Điều cần mang theo sau DA101 là cách kiểm tra và lập luận, không phải một lời giải thuộc lòng."
+    ],
+    "scope": "Bắt đầu từ quyết định, xác nhận dữ liệu, khoanh vùng thay đổi rồi chọn bước có căn cứ. Khi dữ liệu hoặc mục tiêu đổi, hãy sẵn sàng đổi kết luận."
+  }
 ]
 export const da101Foundations:Record<string,Foundation> = Object.fromEntries(lessons.map((lesson,i)=>[`da101-${String(i+1).padStart(2,'0')}`,lesson]))

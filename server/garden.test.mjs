@@ -4,6 +4,7 @@ import {mkdtempSync,rmSync,readFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createStore} from './store.mjs'
+import {createGarden} from './garden.mjs'
 import {createAuthServer} from './auth.mjs'
 const catalog=JSON.parse(readFileSync(new URL('./ranking-catalog.json',import.meta.url),'utf8'))
 const identity=sub=>({sub,email:`${sub}@test.local`,email_verified:true})
@@ -92,4 +93,36 @@ test('garden API requires session, enforces origin, validates input and isolates
   const other=await (await fetch(url,{headers:{Cookie:`datalab_session=${b.sessionToken}`}})).json()
   assert.equal(other.garden.plots[0],null)
  }finally{await new Promise(resolve=>server.close(resolve));store.close()}
+})
+
+test('buy and plant is atomic, charges once, and keeps existing safeguards',()=>{
+ const store=createStore(':memory:')
+ try {
+  const {user}=store.signIn(identity('quick-sow'),60000),id=user.id
+  for(let plot=0;plot<3;plot++)action(store,id,{type:'plant',plot,flower:'daisy'})
+  const before=store.garden(id)
+  assert.throws(()=>action(store,id,{type:'buy-and-plant',plot:0,flower:'daisy'}),/đã có cây/)
+  assert.equal(store.garden(id).coins,before.coins)
+  const ready=Date.now()+86400000
+  const api=createGarden(store.db,catalog)
+  const current=store.garden(id)
+  api.action(id,{type:'harvest',plot:0,version:current.version},ready)
+  const empty=api.sync(id,ready)
+  const flowers=JSON.parse(readFileSync(new URL('../src/gardenCatalog.json',import.meta.url),'utf8')).flowers
+  const daisy=flowers.find(f=>f.id==='daisy')
+  const planted=api.action(id,{type:'buy-and-plant',plot:0,flower:'daisy',version:empty.version},ready)
+  assert.equal(planted.plots[0].flower,'daisy')
+  assert.equal(planted.seeds.daisy,0)
+  assert.equal(planted.coins,empty.coins-daisy.price)
+  assert.equal(planted.version,empty.version+1)
+  assert.throws(()=>api.action(id,{type:'buy-and-plant',plot:0,flower:'daisy',version:empty.version},ready),/đã thay đổi/)
+  assert.equal(api.sync(id,ready).coins,planted.coins)
+  const later=ready+86400000
+  const harvested=api.action(id,{type:'harvest',plot:0,version:planted.version},later)
+  assert.throws(()=>api.action(id,{type:'buy-and-plant',plot:0,flower:'orchid',version:harvested.version},later),/chưa được mở/)
+  assert.throws(()=>api.action(id,{type:'buy-and-plant',plot:0,flower:'lotus',version:harvested.version},later),/Chưa đủ/)
+  const unchanged=api.sync(id,later)
+  assert.equal(unchanged.coins,harvested.coins)
+  assert.equal(unchanged.plots[0],null)
+ } finally {store.close()}
 })

@@ -153,3 +153,5 @@
 .garden-reference-world .garden-tile.is-ready .garden-tile-number{color:#fff8d7;font-weight:750}
 
 
+
+.garden-change-seed{display:block;margin:10px auto 0;padding:8px 14px;border:1px solid #a8bd8d;border-radius:8px;background:#fffbed;color:#405e2b;font:inherit;font-size:12px;cursor:pointer}.garden-change-seed:disabled{opacity:.6;cursor:default}.garden-change-seed:focus-visible{outline:3px solid #7ca35c;outline-offset:3px}

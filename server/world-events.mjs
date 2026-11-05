@@ -8,7 +8,7 @@ export function eventInput(body){
  const url=new URL(href,'https://duaedu.net')
  if((!href.startsWith('/')&&!href.startsWith('https://'))||href.startsWith('//')||url.protocol!=='https:'||url.username||url.password)throw Error('Dùng đường dẫn /trang hoặc link https:// hợp lệ.')
  const startsAt=body.startsAt,endsAt=body.endsAt
- if(!Number.isSafeInteger(startsAt)||!Number.isSafeInteger(endsAt)||startsAt<0||endsAt<=startsAt||endsAt>8640000000000000)throw Error('Ngày kết thúc phải sau ngày bắt đầu.')
+ if(!Number.isSafeInteger(startsAt)||!Number.isSafeInteger(endsAt)||startsAt<0||startsAt>8640000000000000||(endsAt!==0&&(endsAt<=startsAt||endsAt>8640000000000000)))throw Error('Ngày kết thúc phải sau ngày bắt đầu.')
  if(!['gift','festival','study'].includes(body.theme)||typeof body.enabled!=='boolean')throw Error('Trang trí hoặc trạng thái không hợp lệ.')
  return {title,description,href,startsAt,endsAt,theme:body.theme,enabled:body.enabled}
 }
@@ -16,9 +16,13 @@ export function createWorldEvents(db){
  db.exec(`CREATE TABLE IF NOT EXISTS world_events(id TEXT PRIMARY KEY,title TEXT NOT NULL,description TEXT NOT NULL,href TEXT NOT NULL,starts_at INTEGER NOT NULL,ends_at INTEGER NOT NULL,theme TEXT NOT NULL,enabled INTEGER NOT NULL,updated_at INTEGER NOT NULL)`)
  const write=db.prepare('INSERT INTO world_events VALUES(?,?,?,?,?,?,?,?,?)')
  db.prepare('INSERT OR IGNORE INTO world_events VALUES(?,?,?,?,?,?,?,?,?)').run('threads-sharing-2026','Chia sẻ · Nhận Plus','Chia sẻ trải nghiệm DUA Edu trên Threads · Bài được duyệt nhận Plus 30 ngày.','/community/missions',missionStartsAt,missionEndsAt,'gift',1,Date.now())
+ // Close the archived Threads booth without overwriting other admin-created events.
+ db.prepare('UPDATE world_events SET ends_at=?,updated_at=? WHERE id=? AND href=? AND (ends_at=0 OR ends_at>?)').run(missionEndsAt,Date.now(),'threads-sharing-2026','/community/missions',missionEndsAt)
+ // Zero is an open-ended event; no closing date was announced for feedback.
+ db.prepare('INSERT OR IGNORE INTO world_events VALUES(?,?,?,?,?,?,?,?,?)').run('feedback-experience-2026','Feedback · Nhận Plus','Điền form nhận Plus 14 ngày. Góp ý chi tiết, hữu ích được tặng thêm 16 ngày.','/community/feedback',missionEndsAt,0,'gift',1,Date.now())
  const present=r=>({id:r.id,title:r.title,description:r.description,href:r.href,startsAt:r.starts_at,endsAt:r.ends_at,theme:r.theme,enabled:Boolean(r.enabled),updatedAt:r.updated_at})
  return {
- list(admin=false,now=Date.now()){return {events:db.prepare(`SELECT * FROM world_events ${admin?'':'WHERE enabled=1 AND ends_at>?'} ORDER BY starts_at,id`).all(...(admin?[]:[now])).map(present),serverTime:now}},
+ list(admin=false,now=Date.now()){return {events:db.prepare(`SELECT * FROM world_events ${admin?'':'WHERE enabled=1 AND (ends_at=0 OR ends_at>?)'} ORDER BY starts_at,id`).all(...(admin?[]:[now])).map(present),serverTime:now}},
  save(actorId,id,body){
  const actor=db.prepare('SELECT role,disabled FROM users WHERE id=?').get(actorId)
  if(!actor||actor.role!=='admin'||actor.disabled)throw Error('ADMIN_REQUIRED')

@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
-import { theoryCatalog as allCards } from '../src/theoryCatalog'
-import { learningCourses } from '../src/learningCourses'
+import {readFileSync} from 'node:fs'
+import type {CatalogCard} from '../src/theoryCatalog'
+const allCards=JSON.parse(readFileSync(new URL('../src/libraryCards.json',import.meta.url),'utf8')).theory as CatalogCard[]
+const learningCourses=JSON.parse(readFileSync(new URL('../src/courseSummaries.json',import.meta.url),'utf8')) as {id:string;lessons:{id:string;title:string}[]}[]
 const theoryCatalog = allCards.filter(card => card.group !== 'practice')
 async function setup(page: Page, signedIn = false) {
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: signedIn ? { id: 'library-student', name: 'Học viên', email: 'library@example.test', image: null, role: 'student' } : null } }))

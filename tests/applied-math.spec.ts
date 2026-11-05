@@ -78,7 +78,7 @@ test('introduction opens first, saves reading progress, and links to the first e
  await expect(page.locator('.math-introduction')).toContainText('Chúng ta thực ra vẫn dùng toán mỗi ngày')
  await expect(page.locator('.math-answer')).toHaveCount(0)
  await expect.poll(()=>page.locator('.math-intro-illustration img').evaluate((img:HTMLImageElement)=>img.complete && img.naturalWidth>0)).toBe(true)
- await page.getByRole('button',{name:'Đánh dấu đã học xong',exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
  await expect(page.getByRole('button',{name:'Đã học xong',exact:true})).toBeDisabled()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.getByRole('button',{name:'Bắt đầu bài đầu tiên →',exact:true}).click()

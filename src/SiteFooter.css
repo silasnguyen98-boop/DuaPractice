@@ -5,6 +5,10 @@
 .site-footer a:focus-visible { outline: 2px solid #22704b; outline-offset: 5px; border-radius: 3px; }
 .site-footer-fanpage { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 360px; }
 .site-footer-fanpage p { margin: 0; }
+.site-footer-connections { display: flex; align-items: flex-start; gap: 40px; flex-wrap: wrap; min-width: 0; }
+.site-footer-support { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.site-footer-connections a { max-width: 100%; }
+@media (max-width: 600px) { .site-footer-connections { flex-direction: column; gap: 24px; width: 100%; } }
 .site-footer a.site-footer-follow { padding: 8px 14px; border-radius: 8px; background: #22704b; color: #fff; font-weight: 650; transition: background 150ms ease; }
 .site-footer a.site-footer-follow:hover { background: #19583a; text-decoration: none; }
 @media (max-width: 600px) { .site-footer { padding: 20px 16px; gap: 10px; flex-direction: column; align-items: flex-start; } }

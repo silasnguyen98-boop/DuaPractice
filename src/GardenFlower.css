@@ -5,3 +5,7 @@
 .garden-long-bloom>span{clip-path:inset(8% 0 0)}
 .garden-flat-flower{filter:none!important;overflow:visible}.garden-tile-art>.garden-flat-flower{display:block}.garden-flat-flower *{stroke-linejoin:round}
 .garden-illustrated-flower>svg{display:block;overflow:hidden}.garden-illustrated-flower image{pointer-events:none}
+.garden-valley-tree .valley-flower-cluster{transform-box:fill-box;transform-origin:50% 0;animation:valley-blossom-sway 4.8s ease-in-out infinite alternate}
+.garden-valley-tree .valley-flower-cluster:nth-child(even){animation-delay:-2s}
+@keyframes valley-blossom-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.garden-valley-tree .valley-flower-cluster{animation:none}}

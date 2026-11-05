@@ -1,10 +1,11 @@
-export type GraphicKind = 'math' | 'foundation' | 'mindset' | 'statistics' | 'sheets' | 'sql' | 'python' | 'python-data' | 'workflow' | 'case' | 'dashboard' | 'ml' | 'ai' | 'visualization'
+export type GraphicKind = 'bank-credit' | 'bank-retail' | 'bank-fraud' | 'bank-collection' | 'bank-digital' | 'product-case' | 'marketing-case' | 'interview' | 'math' | 'foundation' | 'mindset' | 'statistics' | 'sheets' | 'sql' | 'python' | 'python-data' | 'workflow' | 'case' | 'dashboard' | 'ml' | 'ai' | 'visualization'
 
 /** Small editorial doodles: rounded ink strokes and a few quiet color fills. */
 export default function CourseCoverGraphic({kind,certification = false}:{kind:GraphicKind;certification?:boolean}) {
- return <svg className="course-cover-graphic" viewBox="0 0 160 160" fill="none" aria-hidden="true" focusable="false">
+ return <svg className="course-cover-graphic" viewBox="0 0 160 160" fill="none" aria-hidden="true" focusable="false" data-graphic={kind}>
   <path d="M24 116C8 82 21 31 65 25c42-6 77 18 75 59-2 39-35 57-72 49" fill="#f0eadb" stroke="none"/>
   <g stroke="#364a3a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+   {kind==='interview' && <><path d="M39 39h67v45H72L56 96V84H39Z" fill="#fffdf6"/><path d="M51 51h42M51 61h28M90 64v10m-5-5h10"/><circle cx="41" cy="108" r="12" fill="#d6e2cf"/><circle cx="115" cy="108" r="12" fill="#e9c88e"/><path d="M20 137c1-16 10-19 21-19s20 3 21 19m32 0c1-16 10-19 21-19s20 3 21 19" fill="#fffdf6"/><path d="M69 109h16v28H69Z" fill="#efe5d1"/><path d="M74 116h6m-6 6h6m-6 6h6M119 48l8-8m-5 19h10" stroke="#9d8657"/></>}
    {kind==='math' && <>
     <path d="m42 37 61-4c5 0 8 3 8 8l5 81c0 5-3 8-8 8l-61 3c-5 0-8-3-8-8l-5-79c0-5 3-8 8-9Z" fill="#fffdf6"/>
     <path d="m46 47 51-3 2 25-51 3Z" fill="#d6e2cf"/>
@@ -45,6 +46,48 @@ export default function CourseCoverGraphic({kind,certification = false}:{kind:Gr
     <path d="m45 43 10 1m10 0 6 1m10 0 6 1m11 0 7 1"/>
     <path d="m93 108 34-12 12 33-34 12Z" fill="#e9c88e"/><path d="m103 119 9 3m-3-6-3 9m14-10 7-2"/>
     <path d="m20 53-6-3m9 14-8 2m109-31 7-7" stroke="#a17c47"/>
+   </>}
+   {kind==='bank-credit' && <>
+    <path d="m30 32 66 3-3 91-66-4Z" fill="#fffdf6"/><path d="m43 49 37 2m-38 12 28 2m-30 12 35 2" stroke="#9aac92"/>
+    <path d="m43 100 10 1 1-14-10-1m17 16 10 1 1-23-10-1" fill="#a9c2a0"/>
+    <path d="m92 75 40 3-2 40-41-3Z" fill="#e9c88e"/><path d="m92 88 39 3m-31 14 12 1"/>
+    <circle cx="108" cy="124" r="15" fill="#d6e2cf"/><path d="m101 124 5 5 10-11M112 38l8-6m-2 20 11-1"/>
+   </>}
+   {kind==='bank-retail' && <>
+    <path d="m29 66 49-32 49 31Z" fill="#e9c88e"/><path d="m34 69 88-1m-81 6v37m24-37v37m25-37v37m24-37v37M27 115l102-1 1 13-104 1Z" fill="#fffdf6"/>
+    <circle cx="78" cy="54" r="6" fill="#d6e2cf"/>
+    <path d="m92 95 45-1 1 29-45 2Z" fill="#d6e2cf"/><path d="m99 103 13-1m-12 13 5-1m17 0 7-1"/>
+    <path d="m21 48-7-5m113-13 7-6m1 28 9-1" stroke="#a17c47"/>
+   </>}
+   {kind==='bank-fraud' && <>
+    <path d="m28 49 75-5 4 50-75 5Z" fill="#fffdf6"/><path d="m30 61 74-4" fill="#d6e2cf"/><path d="m42 82 15-1m8-1 9-1"/>
+    <path d="m107 47 24 8-1 25c-1 15-13 23-23 28-12-6-23-13-24-27l-1-25Z" fill="#d6e2cf"/><path d="m95 76 9 9 15-20"/>
+    <circle cx="62" cy="110" r="20" fill="#f5e4d7"/><path d="m77 125 16 15" strokeWidth="7"/><path d="m62 99 1 13m0 7h0" stroke="#a76c55"/>
+    <path d="m22 35-6-7m113 0 5-8" stroke="#a17c47"/>
+   </>}
+   {kind==='bank-collection' && <>
+    <path d="m32 36 71 3-4 88-71-4Z" fill="#fffdf6"/><path d="m46 28 38 2-1 17-38-2Z" fill="#d6e2cf"/>
+    <path d="m44 64 6 6 9-10m6 5 23 1m-45 19 6 6 9-10m6 5 22 1m-44 18 6 6 9-10"/>
+    <ellipse cx="114" cy="116" rx="22" ry="9" fill="#e9c88e"/><path d="M92 115v13c0 12 44 12 44 0v-13" fill="#e9c88e"/><path d="M92 121c0 12 44 12 44 0"/>
+    <path d="M111 54c19 0 28 14 23 30m-6-5 6 6 7-5M20 97l-8 3" stroke="#a17c47"/>
+   </>}
+   {kind==='bank-digital' && <>
+    <path d="m52 26 52 2c6 0 9 4 9 10l-3 91c0 5-4 8-9 8l-52-2c-5 0-8-4-8-9l3-91c0-5 3-9 8-9Z" fill="#fffdf6"/>
+    <path d="m46 45 64 2-2 68-64-2Z" fill="#d6e2cf"/><path d="m69 36 18 1m-18 89 15 1"/>
+    <path d="m55 68 12-10 12 10m-22 4h20m-17 1v17m12-17v17m-16 5 20 1"/>
+    <circle cx="113" cy="100" r="22" fill="#e9c88e"/><path d="m101 96 22 1-6-6m6 6-6 6m6 7-22-1 6 6m-6-6 6-6"/>
+    <path d="M120 36c9 0 15 6 15 14m-15-6c4 0 7 3 7 6M27 69l-8-2" stroke="#a17c47"/>
+   </>}
+   {kind==='product-case' && <>
+    <path d="m25 37 106-2 2 78-106 3Z" fill="#fffdf6"/><path d="m27 52 105-2"/><circle cx="37" cy="44" r="2" fill="#d9a18a"/><circle cx="46" cy="44" r="2" fill="#e9c88e"/>
+    <path d="m43 65 72-1-13 19-46 1Z" fill="#d6e2cf"/><path d="m56 89 46-1-10 15-25 1Z" fill="#e9c88e"/><path d="m67 109 25-1-4 15-15 1Z" fill="#d9a18a"/>
+    <circle cx="121" cy="121" r="16" fill="#fffdf6"/><path d="m113 121 6 6 10-13M17 33l-6-5m125 40 9-1" stroke="#a17c47"/>
+   </>}
+   {kind==='marketing-case' && <>
+    <path d="m35 65 66-25 1 68-66-20Z" fill="#e9c88e"/><path d="m26 65 18-1 1 24-18 1Z" fill="#d6e2cf"/><path d="m46 92 7 31 17-3-8-23" fill="#fffdf6"/>
+    <path d="m113 51 14-10m-12 31 19-1m-19 25 14 9" stroke="#a17c47"/>
+    <path d="m87 115 9-1 1-10-9 1m16 8 9-1 1-19-9 1m16 17 9-1 1-28-9 1" fill="#a9c2a0"/>
+    <path d="m91 90 16-13 14 1 11-12m-8 1 8-1-1 8M21 45l-7-5"/>
    </>}
    {kind==='sql' && <>
     <path d="M35 48v64c0 20 74 20 74-1V46" fill="#d6e2cf"/>

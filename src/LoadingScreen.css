@@ -22,3 +22,15 @@
 @keyframes datalab-bar-pulse { 0%, 100% { transform: scaleY(.65); } 50% { transform: scaleY(1); } }
 @keyframes datalab-dot-pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .datalab-loading-mark span, .datalab-loading-dots i { animation: none; } }
+/* Loaded directly by index.html, so these colors also cover the first paint. */
+html[data-theme=dark][data-dark-content=true] .datalab-loading{background:#101713;color:#f1f5ed;border-color:#617566}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-brand{color:#f1f5ed}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-brand>span{color:#c4e9a7}
+html[data-theme=dark][data-dark-content=true] .datalab-loading .datalab-loading-content>p{color:#e1e9df}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-owner{color:#c0cdbc}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-owner strong{color:#e1e9df}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-mark{background:#b3d990;box-shadow:none;border:1px solid #cee8b3}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-mark span{background:#192711;opacity:1}
+html[data-theme=dark][data-dark-content=true] .datalab-loading-dots i{background:#c4e9a7;animation-name:datalab-dark-dot-pulse}
+@keyframes datalab-dark-dot-pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-theme=dark][data-dark-content=true] .datalab-loading-dots i{animation:none;opacity:1}}

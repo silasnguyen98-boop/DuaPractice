@@ -1,15 +1,16 @@
 import { test, expect } from '@playwright/test'
 
 test('profile displays real attendance, badge progress and fits mobile',async({page})=>{
-  await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'profile-test',name:'Minh Anh',email:'minh@example.test',role:'student',attendance:{today:'2026-10-17',current:3,longest:7,total:10,days:['2026-10-15','2026-10-16','2026-10-17']}}}}))
+  await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'profile-test',name:'Minh Anh',email:'minh@example.test',role:'student',attendance:{today:'2026-10-17',current:10,longest:10,total:10,days:['2026-10-15','2026-10-16','2026-10-17']}}}}))
   await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[]}}))
   await page.route('**/api/learning/enrollments',r=>r.fulfill({json:{enrollments:[]}}))
   await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
   await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{coins:6,version:1}}}))
   await page.route('**/api/learning/badges',r=>r.fulfill({json:{badges:[]}}))
+  await page.route('**/api/learning/streak-goal',r=>r.fulfill({json:{goal:{id:'goal-1',target:14,progress:5,completed:false,startDay:'2026-10-12'}}}))
   await page.goto('/profile')
   await expect(page.getByRole('heading',{name:'Hồ sơ của tôi'})).toBeVisible()
-  await expect(page.locator('.profile-fire-number strong')).toHaveText('3')
+  await expect(page.getByRole('progressbar',{name:'Mục tiêu 14 ngày: 5/14'})).toHaveAttribute('value','5')
   await expect(page.locator('.profile-badge.is-earned')).toHaveCount(3)
   await expect(page.locator('.profile-day.is-checked')).toHaveCount(3)
   await expect(page.locator('.profile-total')).toContainText('10 ngày')
@@ -30,6 +31,8 @@ test('profile displays real attendance, badge progress and fits mobile',async({p
   await page.setViewportSize({width:390,height:844})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await page.screenshot({path:'/tmp/profile-mobile.png',fullPage:true})
+  await page.getByRole('button',{name:'Tiếp tục học',exact:true}).click()
+  await expect(page).toHaveURL(/\/my-learning$/)
 })
 
 test('anonymous profile asks for login',async({page})=>{

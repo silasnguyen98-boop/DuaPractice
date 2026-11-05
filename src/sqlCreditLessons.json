@@ -1,0 +1,2207 @@
+[
+  {
+    "id": "sql-credit-01",
+    "number": "01",
+    "track": "level-1",
+    "title": "Khách hàng đang hoạt động",
+    "concept": "Lấy mã khách, họ tên và phân khúc từ customers có status = 'ACTIVE'.",
+    "instruction": "Đội vận hành cần danh sách khách đang hoạt động để đối chiếu thông tin khi lập báo cáo tín dụng.\n\nYêu cầu: Lấy mã khách, họ tên và phân khúc từ customers có status = 'ACTIVE'.\n\nKết quả cần có các cột: customer_id, full_name, customer_segment.\n\nQuy tắc:\nMỗi khách một dòng, không yêu cầu phải có khoản vay.\nChưa cần nối loans; một khách có nhiều hợp đồng vẫn chỉ xuất hiện một lần.",
+    "answer": "SELECT\n    customer_id,\n    full_name,\n    customer_segment\nFROM\n    customers\nWHERE\n    status = 'ACTIVE';",
+    "hint": "Không để khách nhiều khoản vay xuất hiện lặp trong danh sách khách.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành cần danh sách khách đang hoạt động để đối chiếu thông tin khi lập báo cáo tín dụng.",
+      "task": "Lấy mã khách, họ tên và phân khúc từ customers có status = 'ACTIVE'.",
+      "rules": [
+        "Mỗi khách một dòng, không yêu cầu phải có khoản vay.",
+        "Chưa cần nối loans; một khách có nhiều hợp đồng vẫn chỉ xuất hiện một lần."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "full_name",
+          "description": "Họ tên khách hàng."
+        },
+        {
+          "name": "customer_segment",
+          "description": "Phân khúc khách trong hồ sơ tín dụng."
+        }
+      ],
+      "sources": [
+        "customers"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-02",
+    "number": "02",
+    "track": "level-1",
+    "title": "Hồ sơ thiếu thông tin thu nhập",
+    "concept": "Từ credit_profiles, lấy customer_id và annual_income khi thu nhập năm là NULL, bằng 0 hoặc âm.",
+    "instruction": "Trước khi tính tỷ lệ tiền phải trả trên thu nhập, chuyên viên cần rà soát những hồ sơ có thu nhập còn thiếu hoặc không dùng được.\n\nYêu cầu: Từ credit_profiles, lấy customer_id và annual_income khi thu nhập năm là NULL, bằng 0 hoặc âm.\n\nKết quả cần có các cột: customer_id, annual_income.\n\nQuy tắc:\nChỉ kiểm tra các hồ sơ đang có trong credit_profiles; khách chưa có hồ sơ không thuộc kết quả này.\nKhông tự điền thu nhập dựa trên số tiền vay hoặc dư nợ. NULL và số 0 cần được xét riêng.",
+    "answer": "SELECT\n    customer_id,\n    annual_income\nFROM\n    credit_profiles\nWHERE\n    annual_income IS NULL\n    OR annual_income <= 0;",
+    "hint": "NULL không kiểm tra bằng = NULL.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Trước khi tính tỷ lệ tiền phải trả trên thu nhập, chuyên viên cần rà soát những hồ sơ có thu nhập còn thiếu hoặc không dùng được.",
+      "task": "Từ credit_profiles, lấy customer_id và annual_income khi thu nhập năm là NULL, bằng 0 hoặc âm.",
+      "rules": [
+        "Chỉ kiểm tra các hồ sơ đang có trong credit_profiles; khách chưa có hồ sơ không thuộc kết quả này.",
+        "Không tự điền thu nhập dựa trên số tiền vay hoặc dư nợ. NULL và số 0 cần được xét riêng."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "annual_income",
+          "description": "Thu nhập năm đang lưu; có thể NULL hoặc không dương, VND/năm."
+        }
+      ],
+      "sources": [
+        "credit_profiles"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-03",
+    "number": "03",
+    "track": "level-1",
+    "title": "Khoản vay theo sản phẩm",
+    "concept": "Theo loan_product, đếm số khoản vay và cộng original_amount.",
+    "instruction": "Khối tín dụng muốn biết mỗi sản phẩm đang có bao nhiêu hợp đồng và tổng số tiền được duyệt trên các hợp đồng đó.\n\nYêu cầu: Theo loan_product, đếm số khoản vay và cộng original_amount.\n\nKết quả cần có các cột: loan_product, loans, approved_amount_vnd.\n\nQuy tắc:\nTính mọi dòng loans, kể cả hợp đồng chưa giải ngân hoặc đã đóng.\napproved_amount_vnd là tổng số được duyệt, không phải số thực chi hay dư nợ còn lại.\nMỗi sản phẩm có hợp đồng xuất hiện một lần.",
+    "answer": "SELECT\n    loan_product,\n    COUNT(*) loans,\n    SUM(original_amount) approved_amount_vnd\nFROM\n    loans\nGROUP BY\n    loan_product;",
+    "hint": "Số được duyệt khác với số đã giải ngân và dư nợ hiện tại.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối tín dụng muốn biết mỗi sản phẩm đang có bao nhiêu hợp đồng và tổng số tiền được duyệt trên các hợp đồng đó.",
+      "task": "Theo loan_product, đếm số khoản vay và cộng original_amount.",
+      "rules": [
+        "Tính mọi dòng loans, kể cả hợp đồng chưa giải ngân hoặc đã đóng.",
+        "approved_amount_vnd là tổng số được duyệt, không phải số thực chi hay dư nợ còn lại.",
+        "Mỗi sản phẩm có hợp đồng xuất hiện một lần."
+      ],
+      "outputs": [
+        {
+          "name": "loan_product",
+          "description": "Loại sản phẩm tín dụng."
+        },
+        {
+          "name": "loans",
+          "description": "Số khoản vay thuộc phạm vi của bài."
+        },
+        {
+          "name": "approved_amount_vnd",
+          "description": "Tổng số tiền được duyệt trên hợp đồng, VND."
+        }
+      ],
+      "sources": [
+        "loans"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-04",
+    "number": "04",
+    "track": "level-1",
+    "title": "Giải ngân trong quý một",
+    "concept": "Cộng disbursement_amount trong loan_disbursements theo loan_id cho các đợt thuộc quý I/2026.",
+    "instruction": "Một khoản vay có thể được giải ngân thành nhiều đợt. Kế toán cần biết số tiền thực tế đã chi trong quý I cho từng hợp đồng.\n\nYêu cầu: Cộng disbursement_amount trong loan_disbursements theo loan_id cho các đợt thuộc quý I/2026.\n\nKết quả cần có các cột: loan_id, disbursed_vnd.\n\nQuy tắc:\nDùng disbursement_date từ 01/01/2026 đến trước 01/04/2026.\nChỉ trả về khoản vay có ít nhất một đợt trong khoảng này.\nKhông lấy original_amount của hợp đồng thay cho tiền giải ngân thực tế.",
+    "answer": "SELECT\n    loan_id,\n    SUM(disbursement_amount) disbursed_vnd\nFROM\n    loan_disbursements\nWHERE\n    disbursement_date >= '2026-01-01'\n    AND disbursement_date < '2026-04-01'\nGROUP BY\n    loan_id;",
+    "hint": "Cộng từng đợt; không SUM original_amount sau khi JOIN.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Một khoản vay có thể được giải ngân thành nhiều đợt. Kế toán cần biết số tiền thực tế đã chi trong quý I cho từng hợp đồng.",
+      "task": "Cộng disbursement_amount trong loan_disbursements theo loan_id cho các đợt thuộc quý I/2026.",
+      "rules": [
+        "Dùng disbursement_date từ 01/01/2026 đến trước 01/04/2026.",
+        "Chỉ trả về khoản vay có ít nhất một đợt trong khoảng này.",
+        "Không lấy original_amount của hợp đồng thay cho tiền giải ngân thực tế."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "disbursed_vnd",
+          "description": "Tổng tiền giải ngân thực tế phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "loan_disbursements"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-05",
+    "number": "05",
+    "track": "level-1",
+    "title": "Tiền thu thành công trong quý một",
+    "concept": "Theo loan_id, cộng principal_paid, interest_paid và fee_paid của các lần thanh toán thành công trong quý I/2026.",
+    "instruction": "Bộ phận tài chính cần tách tiền khách đã trả thành gốc, lãi và phí để đối chiếu số thu quý I.\n\nYêu cầu: Theo loan_id, cộng principal_paid, interest_paid và fee_paid của các lần thanh toán thành công trong quý I/2026.\n\nKết quả cần có các cột: loan_id, principal_collected_vnd, interest_collected_vnd, fees_collected_vnd.\n\nQuy tắc:\nChỉ loan_payments có status = 'SUCCESS', payment_date từ 01/01 đến trước 01/04/2026.\nFAILED và REVERSED không được tính là tiền đã thu.\nChỉ trả về khoản vay có thanh toán phù hợp; mỗi khoản vay một dòng.",
+    "answer": "SELECT\n    loan_id,\n    SUM(principal_paid) principal_collected_vnd,\n    SUM(interest_paid) interest_collected_vnd,\n    SUM(fee_paid) fees_collected_vnd\nFROM\n    loan_payments\nWHERE\n    status = 'SUCCESS'\n    AND payment_date >= '2026-01-01'\n    AND payment_date < '2026-04-01'\nGROUP BY\n    loan_id;",
+    "hint": "FAILED và REVERSED không được xem là tiền đã thu.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Bộ phận tài chính cần tách tiền khách đã trả thành gốc, lãi và phí để đối chiếu số thu quý I.",
+      "task": "Theo loan_id, cộng principal_paid, interest_paid và fee_paid của các lần thanh toán thành công trong quý I/2026.",
+      "rules": [
+        "Chỉ loan_payments có status = 'SUCCESS', payment_date từ 01/01 đến trước 01/04/2026.",
+        "FAILED và REVERSED không được tính là tiền đã thu.",
+        "Chỉ trả về khoản vay có thanh toán phù hợp; mỗi khoản vay một dòng."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "principal_collected_vnd",
+          "description": "Tổng tiền gốc đã thu thành công, VND."
+        },
+        {
+          "name": "interest_collected_vnd",
+          "description": "Tổng tiền lãi đã thu thành công, VND."
+        },
+        {
+          "name": "fees_collected_vnd",
+          "description": "Tổng tiền phí đã thu thành công, VND."
+        }
+      ],
+      "sources": [
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-06",
+    "number": "06",
+    "track": "level-1",
+    "title": "Lịch trả nợ tháng tư",
+    "concept": "Liệt kê schedule_id, loan_id, due_date và total_due của các kỳ đến hạn trong tháng 4/2026.",
+    "instruction": "Đội chăm sóc chuẩn bị nhắc khách về lịch trả nợ tháng tới và cần danh sách từng kỳ đến hạn.\n\nYêu cầu: Liệt kê schedule_id, loan_id, due_date và total_due của các kỳ đến hạn trong tháng 4/2026.\n\nKết quả cần có các cột: schedule_id, loan_id, due_date, total_due.\n\nQuy tắc:\nDùng due_date từ 01/04 đến trước 01/05/2026, giữ mọi trạng thái kỳ trả nợ.\ntotal_due là số phải trả theo lịch, gồm gốc, lãi và phí; chưa trừ khoản khách đã trả trước.\nMỗi kỳ một dòng, không cộng gộp thành tổng hợp đồng.",
+    "answer": "SELECT\n    schedule_id,\n    loan_id,\n    due_date,\n    total_due\nFROM\n    loan_payment_schedule\nWHERE\n    due_date >= '2026-04-01'\n    AND due_date < '2026-05-01';",
+    "hint": "Đây là lịch hợp đồng, chưa phải phần tiền còn phải thu.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc chuẩn bị nhắc khách về lịch trả nợ tháng tới và cần danh sách từng kỳ đến hạn.",
+      "task": "Liệt kê schedule_id, loan_id, due_date và total_due của các kỳ đến hạn trong tháng 4/2026.",
+      "rules": [
+        "Dùng due_date từ 01/04 đến trước 01/05/2026, giữ mọi trạng thái kỳ trả nợ.",
+        "total_due là số phải trả theo lịch, gồm gốc, lãi và phí; chưa trừ khoản khách đã trả trước.",
+        "Mỗi kỳ một dòng, không cộng gộp thành tổng hợp đồng."
+      ],
+      "outputs": [
+        {
+          "name": "schedule_id",
+          "description": "Mã kỳ trả nợ trong lịch."
+        },
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "due_date",
+          "description": "Ngày đến hạn của kỳ trả nợ."
+        },
+        {
+          "name": "total_due",
+          "description": "Tổng gốc, lãi và phí phải trả theo lịch của kỳ, VND."
+        }
+      ],
+      "sources": [
+        "loan_payment_schedule"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-07",
+    "number": "07",
+    "track": "level-1",
+    "title": "Dư nợ gốc tại ngày báo cáo",
+    "concept": "Lấy loan_id và closing_principal trong loan_balance_daily tại ngày 31/03/2026.",
+    "instruction": "Báo cáo cuối tháng cần đúng số tiền gốc còn ghi nhận tại ngày chốt, thay vì cộng số dư qua nhiều ngày.\n\nYêu cầu: Lấy loan_id và closing_principal trong loan_balance_daily tại ngày 31/03/2026.\n\nKết quả cần có các cột: loan_id, closing_principal.\n\nQuy tắc:\nChỉ balance_date = 31/03/2026, kể cả bản ghi dư nợ bằng 0.\nKhông cộng các ngày hoặc tự lấy ngày gần nhất thay cho đúng ngày báo cáo.",
+    "answer": "SELECT\n    loan_id,\n    closing_principal\nFROM\n    loan_balance_daily\nWHERE\n    balance_date = '2026-03-31';",
+    "hint": "Closing principal là stock tại ngày cụ thể, không phải flow cộng cả tháng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo cuối tháng cần đúng số tiền gốc còn ghi nhận tại ngày chốt, thay vì cộng số dư qua nhiều ngày.",
+      "task": "Lấy loan_id và closing_principal trong loan_balance_daily tại ngày 31/03/2026.",
+      "rules": [
+        "Chỉ balance_date = 31/03/2026, kể cả bản ghi dư nợ bằng 0.",
+        "Không cộng các ngày hoặc tự lấy ngày gần nhất thay cho đúng ngày báo cáo."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "closing_principal",
+          "description": "Dư nợ gốc cuối ngày đã lưu, VND."
+        }
+      ],
+      "sources": [
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-08",
+    "number": "08",
+    "track": "level-1",
+    "title": "Tài sản bảo đảm đang có hiệu lực",
+    "concept": "Lấy mã tài sản, khoản vay liên quan và asset_value từ collaterals đáp ứng điều kiện.",
+    "instruction": "Chuyên viên cần danh sách tài sản bảo đảm đã có giá trị định giá tại thời điểm cuối tháng.\n\nYêu cầu: Lấy mã tài sản, khoản vay liên quan và asset_value từ collaterals đáp ứng điều kiện.\n\nKết quả cần có các cột: collateral_id, loan_id, asset_value.\n\nQuy tắc:\nChỉ status = 'ACTIVE' và valuation_date <= 31/03/2026.\nLoại tài sản đã RELEASED hoặc chỉ có định giá sau ngày báo cáo.\nMỗi tài sản một dòng, chưa cộng nhiều tài sản của cùng khoản vay.",
+    "answer": "SELECT\n    collateral_id,\n    loan_id,\n    asset_value\nFROM\n    collaterals\nWHERE\n    status = 'ACTIVE'\n    AND valuation_date <= '2026-03-31';",
+    "hint": "Tài sản RELEASED không còn trong tập tài sản bảo đảm hợp lệ.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Chuyên viên cần danh sách tài sản bảo đảm đã có giá trị định giá tại thời điểm cuối tháng.",
+      "task": "Lấy mã tài sản, khoản vay liên quan và asset_value từ collaterals đáp ứng điều kiện.",
+      "rules": [
+        "Chỉ status = 'ACTIVE' và valuation_date <= 31/03/2026.",
+        "Loại tài sản đã RELEASED hoặc chỉ có định giá sau ngày báo cáo.",
+        "Mỗi tài sản một dòng, chưa cộng nhiều tài sản của cùng khoản vay."
+      ],
+      "outputs": [
+        {
+          "name": "collateral_id",
+          "description": "Mã tài sản bảo đảm."
+        },
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "asset_value",
+          "description": "Giá trị định giá tài sản, VND."
+        }
+      ],
+      "sources": [
+        "collaterals"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-09",
+    "number": "09",
+    "track": "level-1",
+    "title": "Khoản vay chưa phát sinh giải ngân",
+    "concept": "Lấy mã khoản vay, mã hợp đồng và original_amount của những loans không có đợt giải ngân trước 01/04/2026.",
+    "instruction": "Đội giải ngân muốn rà soát các hợp đồng chưa có tiền thực chi trước khi sang tháng 4.\n\nYêu cầu: Lấy mã khoản vay, mã hợp đồng và original_amount của những loans không có đợt giải ngân trước 01/04/2026.\n\nKết quả cần có các cột: loan_id, loan_code, original_amount.\n\nQuy tắc:\nKiểm tra sự tồn tại trong loan_disbursements, không kết luận chỉ từ status của hợp đồng.\nKhoản vay chỉ có đợt giải ngân tương lai vẫn được xem là chưa giải ngân tại mốc này.\nGiữ nguyên giá trị được duyệt trên hợp đồng, chưa tính phần hạn mức còn lại.",
+    "answer": "SELECT\n    l.loan_id,\n    l.loan_code,\n    l.original_amount\nFROM\n    loans l\nWHERE\n    NOT EXISTS (\n        SELECT\n            1\n        FROM\n            loan_disbursements d\n        WHERE\n            d.loan_id = l.loan_id\n            AND d.disbursement_date < '2026-04-01'\n    );",
+    "hint": "Có hợp đồng được duyệt nhưng chưa có đợt giải ngân.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội giải ngân muốn rà soát các hợp đồng chưa có tiền thực chi trước khi sang tháng 4.",
+      "task": "Lấy mã khoản vay, mã hợp đồng và original_amount của những loans không có đợt giải ngân trước 01/04/2026.",
+      "rules": [
+        "Kiểm tra sự tồn tại trong loan_disbursements, không kết luận chỉ từ status của hợp đồng.",
+        "Khoản vay chỉ có đợt giải ngân tương lai vẫn được xem là chưa giải ngân tại mốc này.",
+        "Giữ nguyên giá trị được duyệt trên hợp đồng, chưa tính phần hạn mức còn lại."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "loan_code",
+          "description": "Mã hợp đồng vay."
+        },
+        {
+          "name": "original_amount",
+          "description": "Số tiền được duyệt trên hợp đồng vay, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_disbursements"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-10",
+    "number": "10",
+    "track": "level-1",
+    "title": "Khách hàng chưa có khoản vay",
+    "concept": "Lấy customer_id và full_name của các khách không có bất kỳ dòng loans nào.",
+    "instruction": "Đội chăm sóc cần danh sách khách đã có hồ sơ trong hệ thống nhưng chưa có hợp đồng vay.\n\nYêu cầu: Lấy customer_id và full_name của các khách không có bất kỳ dòng loans nào.\n\nKết quả cần có các cột: customer_id, full_name.\n\nQuy tắc:\nXét mọi khách và mọi trạng thái hợp đồng khi kiểm tra sự tồn tại.\nKhách có hợp đồng đã đóng vẫn là đã có khoản vay, nên không nằm trong danh sách.",
+    "answer": "SELECT\n    c.customer_id,\n    c.full_name\nFROM\n    customers c\nWHERE\n    NOT EXISTS (\n        SELECT\n            1\n        FROM\n            loans l\n        WHERE\n            l.customer_id = c.customer_id\n    );",
+    "hint": "LEFT JOIN hoặc NOT EXISTS, giữ khách chưa có hợp đồng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc cần danh sách khách đã có hồ sơ trong hệ thống nhưng chưa có hợp đồng vay.",
+      "task": "Lấy customer_id và full_name của các khách không có bất kỳ dòng loans nào.",
+      "rules": [
+        "Xét mọi khách và mọi trạng thái hợp đồng khi kiểm tra sự tồn tại.",
+        "Khách có hợp đồng đã đóng vẫn là đã có khoản vay, nên không nằm trong danh sách."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "full_name",
+          "description": "Họ tên khách hàng."
+        }
+      ],
+      "sources": [
+        "customers",
+        "loans"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-11",
+    "number": "11",
+    "track": "level-2",
+    "title": "Số còn thiếu của từng kỳ trả nợ",
+    "concept": "Với mỗi schedule_id, trả về số phải trả, số đã thu hợp lệ trước tháng 4 và phần còn thiếu.",
+    "instruction": "Trước khi lập danh sách nhắc trả nợ, chuyên viên cần biết từng kỳ theo lịch còn thiếu bao nhiêu sau các khoản đã thanh toán.\n\nYêu cầu: Với mỗi schedule_id, trả về số phải trả, số đã thu hợp lệ trước tháng 4 và phần còn thiếu.\n\nKết quả cần có các cột: schedule_id, loan_id, total_due, paid_vnd, remaining_vnd.\n\nQuy tắc:\nGiữ mọi kỳ trong loan_payment_schedule, kể cả kỳ tương lai.\npaid_vnd là tổng payment_amount của loan_payments SUCCESS, payment_date < 01/04/2026, được phân bổ đúng schedule_id; chưa có thì tính 0.\nremaining_vnd = giá trị lớn hơn giữa total_due − paid_vnd và 0.\nKhông dùng trạng thái kỳ trả nợ để thay cho việc đối chiếu tiền.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    )\nSELECT\n    s.schedule_id,\n    s.loan_id,\n    s.total_due,\n    COALESCE(p.paid, 0) paid_vnd,\n    CASE\n        WHEN s.total_due > COALESCE(p.paid, 0) THEN s.total_due - COALESCE(p.paid, 0)\n        ELSE 0\n    END remaining_vnd\nFROM\n    loan_payment_schedule s\n    LEFT JOIN p ON p.schedule_id = s.schedule_id;",
+    "hint": "Tổng hợp payment trước JOIN vì một kỳ có nhiều lần trả.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Trước khi lập danh sách nhắc trả nợ, chuyên viên cần biết từng kỳ theo lịch còn thiếu bao nhiêu sau các khoản đã thanh toán.",
+      "task": "Với mỗi schedule_id, trả về số phải trả, số đã thu hợp lệ trước tháng 4 và phần còn thiếu.",
+      "rules": [
+        "Giữ mọi kỳ trong loan_payment_schedule, kể cả kỳ tương lai.",
+        "paid_vnd là tổng payment_amount của loan_payments SUCCESS, payment_date < 01/04/2026, được phân bổ đúng schedule_id; chưa có thì tính 0.",
+        "remaining_vnd = giá trị lớn hơn giữa total_due − paid_vnd và 0.",
+        "Không dùng trạng thái kỳ trả nợ để thay cho việc đối chiếu tiền."
+      ],
+      "outputs": [
+        {
+          "name": "schedule_id",
+          "description": "Mã kỳ trả nợ trong lịch."
+        },
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "total_due",
+          "description": "Tổng gốc, lãi và phí phải trả theo lịch của kỳ, VND."
+        },
+        {
+          "name": "paid_vnd",
+          "description": "Tiền đã trả thành công được phân bổ cho kỳ trước mốc chốt, VND."
+        },
+        {
+          "name": "remaining_vnd",
+          "description": "Phần nghĩa vụ của kỳ còn thiếu, tối thiểu bằng 0, VND."
+        }
+      ],
+      "example": "Kỳ phải trả 1.100.000 VND, có hai lần trả thành công trước mốc chốt là 400.000 và 300.000 VND: paid_vnd = 700.000 và remaining_vnd = 400.000.",
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-12",
+    "number": "12",
+    "track": "level-2",
+    "title": "Khoản phải thu đã quá hạn",
+    "concept": "Lấy các kỳ có due_date trước 31/03/2026 và tính số tiền còn thiếu của mỗi kỳ.",
+    "instruction": "Đội thu hồi cần danh sách từng kỳ đã đến hạn mà khách chưa trả đủ tại ngày báo cáo.\n\nYêu cầu: Lấy các kỳ có due_date trước 31/03/2026 và tính số tiền còn thiếu của mỗi kỳ.\n\nKết quả cần có các cột: schedule_id, loan_id, due_date, overdue_vnd.\n\nQuy tắc:\nSố đã trả là tổng payment_amount SUCCESS có payment_date < 01/04/2026 của đúng schedule_id.\nChỉ giữ kỳ còn thiếu so với total_due, gồm gốc, lãi và phí; overdue_vnd là phần chênh lệch dương.\nKhông suy tình trạng đã trả đủ từ status của lịch; kỳ trả một phần vẫn có thể còn quá hạn.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    )\nSELECT\n    s.schedule_id,\n    s.loan_id,\n    s.due_date,\n    s.total_due - COALESCE(p.paid, 0) overdue_vnd\nFROM\n    loan_payment_schedule s\n    LEFT JOIN p ON p.schedule_id = s.schedule_id\nWHERE\n    s.due_date < '2026-03-31'\n    AND s.total_due > COALESCE(p.paid, 0);",
+    "hint": "Thanh toán một phần chưa tất toán cả kỳ.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thu hồi cần danh sách từng kỳ đã đến hạn mà khách chưa trả đủ tại ngày báo cáo.",
+      "task": "Lấy các kỳ có due_date trước 31/03/2026 và tính số tiền còn thiếu của mỗi kỳ.",
+      "rules": [
+        "Số đã trả là tổng payment_amount SUCCESS có payment_date < 01/04/2026 của đúng schedule_id.",
+        "Chỉ giữ kỳ còn thiếu so với total_due, gồm gốc, lãi và phí; overdue_vnd là phần chênh lệch dương.",
+        "Không suy tình trạng đã trả đủ từ status của lịch; kỳ trả một phần vẫn có thể còn quá hạn."
+      ],
+      "outputs": [
+        {
+          "name": "schedule_id",
+          "description": "Mã kỳ trả nợ trong lịch."
+        },
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "due_date",
+          "description": "Ngày đến hạn của kỳ trả nợ."
+        },
+        {
+          "name": "overdue_vnd",
+          "description": "Tổng phần tiền còn thiếu của các kỳ quá hạn phù hợp, VND."
+        }
+      ],
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-13",
+    "number": "13",
+    "track": "level-2",
+    "title": "Giải ngân và tiền gốc thu hồi",
+    "concept": "Với mọi loan_id trong loans, tính tổng giải ngân và tổng principal_paid thành công trước tháng 4.",
+    "instruction": "Kế toán cần xem hai luồng tiền độc lập trên từng hợp đồng: tiền đã giải ngân và tiền gốc đã thu lại.\n\nYêu cầu: Với mọi loan_id trong loans, tính tổng giải ngân và tổng principal_paid thành công trước tháng 4.\n\nKết quả cần có các cột: loan_id, disbursed_vnd, principal_repaid_vnd.\n\nQuy tắc:\nLấy mọi đợt loan_disbursements có disbursement_date < 01/04/2026, không giới hạn từ đầu năm.\nTiền gốc thu lại chỉ từ loan_payments SUCCESS, payment_date < 01/04/2026; không cộng lãi và phí.\nNguồn nào chưa có thì tính 0. Tổng hợp mỗi nguồn riêng để nhiều đợt giải ngân và nhiều lần trả không nhân tiền của nhau.",
+    "answer": "WITH\n    d AS (\n        SELECT\n            loan_id,\n            SUM(disbursement_amount) x\n        FROM\n            loan_disbursements\n        WHERE\n            disbursement_date < '2026-04-01'\n        GROUP BY\n            loan_id\n    ),\n    p AS (\n        SELECT\n            loan_id,\n            SUM(principal_paid) x\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            loan_id\n    )\nSELECT\n    l.loan_id,\n    COALESCE(d.x, 0) disbursed_vnd,\n    COALESCE(p.x, 0) principal_repaid_vnd\nFROM\n    loans l\n    LEFT JOIN d ON d.loan_id = l.loan_id\n    LEFT JOIN p ON p.loan_id = l.loan_id;",
+    "hint": "Không JOIN các đợt giải ngân trực tiếp vào từng khoản thanh toán rồi SUM.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Kế toán cần xem hai luồng tiền độc lập trên từng hợp đồng: tiền đã giải ngân và tiền gốc đã thu lại.",
+      "task": "Với mọi loan_id trong loans, tính tổng giải ngân và tổng principal_paid thành công trước tháng 4.",
+      "rules": [
+        "Lấy mọi đợt loan_disbursements có disbursement_date < 01/04/2026, không giới hạn từ đầu năm.",
+        "Tiền gốc thu lại chỉ từ loan_payments SUCCESS, payment_date < 01/04/2026; không cộng lãi và phí.",
+        "Nguồn nào chưa có thì tính 0. Tổng hợp mỗi nguồn riêng để nhiều đợt giải ngân và nhiều lần trả không nhân tiền của nhau."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "disbursed_vnd",
+          "description": "Tổng tiền giải ngân thực tế phù hợp, VND."
+        },
+        {
+          "name": "principal_repaid_vnd",
+          "description": "Tổng tiền gốc đã trả thành công, không gồm lãi và phí, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_disbursements",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-14",
+    "number": "14",
+    "track": "level-2",
+    "title": "Dư nợ theo phân khúc khách hàng",
+    "concept": "Theo customer_segment, cộng closing_principal tại 31/03/2026 của các khoản vay thuộc khách trong phân khúc.",
+    "instruction": "Khối kinh doanh muốn biết dư nợ cuối tháng đang phân bổ ra sao giữa các phân khúc khách hàng.\n\nYêu cầu: Theo customer_segment, cộng closing_principal tại 31/03/2026 của các khoản vay thuộc khách trong phân khúc.\n\nKết quả cần có các cột: customer_segment, outstanding_vnd.\n\nQuy tắc:\nChỉ dùng bản ghi đúng balance_date = 31/03/2026.\nKhông lọc trạng thái hợp đồng; khoản CLOSED có bản ghi dư nợ 0 vẫn được xét.\nChỉ trả về phân khúc có bản ghi dư nợ, mỗi khoản vay chỉ góp số dư một lần.",
+    "answer": "SELECT\n    c.customer_segment,\n    SUM(b.closing_principal) outstanding_vnd\nFROM\n    customers c\n    JOIN loans l ON l.customer_id = c.customer_id\n    JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n    AND b.balance_date = '2026-03-31'\nGROUP BY\n    c.customer_segment;",
+    "hint": "Mỗi snapshot chỉ được nối một lần vào khách chủ hợp đồng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Khối kinh doanh muốn biết dư nợ cuối tháng đang phân bổ ra sao giữa các phân khúc khách hàng.",
+      "task": "Theo customer_segment, cộng closing_principal tại 31/03/2026 của các khoản vay thuộc khách trong phân khúc.",
+      "rules": [
+        "Chỉ dùng bản ghi đúng balance_date = 31/03/2026.",
+        "Không lọc trạng thái hợp đồng; khoản CLOSED có bản ghi dư nợ 0 vẫn được xét.",
+        "Chỉ trả về phân khúc có bản ghi dư nợ, mỗi khoản vay chỉ góp số dư một lần."
+      ],
+      "outputs": [
+        {
+          "name": "customer_segment",
+          "description": "Phân khúc khách trong hồ sơ tín dụng."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        }
+      ],
+      "sources": [
+        "customers",
+        "loans",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-15",
+    "number": "15",
+    "track": "level-2",
+    "title": "Dư nợ so với giá trị tài sản bảo đảm (LTV)",
+    "concept": "Với mỗi khoản vay có số dư ngày 31/03/2026, tính giá trị tài sản hợp lệ và tỷ lệ LTV.",
+    "instruction": "Chuyên viên muốn so sánh dư nợ từng khoản vay với tổng giá trị tài sản bảo đảm còn hợp lệ tại cuối tháng.\n\nYêu cầu: Với mỗi khoản vay có số dư ngày 31/03/2026, tính giá trị tài sản hợp lệ và tỷ lệ LTV.\n\nKết quả cần có các cột: loan_id, closing_principal, collateral_value_vnd, ltv_pct.\n\nQuy tắc:\nLTV trong bài = 100 × closing_principal / collateral_value_vnd, làm tròn 2 chữ số thập phân.\nTài sản hợp lệ có status = 'ACTIVE', valuation_date <= 31/03/2026; cộng mọi tài sản của cùng khoản vay.\nKhoản vay chưa có tài sản phù hợp nhận collateral_value_vnd = 0 và ltv_pct = NULL, không phải 0%.\nGiữ mọi khoản có bản ghi dư nợ đúng ngày, không yêu cầu tài sản phải tồn tại.",
+    "answer": "WITH\n    c AS (\n        SELECT\n            loan_id,\n            SUM(asset_value) v\n        FROM\n            collaterals\n        WHERE\n            status = 'ACTIVE'\n            AND valuation_date <= '2026-03-31'\n        GROUP BY\n            loan_id\n    )\nSELECT\n    b.loan_id,\n    b.closing_principal,\n    COALESCE(c.v, 0) collateral_value_vnd,\n    CAST(\n        100.0 * b.closing_principal / NULLIF(c.v, 0) AS DECIMAL(18, 2)\n    ) ltv_pct\nFROM\n    loan_balance_daily b\n    LEFT JOIN c ON c.loan_id = b.loan_id\nWHERE\n    b.balance_date = '2026-03-31';",
+    "hint": "Tổng hợp tài sản trước; khoản không tài sản không có LTV bằng 0.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Chuyên viên muốn so sánh dư nợ từng khoản vay với tổng giá trị tài sản bảo đảm còn hợp lệ tại cuối tháng.",
+      "task": "Với mỗi khoản vay có số dư ngày 31/03/2026, tính giá trị tài sản hợp lệ và tỷ lệ LTV.",
+      "rules": [
+        "LTV trong bài = 100 × closing_principal / collateral_value_vnd, làm tròn 2 chữ số thập phân.",
+        "Tài sản hợp lệ có status = 'ACTIVE', valuation_date <= 31/03/2026; cộng mọi tài sản của cùng khoản vay.",
+        "Khoản vay chưa có tài sản phù hợp nhận collateral_value_vnd = 0 và ltv_pct = NULL, không phải 0%.",
+        "Giữ mọi khoản có bản ghi dư nợ đúng ngày, không yêu cầu tài sản phải tồn tại."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "closing_principal",
+          "description": "Dư nợ gốc cuối ngày đã lưu, VND."
+        },
+        {
+          "name": "collateral_value_vnd",
+          "description": "Tổng giá trị tài sản bảo đảm hợp lệ của khoản vay, VND."
+        },
+        {
+          "name": "ltv_pct",
+          "description": "Dư nợ gốc chia giá trị tài sản bảo đảm rồi nhân 100, %."
+        }
+      ],
+      "example": "Dư nợ 800 triệu và tài sản hợp lệ 1 tỷ: LTV = 80%. Chưa có tài sản hợp lệ thì tỷ lệ để NULL, không ghi là 0%.",
+      "sources": [
+        "collaterals",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-16",
+    "number": "16",
+    "track": "level-2",
+    "title": "Nghĩa vụ tháng tư trên thu nhập tháng",
+    "concept": "Với mỗi khách, tính tổng nghĩa vụ tháng 4, thu nhập tháng quy đổi từ thu nhập năm và tỷ lệ giữa hai số.",
+    "instruction": "Đội chăm sóc muốn xem lịch phải trả tháng 4 của khách lớn đến mức nào so với thu nhập tháng được lưu trong hồ sơ.\n\nYêu cầu: Với mỗi khách, tính tổng nghĩa vụ tháng 4, thu nhập tháng quy đổi từ thu nhập năm và tỷ lệ giữa hai số.\n\nKết quả cần có các cột: customer_id, april_due_vnd, monthly_income_vnd, obligation_income_pct.\n\nQuy tắc:\napril_due_vnd là tổng total_due của mọi khoản vay của khách, due_date trong tháng 4/2026; chưa trừ tiền trả trước. Chưa có nghĩa vụ thì tính 0.\nmonthly_income_vnd = annual_income / 12 nếu annual_income > 0; thiếu hồ sơ, NULL hoặc không dương thì trả NULL.\nobligation_income_pct = 100 × april_due_vnd / monthly_income_vnd, làm tròn 2 chữ số thập phân; thu nhập không hợp lệ thì tỷ lệ NULL.\nGiữ mọi khách. Tỷ lệ chỉ mô tả dữ liệu của bài, không dùng làm quyết định cho vay.",
+    "answer": "WITH\n    s AS (\n        SELECT\n            l.customer_id,\n            SUM(s.total_due) due\n        FROM\n            loans l\n            JOIN loan_payment_schedule s ON s.loan_id = l.loan_id\n        WHERE\n            s.due_date >= '2026-04-01'\n            AND s.due_date < '2026-05-01'\n        GROUP BY\n            l.customer_id\n    )\nSELECT\n    c.customer_id,\n    COALESCE(s.due, 0) april_due_vnd,\n    CAST(\n        CASE\n            WHEN p.annual_income > 0 THEN p.annual_income / 12.0\n        END AS DECIMAL(18, 2)\n    ) monthly_income_vnd,\n    CAST(\n        CASE\n            WHEN p.annual_income > 0 THEN 100.0 * COALESCE(s.due, 0) / (p.annual_income / 12.0)\n        END AS DECIMAL(18, 2)\n    ) obligation_income_pct\nFROM\n    customers c\n    LEFT JOIN s ON s.customer_id = c.customer_id\n    LEFT JOIN credit_profiles p ON p.customer_id = c.customer_id;",
+    "hint": "Một khách nhiều khoản vay phải cộng nghĩa vụ theo khách trước.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn xem lịch phải trả tháng 4 của khách lớn đến mức nào so với thu nhập tháng được lưu trong hồ sơ.",
+      "task": "Với mỗi khách, tính tổng nghĩa vụ tháng 4, thu nhập tháng quy đổi từ thu nhập năm và tỷ lệ giữa hai số.",
+      "rules": [
+        "april_due_vnd là tổng total_due của mọi khoản vay của khách, due_date trong tháng 4/2026; chưa trừ tiền trả trước. Chưa có nghĩa vụ thì tính 0.",
+        "monthly_income_vnd = annual_income / 12 nếu annual_income > 0; thiếu hồ sơ, NULL hoặc không dương thì trả NULL.",
+        "obligation_income_pct = 100 × april_due_vnd / monthly_income_vnd, làm tròn 2 chữ số thập phân; thu nhập không hợp lệ thì tỷ lệ NULL.",
+        "Giữ mọi khách. Tỷ lệ chỉ mô tả dữ liệu của bài, không dùng làm quyết định cho vay."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "april_due_vnd",
+          "description": "Nghĩa vụ theo lịch đến hạn tháng 4 trước khi trừ tiền trả trước, VND."
+        },
+        {
+          "name": "monthly_income_vnd",
+          "description": "Thu nhập năm hợp lệ chia 12; không hợp lệ trả NULL, VND/tháng."
+        },
+        {
+          "name": "obligation_income_pct",
+          "description": "Nghĩa vụ tháng 4 trên thu nhập tháng hợp lệ, %."
+        }
+      ],
+      "sources": [
+        "customers",
+        "credit_profiles",
+        "loans",
+        "loan_payment_schedule"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-17",
+    "number": "17",
+    "track": "level-2",
+    "title": "Kỳ đã tất toán bằng nhiều lần trả",
+    "concept": "Với từng schedule_id, đếm các lần trả hợp lệ và cộng tiền thu; chỉ giữ kỳ đáp ứng cả hai điều kiện.",
+    "instruction": "Đội đối soát cần tìm những kỳ đã được thu đủ bằng nhiều lần thanh toán, thay vì một lần trả duy nhất.\n\nYêu cầu: Với từng schedule_id, đếm các lần trả hợp lệ và cộng tiền thu; chỉ giữ kỳ đáp ứng cả hai điều kiện.\n\nKết quả cần có các cột: schedule_id, successful_payments, collected_vnd.\n\nQuy tắc:\nThanh toán hợp lệ là SUCCESS và payment_date < 01/04/2026.\nCần ít nhất 2 lần thanh toán hợp lệ và tổng payment_amount >= total_due của kỳ.\nKhông đếm FAILED hoặc REVERSED vào số lần trả hay tổng tiền.",
+    "answer": "SELECT\n    s.schedule_id,\n    COUNT(*) successful_payments,\n    SUM(p.payment_amount) collected_vnd\nFROM\n    loan_payment_schedule s\n    JOIN loan_payments p ON p.schedule_id = s.schedule_id\nWHERE\n    p.status = 'SUCCESS'\n    AND p.payment_date < '2026-04-01'\nGROUP BY\n    s.schedule_id,\n    s.total_due\nHAVING\n    COUNT(*) >= 2\n    AND SUM(p.payment_amount) >= s.total_due;",
+    "hint": "COUNT mọi payment sẽ coi thử thanh toán thất bại là một lần trả.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát cần tìm những kỳ đã được thu đủ bằng nhiều lần thanh toán, thay vì một lần trả duy nhất.",
+      "task": "Với từng schedule_id, đếm các lần trả hợp lệ và cộng tiền thu; chỉ giữ kỳ đáp ứng cả hai điều kiện.",
+      "rules": [
+        "Thanh toán hợp lệ là SUCCESS và payment_date < 01/04/2026.",
+        "Cần ít nhất 2 lần thanh toán hợp lệ và tổng payment_amount >= total_due của kỳ.",
+        "Không đếm FAILED hoặc REVERSED vào số lần trả hay tổng tiền."
+      ],
+      "outputs": [
+        {
+          "name": "schedule_id",
+          "description": "Mã kỳ trả nợ trong lịch."
+        },
+        {
+          "name": "successful_payments",
+          "description": "Số lần thanh toán thành công thuộc phạm vi bài."
+        },
+        {
+          "name": "collected_vnd",
+          "description": "Tổng tiền thu được tính theo quy tắc của bài, VND."
+        }
+      ],
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-18",
+    "number": "18",
+    "track": "level-2",
+    "title": "Ba khách có dư nợ lớn nhất",
+    "concept": "Cộng closing_principal ngày 31/03/2026 theo khách rồi lấy tối đa 3 khách có tổng dương cao nhất.",
+    "instruction": "Quản lý danh mục cần danh sách ba khách có tổng dư nợ gốc lớn nhất tại cuối tháng để chuẩn bị báo cáo.\n\nYêu cầu: Cộng closing_principal ngày 31/03/2026 theo khách rồi lấy tối đa 3 khách có tổng dương cao nhất.\n\nKết quả cần có các cột: customer_id, outstanding_vnd.\n\nQuy tắc:\nMột khách có nhiều khoản vay phải được gộp về một dòng trước khi chọn.\nSắp outstanding_vnd giảm dần; nếu bằng nhau, customer_id tăng dần.\nTrả kết quả đúng thứ tự này; đây là ba khách, không phải ba hợp đồng.",
+    "answer": "SELECT\n    TOP 3 l.customer_id,\n    SUM(b.closing_principal) outstanding_vnd\nFROM\n    loans l\n    JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n    AND b.balance_date = '2026-03-31'\nGROUP BY\n    l.customer_id\nHAVING\n    SUM(b.closing_principal) > 0\nORDER BY\n    outstanding_vnd DESC,\n    l.customer_id;",
+    "hint": "Gom nhiều hợp đồng về một khách rồi mới TOP.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": true,
+    "brief": {
+      "scenario": "Quản lý danh mục cần danh sách ba khách có tổng dư nợ gốc lớn nhất tại cuối tháng để chuẩn bị báo cáo.",
+      "task": "Cộng closing_principal ngày 31/03/2026 theo khách rồi lấy tối đa 3 khách có tổng dương cao nhất.",
+      "rules": [
+        "Một khách có nhiều khoản vay phải được gộp về một dòng trước khi chọn.",
+        "Sắp outstanding_vnd giảm dần; nếu bằng nhau, customer_id tăng dần.",
+        "Trả kết quả đúng thứ tự này; đây là ba khách, không phải ba hợp đồng."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-19",
+    "number": "19",
+    "track": "level-2",
+    "title": "Phần hạn mức chưa giải ngân",
+    "concept": "Với mọi khoản vay, tính tổng giải ngân trước tháng 4 và chênh lệch còn lại so với original_amount.",
+    "instruction": "Đội vận hành muốn đối chiếu số tiền được duyệt với tiền đã thực chi để thấy phần chưa giải ngân của từng hợp đồng.\n\nYêu cầu: Với mọi khoản vay, tính tổng giải ngân trước tháng 4 và chênh lệch còn lại so với original_amount.\n\nKết quả cần có các cột: loan_id, original_amount, disbursed_vnd, undisbursed_vnd.\n\nQuy tắc:\nCộng mọi loan_disbursements có disbursement_date < 01/04/2026; chưa có thì disbursed_vnd = 0.\nundisbursed_vnd = giá trị lớn hơn giữa original_amount − disbursed_vnd và 0.\nKhông lấy dư nợ thay cho tiền đã giải ngân. Chênh lệch này là phép đối chiếu trong dữ liệu, không khẳng định nghĩa vụ cam kết pháp lý.",
+    "answer": "WITH\n    d AS (\n        SELECT\n            loan_id,\n            SUM(disbursement_amount) x\n        FROM\n            loan_disbursements\n        WHERE\n            disbursement_date < '2026-04-01'\n        GROUP BY\n            loan_id\n    )\nSELECT\n    l.loan_id,\n    l.original_amount,\n    COALESCE(d.x, 0) disbursed_vnd,\n    CASE\n        WHEN l.original_amount > COALESCE(d.x, 0) THEN l.original_amount - COALESCE(d.x, 0)\n        ELSE 0\n    END undisbursed_vnd\nFROM\n    loans l\n    LEFT JOIN d ON d.loan_id = l.loan_id;",
+    "hint": "Loại đợt tương lai, không so trực tiếp với closing_principal.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành muốn đối chiếu số tiền được duyệt với tiền đã thực chi để thấy phần chưa giải ngân của từng hợp đồng.",
+      "task": "Với mọi khoản vay, tính tổng giải ngân trước tháng 4 và chênh lệch còn lại so với original_amount.",
+      "rules": [
+        "Cộng mọi loan_disbursements có disbursement_date < 01/04/2026; chưa có thì disbursed_vnd = 0.",
+        "undisbursed_vnd = giá trị lớn hơn giữa original_amount − disbursed_vnd và 0.",
+        "Không lấy dư nợ thay cho tiền đã giải ngân. Chênh lệch này là phép đối chiếu trong dữ liệu, không khẳng định nghĩa vụ cam kết pháp lý."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "original_amount",
+          "description": "Số tiền được duyệt trên hợp đồng vay, VND."
+        },
+        {
+          "name": "disbursed_vnd",
+          "description": "Tổng tiền giải ngân thực tế phù hợp, VND."
+        },
+        {
+          "name": "undisbursed_vnd",
+          "description": "Phần số tiền được duyệt chưa giải ngân, tối thiểu bằng 0, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_disbursements"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-20",
+    "number": "20",
+    "track": "level-2",
+    "title": "Tỷ lệ thu tiền của các kỳ đến hạn tháng ba",
+    "concept": "Trả về một dòng gồm tổng nghĩa vụ, phần đã thu được ghi nhận cho các kỳ đó và tỷ lệ thu.",
+    "instruction": "Đội vận hành muốn biết đã thu được bao nhiêu trong số tiền phải thu của các kỳ đến hạn tháng 3.\n\nYêu cầu: Trả về một dòng gồm tổng nghĩa vụ, phần đã thu được ghi nhận cho các kỳ đó và tỷ lệ thu.\n\nKết quả cần có các cột: due_vnd, collected_vnd, collection_pct.\n\nQuy tắc:\nChọn kỳ có due_date từ 01/03 đến trước 01/04/2026.\nTiền thu của mỗi kỳ là tổng payment_amount SUCCESS trước 01/04/2026, kể cả trả trước tháng 3; chỉ tính tối đa bằng total_due của kỳ.\ndue_vnd là tổng total_due, collected_vnd là tổng phần tiền được giới hạn theo từng kỳ.\ncollection_pct = 100 × collected_vnd / due_vnd, làm tròn 2 chữ số thập phân; due_vnd = 0 thì trả NULL.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    )\nSELECT\n    COALESCE(SUM(s.total_due), 0) due_vnd,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN COALESCE(p.paid, 0) > s.total_due THEN s.total_due\n                ELSE COALESCE(p.paid, 0)\n            END\n        ),\n        0\n    ) collected_vnd,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN COALESCE(p.paid, 0) > s.total_due THEN s.total_due\n                ELSE COALESCE(p.paid, 0)\n            END\n        ) / NULLIF(SUM(s.total_due), 0) AS DECIMAL(18, 2)\n    ) collection_pct\nFROM\n    loan_payment_schedule s\n    LEFT JOIN p ON p.schedule_id = s.schedule_id\nWHERE\n    s.due_date >= '2026-03-01'\n    AND s.due_date < '2026-04-01';",
+    "hint": "Đây là cohort kỳ đến hạn, không phải tổng mọi tiền thu trong tháng ba.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội vận hành muốn biết đã thu được bao nhiêu trong số tiền phải thu của các kỳ đến hạn tháng 3.",
+      "task": "Trả về một dòng gồm tổng nghĩa vụ, phần đã thu được ghi nhận cho các kỳ đó và tỷ lệ thu.",
+      "rules": [
+        "Chọn kỳ có due_date từ 01/03 đến trước 01/04/2026.",
+        "Tiền thu của mỗi kỳ là tổng payment_amount SUCCESS trước 01/04/2026, kể cả trả trước tháng 3; chỉ tính tối đa bằng total_due của kỳ.",
+        "due_vnd là tổng total_due, collected_vnd là tổng phần tiền được giới hạn theo từng kỳ.",
+        "collection_pct = 100 × collected_vnd / due_vnd, làm tròn 2 chữ số thập phân; due_vnd = 0 thì trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "due_vnd",
+          "description": "Tổng nghĩa vụ theo lịch của các kỳ được chọn, VND."
+        },
+        {
+          "name": "collected_vnd",
+          "description": "Tổng tiền thu được tính theo quy tắc của bài, VND."
+        },
+        {
+          "name": "collection_pct",
+          "description": "Tỷ lệ tiền đã thu được tính cho các kỳ trên số phải thu, %."
+        }
+      ],
+      "example": "Một kỳ phải thu 1 triệu nhưng khách đã trả 1,2 triệu: phần thu được tính vào tỷ lệ của kỳ chỉ là 1 triệu, để khoản trả vượt không đẩy tỷ lệ lên trên 100%.",
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-21",
+    "number": "21",
+    "track": "level-3",
+    "title": "Bản ghi rủi ro hợp lệ mới nhất",
+    "concept": "Với mọi khoản vay, lấy bản loan_risk_history hợp lệ mới nhất không sau 31/03/2026.",
+    "instruction": "Đội quản lý rủi ro cần trạng thái mới nhất có thể biết tại ngày chốt, không lấy bản đánh giá tương lai.\n\nYêu cầu: Với mọi khoản vay, lấy bản loan_risk_history hợp lệ mới nhất không sau 31/03/2026.\n\nKết quả cần có các cột: loan_id, as_of_date, days_past_due, risk_grade, provision_amount.\n\nQuy tắc:\nChỉ bản status = 'VALID' và as_of_date <= 31/03/2026.\nChọn as_of_date mới nhất; nếu trùng ngày, risk_id lớn nhất được chọn.\nKhoản vay chưa có bản phù hợp vẫn xuất hiện, các cột thông tin rủi ro là NULL.\nKhông chọn điểm rủi ro lớn nhất trong lịch sử thay cho bản mới nhất.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    )\nSELECT\n    l.loan_id,\n    r.as_of_date,\n    r.days_past_due,\n    r.risk_grade,\n    r.provision_amount\nFROM\n    loans l\n    LEFT JOIN r ON r.loan_id = l.loan_id\n    AND r.rn = 1;",
+    "hint": "Loại VOID và tương lai trước khi ROW_NUMBER.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội quản lý rủi ro cần trạng thái mới nhất có thể biết tại ngày chốt, không lấy bản đánh giá tương lai.",
+      "task": "Với mọi khoản vay, lấy bản loan_risk_history hợp lệ mới nhất không sau 31/03/2026.",
+      "rules": [
+        "Chỉ bản status = 'VALID' và as_of_date <= 31/03/2026.",
+        "Chọn as_of_date mới nhất; nếu trùng ngày, risk_id lớn nhất được chọn.",
+        "Khoản vay chưa có bản phù hợp vẫn xuất hiện, các cột thông tin rủi ro là NULL.",
+        "Không chọn điểm rủi ro lớn nhất trong lịch sử thay cho bản mới nhất."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "as_of_date",
+          "description": "Ngày đánh giá rủi ro được chọn."
+        },
+        {
+          "name": "days_past_due",
+          "description": "Số ngày quá hạn trong bản đánh giá được chọn."
+        },
+        {
+          "name": "risk_grade",
+          "description": "Mức xếp loại rủi ro trong bản đánh giá được chọn."
+        },
+        {
+          "name": "provision_amount",
+          "description": "Số dự phòng đã ghi nhận trong bản đánh giá, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-22",
+    "number": "22",
+    "track": "level-3",
+    "title": "Tái tính DPD từ nghĩa vụ còn thiếu",
+    "concept": "Với mỗi khoản vay, tìm ngày đến hạn sớm nhất của kỳ chưa trả đủ tại 31/03/2026 rồi tính số ngày quá hạn.",
+    "instruction": "Đội thu hồi muốn tự tính số ngày quá hạn từ lịch và tiền trả để đối chiếu với số đã lưu.\n\nYêu cầu: Với mỗi khoản vay, tìm ngày đến hạn sớm nhất của kỳ chưa trả đủ tại 31/03/2026 rồi tính số ngày quá hạn.\n\nKết quả cần có các cột: loan_id, oldest_unpaid_due, calculated_dpd.\n\nQuy tắc:\nXét kỳ due_date <= 31/03/2026. Một kỳ chưa đủ khi tổng payment_amount SUCCESS trước 01/04/2026 của kỳ nhỏ hơn total_due.\noldest_unpaid_due là ngày sớm nhất trong các kỳ còn thiếu; calculated_dpd là số ngày từ đó đến 31/03/2026.\nGiữ mọi khoản vay. Không còn kỳ thiếu thì ngày là NULL và DPD = 0; kỳ đến hạn đúng 31/03 chưa trả đủ cũng có DPD = 0.\nDPD nghĩa là số ngày quá hạn. Không dùng status của lịch để thay phép tính.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    ),\n    u AS (\n        SELECT\n            s.loan_id,\n            MIN(s.due_date) dt\n        FROM\n            loan_payment_schedule s\n            LEFT JOIN p ON p.schedule_id = s.schedule_id\n        WHERE\n            s.due_date <= '2026-03-31'\n            AND s.total_due > COALESCE(p.paid, 0)\n        GROUP BY\n            s.loan_id\n    )\nSELECT\n    l.loan_id,\n    u.dt oldest_unpaid_due,\n    COALESCE(DATEDIFF(day, u.dt, '2026-03-31'), 0) calculated_dpd\nFROM\n    loans l\n    LEFT JOIN u ON u.loan_id = l.loan_id;",
+    "hint": "Quá hạn dựa kỳ cũ nhất còn thiếu, không dựa payment gần nhất.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thu hồi muốn tự tính số ngày quá hạn từ lịch và tiền trả để đối chiếu với số đã lưu.",
+      "task": "Với mỗi khoản vay, tìm ngày đến hạn sớm nhất của kỳ chưa trả đủ tại 31/03/2026 rồi tính số ngày quá hạn.",
+      "rules": [
+        "Xét kỳ due_date <= 31/03/2026. Một kỳ chưa đủ khi tổng payment_amount SUCCESS trước 01/04/2026 của kỳ nhỏ hơn total_due.",
+        "oldest_unpaid_due là ngày sớm nhất trong các kỳ còn thiếu; calculated_dpd là số ngày từ đó đến 31/03/2026.",
+        "Giữ mọi khoản vay. Không còn kỳ thiếu thì ngày là NULL và DPD = 0; kỳ đến hạn đúng 31/03 chưa trả đủ cũng có DPD = 0.",
+        "DPD nghĩa là số ngày quá hạn. Không dùng status của lịch để thay phép tính."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "oldest_unpaid_due",
+          "description": "Ngày đến hạn sớm nhất còn thiếu tiền; không có thì NULL."
+        },
+        {
+          "name": "calculated_dpd",
+          "description": "Số ngày quá hạn tự tính từ lịch và tiền đã trả tại 31/03/2026."
+        }
+      ],
+      "example": "Kỳ sớm nhất còn thiếu tiền đến hạn 10/03: tại 31/03 có DPD = 21. Một lần trả tiền gần đây không xóa quá hạn nếu kỳ cũ vẫn chưa đủ.",
+      "sources": [
+        "loans",
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-23",
+    "number": "23",
+    "track": "level-3",
+    "title": "Biến động dư nợ từng ngày",
+    "concept": "Ở mỗi bản ghi loan_balance_daily tháng 3, thêm dư nợ của bản ghi liền trước và số tiền thay đổi.",
+    "instruction": "Kế toán cần đọc biến động dư nợ theo ngày để xem dư nợ tăng hoặc giảm ở thời điểm nào trong tháng.\n\nYêu cầu: Ở mỗi bản ghi loan_balance_daily tháng 3, thêm dư nợ của bản ghi liền trước và số tiền thay đổi.\n\nKết quả cần có các cột: loan_id, balance_date, closing_principal, previous_principal, change_vnd.\n\nQuy tắc:\nChỉ dùng balance_date từ 01/03 đến trước 01/04/2026.\nTrong từng loan_id, xếp ngày tăng dần; previous_principal là closing_principal của bản ghi trước trong tập tháng 3.\nchange_vnd = closing_principal − previous_principal. Bản ghi đầu tháng có previous_principal và change_vnd là NULL, không lấy ngày cuối tháng 2.",
+    "answer": "SELECT\n    loan_id,\n    balance_date,\n    closing_principal,\n    LAG(closing_principal) OVER (\n        PARTITION BY\n            loan_id\n        ORDER BY\n            balance_date\n    ) previous_principal,\n    closing_principal - LAG(closing_principal) OVER (\n        PARTITION BY\n            loan_id\n        ORDER BY\n            balance_date\n    ) change_vnd\nFROM\n    loan_balance_daily\nWHERE\n    balance_date >= '2026-03-01'\n    AND balance_date < '2026-04-01';",
+    "hint": "Lọc tháng trước khi áp dụng LAG nếu không lấy ngày cuối tháng trước.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Kế toán cần đọc biến động dư nợ theo ngày để xem dư nợ tăng hoặc giảm ở thời điểm nào trong tháng.",
+      "task": "Ở mỗi bản ghi loan_balance_daily tháng 3, thêm dư nợ của bản ghi liền trước và số tiền thay đổi.",
+      "rules": [
+        "Chỉ dùng balance_date từ 01/03 đến trước 01/04/2026.",
+        "Trong từng loan_id, xếp ngày tăng dần; previous_principal là closing_principal của bản ghi trước trong tập tháng 3.",
+        "change_vnd = closing_principal − previous_principal. Bản ghi đầu tháng có previous_principal và change_vnd là NULL, không lấy ngày cuối tháng 2."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "closing_principal",
+          "description": "Dư nợ gốc cuối ngày đã lưu, VND."
+        },
+        {
+          "name": "previous_principal",
+          "description": "Dư nợ của bản ghi liền trước trong tháng; dòng đầu là NULL, VND."
+        },
+        {
+          "name": "change_vnd",
+          "description": "Dư nợ gốc hiện tại trừ bản ghi liền trước, VND."
+        }
+      ],
+      "sources": [
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-24",
+    "number": "24",
+    "track": "level-3",
+    "title": "Giải ngân lũy kế theo đợt",
+    "concept": "Tại từng disbursement_id trước tháng 4, tính tổng disbursement_amount từ đợt đầu đến đợt hiện tại của cùng loan_id.",
+    "instruction": "Một hợp đồng có thể giải ngân nhiều đợt. Đội vận hành cần biết đến mỗi đợt đã chi tổng cộng bao nhiêu tiền gốc.\n\nYêu cầu: Tại từng disbursement_id trước tháng 4, tính tổng disbursement_amount từ đợt đầu đến đợt hiện tại của cùng loan_id.\n\nKết quả cần có các cột: loan_id, disbursement_id, disbursement_date, cumulative_disbursed_vnd.\n\nQuy tắc:\nChỉ dùng disbursement_date < 01/04/2026, kể cả các đợt trước năm 2026.\nXếp theo disbursement_date tăng dần, rồi disbursement_id tăng dần.\nCộng theo từng dòng; tổng bắt đầu lại cho mỗi khoản vay, không cộng chung toàn danh mục.",
+    "answer": "SELECT\n    loan_id,\n    disbursement_id,\n    disbursement_date,\n    SUM(disbursement_amount) OVER (\n        PARTITION BY\n            loan_id\n        ORDER BY\n            disbursement_date,\n            disbursement_id ROWS UNBOUNDED PRECEDING\n    ) cumulative_disbursed_vnd\nFROM\n    loan_disbursements\nWHERE\n    disbursement_date < '2026-04-01';",
+    "hint": "Lũy kế theo từng loan; không cộng nhiều loan vào cùng window.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Một hợp đồng có thể giải ngân nhiều đợt. Đội vận hành cần biết đến mỗi đợt đã chi tổng cộng bao nhiêu tiền gốc.",
+      "task": "Tại từng disbursement_id trước tháng 4, tính tổng disbursement_amount từ đợt đầu đến đợt hiện tại của cùng loan_id.",
+      "rules": [
+        "Chỉ dùng disbursement_date < 01/04/2026, kể cả các đợt trước năm 2026.",
+        "Xếp theo disbursement_date tăng dần, rồi disbursement_id tăng dần.",
+        "Cộng theo từng dòng; tổng bắt đầu lại cho mỗi khoản vay, không cộng chung toàn danh mục."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "disbursement_id",
+          "description": "Mã đợt giải ngân."
+        },
+        {
+          "name": "disbursement_date",
+          "description": "Ngày giải ngân của đợt."
+        },
+        {
+          "name": "cumulative_disbursed_vnd",
+          "description": "Tiền giải ngân cộng dồn đến đợt hiện tại của khoản vay, VND."
+        }
+      ],
+      "sources": [
+        "loan_disbursements"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-25",
+    "number": "25",
+    "track": "level-3",
+    "title": "Xếp hạng dư nợ trong từng chi nhánh",
+    "concept": "Với khoản vay có bản ghi dư nợ ngày 31/03/2026, xếp hạng closing_principal giảm dần trong branch_id.",
+    "instruction": "Mỗi chi nhánh cần xếp hạng các hợp đồng theo số dư gốc tại cuối tháng.\n\nYêu cầu: Với khoản vay có bản ghi dư nợ ngày 31/03/2026, xếp hạng closing_principal giảm dần trong branch_id.\n\nKết quả cần có các cột: branch_id, loan_id, closing_principal, balance_rank.\n\nQuy tắc:\nGiữ cả hợp đồng có closing_principal = 0.\nDư nợ bằng nhau thì cùng hạng, hạng kế tiếp không bỏ số.\nĐơn vị xếp hạng là khoản vay; chưa gộp nhiều hợp đồng của cùng khách.",
+    "answer": "SELECT\n    l.branch_id,\n    l.loan_id,\n    b.closing_principal,\n    DENSE_RANK() OVER (\n        PARTITION BY\n            l.branch_id\n        ORDER BY\n            b.closing_principal DESC\n    ) balance_rank\nFROM\n    loans l\n    JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n    AND b.balance_date = '2026-03-31';",
+    "hint": "Bằng dư nợ thì cùng hạng, không thêm loan_id vào biểu thức xếp hạng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Mỗi chi nhánh cần xếp hạng các hợp đồng theo số dư gốc tại cuối tháng.",
+      "task": "Với khoản vay có bản ghi dư nợ ngày 31/03/2026, xếp hạng closing_principal giảm dần trong branch_id.",
+      "rules": [
+        "Giữ cả hợp đồng có closing_principal = 0.",
+        "Dư nợ bằng nhau thì cùng hạng, hạng kế tiếp không bỏ số.",
+        "Đơn vị xếp hạng là khoản vay; chưa gộp nhiều hợp đồng của cùng khách."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "closing_principal",
+          "description": "Dư nợ gốc cuối ngày đã lưu, VND."
+        },
+        {
+          "name": "balance_rank",
+          "description": "Hạng số dư hoặc dư nợ trong chi nhánh, số nhỏ hơn đứng trước."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-26",
+    "number": "26",
+    "track": "level-3",
+    "title": "Tỷ trọng dư nợ theo sản phẩm",
+    "concept": "Theo loan_product, cộng dư nợ gốc ngày 31/03/2026 và tính tỷ trọng của sản phẩm trên toàn bộ dư nợ cùng ngày.",
+    "instruction": "Quản lý muốn xem sản phẩm tín dụng nào đang chiếm phần lớn dư nợ tại ngày báo cáo.\n\nYêu cầu: Theo loan_product, cộng dư nợ gốc ngày 31/03/2026 và tính tỷ trọng của sản phẩm trên toàn bộ dư nợ cùng ngày.\n\nKết quả cần có các cột: loan_product, outstanding_vnd, portfolio_share_pct.\n\nQuy tắc:\nChỉ dùng closing_principal có balance_date = 31/03/2026, không lọc trạng thái hợp đồng.\nportfolio_share_pct = 100 × outstanding_vnd của sản phẩm / tổng outstanding_vnd của mọi sản phẩm.\nLàm tròn tỷ lệ 2 chữ số thập phân; tổng dư nợ bằng 0 thì tỷ lệ NULL. Chỉ trả về sản phẩm có bản ghi dư nợ.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            l.loan_product,\n            SUM(b.closing_principal) bal\n        FROM\n            loans l\n            JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n            AND b.balance_date = '2026-03-31'\n        GROUP BY\n            l.loan_product\n    )\nSELECT\n    loan_product,\n    bal outstanding_vnd,\n    CAST(\n        100.0 * bal / NULLIF(SUM(bal) OVER (), 0) AS DECIMAL(18, 2)\n    ) portfolio_share_pct\nFROM\n    x;",
+    "hint": "Tính mẫu số sau tổng hợp, không AVG tỷ trọng của từng khoản.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn xem sản phẩm tín dụng nào đang chiếm phần lớn dư nợ tại ngày báo cáo.",
+      "task": "Theo loan_product, cộng dư nợ gốc ngày 31/03/2026 và tính tỷ trọng của sản phẩm trên toàn bộ dư nợ cùng ngày.",
+      "rules": [
+        "Chỉ dùng closing_principal có balance_date = 31/03/2026, không lọc trạng thái hợp đồng.",
+        "portfolio_share_pct = 100 × outstanding_vnd của sản phẩm / tổng outstanding_vnd của mọi sản phẩm.",
+        "Làm tròn tỷ lệ 2 chữ số thập phân; tổng dư nợ bằng 0 thì tỷ lệ NULL. Chỉ trả về sản phẩm có bản ghi dư nợ."
+      ],
+      "outputs": [
+        {
+          "name": "loan_product",
+          "description": "Loại sản phẩm tín dụng."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        },
+        {
+          "name": "portfolio_share_pct",
+          "description": "Tỷ trọng dư nợ sản phẩm trên toàn danh mục cùng ngày, %."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-27",
+    "number": "27",
+    "track": "level-3",
+    "title": "Thanh toán đầu tiên sau giải ngân",
+    "concept": "Với mỗi khoản vay đã giải ngân trước tháng 4, lấy lần thanh toán thành công đầu tiên sau mốc giải ngân đầu và số ngày chờ.",
+    "instruction": "Đội chăm sóc muốn biết khách bắt đầu trả tiền sau lần giải ngân đầu bao lâu.\n\nYêu cầu: Với mỗi khoản vay đã giải ngân trước tháng 4, lấy lần thanh toán thành công đầu tiên sau mốc giải ngân đầu và số ngày chờ.\n\nKết quả cần có các cột: loan_id, first_payment_date, days_to_first_payment.\n\nQuy tắc:\nNgày giải ngân đầu là MIN(disbursement_date) trong các đợt trước 01/04/2026.\nChỉ loan_payments SUCCESS, payment_date từ ngày giải ngân đầu đến trước 01/04/2026.\nGiữ khoản vay đã giải ngân nhưng chưa trả thành công; first_payment_date và days_to_first_payment khi đó là NULL.\nKhoảng cách dùng số ngày giữa hai ngày, không lấy các lần FAILED hoặc REVERSED.",
+    "answer": "WITH\n    d AS (\n        SELECT\n            loan_id,\n            MIN(disbursement_date) dt\n        FROM\n            loan_disbursements\n        WHERE\n            disbursement_date < '2026-04-01'\n        GROUP BY\n            loan_id\n    ),\n    p AS (\n        SELECT\n            d.loan_id,\n            d.dt,\n            MIN(p.payment_date) paid\n        FROM\n            d\n            LEFT JOIN loan_payments p ON p.loan_id = d.loan_id\n            AND p.status = 'SUCCESS'\n            AND p.payment_date >= d.dt\n            AND p.payment_date < '2026-04-01'\n        GROUP BY\n            d.loan_id,\n            d.dt\n    )\nSELECT\n    loan_id,\n    paid first_payment_date,\n    DATEDIFF(day, dt, paid) days_to_first_payment\nFROM\n    p;",
+    "hint": "FAILED hoặc REVERSED không phải mốc kích hoạt trả nợ.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc muốn biết khách bắt đầu trả tiền sau lần giải ngân đầu bao lâu.",
+      "task": "Với mỗi khoản vay đã giải ngân trước tháng 4, lấy lần thanh toán thành công đầu tiên sau mốc giải ngân đầu và số ngày chờ.",
+      "rules": [
+        "Ngày giải ngân đầu là MIN(disbursement_date) trong các đợt trước 01/04/2026.",
+        "Chỉ loan_payments SUCCESS, payment_date từ ngày giải ngân đầu đến trước 01/04/2026.",
+        "Giữ khoản vay đã giải ngân nhưng chưa trả thành công; first_payment_date và days_to_first_payment khi đó là NULL.",
+        "Khoảng cách dùng số ngày giữa hai ngày, không lấy các lần FAILED hoặc REVERSED."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "first_payment_date",
+          "description": "Ngày thanh toán thành công đầu tiên sau giải ngân; chưa có thì NULL."
+        },
+        {
+          "name": "days_to_first_payment",
+          "description": "Số ngày từ giải ngân đầu đến thanh toán thành công đầu; chưa trả thì NULL."
+        }
+      ],
+      "sources": [
+        "loan_disbursements",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-28",
+    "number": "28",
+    "track": "level-3",
+    "title": "Chuỗi ngày quá hạn liên tục",
+    "concept": "Liệt kê từng chuỗi từ 7 ngày lịch liên tiếp trở lên có days_past_due > 0 trong tháng 3/2026.",
+    "instruction": "Đội thu hồi muốn tìm những đợt khoản vay được ghi nhận quá hạn liên tục ít nhất một tuần.\n\nYêu cầu: Liệt kê từng chuỗi từ 7 ngày lịch liên tiếp trở lên có days_past_due > 0 trong tháng 3/2026.\n\nKết quả cần có các cột: loan_id, start_date, end_date, days_overdue.\n\nQuy tắc:\nDùng loan_balance_daily từ 01/03 đến trước 01/04/2026.\nNgày DPD bằng 0 hoặc thiếu ngày làm đứt chuỗi.\nTrả mọi chuỗi theo loan_id, ngày đầu, ngày cuối và số ngày; một khoản vay có thể có nhiều chuỗi.\ndays_overdue trong kết quả là số ngày của chuỗi, không phải DPD ở ngày cuối.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            loan_id,\n            balance_date,\n            DATEADD(\n                day,\n                - CAST(\n                    ROW_NUMBER() OVER (\n                        PARTITION BY\n                            loan_id\n                        ORDER BY\n                            balance_date\n                    ) AS INT\n                ),\n                balance_date\n            ) g\n        FROM\n            loan_balance_daily\n        WHERE\n            balance_date >= '2026-03-01'\n            AND balance_date < '2026-04-01'\n            AND days_past_due > 0\n    )\nSELECT\n    loan_id,\n    MIN(balance_date) start_date,\n    MAX(balance_date) end_date,\n    COUNT(*) days_overdue\nFROM\n    x\nGROUP BY\n    loan_id,\n    g\nHAVING\n    COUNT(*) >= 7;",
+    "hint": "Lọc ngày quá hạn trước khi tạo các đảo ngày liên tiếp.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội thu hồi muốn tìm những đợt khoản vay được ghi nhận quá hạn liên tục ít nhất một tuần.",
+      "task": "Liệt kê từng chuỗi từ 7 ngày lịch liên tiếp trở lên có days_past_due > 0 trong tháng 3/2026.",
+      "rules": [
+        "Dùng loan_balance_daily từ 01/03 đến trước 01/04/2026.",
+        "Ngày DPD bằng 0 hoặc thiếu ngày làm đứt chuỗi.",
+        "Trả mọi chuỗi theo loan_id, ngày đầu, ngày cuối và số ngày; một khoản vay có thể có nhiều chuỗi.",
+        "days_overdue trong kết quả là số ngày của chuỗi, không phải DPD ở ngày cuối."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "start_date",
+          "description": "Ngày bắt đầu của kỳ hoặc chuỗi đang xét."
+        },
+        {
+          "name": "end_date",
+          "description": "Ngày kết thúc của kỳ hoặc chuỗi đang xét."
+        },
+        {
+          "name": "days_overdue",
+          "description": "Số ngày lịch trong chuỗi DPD dương, không phải DPD cuối chuỗi."
+        }
+      ],
+      "sources": [
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-29",
+    "number": "29",
+    "track": "level-3",
+    "title": "Dư nợ bình quân và lãi phát sinh",
+    "concept": "Với mỗi loan_id có dữ liệu tháng 3, tính trung bình closing_principal và tổng interest_accrued.",
+    "instruction": "Báo cáo tháng cần cả mức dư nợ duy trì bình quân và tổng lãi đã phát sinh, hai đại lượng có cách cộng khác nhau.\n\nYêu cầu: Với mỗi loan_id có dữ liệu tháng 3, tính trung bình closing_principal và tổng interest_accrued.\n\nKết quả cần có các cột: loan_id, average_principal_vnd, accrued_interest_vnd.\n\nQuy tắc:\nChỉ các ngày có bản ghi balance_date trong tháng 3/2026; không tự bù ngày thiếu.\naverage_principal_vnd làm tròn 2 chữ số thập phân.\ninterest_accrued là lãi phát sinh của từng ngày nên cộng để ra accrued_interest_vnd; không chỉ lấy số lãi ngày cuối tháng.",
+    "answer": "SELECT\n    loan_id,\n    CAST(AVG(closing_principal) AS DECIMAL(18, 2)) average_principal_vnd,\n    SUM(interest_accrued) accrued_interest_vnd\nFROM\n    loan_balance_daily\nWHERE\n    balance_date >= '2026-03-01'\n    AND balance_date < '2026-04-01'\nGROUP BY\n    loan_id;",
+    "hint": "Không SUM số dư để gọi là dư nợ bình quân; không lấy chỉ ngày cuối cho lãi phát sinh.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Báo cáo tháng cần cả mức dư nợ duy trì bình quân và tổng lãi đã phát sinh, hai đại lượng có cách cộng khác nhau.",
+      "task": "Với mỗi loan_id có dữ liệu tháng 3, tính trung bình closing_principal và tổng interest_accrued.",
+      "rules": [
+        "Chỉ các ngày có bản ghi balance_date trong tháng 3/2026; không tự bù ngày thiếu.",
+        "average_principal_vnd làm tròn 2 chữ số thập phân.",
+        "interest_accrued là lãi phát sinh của từng ngày nên cộng để ra accrued_interest_vnd; không chỉ lấy số lãi ngày cuối tháng."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "average_principal_vnd",
+          "description": "Dư nợ gốc bình quân các ngày có dữ liệu trong tháng, VND."
+        },
+        {
+          "name": "accrued_interest_vnd",
+          "description": "Tổng lãi phát sinh từng ngày trong tháng, VND."
+        }
+      ],
+      "sources": [
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-30",
+    "number": "30",
+    "track": "level-3",
+    "title": "Tập trung dư nợ ở top ba khách",
+    "concept": "Trả về một dòng gồm tổng dư nợ ba khách đứng đầu, tổng dư nợ toàn danh mục và tỷ lệ tập trung.",
+    "instruction": "Quản lý muốn biết dư nợ đang tập trung vào ba khách lớn nhất đến mức nào.\n\nYêu cầu: Trả về một dòng gồm tổng dư nợ ba khách đứng đầu, tổng dư nợ toàn danh mục và tỷ lệ tập trung.\n\nKết quả cần có các cột: top3_outstanding_vnd, portfolio_outstanding_vnd, concentration_pct.\n\nQuy tắc:\nCộng closing_principal ngày 31/03/2026 theo customer_id.\nChọn tối đa 3 khách theo tổng dư nợ giảm dần, customer_id tăng dần khi bằng nhau; không chọn theo từng hợp đồng.\nconcentration_pct = 100 × top3_outstanding_vnd / portfolio_outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    x AS (\n        SELECT\n            l.customer_id,\n            SUM(b.closing_principal) bal\n        FROM\n            loans l\n            JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n            AND b.balance_date = '2026-03-31'\n        GROUP BY\n            l.customer_id\n    ),\n    t AS (\n        SELECT\n            TOP 3 *\n        FROM\n            x\n        ORDER BY\n            bal DESC,\n            customer_id\n    )\nSELECT\n    (\n        SELECT\n            SUM(bal)\n        FROM\n            t\n    ) top3_outstanding_vnd,\n    SUM(bal) portfolio_outstanding_vnd,\n    CAST(\n        100.0 * (\n            SELECT\n                SUM(bal)\n            FROM\n                t\n        ) / NULLIF(SUM(bal), 0) AS DECIMAL(18, 2)\n    ) concentration_pct\nFROM\n    x;",
+    "hint": "Top ba khách không phải top ba khoản vay.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn biết dư nợ đang tập trung vào ba khách lớn nhất đến mức nào.",
+      "task": "Trả về một dòng gồm tổng dư nợ ba khách đứng đầu, tổng dư nợ toàn danh mục và tỷ lệ tập trung.",
+      "rules": [
+        "Cộng closing_principal ngày 31/03/2026 theo customer_id.",
+        "Chọn tối đa 3 khách theo tổng dư nợ giảm dần, customer_id tăng dần khi bằng nhau; không chọn theo từng hợp đồng.",
+        "concentration_pct = 100 × top3_outstanding_vnd / portfolio_outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "top3_outstanding_vnd",
+          "description": "Tổng dư nợ của ba khách đứng đầu theo quy tắc trong đề, VND."
+        },
+        {
+          "name": "portfolio_outstanding_vnd",
+          "description": "Tổng dư nợ toàn danh mục tại ngày báo cáo, VND."
+        },
+        {
+          "name": "concentration_pct",
+          "description": "Tỷ trọng dư nợ ba khách đứng đầu trên danh mục, %."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-31",
+    "number": "31",
+    "track": "level-4",
+    "title": "Tỷ trọng dư nợ quá hạn từ 90 ngày",
+    "concept": "Tính tỷ lệ dư nợ thuộc nhóm DPD từ 90 ngày trở lên trên phần danh mục có đánh giá hợp lệ tại 31/03/2026.",
+    "instruction": "Đội rủi ro cần một chỉ số mô tả phần dư nợ có số ngày quá hạn cao, đồng thời muốn thấy phần dư nợ còn thiếu thông tin đánh giá.\n\nYêu cầu: Tính tỷ lệ dư nợ thuộc nhóm DPD từ 90 ngày trở lên trên phần danh mục có đánh giá hợp lệ tại 31/03/2026.\n\nKết quả cần có các cột: known_outstanding_vnd, npl_outstanding_vnd, npl_pct, missing_risk_outstanding_vnd.\n\nQuy tắc:\nDư nợ lấy closing_principal đúng 31/03. Đánh giá lấy bản VALID mới nhất có as_of_date <= 31/03; trùng ngày chọn risk_id lớn nhất.\nTrong bài, NPL được quy ước là days_past_due >= 90. Đây là định nghĩa mô phỏng để thực hành, không phải kết luận phân loại pháp lý.\nknown_outstanding_vnd chỉ gồm dư nợ có bản đánh giá hợp lệ; missing_risk_outstanding_vnd cộng riêng phần còn thiếu đánh giá.\nnpl_pct = 100 × npl_outstanding_vnd / known_outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Không tự coi khoản thiếu đánh giá là DPD = 0.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    )\nSELECT\n    COALESCE(\n        SUM(\n            CASE\n                WHEN r.loan_id IS NOT NULL THEN b.closing_principal\n                ELSE 0\n            END\n        ),\n        0\n    ) known_outstanding_vnd,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN r.days_past_due >= 90 THEN b.closing_principal\n                ELSE 0\n            END\n        ),\n        0\n    ) npl_outstanding_vnd,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN r.days_past_due >= 90 THEN b.closing_principal\n                ELSE 0\n            END\n        ) / NULLIF(\n            SUM(\n                CASE\n                    WHEN r.loan_id IS NOT NULL THEN b.closing_principal\n                    ELSE 0\n                END\n            ),\n            0\n        ) AS DECIMAL(18, 2)\n    ) npl_pct,\n    COALESCE(\n        SUM(\n            CASE\n                WHEN r.loan_id IS NULL THEN b.closing_principal\n                ELSE 0\n            END\n        ),\n        0\n    ) missing_risk_outstanding_vnd\nFROM\n    loan_balance_daily b\n    LEFT JOIN r ON r.loan_id = b.loan_id\n    AND r.rn = 1\nWHERE\n    b.balance_date = '2026-03-31';",
+    "hint": "Không lấy MAX days_past_due toàn lịch sử hay coi VOID là trạng thái hiện tại.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội rủi ro cần một chỉ số mô tả phần dư nợ có số ngày quá hạn cao, đồng thời muốn thấy phần dư nợ còn thiếu thông tin đánh giá.",
+      "task": "Tính tỷ lệ dư nợ thuộc nhóm DPD từ 90 ngày trở lên trên phần danh mục có đánh giá hợp lệ tại 31/03/2026.",
+      "rules": [
+        "Dư nợ lấy closing_principal đúng 31/03. Đánh giá lấy bản VALID mới nhất có as_of_date <= 31/03; trùng ngày chọn risk_id lớn nhất.",
+        "Trong bài, NPL được quy ước là days_past_due >= 90. Đây là định nghĩa mô phỏng để thực hành, không phải kết luận phân loại pháp lý.",
+        "known_outstanding_vnd chỉ gồm dư nợ có bản đánh giá hợp lệ; missing_risk_outstanding_vnd cộng riêng phần còn thiếu đánh giá.",
+        "npl_pct = 100 × npl_outstanding_vnd / known_outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL. Không tự coi khoản thiếu đánh giá là DPD = 0."
+      ],
+      "outputs": [
+        {
+          "name": "known_outstanding_vnd",
+          "description": "Dư nợ của các khoản có đánh giá rủi ro hợp lệ, VND."
+        },
+        {
+          "name": "npl_outstanding_vnd",
+          "description": "Dư nợ có DPD từ 90 ngày trở lên theo quy ước bài, VND."
+        },
+        {
+          "name": "npl_pct",
+          "description": "Dư nợ nhóm DPD từ 90 ngày trên dư nợ có đánh giá hợp lệ, %."
+        },
+        {
+          "name": "missing_risk_outstanding_vnd",
+          "description": "Dư nợ có số dư nhưng chưa có đánh giá hợp lệ, VND."
+        }
+      ],
+      "example": "Có 900 triệu dư nợ được đánh giá, trong đó 90 triệu thuộc DPD từ 90 ngày: npl_pct = 10%. Nếu còn 100 triệu thiếu đánh giá thì báo riêng, không tự thêm vào mẫu số 900 triệu.",
+      "sources": [
+        "loan_balance_daily",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-32",
+    "number": "32",
+    "track": "level-4",
+    "title": "Khoản vay chuyển nhóm quá hạn giữa hai tháng",
+    "concept": "Theo từng cặp delinquency_bucket đầu và cuối kỳ, đếm khoản vay và cộng dư nợ cuối tháng 3.",
+    "instruction": "Đội quản lý muốn xem các khoản vay đã dịch chuyển giữa các nhóm quá hạn như thế nào từ cuối tháng 2 sang cuối tháng 3.\n\nYêu cầu: Theo từng cặp delinquency_bucket đầu và cuối kỳ, đếm khoản vay và cộng dư nợ cuối tháng 3.\n\nKết quả cần có các cột: from_bucket, to_bucket, loans, march_outstanding_vnd.\n\nQuy tắc:\nỞ mỗi mốc 28/02 và 31/03/2026, lấy bản VALID mới nhất không sau mốc; trùng ngày lấy risk_id lớn nhất.\nChỉ khoản vay có đánh giá phù hợp ở cả hai mốc và có bản dư nợ đúng 31/03/2026.\nMỗi khoản vay tính một lần trong một cặp nhóm, kể cả khi nhóm không thay đổi.\nmarch_outstanding_vnd dùng số dư tháng 3, không cộng dư nợ của hai tháng.",
+    "answer": "WITH\n    f AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-02-28'\n    ),\n    t AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    )\nSELECT\n    f.delinquency_bucket from_bucket,\n    t.delinquency_bucket to_bucket,\n    COUNT(*) loans,\n    SUM(b.closing_principal) march_outstanding_vnd\nFROM\n    f\n    JOIN t ON t.loan_id = f.loan_id\n    AND t.rn = 1\n    JOIN loan_balance_daily b ON b.loan_id = f.loan_id\n    AND b.balance_date = '2026-03-31'\nWHERE\n    f.rn = 1\nGROUP BY\n    f.delinquency_bucket,\n    t.delinquency_bucket;",
+    "hint": "Hai mốc thời gian cần hai tập latest-as-of riêng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội quản lý muốn xem các khoản vay đã dịch chuyển giữa các nhóm quá hạn như thế nào từ cuối tháng 2 sang cuối tháng 3.",
+      "task": "Theo từng cặp delinquency_bucket đầu và cuối kỳ, đếm khoản vay và cộng dư nợ cuối tháng 3.",
+      "rules": [
+        "Ở mỗi mốc 28/02 và 31/03/2026, lấy bản VALID mới nhất không sau mốc; trùng ngày lấy risk_id lớn nhất.",
+        "Chỉ khoản vay có đánh giá phù hợp ở cả hai mốc và có bản dư nợ đúng 31/03/2026.",
+        "Mỗi khoản vay tính một lần trong một cặp nhóm, kể cả khi nhóm không thay đổi.",
+        "march_outstanding_vnd dùng số dư tháng 3, không cộng dư nợ của hai tháng."
+      ],
+      "outputs": [
+        {
+          "name": "from_bucket",
+          "description": "Nhóm quá hạn ở mốc cuối tháng 2."
+        },
+        {
+          "name": "to_bucket",
+          "description": "Nhóm quá hạn ở mốc cuối tháng 3."
+        },
+        {
+          "name": "loans",
+          "description": "Số khoản vay thuộc phạm vi của bài."
+        },
+        {
+          "name": "march_outstanding_vnd",
+          "description": "Tổng dư nợ ngày 31/03 của nhóm chuyển trạng thái, VND."
+        }
+      ],
+      "sources": [
+        "loan_balance_daily",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-33",
+    "number": "33",
+    "track": "level-4",
+    "title": "Chất lượng khoản vay theo tháng giải ngân đầu",
+    "concept": "Nhóm khoản vay theo tháng giải ngân đầu tiên, rồi tính số khoản, dư nợ và phần dư nợ có DPD từ 30 trở lên tại 31/03/2026.",
+    "instruction": "Quản lý muốn so sánh chất lượng các nhóm khoản vay bắt đầu giải ngân ở những tháng khác nhau.\n\nYêu cầu: Nhóm khoản vay theo tháng giải ngân đầu tiên, rồi tính số khoản, dư nợ và phần dư nợ có DPD từ 30 trở lên tại 31/03/2026.\n\nKết quả cần có các cột: vintage_month, loans, outstanding_vnd, dpd30plus_vnd, dpd30plus_pct.\n\nQuy tắc:\nvintage_month là tháng của đợt giải ngân sớm nhất trước 01/04/2026, kể cả trước năm 2026.\nChỉ khoản có dư nợ đúng 31/03 và bản đánh giá VALID mới nhất không sau 31/03; trùng ngày lấy risk_id lớn nhất.\ndpd30plus_vnd cộng dư nợ của khoản có days_past_due >= 30. dpd30plus_pct = 100 × phần dư nợ này / dư nợ cả nhóm, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.\nVintage nghĩa là nhóm khoản vay có cùng tháng bắt đầu giải ngân; một khoản giải ngân nhiều đợt vẫn chỉ thuộc một nhóm.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    ),\n    d AS (\n        SELECT\n            loan_id,\n            DATEFROMPARTS(\n                YEAR(MIN(disbursement_date)),\n                MONTH(MIN(disbursement_date)),\n                1\n            ) vintage\n        FROM\n            loan_disbursements\n        WHERE\n            disbursement_date < '2026-04-01'\n        GROUP BY\n            loan_id\n    )\nSELECT\n    d.vintage vintage_month,\n    COUNT(*) loans,\n    SUM(b.closing_principal) outstanding_vnd,\n    SUM(\n        CASE\n            WHEN r.days_past_due >= 30 THEN b.closing_principal\n            ELSE 0\n        END\n    ) dpd30plus_vnd,\n    CAST(\n        100.0 * SUM(\n            CASE\n                WHEN r.days_past_due >= 30 THEN b.closing_principal\n                ELSE 0\n            END\n        ) / NULLIF(SUM(b.closing_principal), 0) AS DECIMAL(18, 2)\n    ) dpd30plus_pct\nFROM\n    d\n    JOIN loan_balance_daily b ON b.loan_id = d.loan_id\n    AND b.balance_date = '2026-03-31'\n    JOIN r ON r.loan_id = d.loan_id\n    AND r.rn = 1\nGROUP BY\n    d.vintage;",
+    "hint": "Một loan nhiều đợt vẫn thuộc duy nhất một vintage theo đợt đầu.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Quản lý muốn so sánh chất lượng các nhóm khoản vay bắt đầu giải ngân ở những tháng khác nhau.",
+      "task": "Nhóm khoản vay theo tháng giải ngân đầu tiên, rồi tính số khoản, dư nợ và phần dư nợ có DPD từ 30 trở lên tại 31/03/2026.",
+      "rules": [
+        "vintage_month là tháng của đợt giải ngân sớm nhất trước 01/04/2026, kể cả trước năm 2026.",
+        "Chỉ khoản có dư nợ đúng 31/03 và bản đánh giá VALID mới nhất không sau 31/03; trùng ngày lấy risk_id lớn nhất.",
+        "dpd30plus_vnd cộng dư nợ của khoản có days_past_due >= 30. dpd30plus_pct = 100 × phần dư nợ này / dư nợ cả nhóm, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+        "Vintage nghĩa là nhóm khoản vay có cùng tháng bắt đầu giải ngân; một khoản giải ngân nhiều đợt vẫn chỉ thuộc một nhóm."
+      ],
+      "outputs": [
+        {
+          "name": "vintage_month",
+          "description": "Tháng giải ngân đầu tiên của nhóm khoản vay."
+        },
+        {
+          "name": "loans",
+          "description": "Số khoản vay thuộc phạm vi của bài."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        },
+        {
+          "name": "dpd30plus_vnd",
+          "description": "Dư nợ có DPD từ 30 ngày trở lên, VND."
+        },
+        {
+          "name": "dpd30plus_pct",
+          "description": "Tỷ trọng dư nợ DPD từ 30 ngày trong nhóm giải ngân, %."
+        }
+      ],
+      "sources": [
+        "loan_disbursements",
+        "loan_balance_daily",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-34",
+    "number": "34",
+    "track": "level-4",
+    "title": "Dự phòng ghi nhận trên dư nợ",
+    "concept": "Theo loan_product, cộng dư nợ, cộng provision_amount phù hợp và tính tỷ lệ dự phòng trên dư nợ.",
+    "instruction": "Bộ phận tài chính cần đối chiếu số dự phòng đã ghi nhận với dư nợ của từng sản phẩm tại cuối tháng.\n\nYêu cầu: Theo loan_product, cộng dư nợ, cộng provision_amount phù hợp và tính tỷ lệ dự phòng trên dư nợ.\n\nKết quả cần có các cột: loan_product, outstanding_vnd, provision_vnd, provision_pct.\n\nQuy tắc:\nChỉ khoản có closing_principal ngày 31/03/2026 và bản loan_risk_history VALID mới nhất không sau 31/03; trùng ngày chọn risk_id lớn nhất.\nDùng provision_amount đã lưu trong bản đánh giá được chọn; không tự áp một bảng tỷ lệ dự phòng khác.\nprovision_pct = 100 × provision_vnd / outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    )\nSELECT\n    l.loan_product,\n    SUM(b.closing_principal) outstanding_vnd,\n    SUM(r.provision_amount) provision_vnd,\n    CAST(\n        100.0 * SUM(r.provision_amount) / NULLIF(SUM(b.closing_principal), 0) AS DECIMAL(18, 2)\n    ) provision_pct\nFROM\n    loans l\n    JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n    AND b.balance_date = '2026-03-31'\n    JOIN r ON r.loan_id = l.loan_id\n    AND r.rn = 1\nGROUP BY\n    l.loan_product;",
+    "hint": "Dự phòng khách hàng trong credit_profiles không tồn tại; nguồn là loan_risk_history.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Bộ phận tài chính cần đối chiếu số dự phòng đã ghi nhận với dư nợ của từng sản phẩm tại cuối tháng.",
+      "task": "Theo loan_product, cộng dư nợ, cộng provision_amount phù hợp và tính tỷ lệ dự phòng trên dư nợ.",
+      "rules": [
+        "Chỉ khoản có closing_principal ngày 31/03/2026 và bản loan_risk_history VALID mới nhất không sau 31/03; trùng ngày chọn risk_id lớn nhất.",
+        "Dùng provision_amount đã lưu trong bản đánh giá được chọn; không tự áp một bảng tỷ lệ dự phòng khác.",
+        "provision_pct = 100 × provision_vnd / outstanding_vnd, làm tròn 2 chữ số thập phân; mẫu số 0 trả NULL."
+      ],
+      "outputs": [
+        {
+          "name": "loan_product",
+          "description": "Loại sản phẩm tín dụng."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        },
+        {
+          "name": "provision_vnd",
+          "description": "Tổng số dự phòng đã ghi nhận của nhóm, VND."
+        },
+        {
+          "name": "provision_pct",
+          "description": "Tỷ lệ dự phòng đã ghi nhận trên dư nợ, %."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_balance_daily",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-35",
+    "number": "35",
+    "track": "level-4",
+    "title": "Đối soát dư nợ với tiền gốc thực thu",
+    "concept": "Với từng bản dư nợ tháng 3, tính tiền giải ngân, tiền gốc thu được cùng ngày, số dư cuối kỳ vọng và chênh lệch.",
+    "instruction": "Đội đối soát muốn kiểm tra số dư gốc cuối ngày bằng dòng tiền từ các nguồn độc lập, thay vì tin lại số tăng giảm ngay trong bản số dư.\n\nYêu cầu: Với từng bản dư nợ tháng 3, tính tiền giải ngân, tiền gốc thu được cùng ngày, số dư cuối kỳ vọng và chênh lệch.\n\nKết quả cần có các cột: loan_id, balance_date, expected_increase_vnd, expected_decrease_vnd, expected_closing_vnd, actual_closing_vnd, gap_vnd.\n\nQuy tắc:\nexpected_increase_vnd cộng loan_disbursements đúng loan_id và đúng ngày. expected_decrease_vnd cộng principal_paid của loan_payments SUCCESS đúng khoản vay và ngày.\nexpected_closing_vnd = opening_principal + expected_increase_vnd − expected_decrease_vnd.\nactual_closing_vnd lấy closing_principal đã lưu; gap_vnd = actual − expected. Nguồn dòng tiền không có thì tính 0.\nGiữ cả dòng khớp và lệch. Không dùng principal_increase hoặc principal_decrease trong chính bản số dư làm nguồn kiểm chứng.",
+    "answer": "WITH\n    d AS (\n        SELECT\n            loan_id,\n            disbursement_date dt,\n            SUM(disbursement_amount) inc\n        FROM\n            loan_disbursements\n        GROUP BY\n            loan_id,\n            disbursement_date\n    ),\n    p AS (\n        SELECT\n            loan_id,\n            payment_date dt,\n            SUM(principal_paid) dec\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n        GROUP BY\n            loan_id,\n            payment_date\n    )\nSELECT\n    b.loan_id,\n    b.balance_date,\n    COALESCE(d.inc, 0) expected_increase_vnd,\n    COALESCE(p.dec, 0) expected_decrease_vnd,\n    b.opening_principal + COALESCE(d.inc, 0) - COALESCE(p.dec, 0) expected_closing_vnd,\n    b.closing_principal actual_closing_vnd,\n    b.closing_principal - b.opening_principal - COALESCE(d.inc, 0) + COALESCE(p.dec, 0) gap_vnd\nFROM\n    loan_balance_daily b\n    LEFT JOIN d ON d.loan_id = b.loan_id\n    AND d.dt = b.balance_date\n    LEFT JOIN p ON p.loan_id = b.loan_id\n    AND p.dt = b.balance_date\nWHERE\n    b.balance_date >= '2026-03-01'\n    AND b.balance_date < '2026-04-01';",
+    "hint": "Không tin lại principal_increase/decrease trong chính snapshot để tự chứng minh snapshot đúng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội đối soát muốn kiểm tra số dư gốc cuối ngày bằng dòng tiền từ các nguồn độc lập, thay vì tin lại số tăng giảm ngay trong bản số dư.",
+      "task": "Với từng bản dư nợ tháng 3, tính tiền giải ngân, tiền gốc thu được cùng ngày, số dư cuối kỳ vọng và chênh lệch.",
+      "rules": [
+        "expected_increase_vnd cộng loan_disbursements đúng loan_id và đúng ngày. expected_decrease_vnd cộng principal_paid của loan_payments SUCCESS đúng khoản vay và ngày.",
+        "expected_closing_vnd = opening_principal + expected_increase_vnd − expected_decrease_vnd.",
+        "actual_closing_vnd lấy closing_principal đã lưu; gap_vnd = actual − expected. Nguồn dòng tiền không có thì tính 0.",
+        "Giữ cả dòng khớp và lệch. Không dùng principal_increase hoặc principal_decrease trong chính bản số dư làm nguồn kiểm chứng."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "balance_date",
+          "description": "Ngày lưu số dư."
+        },
+        {
+          "name": "expected_increase_vnd",
+          "description": "Tiền giải ngân từ nguồn độc lập trong đúng ngày, VND."
+        },
+        {
+          "name": "expected_decrease_vnd",
+          "description": "Tiền gốc thu thành công từ nguồn thanh toán trong đúng ngày, VND."
+        },
+        {
+          "name": "expected_closing_vnd",
+          "description": "Số dư cuối ngày tính lại từ đầu ngày và dòng tiền, VND."
+        },
+        {
+          "name": "actual_closing_vnd",
+          "description": "Số dư cuối ngày thực tế được ghi trong nguồn số dư, VND."
+        },
+        {
+          "name": "gap_vnd",
+          "description": "Số dư thực tế trừ số dư tính lại; có thể âm hoặc dương, VND."
+        }
+      ],
+      "sources": [
+        "loan_disbursements",
+        "loan_payments",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-36",
+    "number": "36",
+    "track": "level-4",
+    "title": "Bảng điều hành chi nhánh không nhân dòng",
+    "concept": "Tổng hợp các chỉ tiêu thành một dòng cho mỗi branch_id có trong loans.",
+    "instruction": "Giám đốc chi nhánh cần xem cùng lúc số hợp đồng, dư nợ, tiền quá hạn còn thiếu và giá trị tài sản bảo đảm.\n\nYêu cầu: Tổng hợp các chỉ tiêu thành một dòng cho mỗi branch_id có trong loans.\n\nKết quả cần có các cột: branch_id, loans, outstanding_vnd, overdue_vnd, collateral_vnd.\n\nQuy tắc:\nloans đếm mọi hợp đồng. outstanding_vnd lấy dư nợ đúng 31/03/2026; chưa có bản số dư thì tính 0.\noverdue_vnd là tổng phần thiếu của các kỳ due_date < 31/03, sau khi trừ payment_amount SUCCESS trước 01/04; chỉ kỳ còn thiếu.\ncollateral_vnd cộng tài sản ACTIVE có valuation_date <= 31/03/2026.\nMỗi nguồn cần được gộp về khoản vay trước khi tổng hợp chi nhánh; tránh để nhiều kỳ trả, thanh toán và tài sản nhân tiền của nhau.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    ),\n    o AS (\n        SELECT\n            s.loan_id,\n            SUM(s.total_due - COALESCE(p.paid, 0)) amt\n        FROM\n            loan_payment_schedule s\n            LEFT JOIN p ON p.schedule_id = s.schedule_id\n        WHERE\n            s.due_date < '2026-03-31'\n            AND s.total_due > COALESCE(p.paid, 0)\n        GROUP BY\n            s.loan_id\n    ),\n    c AS (\n        SELECT\n            loan_id,\n            SUM(asset_value) amt\n        FROM\n            collaterals\n        WHERE\n            status = 'ACTIVE'\n            AND valuation_date <= '2026-03-31'\n        GROUP BY\n            loan_id\n    )\nSELECT\n    l.branch_id,\n    COUNT(*) loans,\n    SUM(COALESCE(b.closing_principal, 0)) outstanding_vnd,\n    SUM(COALESCE(o.amt, 0)) overdue_vnd,\n    SUM(COALESCE(c.amt, 0)) collateral_vnd\nFROM\n    loans l\n    LEFT JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n    AND b.balance_date = '2026-03-31'\n    LEFT JOIN o ON o.loan_id = l.loan_id\n    LEFT JOIN c ON c.loan_id = l.loan_id\nGROUP BY\n    l.branch_id;",
+    "hint": "Các nguồn nhiều dòng phải tổng hợp về một dòng/loan trước khi nối.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Giám đốc chi nhánh cần xem cùng lúc số hợp đồng, dư nợ, tiền quá hạn còn thiếu và giá trị tài sản bảo đảm.",
+      "task": "Tổng hợp các chỉ tiêu thành một dòng cho mỗi branch_id có trong loans.",
+      "rules": [
+        "loans đếm mọi hợp đồng. outstanding_vnd lấy dư nợ đúng 31/03/2026; chưa có bản số dư thì tính 0.",
+        "overdue_vnd là tổng phần thiếu của các kỳ due_date < 31/03, sau khi trừ payment_amount SUCCESS trước 01/04; chỉ kỳ còn thiếu.",
+        "collateral_vnd cộng tài sản ACTIVE có valuation_date <= 31/03/2026.",
+        "Mỗi nguồn cần được gộp về khoản vay trước khi tổng hợp chi nhánh; tránh để nhiều kỳ trả, thanh toán và tài sản nhân tiền của nhau."
+      ],
+      "outputs": [
+        {
+          "name": "branch_id",
+          "description": "Mã chi nhánh."
+        },
+        {
+          "name": "loans",
+          "description": "Số khoản vay thuộc phạm vi của bài."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        },
+        {
+          "name": "overdue_vnd",
+          "description": "Tổng phần tiền còn thiếu của các kỳ quá hạn phù hợp, VND."
+        },
+        {
+          "name": "collateral_vnd",
+          "description": "Tổng giá trị tài sản bảo đảm hợp lệ, VND."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_payment_schedule",
+        "loan_payments",
+        "collaterals",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-37",
+    "number": "37",
+    "track": "level-4",
+    "title": "Lịch thu tiền còn lại trong tháng tư",
+    "concept": "Chia những kỳ tháng 4 còn thiếu tiền thành các khoảng bảy ngày từ 01/04/2026; tính tiền còn thiếu và số kỳ trong từng khoảng.",
+    "instruction": "Đội chăm sóc cần lịch số tiền còn phải thu trong tháng 4 sau khi đã trừ các khoản khách trả trước.\n\nYêu cầu: Chia những kỳ tháng 4 còn thiếu tiền thành các khoảng bảy ngày từ 01/04/2026; tính tiền còn thiếu và số kỳ trong từng khoảng.\n\nKết quả cần có các cột: week_start, remaining_due_vnd, schedules.\n\nQuy tắc:\nChọn due_date từ 01/04 đến trước 01/05/2026.\nTiền đã trả chỉ gồm payment_amount SUCCESS có payment_date < 01/04/2026, phân bổ đúng kỳ. Chỉ giữ kỳ có total_due lớn hơn số đã trả.\nKhoảng tuần bắt đầu 01/04, 08/04, 15/04, 22/04 và 29/04; không phụ thuộc DATEFIRST.\nremaining_due_vnd cộng phần thiếu; schedules đếm kỳ, không đếm lần thanh toán. Chỉ trả về khoảng còn kỳ thiếu tiền.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    )\nSELECT\n    DATEADD(\n        day,\n        7 * (DATEDIFF(day, '2026-04-01', s.due_date) / 7),\n        CAST('2026-04-01' AS DATE)\n    ) week_start,\n    SUM(s.total_due - COALESCE(p.paid, 0)) remaining_due_vnd,\n    COUNT(*) schedules\nFROM\n    loan_payment_schedule s\n    LEFT JOIN p ON p.schedule_id = s.schedule_id\nWHERE\n    s.due_date >= '2026-04-01'\n    AND s.due_date < '2026-05-01'\n    AND s.total_due > COALESCE(p.paid, 0)\nGROUP BY\n    DATEADD(\n        day,\n        7 * (DATEDIFF(day, '2026-04-01', s.due_date) / 7),\n        CAST('2026-04-01' AS DATE)\n    );",
+    "hint": "Không trừ tiền thanh toán tương lai dù nó đã có trong dữ liệu mô phỏng.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc cần lịch số tiền còn phải thu trong tháng 4 sau khi đã trừ các khoản khách trả trước.",
+      "task": "Chia những kỳ tháng 4 còn thiếu tiền thành các khoảng bảy ngày từ 01/04/2026; tính tiền còn thiếu và số kỳ trong từng khoảng.",
+      "rules": [
+        "Chọn due_date từ 01/04 đến trước 01/05/2026.",
+        "Tiền đã trả chỉ gồm payment_amount SUCCESS có payment_date < 01/04/2026, phân bổ đúng kỳ. Chỉ giữ kỳ có total_due lớn hơn số đã trả.",
+        "Khoảng tuần bắt đầu 01/04, 08/04, 15/04, 22/04 và 29/04; không phụ thuộc DATEFIRST.",
+        "remaining_due_vnd cộng phần thiếu; schedules đếm kỳ, không đếm lần thanh toán. Chỉ trả về khoảng còn kỳ thiếu tiền."
+      ],
+      "outputs": [
+        {
+          "name": "week_start",
+          "description": "Ngày bắt đầu khoảng tuần theo quy tắc trong đề."
+        },
+        {
+          "name": "remaining_due_vnd",
+          "description": "Tổng nghĩa vụ đến hạn còn thiếu sau khi trừ tiền đã trả phù hợp, VND."
+        },
+        {
+          "name": "schedules",
+          "description": "Số kỳ trả nợ còn thiếu tiền trong khoảng tuần."
+        }
+      ],
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-38",
+    "number": "38",
+    "track": "level-4",
+    "title": "Khách hàng có nhiều khoản vay và rủi ro hỗn hợp",
+    "concept": "Với mọi khách, tổng hợp số khoản có dư nợ ngày báo cáo, tổng dư nợ, DPD lớn nhất đã biết và số khoản thiếu đánh giá.",
+    "instruction": "Đội chăm sóc cần bức tranh theo khách vì một người có thể có nhiều khoản vay với tình trạng rủi ro khác nhau.\n\nYêu cầu: Với mọi khách, tổng hợp số khoản có dư nợ ngày báo cáo, tổng dư nợ, DPD lớn nhất đã biết và số khoản thiếu đánh giá.\n\nKết quả cần có các cột: customer_id, loans, outstanding_vnd, max_known_dpd, missing_risk_loans.\n\nQuy tắc:\nChỉ đếm loans có bản closing_principal đúng 31/03/2026.\nĐánh giá của từng khoản là bản VALID mới nhất không sau 31/03, trùng ngày lấy risk_id lớn nhất.\nmax_known_dpd chỉ lấy từ các khoản có đánh giá. missing_risk_loans đếm riêng khoản có bản dư nợ nhưng thiếu đánh giá.\nKhách không có khoản phù hợp vẫn xuất hiện: số khoản và tiền bằng 0, max_known_dpd là NULL. Không tính khách chưa vay thành một khoản thiếu đánh giá.",
+    "answer": "WITH\n    r AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY\n                    loan_id\n                ORDER BY\n                    as_of_date DESC,\n                    risk_id DESC\n            ) rn\n        FROM\n            loan_risk_history\n        WHERE\n            status = 'VALID'\n            AND as_of_date <= '2026-03-31'\n    ),\n    x AS (\n        SELECT\n            l.customer_id,\n            l.loan_id,\n            b.closing_principal,\n            r.days_past_due\n        FROM\n            loans l\n            JOIN loan_balance_daily b ON b.loan_id = l.loan_id\n            AND b.balance_date = '2026-03-31'\n            LEFT JOIN r ON r.loan_id = l.loan_id\n            AND r.rn = 1\n    )\nSELECT\n    c.customer_id,\n    COUNT(x.loan_id) loans,\n    COALESCE(SUM(x.closing_principal), 0) outstanding_vnd,\n    MAX(x.days_past_due) max_known_dpd,\n    SUM(\n        CASE\n            WHEN x.loan_id IS NOT NULL\n            AND x.days_past_due IS NULL THEN 1\n            ELSE 0\n        END\n    ) missing_risk_loans\nFROM\n    customers c\n    LEFT JOIN x ON x.customer_id = c.customer_id\nGROUP BY\n    c.customer_id;",
+    "hint": "Khách chưa vay không phải là một khoản vay thiếu risk.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội chăm sóc cần bức tranh theo khách vì một người có thể có nhiều khoản vay với tình trạng rủi ro khác nhau.",
+      "task": "Với mọi khách, tổng hợp số khoản có dư nợ ngày báo cáo, tổng dư nợ, DPD lớn nhất đã biết và số khoản thiếu đánh giá.",
+      "rules": [
+        "Chỉ đếm loans có bản closing_principal đúng 31/03/2026.",
+        "Đánh giá của từng khoản là bản VALID mới nhất không sau 31/03, trùng ngày lấy risk_id lớn nhất.",
+        "max_known_dpd chỉ lấy từ các khoản có đánh giá. missing_risk_loans đếm riêng khoản có bản dư nợ nhưng thiếu đánh giá.",
+        "Khách không có khoản phù hợp vẫn xuất hiện: số khoản và tiền bằng 0, max_known_dpd là NULL. Không tính khách chưa vay thành một khoản thiếu đánh giá."
+      ],
+      "outputs": [
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "loans",
+          "description": "Số khoản vay thuộc phạm vi của bài."
+        },
+        {
+          "name": "outstanding_vnd",
+          "description": "Tổng dư nợ gốc tại ngày báo cáo, VND."
+        },
+        {
+          "name": "max_known_dpd",
+          "description": "DPD lớn nhất trong các khoản có đánh giá; chưa có giá trị thì NULL."
+        },
+        {
+          "name": "missing_risk_loans",
+          "description": "Số khoản có bản dư nợ nhưng thiếu đánh giá rủi ro hợp lệ."
+        }
+      ],
+      "sources": [
+        "customers",
+        "loans",
+        "loan_balance_daily",
+        "loan_risk_history"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-39",
+    "number": "39",
+    "track": "level-4",
+    "title": "Số ngày quá hạn đã lưu có khớp số tự tính?",
+    "concept": "Với mỗi khoản có số dư ngày 31/03/2026, tính lại DPD và chênh lệch so với days_past_due đã lưu.",
+    "instruction": "Đội dữ liệu muốn kiểm tra số ngày quá hạn lưu trong bản dư nợ có khớp với lịch và tiền trả hay không.\n\nYêu cầu: Với mỗi khoản có số dư ngày 31/03/2026, tính lại DPD và chênh lệch so với days_past_due đã lưu.\n\nKết quả cần có các cột: loan_id, snapshot_dpd, calculated_dpd, dpd_gap.\n\nQuy tắc:\nTìm kỳ due_date <= 31/03 còn thiếu total_due sau tổng payment_amount SUCCESS trước 01/04/2026.\ncalculated_dpd là số ngày từ kỳ còn thiếu sớm nhất đến 31/03; không còn kỳ thiếu thì bằng 0.\nsnapshot_dpd lấy days_past_due từ bản dư nợ ngày 31/03; dpd_gap = snapshot_dpd − calculated_dpd.\nGiữ cả khoản khớp và lệch; không thay số DPD trong bản dư nợ bằng đánh giá rủi ro ở nguồn khác.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    ),\n    u AS (\n        SELECT\n            s.loan_id,\n            MIN(s.due_date) dt\n        FROM\n            loan_payment_schedule s\n            LEFT JOIN p ON p.schedule_id = s.schedule_id\n        WHERE\n            s.due_date <= '2026-03-31'\n            AND s.total_due > COALESCE(p.paid, 0)\n        GROUP BY\n            s.loan_id\n    )\nSELECT\n    b.loan_id,\n    b.days_past_due snapshot_dpd,\n    COALESCE(DATEDIFF(day, u.dt, '2026-03-31'), 0) calculated_dpd,\n    b.days_past_due - COALESCE(DATEDIFF(day, u.dt, '2026-03-31'), 0) dpd_gap\nFROM\n    loan_balance_daily b\n    LEFT JOIN u ON u.loan_id = b.loan_id\nWHERE\n    b.balance_date = '2026-03-31';",
+    "hint": "Mốc so sánh là ngày snapshot, không phải ngày risk mới nhất có thể sớm hơn.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": false,
+    "brief": {
+      "scenario": "Đội dữ liệu muốn kiểm tra số ngày quá hạn lưu trong bản dư nợ có khớp với lịch và tiền trả hay không.",
+      "task": "Với mỗi khoản có số dư ngày 31/03/2026, tính lại DPD và chênh lệch so với days_past_due đã lưu.",
+      "rules": [
+        "Tìm kỳ due_date <= 31/03 còn thiếu total_due sau tổng payment_amount SUCCESS trước 01/04/2026.",
+        "calculated_dpd là số ngày từ kỳ còn thiếu sớm nhất đến 31/03; không còn kỳ thiếu thì bằng 0.",
+        "snapshot_dpd lấy days_past_due từ bản dư nợ ngày 31/03; dpd_gap = snapshot_dpd − calculated_dpd.",
+        "Giữ cả khoản khớp và lệch; không thay số DPD trong bản dư nợ bằng đánh giá rủi ro ở nguồn khác."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "snapshot_dpd",
+          "description": "Số ngày quá hạn đã lưu trong bản dư nợ ngày 31/03/2026."
+        },
+        {
+          "name": "calculated_dpd",
+          "description": "Số ngày quá hạn tự tính từ lịch và tiền đã trả tại 31/03/2026."
+        },
+        {
+          "name": "dpd_gap",
+          "description": "DPD đã lưu trừ DPD tự tính."
+        }
+      ],
+      "sources": [
+        "loan_payment_schedule",
+        "loan_payments",
+        "loan_balance_daily"
+      ]
+    }
+  },
+  {
+    "id": "sql-credit-40",
+    "number": "40",
+    "track": "level-4",
+    "title": "Ưu tiên rà soát kỳ quá hạn còn thiếu",
+    "concept": "Gộp các kỳ quá hạn còn thiếu theo khoản vay, tính tổng thiếu và DPD rồi sắp thứ tự rà soát.",
+    "instruction": "Đội thu hồi cần một danh sách khoản vay còn thiếu tiền quá hạn, có thứ tự để chia việc trong ca.\n\nYêu cầu: Gộp các kỳ quá hạn còn thiếu theo khoản vay, tính tổng thiếu và DPD rồi sắp thứ tự rà soát.\n\nKết quả cần có các cột: loan_id, customer_id, overdue_vnd, oldest_unpaid_due, calculated_dpd, review_rank.\n\nQuy tắc:\nChỉ kỳ due_date < 31/03/2026 còn thiếu total_due sau payment_amount SUCCESS trước 01/04.\noverdue_vnd là tổng phần thiếu; oldest_unpaid_due là ngày đến hạn sớm nhất còn thiếu; calculated_dpd tính từ ngày đó đến 31/03.\nƯu tiên DPD giảm dần, rồi tiền thiếu giảm dần, rồi loan_id tăng dần; review_rank bắt đầu từ 1 và không trùng.\nTrả các dòng theo review_rank tăng dần. Danh sách phục vụ rà soát, không tự đưa ra quyết định tín dụng.",
+    "answer": "WITH\n    p AS (\n        SELECT\n            schedule_id,\n            SUM(payment_amount) paid\n        FROM\n            loan_payments\n        WHERE\n            status = 'SUCCESS'\n            AND payment_date < '2026-04-01'\n        GROUP BY\n            schedule_id\n    ),\n    x AS (\n        SELECT\n            s.loan_id,\n            SUM(s.total_due - COALESCE(p.paid, 0)) overdue_vnd,\n            MIN(s.due_date) oldest_unpaid_due,\n            DATEDIFF(day, MIN(s.due_date), '2026-03-31') dpd\n        FROM\n            loan_payment_schedule s\n            LEFT JOIN p ON p.schedule_id = s.schedule_id\n        WHERE\n            s.due_date < '2026-03-31'\n            AND s.total_due > COALESCE(p.paid, 0)\n        GROUP BY\n            s.loan_id\n    )\nSELECT\n    x.loan_id,\n    l.customer_id,\n    x.overdue_vnd,\n    x.oldest_unpaid_due,\n    x.dpd calculated_dpd,\n    ROW_NUMBER() OVER (\n        ORDER BY\n            x.dpd DESC,\n            x.overdue_vnd DESC,\n            x.loan_id\n    ) review_rank\nFROM\n    x\n    JOIN loans l ON l.loan_id = x.loan_id\nORDER BY\n    review_rank;",
+    "hint": "Không ghép payment và collateral trực tiếp vào các kỳ thiếu để tính ưu tiên.",
+    "starter": "-- Đọc đề, xác định ngày báo cáo và mức chi tiết trước khi JOIN.\n",
+    "engine": "sqlserver",
+    "datasetId": "credit",
+    "tables": [
+      "customers",
+      "credit_profiles",
+      "loans",
+      "loan_disbursements",
+      "loan_payment_schedule",
+      "loan_payments",
+      "collaterals",
+      "loan_balance_daily",
+      "loan_risk_history"
+    ],
+    "ordered": true,
+    "brief": {
+      "scenario": "Đội thu hồi cần một danh sách khoản vay còn thiếu tiền quá hạn, có thứ tự để chia việc trong ca.",
+      "task": "Gộp các kỳ quá hạn còn thiếu theo khoản vay, tính tổng thiếu và DPD rồi sắp thứ tự rà soát.",
+      "rules": [
+        "Chỉ kỳ due_date < 31/03/2026 còn thiếu total_due sau payment_amount SUCCESS trước 01/04.",
+        "overdue_vnd là tổng phần thiếu; oldest_unpaid_due là ngày đến hạn sớm nhất còn thiếu; calculated_dpd tính từ ngày đó đến 31/03.",
+        "Ưu tiên DPD giảm dần, rồi tiền thiếu giảm dần, rồi loan_id tăng dần; review_rank bắt đầu từ 1 và không trùng.",
+        "Trả các dòng theo review_rank tăng dần. Danh sách phục vụ rà soát, không tự đưa ra quyết định tín dụng."
+      ],
+      "outputs": [
+        {
+          "name": "loan_id",
+          "description": "Mã khoản vay."
+        },
+        {
+          "name": "customer_id",
+          "description": "Mã khách hàng."
+        },
+        {
+          "name": "overdue_vnd",
+          "description": "Tổng phần tiền còn thiếu của các kỳ quá hạn phù hợp, VND."
+        },
+        {
+          "name": "oldest_unpaid_due",
+          "description": "Ngày đến hạn sớm nhất còn thiếu tiền; không có thì NULL."
+        },
+        {
+          "name": "calculated_dpd",
+          "description": "Số ngày quá hạn tự tính từ lịch và tiền đã trả tại 31/03/2026."
+        },
+        {
+          "name": "review_rank",
+          "description": "Số thứ tự rà soát không trùng theo thứ tự ưu tiên trong đề."
+        }
+      ],
+      "sources": [
+        "loans",
+        "loan_payment_schedule",
+        "loan_payments"
+      ]
+    }
+  }
+]

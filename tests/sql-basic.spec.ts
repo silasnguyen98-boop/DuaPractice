@@ -10,13 +10,13 @@ async function setup(page: Page, progress: object[] = []) {
   await page.route('**/api/auth/access', route => route.fulfill({json:{allowed:true}}))
   await page.route('**/api/learning/progress', route => route.fulfill({json:{progress}}))
 }
-test('SQL Basic replaces legacy practice with 120 exercises in 12 groups', () => {
-  expect(sqlLessons).toHaveLength(120)
-  expect(sqlTracks).toHaveLength(12)
-  expect(new Set(sqlLessons.map(l=>l.id)).size).toBe(120)
-  expect(sqlTracks.map(t=>sqlLessons.filter(l=>l.track===t.id).length)).toEqual([10,12,8,8,10,10,10,10,12,12,8,10])
+test('SQL Basic replaces legacy practice with 128 exercises with a beginner introduction', () => {
+  expect(sqlLessons).toHaveLength(128)
+  expect(sqlTracks).toHaveLength(13)
+  expect(new Set(sqlLessons.map(l=>l.id)).size).toBe(128)
+  expect(sqlTracks.map(t=>sqlLessons.filter(l=>l.track===t.id).length)).toEqual([8,8,12,8,9,10,10,11,10,11,13,8,10])
   expect(sqlLessons.every(l=>l.id.startsWith('sql-basic-'))).toBe(true)
-  expect(practiceCatalog.find(c=>c.id==='sql-basic')?.lessons).toHaveLength(120)
+  expect(practiceCatalog.find(c=>c.id==='sql-basic')?.lessons).toHaveLength(128)
   for (const lesson of sqlLessons) expect(getSqlFixtures(lesson)).toHaveLength(4)
 })
 
@@ -30,6 +30,7 @@ test('all SQL answers execute on four fixtures and unfinished starters fail', as
     const failures:string[]=[]
     for (const lesson of lessons) {
       try {
+        if(lesson.example?.split('\n').some(line=>line.trim()&&!line.trim().startsWith('--')))await executeSql(lesson.example,lesson,false)
         const result=await executeSql(lesson.answer,lesson,true)
         if (result.tests.length!==4 || result.tests.some((t:{passed:boolean})=>!t.passed)) failures.push(lesson.id+': answer failed '+JSON.stringify(result.tests))
         const starter=await executeSql(lesson.starter,lesson,true)
@@ -85,17 +86,17 @@ for (const width of [1440,390]) test(`SQL basic navigation and query grading at 
   })
   await page.setViewportSize({width,height:1000})
   await page.goto('/practice?subject=sql')
-  await page.getByRole('link',{name:'SQL Cơ bản · 120 bài học',exact:true}).click()
-  await expect(page.locator('.lesson-panel h1')).toHaveText('Danh sách khách hàng')
+  await page.getByRole('link',{name:'Thực chiến SQL cơ bản · 128 bài học',exact:true}).click()
+  await expect(page.locator('.lesson-panel h1')).toHaveText('Đọc bảng khách hàng')
   const groups=page.locator(width>850?'.track-link':'.track-tabs button')
-  await expect(groups).toHaveCount(12)
-  for(let i=0;i<12;i++){
+  await expect(groups).toHaveCount(13)
+  for(let i=0;i<13;i++){
     await groups.nth(i).click()
     await expect(page.locator('.lesson-panel h1')).toHaveText(sqlLessons.find(l=>l.track===sqlTracks[i].id)!.title)
   }
   await page.reload()
   await expect(page.locator('.lesson-panel h1')).toHaveText('Top ba khách theo doanh thu Paid')
-  await expect(page.locator('.lesson-count')).toContainText('/ 120')
+  await expect(page.locator('.lesson-count')).toContainText('/ 128')
   const answer=sqlLessons.find(l=>l.id==='sql-basic-mixed-01')!.answer
   const editor=page.getByRole('textbox',{name:'Mã SQL',exact:true})
   await editor.click(); await editor.press('ControlOrMeta+A'); await page.keyboard.insertText(answer)
@@ -113,8 +114,33 @@ test('legacy SQL IDs do not complete new exercises; new draft resumes',async({pa
   await setup(page,[{course:'practice/sql',lesson:'sql-select',completed:true,updatedAt:900},{course:'practice/sql',lesson:lesson.id,completed:false,code:lesson.answer,updatedAt:100}])
   await page.goto('/practice/sql?lesson=sql-select')
   await expect(page.locator('.lesson-panel h1')).toHaveText(lesson.title)
-  await expect(page.locator('.sidebar-heading')).toContainText('0/120')
+  await expect(page.locator('.sidebar-heading')).toContainText('0/128')
   await expect(page.getByRole('textbox',{name:'Mã SQL',exact:true})).toContainText('FULL OUTER JOIN')
   await page.getByRole('button',{name:'Kiểm tra bài',exact:true}).click()
   await expect(page.locator('.test-score')).toHaveText('4/4')
+})
+
+test('beginner sequence introduces prerequisites before exercises that use them',()=>{
+ const groupIndex=(id:string)=>sqlTracks.findIndex(t=>t.id===sqlLessons.find(l=>l.id===id)?.track)
+ expect(sqlLessons.slice(0,8).every(l=>l.track==='intro')).toBe(true)
+ expect(groupIndex('sql-basic-select-08')).toBe(groupIndex('sql-basic-order-01'))
+ expect(groupIndex('sql-basic-order-06')).toBe(groupIndex('sql-basic-case-null-01'))
+ expect(groupIndex('sql-basic-group-having-03')).toBe(groupIndex('sql-basic-join-01'))
+ const groupsBeforeJoin=sqlTracks.slice(0,sqlTracks.findIndex(t=>t.id==='join')).map(t=>t.id)
+ expect(sqlLessons.filter(l=>groupsBeforeJoin.includes(l.track)).every(l=>!(/\bJOIN\b/i.test(l.answer)))).toBe(true)
+ expect(sqlLessons.every(l=>l.explanation&&l.example&&!l.starter.includes('SELECT 1;'))).toBe(true)
+})
+
+test('new learners can run the starting query, see fewer columns and finish the first exercise',async({page})=>{
+ await setup(page)
+ await page.goto('/practice/sql?lesson=sql-basic-intro-01')
+ await expect(page.getByRole('heading',{name:'Bước nhỏ hôm nay'})).toBeVisible()
+ await expect(page.locator('.sql-before-practice')).toContainText(/mỗi dòng là một khách hàng/i)
+ const editor=page.getByRole('textbox',{name:'Mã SQL',exact:true})
+ await expect(editor).toContainText('SELECT CustomerID FROM Customers;')
+ await page.getByRole('button',{name:'Chạy truy vấn',exact:true}).click()
+ await expect(page.locator('.output-panel')).toContainText('CustomerID')
+ await editor.click();await editor.press('ControlOrMeta+A');await page.keyboard.insertText('SELECT * FROM Customers;')
+ await page.getByRole('button',{name:'Kiểm tra bài',exact:true}).click()
+ await expect(page.locator('.test-score')).toHaveText('4/4')
 })

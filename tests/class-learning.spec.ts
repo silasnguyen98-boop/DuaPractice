@@ -144,7 +144,7 @@ for (const initialStatus of ['new','approved','rejected','error']) {
     await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[{id:course,title:'Lớp DA08 · Tháng 10/2026',path:'/courses#binh-dan-hoc-data',mode:'approval',participantCount:2,participantAvatars:[]}]}}))
     await page.route('**/api/learning/enrollments',async r=>{
       if(r.request().method()==='PUT') {
-        expect(r.request().postDataJSON()).toEqual({course,zaloPhone:'0912 345 678',availability:'Thứ 2 + Thứ 5'})
+        expect(r.request().postDataJSON()).toEqual({course,zaloPhone:'0912 345 678'})
         submitted++
         if(status==='error') return r.fulfill({status:503,json:{error:'Chưa ghi danh được. Vui lòng thử lại.'}})
         status='pending'
@@ -170,7 +170,7 @@ for (const initialStatus of ['new','approved','rejected','error']) {
       await expect(page.getByRole('alert')).toContainText('SĐT Zalo Việt Nam hợp lệ')
       expect(submitted).toBe(0)
       await page.getByRole('textbox',{name:'Để lại SĐT Zalo (liên hệ)'}).fill('0912 345 678')
-      await page.getByRole('radio',{name:'Thứ 2 + Thứ 5',exact:true}).check()
+      await expect(page.getByRole('radio')).toHaveCount(0)
       if(initialStatus==='new') await page.screenshot({path:'/tmp/zalo-enrollment-form.png',fullPage:true})
       await page.getByRole('button',{name:'Xác nhận ghi danh'}).click()
       await expect.poll(()=>submitted).toBe(1)

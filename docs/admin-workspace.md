@@ -40,3 +40,11 @@ Trước triển khai migration, tạo snapshot SQLite nhất quán trong volume
 Admin có nút Xóa trong Chờ duyệt và Ghi danh lớp học, kèm xác nhận tên/email và lớp. `DELETE /api/admin/enrollments` nhận `{course,userId}`, kiểm tra phiên admin hiện tại và origin. Chỉ xóa bản ghi của cặp tài khoản/lớp đó (gồm thông tin liên hệ đi kèm), giữ tài khoản, tiến độ và các lớp khác. Quyền học lớp bị thu hồi; người học có thể ghi danh lại theo chính sách hiện tại. Xóa và sự kiện `enrollment.deleted` được lưu trong một transaction. Yêu cầu không tồn tại trả 404. Danh sách và thống kê được tải lại sau thành công.
 
 Kiểm tra: Node 24 chạy `node --test server/delete-enrollment.test.mjs`; `npx playwright test tests/delete-enrollment.spec.ts` kiểm tra hủy/xác nhận, lỗi rồi thử lại ở hai màn hình quản trị.
+
+### Chỉnh sửa nội dung tự học
+
+Mở `/admin?tab=lesson-content` (Nội dung tự học), chọn lớp và bài, sửa trực tiếp trong một vùng soạn thảo toàn bài rồi bấm **Lưu nội dung bài học**. Tiêu đề, đoạn văn và code nằm liền nhau; không tách tab hoặc ô nhập. Enter để xuống dòng; Ctrl/Cmd + Z để hoàn tác; có nút làm lại và xem trước. Từ quản lý lớp cũng có link mở editor của đúng lớp. Nút Xem bài học mở tab mới để kiểm tra. Bản sửa được lưu theo mã lớp/bài trong bảng `lesson_content_edits` của volume SQLite; build lại không ghi đè. Giữ nguyên ID, thứ tự bài, ghi danh và tiến độ. Đây là chỉnh sửa các trường văn bản hiện có, không phải trình thêm/xóa bài hay chỉnh mã các minh họa tương tác.
+
+API admin chỉ dành cho admin, kiểm tra origin khi lưu, whitelist đường dẫn trường từ nội dung nguồn, kiểm tra phiên bản để tránh ghi đè giữa hai phiên, ghi nhật ký `lesson.updated`. Khi báo xung đột dùng Tải lại nội dung rồi chỉnh lại. API trang học kiểm tra quyền lớp và gói tài khoản. Danh mục nguồn `server/lesson-content-catalog.json` được sinh từ nguồn bài học trong bước build, không chứa các bản sửa runtime.
+
+Kiểm tra: `node --test server/lesson-content.test.mjs` (Node 22.13+), `npx playwright test tests/admin-lesson-content.spec.ts`.

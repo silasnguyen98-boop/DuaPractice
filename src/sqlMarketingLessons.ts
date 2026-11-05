@@ -1,6 +1,6 @@
 import type {SqlLesson} from './sqlLessons'
 import data from './sqlMarketingLessons.json' with {type:'json'}
-export const sqlMarketingTitle='Thực hành SQL trên bộ dữ liệu Marketing'
+export const sqlMarketingTitle='Thực chiến SQL trên bộ dữ liệu Marketing'
 export const sqlMarketingLessons:SqlLesson[]=data
 export const sqlMarketingTracks=[
  {id:'level-1',title:'Cấp độ 1 · Dễ',description:'Làm quen với dữ liệu: chọn, lọc, sắp xếp và tổng hợp.'},

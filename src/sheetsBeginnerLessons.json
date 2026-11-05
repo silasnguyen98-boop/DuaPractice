@@ -1,0 +1,574 @@
+[
+  {
+    "id": "sheets-01",
+    "category": "Làm quen với bảng tính",
+    "title": "Bắt đầu với Google Sheets: ô, hàng, cột và phép tính đầu tiên",
+    "intro": "Bạn chưa cần biết phân tích dữ liệu hay lập trình. Hãy bắt đầu bằng việc mở một bảng tính, nhập vài con số và tính một tổng.",
+    "goal": "Tạo được file, nhận ra địa chỉ ô và dùng SUM để cộng ba số.",
+    "needs": "Một tài khoản Google và trình duyệt trên máy tính.",
+    "sections": [
+      {
+        "title": "Mở file và đặt tên",
+        "text": "Google Sheets là công cụ bảng tính chạy trên trình duyệt. File được tự lưu khi có kết nối. Trong một file, bạn có thể tạo nhiều trang tính; chúng là các tab nằm ở cạnh dưới màn hình.",
+        "steps": [
+          "Mở Google Sheets, tạo bảng tính trống (Blank spreadsheet).",
+          "Bấm tên file ở góc trên trái và đặt tên Học Google Sheet.",
+          "Đổi tên tab phía dưới thành NhapMon. Chúng ta sẽ tạo Orders và Products ở phần chuẩn bị dữ liệu."
+        ]
+      },
+      {
+        "title": "Đọc địa chỉ một ô",
+        "text": "Cột được đặt tên A, B, C…; hàng được đánh số 1, 2, 3… Ô A2 là giao điểm của cột A và hàng 2. A2:A4 là vùng gồm ba ô A2, A3, A4. Dấu hai chấm có nghĩa là từ ô đầu đến ô cuối.",
+        "steps": [
+          "Bấm ô A1, nhập Doanh thu rồi nhấn Enter.",
+          "Nhập 100 ở A2, 200 ở A3 và 300 ở A4.",
+          "Bấm lại A2. Bạn sẽ thấy 100 trong ô và ở thanh công thức phía trên bảng."
+        ]
+      },
+      {
+        "title": "Dùng SUM để cộng các ô",
+        "text": "Công thức bắt đầu bằng dấu =. SUM là tên hàm tính tổng; phần trong ngoặc là vùng cần cộng. Nhập công thức ở A5, không nhập đè lên ba số đang có.",
+        "formula": "=SUM(A2:A4)",
+        "result": "A5 hiện 600, vì 100 + 200 + 300 = 600.",
+        "steps": [
+          "Bấm A5.",
+          "Gõ =SUM(A2:A4), sau đó nhấn Enter.",
+          "Đổi A2 từ 100 thành 150 và xem A5 tự đổi thành 650."
+        ]
+      },
+      {
+        "title": "Bạn sẽ làm gì trong các bài tiếp theo?",
+        "text": "Chúng ta dùng một bảng bán hàng nhỏ có 6 đơn. Bạn sẽ học cách nhận ra đơn đã thanh toán, tính doanh thu, tổng hợp theo khu vực rồi vẽ một biểu đồ. Paid nghĩa là đã thanh toán; Cancelled là đã hủy. Mỗi bài chỉ thêm một phần nhỏ vào quy trình đó."
+      }
+    ],
+    "exercise": "Tạo tab NhapMon, nhập 10, 20, 30 vào B2:B4 rồi tính tổng tại B5. Sau đó đổi B3 thành 50.",
+    "answer": "B5 dùng =SUM(B2:B4). Ban đầu tổng là 60; sau khi đổi B3 thành 50, tổng là 90. Không cần gõ lại công thức.",
+    "notes": [
+      "Ô A2 là cột A, hàng 2; A2:A4 gồm ba ô.",
+      "Công thức bắt đầu bằng dấu =. Bài đầu chưa cần nhập file CSV."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-02",
+    "category": "Làm quen với bảng tính",
+    "title": "Đọc bảng bán hàng và tạo cột doanh thu",
+    "intro": "Trước khi dùng hàm, hãy hiểu một dòng đang kể điều gì. Bảng Orders có 6 dòng, mỗi dòng là một đơn hàng với một sản phẩm.",
+    "goal": "Đọc được tên cột, tính doanh thu một dòng và sao chép công thức xuống dưới.",
+    "needs": "Tải và nhập Orders.csv, Products.csv theo phần Chuẩn bị file học lần đầu.",
+    "sections": [
+      {
+        "title": "Hiểu các cột đang có",
+        "text": "Trong Orders: A là mã đơn (order_id); B là ngày (order_date); D là mã sản phẩm (product_id); E là khu vực (region); F là số lượng (quantity); G là đơn giá (unit_price); H là trạng thái (status). Tiền trong ví dụ tính bằng nghìn đồng. O01 ở hàng 2 có 2 sản phẩm, mỗi sản phẩm giá 100 nên giá trị đơn là 200."
+      },
+      {
+        "title": "Tính một dòng trước",
+        "text": "Bấm một ô trống, chẳng hạn L2, và thử công thức bên dưới. F2 là số lượng, G2 là đơn giá; dấu * là phép nhân. Khi công thức nhắc một ô khác, ta gọi đó là tham chiếu ô.",
+        "formula": "=F2*G2",
+        "result": "O01: 2 × 100 = 200 nghìn đồng."
+      },
+      {
+        "title": "Chỉ ghi nhận đơn đã thanh toán",
+        "text": "IF đọc như sau: nếu H2 là Paid thì lấy F2 nhân G2, nếu không thì trả 0. H2=\"Paid\" là câu hỏi đúng/sai. Số 0 của đơn hủy giúp tổng doanh thu không cộng đơn đó.",
+        "formula": "=IF(H2=\"Paid\",F2*G2,0)",
+        "result": "I2:I7 lần lượt là 200, 300, 0, 300, 600, 900.",
+        "steps": [
+          "Nhập revenue vào I1, bấm I2 và nhập công thức.",
+          "Chọn I2, kéo chấm vuông ở góc dưới phải xuống I7. Công thức ở I3 sẽ tự dùng H3, F3, G3.",
+          "Tại một ô trống nhập =SUM(I2:I7). Tổng phải là 2300."
+        ]
+      },
+      {
+        "title": "Tạo cột tháng để dùng ở bài sau",
+        "text": "YEAR lấy năm, MONTH lấy tháng, DATE ghép thành ngày. Công thức này đưa mỗi ngày bán hàng về ngày đầu tháng. Bạn chỉ cần sao chép trước; bài 9 sẽ giải thích cách dùng cột này.",
+        "formula": "=DATE(YEAR(B2),MONTH(B2),1)",
+        "result": "J2:J4 thuộc tháng 2026-01; J5:J7 thuộc tháng 2026-02.",
+        "steps": [
+          "Nhập month vào J1 và công thức tại J2.",
+          "Kéo từ J2 xuống J7.",
+          "Chọn J2:J7, vào Format → Number → Custom date and time, đặt hiển thị yyyy-mm."
+        ]
+      }
+    ],
+    "exercise": "Nhìn đơn O03 tại hàng 4. Tính F4*G4 rồi so với revenue ở I4. Vì sao hai số khác nhau?",
+    "answer": "Giá trị dòng O03 là 100 nhưng trạng thái Cancelled nên I4 là 0. Tổng giá trị cả 6 dòng là 2400; doanh thu chỉ tính Paid là 2300.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-03",
+    "category": "Làm quen với bảng tính",
+    "title": "Kiểm tra dữ liệu: ô trống, khoảng trắng và số dạng chữ",
+    "intro": "Một số nhìn giống 300 chưa chắc đã được lưu là số. Bài này hướng dẫn vài phép kiểm tra nhỏ trước khi cộng hoặc lọc.",
+    "goal": "Phát hiện ba lỗi hay gặp và sửa trên cột phụ để còn đối chiếu bản gốc.",
+    "needs": "Bảng Orders đã nhập. Dùng các ô trống ở cột L trở đi để thử, không sửa dữ liệu gốc.",
+    "sections": [
+      {
+        "title": "Kiểm tra số và ngày",
+        "text": "ISNUMBER trả TRUE khi một ô chứa số; FALSE khi ô chứa văn bản. Ngày hợp lệ cũng được lưu bằng số. G2 trong mẫu là giá 100 nên trả TRUE. Đổi cách hiển thị thành Number không tự chuyển mọi chuỗi chữ thành số.",
+        "formula": "=ISNUMBER(G2)",
+        "result": "G2 của dữ liệu mẫu trả TRUE. Nếu gõ '300 vào L2 thì =ISNUMBER(L2) trả FALSE."
+      },
+      {
+        "title": "Xử lý khoảng trắng dễ thấy",
+        "text": "TRIM bỏ khoảng trắng ở đầu/cuối và rút gọn khoảng trắng thường bị lặp. Thử ở một ô riêng để hiểu tác dụng, rồi mới dùng trên cả cột. Khi các nhãn khu vực viết khác nhau, bộ lọc có thể coi đó là hai nhóm.",
+        "formula": "=TRIM(\" Bắc \")",
+        "result": "Kết quả là Bắc, không còn dấu cách ở đầu/cuối."
+      },
+      {
+        "title": "Đếm mã xuất hiện nhiều lần",
+        "text": "COUNTIF đếm những ô khớp một điều kiện. Trong công thức này, điều kiện là mã tại A2. Dấu $ cố định vùng A2:A7 khi bạn kéo công thức xuống; bài 5 sẽ dùng lại ý này. Đếm lớn hơn 1 là tín hiệu cần kiểm tra, chưa phải lệnh xóa.",
+        "formula": "=COUNTIF($A$2:$A$7,A2)",
+        "result": "Các mã trong bảng mẫu đều xuất hiện đúng 1 lần."
+      },
+      {
+        "title": "Dừng lại ở lỗi chưa rõ nguyên nhân",
+        "text": "Ô giá trống có thể là chưa có thông tin, không nhất thiết là giá 0. Ngày 03/04/2026 có thể được hiểu khác tùy thiết lập vùng. Giữ dữ liệu gốc, xác nhận ý nghĩa rồi mới sửa. Với mẫu này, kiểm tra còn đủ 6 đơn và tổng revenue vẫn là 2300 sau khi chỉ sửa khoảng trắng."
+      }
+    ],
+    "exercise": "Nhập chuỗi có khoảng trắng “ Nam ” vào L2. Ở M2, bỏ khoảng trắng; tại N2, kiểm tra G2 có phải số không.",
+    "answer": "M2 dùng =TRIM(L2), kết quả Nam. N2 dùng =ISNUMBER(G2), kết quả TRUE. Không cần lồng nhiều hàm trong cùng một công thức.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-04",
+    "category": "Tính toán từng bước",
+    "title": "IF, COUNTIF và SUMIF: trả lời một câu hỏi mỗi lần",
+    "intro": "Bây giờ bạn đã có cột revenue. Chúng ta sẽ đếm số đơn đã thanh toán rồi tính doanh thu của khu vực Bắc.",
+    "goal": "Đếm được 5 đơn Paid và tính được doanh thu Bắc là 500.",
+    "needs": "Orders có cột I là revenue. Tạo một tab trống tên Analysis để đặt kết quả.",
+    "sections": [
+      {
+        "title": "Đếm các đơn Paid",
+        "text": "Đặt công thức trong Analysis!B2. Orders!H2:H7 nghĩa là vùng H2:H7 ở tab Orders. COUNTIF kiểm tra từng ô trong vùng và đếm ô bằng Paid. Mỗi dòng của mẫu là một đơn nên đếm dòng cũng là đếm đơn.",
+        "formula": "=COUNTIF(Orders!H2:H7,\"Paid\")",
+        "result": "Kết quả 5; đơn O03 đã hủy không được đếm."
+      },
+      {
+        "title": "Cộng doanh thu của khu vực Bắc",
+        "text": "SUMIF có ba phần: vùng kiểm tra, điều kiện và vùng lấy số để cộng. Cột E chứa khu vực; cột I chứa doanh thu đã loại đơn hủy.",
+        "formula": "=SUMIF(Orders!E2:E7,\"Bắc\",Orders!I2:I7)",
+        "result": "Bắc = 200 + 0 + 300 = 500."
+      },
+      {
+        "title": "Đọc lại IF đã dùng ở bài 2",
+        "text": "Đừng học thuộc cả dòng trước khi hiểu từng phần. H2=\"Paid\" là điều kiện; F2*G2 là kết quả khi đúng; 0 là kết quả khi sai. Văn bản như Paid phải nằm trong dấu nháy kép.",
+        "formula": "=IF(H2=\"Paid\",F2*G2,0)",
+        "result": "Tại hàng 2 kết quả 200. Tại hàng 4 (Cancelled) kết quả 0."
+      },
+      {
+        "title": "Đọc thêm: khi có hai điều kiện",
+        "text": "COUNTIFS và SUMIFS dùng khi bạn cần đồng thời nhiều điều kiện. Công thức dưới đây đếm đơn vừa thuộc Bắc, vừa Paid. Hãy làm vững COUNTIF và SUMIF trước; phần này không bắt buộc.",
+        "formula": "=COUNTIFS(Orders!E2:E7,\"Bắc\",Orders!H2:H7,\"Paid\")",
+        "result": "Kết quả 2: O01 và O04.",
+        "optional": true
+      }
+    ],
+    "exercise": "Tính doanh thu khu vực Nam bằng cách sửa một từ trong công thức SUMIF. Kiểm tra Bắc cộng Nam có bằng tổng không.",
+    "answer": "Đổi \"Bắc\" thành \"Nam\" được 1800. Bắc 500 + Nam 1800 = 2300, khớp =SUM(Orders!I2:I7).",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-05",
+    "category": "Tính toán từng bước",
+    "title": "Tra tên sản phẩm bằng VLOOKUP",
+    "intro": "Orders lưu mã P01, nhưng người đọc muốn thấy tên Sổ tay. Bạn sẽ dùng mã để tìm tên trong bảng Products.",
+    "goal": "Tra được tên sản phẩm từ bảng danh mục và hiểu vì sao cần cố định vùng tìm.",
+    "needs": "Products có A1:C4; cột A là mã, B là tên, C là danh mục. Trong Orders, cột D là mã sản phẩm.",
+    "sections": [
+      {
+        "title": "Đọc bảng tra trước khi viết hàm",
+        "text": "Products có ba mã P01, P02, P03, mỗi mã một dòng. Với P01, tên ở cột B là Sổ tay. Ta cần tìm P01 ở cột đầu rồi lấy ô cùng hàng ở cột thứ 2."
+      },
+      {
+        "title": "Tra một tên tại K2",
+        "text": "D2 là mã cần tìm. Products!$A$2:$C$4 là bảng tra; số 2 yêu cầu lấy cột thứ hai trong vùng. FALSE yêu cầu tìm đúng mã. Dấu $ giữ vùng bảng tra đứng yên khi sao chép.",
+        "formula": "=VLOOKUP(D2,Products!$A$2:$C$4,2,FALSE)",
+        "result": "K2 hiện Sổ tay.",
+        "steps": [
+          "Trong Orders, đặt K1 là product_name.",
+          "Bấm K2 rồi nhập công thức.",
+          "Kéo K2 xuống K7. Kiểm tra P02 hiện Bút máy, P03 hiện Đèn bàn."
+        ]
+      },
+      {
+        "title": "Khi thấy #N/A",
+        "text": "Nếu mã chưa có trong Products, VLOOKUP trả #N/A. Thử P99 trên một bản sao để thấy lỗi. Kiểm tra mã viết đúng và không có khoảng trắng thừa; đừng tự gán tên hoặc giá khác chỉ để hết báo lỗi."
+      },
+      {
+        "title": "Đọc thêm: XLOOKUP và INDEX MATCH",
+        "text": "Bạn có thể gặp hai cách tra cứu khác trong file của đồng nghiệp. XLOOKUP chỉ rõ vùng mã và vùng tên; INDEX MATCH tách việc tìm vị trí và lấy kết quả. Chưa cần học cả ba cách cùng lúc.",
+        "formula": "=XLOOKUP(D2,Products!$A$2:$A$4,Products!$B$2:$B$4,\"Chưa có mã\",0)\n=INDEX(Products!$B$2:$B$4,MATCH(D2,Products!$A$2:$A$4,0))",
+        "result": "Với P01, cả hai cách đều cho Sổ tay.",
+        "optional": true
+      }
+    ],
+    "exercise": "Sửa chỉ số cột của VLOOKUP từ 2 thành 3. Với mã P01, bạn sẽ nhận tên hay danh mục?",
+    "answer": "=VLOOKUP(D2,Products!$A$2:$C$4,3,FALSE) trả Văn phòng phẩm. Đây là danh mục ở cột C của Products.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-06",
+    "category": "Tính toán từng bước",
+    "title": "Lọc và sắp xếp: FILTER, SORT, UNIQUE",
+    "intro": "Bạn muốn chỉ xem đơn đã thanh toán, xếp đơn lớn lên trước hoặc lấy danh sách khu vực. Hãy thử từng việc riêng, không lồng nhiều hàm ngay từ đầu.",
+    "goal": "Tạo được bảng 5 đơn Paid, sắp xếp một cột và lấy danh sách không lặp.",
+    "needs": "Dùng ba tab trống riêng tên LocDon, SapXep, KhuVuc để các kết quả không đè lên nhau.",
+    "sections": [
+      {
+        "title": "FILTER giữ các dòng thỏa điều kiện",
+        "text": "Nhập ở LocDon!A2; chừa trống vùng bên dưới và bên phải vì công thức trả nhiều ô. Vùng A2:I7 là dữ liệu cần lấy, H2:H7=\"Paid\" là điều kiện.",
+        "formula": "=FILTER(Orders!A2:I7,Orders!H2:H7=\"Paid\")",
+        "result": "Có 5 dòng: O01, O02, O04, O05, O06. O03 bị loại."
+      },
+      {
+        "title": "SORT xếp một cột cho dễ kiểm tra",
+        "text": "Nhập ở SapXep!A2. Số 1 nghĩa là sắp theo cột đầu của vùng đang chọn; FALSE nghĩa là giảm dần. Công thức này chỉ tạo một danh sách số ở nơi mới, không sửa bảng gốc.",
+        "formula": "=SORT(Orders!I2:I7,1,FALSE)",
+        "result": "900, 600, 300, 300, 200, 0. Số 0 vẫn có vì SORT không lọc đơn hủy."
+      },
+      {
+        "title": "UNIQUE bỏ các giá trị giống nhau trong danh sách",
+        "text": "Nhập ở KhuVuc!A2. UNIQUE lấy mỗi khu vực một lần. Hàm này không tự biết dòng nào là lỗi hoặc có nên xóa một đơn hàng hay không.",
+        "formula": "=UNIQUE(Orders!E2:E7)",
+        "result": "Có hai khu vực: Bắc và Nam. Nếu kết quả xuất hiện hai nhãn gần giống, kiểm tra khoảng trắng."
+      },
+      {
+        "title": "Đọc thêm: tự điền cả cột bằng ARRAYFORMULA",
+        "text": "Bạn đã biết kéo công thức xuống từng dòng. ARRAYFORMULA là cách làm cho nhiều dòng cùng lúc. Chỉ thử trên bản sao: xóa các giá trị/công thức ở I2:I1000 rồi đặt công thức này duy nhất tại I2. Nếu chưa muốn thử, tiếp tục dùng cách kéo ở bài 2.",
+        "formula": "=ARRAYFORMULA(IF(A2:A1000=\"\",\"\",IF(H2:H1000=\"Paid\",F2:F1000*G2:G1000,0)))",
+        "result": "Cột I vẫn cho 200, 300, 0, 300, 600, 900. Không nhập tay vào các ô kết quả phía dưới.",
+        "optional": true
+      }
+    ],
+    "exercise": "Trong công thức FILTER, đổi điều kiện Paid thành Cancelled. Có mấy dòng được lấy ra?",
+    "answer": "Có 1 dòng: O03. Chỉ thay chuỗi điều kiện, giữ nguyên các phạm vi để chúng vẫn cùng 6 dòng.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-07",
+    "category": "Tính toán từng bước",
+    "title": "Làm quen QUERY bằng một câu lệnh ngắn",
+    "intro": "QUERY là một hàm giúp chọn cột và lọc dòng bằng câu lệnh viết trong dấu nháy. Bạn không cần biết SQL để làm hai ví dụ đầu.",
+    "goal": "Đọc được select và where, rồi lấy mã đơn, khu vực, doanh thu của các đơn Paid.",
+    "needs": "Orders có A1:J7; hàng 1 là tên cột. Dùng một tab trống tên QueryDemo.",
+    "sections": [
+      {
+        "title": "Bắt đầu với việc chọn hai cột",
+        "text": "A1:J7 là bảng đầu vào. Trong câu lệnh, select A,E nghĩa là chọn cột A và E. Số 1 ở cuối báo rằng bảng có một hàng tiêu đề.",
+        "formula": "=QUERY(Orders!A1:J7,\"select A,E\",1)",
+        "result": "Kết quả có mã đơn và khu vực của đủ 6 đơn."
+      },
+      {
+        "title": "Thêm điều kiện lọc",
+        "text": "where H = 'Paid' nghĩa là chỉ lấy dòng có cột H bằng Paid. Dấu nháy kép bao cả câu lệnh; dấu nháy đơn bao giá trị Paid bên trong. I là cột doanh thu đã tạo ở bài 2.",
+        "formula": "=QUERY(Orders!A1:J7,\"select A,E,I where H = 'Paid'\",1)",
+        "result": "Có 5 đơn; dòng O06 hiển thị Nam và 900."
+      },
+      {
+        "title": "Nếu công thức báo lỗi",
+        "text": "Kiểm tra đủ dấu nháy và dấu ngoặc; Paid viết đúng với dữ liệu; cột I đang là số. Công thức mẫu dùng tên hàm tiếng Anh và dấu phẩy theo phần chuẩn bị file. Đừng thêm nhiều câu lệnh trước khi ví dụ nhỏ đã chạy."
+      },
+      {
+        "title": "Đọc thêm: tổng hợp theo tháng",
+        "text": "sum(I) là cộng doanh thu; group by J là gom các dòng có cùng tháng. Đây là bước mở rộng. Nếu thích thao tác bằng nút bấm, bài 8 sẽ dùng Pivot table để tổng hợp mà không viết câu lệnh này.",
+        "formula": "=QUERY(Orders!A1:J7,\"select J, sum(I) where H = 'Paid' group by J order by J\",1)",
+        "result": "Tháng 1 là 500; tháng 2 là 1800. Có thể định dạng cột tháng thành yyyy-mm.",
+        "optional": true
+      }
+    ],
+    "exercise": "Từ ví dụ select A,E, đổi thành select A,D. Cột thứ hai của kết quả là gì?",
+    "answer": "Cột thứ hai trở thành mã sản phẩm product_id từ cột D. QUERY chỉ chọn các cột yêu cầu, không tự tra tên sản phẩm.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-08",
+    "category": "Đọc số liệu và vẽ biểu đồ",
+    "title": "Pivot table: tính tổng theo khu vực bằng thao tác chuột",
+    "intro": "Pivot table, hay bảng tổng hợp, giúp cộng số liệu theo từng nhóm. Bạn sẽ chọn khu vực làm nhóm và doanh thu làm số cần cộng.",
+    "goal": "Tạo được bảng Bắc 500, Nam 1800, tổng 2300 mà không viết công thức tổng hợp.",
+    "needs": "Orders có đủ tiêu đề A1:J1 và dữ liệu tới hàng 7, nhất là cột I revenue.",
+    "sections": [
+      {
+        "title": "Chọn nguồn và tạo bảng",
+        "text": "Bắt đầu bằng vùng có cả hàng tiêu đề. Mỗi cột phải có tên để bảng điều khiển nhận ra trường dữ liệu.",
+        "steps": [
+          "Trong Orders, chọn A1:J7.",
+          "Vào Insert → Pivot table (Chèn → Bảng tổng hợp).",
+          "Chọn New sheet rồi Create để tạo ở trang tính mới."
+        ]
+      },
+      {
+        "title": "Chọn thứ dùng để chia nhóm",
+        "text": "Trong Pivot table editor, Rows nghĩa là các nhóm xuất hiện theo hàng. Bấm Add ở Rows rồi chọn region. Bạn sẽ thấy Bắc và Nam. Cột nguồn này chính là cột E của Orders."
+      },
+      {
+        "title": "Chọn số cần cộng",
+        "text": "Ở Values, bấm Add rồi chọn revenue. Kiểm tra Summarize by là SUM, tức là cộng. Nếu đang thấy COUNT, đó là đếm chứ không phải tổng tiền; kiểm tra cột doanh thu là số rồi chọn lại SUM.",
+        "result": "Bắc 500; Nam 1800; Grand Total 2300. Grand Total nghĩa là tổng tất cả nhóm."
+      },
+      {
+        "title": "Kiểm tra trước khi kết luận",
+        "text": "Tính lại Bắc + Nam để đối chiếu với SUM(Orders!I2:I7). Khi thêm đơn ngoài hàng 7, bạn cần cập nhật vùng nguồn của Pivot. Giữ hàng Grand Total để kiểm tra, nhưng đừng dùng nó như một khu vực khi vẽ biểu đồ."
+      }
+    ],
+    "exercise": "Tạo bảng tổng hợp theo product_id thay vì region. Các mã P01, P02, P03 có doanh thu bao nhiêu?",
+    "answer": "Rows = product_id; Values = revenue với SUM. P01 là 500; P02 là 900; P03 là 900. Tổng vẫn bằng 2300.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-09",
+    "category": "Đọc số liệu và vẽ biểu đồ",
+    "title": "Tính doanh thu theo tháng và đọc phần trăm tăng trưởng",
+    "intro": "Bảng mẫu chỉ có tháng 1 và tháng 2. Chúng ta sẽ tính từng tháng rồi so tháng sau với tháng trước bằng một phép chia.",
+    "goal": "Tính được tháng 1 là 500, tháng 2 là 1800 và hiểu kết quả tăng 260%.",
+    "needs": "Orders đã có cột J month. Tạo tab TheoThang; A1 là Tháng, B1 là Doanh thu.",
+    "sections": [
+      {
+        "title": "Nhập hai tháng bằng ngày thật",
+        "text": "Ở A2 dùng DATE(2026,1,1); ở A3 dùng DATE(2026,2,1). Đây là ngày đầu của mỗi tháng, cùng cách tạo J ở bài 2. Có thể đặt hiển thị yyyy-mm để dễ đọc.",
+        "formula": "=DATE(2026,1,1)\n=DATE(2026,2,1)",
+        "result": "A2 là tháng 2026-01; A3 là tháng 2026-02."
+      },
+      {
+        "title": "Cộng từng tháng bằng SUMIF",
+        "text": "Đặt công thức dưới ở B2. Nó tìm những dòng có tháng ở cột J trùng A2 rồi cộng revenue ở cột I. Dấu $ giữ hai vùng nguồn khi kéo xuống.",
+        "formula": "=SUMIF(Orders!$J$2:$J$7,A2,Orders!$I$2:$I$7)",
+        "result": "Kéo từ B2 xuống B3: tháng 1 = 500; tháng 2 = 1800."
+      },
+      {
+        "title": "Tính mức tăng của tháng 2",
+        "text": "Ở C3, lấy tháng sau chia tháng trước rồi trừ 1. Kết quả số là 2.6; đổi định dạng Percentage để hiện 260%. Điều đó có nghĩa phần tăng thêm 1300 bằng 2,6 lần doanh thu tháng 1.",
+        "formula": "=B3/B2-1",
+        "result": "(1800 − 500) / 500 = 260%. Tháng 2 bằng 360% tháng 1, còn phần tăng là 260%."
+      },
+      {
+        "title": "Biết khi nào chưa nên so sánh",
+        "text": "Nếu tháng trước bằng 0 thì phép chia này không xác định. Nếu tháng sau mới có 10 ngày dữ liệu, không coi đó là cả tháng. Hai tháng trong mẫu giúp học cách tính, chưa đủ để khẳng định một xu hướng lâu dài."
+      }
+    ],
+    "exercise": "Tháng 1 là 500, tháng 2 là 1800. Phần chênh lệch là bao nhiêu và tháng 2 gấp mấy lần tháng 1?",
+    "answer": "Chênh lệch 1300 nghìn đồng. 1800/500 = 3,6 lần. Mức tăng là 3,6 − 1 = 2,6, tức 260%.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-10",
+    "category": "Đọc số liệu và vẽ biểu đồ",
+    "title": "Trung bình và trung vị: hiểu giá trị một đơn hàng",
+    "intro": "Một đơn 900 có thể kéo trung bình lên cao. Bạn sẽ tính hai con số để thấy phần lớn đơn có giá trị khác với số trung bình thế nào.",
+    "goal": "Phân biệt trung bình 460 và trung vị 300 trên 5 đơn đã thanh toán.",
+    "needs": "Dùng tab ThongKe. Chỉ tính các đơn Paid, không đưa số 0 của đơn hủy vào danh sách.",
+    "sections": [
+      {
+        "title": "Lấy năm số cần phân tích",
+        "text": "Đặt FILTER tại A2 của tab ThongKe. Chúng ta làm bước lọc riêng để nhìn thấy dữ liệu trước, thay vì lồng ngay vào công thức trung bình.",
+        "formula": "=FILTER(Orders!I2:I7,Orders!H2:H7=\"Paid\")",
+        "result": "A2:A6 là 200, 300, 300, 600, 900."
+      },
+      {
+        "title": "Tính trung bình bằng AVERAGE",
+        "text": "Ở B2, AVERAGE cộng năm số rồi chia cho 5. Ta có 2300/5 = 460. Con số này cho biết trung bình mỗi đơn Paid mang về bao nhiêu, không có nghĩa đơn nào cũng bằng 460.",
+        "formula": "=AVERAGE(A2:A6)",
+        "result": "Trung bình là 460 nghìn đồng."
+      },
+      {
+        "title": "Tìm số ở giữa bằng MEDIAN",
+        "text": "MEDIAN tìm trung vị: số đứng giữa sau khi sắp thứ tự. Với năm số 200, 300, 300, 600, 900, số ở vị trí thứ ba là 300. Nhập công thức ở B3.",
+        "formula": "=MEDIAN(A2:A6)",
+        "result": "Trung vị là 300 nghìn đồng. Đơn 900 làm trung bình cao hơn trung vị."
+      },
+      {
+        "title": "Đọc thêm: độ phân tán và tương quan",
+        "text": "Độ lệch chuẩn mô tả các giá trị cách nhau nhiều hay ít; tương quan mô tả cách hai dãy số cùng biến đổi. Bạn chưa cần dùng STDEV hoặc CORREL để làm bài cơ bản. Trước hết, hãy nhìn đủ năm giá trị và nói được vì sao trung bình khác trung vị.",
+        "optional": true
+      }
+    ],
+    "exercise": "Nếu chỉ nói “mỗi đơn thường khoảng 460”, câu đó còn thiếu điều gì?",
+    "answer": "Cần biết có 5 đơn Paid và giá trị không bằng nhau. Ba đơn chỉ từ 200 đến 300; đơn 900 kéo trung bình lên. Nên xem cả danh sách và trung vị 300.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-11",
+    "category": "Đọc số liệu và vẽ biểu đồ",
+    "title": "Vẽ biểu đồ cột đầu tiên từ bảng tổng hợp",
+    "intro": "Một biểu đồ dễ đọc bắt đầu từ một bảng nguồn nhỏ, đúng số. Bạn sẽ dùng hai tháng đã tổng hợp thay vì chọn cả bảng đơn hàng.",
+    "goal": "Tạo được biểu đồ hai cột 500 và 1800, có tiêu đề và đơn vị rõ ràng.",
+    "needs": "Tab TheoThang có A1:B3 từ bài 9, gồm tiêu đề và hai tháng.",
+    "sections": [
+      {
+        "title": "Chọn đúng vùng nguồn",
+        "text": "Chỉ chọn Tháng và Doanh thu, bao gồm hàng tiêu đề. Nếu chọn cả Orders, mỗi dòng là một đơn và câu hỏi sẽ khác với tổng theo tháng.",
+        "steps": [
+          "Chọn TheoThang!A1:B3.",
+          "Vào Insert → Chart (Chèn → Biểu đồ).",
+          "Trong Setup, chọn Column chart; kiểm tra cột A là nhãn tháng và B là doanh thu."
+        ]
+      },
+      {
+        "title": "Thêm tiêu đề và đơn vị",
+        "text": "Trong Customize, đặt tiêu đề Doanh thu theo tháng · 2026. Ghi đơn vị nghìn đồng ở trục hoặc mô tả. Dùng ít màu và để trục giá trị của biểu đồ cột bắt đầu từ 0 để so chiều cao dễ hiểu."
+      },
+      {
+        "title": "Đọc lại biểu đồ bằng lời",
+        "text": "Cột tháng 1 là 500, tháng 2 là 1800. Bạn có thể nói tháng 2 cao hơn tháng 1 là 1300 nghìn đồng. Chưa nên nói doanh thu sẽ tiếp tục tăng vì mới có hai tháng."
+      },
+      {
+        "title": "Chọn biểu đồ theo câu hỏi",
+        "text": "Dùng cột/thanh khi so các nhóm như Bắc và Nam. Dùng đường khi xem thay đổi qua nhiều mốc thời gian. Chưa cần dùng biểu đồ hai trục, biểu đồ 3D hoặc ghép nhiều loại trên cùng hình."
+      }
+    ],
+    "exercise": "Nếu muốn so doanh thu Bắc và Nam, bạn cần thay bảng nguồn nào?",
+    "answer": "Dùng bảng hai khu vực từ Pivot ở bài 8, chỉ lấy Bắc 500 và Nam 1800. Không đưa hàng Grand Total 2300 vào thành khu vực thứ ba.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-12",
+    "category": "Tự làm một báo cáo nhỏ",
+    "title": "Ghép thông tin từ hai bảng mà vẫn giữ đúng doanh thu",
+    "intro": "Bạn đã tra tên ở bài 5. Lần này hãy thêm danh mục sản phẩm và kiểm tra tổng tiền không đổi sau khi bổ sung thông tin.",
+    "goal": "Thêm được category vào Orders mà vẫn có 6 đơn và tổng revenue 2300.",
+    "needs": "Orders và Products gốc. Nếu cột K đang là product_name, thực hành trên bản sao Orders để dùng K cho category.",
+    "sections": [
+      {
+        "title": "Xác định mã chung",
+        "text": "Hai bảng cùng có product_id: cột D ở Orders và cột A ở Products. Mã này là điểm nối để tra thông tin. Trong Products, mỗi mã chỉ có một dòng; trong Orders, cùng một mã có thể xuất hiện ở nhiều đơn."
+      },
+      {
+        "title": "Lấy danh mục từ cột thứ ba",
+        "text": "Đặt K1 là category. Cách dùng VLOOKUP giống bài 5, chỉ đổi chỉ số cột kết quả từ 2 sang 3. Tại K2 nhập công thức rồi kéo xuống K7.",
+        "formula": "=VLOOKUP(D2,Products!$A$2:$C$4,3,FALSE)",
+        "result": "P01 và P02 thuộc Văn phòng phẩm; P03 thuộc Gia dụng."
+      },
+      {
+        "title": "Kiểm tra trước và sau",
+        "text": "Sau khi thêm một cột tên/danh mục, bảng vẫn phải có 6 dòng đơn. Doanh thu vẫn là 2300. Bạn chỉ bổ sung mô tả sản phẩm, không tạo thêm đơn hay sửa giá. Nếu phát hiện mã trùng ở Products, xác nhận lại danh mục trước khi tiếp tục."
+      },
+      {
+        "title": "Vì sao không cộng lại một đơn nhiều lần?",
+        "text": "Giả sử một đơn có tổng tiền 300 nhưng bạn chép tổng đó vào hai dòng chi tiết. Cộng hai dòng sẽ thành 600 dù khách chỉ trả 300. Khi bảng thật có nhiều sản phẩm trong một đơn, cần biết dòng là đơn hàng hay dòng sản phẩm trước khi tính tổng."
+      }
+    ],
+    "exercise": "Nếu Orders có P99 nhưng Products chưa có mã này, bạn nên làm gì?",
+    "answer": "Giữ lại thông tin lỗi tra cứu #N/A, kiểm tra mã và bổ sung danh mục từ nguồn đúng. Không tự đặt P99 thành Văn phòng phẩm chỉ để có kết quả.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-13",
+    "category": "Tự làm một báo cáo nhỏ",
+    "title": "Làm trang báo cáo nhỏ với ba chỉ số",
+    "intro": "Báo cáo đầu tiên chỉ cần ba con số và một biểu đồ. Chỉ số là một con số giúp trả lời câu hỏi; KPI là chỉ số được chọn để theo dõi một mục tiêu.",
+    "goal": "Tạo được trang Report có doanh thu 2300, số đơn Paid 5 và trung bình 460.",
+    "needs": "Orders có revenue; bạn đã làm bảng tháng và biểu đồ ở bài 9–11.",
+    "sections": [
+      {
+        "title": "Tạo khung báo cáo",
+        "text": "Tạo tab Report. Ghi A1 là Chỉ số, B1 là Giá trị. Ghi A2 là Doanh thu Paid, A3 là Số đơn Paid, A4 là Trung bình mỗi đơn. Thêm chú thích: dữ liệu mẫu tháng 1–2/2026, tiền nghìn đồng."
+      },
+      {
+        "title": "Điền từng công thức vào đúng ô",
+        "text": "B2 cộng revenue; B3 đếm các trạng thái Paid; B4 lấy doanh thu chia số đơn. Làm từng ô và đối chiếu trước khi định dạng. Trong dữ liệu này B3 = 5 nên phép chia hợp lệ.",
+        "formula": "=SUM(Orders!I2:I7)\n=COUNTIF(Orders!H2:H7,\"Paid\")\n=B2/B3",
+        "result": "Lần lượt nhập ở B2, B3, B4: kết quả 2300; 5; 460."
+      },
+      {
+        "title": "Đưa biểu đồ vào trang Report",
+        "text": "Dùng biểu đồ hai tháng đã làm: sao chép sang Report và bố trí dưới ba chỉ số. Giữ phần dữ liệu gốc ở Orders; đặt ghi chú ngày cập nhật. Chưa cần ô chọn tháng hay nhiều bộ lọc trên báo cáo đầu tiên."
+      },
+      {
+        "title": "Đọc thêm: khi báo cáo chưa có đơn",
+        "text": "Với file có kỳ không phát sinh đơn, cần tránh chia cho 0. Sau khi đã hiểu công thức B2/B3, có thể dùng IF để trả một thông báo khi B3 bằng 0.",
+        "formula": "=IF(B3=0,\"Chưa có đơn Paid\",B2/B3)",
+        "result": "Mẫu có 5 đơn nên vẫn trả 460. Đừng dùng IFERROR để che mọi lỗi mà chưa hiểu nguyên nhân.",
+        "optional": true
+      }
+    ],
+    "exercise": "Trong báo cáo, nếu một người hỏi doanh thu 2300 là đồng hay nghìn đồng, bạn sẽ sửa điều gì?",
+    "answer": "Thêm đơn vị nghìn đồng vào nhãn hoặc mô tả. Khi đó người đọc biết 2300 tương ứng 2.300.000 đồng; không sửa dữ liệu nguồn thành một số khác chỉ để đổi nhãn.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  },
+  {
+    "id": "sheets-14",
+    "category": "Tự làm một báo cáo nhỏ",
+    "title": "Bài cuối: tự trả lời ba câu hỏi về doanh thu",
+    "intro": "Bạn sẽ dùng lại những bước đã làm: kiểm tra nguồn, tính tổng, tổng hợp và giải thích kết quả bằng lời. Không có hàm mới trong bài cuối.",
+    "goal": "Hoàn thành một báo cáo nhỏ và nêu được điều dữ liệu cho biết, điều chưa đủ để kết luận.",
+    "needs": "File có Orders, Products, TheoThang và Report. Hãy làm trước khi mở đáp án.",
+    "sections": [
+      {
+        "title": "Câu 1: tổng doanh thu đã thanh toán là bao nhiêu?",
+        "text": "Kiểm tra I2:I7, cộng revenue và đếm số đơn Paid. Nói rõ kỳ thời gian và đơn vị. Nhớ rằng O03 đã hủy nên không được cộng giá trị 100 vào doanh thu.",
+        "formula": "=SUM(Orders!I2:I7)",
+        "result": "Doanh thu 2300 nghìn đồng, gồm 5 đơn Paid."
+      },
+      {
+        "title": "Câu 2: tháng nào cao hơn?",
+        "text": "Dùng bảng tháng ở bài 9. Đọc cả giá trị tuyệt đối và chênh lệch; không chỉ nói một tỷ lệ lớn. Biểu đồ ở bài 11 giúp bạn kiểm tra cách trình bày.",
+        "result": "Tháng 1: 500; tháng 2: 1800; chênh lệch 1300 nghìn đồng."
+      },
+      {
+        "title": "Câu 3: một đơn lớn đóng góp bao nhiêu vào tháng 2?",
+        "text": "Tìm O06 trong Orders. Đơn này có revenue 900. Chia 900 cho tổng tháng 2 là 1800. Việc một đơn đóng góp nhiều giải thích cấu trúc doanh thu, chưa chứng minh nguyên nhân khách mua.",
+        "formula": "=900/1800",
+        "result": "Kết quả 0.5; định dạng Percentage là 50% doanh thu tháng 2."
+      },
+      {
+        "title": "Viết kết luận ngắn, có giới hạn",
+        "text": "Có thể viết: “Doanh thu Paid tháng 2 đạt 1800 nghìn đồng, tăng 1300 so với tháng 1. Riêng O06 đóng góp một nửa doanh thu tháng 2.” Chưa thể từ 6 dòng mẫu kết luận chiến dịch quảng cáo thành công hoặc các tháng sau sẽ tăng tương tự."
+      }
+    ],
+    "exercise": "Tự hoàn thiện Report với ba chỉ số, một biểu đồ và hai câu nhận xét. Đối chiếu tổng theo tháng và theo khu vực có cùng bằng 2300 không.",
+    "answer": "Ba chỉ số: 2300, 5, 460. Theo tháng: 500 + 1800 = 2300. Theo khu vực: Bắc 500 + Nam 1800 = 2300. O06 đóng góp 50% tháng 2. Ghi rõ đây là dữ liệu mẫu, đơn vị nghìn đồng.",
+    "notes": [
+      "Làm từng bước, so kết quả rồi mới chuyển sang phần tiếp theo.",
+      "Mẫu Orders có 6 dòng dữ liệu từ hàng 2 đến hàng 7. Nếu thêm dòng, cập nhật phạm vi công thức tương ứng."
+    ],
+    "sources": []
+  }
+]

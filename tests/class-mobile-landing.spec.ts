@@ -1,5 +1,17 @@
-import {test,expect} from '@playwright/test'
+import {test,expect,type Page} from '@playwright/test'
 import classCatalog from '../server/class-catalog.json' with {type:'json'}
+
+async function expectReadableClassCopy(page:Page){
+ const readings=await page.locator('.class-hero-description,.class-learning-journey li>p,.cohort-copy>p,.class-benefits-grid p').evaluateAll(elements=>elements.map(element=>{
+  const rgb=(color:string)=>color.match(/[\d.]+/g)!.slice(0,3).map(Number)
+  const luminance=(channels:number[])=>channels.map(c=>{const v=c/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((sum,c,index)=>sum+c*[.2126,.7152,.0722][index],0)
+  let ancestor:Element|null=element
+  while(ancestor&&getComputedStyle(ancestor).backgroundColor==='rgba(0, 0, 0, 0)')ancestor=ancestor.parentElement
+  const foreground=luminance(rgb(getComputedStyle(element).color)),background=luminance(rgb(ancestor?getComputedStyle(ancestor).backgroundColor:'rgb(255,255,255)'))
+  return {text:element.textContent,contrast:(Math.max(foreground,background)+.05)/(Math.min(foreground,background)+.05),size:parseFloat(getComputedStyle(element).fontSize)}
+ }))
+ for(const reading of readings){expect(reading.contrast,reading.text??'').toBeGreaterThanOrEqual(4.5);expect(reading.size).toBeGreaterThanOrEqual(15)}
+}
 for(const width of [320,390,430])test(`class ad landing is readable and usable at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'})
  await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:null}}))
@@ -11,9 +23,20 @@ for(const width of [320,390,430])test(`class ad landing is readable and usable a
  const menu=page.getByRole('button',{name:'Menu',exact:true});await expect(menu).toHaveAttribute('aria-expanded','false')
  expect(await page.locator('.class-landing-navigation').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(90)
  const bar=page.getByRole('complementary',{name:'Học phí và ghi danh lớp đang chọn'})
- await expect(bar).toBeInViewport();await expect(bar).toContainText('3.900.000 VNĐ')
+ await expect(bar).toBeInViewport();await expect(page.getByRole('tab',{name:/Tháng 10\/2026/})).toHaveCount(0);await expect(bar).toContainText('3.500.000 VNĐ')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await expectReadableClassCopy(page)
+ const bonus=page.locator('.cohort-bonus')
+ await expect(page.locator('.cohort-included-benefits')).toBeHidden()
+ await bonus.locator('summary').click()
+ await expect(page.locator('.cohort-included-benefits')).toBeVisible()
+ await bonus.locator('summary').click()
+ await expect(page.locator('.cohort-included-benefits')).toBeHidden()
  await page.screenshot({path:`/tmp/class-mobile-ad-${width}.png`,fullPage:false})
+ await page.getByRole('button',{name:'Xem mẫu 3: Báo cáo nhân sự (HR)',exact:true}).click()
+ await page.getByRole('button',{name:'Xem ảnh: Báo cáo nhân sự (HR)',exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Báo cáo nhân sự (HR)',exact:true})).toBeVisible()
+ await page.getByRole('button',{name:'Đóng ảnh lớp học',exact:true}).click()
  await page.getByRole('tab',{name:/Tháng 12\/2026/}).click();await expect(bar).toContainText('2.900.000 VNĐ')
  expect(new URL(page.url()).searchParams.get('utm_source')).toBe('facebook')
  await bar.getByRole('button',{name:'Xem & ghi danh'}).click()
@@ -28,5 +51,46 @@ for(const width of [320,390,430])test(`class ad landing is readable and usable a
   const footerLink=await link.boundingBox()
   expect(footerLink && dock && footerLink.y+footerLink.height<=dock.y).toBe(true)
  }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})
+
+
+test('desktop class landing connects the introduction, roadmap and cohort registration',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:null}}))
+ await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:classCatalog.map(course=>({...course,offerActive:true,priceVnd:course.earlyPriceVnd,participantCount:0,participantAvatars:[]}))}}))
+ await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],unreadCount:0,total:0}}))
+ await page.goto('/courses')
+ await expect(page.getByRole('link',{name:'Chọn lớp và ghi danh',exact:true})).toBeInViewport()
+ await page.getByRole('button',{name:'Xem mẫu 2: Báo cáo tài chính',exact:true}).click()
+ await expect(page.locator('.class-hero-photo figcaption')).toContainText('Nguyễn Văn Đại')
+ await page.getByRole('button',{name:'Xem ảnh: Báo cáo tài chính',exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Báo cáo tài chính',exact:true})).toBeVisible()
+ await page.keyboard.press('Escape')
+ await page.getByRole('button',{name:'Xem mẫu 1: Thực hành báo cáo doanh thu',exact:true}).click()
+ await expectReadableClassCopy(page)
+ await page.locator('.class-learning-journey').screenshot({path:'/tmp/class-readable-journey-desktop.png'})
+ await page.locator('.class-registration-block').screenshot({path:'/tmp/class-readable-registration-desktop.png'})
+ await page.screenshot({path:'/tmp/class-gallery-desktop.png',fullPage:true})
+ await page.getByRole('button',{name:'Xem nội dung 15 buổi',exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Bình Dân học Data',exact:true})).toBeVisible()
+ await page.keyboard.press('Escape')
+ await page.getByRole('button',{name:'Khám phá lộ trình',exact:true}).click()
+ await expect(page.getByRole('dialog',{name:'Bình Dân học Data',exact:true})).toBeVisible()
+ await page.keyboard.press('Escape')
+ await page.getByRole('link',{name:'Chọn lớp và ghi danh',exact:true}).click()
+ await expect(page.getByRole('tab',{name:/Tháng 11\/2026/})).toBeFocused()
+ await page.keyboard.press('ArrowRight')
+ await expect(page.getByRole('tab',{name:/Tháng 12\/2026/})).toHaveAttribute('aria-selected','true')
+ await expect(page.getByRole('tabpanel')).toContainText('2.900.000 VNĐ')
+ await expect(page.getByRole('tab',{name:/Tháng 10\/2026/})).toHaveCount(0)
+ const bonus=page.locator('.cohort-bonus')
+ await expect(bonus).not.toHaveAttribute('open','')
+ await expect(page.locator('.cohort-included-benefits')).toBeHidden()
+ await bonus.locator('summary').click()
+ await expect(page.locator('.cohort-included-benefits')).toBeVisible()
+ const action=await page.locator('.cohort-footer').boundingBox(),gifts=await page.locator('.cohort-included-benefits').boundingBox()
+ expect(action!.y+action!.height).toBeLessThan(gifts!.y)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })

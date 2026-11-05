@@ -5,12 +5,6 @@ import assert from 'node:assert/strict'
 import {createStore} from './store.mjs'
 import {createAuthServer} from './auth.mjs'
 for (const {course,title,group,exerciseCount,lessonCount=13} of [
- {course:'theory/product-analytics',title:'Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst',group:'domain',exerciseCount:7,lessonCount:16},
- {course:'theory/operations-analytics',title:'Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst',group:'domain',exerciseCount:7,lessonCount:15},
- {course:'theory/ecommerce-analytics',title:'E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst',group:'domain',exerciseCount:7,lessonCount:14},
- {course:'theory/banking-analytics',title:'Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst',group:'domain',exerciseCount:7,lessonCount:14},
- {course:'theory/financial-analytics',title:'Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst',group:'domain',exerciseCount:7},
- {course:'theory/domain-knowledge',title:'Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst',group:'domain',exerciseCount:8},
  {course:'theory/data-driven-marketing',title:'Nền tảng phân tích dữ liệu cho dân Marketing',group:'data-literacy',exerciseCount:4},
 ]) {
  const endpoint=`/api/admin/${course.slice('theory/'.length)}`

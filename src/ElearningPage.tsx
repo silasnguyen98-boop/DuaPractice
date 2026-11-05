@@ -1,3 +1,4 @@
+import {hasCourseTier} from './courseMembership.mjs'
 import ElearningVideoPlayer from './ElearningVideoPlayer'
 import {useEffect, useRef, useState} from 'react'
 import {ArrowLeft, ArrowRight, CheckCircle2, FileText, PlayCircle, Menu, X} from 'lucide-react'
@@ -45,7 +46,7 @@ export default function ElearningPage({route}:{route:ReturnType<typeof useLearni
   const {entries,update,status:syncStatus,retry}=useLearningProgress()
   const slug=route.elearningCourse ?? new URLSearchParams(window.location.search).get('course')
   const course=catalog.find(item=>item.slug===slug)
-  const pro=user?.role==='student'||user?.role==='admin'
+  const pro=hasCourseTier(user?.role,'elearning/')||enrollments.some(entry=>entry.giftAccess&&entry.course===course?.id)
   const approved=Boolean(course&&enrollments.some(item=>item.course===course.id&&item.status==='approved'))
   const [content,setContent]=useState<Content|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0)
   const [lessonId,setLessonId]=useState(()=>new URLSearchParams(window.location.search).get('lesson')??'')
@@ -76,8 +77,8 @@ export default function ElearningPage({route}:{route:ReturnType<typeof useLearni
   const nav=<AppNavigation hideEnrollment hideIntroduction language={route.language} section="elearning" onLanguage={route.setLanguage} onSection={route.setSection} trail="E-learning"/>
   if(!slug)return <div className="app-shell general-shell">{nav}<main className="elearning-main elearning-listing"><header className="elearning-listing-heading"><span className="elearning-listing-eyebrow"><PlayCircle size={15}/>HỌC THEO NHỊP CỦA BẠN</span><h1>Khám phá các lớp E-learning</h1><p>Học qua video cùng chuyên gia, thực hành với tài liệu đi kèm và tiếp tục bất cứ lúc nào.</p></header><ElearningCourseCards hideHeading/></main></div>
   if(!course)return <div className="app-shell general-shell">{nav}<main className="elearning-main"><h1>Không tìm thấy lớp học</h1><a href="/elearning">Xem các khóa E-learning</a></main></div>
-  if(pro&&approved&&!authLoading&&!loading&&!enrollmentError&&!error&&content&&active) return <ElearningClassroom course={course} content={content} active={active} progress={progress} completed={completed} onSelect={selectLesson} onComplete={()=>update({course:course.id,lesson:active.id,completed:true})} syncStatus={syncStatus} retry={retry}/>
-  return <div className="app-shell general-shell">{nav}<main className="elearning-main"><a className="elearning-back" href="/elearning"><ArrowLeft size={16}/>Các khóa E-learning</a><header className="elearning-heading"><span className="elearning-format"><PlayCircle size={15}/>E-learning · {course.lessons.length} bài học</span><h1>{course.title}</h1><p>{course.description}</p><span className="elearning-pro-tag">Dành riêng cho DataLab Pro</span></header>
+  if(pro&&approved&&!authLoading&&!loading&&!enrollmentError&&!error&&content&&active) return <ElearningClassroom course={course} content={content} active={active} progress={progress} completed={completed} onSelect={selectLesson} onComplete={()=>{update({course:course.id,lesson:active.id,completed:true});const next=lessons[lessons.findIndex(lesson=>lesson.id===active.id)+1];if(next)selectLesson(next.id)}} syncStatus={syncStatus} retry={retry}/>
+  return <div className="app-shell general-shell">{nav}<main className="elearning-main"><a className="elearning-back" href="/elearning"><ArrowLeft size={16}/>Các khóa E-learning</a><header className="elearning-heading"><span className="elearning-format"><PlayCircle size={15}/>E-learning · {course.lessons.length} bài học</span><h1>{course.title}</h1><p>{course.description}</p><span className="elearning-pro-tag">Chỉ dành cho Pro</span></header>
     {authLoading||loading?<LoadingScreen compact message="Đang kiểm tra quyền học…"/>:enrollmentError?<p role="alert">{enrollmentError}<button onClick={reload}>Thử lại</button></p>:!pro||!approved?<ElearningPreview course={course}/>:error?<p role="alert">{error} <button onClick={()=>setAttempt(value=>value+1)}>Thử lại</button></p>:!content?<LoadingScreen compact message="Đang mở nội dung học…"/>:<p>Lớp học chưa có bài học.</p>}
   </main></div>
 }

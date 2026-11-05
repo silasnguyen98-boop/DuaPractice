@@ -1,3 +1,4 @@
+import {getBankingCourse} from './sqlBankingCourses'
 import { normalizePracticeSql, registerPracticeFunctions } from './sqlCompatibility'
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js'
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url'
@@ -40,7 +41,7 @@ function sameResult(actual: SqlResult, expected: SqlResult, ordered: boolean) {
   return JSON.stringify(actual.columns) === JSON.stringify(expected.columns) && JSON.stringify(rows(actual)) === JSON.stringify(rows(expected))
 }
 export async function executeSql(code: string, lesson: SqlLesson, check: boolean): Promise<{ result: SqlResult; tests: { label: string; passed: boolean; error?: string }[] | null; plans?: string[]; messages?: string[] }> {
-  if (lesson.engine === 'sqlserver') return executeSqlServerExample(code, lesson.id, check,lesson.datasetId==='marketing'?'sql-marketing':'sql-advanced')
+  if (lesson.engine === 'sqlserver') return executeSqlServerExample(code, lesson.id, check,getBankingCourse(lesson.datasetId)?.id??(lesson.datasetId==='credit'?'sql-credit':lesson.datasetId==='retail-banking'?'sql-retail-banking':lesson.datasetId==='product'?'sql-product':lesson.datasetId==='marketing'?'sql-marketing':'sql-advanced'))
   const sqlFixtures = getSqlFixtures(lesson)
   const SQL = await getRuntime()
   const db = createDatabase(SQL, sqlFixtures[0].tables)

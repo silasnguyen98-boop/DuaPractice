@@ -1,3 +1,4 @@
+import GardenPrestigePlant from './GardenPrestigePlant'
 import GardenPremiumPlant from './GardenPremiumPlant'
 import catalog from './gardenCatalog.json'
 import GardenFruitCrop from './GardenFruitCrop'
@@ -8,6 +9,7 @@ const longFlowers=new Set(['tulip','lavender','hydrangea','peony','lotus'])
 
 export default function GardenFlower({flower='daisy',growth=0,max=4}:{flower?:string;growth?:number;max?:number}){
  const species=catalog.flowers.find(f=>f.id===flower)??catalog.flowers[0],ratio=growth/max,bloom=ratio>=1
+ if(species.garden==='executive'||species.garden==='heaven')return <GardenPrestigePlant plant={species.id} ratio={ratio}/>
  if(species.garden==='valley')return <GardenPremiumPlant plant={species.id} ratio={ratio}/>
  if(species.kind==='crop')return <GardenFruitCrop crop={species.id} growth={ratio}/>
  if(bloom){const frame=flowerArt.frames[species.id as keyof typeof flowerArt.frames]??flowerArt.frames.daisy;return <svg className={`garden-flower garden-illustrated-flower garden-flat-flower is-blooming${longFlowers.has(species.id)?' garden-long-bloom':''}`} viewBox="0 0 160 170" aria-hidden="true" data-flower={species.id}><GardenArt atlas={flowerArt} frame={frame} width={160} height={170}/></svg>}

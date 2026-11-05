@@ -34,7 +34,7 @@ for(const width of [1440,390])test(`advanced SQL navigation and lessons at ${wid
  await page.setViewportSize({width,height:1000})
  await page.goto('/practice?subject=sql')
  await expect(page.locator('.theory-course-card')).toHaveCount(practiceCatalog.filter(card=>card.subject==='sql').length)
- await page.getByRole('link',{name:'SQL nâng cao · 120 bài học',exact:true}).click()
+ await page.getByRole('link',{name:'Thực chiến SQL nâng cao · 120 bài học',exact:true}).click()
  await expect(page.locator('.lesson-panel h1')).toHaveText('Nhân viên cùng người quản lý')
  const groups=page.locator(width>850?'.track-link':'.track-tabs button')
  await expect(groups).toHaveCount(12)
@@ -55,7 +55,7 @@ test('advanced resumes its own draft without overwriting basic SQL progress',asy
  const l=lessons.find(l=>l.id==='sql-adv-procedures-01')!
  await setup(page,[{course:'practice/sql',lesson:'sql-basic-join-05',completed:true,updatedAt:500},{course:'practice/sql-advanced',lesson:l.id,completed:false,code:l.answer,updatedAt:100}])
  await page.goto('/practice?subject=sql')
- await page.getByRole('link',{name:'SQL nâng cao · 120 bài học',exact:true}).click()
+ await page.getByRole('link',{name:'Thực chiến SQL nâng cao · 120 bài học',exact:true}).click()
  await expect(page.locator('.lesson-panel h1')).toHaveText(l.title,{timeout:15000})
  await expect(page.getByRole('textbox',{name:'Mã SQL',exact:true})).toContainText('GetOrdersByDate')
  await page.goto('/practice/sql')

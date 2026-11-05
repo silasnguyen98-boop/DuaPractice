@@ -1,0 +1,54 @@
+.course-share{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}.course-share>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid #d6e4de;border-radius:9px;background:#fff;color:#23634d;font:inherit;font-size:13px;cursor:pointer}.course-share>button:disabled{opacity:.6;cursor:wait}.course-share>small{flex-basis:100%;font-size:12px;color:#426454}.course-share>input{width:100%;min-width:0;padding:8px;border:1px solid #d6e4de;border-radius:6px}.course-study-bar>.course-share{flex-shrink:0}
+/* A course footer can contain participant information and two actions. */
+.theory-course-footer .course-enrollment{min-width:0;flex-shrink:1;justify-content:flex-end}
+.course-share>small{overflow-wrap:anywhere;line-height:1.6}
+@media(max-width:600px){
+ .theory-course-footer{flex-wrap:wrap}
+ .theory-course-footer .course-enrollment{flex:1 1 100%;justify-content:stretch;gap:8px}
+ .theory-course-footer .course-enrollment>.course-share{flex:1;min-width:0}
+ .theory-course-footer .course-share>button{width:100%;min-height:40px;font-size:12px;padding-inline:9px}
+ .theory-course-footer .course-enrollment>.course-enrollment-button{flex:1;min-height:40px}
+ .course-study-bar>.course-share{flex-shrink:1;min-width:0}
+ .course-study-bar .course-share>button{min-height:40px}
+ .course-access-card .course-enrollment{align-items:stretch}
+ .course-access-card .course-enrollment>.course-share{width:100%}
+ .course-access-card .course-share>button{width:100%;min-height:44px}
+}
+
+/* Give card actions their own row; referral feedback spans both buttons. */
+.theory-course-item .theory-course-footer:has(> .course-enrollment) {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+}
+.theory-course-footer > .course-enrollment {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ width:100%;
+ min-width:0;
+ align-items:center;
+ gap:8px;
+}
+.theory-course-footer .course-enrollment > .course-share { display:contents; }
+.theory-course-footer .course-share > button {
+ grid-column:1;
+ grid-row:1;
+ justify-self:end;
+ white-space:nowrap;
+}
+.theory-course-footer .course-enrollment > .course-enrollment-button {
+ grid-column:2;
+ grid-row:1;
+ white-space:nowrap;
+}
+.theory-course-footer .course-share > small,
+.theory-course-footer .course-share > input,
+.theory-course-footer .course-enrollment > .course-enrollment-error,
+.theory-course-footer .course-enrollment > .enrollment-pending-help {
+ grid-column:1 / -1;
+ min-width:0;
+}
+.theory-course-footer .course-share > input { box-sizing:border-box; }
+@media(max-width:600px) {
+ .theory-course-footer > .course-enrollment { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .theory-course-footer .course-share > button { justify-self:stretch; }
+}

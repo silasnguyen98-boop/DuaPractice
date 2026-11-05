@@ -1,0 +1,327 @@
+/* Compact leaf-green landing page. Shared with the retained production markup. */
+.class-learning-shell{background:#fcfdf9}
+.class-learning-main{--cl-ink:#153e25;--cl-muted:#536b56;--cl-accent:#087536;--cl-border:#dfe9d8;max-width:1160px;padding-top:36px;color:var(--cl-ink)}
+.class-hero{grid-template-columns:1fr 1fr;gap:48px;margin:0 0 28px;align-items:center}
+.class-hero h1{font-size:clamp(42px,4.8vw,64px);line-height:1.06;letter-spacing:-2px;color:#153e25;margin:20px 0}
+.class-hero h1 span{color:#087536}
+.class-hero h1 span:after{display:none}
+.class-hero-eyebrow{color:#087536;font-size:11px;letter-spacing:1px;font-weight:700}
+.class-hero-eyebrow:before{width:20px;height:1px;background:#79b83b;border-radius:0}
+.class-hero-headline{font-size:19px;line-height:1.5;color:#245231;margin-bottom:12px}
+.class-hero-description{font-size:15px;line-height:1.8;color:#536b56;margin-bottom:17px;max-width:460px}
+.class-hero-facts{font-size:12px;color:#45664b}
+.class-hero-actions{gap:10px;margin-top:22px}
+.class-hero .class-intro-enroll,.class-learning-main .cohort-footer .course-enrollment-button,.class-mobile-enrollment>button{background:#087536;border:1px solid #087536;border-radius:10px;box-shadow:0 5px 14px #08753615;color:#fff;font-size:14px;min-height:44px}
+.class-hero .class-intro-enroll:hover,.class-mobile-enrollment>button:hover{background:#075e2c}
+.class-hero-outline{border:1px solid #c3d9b4;border-radius:10px;padding:12px 16px;text-decoration:none;color:#256135;font-size:13px;background:#fff}
+.class-hero-teachers{border-top:1px solid #dfe9d8;padding-top:18px;margin-top:22px;width:100%;color:#245231;font-size:12px}
+.class-hero-teachers img{border-radius:50%;width:30px;height:30px}
+.class-hero-teachers small{color:#536b56;font-size:11px}
+.class-photo-gallery{padding:16px;background:linear-gradient(135deg,#07532c,#087536);border:0;border-radius:22px;box-shadow:0 16px 40px #154c4318}
+.class-gallery-heading{margin-bottom:12px}
+.class-gallery-heading>span{color:#e9f6df;font-size:12px;letter-spacing:.5px}
+.class-gallery-heading small{color:#d6edc6;font-size:10px}
+.class-hero-photo>button{border-radius:12px}
+.class-hero-photo img{aspect-ratio:1.48;object-position:50% 65%}
+.class-photo-expand{background:#ffffffed;color:#256a35;border-radius:7px}
+.class-hero-photo figcaption{margin:11px 0;min-height:0;gap:3px}
+.class-hero-photo figcaption strong{color:#fff;font-size:12px}
+.class-hero-photo figcaption>span{color:#d8ebcf;font-size:11px}
+.class-photo-choices{gap:8px}
+.class-photo-choices button{border:1px solid transparent;border-radius:8px;padding:5px;background:transparent}
+.class-photo-choices img{height:45px;border-radius:5px;opacity:.8}
+.class-photo-choices span{color:#dfefd5;font-size:10px;margin-top:5px}
+.class-photo-choices button[aria-pressed=true]{background:#ffffff15;border-color:#a5d275}
+.class-photo-choices button[aria-pressed=true] span{color:#fff}
+.class-study-facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:0;margin:0 0 42px;border:1px solid #dfe9d8;border-radius:16px;background:#fff;box-shadow:0 8px 24px #154c4305;overflow:hidden}
+.class-study-facts p,.class-study-facts p:first-child,.class-study-facts p:last-child{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:0;padding:19px 20px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.class-study-facts p+p{border-left:1px solid #dfe9d8}
+.class-study-facts strong{font-size:29px;line-height:1.2;color:#087536;white-space:nowrap;letter-spacing:-1px}
+.class-study-facts strong>span{font-size:14px;color:#3e7545}
+.class-study-facts p:last-child strong{font-size:22px}
+.class-study-facts p>span{font-size:12px;line-height:1.5;color:#536b56;max-width:140px}
+.class-registration-block{margin:0 0 38px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.class-cohort-heading{padding:0;margin-bottom:18px;background:transparent;border:0;align-items:end}
+.class-cohort-heading h2{color:#153e25;font-size:28px;letter-spacing:-.7px}
+.class-cohort-heading p{color:#536b56;font-size:14px}
+.class-learning-main .class-cohort-selection{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.class-learning-main .class-cohort-selection .cohort-timeline{display:flex;width:fit-content;gap:4px;padding:4px;margin:0 0 16px;border:0;border-radius:10px;background:#edf4e5}
+.class-learning-main .class-cohort-selection .cohort-timeline:before,.class-learning-main .cohort-timeline-dot{display:none}
+.class-learning-main .class-cohort-selection .cohort-timeline button,.class-learning-main .class-cohort-selection .cohort-timeline button[aria-selected=true]{flex:0 1 auto;min-height:40px;flex-direction:row;gap:8px;border:0;border-radius:7px;padding:10px 18px;background:transparent;box-shadow:none;color:#536b56}
+.class-learning-main .class-cohort-selection .cohort-timeline button[aria-selected=true]{background:#fff;color:#17662d;box-shadow:0 2px 5px #153e2508}
+.class-learning-main .cohort-timeline button strong,.class-learning-main .cohort-timeline button:hover strong,.class-learning-main .cohort-timeline button:active strong{font-size:13px;color:inherit}
+.class-learning-main .cohort-timeline button small{display:none}
+.class-learning-main .class-cohort-selection .cohort-card{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 26px;padding:24px;border:1px solid #dfe9d8;border-radius:18px;background:#fff;box-shadow:0 8px 28px #154c4305}
+.class-learning-main .cohort-card-top,.class-learning-main .cohort-copy{display:contents}
+.class-learning-main .cohort-title-row{grid-column:1;grid-row:1;align-self:center;min-height:0;padding:0;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.class-learning-main .cohort-title-row h2{font-size:25px;line-height:1.4;color:#153e25;letter-spacing:-.7px}
+.class-learning-main .cohort-open{background:#e7f4dc;color:#2b6e30;border:0;border-radius:20px;font-size:10px;padding:5px 9px}
+.class-learning-main .cohort-copy>p{grid-column:1;grid-row:2;color:#536b56;font-size:15px;line-height:1.8;margin:12px 0}
+.class-learning-main .cohort-tags{grid-column:1;grid-row:3;gap:6px;align-self:start;flex-wrap:wrap;margin:4px 0 14px}
+.class-learning-main .cohort-tags span,.class-learning-main .cohort-tags span:first-child,.class-learning-main .cohort-tags span:last-child{background:#f8fbf3;border:1px solid #e1ebd9;border-radius:6px;padding:5px 8px;color:#45664b;font-size:11px}
+.class-learning-main .cohort-pricing{grid-column:2;grid-row:1;align-items:flex-start;justify-content:center;margin:0;padding:23px 24px 10px;background:#116632;border:0;border-radius:13px 13px 0 0;gap:5px}
+.class-learning-main .cohort-pricing .course-price{color:#fff;font-size:32px;line-height:1.2;letter-spacing:-1px;margin:0}
+.class-learning-main .cohort-pricing del{color:#d4e8c7;font-size:12px}
+.class-learning-main .cohort-meta{grid-column:1;grid-row:4;align-self:start;display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 0;padding:16px 0;border:0;border-top:1px solid #e1ebd9;border-radius:0;background:transparent}
+.class-learning-main .cohort-meta>span{font-size:12px;color:#45664b;line-height:1.7;flex:1;min-width:135px;padding:0;border:0}
+.class-learning-main .cohort-meta svg{color:#32833b;width:16px;height:16px}
+.class-learning-main .cohort-offer{grid-column:2;grid-row:2 / 4;margin:0;padding:8px 24px 16px;background:#116632;border:0;border-radius:0}
+.class-learning-main .cohort-offer strong{color:#dff6a7;font-size:13px;line-height:1.7}
+.class-learning-main .cohort-offer span{color:#e4f2d8;font-size:12px;line-height:1.7;margin-top:7px}
+.class-learning-main .cohort-footer{grid-column:2;grid-row:4;display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;padding:12px 24px 22px;background:#116632;border:0;border-radius:0 0 13px 13px}
+.class-learning-main .cohort-footer .theory-course-participants{font-size:11px;color:#dfefd5}
+.class-learning-main .cohort-enrollment-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+.class-learning-main .cohort-footer .course-enrollment-button,.class-learning-main .cohort-footer .course-enrollment-button:hover:not(:disabled){width:100%;min-height:42px;background:#fff;border:0;color:#17662d;border-radius:9px;font-size:13px;box-shadow:none;padding:11px}
+.class-learning-main .cohort-roadmap-button{min-height:32px;padding:5px;background:transparent;border:0;border-radius:0;color:#e2f0d6;font-size:12px;order:2}
+.class-learning-main .cohort-roadmap-button:hover{background:#ffffff0d;color:#fff}
+.class-learning-main .cohort-bonus{grid-column:1 / -1;grid-row:5;margin:16px 0 0;background:#f0f8e8;border:1px solid #deebd3;border-radius:12px}
+.cohort-bonus>summary{padding:14px 16px;gap:12px}
+.cohort-bonus-icon{background:#e0efce;color:#387d35;width:34px;height:34px;border-radius:9px}
+.cohort-bonus-copy strong{font-size:13px;color:#2b5834}
+.cohort-bonus-copy small,.cohort-bonus-action{font-size:12px;color:#536b56}
+.class-learning-main .class-learning-journey{margin:36px 0;padding:26px;background:#f0f6e9;border:0;border-radius:18px;box-shadow:none}
+.class-learning-main .class-learning-journey header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.class-learning-main .class-learning-journey header p{font-size:10px;color:#387d35;letter-spacing:1px;font-weight:600;margin-bottom:10px}
+.class-learning-main .class-learning-journey h2{font-family:inherit;font-size:28px;line-height:1.25;color:#153e25;font-weight:650;letter-spacing:-.8px}
+.class-learning-main .class-learning-journey h2 em{color:#087536;font-style:normal}
+.class-learning-main .class-learning-journey h2 em:after{display:none}
+.class-learning-main .class-learning-journey header button{background:transparent;border:0;border-bottom:1px solid #bad1a8;border-radius:0;padding:6px 0;color:#2c7135;font-size:12px;box-shadow:none}
+.class-learning-main .class-learning-journey .class-journey-intro>p{font-size:14px;line-height:1.7;color:#536b56;font-weight:400;letter-spacing:0}
+.class-learning-main .class-learning-journey ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.class-learning-main .class-learning-journey li,.class-learning-main .class-learning-journey li+li,.class-learning-main .class-learning-journey li:last-child{position:relative;display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:22px;border:1px solid #dfe9d8;border-radius:14px;background:#fff;box-shadow:none}
+.class-learning-main .class-learning-journey li:before{display:none}
+.class-learning-main .class-journey-step{display:none}
+.class-learning-main .class-learning-journey li>small{padding:0;background:transparent;border:0;border-radius:0;color:#477b3e;font-size:11px;font-weight:600;letter-spacing:0;max-width:none}
+.class-learning-main .class-learning-journey h3{font-size:20px;line-height:1.35;color:#153e25;letter-spacing:-.5px;font-weight:600;margin:18px 0 12px}
+.class-learning-main .class-learning-journey li>p{font-size:15px;line-height:1.75;color:#536b56;margin:0 0 17px;max-width:none}
+.class-learning-main .class-journey-tool,.class-journey-outcome{width:100%;box-sizing:border-box;margin-top:auto;padding:12px 0 0;border:0;border-top:1px solid #e2ead9;border-radius:0;background:transparent;color:#357836;font-size:11px;line-height:1.7}
+.class-journey-outcome>span{font-size:9px;color:#357836}
+.class-journey-outcome>p{font-size:12px;color:#45664b}
+.class-learning-main .class-instructors{margin:36px 0 0;padding:0;background:transparent;border:0;border-radius:0}
+.class-learning-main .class-instructors-heading h2,.class-learning-main .class-benefits header h2,.class-learning-main .student-project-album h2{color:#153e25;font-size:27px;letter-spacing:-.7px}
+.class-learning-main .class-instructors-heading p{font-size:14px;color:#536b56}
+.class-learning-main .class-instructors-grid{gap:14px}
+.class-learning-main .class-instructor-card{padding:20px;border:1px solid #dfe9d8;border-radius:14px;background:#fff;box-shadow:none}
+.class-learning-main .class-instructor-photo{border-radius:12px;width:64px;height:64px}
+.class-learning-main .class-instructor-card h3{font-size:18px;color:#153e25}
+.class-learning-main .class-instructor-position,.class-learning-main .class-instructor-background{font-size:12px;line-height:1.7;color:#536b56}
+.class-learning-main .class-benefits{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;margin-top:36px;padding:0;background:transparent;border:0}
+.class-learning-main .class-benefits header>p{font-size:15px;line-height:1.8;color:#536b56}
+.class-learning-main .class-benefits-grid{grid-template-columns:1fr 1fr;gap:10px}
+.class-learning-main .class-benefits-grid article{padding:16px 14px 16px 44px;background:#fff;border:1px solid #dfe9d8;border-radius:12px;min-height:0}
+.class-learning-main .class-benefits-grid article>svg{left:15px;top:19px;width:18px;height:18px;color:#087536;background:transparent;padding:0;border:0}
+.class-learning-main .class-benefits-grid h3{font-size:13px;color:#2b5834}
+.class-learning-main .class-benefits-grid p{font-size:15px;line-height:1.7;color:#536b56}
+.class-learning-main .student-project-album{margin:36px 0}
+.class-mobile-enrollment{background:#fffffffa;border-color:#dfe9d8;box-shadow:0 -5px 20px #153e2508}
+.class-learning-main button:focus-visible,.class-learning-main a:focus-visible{outline:2px solid #398d34;outline-offset:3px}
+@media(max-width:1000px){
+ .class-hero{gap:28px}
+ .class-learning-main .class-cohort-selection .cohort-card{grid-template-columns:minmax(0,1fr) 280px;gap:0 20px}
+ .class-study-facts p,.class-study-facts p:first-child,.class-study-facts p:last-child{padding:17px 14px;gap:10px}
+ .class-study-facts p>span{font-size:11px}
+ .class-learning-main .class-benefits{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .class-learning-main{padding-top:24px}
+ .class-hero{grid-template-columns:1fr;gap:24px;margin-bottom:22px}
+ .class-hero h1{font-size:44px;margin:16px 0;letter-spacing:-1.5px}
+ .class-hero-headline{font-size:18px}
+ .class-hero-description{font-size:15px;line-height:1.75}
+ .class-hero-actions{flex-wrap:nowrap;gap:8px;margin-top:18px}
+ .class-hero .class-intro-enroll{font-size:12px;padding:12px 10px}
+ .class-hero-outline{font-size:12px;padding:12px 10px;white-space:nowrap}
+ .class-hero-teachers{margin-top:19px;padding-top:16px}
+ .class-photo-gallery{padding:13px;border-radius:18px}
+ .class-hero-photo img{aspect-ratio:1.5}
+ .class-gallery-heading small{display:none}
+ .class-photo-choices img{height:38px}
+ .class-photo-choices span{font-size:9px}
+ .class-study-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:30px;border-radius:12px}
+ .class-study-facts p,.class-study-facts p:first-child,.class-study-facts p:last-child{grid-column:auto;flex-direction:column;justify-content:flex-start;padding:14px 7px;gap:5px;border-top:0;text-align:center}
+ .class-study-facts p+p{border-left:1px solid #dfe9d8}
+ .class-study-facts strong{font-size:25px}
+ .class-study-facts strong>span{font-size:11px}
+ .class-study-facts p:last-child strong{font-size:18px;line-height:30px}
+ .class-study-facts p:last-child strong>span{font-size:10px}
+ .class-study-facts p>span,.class-study-facts p:last-child>span{font-size:10px;text-align:center;max-width:105px}
+ .class-cohort-heading{display:block;margin-bottom:15px}
+ .class-cohort-heading h2{font-size:25px}
+ .class-cohort-heading p{font-size:13px;margin-top:6px}
+ .class-learning-main .class-cohort-selection .cohort-timeline{width:auto;gap:4px;padding:4px}
+ .class-learning-main .class-cohort-selection .cohort-timeline button,.class-learning-main .class-cohort-selection .cohort-timeline button[aria-selected=true]{flex:1;justify-content:center;min-height:40px;padding:10px 8px}
+ .class-learning-main .cohort-timeline button strong{font-size:12px}
+ .class-learning-main .class-cohort-selection .cohort-card{display:flex;flex-direction:column;padding:20px;gap:0;border-radius:16px}
+ .class-learning-main .cohort-card-top,.class-learning-main .cohort-copy{display:contents}
+ .class-learning-main .cohort-title-row{order:0}
+ .class-learning-main .cohort-title-row h2{font-size:23px}
+ .class-learning-main .cohort-copy>p{order:1;font-size:15px}
+ .class-learning-main .cohort-tags{order:2;margin-bottom:12px}
+ .class-learning-main .cohort-meta{order:3;margin:0 0 14px;padding:14px 0;gap:10px}
+ .class-learning-main .cohort-meta>span{flex-basis:100%;font-size:12px}
+ .class-learning-main .cohort-pricing{order:4;padding:20px 20px 8px;border-radius:12px 12px 0 0;margin:0;align-items:flex-start}
+ .class-learning-main .cohort-pricing .course-price{font-size:31px}
+ .class-learning-main .cohort-offer{order:5;padding:8px 20px 14px;margin:0}
+ .class-learning-main .cohort-footer{order:6;padding:10px 20px 18px;margin:0}
+ .class-learning-main .cohort-bonus{order:7;margin-top:14px}
+ .cohort-bonus>summary{padding:12px;gap:9px;flex-wrap:wrap}
+ .cohort-bonus-copy strong{font-size:12px}
+ .cohort-bonus-copy small{font-size:11px}
+ .cohort-bonus-action{width:100%;margin-left:43px;min-height:28px;justify-content:space-between}
+ .class-learning-main .class-learning-journey{margin:28px 0;padding:19px 16px;border-radius:16px}
+ .class-learning-main .class-learning-journey header{display:block;margin-bottom:18px}
+ .class-learning-main .class-learning-journey h2{font-size:25px}
+ .class-learning-main .class-learning-journey header button{margin-top:10px}
+ .class-learning-main .class-learning-journey ol{grid-template-columns:1fr;gap:10px}
+ .class-learning-main .class-learning-journey li,.class-learning-main .class-learning-journey li+li,.class-learning-main .class-learning-journey li:last-child{padding:19px;margin:0;border:1px solid #dfe9d8;border-radius:12px}
+ .class-learning-main .class-learning-journey h3{font-size:20px;margin:12px 0 9px}
+ .class-learning-main .class-learning-journey h3 br{display:none}
+ .class-learning-main .class-learning-journey li>p{margin-bottom:13px}
+ .class-learning-main .class-instructors{margin-top:28px}
+ .class-learning-main .class-instructors-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .class-learning-main .class-instructor-card{padding:15px}
+ .class-learning-main .class-instructor-photo{width:52px;height:52px}
+ .class-learning-main .class-instructor-card h3{font-size:17px}
+ .class-learning-main .class-instructor-position,.class-learning-main .class-instructor-background{font-size:11px}
+ .class-learning-main .class-benefits{display:block;margin-top:28px}
+ .class-learning-main .class-benefits-grid{grid-template-columns:1fr;gap:8px;margin-top:18px}
+ .class-learning-main .class-benefits-grid article{padding:14px 14px 14px 42px}
+ .class-learning-main .student-project-album{margin:28px 0}
+}
+/* Keep portraits above the bio when cards switch to two columns. */
+.class-learning-main .class-instructor-card{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.class-learning-main .class-instructor-card h3{margin:14px 0 7px}
+.class-learning-main .class-instructor-position{margin:0 0 8px}
+.class-learning-main .class-instructor-background{margin:0}
+.class-learning-main .cohort-footer .course-enrollment{width:100%;max-width:none}
+.class-learning-main .cohort-footer .theory-course-participants svg{color:#d1e6bf}
+.class-learning-main .cohort-footer{gap:7px;padding-top:8px;padding-bottom:18px}
+.class-learning-main .cohort-title-row{align-self:start;padding-top:12px}
+.class-learning-main .class-cohort-selection .cohort-card{align-items:stretch}
+@media(max-width:700px){
+ .class-learning-main .cohort-title-row{padding-top:0}
+ .class-learning-main .class-instructor-card h3{margin-top:12px}
+}
+/* Details stay available without filling the first visit. */
+.class-learning-main .class-learning-journey li{padding:18px}
+.class-learning-main .class-learning-journey h3{font-size:19px;margin:12px 0 8px}
+.class-learning-main .class-learning-journey li>p{margin:0;font-size:15px}
+.class-learning-main .class-instructors-heading p:empty{display:none}
+.class-learning-main .class-instructor-details{margin-top:auto;padding-top:12px;width:100%;font-size:12px;line-height:1.7;color:#536b56}
+.class-instructor-details summary{color:#087536;cursor:pointer;font-size:12px;font-weight:600;padding:5px 0}
+.class-instructor-details p{margin:8px 0 0}
+.class-learning-main .class-support-line{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:24px 0;padding:14px 16px;border:1px solid #dfe9d8;border-radius:10px;background:#f2f8eb;color:#45664b;font-size:13px;line-height:1.7}
+.class-support-line span{color:#acc399}
+.class-learning-main .student-project-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.class-learning-main .student-project-previews .student-project-card{display:flex;flex-direction:column;width:100%;min-width:0;background:#fff;border:1px solid #dfe9d8;border-radius:12px;padding:0;overflow:hidden;text-align:left;cursor:pointer}
+.class-learning-main .student-project-previews .student-project-preview{display:block;width:100%;height:170px;padding:0}
+.class-learning-main .student-project-previews img{width:100%;height:100%;object-fit:cover;display:block}
+.class-learning-main .student-project-previews .student-project-caption{padding:12px 14px;display:block}
+.class-learning-main .student-project-previews .student-project-caption strong{font-size:14px;color:#2b5834;line-height:1.5}
+@media(max-width:700px){
+ .class-learning-main .class-learning-journey li{padding:16px}
+ .class-learning-main .class-learning-journey h3{font-size:18px}
+ .class-learning-main .student-project-previews{gap:8px}
+ .class-learning-main .student-project-previews .student-project-preview{height:95px}
+ .class-learning-main .student-project-previews .student-project-caption{padding:9px 8px}
+ .class-learning-main .student-project-previews .student-project-caption strong{font-size:11px}
+ .class-learning-main .class-support-line{font-size:12px;gap:5px 8px;margin:20px 0}
+}
+
+/* White space with soft leaf-green light, inspired by the course artwork. */
+.class-learning-shell{background:radial-gradient(ellipse 70% 700px at 105% 180px,#d8edbd80,transparent 75%),radial-gradient(ellipse 50% 480px at -10% 700px,#e0f1c999,transparent 75%),radial-gradient(ellipse 80% 600px at 95% 75%,#edf6df99,transparent 75%),#fcfdf9}
+.class-hero{position:relative;isolation:isolate}
+.class-hero:before{content:'';position:absolute;inset:-18px -14px;z-index:-1;pointer-events:none;border-radius:36px;background:radial-gradient(ellipse at 86% 84%,#d7efb680,transparent 58%)}
+.class-hero h1 span{color:#328523}
+.class-hero .class-intro-enroll,.class-mobile-enrollment>button{background:linear-gradient(110deg,#087536,#18832e);border-color:#087536}
+.class-hero .class-intro-enroll:hover,.class-mobile-enrollment>button:hover{background:linear-gradient(110deg,#075e2c,#137029)}
+.class-photo-gallery{background:linear-gradient(135deg,#07532c,#217d37)}
+.class-learning-main .class-learning-journey{background:linear-gradient(120deg,#f3f8ed,#eaf4de)}
+.class-learning-main .class-support-line{background:linear-gradient(100deg,#f7fbf2,#eaf5dc)}
+.class-learning-main .cohort-bonus{background:linear-gradient(110deg,#f2f8e9,#edf6e1)}
+.class-learning-main .student-project-previews .student-project-card,.class-learning-main .class-instructor-card{background:#ffffffed}
+/* All classroom photos remain within a compact horizontal filmstrip. */
+.class-photo-choices{position:relative;display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a5d275 transparent;padding-bottom:5px;min-width:0}
+.class-photo-choices button{flex:0 0 94px;min-width:0;scroll-snap-align:center}
+.class-photo-choices img{height:49px;object-fit:cover}
+.class-photo-choices span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
+.class-photo-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;color:#e5f2da}
+.class-photo-controls>button{display:grid;place-items:center;width:32px;height:30px;padding:0;border:1px solid #ffffff45;border-radius:7px;background:#ffffff12;color:#fff;font-size:18px;cursor:pointer}
+.class-photo-controls>button:hover{background:#ffffff24;color:#fff}
+.class-photo-controls>span{font-size:11px;display:flex;align-items:center;gap:10px}
+.class-photo-controls small{font-size:10px;color:#d4e8c7}
+@media(max-width:700px){
+ .class-photo-choices button{flex-basis:78px}
+ .class-photo-choices img{height:42px}
+ .class-photo-controls>button{width:34px;height:32px}
+}
+/* A light gallery surface lets the reports carry the visual weight. */
+.class-photo-gallery{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#d9edc780,transparent 55%),radial-gradient(ellipse at 0% 100%,#e2f1d699,transparent 55%),linear-gradient(135deg,#ffffff,#f7fbf2);border:1px solid #e0ead9;box-shadow:0 12px 36px #254b1d08}
+.class-photo-gallery:before{content:'';position:absolute;z-index:-1;pointer-events:none;width:320px;height:320px;right:-190px;top:-175px;border:1px solid #a7cb8540;border-radius:50%;box-shadow:0 0 0 28px #c5e0ad16,0 0 0 60px #c5e0ad10}
+.class-photo-gallery:after{content:'';position:absolute;z-index:-1;pointer-events:none;width:260px;height:260px;left:-180px;bottom:-185px;border:1px solid #a7cb8540;border-radius:50%;box-shadow:0 0 0 24px #c5e0ad12}
+.class-gallery-heading>span{color:#245231}
+.class-gallery-heading small{color:#61735b}
+.class-hero-photo>button{background:#fff;border:1px solid #e0ead9}
+.class-hero-photo figcaption strong{color:#244d2d}
+.class-hero-photo figcaption>span{color:#596f53}
+.class-photo-choices button{background:#ffffff80;border:1px solid transparent}
+.class-photo-choices span{color:#596f53}
+.class-photo-choices button[aria-pressed=true]{background:#eaf4df;border-color:#9fc47f;box-shadow:none}
+.class-photo-choices button[aria-pressed=true] span{color:#265e2c}
+.class-photo-choices img{opacity:1}
+.class-photo-controls{color:#42623b}
+.class-photo-controls small{color:#657b5c}
+.class-photo-controls>button{background:#fff;border:1px solid #cedfc2;color:#34752f;box-shadow:0 2px 5px #254b1d04}
+.class-photo-controls>button:hover{background:#eaf4df;color:#245a29;border-color:#9fc47f}
+/* Light, compact tuition panel with one clear action. */
+.class-learning-main .cohort-pricing{background:radial-gradient(ellipse at top right,#e4f2d580,transparent 80%),#f6faf2;border:0;border-radius:13px 13px 0 0;padding:20px 22px 8px}
+.class-learning-main .cohort-pricing .course-price{color:#165b2b;font-size:30px;line-height:1.25;letter-spacing:-.8px}
+.class-learning-main .cohort-pricing del{color:#77866d;font-size:12px}
+.class-learning-main .cohort-offer{background:#f6faf2;padding:6px 22px 12px}
+.class-learning-main .cohort-offer strong{color:#3c7132;font-size:12px;line-height:1.65;font-weight:600}
+.class-learning-main .cohort-offer span{color:#62715a;font-size:12px;margin-top:6px}
+.class-learning-main .cohort-footer{background:linear-gradient(180deg,#f6faf2,#f0f6e9);padding:10px 22px 18px;gap:9px}
+.class-learning-main .cohort-footer .theory-course-participants{color:#62715a;font-size:11px;gap:7px}
+.class-learning-main .cohort-footer .theory-course-participants svg{color:#729267;width:17px;height:17px}
+.class-learning-main .cohort-footer .course-enrollment-button,.class-learning-main .cohort-footer .course-enrollment-button:hover:not(:disabled){background:#147332;color:#fff;border:1px solid #147332;box-shadow:0 3px 8px #145c2410;border-radius:9px;min-height:42px;font-size:13px}
+.class-learning-main .cohort-footer .course-enrollment-button:hover:not(:disabled){background:#0f6029}
+.class-learning-main .cohort-footer .course-enrollment-button:disabled{background:#e6efdd;color:#37613a;border:1px solid #cfdfc2;box-shadow:none;opacity:1}
+.class-learning-main .cohort-roadmap-button{color:#426a3b;min-height:28px;padding:4px;font-size:12px}
+.class-learning-main .cohort-roadmap-button:hover{color:#24592c;background:#e7f0dd}
+@media(max-width:700px){
+ .class-learning-main .cohort-pricing{padding:18px 18px 6px}
+ .class-learning-main .cohort-pricing .course-price{font-size:29px}
+ .class-learning-main .cohort-offer{padding:6px 18px 10px}
+ .class-learning-main .cohort-footer{padding:9px 18px 16px;gap:8px}
+}
+/* Align the three facts consistently and keep course copy together. */
+.class-study-facts p,.class-study-facts p:first-child,.class-study-facts p:last-child{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:18px 26px;text-align:left}
+.class-study-facts strong,.class-study-facts p:last-child strong{display:flex;align-items:baseline;gap:4px;font-size:28px;line-height:1.25;letter-spacing:-.7px}
+.class-study-facts strong>span,.class-study-facts p:last-child strong>span{font-size:14px;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.class-study-facts p>span,.class-study-facts p:last-child>span{font-size:12px;line-height:1.6;max-width:none;text-align:left}
+.class-cohort-heading{align-items:baseline}
+@media(min-width:701px){
+ .class-learning-main .class-cohort-selection .cohort-card{grid-template-rows:auto auto auto 1fr auto}
+ .class-learning-main .cohort-title-row{align-self:start;padding-top:2px;margin:0}
+ .class-learning-main .cohort-copy>p{align-self:start;margin:10px 0 12px}
+ .class-learning-main .cohort-pricing{justify-content:flex-start}
+ .class-learning-main .cohort-meta{margin-top:4px}
+}
+@media(max-width:700px){
+ .class-study-facts p,.class-study-facts p:first-child,.class-study-facts p:last-child{align-items:center;justify-content:flex-start;padding:15px 7px;gap:6px;text-align:center}
+ .class-study-facts strong,.class-study-facts p:last-child strong{font-size:23px;line-height:1.3;gap:2px;min-height:30px;justify-content:center}
+ .class-study-facts strong>span,.class-study-facts p:last-child strong>span{font-size:10px}
+ .class-study-facts p>span,.class-study-facts p:last-child>span{font-size:10px;line-height:1.5;text-align:center;max-width:105px}
+}
+/* Short instructor cards and consistent learning-phase labels. */
+.class-learning-main .class-instructor-card{padding:18px;min-height:0;justify-content:flex-start}
+.class-learning-main .class-instructor-card h3{margin:12px 0 6px}
+.class-learning-main .class-instructor-position{margin:0;font-size:12px;line-height:1.65}
+.class-learning-main .class-phase-duration{display:block;width:100%;box-sizing:border-box;margin-top:auto;padding-top:14px;font-size:11px;line-height:1.5;color:#61765a}
+.class-learning-main .class-learning-journey li>p{margin-bottom:4px}
+.class-learning-main .class-learning-journey li>small{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#517845}
+@media(max-width:700px){
+ .class-learning-main .class-instructor-card{padding:15px}
+ .class-learning-main .class-instructor-position{font-size:11px}
+ .class-learning-main .class-phase-duration{padding-top:12px}
+}

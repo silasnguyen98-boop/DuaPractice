@@ -1,0 +1,4 @@
+.garden-prestige-animal{width:100%;height:100%;overflow:visible}
+.prestige-aura{transform-box:fill-box;transform-origin:center;animation:prestige-shimmer 5s ease-in-out infinite alternate}
+@keyframes prestige-shimmer{from{opacity:.25;transform:scale(.96)}to{opacity:.65;transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.prestige-aura{animation:none}}

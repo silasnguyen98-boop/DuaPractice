@@ -1,0 +1,336 @@
+{
+  "tables": [
+    {
+      "name": "branches",
+      "meaning": "Chi nhánh ngân hàng",
+      "fields": [
+        {
+          "name": "branch_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "branch_code",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "branch_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "region",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "city",
+          "type": "NVARCHAR(60)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "meaning": "Khách hàng bán lẻ",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_code",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "full_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "segment",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "onboard_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "customer_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "accounts",
+      "meaning": "Tài khoản và chi nhánh quản lý",
+      "fields": [
+        {
+          "name": "account_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "branch_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "branches.branch_id"
+        },
+        {
+          "name": "account_number",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "account_type",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(3)",
+          "key": ""
+        },
+        {
+          "name": "opened_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "account_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "term_deposits",
+      "meaning": "Tiền gửi kỳ hạn; tài khoản nguồn cùng chủ",
+      "fields": [
+        {
+          "name": "deposit_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "account_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "accounts.account_id"
+        },
+        {
+          "name": "principal_amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "interest_rate",
+          "type": "DECIMAL(9,6)",
+          "key": ""
+        },
+        {
+          "name": "term_months",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "maturity_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "deposit_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "account_transactions",
+      "meaning": "Bút toán tài khoản; amount luôn dương",
+      "fields": [
+        {
+          "name": "transaction_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "account_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "accounts.account_id"
+        },
+        {
+          "name": "transaction_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "transaction_type",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "direction",
+          "type": "VARCHAR(3)",
+          "key": ""
+        },
+        {
+          "name": "channel",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "transaction_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "reference_id",
+          "type": "VARCHAR(40)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "account_balance_daily",
+      "meaning": "Số dư đầu/cuối ngày; khóa ghép account/date",
+      "fields": [
+        {
+          "name": "account_id",
+          "type": "INT",
+          "key": "PK/FK",
+          "references": "accounts.account_id"
+        },
+        {
+          "name": "balance_date",
+          "type": "DATE",
+          "key": "PK"
+        },
+        {
+          "name": "opening_balance",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "closing_balance",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "cards",
+      "meaning": "Thẻ gắn với tài khoản",
+      "fields": [
+        {
+          "name": "card_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "account_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "accounts.account_id"
+        },
+        {
+          "name": "card_type",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "issued_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "expire_at",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "card_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "card_transactions",
+      "meaning": "Giao dịch chi tiêu thẻ; không cộng vào bút toán tài khoản",
+      "fields": [
+        {
+          "name": "card_transaction_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "card_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "cards.card_id"
+        },
+        {
+          "name": "transaction_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "merchant_category",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "transaction_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "relations": [
+    "customers.customer_id (1) → accounts.customer_id (N)",
+    "branches.branch_id (1) → accounts.branch_id (N)",
+    "customers.customer_id (1) → term_deposits.customer_id (N)",
+    "accounts.account_id (1) → term_deposits.account_id (N)",
+    "accounts.account_id (1) → account_transactions.account_id (N)",
+    "accounts.account_id (1) → account_balance_daily.account_id (N)",
+    "accounts.account_id (1) → cards.account_id (N)",
+    "cards.card_id (1) → card_transactions.card_id (N)"
+  ],
+  "conventions": "Dữ liệu hoàn toàn mô phỏng, không chứa khách hàng thật. Kỳ quan sát 01/01/2026 đến trước 01/04/2026; ngày báo cáo 31/03/2026. Timestamp theo giờ Việt Nam, không chuyển timezone. amount/principal/balance theo currency của tài khoản; chỉ cộng VND trừ khi đề nêu khác. amount luôn dương; IN cộng, OUT trừ; chỉ POSTED là bút toán có hiệu lực, PENDING/REVERSED không tác động số dư. reference_id không duy nhất toàn hệ thống, có thể xuất hiện ở hai vế chuyển khoản. card_transactions là chi tiêu thẻ, chỉ SUCCESS được tính; không cộng lần nữa với account_transactions. Số dư tài khoản không bao gồm tiền gốc term_deposits. Tiết kiệm còn hiệu lực tại ngày d khi start_date<=d<maturity_date và deposit_status khác CANCELLED; MATURED vẫn được xét lịch sử theo khoảng ngày. interest_rate là tỷ lệ/năm (0.045 = 4,5%), lãi minh họa đơn giản principal*rate*term_months/12, không mô phỏng chính sách trả lãi thật. CASA mô phỏng = số dư CURRENT/SAVINGS VND đang ACTIVE / (số dư đó + tiền gửi kỳ hạn VND còn hiệu lực), không gồm USD. account_status/customer_status là trạng thái tại ngày báo cáo, không dùng để suy ra lịch sử đóng tài khoản. Không có dữ liệu tín dụng, dư nợ hay NPL."
+}

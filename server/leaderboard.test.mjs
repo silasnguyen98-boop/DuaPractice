@@ -8,7 +8,7 @@ function student(store, sub, name = sub, role = 'student') {
   return signed
 }
 const complete = (store, user, course, lesson) => store.saveProgress(user.user.id, { course, lesson, completed: true, code: 'private draft' })
-test('ranking counts valid practice once, includes learning for all account roles, filters subjects and shares tied ranks', () => {
+test('ranking counts valid practice once, includes non-admin learning, filters subjects and shares tied ranks', () => {
   const store = createStore(':memory:')
   try {
     const a = student(store, 'a'), b = student(store, 'b'), c = student(store, 'c')
@@ -26,15 +26,15 @@ test('ranking counts valid practice once, includes learning for all account role
     complete(store, a, 'theory/python', 'not-a-real-lesson')
     store.saveProgress(a.user.id, { course: 'practice/sql', lesson: 'sql-basic-aggregate-02', completed: false })
     const board = store.leaderboard(a.user.id)
-    assert.equal(board.total, 5)
-    assert.deepEqual(board.entries.map(row => row.rank), [1, 1, 3, 3, 3])
+    assert.equal(board.total, 4)
+    assert.deepEqual(board.entries.map(row => row.rank), [1, 1, 3, 3])
     assert.equal(board.currentUser.points, 60)
     assert.equal(board.currentUser.completed, 4)
     assert.equal(board.currentUser.sqlCompleted, 1)
     assert.equal(board.currentUser.pythonCompleted, 1)
     assert.equal(store.leaderboard(a.user.id, 'sql').currentUser.rank, 2)
     assert.equal(store.leaderboard(a.user.id, 'python').currentUser.points, 20)
-    assert.equal(store.leaderboard(admin.user.id).currentUser.points, 20)
+    assert.equal(store.leaderboard(admin.user.id).currentUser, null)
     assert.equal(store.leaderboard(guest.user.id).currentUser.points, 20)
     const serialized = JSON.stringify(board)
     for (const privateValue of [a.user.email, a.user.id, 'private draft', 'sessionToken']) assert.equal(serialized.includes(privateValue), false)

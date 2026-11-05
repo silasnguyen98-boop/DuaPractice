@@ -21,7 +21,7 @@ for(const [width,failureStatus] of [[1440,403],[390,400]])test(`progress sync pr
  await expect.poll(()=>saved.some(entry=>entry.course==='certification/hackerrank-sql-advanced')).toBe(true)
  await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'[]').length,key)).toBe(1)
  expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'[]')[0].code,key)).toBe('original SQL draft')
- await page.getByRole('button',{name:'Đánh dấu đã học xong',exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
  await expect.poll(()=>saved.some(entry=>entry.course==='theory/da101'&&entry.completed===true)).toBe(true)
  await expect(page.locator('.lesson-progress-panel')).toContainText('Bản nháp vẫn được giữ')
  recover=true

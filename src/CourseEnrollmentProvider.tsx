@@ -1,3 +1,4 @@
+import { courseReferral } from './courseReferral'
 import PendingEnrollmentContact from './PendingEnrollmentContact'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from './authState'
@@ -36,7 +37,7 @@ export default function CourseEnrollmentProvider({ children }: { children: React
         if (userId && intent?.returnTo === window.location.pathname + window.location.search + window.location.hash && !intent.course.startsWith('classes/') && courses.some(course => course.id === intent?.course)) {
           sessionStorage.removeItem(enrollmentIntentKey)
           if (!enrollments.some(item => item.course === intent?.course) || ((['plus','student','admin'].includes(user?.role ?? '') && (user?.role !== 'plus' || /^(theory|practice)\//.test(intent?.course ?? ''))) && enrollments.some(item => item.course === intent?.course && item.status !== 'approved'))) {
-            const response = await fetch('/api/learning/enrollments', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({course:intent.course}), signal: controller.signal })
+            const response = await fetch('/api/learning/enrollments', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({course:intent.course,referral:courseReferral(intent.course)}), signal: controller.signal })
             if (!response.ok) throw new Error('Chưa ghi danh được sau đăng nhập. Vui lòng thử lại.')
             const result = await response.json() as {enrollment:Enrollment}
             enrollments = [...enrollments.filter(item => item.course !== result.enrollment.course), result.enrollment]
@@ -59,7 +60,7 @@ export default function CourseEnrollmentProvider({ children }: { children: React
   }, [])
   async function enroll(course: string, zaloPhone?: string, availability?: string) {
     if (!userId) return
-    const response = await fetch('/api/learning/enrollments', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course, ...(zaloPhone ? { zaloPhone } : {}), ...(availability ? { availability } : {}) }) })
+    const response = await fetch('/api/learning/enrollments', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ course, referral:courseReferral(course), ...(zaloPhone ? { zaloPhone } : {}), ...(availability ? { availability } : {}) }) })
     if (response.status === 401) { await refresh(); throw new Error('Vui lòng đăng nhập lại để ghi danh.') }
     if (!response.ok) { const result = await response.json().catch(() => null); throw new Error(result?.error || 'Chưa ghi danh được. Vui lòng thử lại.') }
     const { enrollment } = await response.json() as { enrollment: Enrollment }

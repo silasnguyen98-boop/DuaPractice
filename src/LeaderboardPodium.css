@@ -67,3 +67,6 @@
  .leaderboard-game-shell .wealth-podium .podium-coins svg{width:15px}
 }
 .leaderboard-member-link{color:inherit;text-decoration:none}.leaderboard-member-link:hover{text-decoration:underline;text-underline-offset:4px}.podium-avatar>a{display:block;width:100%;height:100%}.podium-avatar:focus-within{outline:3px solid #247c5e;outline-offset:4px}
+
+/* Decorative frames extend beyond the circular portrait. */
+.leaderboard-game-shell .leaderboard-podium .podium-avatar.has-avatar-frame{overflow:visible}

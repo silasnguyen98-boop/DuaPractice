@@ -1,0 +1,72 @@
+.excel-article{color:#34493b;min-width:0}
+.excel-article .ai-doc-section h3{font-size:18px;line-height:1.5;margin:26px 0 12px;color:#496241}
+.excel-article .ai-doc-section p,.excel-article .ai-doc-section li{overflow-wrap:anywhere}
+.excel-course-material{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:18px 20px;margin:28px 0;background:#f1f5e9;border:1px solid #dce5cc;border-radius:16px;color:#577346}
+.excel-course-material>div{flex:1;min-width:160px;display:grid;gap:4px}
+.excel-course-material strong{font-size:14px}.excel-course-material span{font-size:12px;color:#7c8b70}
+.excel-course-material>a{display:inline-flex;align-items:center;gap:7px;border:1px solid #c5d5b3;background:#fffdf5;padding:10px 13px;border-radius:10px;color:#4c703c;font-size:12px;font-weight:700;text-decoration:none}
+.excel-lesson-outline{border-bottom:1px solid #e3e6d8;padding-bottom:18px;margin:0 0 26px;font-size:13px}
+.excel-lesson-outline summary,.excel-answer summary{cursor:pointer;color:#607d4c;font-weight:700;padding:10px 0}
+.excel-lesson-outline nav{display:grid;gap:12px;padding:14px 4px}.excel-lesson-outline a{color:#607d4c;text-decoration:none}
+.excel-source-figure{margin:22px 0;padding:12px;border:1px solid #e4e5da;border-radius:14px;background:#fff}
+.excel-source-figure img{display:block;max-width:100%;height:auto;margin:auto;border-radius:6px}
+.excel-source-figure figcaption{font-size:11px;line-height:1.6;text-align:center;color:#859078;margin-top:10px}
+.excel-formula{font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1e7;color:#3c6043;border-left:3px solid #88a768;padding:16px;border-radius:0 10px 10px 0}
+.excel-answer{padding:8px 18px;margin:22px 0;border:1px solid #dce3ce;border-radius:12px;background:#f8faef}
+.excel-demo{margin:28px 0;padding:24px;border:1px solid #d8e2c9;border-radius:18px;background:#f8faef;min-width:0}
+.excel-demo h2{font-size:21px;line-height:1.4;margin:8px 0 12px}.excel-demo p{font-size:13px;line-height:1.8}
+.excel-demo-label{font-size:10px;font-weight:750;letter-spacing:1.7px;color:#82976b}
+.excel-demo-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.excel-demo label{display:grid;gap:8px;font-size:12px;font-weight:650;color:#617654}
+.excel-demo input,.excel-demo select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cad8b8;border-radius:8px;padding:11px;background:#fffdf7;color:#415a39;font:inherit}
+.excel-demo-result{display:grid;grid-template-columns:1fr 1fr;background:#fffdf7;border:1px solid #dce3cd;border-radius:12px;padding:20px;gap:16px}
+.excel-demo-result span{display:grid;gap:8px;min-width:0}.excel-demo-result small{font-size:11px;color:#839274}.excel-demo-result strong{font-size:25px;overflow-wrap:anywhere}
+.excel-demo .excel-demo-caption{font-size:11px;color:#869077;margin:14px 0 0}
+.excel-product-picker{max-width:240px;margin:20px 0}
+.excel-mini-chart{display:flex;align-items:flex-end;justify-content:center;gap:28px;min-height:175px;border-bottom:1px solid #c4d0b3;padding:18px 10px 0}
+.excel-mini-chart>div{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;max-width:100px}.excel-mini-chart strong{font-size:13px;font-variant-numeric:tabular-nums}.excel-mini-chart span{display:block;width:100%;background:#9ab77b;border-radius:6px 6px 0 0}.excel-mini-chart small{font-size:11px;white-space:nowrap;color:#7b8e6d;padding-bottom:8px}
+@media(max-width:540px){.excel-demo{padding:17px}.excel-demo h2{font-size:19px}.excel-demo-controls{grid-template-columns:1fr}.excel-course-material{padding:16px;gap:10px}.excel-source-figure{padding:6px}.excel-mini-chart{gap:18px}}
+
+/* Keep Vietnamese lesson copy consistent across paragraphs, lists and callouts. */
+.excel-shell .excel-article,.excel-shell .sidebar,.excel-shell .ai-mobile-lesson-picker{font-family:Arial,Helvetica,sans-serif}
+.excel-shell .excel-article{font-size:16px;font-weight:400;line-height:1.75;color:#344139;letter-spacing:normal}
+.excel-shell .excel-article :is(h1,h2,h3){font-family:inherit;font-weight:700;letter-spacing:normal}
+.unified-classroom[data-course='theory/excel'] .excel-article .ai-doc-header h1{font-size:30px;line-height:1.4;letter-spacing:-.3px}
+.excel-shell .excel-article .ai-doc-lead{font-size:16px;font-weight:400;line-height:1.8;color:#52635a}
+.excel-shell .excel-article .ai-doc-section h2{font-size:22px;line-height:1.45;margin-bottom:16px}
+.excel-shell .excel-article .ai-doc-section h3{font-size:18px;line-height:1.5}
+.excel-shell .excel-article .ai-doc-section :is(p,li),.excel-shell .excel-article .ai-doc-note :is(p,li){font-size:16px;font-weight:400;line-height:1.8;color:#344139;letter-spacing:normal}
+.excel-shell .excel-article .ai-doc-section p{margin-bottom:16px}
+.excel-shell .excel-article .ai-doc-section ul{padding-left:24px;margin:12px 0 20px}
+.excel-shell .excel-article .ai-doc-section li+li{margin-top:8px}
+.excel-shell .excel-article :is(button,input,select,summary){font-family:inherit}
+.excel-shell .excel-article .excel-formula,.excel-shell .excel-article .excel-formula code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;font-weight:400;line-height:1.8;letter-spacing:normal}
+@media(max-width:540px){
+ .unified-classroom[data-course='theory/excel'] .excel-article .ai-doc-header h1{font-size:25px;line-height:1.4}
+ .excel-shell .excel-article .ai-doc-section h2{font-size:21px}
+ .excel-shell .excel-article .ai-doc-section h3{font-size:18px}
+}
+
+/* Give each instruction enough space to read and follow beside Excel. */
+.excel-shell .excel-article{max-width:900px}
+.excel-shell .excel-article .ai-doc-lead{max-width:70ch}
+.excel-learning-goals{padding:20px 24px;margin:24px 0;background:#f1f6ed;border:1px solid #d9e6d3;border-radius:12px}
+.excel-learning-goals h2{font-size:18px;margin:0 0 12px;line-height:1.5}.excel-learning-goals ul{margin:0;padding-left:22px}.excel-learning-goals li{font-size:15px;line-height:1.85}.excel-learning-goals li+li{margin-top:6px}
+.excel-shell .excel-article .ai-doc-section{scroll-margin-top:110px;padding-top:10px;margin-top:36px}
+.excel-shell .excel-article .ai-doc-section>.excel-copy{max-width:74ch}
+.excel-shell .excel-article .ai-doc-section h2{padding-bottom:12px;border-bottom:1px solid #e1e8dc}
+.excel-shell .excel-article .ai-doc-section .excel-action-steps{list-style:none;counter-reset:excel-step;padding:0;margin:22px 0;display:grid;gap:12px}
+.excel-shell .excel-article .excel-action-steps li{position:relative;counter-increment:excel-step;background:#f8faf5;border:1px solid #e0e8da;border-radius:10px;margin:0;padding:16px 18px 16px 58px;line-height:1.85}
+.excel-action-steps li::before{content:counter(excel-step);position:absolute;top:18px;left:16px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e1edd9;color:#2f6843;font-size:13px;font-weight:700}
+.excel-source-figure .excel-figure-open{display:block;position:relative;width:100%;padding:0;border:0;background:#fff;border-radius:8px;cursor:zoom-in;text-align:center}
+.excel-source-figure .excel-figure-open>span{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border-radius:6px;background:#edf5e8;color:#2f6843;font-size:12px}
+.excel-source-figure .excel-figure-open:focus-visible{outline:3px solid #94b580;outline-offset:4px}
+.excel-source-figure figcaption{font-size:13px;line-height:1.8;text-align:left;color:#5e705c;margin:12px 4px 2px}.excel-source-figure figcaption strong{color:#2f6843;font-weight:600}
+.excel-screenshot-figure{padding:14px;background:#fff}.excel-screenshot-figure .excel-figure-open>img{width:auto;max-width:100%;max-height:560px;object-fit:contain}
+.excel-image-dialog{box-sizing:border-box;width:min(1200px,calc(100vw - 28px));max-width:calc(100vw - 28px);max-height:90dvh;padding:0;border:1px solid #cddcc6;border-radius:14px;color:#344139;background:#fff;overflow:auto}
+.excel-image-dialog::backdrop{background:#162a20b8}.excel-image-dialog header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:16px;padding:14px 18px;background:#f2f7ef;border-bottom:1px solid #dce6d7}.excel-image-dialog header p{flex:1;margin:0;font-size:14px;line-height:1.6}.excel-image-dialog header button{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;padding:0;border:1px solid #cddcc6;background:#fff;border-radius:8px;color:#30543a;cursor:pointer}
+.excel-image-scroll{overflow:auto;max-width:100%;padding:16px;overscroll-behavior:contain}.excel-image-scroll img{display:block;width:auto;min-width:0;max-width:none;max-height:none;height:auto;margin:0 auto}
+.excel-image-dialog .excel-image-help{font-size:12px;padding:0 18px 16px;margin:0;color:#62735e;line-height:1.7}
+@media(max-width:540px){.excel-learning-goals{padding:16px}.excel-shell .excel-article .excel-action-steps li{padding:14px 12px 14px 48px;font-size:15px}.excel-action-steps li::before{left:12px;top:17px;width:24px;height:24px}.excel-source-figure figcaption{font-size:12px}.excel-screenshot-figure{padding:7px}.excel-image-dialog header{padding:12px}.excel-image-dialog header p{font-size:12px}.excel-image-scroll{padding:8px}}
+
+.excel-image-toolbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;background:#f8faf5;border-bottom:1px solid #dce6d7}.excel-image-toolbar button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid #cddcc6;border-radius:6px;padding:6px 10px;background:white;color:#30543a;font-size:12px;cursor:pointer}.excel-image-toolbar button:disabled{opacity:.4;cursor:default}.excel-image-toolbar output{min-width:48px;text-align:center;font-size:13px;color:#30543a}

@@ -17,3 +17,13 @@ Cả 13 bài dùng shop áo thun Mầm, với đối thoại Sếp Dưa–Dừa,
 Sáu khóa Domain Knowledge (Marketing Analytics, Financial, Banking, E-commerce, Operations, Digital Product) nằm trong `server/upcoming-domain-courses.json`: mọi người được thấy metadata/thẻ khóa với trạng thái **Đang cập nhật**. Người chưa đăng nhập và người không phải admin bấm thẻ chỉ thấy thông báo; đường dẫn trực tiếp hiển thị trang đang cập nhật, không có nút ghi danh và không tải nội dung bài. API catalog công khai thẻ kèm `status: updating`, nhưng không công khai chính sách khóa trong danh sách ghi danh. Nội dung, ghi danh và tiến độ vẫn chặn non-admin kể cả có enrollment cũ được duyệt. Admin tiếp tục xem/học như trước. Khóa nền tảng Marketing thuộc nhóm data-literacy giữ cách hiển thị cũ.
 
 Kiểm tra: `server/domain-knowledge.test.mjs` kiểm tra catalog công khai metadata và quyền; `tests/domain-upcoming.spec.ts` kiểm tra anonymous/guest/student/admin trên desktop/mobile, không ghi danh, không gọi API nội dung và chặn đường dẫn trực tiếp.
+
+## Quyền truy cập Plus và Pro — 25/10/2026
+
+Cả sáu series Domain Knowledge (Marketing, Financial, Banking, E-commerce, Operations và Digital Product Analytics) đã được mở cho Plus và Pro. Các lớp không còn thuộc danh sách admin-only hoặc đang cập nhật; metadata hiển thị công khai với `pricing: members`. Thành viên Plus/Pro ghi danh được duyệt tự động, đọc nội dung và lưu tiến độ. Khách, tài khoản miễn phí và tài khoản bị hạ gói không có quyền đọc bài kể cả có ghi danh cũ. Admin tiếp tục có quyền truy cập. Lớp nền tảng Marketing thuộc nhóm data-literacy giữ quyền hiện có.
+
+Kiểm thử quyền của sáu series: `server/domain-members-access.test.mjs`; kiểm thử hiển thị thư viện: `tests/domain-upcoming.spec.ts`.
+
+## Tên bài song ngữ
+
+107 bài trong sáu series Domain Knowledge hiển thị tên tiếng Anh kèm tiếng Việt theo dạng `English — Tiếng Việt`. Giữ các keyword chuyên môn như Dashboard, KPI, Cohort, Attribution; tiếng Việt bổ sung ý nghĩa để người học dễ theo dõi. Tên được đồng bộ giữa catalog phía client, nội dung server và nguồn bài chỉnh sửa, áp dụng cho sidebar, mục lục, tiêu đề và điều hướng bài; ID và tiến độ giữ nguyên.

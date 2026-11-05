@@ -1,0 +1,11 @@
+.growth-practice details{padding:16px 18px;margin-top:18px;border:1px solid #d4e0cc;border-radius:9px;background:#f3f7ef}
+.growth-practice summary{cursor:pointer;color:#355f39;font-size:14px;font-weight:600;line-height:1.6}
+.growth-practice summary:focus-visible{outline:2px solid #426f68;outline-offset:4px}
+.growth-practice details>p{font-size:15px;line-height:1.95;color:#48544b;margin:16px 0 0}
+.growth-lesson-bridge{margin:28px 0;padding:4px 0 4px 18px;border-left:3px solid #8aaa72}
+.growth-lesson-bridge>p{font-size:15px;line-height:1.9;color:#52664a;margin:0}
+html[data-theme=dark][data-dark-content=true] .growth-practice details{background:var(--theme-raised);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .growth-practice summary{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] :is(.growth-practice details>p,.growth-lesson-bridge>p){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .growth-lesson-bridge{border-color:var(--theme-border)}
+@media(max-width:700px){.growth-practice details>p,.growth-lesson-bridge>p{font-size:14px}}

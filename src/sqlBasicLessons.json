@@ -1,1831 +1,2208 @@
 [
   {
-    "id": "sql-basic-select-01",
+    "id": "sql-basic-intro-01",
     "number": "01",
+    "track": "intro",
+    "title": "Đọc bảng khách hàng",
+    "concept": "Mỗi dòng là một khách hàng; mỗi cột là một thông tin như mã, tên hoặc thành phố. Dấu * sau SELECT lấy tất cả các cột. FROM cho biết tên bảng.",
+    "instruction": "Một bảng giống một trang tính: mỗi dòng là một khách hàng, còn mỗi cột là một thông tin như mã khách hàng, tên hoặc thành phố. Nếu muốn xem toàn bộ dữ liệu trong bảng, dùng SELECT * FROM Customers. Khi muốn đọc từ một bảng, hãy bắt đầu bằng FROM tên_bảng.",
+    "hint": "Đọc bảng Customers, tìm đúng cột được đề nhắc đến. Mỗi dòng là một khách hàng; mỗi cột là một thông tin như mã, tên hoặc thành phố. Dấu * sau SELECT lấy tất cả các cột. FROM cho biết tên bảng.",
+    "answer": "SELECT * FROM Customers;",
+    "starter": "SELECT CustomerID FROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers"
+    ],
+    "explanation": "Một bảng giống một trang tính: mỗi dòng là một khách hàng, còn mỗi cột là một thông tin như mã khách hàng, tên hoặc thành phố. Nếu muốn xem toàn bộ dữ liệu trong bảng, dùng SELECT * FROM Customers. Khi muốn đọc từ một bảng, hãy bắt đầu bằng FROM tên_bảng.",
+    "example": "SELECT CustomerID\nFROM Customers;"
+  },
+  {
+    "id": "sql-basic-intro-02",
+    "number": "02",
+    "track": "intro",
+    "title": "Chỉ xem tên khách hàng",
+    "concept": "SELECT chọn cột muốn xem. Thay CustomerID bằng cột tên; các dòng khách hàng vẫn được giữ.",
+    "instruction": "Bạn chỉ cần đọc tên khách hàng. Hãy lấy duy nhất cột CustomerName từ Customers; không lấy mã hay thành phố.",
+    "hint": "Đọc bảng Customers, tìm đúng cột được đề nhắc đến. SELECT chọn cột muốn xem. Thay CustomerID bằng cột tên; các dòng khách hàng vẫn được giữ.",
+    "answer": "SELECT CustomerName FROM Customers;",
+    "starter": "SELECT CustomerID FROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers"
+    ],
+    "explanation": "SELECT chọn cột muốn xem. Thay CustomerID bằng cột tên; các dòng khách hàng vẫn được giữ.",
+    "example": "SELECT City\nFROM Customers;"
+  },
+  {
+    "id": "sql-basic-intro-03",
+    "number": "03",
+    "track": "intro",
+    "title": "Thêm thành phố vào danh sách",
+    "concept": "Dùng dấu phẩy để ngăn cách các cột. Thứ tự viết sau SELECT cũng là thứ tự cột kết quả.",
+    "instruction": "Giữ cột CustomerName và thêm City ngay sau nó. Lấy mọi khách hàng từ Customers, không cần lọc hay sắp xếp.",
+    "hint": "Đọc bảng Customers, tìm đúng cột được đề nhắc đến. Dùng dấu phẩy để ngăn cách các cột. Thứ tự viết sau SELECT cũng là thứ tự cột kết quả.",
+    "answer": "SELECT CustomerName, City FROM Customers;",
+    "starter": "SELECT CustomerName FROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers"
+    ],
+    "explanation": "Dùng dấu phẩy để ngăn cách các cột. Thứ tự viết sau SELECT cũng là thứ tự cột kết quả.",
+    "example": "SELECT CustomerID, City\nFROM Customers;"
+  },
+  {
+    "id": "sql-basic-intro-04",
+    "number": "04",
+    "track": "intro",
+    "title": "Chuyển sang bảng sản phẩm",
+    "concept": "Tên cột phải thuộc bảng đang đọc. FROM Customers phải đổi thành FROM Products khi bạn muốn xem sản phẩm.",
+    "instruction": "Lần này bạn xem sản phẩm. Lấy duy nhất ProductName từ bảng Products. Hãy thay cả tên cột và tên bảng trong mã đang có.",
+    "hint": "Đọc bảng Products, tìm đúng cột được đề nhắc đến. Tên cột phải thuộc bảng đang đọc. FROM Customers phải đổi thành FROM Products khi bạn muốn xem sản phẩm.",
+    "answer": "SELECT ProductName FROM Products;",
+    "starter": "SELECT CustomerName FROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers",
+      "Products"
+    ],
+    "explanation": "Tên cột phải thuộc bảng đang đọc. FROM Customers phải đổi thành FROM Products khi bạn muốn xem sản phẩm.",
+    "example": "SELECT CustomerName\nFROM Customers;"
+  },
+  {
+    "id": "sql-basic-intro-05",
+    "number": "05",
+    "track": "intro",
+    "title": "Xem tên và giá sản phẩm",
+    "concept": "Viết SELECT và FROM trên hai dòng để dễ đọc. Xuống dòng không làm thay đổi kết quả; câu lệnh kết thúc bằng dấu chấm phẩy.",
+    "instruction": "Tạo danh sách hai cột từ Products: ProductName trước, Price sau. Price là giá bán tính bằng VNĐ.",
+    "hint": "Đọc bảng Products, tìm đúng cột được đề nhắc đến. Viết SELECT và FROM trên hai dòng để dễ đọc. Xuống dòng không làm thay đổi kết quả; câu lệnh kết thúc bằng dấu chấm phẩy.",
+    "answer": "SELECT ProductName, Price FROM Products;",
+    "starter": "SELECT ProductName FROM Products;",
+    "ordered": false,
+    "tables": [
+      "Products"
+    ],
+    "explanation": "Viết SELECT và FROM trên hai dòng để dễ đọc. Xuống dòng không làm thay đổi kết quả; câu lệnh kết thúc bằng dấu chấm phẩy.",
+    "example": "SELECT ProductName, Category\nFROM Products;"
+  },
+  {
+    "id": "sql-basic-intro-06",
+    "number": "06",
+    "track": "intro",
+    "title": "Sửa tên cột bị nhầm",
+    "concept": "Truy vấn chạy được chưa chắc đã đúng yêu cầu. Chạy truy vấn để quan sát, rồi Kiểm tra bài để đối chiếu các cột và dữ liệu.",
+    "instruction": "Bạn muốn xem mã và tên sản phẩm, nhưng ô SQL đang lấy Category (danh mục). Hãy sửa để kết quả có ProductID rồi ProductName từ Products.",
+    "hint": "Đọc bảng Products, tìm đúng cột được đề nhắc đến. Truy vấn chạy được chưa chắc đã đúng yêu cầu. Chạy truy vấn để quan sát, rồi Kiểm tra bài để đối chiếu các cột và dữ liệu.",
+    "answer": "SELECT ProductID, ProductName FROM Products;",
+    "starter": "SELECT ProductID, Category FROM Products;",
+    "ordered": false,
+    "tables": [
+      "Products"
+    ],
+    "explanation": "Truy vấn chạy được chưa chắc đã đúng yêu cầu. Chạy truy vấn để quan sát, rồi Kiểm tra bài để đối chiếu các cột và dữ liệu.",
+    "example": "SELECT ProductID, Category\nFROM Products;"
+  },
+  {
+    "id": "sql-basic-intro-07",
+    "number": "07",
+    "track": "intro",
+    "title": "Tự viết danh sách thành phố",
+    "concept": "Hãy tự trả lời hai câu: cần xem cột nào, lấy từ bảng nào? Chưa cần nhớ bất kỳ lệnh lọc hay sắp xếp nào.",
+    "instruction": "Không dùng dấu *. Từ Customers, chỉ lấy City. Giữ cả những thành phố xuất hiện nhiều lần; chưa cần DISTINCT.",
+    "hint": "Đọc bảng Customers, tìm đúng cột được đề nhắc đến. Hãy tự trả lời hai câu: cần xem cột nào, lấy từ bảng nào? Chưa cần nhớ bất kỳ lệnh lọc hay sắp xếp nào.",
+    "answer": "SELECT City FROM Customers;",
+    "starter": "-- Tự viết SELECT với cột cần xem, rồi FROM với bảng nguồn.\nSELECT CustomerID FROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers"
+    ],
+    "explanation": "Hãy tự trả lời hai câu: cần xem cột nào, lấy từ bảng nào? Chưa cần nhớ bất kỳ lệnh lọc hay sắp xếp nào.",
+    "example": "-- Khung câu lệnh:\n-- SELECT ten_cot\n-- FROM ten_bang;"
+  },
+  {
+    "id": "sql-basic-intro-08",
+    "number": "08",
+    "track": "intro",
+    "title": "Thử sức: danh sách giá bán",
+    "concept": "Làm theo ba bước: xác định bảng, viết các cột, chạy và đối chiếu kết quả. Bạn đã sẵn sàng sang phần SELECT & FROM.",
+    "instruction": "Tự lấy hai cột ProductID và Price theo đúng thứ tự từ Products. Đây là bài tự làm cuối phần làm quen; chưa cần tính toán hay lọc dữ liệu.",
+    "hint": "Đọc bảng Products, tìm đúng cột được đề nhắc đến. Làm theo ba bước: xác định bảng, viết các cột, chạy và đối chiếu kết quả. Bạn đã sẵn sàng sang phần SELECT & FROM.",
+    "answer": "SELECT ProductID, Price FROM Products;",
+    "starter": "-- Chọn hai cột, ngăn bằng dấu phẩy; chỉ rõ bảng sau FROM.\nSELECT ProductID FROM Products;",
+    "ordered": false,
+    "tables": [
+      "Products"
+    ],
+    "explanation": "Làm theo ba bước: xác định bảng, viết các cột, chạy và đối chiếu kết quả. Bạn đã sẵn sàng sang phần SELECT & FROM.",
+    "example": "-- SELECT cot_thu_nhat, cot_thu_hai\n-- FROM ten_bang;"
+  },
+  {
+    "id": "sql-basic-select-01",
+    "number": "09",
     "track": "select",
     "title": "Danh sách khách hàng",
     "concept": "Đọc toàn bộ dữ liệu từ một bảng bằng SELECT và FROM.",
     "instruction": "Bạn cần xem danh sách khách hàng. Hãy lấy tất cả các cột và tất cả các dòng của bảng Customers, giữ nguyên tên và thứ tự cột như trong bảng dữ liệu.",
-    "hint": "Viết SELECT để chọn dữ liệu; dùng * để lấy mọi cột. Sau FROM là tên bảng Customers. Bài này chưa cần lọc hay sắp xếp.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nViết SELECT để chọn dữ liệu; dùng * để lấy mọi cột. Sau FROM là tên bảng Customers. Bài này chưa cần lọc hay sắp xếp.",
     "answer": "SELECT * \nFROM Customers;",
-    "starter": "-- Danh sách khách hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT CustomerID AS MaBanGhi\nFROM Customers;"
   },
   {
     "id": "sql-basic-select-02",
-    "number": "02",
+    "number": "10",
     "track": "select",
     "title": "Tên và thành phố",
     "concept": "Chỉ chọn những cột cần xem thay vì lấy toàn bộ bảng.",
     "instruction": "Từ bảng Customers, tạo danh sách chỉ có hai cột: CustomerName (tên khách hàng) rồi đến City (thành phố). Lấy tất cả khách hàng.",
-    "hint": "Sau SELECT, viết tên hai cột theo đúng thứ tự và ngăn cách bằng dấu phẩy. Sau FROM, chỉ ra bảng Customers.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nSau SELECT, viết tên hai cột theo đúng thứ tự và ngăn cách bằng dấu phẩy. Sau FROM, chỉ ra bảng Customers.",
     "answer": "SELECT CustomerName,\n        City \nFROM Customers;",
-    "starter": "-- Tên và thành phố\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT CustomerID AS MaBanGhi\nFROM Customers;"
   },
   {
     "id": "sql-basic-select-03",
-    "number": "03",
+    "number": "11",
     "track": "select",
     "title": "Danh sách đơn hàng",
     "concept": "Chọn nhiều cột từ bảng đơn hàng.",
     "instruction": "Từ bảng Orders, lấy thông tin của tất cả đơn hàng. Kết quả gồm ba cột theo thứ tự: OrderID (mã đơn), CustomerID (mã khách hàng), Revenue (doanh thu).",
-    "hint": "Đọc bảng Orders. Sau SELECT chỉ liệt kê ba cột được yêu cầu, ngăn cách bằng dấu phẩy; không dùng * vì bảng còn các cột khác.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nĐọc bảng Orders. Sau SELECT chỉ liệt kê ba cột được yêu cầu, ngăn cách bằng dấu phẩy; không dùng * vì bảng còn các cột khác.",
     "answer": "SELECT OrderID,\n        CustomerID,\n        Revenue \nFROM Orders;",
-    "starter": "-- Danh sách đơn hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT OrderID AS MaBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-select-04",
-    "number": "04",
+    "number": "12",
     "track": "select",
     "title": "Các khu vực khác nhau",
     "concept": "Loại các giá trị trùng nhau bằng DISTINCT.",
     "instruction": "Khách hàng đang thuộc những khu vực nào? Từ Customers, lấy một cột Region, mỗi giá trị chỉ xuất hiện một lần. Giữ cả một dòng NULL nếu có khách hàng chưa có khu vực.",
-    "hint": "Dùng DISTINCT ngay sau SELECT để bỏ giá trị lặp. NULL là dữ liệu chưa có; bài này không yêu cầu loại nó.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nDùng DISTINCT ngay sau SELECT để bỏ giá trị lặp. NULL là dữ liệu chưa có; bài này không yêu cầu loại nó.",
     "answer": "SELECT DISTINCT Region \nFROM Customers;",
-    "starter": "-- Các khu vực khác nhau\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT CustomerID AS MaBanGhi\nFROM Customers;"
   },
   {
     "id": "sql-basic-select-05",
-    "number": "05",
+    "number": "13",
     "track": "select",
     "title": "Các loại sản phẩm",
     "concept": "Tạo danh sách không trùng từ một cột.",
     "instruction": "Từ Products, lấy danh sách danh mục sản phẩm trong cột Category. Mỗi danh mục chỉ xuất hiện một lần; giữ một dòng NULL nếu có sản phẩm chưa được phân loại.",
-    "hint": "Chọn Category từ Products và dùng DISTINCT. Không thêm điều kiện loại NULL.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nChọn Category từ Products và dùng DISTINCT. Không thêm điều kiện loại NULL.",
     "answer": "SELECT DISTINCT Category \nFROM Products;",
-    "starter": "-- Các loại sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT ProductID AS MaBanGhi\nFROM Products;"
   },
   {
     "id": "sql-basic-select-06",
-    "number": "06",
+    "number": "14",
     "track": "select",
     "title": "Đổi tên cột khách hàng",
     "concept": "Đặt tên mới cho cột kết quả bằng AS.",
     "instruction": "Từ Customers, lấy mã và tên của tất cả khách hàng. Trong kết quả, đổi tên CustomerID thành id và CustomerName thành name; cột id đứng trước name.",
-    "hint": "AS chỉ đổi tên cột trong bảng kết quả, không sửa bảng gốc. Viết tên cột gốc, AS, rồi tên mới.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nAS chỉ đổi tên cột trong bảng kết quả, không sửa bảng gốc. Viết tên cột gốc, AS, rồi tên mới.",
     "answer": "SELECT CustomerID AS id,\n        CustomerName AS name \nFROM Customers;",
-    "starter": "-- Đổi tên cột khách hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT CustomerID AS MaBanGhi\nFROM Customers;"
   },
   {
     "id": "sql-basic-select-07",
-    "number": "07",
+    "number": "15",
     "track": "select",
     "title": "Giá sản phẩm sau tăng",
     "concept": "Tính một giá trị mới ngay trong SELECT.",
     "instruction": "Giả sử mọi sản phẩm tăng giá 10%. Từ Products, trả về ProductID và giá bán mới bằng Price × 1.1. Đặt tên cột giá mới là NewPrice.",
-    "hint": "Nhân Price với 1.1 để tăng 10%, rồi dùng AS NewPrice. Chỉ tính để xem, không cập nhật bảng Products.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nNhân Price với 1.1 để tăng 10%, rồi dùng AS NewPrice. Chỉ tính để xem, không cập nhật bảng Products.",
     "answer": "SELECT ProductID,\n        Price*1.1 AS NewPrice \nFROM Products;",
-    "starter": "-- Giá sản phẩm sau tăng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
-  },
-  {
-    "id": "sql-basic-select-08",
-    "number": "08",
-    "track": "select",
-    "title": "Năm sản phẩm đắt nhất",
-    "concept": "Kết hợp sắp xếp và giới hạn số dòng.",
-    "instruction": "Tìm tối đa 5 sản phẩm có giá cao nhất trong Products. Trả về ProductID, ProductName, Price. Xếp Price từ cao xuống thấp; nếu bằng giá thì ProductID nhỏ hơn đứng trước.",
-    "hint": "Dùng ORDER BY Price DESC, ProductID ASC để sắp xếp. Sau đó giới hạn 5 dòng bằng TOP 5 hoặc LIMIT 5; vị trí của TOP và LIMIT khác nhau.",
-    "answer": "SELECT TOP 5 ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price DESC,\n        ProductID ASC;",
-    "starter": "-- Năm sản phẩm đắt nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
-    "ordered": true,
-    "tables": [
-      "Products"
-    ]
-  },
-  {
-    "id": "sql-basic-select-09",
-    "number": "09",
-    "track": "select",
-    "title": "Ba đơn hàng mới nhất",
-    "concept": "Dùng cột phụ để sắp xếp rõ ràng khi hai dòng cùng ngày.",
-    "instruction": "Tìm tối đa 3 đơn hàng mới nhất trong Orders. Trả về OrderID, OrderDate, Revenue. Ngày mới hơn đứng trước; nếu cùng ngày thì OrderID lớn hơn đứng trước.",
-    "hint": "Sắp xếp OrderDate giảm dần, sau đó OrderID giảm dần. Giới hạn 3 dòng bằng TOP hoặc LIMIT.",
-    "answer": "SELECT TOP (3) OrderID,\n        OrderDate,\n        Revenue \nFROM Orders \nORDER BY OrderDate DESC,\n        OrderID DESC;",
-    "starter": "-- Ba đơn hàng mới nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
-    "ordered": true,
-    "tables": [
-      "Orders"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc.",
+    "example": "SELECT ProductID AS MaBanGhi\nFROM Products;"
   },
   {
     "id": "sql-basic-select-10",
-    "number": "10",
+    "number": "16",
     "track": "select",
     "title": "Alias cho bảng",
     "concept": "Đặt tên ngắn cho bảng để viết truy vấn gọn hơn.",
     "instruction": "Đặt tên ngắn c cho bảng Customers. Lấy c.CustomerID và c.Email của tất cả khách hàng, đổi tên hai cột kết quả lần lượt thành id và email.",
-    "hint": "Sau FROM Customers có thể viết c. Khi đó c.CustomerID nghĩa là cột CustomerID của bảng Customers. Dùng AS để đổi tên cột kết quả.",
+    "hint": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\nSau FROM Customers có thể viết c. Khi đó c.CustomerID nghĩa là cột CustomerID của bảng Customers. Dùng AS để đổi tên cột kết quả.",
     "answer": "SELECT c.CustomerID AS id,\n        c.Email AS email \nFROM Customers c;",
-    "starter": "-- Alias cho bảng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn cột theo đề sau SELECT; bảng nguồn sau FROM.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "SELECT chọn cột; FROM chọn bảng. DISTINCT bỏ các dòng trùng trong kết quả. AS chỉ đổi tên cột ở kết quả, không sửa bảng gốc. Tên ngắn c đặt sau Customers là bí danh bảng: c.Email nghĩa là cột Email thuộc bảng Customers.",
+    "example": "SELECT c.CustomerName\nFROM Customers c;"
   },
   {
     "id": "sql-basic-where-01",
-    "number": "11",
+    "number": "17",
     "track": "where",
     "title": "Đơn trên một triệu",
     "concept": "Giữ lại các dòng thỏa điều kiện bằng WHERE.",
     "instruction": "Từ Orders, tìm những đơn có doanh thu lớn hơn 1.000.000 VNĐ. Kết quả gồm OrderID và Revenue; đơn đúng 1.000.000 VNĐ không được lấy.",
-    "hint": "Viết Revenue > 1000000 sau WHERE. Số tiền trong SQL không có dấu chấm phân cách hàng nghìn.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nViết Revenue > 1000000 sau WHERE. Số tiền trong SQL không có dấu chấm phân cách hàng nghìn.",
     "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nWHERE Revenue > 1000000;",
-    "starter": "-- Đơn trên một triệu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-02",
-    "number": "12",
+    "number": "18",
     "track": "where",
     "title": "Đơn đã thanh toán",
     "concept": "So sánh một cột với giá trị chữ.",
     "instruction": "Từ Orders, lấy những đơn đã thanh toán: Status có giá trị 'Paid'. Trả về OrderID và Status.",
-    "hint": "Dùng dấu = để so sánh. Giá trị chữ cần dấu nháy đơn: 'Paid'; tên cột Status không đặt trong nháy đơn.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nDùng dấu = để so sánh. Giá trị chữ cần dấu nháy đơn: 'Paid'; tên cột Status không đặt trong nháy đơn.",
     "answer": "SELECT OrderID,\n        Status \nFROM Orders \nWHERE Status = 'Paid';",
-    "starter": "-- Đơn đã thanh toán\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-03",
-    "number": "13",
+    "number": "19",
     "track": "where",
     "title": "Đơn Paid có giá trị cao",
     "concept": "Kết hợp hai điều kiện cần đúng đồng thời bằng AND.",
     "instruction": "Từ Orders, lấy đơn vừa có Status = 'Paid', vừa có Revenue từ 2.000.000 VNĐ trở lên. Trả về OrderID và Revenue.",
-    "hint": "Nối điều kiện Status = 'Paid' với Revenue >= 2000000 bằng AND. Dấu >= bao gồm cả mức 2.000.000.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nNối điều kiện Status = 'Paid' với Revenue >= 2000000 bằng AND. Dấu >= bao gồm cả mức 2.000.000.",
     "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nWHERE Status='Paid' AND Revenue>=2000000;",
-    "starter": "-- Đơn Paid có giá trị cao\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-04",
-    "number": "14",
+    "number": "20",
     "track": "where",
     "title": "Khách ở hai thành phố",
     "concept": "Giữ dòng khi có ít nhất một điều kiện đúng bằng OR.",
     "instruction": "Từ Customers, lấy khách ở Hà Nội hoặc TP. Hồ Chí Minh. Giá trị cần so sánh trong cột City là 'Ha Noi' hoặc 'Ho Chi Minh'. Trả về CustomerID và City.",
-    "hint": "Viết hai phép so sánh City, mỗi phép có dấu = riêng, rồi nối bằng OR. Giữ đúng chữ trong dữ liệu mẫu.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nViết hai phép so sánh City, mỗi phép có dấu = riêng, rồi nối bằng OR. Giữ đúng chữ trong dữ liệu mẫu.",
     "answer": "SELECT CustomerID,\n        City \nFROM Customers \nWHERE City='Ha Noi' OR City='Ho Chi Minh';",
-    "starter": "-- Khách ở hai thành phố\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE CustomerID > 2;"
   },
   {
     "id": "sql-basic-where-05",
-    "number": "15",
+    "number": "21",
     "track": "where",
     "title": "Loại đơn đã hủy",
     "concept": "Lọc các dòng có giá trị khác một giá trị cho trước.",
     "instruction": "Từ Orders, lấy đơn có Status khác 'Cancelled' (đã hủy). Không lấy dòng có Status là NULL. Trả về OrderID và Status.",
-    "hint": "Dùng <> để so sánh khác. Trong SQL, NULL không xác định là bằng hay khác một giá trị nên không được giữ bởi điều kiện này.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nDùng <> để so sánh khác. Trong SQL, NULL không xác định là bằng hay khác một giá trị nên không được giữ bởi điều kiện này.",
     "answer": "SELECT OrderID,\n        Status \nFROM Orders \nWHERE Status <> 'Cancelled';",
-    "starter": "-- Loại đơn đã hủy\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-06",
-    "number": "16",
+    "number": "22",
     "track": "where",
     "title": "Lọc khu vực bằng IN",
     "concept": "Kiểm tra một giá trị có thuộc danh sách bằng IN.",
     "instruction": "Từ Customers, lấy khách có Region là 'North' hoặc 'South'. Trả về CustomerID và Region.",
-    "hint": "Dùng Region IN (...) với hai giá trị chữ đặt trong nháy đơn và ngăn cách bằng dấu phẩy.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nDùng Region IN (...) với hai giá trị chữ đặt trong nháy đơn và ngăn cách bằng dấu phẩy.",
     "answer": "SELECT CustomerID,\n        Region \nFROM Customers \nWHERE Region IN ('North','South');",
-    "starter": "-- Lọc khu vực bằng IN\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE CustomerID > 2;"
   },
   {
     "id": "sql-basic-where-07",
-    "number": "17",
+    "number": "23",
     "track": "where",
     "title": "Loại danh mục phụ kiện",
     "concept": "Loại một danh mục bằng NOT IN.",
     "instruction": "Từ Products, lấy sản phẩm có Category khác 'Accessories'. Không lấy dòng Category là NULL. Trả về ProductID và Category.",
-    "hint": "Dùng Category NOT IN ('Accessories'). NULL không phải một danh mục xác định nên không được lấy.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nDùng Category NOT IN ('Accessories'). NULL không phải một danh mục xác định nên không được lấy.",
     "answer": "SELECT ProductID,\n        Category \nFROM Products \nWHERE Category NOT IN ('Accessories');",
-    "starter": "-- Loại danh mục phụ kiện\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT ProductID, Category\nFROM Products\nWHERE ProductID > 2;"
   },
   {
     "id": "sql-basic-where-08",
-    "number": "18",
+    "number": "24",
     "track": "where",
     "title": "Khoảng giá sản phẩm",
     "concept": "Lọc một khoảng có cả hai đầu mút bằng BETWEEN.",
     "instruction": "Từ Products, lấy sản phẩm có Price từ 500.000 đến 1.500.000 VNĐ, bao gồm cả hai mức giá này. Trả về ProductID và Price.",
-    "hint": "Viết BETWEEN 500000 AND 1500000 cho cột Price. Không dùng dấu chấm phân cách hàng nghìn trong số.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nViết BETWEEN 500000 AND 1500000 cho cột Price. Không dùng dấu chấm phân cách hàng nghìn trong số.",
     "answer": "SELECT ProductID,\n        Price \nFROM Products \nWHERE Price BETWEEN 500000 AND 1500000;",
-    "starter": "-- Khoảng giá sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT ProductID, Category\nFROM Products\nWHERE ProductID > 2;"
   },
   {
     "id": "sql-basic-where-09",
-    "number": "19",
+    "number": "25",
     "track": "where",
     "title": "Đơn trong tháng một",
     "concept": "Lọc một khoảng ngày với điểm đầu được lấy, điểm cuối không được lấy.",
     "instruction": "Từ Orders, lấy đơn có OrderDate từ ngày '2026-01-01' đến trước ngày '2026-02-01'. Trả về OrderID và OrderDate.",
-    "hint": "Ngày viết trong nháy đơn theo dạng năm-tháng-ngày. Dùng >= cho ngày đầu và < cho ngày cuối, nối bằng AND.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nNgày viết trong nháy đơn theo dạng năm-tháng-ngày. Dùng >= cho ngày đầu và < cho ngày cuối, nối bằng AND.",
     "answer": "SELECT OrderID,\n        OrderDate \nFROM Orders \nWHERE OrderDate>='2026-01-01' AND OrderDate<'2026-02-01';",
-    "starter": "-- Đơn trong tháng một\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-10",
-    "number": "20",
+    "number": "26",
     "track": "where",
     "title": "Ưu tiên điều kiện bằng ngoặc",
     "concept": "Nhóm điều kiện bằng dấu ngoặc để tránh hiểu sai AND và OR.",
     "instruction": "Từ Orders, lấy đơn có Status là 'Paid' hoặc 'Pending', đồng thời Revenue ít nhất 1.000.000 VNĐ. Trả về OrderID và Revenue.",
-    "hint": "Đặt hai điều kiện Status vào cùng cặp ngoặc, nối bằng OR. Sau dấu ngoặc dùng AND Revenue >= 1000000.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nĐặt hai điều kiện Status vào cùng cặp ngoặc, nối bằng OR. Sau dấu ngoặc dùng AND Revenue >= 1000000.",
     "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nWHERE (Status='Paid' OR Status='Pending') AND Revenue>=1000000;",
-    "starter": "-- Ưu tiên điều kiện bằng ngoặc\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-where-11",
-    "number": "21",
+    "number": "27",
     "track": "where",
     "title": "Lợi nhuận đơn vị âm",
     "concept": "So sánh hai cột trên cùng một dòng.",
     "instruction": "Từ Products, tìm sản phẩm đang bán thấp hơn giá vốn: Price < Cost. Trả về ProductID, Price và Cost.",
-    "hint": "WHERE có thể so sánh trực tiếp Price với Cost. Không đặt tên hai cột trong dấu nháy đơn.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nWHERE có thể so sánh trực tiếp Price với Cost. Không đặt tên hai cột trong dấu nháy đơn.",
     "answer": "SELECT ProductID,\n        Price,\n        Cost \nFROM Products \nWHERE Price<Cost;",
-    "starter": "-- Lợi nhuận đơn vị âm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT ProductID, Category\nFROM Products\nWHERE ProductID > 2;"
   },
   {
     "id": "sql-basic-where-12",
-    "number": "22",
+    "number": "28",
     "track": "where",
     "title": "Phủ định hai điều kiện",
     "concept": "Phủ định cả nhóm điều kiện bằng NOT.",
     "instruction": "Từ Orders, trả về OrderID, Status, Revenue cho những dòng thỏa NOT (Status = 'Cancelled' OR Revenue = 0). Nghĩa là phủ định cả nhóm điều kiện trong ngoặc. Với NULL, dùng đúng quy tắc SQL; không tự thay NULL bằng giá trị khác.",
-    "hint": "Viết hai điều kiện trong ngoặc, nối bằng OR, rồi đặt NOT phía trước. NULL là chưa biết: không tự kết luận nó là 'không bị hủy' hay doanh thu khác 0.",
+    "hint": "-- Thêm WHERE sau FROM, trước dấu ;.\nViết hai điều kiện trong ngoặc, nối bằng OR, rồi đặt NOT phía trước. NULL là chưa biết: không tự kết luận nó là 'không bị hủy' hay doanh thu khác 0.",
     "answer": "SELECT OrderID,\n        Status,\n        Revenue \nFROM Orders \nWHERE NOT (Status='Cancelled' OR Revenue=0);",
-    "starter": "-- Phủ định hai điều kiện\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Thêm WHERE sau FROM, trước dấu ;.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "WHERE giữ những dòng thỏa điều kiện. Số viết liền, không có dấu phân cách hàng nghìn; giá trị chữ đặt trong nháy đơn. AND cần đúng cả hai điều kiện, OR cần ít nhất một điều kiện.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE OrderID > 2;"
   },
   {
     "id": "sql-basic-like-null-01",
-    "number": "23",
+    "number": "29",
     "track": "like-null",
     "title": "Tên bắt đầu bằng A",
     "concept": "Tìm phần đầu của một chuỗi bằng LIKE.",
     "instruction": "Từ Customers, tìm khách có CustomerName bắt đầu bằng chữ A. Trả về CustomerID và CustomerName.",
-    "hint": "Mẫu 'A%' nghĩa là bắt đầu bằng A, sau đó có thể có bất kỳ chuỗi ký tự nào. Dùng mẫu đó với LIKE.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nMẫu 'A%' nghĩa là bắt đầu bằng A, sau đó có thể có bất kỳ chuỗi ký tự nào. Dùng mẫu đó với LIKE.",
     "answer": "SELECT CustomerID,\n        CustomerName \nFROM Customers \nWHERE CustomerName LIKE 'A%';",
-    "starter": "-- Tên bắt đầu bằng A\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-02",
-    "number": "24",
+    "number": "30",
     "track": "like-null",
     "title": "Tên sản phẩm chứa Pro",
     "concept": "Tìm một đoạn chữ ở giữa chuỗi.",
     "instruction": "Từ Products, tìm sản phẩm có ProductName chứa chữ Pro ở bất kỳ vị trí nào. Trả về ProductID và ProductName.",
-    "hint": "Dùng mẫu '%Pro%'. Dấu % ở cả hai phía cho phép có ký tự trước và sau Pro.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nDùng mẫu '%Pro%'. Dấu % ở cả hai phía cho phép có ký tự trước và sau Pro.",
     "answer": "SELECT ProductID,\n        ProductName \nFROM Products \nWHERE ProductName LIKE '%Pro%';",
-    "starter": "-- Tên sản phẩm chứa Pro\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT ProductID, Category\nFROM Products\nWHERE Category IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-03",
-    "number": "25",
+    "number": "31",
     "track": "like-null",
     "title": "Email tên miền example.com",
     "concept": "Tìm phần cuối của một chuỗi.",
     "instruction": "Từ Customers, tìm khách có Email kết thúc bằng '@example.com'. Trả về CustomerID và Email.",
-    "hint": "Dùng LIKE với mẫu '%@example.com'. Chỉ có dấu % ở đầu để phần tên miền phải nằm cuối chuỗi.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nDùng LIKE với mẫu '%@example.com'. Chỉ có dấu % ở đầu để phần tên miền phải nằm cuối chuỗi.",
     "answer": "SELECT CustomerID,\n        Email \nFROM Customers \nWHERE Email LIKE '%@example.com';",
-    "starter": "-- Email tên miền example.com\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-04",
-    "number": "26",
+    "number": "32",
     "track": "like-null",
     "title": "Ký tự thứ hai là a",
     "concept": "Phân biệt dấu _ và % trong mẫu LIKE.",
     "instruction": "Từ Customers, tìm khách có ký tự thứ hai trong CustomerName là a. Trả về CustomerID và CustomerName.",
-    "hint": "Mẫu '_a%' có _ đại diện đúng một ký tự đầu, a ở vị trí thứ hai, % là phần còn lại.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nMẫu '_a%' có _ đại diện đúng một ký tự đầu, a ở vị trí thứ hai, % là phần còn lại.",
     "answer": "SELECT CustomerID,\n        CustomerName \nFROM Customers \nWHERE CustomerName LIKE '_a%';",
-    "starter": "-- Ký tự thứ hai là a\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-05",
-    "number": "27",
+    "number": "33",
     "track": "like-null",
     "title": "Email bị thiếu",
     "concept": "Kiểm tra dữ liệu bị thiếu bằng IS NULL.",
     "instruction": "Từ Customers, lấy những dòng có Email là NULL (chưa có dữ liệu email). Trả về CustomerID và Email.",
-    "hint": "Dùng Email IS NULL, không dùng Email = NULL. Chuỗi rỗng là trường hợp khác.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nDùng Email IS NULL, không dùng Email = NULL. Chuỗi rỗng là trường hợp khác.",
     "answer": "SELECT CustomerID,\n        Email \nFROM Customers \nWHERE Email IS NULL;",
-    "starter": "-- Email bị thiếu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-06",
-    "number": "28",
+    "number": "34",
     "track": "like-null",
     "title": "Email có giá trị",
     "concept": "Kiểm tra dữ liệu không phải NULL bằng IS NOT NULL.",
     "instruction": "Từ Customers, lấy những dòng Email không phải NULL. Giữ cả dòng có Email là chuỗi rỗng. Trả về CustomerID và Email.",
-    "hint": "Dùng Email IS NOT NULL. Chuỗi rỗng '' vẫn là một giá trị khác NULL nên được giữ theo đề này.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nDùng Email IS NOT NULL. Chuỗi rỗng '' vẫn là một giá trị khác NULL nên được giữ theo đề này.",
     "answer": "SELECT CustomerID,\n        Email \nFROM Customers \nWHERE Email IS NOT NULL;",
-    "starter": "-- Email có giá trị\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-07",
-    "number": "29",
+    "number": "35",
     "track": "like-null",
     "title": "Điện thoại chưa nhập",
     "concept": "Kết hợp hai kiểu dữ liệu chưa được nhập.",
     "instruction": "Từ Customers, lấy những dòng chưa có số điện thoại: Phone là NULL hoặc là chuỗi rỗng. Trả về CustomerID và Phone.",
-    "hint": "Dùng Phone IS NULL cho dữ liệu thiếu và Phone = '' cho chuỗi rỗng. Nối hai điều kiện bằng OR.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nDùng Phone IS NULL cho dữ liệu thiếu và Phone = '' cho chuỗi rỗng. Nối hai điều kiện bằng OR.",
     "answer": "SELECT CustomerID,\n        Phone \nFROM Customers \nWHERE Phone IS NULL OR Phone='';",
-    "starter": "-- Điện thoại chưa nhập\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nWHERE City IS NOT NULL;"
   },
   {
     "id": "sql-basic-like-null-08",
-    "number": "30",
+    "number": "36",
     "track": "like-null",
     "title": "Đơn chưa giao",
     "concept": "Dùng IS NULL để tìm ngày còn thiếu.",
     "instruction": "Từ Orders, lấy những đơn chưa có ngày giao hàng: ShippedDate là NULL. Trả về OrderID và ShippedDate.",
-    "hint": "ShippedDate là ngày giao hàng. Kiểm tra ShippedDate IS NULL; không so sánh bằng chuỗi chữ NULL.",
+    "hint": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\nShippedDate là ngày giao hàng. Kiểm tra ShippedDate IS NULL; không so sánh bằng chuỗi chữ NULL.",
     "answer": "SELECT OrderID,\n        ShippedDate \nFROM Orders \nWHERE ShippedDate IS NULL;",
-    "starter": "-- Đơn chưa giao\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn LIKE hoặc IS NULL theo yêu cầu, không dùng = NULL.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "LIKE 'A%' tìm chữ bắt đầu bằng A; % thay cho một chuỗi, _ thay cho một ký tự. NULL nghĩa là thiếu dữ liệu: dùng IS NULL, không dùng = NULL. Chuỗi rỗng '' khác NULL.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nWHERE Status IS NOT NULL;"
   },
   {
     "id": "sql-basic-order-01",
-    "number": "31",
+    "number": "37",
     "track": "order",
     "title": "Sản phẩm theo giá tăng",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy ProductID, Price, xếp Price tăng rồi ProductID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "ASC là tăng dần.",
+    "instruction": "Lấy ProductID, Price, xếp Price tăng rồi ProductID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nASC là tăng dần.",
     "answer": "SELECT ProductID,\n        Price \nFROM Products \nORDER BY Price ASC,\n        ProductID ASC;",
-    "starter": "-- Sản phẩm theo giá tăng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
     "id": "sql-basic-order-02",
-    "number": "32",
+    "number": "38",
     "track": "order",
     "title": "Doanh thu giảm dần",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy OrderID, Revenue, xếp Revenue giảm rồi OrderID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Khóa phụ giúp xử lý doanh thu bằng nhau.",
+    "instruction": "Lấy OrderID, Revenue, xếp Revenue giảm rồi OrderID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nKhóa phụ giúp xử lý doanh thu bằng nhau.",
     "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nORDER BY Revenue DESC,\n        OrderID ASC;",
-    "starter": "-- Doanh thu giảm dần\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
     "id": "sql-basic-order-03",
-    "number": "33",
+    "number": "39",
     "track": "order",
     "title": "Khách theo thành phố",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy CustomerID, City, CustomerName; City tăng, CustomerName tăng, CustomerID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "ORDER BY chấp nhận danh sách nhiều cột.",
+    "instruction": "Lấy CustomerID, City, CustomerName; City tăng, CustomerName tăng, CustomerID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nORDER BY chấp nhận danh sách nhiều cột.",
     "answer": "SELECT CustomerID,\n        City,\n        CustomerName \nFROM Customers \nORDER BY City,\n        CustomerName,\n        CustomerID;",
-    "starter": "-- Khách theo thành phố\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": true,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT CustomerID, City\nFROM Customers\nORDER BY CustomerID DESC;"
   },
   {
     "id": "sql-basic-order-04",
-    "number": "34",
+    "number": "40",
     "track": "order",
     "title": "Đơn theo ngày và doanh thu",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy OrderID, OrderDate, Revenue; OrderDate tăng, Revenue giảm, OrderID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Mỗi cột có hướng sắp xếp riêng.",
+    "instruction": "Lấy OrderID, OrderDate, Revenue; OrderDate tăng, Revenue giảm, OrderID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nMỗi cột có hướng sắp xếp riêng.",
     "answer": "SELECT OrderID,\n        OrderDate,\n        Revenue \nFROM Orders \nORDER BY OrderDate ASC,\n        Revenue DESC,\n        OrderID ASC;",
-    "starter": "-- Đơn theo ngày và doanh thu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
     "id": "sql-basic-order-05",
-    "number": "35",
+    "number": "41",
     "track": "order",
     "title": "Sắp theo lợi nhuận đơn vị",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy ProductID, Price-Cost AS Profit; Profit giảm, ProductID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Có thể dùng alias trong ORDER BY.",
+    "instruction": "Lấy ProductID, Price-Cost và đặt tên cột kết quả là Profit; Profit giảm, ProductID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nCó thể dùng alias trong ORDER BY.",
     "answer": "SELECT ProductID,\n        Price-Cost AS Profit \nFROM Products \nORDER BY Profit DESC,\n        ProductID;",
-    "starter": "-- Sắp theo lợi nhuận đơn vị\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products"
-    ]
-  },
-  {
-    "id": "sql-basic-order-06",
-    "number": "36",
-    "track": "order",
-    "title": "Giảm giá NULL ở cuối",
-    "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy OrderID, Discount; giá trị Discount khác NULL trước, sắp Discount giảm, cuối cùng OrderID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Dùng CASE để kiểm soát vị trí NULL nhất quán.",
-    "answer": "SELECT OrderID,\n        Discount \nFROM Orders \nORDER BY CASE \n    WHEN Discount IS NULL THEN 1 \n    ELSE 0 END,\n        Discount DESC,\n        OrderID;",
-    "starter": "-- Giảm giá NULL ở cuối\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
-    "ordered": true,
-    "tables": [
-      "Orders"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
     "id": "sql-basic-order-07",
-    "number": "37",
+    "number": "42",
     "track": "order",
     "title": "Hai sản phẩm rẻ nhất",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy tối đa 2 ProductID, ProductName, Price; Price tăng rồi ProductID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "TOP đi cùng ORDER BY mới xác định được rẻ nhất.",
+    "instruction": "Lấy tối đa 2 ProductID, ProductName, Price; Price tăng rồi ProductID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nTOP đi cùng ORDER BY mới xác định được rẻ nhất.",
     "answer": "SELECT TOP 2 ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price,\n        ProductID;",
-    "starter": "-- Hai sản phẩm rẻ nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
     "id": "sql-basic-order-08",
-    "number": "38",
+    "number": "43",
     "track": "order",
     "title": "Ba đơn Paid lớn nhất",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
-    "instruction": "Lấy tối đa 3 OrderID, Revenue của đơn Paid; Revenue giảm rồi OrderID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "WHERE lọc trước ORDER BY và TOP.",
+    "instruction": "Lấy tối đa 3 OrderID, Revenue của đơn Paid; Revenue giảm rồi OrderID tăng.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nWHERE lọc trước ORDER BY và TOP.",
     "answer": "SELECT TOP 3 OrderID,\n        Revenue \nFROM Orders \nWHERE Status='Paid' \nORDER BY Revenue DESC,\n        OrderID;",
-    "starter": "-- Ba đơn Paid lớn nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
+  },
+  {
+    "id": "sql-basic-select-08",
+    "number": "44",
+    "track": "order",
+    "title": "Năm sản phẩm đắt nhất",
+    "concept": "Kết hợp sắp xếp và giới hạn số dòng.",
+    "instruction": "Tìm tối đa 5 sản phẩm có giá cao nhất trong Products. Trả về ProductID, ProductName, Price. Xếp Price từ cao xuống thấp; nếu bằng giá thì ProductID nhỏ hơn đứng trước.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nDùng ORDER BY Price DESC, ProductID ASC để sắp xếp. Sau đó giới hạn 5 dòng bằng TOP 5 hoặc LIMIT 5; vị trí của TOP và LIMIT khác nhau.",
+    "answer": "SELECT TOP 5 ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price DESC,\n        ProductID ASC;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
+    "ordered": true,
+    "tables": [
+      "Products"
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
+  },
+  {
+    "id": "sql-basic-select-09",
+    "number": "45",
+    "track": "order",
+    "title": "Ba đơn hàng mới nhất",
+    "concept": "Dùng cột phụ để sắp xếp rõ ràng khi hai dòng cùng ngày.",
+    "instruction": "Tìm tối đa 3 đơn hàng mới nhất trong Orders. Trả về OrderID, OrderDate, Revenue. Ngày mới hơn đứng trước; nếu cùng ngày thì OrderID lớn hơn đứng trước.",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nSắp xếp OrderDate giảm dần, sau đó OrderID giảm dần. Giới hạn 3 dòng bằng TOP hoặc LIMIT.",
+    "answer": "SELECT TOP (3) OrderID,\n        OrderDate,\n        Revenue \nFROM Orders \nORDER BY OrderDate DESC,\n        OrderID DESC;",
+    "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
+    "ordered": true,
+    "tables": [
+      "Orders"
+    ],
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
     "id": "sql-basic-strings-01",
-    "number": "39",
+    "number": "46",
     "track": "strings",
     "title": "Ghép tên và thành phố",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và CONCAT(CustomerName, ' - ', City) AS Label. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "CONCAT ghép nhiều phần.",
+    "instruction": "Lấy CustomerID và CONCAT(CustomerName, ' - ', City) và đặt tên cột kết quả là Label.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nCONCAT ghép nhiều phần.",
     "answer": "SELECT CustomerID,\n        CONCAT(CustomerName, ' - ', City) AS Label \nFROM Customers;",
-    "starter": "-- Ghép tên và thành phố\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-02",
-    "number": "40",
+    "number": "47",
     "track": "strings",
     "title": "Ba ký tự đầu sản phẩm",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy ProductID và ba ký tự đầu ProductName AS Prefix. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "LEFT(chuỗi, số_ký_tự).",
+    "instruction": "Lấy ProductID và ba ký tự đầu ProductName và đặt tên cột kết quả là Prefix.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nLEFT(chuỗi, số_ký_tự).",
     "answer": "SELECT ProductID,\n        LEFT(ProductName,3) AS Prefix \nFROM Products;",
-    "starter": "-- Ba ký tự đầu sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT ProductID, UPPER(Category) AS ChuHoa\nFROM Products;"
   },
   {
     "id": "sql-basic-strings-03",
-    "number": "41",
+    "number": "48",
     "track": "strings",
     "title": "Bốn số cuối điện thoại",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và bốn ký tự cuối Phone AS Last4, giữ NULL nếu thiếu. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "RIGHT không biến NULL thành chuỗi rỗng.",
+    "instruction": "Lấy CustomerID và bốn ký tự cuối Phone và đặt tên cột kết quả là Last4, giữ NULL nếu thiếu.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nRIGHT không biến NULL thành chuỗi rỗng.",
     "answer": "SELECT CustomerID,\n        RIGHT(Phone,4) AS Last4 \nFROM Customers;",
-    "starter": "-- Bốn số cuối điện thoại\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-04",
-    "number": "42",
+    "number": "49",
     "track": "strings",
     "title": "Trích ký tự giữa tên",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và SUBSTRING(CustomerName,2,3) AS Middle. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Vị trí đầu tiên là 1.",
+    "instruction": "Lấy CustomerID và SUBSTRING(CustomerName,2,3) và đặt tên cột kết quả là Middle.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nVị trí đầu tiên là 1.",
     "answer": "SELECT CustomerID,\n        SUBSTRING(CustomerName,2,3) AS Middle \nFROM Customers;",
-    "starter": "-- Trích ký tự giữa tên\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-05",
-    "number": "43",
+    "number": "50",
     "track": "strings",
     "title": "Bỏ khoảng trắng đầu cuối",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và TRIM(CustomerName) AS CleanName. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "TRIM loại dấu cách ở hai đầu, không đổi dấu cách giữa chuỗi.",
+    "instruction": "Lấy CustomerID và TRIM(CustomerName) và đặt tên cột kết quả là CleanName.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nTRIM loại dấu cách ở hai đầu, không đổi dấu cách giữa chuỗi.",
     "answer": "SELECT CustomerID,\n        TRIM(CustomerName) AS CleanName \nFROM Customers;",
-    "starter": "-- Bỏ khoảng trắng đầu cuối\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-06",
-    "number": "44",
+    "number": "51",
     "track": "strings",
     "title": "Đổi dấu nối trong tên",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và REPLACE(CustomerName,'-',' ') AS CleanName. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "REPLACE thay tất cả chuỗi con khớp.",
+    "instruction": "Lấy CustomerID và REPLACE(CustomerName,'-',' ') và đặt tên cột kết quả là CleanName.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nREPLACE thay tất cả chuỗi con khớp.",
     "answer": "SELECT CustomerID,\n        REPLACE(CustomerName,'-',' ') AS CleanName \nFROM Customers;",
-    "starter": "-- Đổi dấu nối trong tên\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-07",
-    "number": "45",
+    "number": "52",
     "track": "strings",
     "title": "Email chữ thường",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID và LOWER(Email) AS EmailLower. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "LOWER chuẩn hóa chữ ASCII trong email.",
+    "instruction": "Lấy CustomerID và LOWER(Email) và đặt tên cột kết quả là EmailLower.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nLOWER chuẩn hóa chữ ASCII trong email.",
     "answer": "SELECT CustomerID,\n        LOWER(Email) AS EmailLower \nFROM Customers;",
-    "starter": "-- Email chữ thường\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-08",
-    "number": "46",
+    "number": "53",
     "track": "strings",
     "title": "Danh mục chữ hoa",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy ProductID và UPPER(Category) AS CategoryUpper. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "UPPER giữ nguyên NULL.",
+    "instruction": "Lấy ProductID và UPPER(Category) và đặt tên cột kết quả là CategoryUpper.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nUPPER giữ nguyên NULL.",
     "answer": "SELECT ProductID,\n        UPPER(Category) AS CategoryUpper \nFROM Products;",
-    "starter": "-- Danh mục chữ hoa\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT ProductID, UPPER(Category) AS ChuHoa\nFROM Products;"
   },
   {
     "id": "sql-basic-strings-09",
-    "number": "47",
+    "number": "54",
     "track": "strings",
     "title": "Độ dài tên đã chuẩn hóa",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy CustomerID, LENGTH(TRIM(CustomerName)) AS NameLength. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Tính độ dài sau khi bỏ khoảng trắng. LENGTH là hàm có sẵn trong lab.",
+    "instruction": "Lấy CustomerID, LENGTH(TRIM(CustomerName)) và đặt tên cột kết quả là NameLength.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nTính độ dài sau khi bỏ khoảng trắng. LENGTH là hàm có sẵn trong lab.",
     "answer": "SELECT CustomerID,\n        LENGTH(TRIM(CustomerName)) AS NameLength \nFROM Customers;",
-    "starter": "-- Độ dài tên đã chuẩn hóa\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT CustomerID, UPPER(City) AS ChuHoa\nFROM Customers;"
   },
   {
     "id": "sql-basic-strings-10",
-    "number": "48",
+    "number": "55",
     "track": "strings",
     "title": "Mã đơn hiển thị",
     "concept": "CONCAT, LEFT, RIGHT, SUBSTRING, TRIM và REPLACE. Vị trí SUBSTRING bắt đầu từ 1; CONCAT xem NULL như chuỗi rỗng.",
-    "instruction": "Lấy OrderID và CONCAT('ORD-',OrderID) AS OrderCode. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "CONCAT chuyển số thành chuỗi trước khi ghép.",
+    "instruction": "Lấy OrderID và CONCAT('ORD-',OrderID) và đặt tên cột kết quả là OrderCode.",
+    "hint": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\nCONCAT chuyển số thành chuỗi trước khi ghép.",
     "answer": "SELECT OrderID,\n        CONCAT('ORD-',OrderID) AS OrderCode \nFROM Orders;",
-    "starter": "-- Mã đơn hiển thị\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Giữ cột mã; dùng hàm(cột) AS tên_kết_quả cho cột cần xử lý.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "Hàm nhận một giá trị trong ngoặc và trả về giá trị mới cho từng dòng. TRIM bỏ khoảng trắng hai đầu; LOWER/UPPER đổi hoa thường; LEFT/RIGHT lấy ký tự đầu/cuối; SUBSTRING lấy một đoạn; REPLACE thay chữ; CONCAT ghép chữ. Đặt tên kết quả bằng AS.",
+    "example": "SELECT OrderID, UPPER(Status) AS ChuHoa\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-01",
-    "number": "49",
+    "number": "56",
     "track": "numeric-date",
     "title": "Làm tròn giá theo triệu",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy ProductID, ROUND(Price/1000000.0,2) AS PriceMillion. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Dùng số thực để giữ phần thập phân.",
+    "instruction": "Lấy ProductID, ROUND(Price/1000000.0,2) và đặt tên cột kết quả là PriceMillion.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nDùng số thực để giữ phần thập phân.",
     "answer": "SELECT ProductID,\n        ROUND(Price/1000000.0,2) AS PriceMillion \nFROM Products;",
-    "starter": "-- Làm tròn giá theo triệu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT ProductID, ROUND(Price, 1) AS GiaTriLamTron\nFROM Products;"
   },
   {
     "id": "sql-basic-numeric-date-02",
-    "number": "50",
+    "number": "57",
     "track": "numeric-date",
     "title": "Độ lệch giá và chi phí",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy ProductID, ABS(Price-Cost) AS Gap. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "ABS trả trị tuyệt đối.",
+    "instruction": "Lấy ProductID, ABS(Price-Cost) và đặt tên cột kết quả là Gap.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nABS trả trị tuyệt đối.",
     "answer": "SELECT ProductID,\n        ABS(Price-Cost) AS Gap \nFROM Products;",
-    "starter": "-- Độ lệch giá và chi phí\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT ProductID, ROUND(Price, 1) AS GiaTriLamTron\nFROM Products;"
   },
   {
     "id": "sql-basic-numeric-date-03",
-    "number": "51",
+    "number": "58",
     "track": "numeric-date",
     "title": "Năm đặt hàng",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, YEAR(OrderDate) AS OrderYear. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "YEAR trả năm dạng số nguyên.",
+    "instruction": "Lấy OrderID, YEAR(OrderDate) và đặt tên cột kết quả là OrderYear.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nYEAR trả năm dạng số nguyên.",
     "answer": "SELECT OrderID,\n        YEAR(OrderDate) AS OrderYear \nFROM Orders;",
-    "starter": "-- Năm đặt hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-04",
-    "number": "52",
+    "number": "59",
     "track": "numeric-date",
     "title": "Tháng đặt hàng",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, MONTH(OrderDate) AS OrderMonth. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "MONTH trả số 1 đến 12.",
+    "instruction": "Lấy OrderID, MONTH(OrderDate) và đặt tên cột kết quả là OrderMonth.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nMONTH trả số 1 đến 12.",
     "answer": "SELECT OrderID,\n        MONTH(OrderDate) AS OrderMonth \nFROM Orders;",
-    "starter": "-- Tháng đặt hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-05",
-    "number": "53",
+    "number": "60",
     "track": "numeric-date",
     "title": "Hạn thanh toán sau bảy ngày",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, DATEADD(day,7,OrderDate) AS DueDate. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "DATEADD nhận phần ngày, số tăng và ngày gốc.",
+    "instruction": "Lấy OrderID, DATEADD(day,7,OrderDate) và đặt tên cột kết quả là DueDate.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nDATEADD nhận phần ngày, số tăng và ngày gốc.",
     "answer": "SELECT OrderID,\n        DATEADD(day,7,OrderDate) AS DueDate \nFROM Orders;",
-    "starter": "-- Hạn thanh toán sau bảy ngày\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-06",
-    "number": "54",
+    "number": "61",
     "track": "numeric-date",
     "title": "Ngày sau một tháng",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, DATEADD(month,1,OrderDate) AS NextMonth. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Nếu tháng sau không có ngày tương ứng, dùng ngày cuối tháng.",
+    "instruction": "Lấy OrderID, DATEADD(month,1,OrderDate) và đặt tên cột kết quả là NextMonth.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nNếu tháng sau không có ngày tương ứng, dùng ngày cuối tháng.",
     "answer": "SELECT OrderID,\n        DATEADD(month,1,OrderDate) AS NextMonth \nFROM Orders;",
-    "starter": "-- Ngày sau một tháng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-07",
-    "number": "55",
+    "number": "62",
     "track": "numeric-date",
     "title": "Kỷ niệm đăng ký một năm",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy CustomerID, DATEADD(year,1,SignupDate) AS Anniversary. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Ngày 29/2 của năm nhuận chuyển về 28/2 nếu cần.",
+    "instruction": "Lấy CustomerID, DATEADD(year,1,SignupDate) và đặt tên cột kết quả là Anniversary.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nNgày 29/2 của năm nhuận chuyển về 28/2 nếu cần.",
     "answer": "SELECT CustomerID,\n        DATEADD(year,1,SignupDate) AS Anniversary \nFROM Customers;",
-    "starter": "-- Kỷ niệm đăng ký một năm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT CustomerID, ROUND(CustomerID, 1) AS GiaTriLamTron\nFROM Customers;"
   },
   {
     "id": "sql-basic-numeric-date-08",
-    "number": "56",
+    "number": "63",
     "track": "numeric-date",
     "title": "Số ngày giao hàng",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, DATEDIFF(day,OrderDate,ShippedDate) AS DeliveryDays; ngày giao NULL cho kết quả NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "DATEDIFF(day,start,end) đếm số ranh giới ngày.",
+    "instruction": "Lấy OrderID, DATEDIFF(day,OrderDate,ShippedDate) và đặt tên cột kết quả là DeliveryDays; ngày giao NULL cho kết quả NULL.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nDATEDIFF(day,start,end) đếm số ranh giới ngày.",
     "answer": "SELECT OrderID,\n        DATEDIFF(day,OrderDate,ShippedDate) AS DeliveryDays \nFROM Orders;",
-    "starter": "-- Số ngày giao hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-09",
-    "number": "57",
+    "number": "64",
     "track": "numeric-date",
     "title": "Số ranh giới tháng đến mốc",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, DATEDIFF(month,OrderDate,'2026-04-01') AS MonthsToApril. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "31/1 đến 1/2 đi qua một ranh giới tháng dù chỉ cách một ngày.",
+    "instruction": "Lấy OrderID, DATEDIFF(month,OrderDate,'2026-04-01') và đặt tên cột kết quả là MonthsToApril.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n31/1 đến 1/2 đi qua một ranh giới tháng dù chỉ cách một ngày.",
     "answer": "SELECT OrderID,\n        DATEDIFF(month,OrderDate,'2026-04-01') AS MonthsToApril \nFROM Orders;",
-    "starter": "-- Số ranh giới tháng đến mốc\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-numeric-date-10",
-    "number": "58",
+    "number": "65",
     "track": "numeric-date",
     "title": "Đơn giao chậm hơn ba ngày",
     "concept": "ROUND, ABS, YEAR, MONTH, DATEADD và DATEDIFF trên ngày ISO YYYY-MM-DD. DATEADD kẹp ngày cuối tháng; DATEDIFF đếm ranh giới lịch, không phải số tháng tròn.",
-    "instruction": "Lấy OrderID, DeliveryDays cho đơn có DATEDIFF(day,OrderDate,ShippedDate)>3. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Dùng cùng biểu thức trong SELECT và WHERE.",
+    "instruction": "Lấy OrderID, DeliveryDays cho đơn có DATEDIFF(day,OrderDate,ShippedDate)>3.",
+    "hint": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\nDùng cùng biểu thức trong SELECT và WHERE.",
     "answer": "SELECT OrderID,\n        DATEDIFF(day,OrderDate,ShippedDate) AS DeliveryDays \nFROM Orders \nWHERE DATEDIFF(day,OrderDate,ShippedDate)>3;",
-    "starter": "-- Đơn giao chậm hơn ba ngày\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Dùng hàm cho cột cần tính; đặt tên bằng AS theo đề.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "ROUND(x, n) làm tròn n chữ số; ABS lấy trị tuyệt đối. YEAR/MONTH lấy năm/tháng. DATEADD(day, n, ngày) cộng n ngày; DATEDIFF(day, ngày_đầu, ngày_cuối) đếm ranh giới ngày. Viết ngày dưới dạng YYYY-MM-DD.",
+    "example": "SELECT OrderID, MONTH(OrderDate) AS Thang\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-01",
-    "number": "59",
+    "number": "66",
     "track": "case-null",
     "title": "Phân loại đơn hàng",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, CASE Revenue>=2000000 là High, Revenue>=1000000 là Medium, còn lại Low AS Tier. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Xét ngưỡng lớn trước.",
+    "instruction": "Bạn muốn chia đơn hàng theo mức doanh thu. Từ Orders, trả về OrderID và cột mới tên Tier: High nếu Revenue từ 2.000.000 VNĐ trở lên, Medium nếu từ 1.000.000 đến dưới 2.000.000 VNĐ, còn lại Low. Xét mức High trước để các khoảng không chồng nhau.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nXét ngưỡng lớn trước.",
     "answer": "SELECT OrderID,\n        CASE \n    WHEN Revenue>=2000000 THEN 'High' \n    WHEN Revenue>=1000000 THEN 'Medium' \n    ELSE 'Low' END AS Tier \nFROM Orders;",
-    "starter": "-- Phân loại đơn hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-02",
-    "number": "60",
+    "number": "67",
     "track": "case-null",
     "title": "Tên trạng thái tiếng Việt",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, StatusLabel: Paid → Đã thanh toán, Cancelled → Đã hủy, còn lại → Khác. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "CASE có thể so sánh một biểu thức với nhiều giá trị.",
+    "instruction": "Lấy OrderID, StatusLabel: Paid → Đã thanh toán, Cancelled → Đã hủy, còn lại → Khác.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nCASE có thể so sánh một biểu thức với nhiều giá trị.",
     "answer": "SELECT OrderID,\n        CASE Status \n    WHEN 'Paid' THEN 'Đã thanh toán' \n    WHEN 'Cancelled' THEN 'Đã hủy' \n    ELSE 'Khác' END AS StatusLabel \nFROM Orders;",
-    "starter": "-- Tên trạng thái tiếng Việt\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-03",
-    "number": "61",
+    "number": "68",
     "track": "case-null",
     "title": "Giảm giá mặc định 0",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, ISNULL(Discount,0) AS DiscountRate. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "ISNULL nhận đúng hai đối số.",
+    "instruction": "Lấy OrderID, ISNULL(Discount,0) và đặt tên cột kết quả là DiscountRate.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nISNULL nhận đúng hai đối số.",
     "answer": "SELECT OrderID,\n        ISNULL(Discount,0) AS DiscountRate \nFROM Orders;",
-    "starter": "-- Giảm giá mặc định 0\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-04",
-    "number": "62",
+    "number": "69",
     "track": "case-null",
     "title": "Khu vực chưa xác định",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy CustomerID, COALESCE(Region,'Unknown') AS RegionName. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "COALESCE trả đối số khác NULL đầu tiên.",
+    "instruction": "Lấy CustomerID, COALESCE(Region,'Unknown') và đặt tên cột kết quả là RegionName.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nCOALESCE trả đối số khác NULL đầu tiên.",
     "answer": "SELECT CustomerID,\n        COALESCE(Region,'Unknown') AS RegionName \nFROM Customers;",
-    "starter": "-- Khu vực chưa xác định\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT CustomerID,\n  CASE WHEN CustomerID IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Customers;"
   },
   {
     "id": "sql-basic-case-null-05",
-    "number": "63",
+    "number": "70",
     "track": "case-null",
     "title": "Kênh liên hệ ưu tiên",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy CustomerID, Contact: ưu tiên Email khác chuỗi rỗng, rồi Phone khác chuỗi rỗng, cuối cùng N/A. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "NULLIF biến chuỗi rỗng thành NULL trước COALESCE.",
+    "instruction": "Lấy CustomerID, Contact: ưu tiên Email khác chuỗi rỗng, rồi Phone khác chuỗi rỗng, cuối cùng N/A.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nNULLIF biến chuỗi rỗng thành NULL trước COALESCE.",
     "answer": "SELECT CustomerID,\n        COALESCE(NULLIF(Email,''), NULLIF(Phone,''), 'N/A') AS Contact \nFROM Customers;",
-    "starter": "-- Kênh liên hệ ưu tiên\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT CustomerID,\n  CASE WHEN CustomerID IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Customers;"
   },
   {
     "id": "sql-basic-case-null-06",
-    "number": "64",
+    "number": "71",
     "track": "case-null",
     "title": "Tỷ lệ lợi nhuận an toàn",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy ProductID, ROUND((Price-Cost)*100.0/NULLIF(Price,0),2) AS MarginPct. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "NULLIF tránh mẫu số 0.",
+    "instruction": "Lấy ProductID, ROUND((Price-Cost)*100.0/NULLIF(Price,0),2) và đặt tên cột kết quả là MarginPct.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nNULLIF tránh mẫu số 0.",
     "answer": "SELECT ProductID,\n        ROUND((Price-Cost)*100.0/NULLIF(Price,0),2) AS MarginPct \nFROM Products;",
-    "starter": "-- Tỷ lệ lợi nhuận an toàn\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT ProductID,\n  CASE WHEN Price IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Products;"
   },
   {
     "id": "sql-basic-case-null-07",
-    "number": "65",
+    "number": "72",
     "track": "case-null",
     "title": "Doanh thu Paid theo từng dòng",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, PaidRevenue bằng Revenue nếu Paid, còn lại 0; Revenue NULL của Paid vẫn giữ NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "CASE ELSE 0 khác với lọc bỏ dòng.",
+    "instruction": "Lấy OrderID, PaidRevenue bằng Revenue nếu Paid, còn lại 0; Revenue NULL của Paid vẫn giữ NULL.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nCASE ELSE 0 khác với lọc bỏ dòng.",
     "answer": "SELECT OrderID,\n        CASE \n    WHEN Status='Paid' THEN Revenue \n    ELSE 0 END AS PaidRevenue \nFROM Orders;",
-    "starter": "-- Doanh thu Paid theo từng dòng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-08",
-    "number": "66",
+    "number": "73",
     "track": "case-null",
     "title": "Trạng thái giao hàng",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, DeliveryStatus: ShippedDate NULL → Not shipped, còn lại Shipped. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Dùng IS NULL trong WHEN.",
+    "instruction": "Lấy OrderID, DeliveryStatus: ShippedDate NULL → Not shipped, còn lại Shipped.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nDùng IS NULL trong WHEN.",
     "answer": "SELECT OrderID,\n        CASE \n    WHEN ShippedDate IS NULL THEN 'Not shipped' \n    ELSE 'Shipped' END AS DeliveryStatus \nFROM Orders;",
-    "starter": "-- Trạng thái giao hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-case-null-09",
-    "number": "67",
+    "number": "74",
     "track": "case-null",
     "title": "Phân loại giá sản phẩm",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy ProductID, PriceTier: Price>=1500000 là Premium, Price>=500000 là Standard, còn lại Budget. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Thứ tự WHEN quyết định nhánh được chọn.",
+    "instruction": "Lấy ProductID, PriceTier: Price>=1500000 là Premium, Price>=500000 là Standard, còn lại Budget.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nThứ tự WHEN quyết định nhánh được chọn.",
     "answer": "SELECT ProductID,\n        CASE \n    WHEN Price>=1500000 THEN 'Premium' \n    WHEN Price>=500000 THEN 'Standard' \n    ELSE 'Budget' END AS PriceTier \nFROM Products;",
-    "starter": "-- Phân loại giá sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT ProductID,\n  CASE WHEN Price IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Products;"
   },
   {
     "id": "sql-basic-case-null-10",
-    "number": "68",
+    "number": "75",
     "track": "case-null",
     "title": "Ngày giao hoặc chuỗi mô tả",
     "concept": "CASE phân nhánh; ISNULL và COALESCE thay giá trị thiếu; NULLIF tránh mẫu số 0. COALESCE không tự coi chuỗi rỗng là NULL.",
-    "instruction": "Lấy OrderID, COALESCE(ShippedDate,'Pending') AS ShippedOrPending. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giữ nguyên ngày đã biết, chỉ thay NULL.",
+    "instruction": "Lấy OrderID, COALESCE(ShippedDate,'Pending') và đặt tên cột kết quả là ShippedOrPending.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nGiữ nguyên ngày đã biết, chỉ thay NULL.",
     "answer": "SELECT OrderID,\n        COALESCE(ShippedDate,'Pending') AS ShippedOrPending \nFROM Orders;",
-    "starter": "-- Ngày giao hoặc chuỗi mô tả\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
+  },
+  {
+    "id": "sql-basic-order-06",
+    "number": "76",
+    "track": "case-null",
+    "title": "Giảm giá NULL ở cuối",
+    "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
+    "instruction": "Lấy OrderID, Discount; giá trị Discount khác NULL trước, sắp Discount giảm, cuối cùng OrderID tăng.",
+    "hint": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\nDùng CASE để kiểm soát vị trí NULL nhất quán.",
+    "answer": "SELECT OrderID,\n        Discount \nFROM Orders \nORDER BY CASE \n    WHEN Discount IS NULL THEN 1 \n    ELSE 0 END,\n        Discount DESC,\n        OrderID;",
+    "starter": "-- Viết từng WHEN trên một dòng; nhớ END AS tên_cột.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
+    "ordered": true,
+    "tables": [
+      "Orders"
+    ],
+    "explanation": "CASE WHEN điều_kiện THEN kết_quả ELSE mặc_định END kiểm tra từ trên xuống và lấy nhánh đúng đầu tiên. COALESCE/ISNULL thay NULL; NULLIF(a,b) trả NULL khi a bằng b, hữu ích để tránh chia cho 0.",
+    "example": "SELECT OrderID,\n  CASE WHEN Revenue IS NULL THEN 'Thieu' ELSE 'Co' END AS KiemTra\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-01",
-    "number": "69",
+    "number": "77",
     "track": "aggregate",
     "title": "Đếm tất cả đơn hàng",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả một dòng TotalOrders là số dòng Orders. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "COUNT(*) bằng 0 khi bảng rỗng.",
+    "instruction": "Trong Orders, mỗi dòng là một đơn hàng. Hãy đếm tổng số đơn và trả về một dòng, một cột tên TotalOrders. Nếu bảng rỗng, kết quả phải là 0.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nCOUNT(*) bằng 0 khi bảng rỗng.",
     "answer": "SELECT COUNT(*) AS TotalOrders \nFROM Orders;",
-    "starter": "-- Đếm tất cả đơn hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-02",
-    "number": "70",
+    "number": "78",
     "track": "aggregate",
     "title": "Tổng doanh thu Paid",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả một dòng Revenue là tổng Revenue của đơn Paid; không có giá trị thì 0. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "COALESCE bảo đảm kết quả 0 thay NULL.",
+    "instruction": "Hãy tạo bảng kết quả gồm một dòng Revenue là tổng Revenue của đơn Paid; không có giá trị thì 0.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nCOALESCE bảo đảm kết quả 0 thay NULL.",
     "answer": "SELECT COALESCE(SUM(Revenue),0) AS Revenue \nFROM Orders \nWHERE Status='Paid';",
-    "starter": "-- Tổng doanh thu Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-03",
-    "number": "71",
+    "number": "79",
     "track": "aggregate",
     "title": "Doanh thu trung bình Paid",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả AvgRevenue là AVG Revenue của đơn Paid làm tròn 2 chữ số; không có dữ liệu trả NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "AVG bỏ qua NULL, không tự thay bằng 0.",
+    "instruction": "Hãy tạo bảng kết quả gồm AvgRevenue là AVG Revenue của đơn Paid làm tròn 2 chữ số; không có dữ liệu trả NULL.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nAVG bỏ qua NULL, không tự thay bằng 0.",
     "answer": "SELECT ROUND(AVG(Revenue),2) AS AvgRevenue \nFROM Orders \nWHERE Status='Paid';",
-    "starter": "-- Doanh thu trung bình Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-04",
-    "number": "72",
+    "number": "80",
     "track": "aggregate",
     "title": "Giá nhỏ nhất và lớn nhất",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả MinPrice, MaxPrice từ Products, giữ NULL nếu rỗng. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "MIN và MAX không yêu cầu ORDER BY.",
+    "instruction": "Hãy tạo bảng kết quả gồm MinPrice, MaxPrice từ Products, giữ NULL nếu rỗng.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nMIN và MAX không yêu cầu ORDER BY.",
     "answer": "SELECT MIN(Price) AS MinPrice,\n        MAX(Price) AS MaxPrice \nFROM Products;",
-    "starter": "-- Giá nhỏ nhất và lớn nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Products;"
   },
   {
     "id": "sql-basic-aggregate-05",
-    "number": "73",
+    "number": "81",
     "track": "aggregate",
     "title": "Số khách từng có đơn",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả UniqueCustomers là COUNT DISTINCT CustomerID trong Orders, bỏ NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Khách không tồn tại trong Customers vẫn được đếm nếu ID có trong Orders.",
+    "instruction": "Hãy tạo bảng kết quả gồm UniqueCustomers là COUNT DISTINCT CustomerID trong Orders, bỏ NULL.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nKhách không tồn tại trong Customers vẫn được đếm nếu ID có trong Orders.",
     "answer": "SELECT COUNT(DISTINCT CustomerID) AS UniqueCustomers \nFROM Orders;",
-    "starter": "-- Số khách từng có đơn\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-06",
-    "number": "74",
+    "number": "82",
     "track": "aggregate",
     "title": "Đếm đơn có giảm giá",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả TotalOrders=COUNT(*), KnownDiscounts=COUNT(Discount). Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giảm giá 0 là giá trị đã biết, vẫn được đếm.",
+    "instruction": "Hãy tạo bảng kết quả gồm TotalOrders=COUNT(*), KnownDiscounts=COUNT(Discount).",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nGiảm giá 0 là giá trị đã biết, vẫn được đếm.",
     "answer": "SELECT COUNT(*) AS TotalOrders,\n        COUNT(Discount) AS KnownDiscounts \nFROM Orders;",
-    "starter": "-- Đếm đơn có giảm giá\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-07",
-    "number": "75",
+    "number": "83",
     "track": "aggregate",
     "title": "Số khách có email",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả KnownEmails=COUNT(Email), không loại chuỗi rỗng. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "COUNT(cột) chỉ bỏ NULL.",
+    "instruction": "Hãy tạo bảng kết quả gồm KnownEmails=COUNT(Email), không loại chuỗi rỗng.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nCOUNT(cột) chỉ bỏ NULL.",
     "answer": "SELECT COUNT(Email) AS KnownEmails \nFROM Customers;",
-    "starter": "-- Số khách có email\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Customers;"
   },
   {
     "id": "sql-basic-aggregate-08",
-    "number": "76",
+    "number": "84",
     "track": "aggregate",
     "title": "Tổng số lượng sản phẩm bán",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả TotalQuantity là COALESCE SUM Quantity trong OrderItems về 0; chưa lọc trạng thái đơn. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Bài này đếm toàn bộ dòng chi tiết, không lọc Paid.",
+    "instruction": "Hãy tạo bảng kết quả gồm TotalQuantity là COALESCE SUM Quantity trong OrderItems về 0; chưa lọc trạng thái đơn.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nBài này đếm toàn bộ dòng chi tiết, không lọc Paid.",
     "answer": "SELECT COALESCE(SUM(Quantity),0) AS TotalQuantity \nFROM OrderItems;",
-    "starter": "-- Tổng số lượng sản phẩm bán\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM OrderItems;",
     "ordered": false,
     "tables": [
       "OrderItems"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM OrderItems;"
   },
   {
     "id": "sql-basic-aggregate-09",
-    "number": "77",
+    "number": "85",
     "track": "aggregate",
     "title": "Khoảng ngày đơn hàng",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả FirstOrder=MIN(OrderDate), LastOrder=MAX(OrderDate). Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Chuỗi ngày ISO có thứ tự từ điển giống thứ tự ngày.",
+    "instruction": "Hãy tạo bảng kết quả gồm FirstOrder=MIN(OrderDate), LastOrder=MAX(OrderDate).",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nChuỗi ngày ISO có thứ tự từ điển giống thứ tự ngày.",
     "answer": "SELECT MIN(OrderDate) AS FirstOrder,\n        MAX(OrderDate) AS LastOrder \nFROM Orders;",
-    "starter": "-- Khoảng ngày đơn hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-aggregate-10",
-    "number": "78",
+    "number": "86",
     "track": "aggregate",
     "title": "Đếm đơn theo điều kiện",
     "concept": "SUM, COUNT, AVG, MIN, MAX. COUNT(*) đếm dòng; COUNT(cột) bỏ NULL; SUM và AVG bỏ NULL và trả NULL khi không có quan sát.",
-    "instruction": "Trả PaidOrders và CancelledOrders bằng SUM CASE, khi bảng rỗng trả cả hai 0. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Tổng hợp có điều kiện giữ nhiều KPI trong cùng truy vấn.",
+    "instruction": "Hãy tạo bảng kết quả gồm PaidOrders và CancelledOrders bằng SUM CASE, khi bảng rỗng trả cả hai 0.",
+    "hint": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\nTổng hợp có điều kiện giữ nhiều KPI trong cùng truy vấn.",
     "answer": "SELECT COALESCE(SUM(CASE \n    WHEN Status='Paid' THEN 1 \n    ELSE 0 END),0) AS PaidOrders,\n        COALESCE(SUM(CASE \n    WHEN Status='Cancelled' THEN 1 \n    ELSE 0 END),0) AS CancelledOrders \nFROM Orders;",
-    "starter": "-- Đếm đơn theo điều kiện\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Chọn hàm tổng hợp phù hợp rồi đặt tên bằng AS.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "COUNT(*) đếm mọi dòng; COUNT(cột) đếm giá trị không NULL. SUM cộng, AVG tính trung bình, MIN/MAX tìm nhỏ nhất/lớn nhất. Các hàm này bỏ qua giá trị NULL. Lọc bằng WHERE trước nếu chỉ muốn tính một phần dữ liệu.",
+    "example": "SELECT COUNT(*) AS SoBanGhi\nFROM Orders;"
   },
   {
     "id": "sql-basic-group-having-01",
-    "number": "79",
+    "number": "87",
     "track": "group-having",
     "title": "Số khách theo khu vực",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Region, CustomerCount là số khách từng Region, giữ nhóm NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "GROUP BY gom các giá trị Region giống nhau.",
+    "instruction": "Bạn muốn biết mỗi khu vực có bao nhiêu khách. Từ Customers, trả về Region và cột CustomerCount là số khách của từng khu vực. Các khách thiếu Region cũng thuộc một nhóm riêng.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nGROUP BY gom các giá trị Region giống nhau.",
     "answer": "SELECT Region,\n        COUNT(*) AS CustomerCount \nFROM Customers \nGROUP BY Region;",
-    "starter": "-- Số khách theo khu vực\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT City, COUNT(*) AS SoBanGhi\nFROM Customers\nGROUP BY City;"
   },
   {
     "id": "sql-basic-group-having-02",
-    "number": "80",
+    "number": "88",
     "track": "group-having",
     "title": "Doanh thu theo trạng thái",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Status, Revenue là SUM Revenue cho từng Status. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "NULL doanh thu được SUM bỏ qua.",
+    "instruction": "Bạn muốn xem tổng doanh thu của từng trạng thái đơn hàng. Từ Orders, trả về Status và cột Revenue là tổng Revenue trong mỗi nhóm trạng thái. Không lọc riêng trạng thái Paid.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nNULL doanh thu được SUM bỏ qua.",
     "answer": "SELECT Status,\n        SUM(Revenue) AS Revenue \nFROM Orders \nGROUP BY Status;",
-    "starter": "-- Doanh thu theo trạng thái\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
-  },
-  {
-    "id": "sql-basic-group-having-03",
-    "number": "81",
-    "track": "group-having",
-    "title": "Doanh thu theo từng khu vực",
-    "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Chỉ lấy đơn Paid nối được Customers; trả Region và SUM Revenue AS Revenue. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "JOIN xác định khu vực của từng đơn.",
-    "answer": "SELECT c.Region,\n        SUM(o.Revenue) AS Revenue \nFROM Orders o \nJOIN Customers c ON c.CustomerID=o.CustomerID \nWHERE o.Status='Paid' \nGROUP BY c.Region;",
-    "starter": "-- Doanh thu theo từng khu vực\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
-    "ordered": false,
-    "tables": [
-      "Customers",
-      "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-04",
-    "number": "82",
+    "number": "89",
     "track": "group-having",
     "title": "Tổng doanh thu theo tháng",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Chỉ lấy đơn Paid; trả OrderYear=YEAR(OrderDate), OrderMonth=MONTH(OrderDate), Revenue=SUM Revenue; xếp năm rồi tháng tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Nhóm cả năm và tháng để tránh gộp tháng của hai năm.",
+    "instruction": "Chỉ lấy đơn Paid; trả OrderYear=YEAR(OrderDate), OrderMonth=MONTH(OrderDate), Revenue=tổng doanh thu Revenue; xếp năm rồi tháng tăng.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nNhóm cả năm và tháng để tránh gộp tháng của hai năm.",
     "answer": "SELECT YEAR(OrderDate) AS OrderYear,\n        MONTH(OrderDate) AS OrderMonth,\n        SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY YEAR(OrderDate),\n        MONTH(OrderDate) \nORDER BY OrderYear,\n        OrderMonth;",
-    "starter": "-- Tổng doanh thu theo tháng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-05",
-    "number": "83",
+    "number": "90",
     "track": "group-having",
     "title": "Doanh thu theo khách hàng ID",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả CustomerID, SUM Revenue AS Revenue của đơn Paid, giữ nhóm CustomerID NULL và ID không khớp Customers. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Chỉ cần bảng Orders cho bài này.",
+    "instruction": "Hãy tạo bảng kết quả gồm CustomerID, tổng doanh thu Revenue và đặt tên cột kết quả là Revenue của đơn Paid, giữ nhóm CustomerID NULL và ID không khớp Customers.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nChỉ cần bảng Orders cho bài này.",
     "answer": "SELECT CustomerID,\n        SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID;",
-    "starter": "-- Doanh thu theo khách hàng ID\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-06",
-    "number": "84",
+    "number": "91",
     "track": "group-having",
     "title": "Danh mục có ít nhất hai sản phẩm",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Category, ProductCount, chỉ nhóm COUNT(*)>=2. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "HAVING lọc số lượng sau khi nhóm.",
+    "instruction": "Hãy tạo bảng kết quả gồm Category, ProductCount, chỉ nhóm COUNT(*)>=2.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nHAVING lọc số lượng sau khi nhóm.",
     "answer": "SELECT Category,\n        COUNT(*) AS ProductCount \nFROM Products \nGROUP BY Category \nHAVING COUNT(*)>=2;",
-    "starter": "-- Danh mục có ít nhất hai sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Category, COUNT(*) AS SoBanGhi\nFROM Products\nGROUP BY Category;"
   },
   {
     "id": "sql-basic-group-having-07",
-    "number": "85",
+    "number": "92",
     "track": "group-having",
     "title": "Khách có doanh thu trên hai triệu",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả CustomerID, Revenue=SUM Revenue Paid, chỉ nhóm có tổng >2000000. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "WHERE lọc Paid trước, HAVING lọc tổng sau.",
+    "instruction": "Hãy tạo bảng kết quả gồm CustomerID, Revenue=tổng doanh thu Revenue Paid, chỉ nhóm có tổng >2000000.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nWHERE lọc Paid trước, HAVING lọc tổng sau.",
     "answer": "SELECT CustomerID,\n        SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID \nHAVING SUM(Revenue)>2000000;",
-    "starter": "-- Khách có doanh thu trên hai triệu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-08",
-    "number": "86",
+    "number": "93",
     "track": "group-having",
     "title": "Giá trung bình theo danh mục",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Category, ROUND AVG Price 2 chữ số AS AvgPrice. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giữ nhóm Category NULL.",
+    "instruction": "Hãy tạo bảng kết quả gồm Category, ROUND AVG Price 2 chữ số và đặt tên cột kết quả là AvgPrice.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nGiữ nhóm Category NULL.",
     "answer": "SELECT Category,\n        ROUND(AVG(Price),2) AS AvgPrice \nFROM Products \nGROUP BY Category;",
-    "starter": "-- Giá trung bình theo danh mục\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Category, COUNT(*) AS SoBanGhi\nFROM Products\nGROUP BY Category;"
   },
   {
     "id": "sql-basic-group-having-09",
-    "number": "87",
+    "number": "94",
     "track": "group-having",
     "title": "Số đơn theo ngày",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả OrderDate, OrderCount=COUNT(*); xếp ngày tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Mỗi ngày có một dòng kết quả.",
+    "instruction": "Hãy tạo bảng kết quả gồm OrderDate, OrderCount=COUNT(*); xếp ngày tăng.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nMỗi ngày có một dòng kết quả.",
     "answer": "SELECT OrderDate,\n        COUNT(*) AS OrderCount \nFROM Orders \nGROUP BY OrderDate \nORDER BY OrderDate;",
-    "starter": "-- Số đơn theo ngày\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-10",
-    "number": "88",
+    "number": "95",
     "track": "group-having",
     "title": "Nhóm trạng thái và tháng",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả OrderYear, OrderMonth, Status, OrderCount cho mỗi tổ hợp năm-tháng-trạng thái. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Các cột không tổng hợp cần nằm trong GROUP BY.",
+    "instruction": "Hãy tạo bảng kết quả gồm OrderYear, OrderMonth, Status, OrderCount cho mỗi tổ hợp năm-tháng-trạng thái.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nCác cột không tổng hợp cần nằm trong GROUP BY.",
     "answer": "SELECT YEAR(OrderDate) AS OrderYear,\n        MONTH(OrderDate) AS OrderMonth,\n        Status,\n        COUNT(*) AS OrderCount \nFROM Orders \nGROUP BY YEAR(OrderDate),\n        MONTH(OrderDate),\n        Status;",
-    "starter": "-- Nhóm trạng thái và tháng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Status, COUNT(*) AS SoBanGhi\nFROM Orders\nGROUP BY Status;"
   },
   {
     "id": "sql-basic-group-having-11",
-    "number": "89",
+    "number": "96",
     "track": "group-having",
     "title": "Khu vực có hơn một khách",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Region, CustomerCount khi COUNT(*)>1. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "HAVING khác với WHERE ở thời điểm áp dụng.",
+    "instruction": "Hãy tạo bảng kết quả gồm Region, CustomerCount khi COUNT(*)>1.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nHAVING khác với WHERE ở thời điểm áp dụng.",
     "answer": "SELECT Region,\n        COUNT(*) AS CustomerCount \nFROM Customers \nGROUP BY Region \nHAVING COUNT(*)>1;",
-    "starter": "-- Khu vực có hơn một khách\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT City, COUNT(*) AS SoBanGhi\nFROM Customers\nGROUP BY City;"
   },
   {
     "id": "sql-basic-group-having-12",
-    "number": "90",
+    "number": "97",
     "track": "group-having",
     "title": "Danh mục có giá trung bình cao",
     "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
-    "instruction": "Trả Category, AvgPrice=AVG Price làm tròn 2 số; chỉ nhóm AVG Price>=1000000. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Lọc bằng AVG gốc trước khi làm tròn hiển thị.",
+    "instruction": "Hãy tạo bảng kết quả gồm Category, AvgPrice=AVG Price làm tròn 2 số; chỉ nhóm AVG Price>=1000000.",
+    "hint": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\nLọc bằng AVG gốc trước khi làm tròn hiển thị.",
     "answer": "SELECT Category,\n        ROUND(AVG(Price),2) AS AvgPrice \nFROM Products \nGROUP BY Category \nHAVING AVG(Price)>=1000000;",
-    "starter": "-- Danh mục có giá trung bình cao\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- SELECT cột_nhóm, hàm_tổng_hợp; GROUP BY cột_nhóm; HAVING nếu cần.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "GROUP BY gom các dòng có cùng giá trị để tính từng nhóm. Các cột chọn trực tiếp phải có trong GROUP BY. WHERE lọc dòng trước khi gom; HAVING lọc nhóm sau khi tính tổng hoặc đếm.",
+    "example": "SELECT Category, COUNT(*) AS SoBanGhi\nFROM Products\nGROUP BY Category;"
   },
   {
     "id": "sql-basic-join-01",
-    "number": "91",
+    "number": "98",
     "track": "join",
     "title": "Đơn hàng cùng tên khách",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "INNER JOIN Orders với Customers; trả OrderID, CustomerName, Revenue. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "INNER JOIN chỉ giữ dòng khớp khóa.",
+    "instruction": "Bảng Orders có mã khách nhưng không có tên. Hãy ghép Orders với Customers qua CustomerID để xem tên người đặt đơn. Chỉ giữ những đơn tìm thấy khách tương ứng. Kết quả gồm OrderID, CustomerName, Revenue theo thứ tự đó.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nINNER JOIN chỉ giữ dòng khớp khóa.",
     "answer": "SELECT o.OrderID,\n        c.CustomerName,\n        o.Revenue \nFROM Orders o \nINNER JOIN Customers c ON c.CustomerID=o.CustomerID;",
-    "starter": "-- Đơn hàng cùng tên khách\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-02",
-    "number": "92",
+    "number": "99",
     "track": "join",
     "title": "Giữ mọi khách hàng",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "LEFT JOIN Customers sang Orders; trả CustomerID, CustomerName, OrderID; khách không có đơn vẫn có một dòng NULL OrderID. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Bảng trái được giữ nguyên về phạm vi khóa.",
+    "instruction": "Bạn muốn xem mọi khách hàng, kể cả khách chưa có đơn. Đặt Customers ở bên trái và dùng LEFT JOIN sang Orders qua CustomerID. Trả về CustomerID, CustomerName, OrderID. Một khách có nhiều đơn sẽ xuất hiện nhiều dòng; khách chưa có đơn có OrderID là NULL.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nBảng trái được giữ nguyên về phạm vi khóa.",
     "answer": "SELECT c.CustomerID,\n        c.CustomerName,\n        o.OrderID \nFROM Customers c \nLEFT JOIN Orders o ON o.CustomerID=c.CustomerID;",
-    "starter": "-- Giữ mọi khách hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-03",
-    "number": "93",
+    "number": "100",
     "track": "join",
     "title": "Khách hàng chưa từng mua hàng",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Lấy CustomerID, CustomerName của khách không có bất kỳ dòng Orders nào, kể cả đơn Cancelled hoặc Pending cũng tính là đã có đơn. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "LEFT JOIN rồi lọc khóa bảng phải IS NULL.",
+    "instruction": "Lấy CustomerID, CustomerName của khách không có bất kỳ dòng Orders nào, kể cả đơn Cancelled hoặc Pending cũng tính là đã có đơn.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nLEFT JOIN rồi lọc khóa bảng phải IS NULL.",
     "answer": "SELECT c.CustomerID,\n        c.CustomerName \nFROM Customers c \nLEFT JOIN Orders o ON o.CustomerID=c.CustomerID \nWHERE o.OrderID IS NULL;",
-    "starter": "-- Khách hàng chưa từng mua hàng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-04",
-    "number": "94",
+    "number": "101",
     "track": "join",
     "title": "RIGHT JOIN giữ mọi đơn",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Dùng Customers RIGHT JOIN Orders; trả OrderID, CustomerName. Giữ cả đơn có CustomerID NULL hoặc không khớp. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "RIGHT JOIN giữ bảng bên phải.",
+    "instruction": "Dùng Customers RIGHT JOIN Orders; trả OrderID, CustomerName. Giữ cả đơn có CustomerID NULL hoặc không khớp.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nRIGHT JOIN giữ bảng bên phải.",
     "answer": "SELECT o.OrderID,\n        c.CustomerName \nFROM Customers c \nRIGHT JOIN Orders o ON c.CustomerID=o.CustomerID;",
-    "starter": "-- RIGHT JOIN giữ mọi đơn\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-05",
-    "number": "95",
+    "number": "102",
     "track": "join",
     "title": "FULL JOIN đối soát",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "FULL OUTER JOIN Customers và Orders; trả c.CustomerID AS CustomerID, c.CustomerName, o.OrderID. Giữ cả khách không có đơn và đơn không khớp khách. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "FULL JOIN kết hợp các dòng khớp và các dòng không khớp hai phía.",
+    "instruction": "FULL OUTER JOIN Customers và Orders; trả c.CustomerID và đặt tên cột kết quả là CustomerID, c.CustomerName, o.OrderID. Giữ cả khách không có đơn và đơn không khớp khách.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nFULL JOIN kết hợp các dòng khớp và các dòng không khớp hai phía.",
     "answer": "SELECT c.CustomerID AS CustomerID,\n        c.CustomerName,\n        o.OrderID \nFROM Customers c \nFULL OUTER JOIN Orders o ON c.CustomerID=o.CustomerID;",
-    "starter": "-- FULL JOIN đối soát\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-06",
-    "number": "96",
+    "number": "103",
     "track": "join",
     "title": "Chi tiết đơn cùng sản phẩm",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "INNER JOIN OrderItems với Products; trả OrderID, ProductName, Quantity, UnitPrice. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Một đơn có thể có nhiều dòng chi tiết.",
+    "instruction": "INNER JOIN OrderItems với Products; trả OrderID, ProductName, Quantity, UnitPrice.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nMột đơn có thể có nhiều dòng chi tiết.",
     "answer": "SELECT i.OrderID,\n        p.ProductName,\n        i.Quantity,\n        i.UnitPrice \nFROM OrderItems i \nJOIN Products p ON p.ProductID=i.ProductID;",
-    "starter": "-- Chi tiết đơn cùng sản phẩm\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM OrderItems;",
     "ordered": false,
     "tables": [
       "OrderItems",
       "Products"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT p.Category, i.Quantity\nFROM Products p\nINNER JOIN OrderItems i ON i.ProductID = p.ProductID;"
   },
   {
     "id": "sql-basic-join-07",
-    "number": "97",
+    "number": "104",
     "track": "join",
     "title": "Doanh thu chi tiết theo sản phẩm Paid",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Nối OrderItems, Products, Orders, chỉ Paid. Trả ProductID, ProductName, SUM(Quantity*UnitPrice) AS Revenue. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Cộng doanh thu ở mức dòng chi tiết, không SUM doanh thu đầu đơn sau JOIN.",
+    "instruction": "Nối OrderItems, Products, Orders, chỉ Paid. Trả ProductID, ProductName, SUM(Quantity*UnitPrice) và đặt tên cột kết quả là Revenue.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nCộng doanh thu ở mức dòng chi tiết, không SUM doanh thu đầu đơn sau JOIN.",
     "answer": "SELECT p.ProductID,\n        p.ProductName,\n        SUM(i.Quantity*i.UnitPrice) AS Revenue \nFROM Products p \nJOIN OrderItems i ON i.ProductID=p.ProductID \nJOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY p.ProductID,\n       p.ProductName;",
-    "starter": "-- Doanh thu chi tiết theo sản phẩm Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products",
       "OrderItems",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT p.Category, i.Quantity\nFROM Products p\nINNER JOIN OrderItems i ON i.ProductID = p.ProductID;"
   },
   {
     "id": "sql-basic-join-08",
-    "number": "98",
+    "number": "105",
     "track": "join",
     "title": "Sản phẩm chưa có chi tiết bán",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Lấy ProductID, ProductName của sản phẩm không có dòng OrderItems nào, không xét trạng thái đơn. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Tìm dòng bảng trái không khớp bằng khóa bảng phải.",
+    "instruction": "Lấy ProductID, ProductName của sản phẩm không có dòng OrderItems nào, không xét trạng thái đơn.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nTìm dòng bảng trái không khớp bằng khóa bảng phải.",
     "answer": "SELECT p.ProductID,\n        p.ProductName \nFROM Products p \nLEFT JOIN OrderItems i ON i.ProductID=p.ProductID \nWHERE i.ProductID IS NULL;",
-    "starter": "-- Sản phẩm chưa có chi tiết bán\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products",
       "OrderItems"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT p.Category, i.Quantity\nFROM Products p\nINNER JOIN OrderItems i ON i.ProductID = p.ProductID;"
   },
   {
     "id": "sql-basic-join-09",
-    "number": "99",
+    "number": "106",
     "track": "join",
     "title": "Mọi khách và số đơn Paid",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Trả CustomerID, PaidOrders=COUNT khóa đơn Paid. Giữ mọi khách và trả 0 khi không có. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Đặt điều kiện Paid trong ON để giữ khách chưa mua.",
+    "instruction": "Hãy tạo bảng kết quả gồm CustomerID, PaidOrders=COUNT khóa đơn Paid. Giữ mọi khách và trả 0 khi không có.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nĐặt điều kiện Paid trong ON để giữ khách chưa mua.",
     "answer": "SELECT c.CustomerID,\n        COUNT(o.OrderID) AS PaidOrders \nFROM Customers c \nLEFT JOIN Orders o ON o.CustomerID=c.CustomerID AND o.Status='Paid' \nGROUP BY c.CustomerID;",
-    "starter": "-- Mọi khách và số đơn Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-join-10",
-    "number": "100",
+    "number": "107",
     "track": "join",
     "title": "Khách và tên khu vực",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "LEFT JOIN Customers sang Regions theo Region=RegionID; trả CustomerID, CustomerName, RegionName. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Vùng chưa xác định vẫn giữ khách.",
+    "instruction": "LEFT JOIN Customers sang Regions theo Region=RegionID; trả CustomerID, CustomerName, RegionName.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nVùng chưa xác định vẫn giữ khách.",
     "answer": "SELECT c.CustomerID,\n        c.CustomerName,\n        r.RegionName \nFROM Customers c \nLEFT JOIN Regions r ON r.RegionID=c.Region;",
-    "starter": "-- Khách và tên khu vực\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Regions"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.City, r.RegionName\nFROM Customers c\nINNER JOIN Regions r ON r.RegionID = c.Region;"
   },
   {
     "id": "sql-basic-join-11",
-    "number": "101",
+    "number": "108",
     "track": "join",
     "title": "Tất cả khu vực và số khách",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "LEFT JOIN Regions sang Customers; trả RegionID, CustomerCount, giữ khu vực không có khách. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "COUNT khóa bảng phải tránh đếm dòng NULL thành một khách.",
+    "instruction": "LEFT JOIN Regions sang Customers; trả RegionID, CustomerCount, giữ khu vực không có khách.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nCOUNT khóa bảng phải tránh đếm dòng NULL thành một khách.",
     "answer": "SELECT r.RegionID,\n        COUNT(c.CustomerID) AS CustomerCount \nFROM Regions r \nLEFT JOIN Customers c ON c.Region=r.RegionID \nGROUP BY r.RegionID;",
-    "starter": "-- Tất cả khu vực và số khách\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT RegionID\nFROM Regions;",
     "ordered": false,
     "tables": [
       "Regions",
       "Customers"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.City, r.RegionName\nFROM Customers c\nINNER JOIN Regions r ON r.RegionID = c.Region;"
   },
   {
     "id": "sql-basic-join-12",
-    "number": "102",
+    "number": "109",
     "track": "join",
     "title": "Đơn không tìm thấy khách",
     "concept": "INNER, LEFT, RIGHT và FULL JOIN; khóa nối, số dòng bị nhân, điều kiện ON và WHERE. Các bộ dữ liệu có ID không khớp để luyện đối soát.",
-    "instruction": "Lấy OrderID, o.CustomerID AS CustomerID của Orders LEFT JOIN Customers không khớp; gồm cả CustomerID NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Đối soát cả khóa thiếu và khóa sai.",
+    "instruction": "Lấy OrderID, o.CustomerID và đặt tên cột kết quả là CustomerID của Orders LEFT JOIN Customers không khớp; gồm cả CustomerID NULL.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nĐối soát cả khóa thiếu và khóa sai.",
     "answer": "SELECT o.OrderID,\n        o.CustomerID AS CustomerID \nFROM Orders o \nLEFT JOIN Customers c ON c.CustomerID=o.CustomerID \nWHERE c.CustomerID IS NULL;",
-    "starter": "-- Đơn không tìm thấy khách\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders",
       "Customers"
-    ]
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
+  },
+  {
+    "id": "sql-basic-group-having-03",
+    "number": "110",
+    "track": "join",
+    "title": "Doanh thu theo từng khu vực",
+    "concept": "Tổng hợp theo nhóm. WHERE lọc trước GROUP BY; HAVING lọc nhóm sau khi tổng hợp. Nhóm NULL vẫn là một nhóm riêng.",
+    "instruction": "Bạn muốn biết doanh thu đã thanh toán theo khu vực của khách. Nối Orders với Customers qua CustomerID, chỉ giữ đơn có Status bằng Paid và có khách khớp. Trả về Region và Revenue là tổng doanh thu của từng khu vực.",
+    "hint": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\nJOIN xác định khu vực của từng đơn.",
+    "answer": "SELECT c.Region,\n        SUM(o.Revenue) AS Revenue \nFROM Orders o \nJOIN Customers c ON c.CustomerID=o.CustomerID \nWHERE o.Status='Paid' \nGROUP BY c.Region;",
+    "starter": "-- Đặt bí danh bảng, nối bằng ON; dùng bí_danh.tên_cột để rõ nguồn.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
+    "ordered": false,
+    "tables": [
+      "Customers",
+      "Orders"
+    ],
+    "explanation": "JOIN ghép dòng theo điều kiện ON, thường là hai cột mã cùng ý nghĩa. INNER JOIN giữ dòng khớp; LEFT JOIN giữ mọi dòng bên trái; RIGHT JOIN giữ bên phải; FULL JOIN giữ cả hai. Một mã khớp nhiều dòng sẽ làm kết quả có nhiều dòng.",
+    "example": "SELECT c.CustomerName, o.Status\nFROM Customers c\nINNER JOIN Orders o ON o.CustomerID = c.CustomerID;"
   },
   {
     "id": "sql-basic-subquery-01",
-    "number": "103",
+    "number": "111",
     "track": "subquery",
     "title": "Đơn lớn hơn trung bình",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy OrderID, Revenue của đơn có Revenue lớn hơn AVG Revenue toàn Orders. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Subquery trả một giá trị dùng trong so sánh.",
+    "instruction": "Bạn muốn tìm các đơn có doanh thu cao hơn mức trung bình của tất cả đơn. Trước hết tính AVG(Revenue) từ Orders trong một truy vấn con, rồi dùng giá trị đó để lọc Orders. Trả về OrderID và Revenue; không lấy đơn bằng mức trung bình.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nSubquery trả một giá trị dùng trong so sánh.",
     "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nWHERE Revenue>(SELECT AVG(Revenue) \nFROM Orders);",
-    "starter": "-- Đơn lớn hơn trung bình\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT OrderID, Revenue\nFROM Orders\nWHERE Revenue = (SELECT MIN(Revenue) FROM Orders);"
   },
   {
     "id": "sql-basic-subquery-02",
-    "number": "104",
+    "number": "112",
     "track": "subquery",
     "title": "Sản phẩm đắt hơn trung bình",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy ProductID, Price khi Price>AVG Price của Products. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Không cần hardcode giá trung bình.",
+    "instruction": "Lấy ProductID, Price khi Price>AVG Price của Products.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nKhông cần hardcode giá trung bình.",
     "answer": "SELECT ProductID,\n        Price \nFROM Products \nWHERE Price>(SELECT AVG(Price) \nFROM Products);",
-    "starter": "-- Sản phẩm đắt hơn trung bình\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT ProductID, Price\nFROM Products\nWHERE Price = (SELECT MIN(Price) FROM Products);"
   },
   {
     "id": "sql-basic-subquery-03",
-    "number": "105",
+    "number": "113",
     "track": "subquery",
     "title": "Khách từng đặt đơn Paid",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy CustomerID, CustomerName khi ID nằm trong các CustomerID của đơn Paid. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "IN nhận tập kết quả của subquery.",
+    "instruction": "Lấy CustomerID, CustomerName khi ID nằm trong các CustomerID của đơn Paid.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nIN nhận tập kết quả của subquery.",
     "answer": "SELECT CustomerID,\n        CustomerName \nFROM Customers \nWHERE CustomerID IN (SELECT CustomerID \nFROM Orders \nWHERE Status='Paid');",
-    "starter": "-- Khách từng đặt đơn Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT CustomerID, CustomerID\nFROM Customers\nWHERE CustomerID = (SELECT MIN(CustomerID) FROM Customers);"
   },
   {
     "id": "sql-basic-subquery-04",
-    "number": "106",
+    "number": "114",
     "track": "subquery",
     "title": "Khách chưa có đơn bằng NOT EXISTS",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy CustomerID, CustomerName nếu không tồn tại bất kỳ Orders nào khớp khách. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "NOT EXISTS không bị NULL CustomerID ở các đơn khác làm sai kết quả.",
+    "instruction": "Lấy CustomerID, CustomerName nếu không tồn tại bất kỳ Orders nào khớp khách.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nNOT EXISTS không bị NULL CustomerID ở các đơn khác làm sai kết quả.",
     "answer": "SELECT c.CustomerID,\n        c.CustomerName \nFROM Customers c \nWHERE NOT EXISTS (SELECT 1 \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID);",
-    "starter": "-- Khách chưa có đơn bằng NOT EXISTS\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT CustomerID, CustomerID\nFROM Customers\nWHERE CustomerID = (SELECT MIN(CustomerID) FROM Customers);"
   },
   {
     "id": "sql-basic-subquery-05",
-    "number": "107",
+    "number": "115",
     "track": "subquery",
     "title": "Số đơn theo khách bằng subquery",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy CustomerID, OrderCount bằng scalar subquery đếm Orders khớp từng khách; giữ mọi khách. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Subquery tương quan tham chiếu dòng hiện tại của c.",
+    "instruction": "Lấy CustomerID, OrderCount bằng scalar subquery đếm Orders khớp từng khách; giữ mọi khách.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nSubquery tương quan tham chiếu dòng hiện tại của c.",
     "answer": "SELECT c.CustomerID,\n        (SELECT COUNT(*) \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID) AS OrderCount \nFROM Customers c;",
-    "starter": "-- Số đơn theo khách bằng subquery\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT CustomerID, CustomerID\nFROM Customers\nWHERE CustomerID = (SELECT MIN(CustomerID) FROM Customers);"
   },
   {
     "id": "sql-basic-subquery-06",
-    "number": "108",
+    "number": "116",
     "track": "subquery",
     "title": "Tổng nhóm từ bảng dẫn xuất",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Dùng subquery FROM tổng hợp Paid Revenue theo CustomerID; trả CustomerID, Revenue có Revenue>=2000000. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Alias t đặt tên cho bảng dẫn xuất.",
+    "instruction": "Dùng subquery FROM tổng hợp Paid Revenue theo CustomerID; trả CustomerID, Revenue có Revenue>=2000000.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nAlias t đặt tên cho bảng dẫn xuất.",
     "answer": "SELECT t.CustomerID,\n       t.Revenue \nFROM (SELECT CustomerID,SUM(Revenue) AS Revenue \nFROM Orders \nWHERE Status='Paid' \nGROUP BY CustomerID) t \nWHERE t.Revenue>=2000000;",
-    "starter": "-- Tổng nhóm từ bảng dẫn xuất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT OrderID, Revenue\nFROM Orders\nWHERE Revenue = (SELECT MIN(Revenue) FROM Orders);"
   },
   {
     "id": "sql-basic-subquery-07",
-    "number": "109",
+    "number": "117",
     "track": "subquery",
     "title": "Sản phẩm giá cao nhất",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy ProductID, ProductName, Price của mọi sản phẩm có Price bằng MAX Price; giữ tất cả đồng hạng. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "MAX khác TOP 1 khi có đồng hạng.",
+    "instruction": "Lấy ProductID, ProductName, Price của mọi sản phẩm có Price bằng MAX Price; giữ tất cả đồng hạng.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nMAX khác TOP 1 khi có đồng hạng.",
     "answer": "SELECT ProductID,\n       ProductName,\n       Price \nFROM Products \nWHERE Price=(SELECT MAX(Price) \nFROM Products);",
-    "starter": "-- Sản phẩm giá cao nhất\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
     "tables": [
       "Products"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT ProductID, Price\nFROM Products\nWHERE Price = (SELECT MIN(Price) FROM Products);"
   },
   {
     "id": "sql-basic-subquery-08",
-    "number": "110",
+    "number": "118",
     "track": "subquery",
     "title": "Khách có đơn trên hai triệu",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
-    "instruction": "Lấy CustomerID, CustomerName khi EXISTS đơn khớp khách với Revenue>2000000, không lọc trạng thái. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "EXISTS không nhân dòng khách khi có nhiều đơn khớp.",
+    "instruction": "Lấy CustomerID, CustomerName khi EXISTS đơn khớp khách với Revenue>2000000, không lọc trạng thái.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nEXISTS không nhân dòng khách khi có nhiều đơn khớp.",
     "answer": "SELECT c.CustomerID,\n       c.CustomerName \nFROM Customers c \nWHERE EXISTS (SELECT 1 \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID AND o.Revenue>2000000);",
-    "starter": "-- Khách có đơn trên hai triệu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Truy vấn con là một SELECT nằm trong ngoặc. Dùng kết quả một giá trị để so sánh, IN để kiểm tra thuộc danh sách, EXISTS để kiểm tra có ít nhất một dòng phù hợp. Chạy thử phần truy vấn con trước khi ghép vào câu chính.",
+    "example": "SELECT CustomerID, CustomerID\nFROM Customers\nWHERE CustomerID = (SELECT MIN(CustomerID) FROM Customers);"
   },
   {
     "id": "sql-basic-mixed-01",
-    "number": "111",
+    "number": "119",
     "track": "mixed",
     "title": "Top ba khách theo doanh thu Paid",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Chỉ khách có ít nhất một đơn Paid khớp; trả tối đa 3 CustomerID, CustomerName, Revenue=SUM Revenue. Xếp Revenue giảm, CustomerID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "JOIN, lọc, nhóm rồi giới hạn top.",
+    "instruction": "Chỉ khách có ít nhất một đơn Paid khớp; trả tối đa 3 CustomerID, CustomerName, Revenue=tổng doanh thu Revenue. Xếp Revenue giảm, CustomerID tăng.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nJOIN, lọc, nhóm rồi giới hạn top.",
     "answer": "SELECT TOP 3 c.CustomerID,\n       c.CustomerName,\n       SUM(o.Revenue) AS Revenue \nFROM Customers c \nJOIN Orders o ON o.CustomerID=c.CustomerID \nWHERE o.Status='Paid' \nGROUP BY c.CustomerID,\n       c.CustomerName \nORDER BY Revenue DESC,\n       c.CustomerID;",
-    "starter": "-- Top ba khách theo doanh thu Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": true,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-02",
-    "number": "112",
+    "number": "120",
     "track": "mixed",
     "title": "Doanh thu tháng theo khu vực",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Chỉ Paid và đơn khớp khách; trả OrderYear, OrderMonth, Region, Revenue; xếp năm, tháng, Region tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "Không bỏ năm khỏi khóa nhóm.",
+    "instruction": "Chỉ Paid và đơn khớp khách; trả OrderYear=YEAR(OrderDate), OrderMonth=MONTH(OrderDate), Revenue; xếp năm, tháng, Region tăng.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nKhông bỏ năm khỏi khóa nhóm.",
     "answer": "SELECT YEAR(o.OrderDate) AS OrderYear,\n       MONTH(o.OrderDate) AS OrderMonth,\n       c.Region,\n       SUM(o.Revenue) AS Revenue \nFROM Orders o \nJOIN Customers c ON c.CustomerID=o.CustomerID \nWHERE o.Status='Paid' \nGROUP BY YEAR(o.OrderDate),\n       MONTH(o.OrderDate),\n       c.Region \nORDER BY OrderYear,\n       OrderMonth,\n       c.Region;",
-    "starter": "-- Doanh thu tháng theo khu vực\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders",
       "Customers"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-03",
-    "number": "113",
+    "number": "121",
     "track": "mixed",
     "title": "Phân hạng khách theo tổng chi tiêu",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Giữ mọi khách. Trả CustomerID, PaidRevenue tổng Paid mặc định 0, Tier: tổng>=3000000 là VIP, tổng>0 là Buyer, còn lại New. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giữ khách chưa có đơn trước khi CASE theo tổng.",
+    "instruction": "Giữ mọi khách. Trả CustomerID, PaidRevenue tổng Paid mặc định 0, Tier: tổng>=3000000 là VIP, tổng>0 là Buyer, còn lại New.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nGiữ khách chưa có đơn trước khi CASE theo tổng.",
     "answer": "SELECT c.CustomerID,\n       COALESCE(SUM(o.Revenue),0) AS PaidRevenue,\n       CASE \n    WHEN COALESCE(SUM(o.Revenue),0)>=3000000 THEN 'VIP' \n    WHEN COALESCE(SUM(o.Revenue),0)>0 THEN 'Buyer' \n    ELSE 'New' END AS Tier \nFROM Customers c \nLEFT JOIN Orders o ON o.CustomerID=c.CustomerID AND o.Status='Paid' \nGROUP BY c.CustomerID;",
-    "starter": "-- Phân hạng khách theo tổng chi tiêu\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-04",
-    "number": "114",
+    "number": "122",
     "track": "mixed",
     "title": "Tỷ lệ hủy theo tháng",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Trả OrderYear, OrderMonth, TotalOrders, CancelledOrders và CancelRate=phần trăm đơn Cancelled làm tròn 2 số; nhóm theo năm và tháng. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Mẫu số là mọi đơn trong tháng, kể cả Pending.",
+    "instruction": "Hãy tạo bảng kết quả gồm OrderYear, OrderMonth, TotalOrders, CancelledOrders và CancelRate=phần trăm đơn Cancelled làm tròn 2 số; nhóm theo năm và tháng.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nMẫu số là mọi đơn trong tháng, kể cả Pending.",
     "answer": "SELECT YEAR(OrderDate) AS OrderYear,\n       MONTH(OrderDate) AS OrderMonth,\n       COUNT(*) AS TotalOrders,\n       SUM(CASE \n    WHEN Status='Cancelled' THEN 1 \n    ELSE 0 END) AS CancelledOrders,\n       ROUND(100.0*SUM(CASE \n    WHEN Status='Cancelled' THEN 1 \n    ELSE 0 END)/COUNT(*),2) AS CancelRate \nFROM Orders \nGROUP BY YEAR(OrderDate),\n       MONTH(OrderDate);",
-    "starter": "-- Tỷ lệ hủy theo tháng\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-05",
-    "number": "115",
+    "number": "123",
     "track": "mixed",
     "title": "Danh mục có lợi nhuận Paid cao",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Tính lợi nhuận chi tiết Paid bằng Quantity*(UnitPrice-Cost); trả Category, Profit khi tổng>1000000. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giá bán thực tế là UnitPrice, không phải Price hiện tại.",
+    "instruction": "Tính lợi nhuận chi tiết Paid bằng Quantity*(UnitPrice-Cost); trả Category, Profit khi tổng>1000000.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nGiá bán thực tế là UnitPrice, không phải Price hiện tại.",
     "answer": "SELECT p.Category,\n       SUM(i.Quantity*(i.UnitPrice-p.Cost)) AS Profit \nFROM OrderItems i \nJOIN Products p ON p.ProductID=i.ProductID \nJOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY p.Category \nHAVING SUM(i.Quantity*(i.UnitPrice-p.Cost))>1000000;",
-    "starter": "-- Danh mục có lợi nhuận Paid cao\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM OrderItems;",
     "ordered": false,
     "tables": [
       "OrderItems",
       "Products",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-06",
-    "number": "116",
+    "number": "124",
     "track": "mixed",
     "title": "Khách có email nhưng chưa từng đặt đơn",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Trả CustomerID, Email đã LOWER và TRIM AS Email; chỉ email không NULL/rỗng sau TRIM và không có bất kỳ đơn nào. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Kết hợp chuẩn hóa chuỗi và NOT EXISTS.",
+    "instruction": "Hãy tạo bảng kết quả gồm CustomerID, Email đã LOWER và TRIM và đặt tên cột kết quả là Email; chỉ email không NULL/rỗng sau TRIM và không có bất kỳ đơn nào.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nKết hợp chuẩn hóa chuỗi và NOT EXISTS.",
     "answer": "SELECT c.CustomerID,\n       LOWER(TRIM(c.Email)) AS Email \nFROM Customers c \nWHERE NULLIF(TRIM(c.Email),'') IS NOT NULL AND NOT EXISTS (SELECT 1 \nFROM Orders o \nWHERE o.CustomerID=c.CustomerID);",
-    "starter": "-- Khách có email nhưng chưa từng đặt đơn\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": false,
     "tables": [
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-07",
-    "number": "117",
+    "number": "125",
     "track": "mixed",
     "title": "Đối soát doanh thu đầu đơn và chi tiết",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Giữ mọi Orders; trả OrderID, HeaderRevenue=Revenue, ItemRevenue=tổng Quantity*UnitPrice mặc định 0, Gap=HeaderRevenue-ItemRevenue; HeaderRevenue NULL thì Gap NULL. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Tổng hợp chi tiết trước khi nối về đầu đơn.",
+    "instruction": "Giữ mọi Orders; trả OrderID, HeaderRevenue=Revenue, ItemRevenue=tổng Quantity*UnitPrice mặc định 0, Gap=HeaderRevenue-ItemRevenue; HeaderRevenue NULL thì Gap NULL.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nTổng hợp chi tiết trước khi nối về đầu đơn.",
     "answer": "SELECT o.OrderID,\n       o.Revenue AS HeaderRevenue,\n       COALESCE(i.ItemRevenue,0) AS ItemRevenue,\n       o.Revenue-COALESCE(i.ItemRevenue,0) AS Gap \nFROM Orders o \nLEFT JOIN (SELECT OrderID,SUM(Quantity*UnitPrice) AS ItemRevenue \nFROM OrderItems \nGROUP BY OrderID) i ON i.OrderID=o.OrderID;",
-    "starter": "-- Đối soát doanh thu đầu đơn và chi tiết\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders",
       "OrderItems"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-08",
-    "number": "118",
+    "number": "126",
     "track": "mixed",
     "title": "Đơn Paid chưa giao và quá hạn",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Lấy OrderID, DueDate=OrderDate+7 ngày; chỉ Paid, ShippedDate NULL và DueDate trước 2026-04-01. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Dùng mốc cố định để kiểm thử tái lập được.",
+    "instruction": "Lấy OrderID, DueDate=OrderDate+7 ngày; chỉ Paid, ShippedDate NULL và DueDate trước 2026-04-01.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nDùng mốc cố định để kiểm thử tái lập được.",
     "answer": "SELECT OrderID,\n       DATEADD(day,7,OrderDate) AS DueDate \nFROM Orders \nWHERE Status='Paid' AND ShippedDate IS NULL AND DATEADD(day,7,OrderDate)<'2026-04-01';",
-    "starter": "-- Đơn Paid chưa giao và quá hạn\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": false,
     "tables": [
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-09",
-    "number": "119",
+    "number": "127",
     "track": "mixed",
     "title": "Mọi khu vực và doanh thu Paid",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Giữ mọi Regions; trả RegionID, Revenue tổng Paid của khách khớp Region, thiếu trả 0. Không đếm đơn không tìm thấy khách/khu vực. Trả đúng tên và thứ tự cột như yêu cầu. Không yêu cầu thứ tự dòng.",
-    "hint": "Giữ Regions ở bên trái và điều kiện Paid trong ON.",
+    "instruction": "Giữ mọi Regions; trả RegionID, Revenue tổng Paid của khách khớp Region, thiếu trả 0. Không đếm đơn không tìm thấy khách/khu vực.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nGiữ Regions ở bên trái và điều kiện Paid trong ON.",
     "answer": "SELECT r.RegionID,\n       COALESCE(SUM(o.Revenue),0) AS Revenue \nFROM Regions r \nLEFT JOIN Customers c ON c.Region=r.RegionID \nLEFT JOIN Orders o ON o.CustomerID=c.CustomerID AND o.Status='Paid' \nGROUP BY r.RegionID;",
-    "starter": "-- Mọi khu vực và doanh thu Paid\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT RegionID\nFROM Regions;",
     "ordered": false,
     "tables": [
       "Regions",
       "Customers",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   },
   {
     "id": "sql-basic-mixed-10",
-    "number": "120",
+    "number": "128",
     "track": "mixed",
     "title": "Sản phẩm Paid bán ít nhất ba đơn vị",
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
-    "instruction": "Trả ProductID, ProductName, Units và Revenue từ chi tiết Paid; chỉ tổng Quantity>=3; Units giảm rồi ProductID tăng. Trả đúng tên và thứ tự cột như yêu cầu. Giữ đúng thứ tự dòng đã nêu.",
-    "hint": "HAVING lọc tổng số lượng, không lọc từng dòng Quantity.",
+    "instruction": "Hãy tạo bảng kết quả gồm ProductID, ProductName, Units và Revenue từ chi tiết Paid; chỉ tổng Quantity>=3; Units giảm rồi ProductID tăng.",
+    "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nHAVING lọc tổng số lượng, không lọc từng dòng Quantity.",
     "answer": "SELECT p.ProductID,\n       p.ProductName,\n       SUM(i.Quantity) AS Units,\n       SUM(i.Quantity*i.UnitPrice) AS Revenue \nFROM Products p \nJOIN OrderItems i ON i.ProductID=p.ProductID \nJOIN Orders o ON o.OrderID=i.OrderID \nWHERE o.Status='Paid' \nGROUP BY p.ProductID,\n       p.ProductName \nHAVING SUM(i.Quantity)>=3 \nORDER BY Units DESC,\n       p.ProductID;",
-    "starter": "-- Sản phẩm Paid bán ít nhất ba đơn vị\n-- Viết truy vấn của bạn bên dưới\nSELECT 1;",
+    "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products",
       "OrderItems",
       "Orders"
-    ]
+    ],
+    "explanation": "Đọc đề và tách thành: bảng nguồn → nối bảng → lọc dòng → tính theo nhóm → lọc nhóm → sắp xếp. Viết thêm từng phần và chạy thử sau mỗi bước; tránh viết cả câu dài ngay từ đầu.",
+    "example": "-- SELECT cột_nhóm, SUM(cột_số) AS Tong\n-- FROM bảng_nguồn\n-- WHERE điều_kiện_dòng\n-- GROUP BY cột_nhóm\n-- HAVING điều_kiện_nhóm\n-- ORDER BY Tong DESC;"
   }
 ]

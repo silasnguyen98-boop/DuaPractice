@@ -1,15 +1,54 @@
 [
   {
+    "id": "sql-banking-fraud",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Banking Fraud Analytics",
+    "description": "Luyện SQL qua việc rà soát đăng nhập, giao dịch, cảnh báo và hồ sơ điều tra gian lận. 40 bài, từ đọc dữ liệu đến lập báo cáo theo kênh và danh sách cần xem xét.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Banking Fraud Analytics",
+    "course": "practice/sql-banking-fraud",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 0,
+    "visible": true
+  },
+  {
+    "id": "sql-banking-debt-collection",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Banking Debt Collection",
+    "description": "Luyện SQL với lịch trả nợ, tiền khách đã trả và hoạt động thu hồi. 40 bài để đọc tình trạng quá hạn, đối chiếu tiền thu và tổng hợp báo cáo cho đội thu hồi.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Banking Debt Collection",
+    "course": "practice/sql-banking-debt-collection",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
+    "id": "sql-digital-banking",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Digital Banking Analytics",
+    "description": "Luyện SQL từ dữ liệu sử dụng ứng dụng ngân hàng: đăng nhập, giao dịch, hành trình tính năng và hỗ trợ khách hàng. 40 bài về hoạt động người dùng và trải nghiệm sản phẩm.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Digital Banking Analytics",
+    "course": "practice/sql-digital-banking",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 2,
+    "visible": true
+  },
+  {
     "id": "python-basic",
     "title": "Python cơ bản",
-    "description": "Luyện viết code và giải bài toán từ những kỹ năng Python cơ bản.",
+    "description": "Bắt đầu từ số 0 với 8 bài làm quen, rồi luyện viết Python qua 158 bài có hướng dẫn từng bước.",
     "level": "Cơ bản",
     "tag": "Python",
     "course": "practice/python",
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 0,
+    "sortOrder": 3,
     "visible": true
   },
   {
@@ -22,7 +61,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 1,
+    "sortOrder": 4,
     "visible": true
   },
   {
@@ -35,7 +74,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 2,
+    "sortOrder": 5,
     "visible": true
   },
   {
@@ -48,25 +87,25 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 3,
+    "sortOrder": 6,
     "visible": true
   },
   {
     "id": "sql-basic",
-    "title": "SQL Cơ bản",
-    "description": "Luyện lọc, kết hợp và tổng hợp dữ liệu bằng những truy vấn SQL.",
+    "title": "Thực chiến SQL cơ bản",
+    "description": "Bắt đầu từ số 0 với 8 bài làm quen, rồi luyện lọc, kết hợp và tổng hợp dữ liệu bằng SQL.",
     "level": "Cơ bản",
     "tag": "SQL",
     "course": "practice/sql",
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 4,
+    "sortOrder": 7,
     "visible": true
   },
   {
     "id": "sql-advanced",
-    "title": "SQL nâng cao",
+    "title": "Thực chiến SQL nâng cao",
     "description": "Giải bài toán SQL nâng cao và tối ưu truy vấn trên SQL Server.",
     "level": "Nâng cao",
     "tag": "SQL Server · T-SQL",
@@ -74,12 +113,51 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 5,
+    "sortOrder": 8,
+    "visible": true
+  },
+  {
+    "id": "sql-credit",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Credit Analytics",
+    "description": "40 tình huống tín dụng trên 9 bảng: hồ sơ, giải ngân, lịch trả nợ, thanh toán, dư nợ, tài sản bảo đảm và rủi ro.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Credit Analytics",
+    "course": "practice/sql-credit",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 9,
+    "visible": true
+  },
+  {
+    "id": "sql-retail-banking",
+    "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Retail Banking",
+    "description": "40 tình huống trên 8 bảng: khách hàng, tài khoản, dòng tiền, tiết kiệm, thẻ, CASA, cohort và đối soát số dư.",
+    "level": "4 cấp độ",
+    "tag": "SQL Server · Retail Banking",
+    "course": "practice/sql-retail-banking",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 10,
+    "visible": true
+  },
+  {
+    "id": "sql-product",
+    "title": "Thực chiến SQL trên bộ dữ liệu Product Analytics",
+    "description": "40 tình huống Product Analytics trên 9 bảng: acquisition, engagement, funnel, retention, feature adoption, churn, revenue và A/B testing.",
+    "level": "8 nhóm bài",
+    "tag": "SQL Server · Product Analytics",
+    "course": "practice/sql-product",
+    "group": "mindset",
+    "subject": "sql",
+    "cover": "sql",
+    "sortOrder": 11,
     "visible": true
   },
   {
     "id": "sql-marketing",
-    "title": "Thực hành SQL trên bộ dữ liệu Marketing",
+    "title": "Thực chiến SQL trên bộ dữ liệu Marketing",
     "description": "40 tình huống Marketing thực tế trên 11 bảng: từ truy vấn cơ bản đến RFM, cohort và attribution.",
     "level": "4 cấp độ",
     "tag": "SQL Server · Marketing",
@@ -87,7 +165,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 6,
+    "sortOrder": 12,
     "visible": true
   }
 ]

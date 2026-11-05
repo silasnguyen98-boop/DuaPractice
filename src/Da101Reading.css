@@ -10,3 +10,19 @@
 
 .da101-case-reasoning > p { font-size: 15px; line-height: 1.95; color: #48544b; max-width: 740px; margin: 0 0 20px; }
 @media(max-width:700px) { .da101-case-reasoning > p { font-size: 14px; } }
+.da101-analysis-heading{font-size:19px;line-height:1.5;margin:30px 0 20px}
+.da101-reasoning-steps{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:22px}
+.da101-reasoning-steps>li{position:relative;padding:0 0 0 43px;margin:0}
+.da101-reasoning-steps h4{font-size:17px;line-height:1.5;margin:0 0 8px;color:#294b37}
+.da101-reasoning-steps p{font-size:15px;line-height:1.95;margin:0;color:#48544b}
+.da101-step-count{position:absolute;left:0;top:0;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e8f0e2;color:#3b6636;font-size:13px;font-weight:700}
+.da101-practice-answer{padding:16px 18px;margin-top:20px;border:1px solid #d4e0cc;border-radius:9px;background:#f3f7ef}
+.da101-practice-answer summary{cursor:pointer;color:#355f39;font-size:14px;font-weight:600;line-height:1.6}
+.da101-practice-answer>p{margin:16px 0 0;line-height:1.9;font-size:15px}
+.da101-lesson-bridge{max-width:780px;margin:28px 0;padding:4px 0 4px 18px;border-left:3px solid #8aaa72}
+.da101-lesson-bridge>p{font-size:15px;line-height:1.9;color:#52664a;margin:0}
+@media(max-width:700px){.da101-reasoning-steps>li{padding-left:36px}.da101-reasoning-steps h4{font-size:16px}.da101-reasoning-steps p,.da101-practice-answer>p,.da101-lesson-bridge>p{font-size:14px}.da101-practice-answer{padding:14px}}
+
+/* Keep the introduction, prose and navigation on the same reading column. */
+.da101-shell .thinking-article > :is(.ai-doc-header,.ai-doc-section,.da101-lesson-bridge,.ai-doc-pagination,.theory-progress){width:100%;max-width:780px;box-sizing:border-box;margin-left:auto;margin-right:auto}
+.da101-shell .thinking-article :is(.ai-doc-header h1,.ai-doc-lead,.thinking-prose>p,.da101-case-reasoning>p){max-width:none;overflow-wrap:break-word}

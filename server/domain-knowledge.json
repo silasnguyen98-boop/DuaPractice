@@ -1,8 +1,8 @@
 {
   "title": "Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst",
-  "description": "13 bài học Marketing Analytics qua tình huống shop áo thun Mầm: kiểm tra dữ liệu, tính KPI, phân tích khách hàng và đề xuất có căn cứ.",
+  "description": "6 phần, 25 bài học về nền tảng, dữ liệu, chiến dịch, khách hàng, báo cáo và dự án phân tích tiếp thị.",
   "domain": "Marketing Analytics cho Data Analyst",
-  "subtitle": "Cùng phân tích dữ liệu bán áo thun của Mầm, từ bảng nguồn đến đề xuất ngân sách",
+  "subtitle": "Học theo 6 phần với 25 bài: từ đặt câu hỏi, chuẩn bị dữ liệu đến phân tích chiến dịch, khách hàng và hoàn thành dự án có đối soát.",
   "audience": "Người học Data Analyst muốn ứng dụng Excel, SQL, Power BI và kiến thức phân tích dữ liệu vào lĩnh vực Marketing.",
   "objective": "Hiểu nghiệp vụ Marketing, phân tích dữ liệu, xác định vấn đề kinh doanh và đưa ra đề xuất dựa trên dữ liệu.",
   "tools": "Excel, SQL, Power BI; Python là nội dung mở rộng.",
@@ -10,7 +10,7 @@
   "lessons": [
     {
       "id": "marketing-01",
-      "title": "Introduction to Marketing Analytics",
+      "title": "Introduction to Marketing Analytics — Nhập môn phân tích dữ liệu Marketing",
       "heading": "Từ câu hỏi Marketing đến quyết định kinh doanh",
       "intro": "Shop áo thun Mầm có nhiều lượt nhấp quảng cáo hơn tuần trước. Sếp Dưa muốn tăng ngân sách. Dừa đối chiếu chi phí và số khách mới đã thanh toán trước khi đề xuất.",
       "sections": [
@@ -78,11 +78,117 @@
           136363.63636363635
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 1 · Nền tảng phân tích tiếp thị",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phân tích tiếp thị",
+            "meaning": "Dùng dữ liệu để hiểu hoạt động tiếp thị và hỗ trợ một quyết định cụ thể."
+          },
+          {
+            "term": "CAC",
+            "meaning": "Chi phí thu hút một khách hàng mới; bài này chỉ tính phần chi quảng cáo."
+          }
+        ],
+        "explanation": "Vì sao phải bắt đầu từ câu hỏi? Một biểu đồ lượt nhấp có thể trả lời “có nhiều người quan tâm hơn không”, nhưng không trả lời “có nên chi thêm tiền không”. Để nối hai câu hỏi, cần biết bao nhiêu người thực sự mua, họ có phải khách mới và chi phí tăng bao nhiêu. Hãy viết câu hỏi bằng ngôn ngữ đời thường trước, rồi mới chọn công thức. Khi chưa đủ dữ liệu, nêu phần cần kiểm tra cũng là một kết quả phân tích có ích.",
+        "question": "Nếu tuần này chỉ có 100 khách mới, còn chi quảng cáo vẫn 15 triệu đồng, CAC sẽ là bao nhiêu?",
+        "hint": "Lấy tiền quảng cáo chia số khách mới, không chia lượt nhấp.",
+        "answer": "15.000.000 / 100 = 150.000đ/khách mới. So với 100.000đ tuần trước, chi phí tăng 50%. Điều này vẫn chưa cho biết lãi hay lỗ vì chưa có đóng góp từ khách."
+      }
+    },
+    {
+      "id": "marketing-14",
+      "title": "Analytics Brief — Xác định câu hỏi và phạm vi phân tích",
+      "heading": "Chuyển yêu cầu kinh doanh thành quyết định, phạm vi đo và tiêu chí đánh giá.",
+      "intro": "Sếp Dưa muốn tăng chi quảng cáo vì doanh thu tăng. Dừa cần hỏi thêm điều gì trước khi nhận đề bài?",
+      "goals": [
+        "Chuyển yêu cầu kinh doanh thành quyết định, phạm vi đo và tiêu chí đánh giá.",
+        "Viết brief 5 dòng, trong đó có quyết định, người duyệt, kỳ đo, chỉ số chính và dữ liệu còn thiếu."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Chuyển yêu cầu kinh doanh thành quyết định, phạm vi đo và tiêu chí đánh giá.\n\nMột đề bài cần có người ra quyết định, hành động dự kiến, thời gian, tập khách hàng và ràng buộc. “Tăng doanh thu” chưa đủ rõ: có thể tăng nhờ giảm giá nhưng làm giảm lợi nhuận. Chọn một chỉ số chính và chỉ số bảo vệ như biên đóng góp hoặc tỷ lệ hoàn.\n\nTách câu hỏi mô tả khỏi câu hỏi nhân quả. So sánh hai tuần có thể phát hiện biến động; muốn kết luận quảng cáo gây tăng doanh thu cần thiết kế đánh giá phù hợp."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Sếp Dưa muốn tăng chi quảng cáo vì doanh thu tăng. Dừa cần hỏi thêm điều gì trước khi nhận đề bài?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: ghi rõ quyết định: có tăng ngân sách thu hút khách mới cho tuần tiếp theo không, người duyệt là chủ shop.\n\nBước 2: doanh thu tăng 20% nhưng chi quảng cáo tăng 50%. CAC theo chi quảng cáo tăng từ 50.000đ lên khoảng 66.667đ, tức 33,33%.\n\nBước 3: yêu cầu thêm giá vốn, hoàn hàng và độ trễ chuyển đổi. Đề bài nên so kênh theo khách mới đã thanh toán trong cùng kỳ và giữ biên đóng góp tối thiểu do doanh nghiệp xác định."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Viết brief 5 dòng, trong đó có quyết định, người duyệt, kỳ đo, chỉ số chính và dữ liệu còn thiếu.\n\nLời giải tham khảo: Quyết định: giữ hay tăng ngân sách tuần tới; người duyệt: chủ shop; kỳ đo: hai tuần đã đủ cửa sổ chuyển đổi; chỉ số chính: CAC của khách mới; còn thiếu: biên đóng góp và hoàn hàng. Chưa đề xuất tăng toàn bộ ngân sách."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Sếp Dưa muốn tăng chi quảng cáo vì doanh thu tăng. Dừa cần hỏi thêm điều gì trước khi nhận đề bài?",
+        "answer": "Doanh thu tăng chưa chứng minh hiệu quả quảng cáo tăng.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Viết đề bài phân tích và xác định phạm vi · Dữ liệu giả lập",
+        "columns": [
+          "Tuần",
+          "Doanh thu (đ)",
+          "Chi quảng cáo (đ)",
+          "Khách mới"
+        ],
+        "rows": [
+          [
+            "Trước",
+            20000000,
+            4000000,
+            80
+          ],
+          [
+            "Sau",
+            24000000,
+            6000000,
+            90
+          ]
+        ]
+      },
+      "pitfall": "Doanh thu tăng chưa chứng minh hiệu quả quảng cáo tăng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Viết đề bài phân tích và xác định phạm vi · Đối chiếu kết quả",
+        "labels": [
+          "Trước",
+          "Sau"
+        ],
+        "values": [
+          50000,
+          66666.66666666667
+        ],
+        "unit": "đ/khách",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 1 · Nền tảng phân tích tiếp thị",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Brief",
+            "meaning": "Bản mô tả ngắn về câu hỏi cần giải quyết, phạm vi và sản phẩm phải bàn giao."
+          },
+          {
+            "term": "Chỉ số bảo vệ",
+            "meaning": "Chỉ số dùng để tránh cải thiện một mục tiêu nhưng gây hại ở mặt khác, chẳng hạn tăng đơn nhưng tăng hoàn hàng."
+          }
+        ],
+        "explanation": "Hãy tưởng tượng brief là tờ hướng dẫn trước khi đi tìm dữ liệu. Nếu chưa thống nhất “khách mới” là người mua lần đầu hay người lần đầu để lại số điện thoại, hai người phân tích có thể đưa ra hai CAC khác nhau mà đều tính đúng số học. Viết một ví dụ được tính và một ví dụ bị loại cho mỗi khái niệm quan trọng. Cuối cùng, xác nhận kết quả sẽ dẫn tới hành động nào: thử tăng chi, giữ ngân sách hay kiểm tra dữ liệu.",
+        "question": "Vì sao “làm một báo cáo quảng cáo” chưa phải đề bài đủ rõ?",
+        "hint": "Nghĩ đến người đọc sẽ quyết định điều gì sau khi xem báo cáo.",
+        "answer": "Chưa có người dùng, quyết định, kỳ đo hay tiêu chí thành công. Có thể viết lại: chủ shop cần chọn kênh để thử tăng chi tuần tới, dựa trên CAC khách mới đã thanh toán và đóng góp sau hoàn hàng."
       }
     },
     {
       "id": "marketing-02",
-      "title": "Understanding Marketing Data",
+      "title": "Understanding Marketing Data — Tìm hiểu dữ liệu Marketing",
       "heading": "Hiểu nguồn dữ liệu và cấp độ quan sát",
       "intro": "Dừa nhận hai file của Mầm: chi quảng cáo theo ngày–chiến dịch và đơn áo thun đã thanh toán. Sếp Dưa muốn ghép ngay theo ngày để có báo cáo doanh thu từng chiến dịch.",
       "sections": [
@@ -149,11 +255,28 @@
           "Đối soát tổng trước và sau JOIN"
         ],
         "note": "Mỗi bước cần có định nghĩa và kết quả đối soát trước khi chuyển sang bước tiếp theo."
+      },
+      "category": "Phần 1 · Nền tảng phân tích tiếp thị",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Nguồn dữ liệu",
+            "meaning": "Nơi ghi nhận dữ liệu ban đầu, ví dụ hệ thống bán hàng hoặc nền tảng quảng cáo."
+          },
+          {
+            "term": "Khóa nối",
+            "meaning": "Trường hoặc tổ hợp trường dùng để ghép các dòng tương ứng giữa hai bảng."
+          }
+        ],
+        "explanation": "Mỗi hệ thống nhìn hoạt động kinh doanh theo một cách khác. Nền tảng quảng cáo biết chi phí và lượt nhấp; hệ thống bán hàng biết đơn và thanh toán. Có cùng ngày không có nghĩa là cùng chiến dịch. Trước khi nối, hãy đọc thử vài dòng và tự nói thành lời: “dòng này đại diện cho một…”. Nếu không có thông tin đáng tin để gán đơn cho kênh, giữ nhóm chưa rõ nguồn. Một con số chưa phân bổ nhưng đúng thường hữu ích hơn bảng chia kênh đầy đủ mà dựa trên suy đoán.",
+        "question": "Không có mã chiến dịch trong đơn hàng. Có nên chia đều 900.000đ doanh thu cho hai chiến dịch?",
+        "hint": "Phân biệt quy tắc phân bổ minh họa với bằng chứng về nguồn tạo đơn.",
+        "answer": "Không tự chia đều rồi coi là doanh thu thật theo chiến dịch. Báo cáo tổng 900.000đ và phần chưa xác định nguồn; chỉ phân bổ khi đã có quy tắc được thống nhất và ghi rõ giả định."
       }
     },
     {
       "id": "marketing-03",
-      "title": "Marketing Metrics & KPIs",
+      "title": "Marketing Metrics & KPIs — Chỉ số Marketing và KPI",
       "heading": "Chọn chỉ số đúng cho mục tiêu",
       "intro": "Mầm chi 10 triệu đồng quảng cáo trong một tuần. Dừa cần giải thích cho Sếp Dưa từng chỉ số đang đo lượt nhấp, đơn hàng hay khách mới.",
       "sections": [
@@ -228,11 +351,28 @@
           "Khách mới → CAC"
         ],
         "note": "Mỗi bước cần có định nghĩa và kết quả đối soát trước khi chuyển sang bước tiếp theo."
+      },
+      "category": "Phần 1 · Nền tảng phân tích tiếp thị",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "KPI",
+            "meaning": "Chỉ số được chọn để theo dõi một mục tiêu cụ thể; không phải mọi con số đều là KPI."
+          },
+          {
+            "term": "ROAS",
+            "meaning": "Doanh thu được ghi nhận cho quảng cáo chia chi quảng cáo; không phải lợi nhuận."
+          }
+        ],
+        "explanation": "Đọc công thức như một câu hỏi: CPC hỏi “mỗi lượt nhấp tốn bao nhiêu tiền?”, CPA hỏi “mỗi hành động mục tiêu tốn bao nhiêu?”, CAC hỏi “mỗi khách mới tốn bao nhiêu?”. Vì vậy, trước khi bấm máy tính, viết tên mẫu số và đơn vị kết quả. Một khách có thể tạo hai đơn, nên số đơn và số khách không đổi chỗ cho nhau. Với CTR, 0,02 là tỷ lệ dạng thập phân; nhân 100 mới thành 2%.",
+        "question": "Nếu 100 đơn đến từ 80 khách mới trong ví dụ, vì sao CPA và CAC không bằng nhau?",
+        "hint": "So sánh hai mẫu số và xem bài đang gọi hành động mục tiêu là gì.",
+        "answer": "CPA theo đơn dùng 100 đơn nên bằng 100.000đ/đơn; CAC chỉ tính ads dùng 80 khách mới nên bằng 125.000đ/khách. Hai chỉ số trả lời hai câu hỏi khác nhau, không mâu thuẫn."
       }
     },
     {
       "id": "marketing-04",
-      "title": "Marketing Data Preparation",
+      "title": "Marketing Data Preparation — Chuẩn bị dữ liệu Marketing",
       "heading": "Chuẩn bị dữ liệu có thể đối soát",
       "intro": "Báo cáo Mầm ghi cùng một kênh bằng Facebook, FB và facebook_ads. File đơn hàng còn có đơn hủy và một mã đơn xuất hiện hai lần do xuất file lại.",
       "sections": [
@@ -309,11 +449,304 @@
           "Đối soát và ghi nhật ký"
         ],
         "note": "Mỗi bước cần có định nghĩa và kết quả đối soát trước khi chuyển sang bước tiếp theo."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Làm sạch dữ liệu",
+            "meaning": "Sửa hoặc đánh dấu những vấn đề khiến dữ liệu chưa phù hợp cho mục đích phân tích."
+          },
+          {
+            "term": "Ánh xạ tên",
+            "meaning": "Dùng một bảng quy đổi để đưa các cách viết khác nhau về một nhãn thống nhất."
+          }
+        ],
+        "explanation": "Làm sạch không phải làm cho bảng trông đẹp hơn, mà giúp mỗi dòng được hiểu đúng. Giữ một bản nguồn, tạo bản xử lý riêng và ghi lý do của từng quy tắc. Ví dụ, dòng thiếu kênh vẫn có thể dùng khi tính tổng doanh thu; chỉ chưa dùng để phân tích riêng theo kênh. Nếu loại luôn dòng đó, doanh thu toàn shop có thể bị thiếu. Với ngày và tiền, kiểm tra thêm định dạng: 01/02 có thể bị đọc thành hai ngày khác nhau tùy cài đặt.",
+        "question": "Sau làm sạch có 500.000đ doanh thu, trong đó 200.000đ chưa rõ kênh. Có loại 200.000đ khỏi tổng doanh thu không?",
+        "hint": "Thiếu kênh có đồng nghĩa giao dịch không xảy ra không?",
+        "answer": "Không, nếu đơn đã thanh toán và đáp ứng định nghĩa doanh thu. Giữ tổng 500.000đ; đưa 200.000đ vào nhóm chưa rõ kênh và đánh dấu cần kiểm tra."
+      }
+    },
+    {
+      "id": "marketing-15",
+      "title": "Data Grain & Metrics Dictionary — Cấp độ chi tiết dữ liệu và từ điển chỉ số",
+      "heading": "Phân biệt một dòng đơn hàng với một dòng sản phẩm trong đơn.",
+      "intro": "Bảng chi tiết có ba dòng. Shop có ba đơn hàng hay hai đơn hàng?",
+      "goals": [
+        "Phân biệt một dòng đơn hàng với một dòng sản phẩm trong đơn.",
+        "Viết định nghĩa AOV và truy vấn SQL giả định bảng order_items có order_id, revenue."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Phân biệt một dòng đơn hàng với một dòng sản phẩm trong đơn.\n\nĐơn vị dữ liệu quyết định cách đếm. Một đơn có ba sản phẩm tạo ba dòng chi tiết nhưng chỉ một đơn hàng. Viết từ điển gồm tên trường, kiểu dữ liệu, đơn vị, khóa, quy tắc thiếu và nguồn sở hữu.\n\nĐịnh nghĩa đơn thành công phải nêu trạng thái được tính, cách xử lý hủy và hoàn, múi giờ cùng ngày ghi nhận. Lưu phiên bản định nghĩa để các báo cáo dùng chung một quy tắc."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Bảng chi tiết có ba dòng. Shop có ba đơn hàng hay hai đơn hàng?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: xác định khóa dòng là cặp mã đơn và mã sản phẩm trong dữ liệu minh họa này; không mặc định mã đơn là duy nhất ở bảng chi tiết.\n\nBước 2: COUNT(*) = 3 dòng, COUNT(DISTINCT order_id) = 2 đơn; SUM(doanh_thu_dong) = 550.000đ.\n\nBước 3: AOV = 550.000 / 2 = 275.000đ/đơn. Nếu chia cho 3 sẽ ra 183.333đ, đó không phải AOV."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Viết định nghĩa AOV và truy vấn SQL giả định bảng order_items có order_id, revenue.\n\nLời giải tham khảo: AOV là tổng doanh thu dòng của các đơn hợp lệ chia số mã đơn duy nhất cùng phạm vi. SQL: SELECT SUM(revenue) * 1.0 / NULLIF(COUNT(DISTINCT order_id), 0) AS aov FROM order_items; cần lọc trạng thái hợp lệ trước nếu có đơn hủy."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Bảng chi tiết có ba dòng. Shop có ba đơn hàng hay hai đơn hàng?",
+        "answer": "Không dùng số dòng thay cho số đơn khi mỗi đơn có nhiều sản phẩm.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Xác định đơn vị dữ liệu và từ điển chỉ số · Dữ liệu giả lập",
+        "columns": [
+          "Mã đơn",
+          "Mã sản phẩm",
+          "Doanh thu dòng (đ)"
+        ],
+        "rows": [
+          [
+            "O01",
+            "AO-A",
+            200000
+          ],
+          [
+            "O01",
+            "AO-B",
+            150000
+          ],
+          [
+            "O02",
+            "AO-A",
+            200000
+          ]
+        ]
+      },
+      "pitfall": "Không dùng số dòng thay cho số đơn khi mỗi đơn có nhiều sản phẩm.",
+      "visual": {
+        "kind": "bars",
+        "title": "Xác định đơn vị dữ liệu và từ điển chỉ số · Đối chiếu kết quả",
+        "labels": [
+          "Doanh thu O01",
+          "Doanh thu O02"
+        ],
+        "values": [
+          350000,
+          200000
+        ],
+        "unit": "đ",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Đơn vị dữ liệu",
+            "meaning": "Ý nghĩa của một dòng: một đơn, một sản phẩm trong đơn hoặc một sự kiện."
+          },
+          {
+            "term": "AOV",
+            "meaning": "Giá trị đơn hàng trung bình: tổng doanh thu hợp lệ chia số đơn tương ứng."
+          }
+        ],
+        "explanation": "Thử che các con số và chỉ nhìn mã đơn: O01 xuất hiện hai lần vì có hai sản phẩm. Khi tính doanh thu, cộng hai dòng là đúng; khi đếm đơn, phải đếm O01 một lần. Không có một thao tác “xóa trùng” đúng cho mọi bảng. Trước tiên chọn câu hỏi, rồi chọn mức dữ liệu phù hợp. Trong SQL mẫu, NULLIF bảo vệ phép chia khi không có đơn: kết quả để trống thay vì báo lỗi hoặc tự gán một AOV bằng 0.",
+        "question": "O02 được bổ sung thêm một dòng sản phẩm 50.000đ. Có bao nhiêu đơn và AOV mới bằng bao nhiêu?",
+        "hint": "Mã đơn không đổi; chỉ doanh thu tăng.",
+        "answer": "Vẫn có 2 đơn. Tổng doanh thu tăng từ 550.000đ lên 600.000đ, AOV = 600.000 / 2 = 300.000đ/đơn. Số dòng tăng từ 3 lên 4 không làm số đơn tăng."
+      }
+    },
+    {
+      "id": "marketing-16",
+      "title": "Data Join — Kết nối dữ liệu quảng cáo và đơn hàng không đếm trùng",
+      "heading": "Kiểm tra quan hệ giữa các bảng trước khi nối dữ liệu.",
+      "intro": "Một chiến dịch có chi phí 300.000đ và hai đơn. Vì sao báo cáo sau khi nối lại ghi 600.000đ chi phí?",
+      "goals": [
+        "Kiểm tra quan hệ giữa các bảng trước khi nối dữ liệu.",
+        "Mô tả thứ tự tổng hợp và nối; tính sai lệch chi phí do phép nối trực tiếp."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Kiểm tra quan hệ giữa các bảng trước khi nối dữ liệu.\n\nChi phí thường ở mức ngày–chiến dịch; đơn hàng ở mức đơn. Nếu nối trực tiếp theo chiến dịch, một dòng chi phí có thể xuất hiện nhiều lần. Hãy tổng hợp cả hai nguồn về cùng mức ngày–chiến dịch rồi nối.\n\nChuẩn hóa mã chiến dịch, ngày và múi giờ. Kiểm tra khóa duy nhất, số dòng không khớp và tổng tiền trước/sau nối. Dùng LEFT JOIN nếu cần giữ chiến dịch chưa có đơn; không biến doanh thu thiếu thành kết luận không có hiệu quả khi nguồn chưa hoàn tất."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Một chiến dịch có chi phí 300.000đ và hai đơn. Vì sao báo cáo sau khi nối lại ghi 600.000đ chi phí?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: hai dòng sau nối chứa cùng một dòng chi phí gốc. SUM chi phí sai thành 600.000đ.\n\nBước 2: tổng hợp đơn theo ngày và chiến dịch: 2 đơn, doanh thu 900.000đ. Nối với bảng chi phí đã có duy nhất một dòng cho khóa tương ứng: chi phí 300.000đ.\n\nBước 3: ROAS đúng = 900.000 / 300.000 = 3; phép nối sai cho 1,5. Đối soát tổng chi phí với nguồn quảng cáo trước khi công bố."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Mô tả thứ tự tổng hợp và nối; tính sai lệch chi phí do phép nối trực tiếp.\n\nLời giải tham khảo: Tổng hợp orders theo date, campaign_id; tổng hợp ads theo cùng khóa; sau đó nối hai bảng tổng hợp. Sai lệch là 300.000đ, tương đương tăng giả 100% so với nguồn."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Một chiến dịch có chi phí 300.000đ và hai đơn. Vì sao báo cáo sau khi nối lại ghi 600.000đ chi phí?",
+        "answer": "SUM(DISTINCT cost) không sửa tổng quát lỗi nối: hai chiến dịch có cùng chi phí vẫn phải được tính riêng.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Kết nối quảng cáo và đơn hàng mà không nhân bản số liệu · Dữ liệu giả lập",
+        "columns": [
+          "Chiến dịch",
+          "Đơn hàng",
+          "Doanh thu (đ)",
+          "Chi phí bị lặp khi nối (đ)"
+        ],
+        "rows": [
+          [
+            "A",
+            "O01",
+            500000,
+            300000
+          ],
+          [
+            "A",
+            "O02",
+            400000,
+            300000
+          ]
+        ]
+      },
+      "pitfall": "SUM(DISTINCT cost) không sửa tổng quát lỗi nối: hai chiến dịch có cùng chi phí vẫn phải được tính riêng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Kết nối quảng cáo và đơn hàng mà không nhân bản số liệu · Đối chiếu kết quả",
+        "labels": [
+          "Chi phí đúng",
+          "Chi phí sau nối sai"
+        ],
+        "values": [
+          300000,
+          600000
+        ],
+        "unit": "đ",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "JOIN",
+            "meaning": "Thao tác nối các bảng theo khóa chung; một dòng có thể khớp nhiều dòng ở bảng kia."
+          },
+          {
+            "term": "Tổng hợp dữ liệu",
+            "meaning": "Gom nhiều dòng thành một dòng theo nhóm, ví dụ tổng doanh thu từng ngày–chiến dịch."
+          }
+        ],
+        "explanation": "Có thể hình dung JOIN như ghép mỗi hóa đơn với các dòng sản phẩm của nó. Thông tin ở đầu hóa đơn sẽ lặp lại trên mỗi sản phẩm; nếu cộng lại phí quảng cáo được gắn ở đầu, bạn sẽ đếm cùng chi phí nhiều lần. Trước khi chạy trên toàn bộ dữ liệu, thử một chiến dịch có hai đơn và tự viết kết quả nối ra giấy. Sau đó kiểm tra tổng chi và tổng doanh thu trước/sau. Số dòng tăng không luôn là lỗi, nhưng tổng tiền tăng ngoài dự kiến là dấu hiệu cần dừng.",
+        "question": "Nếu chiến dịch A có 3 đơn và vẫn chi 300.000đ, cộng chi phí sau khi nối thẳng vào từng đơn sẽ ra bao nhiêu?",
+        "hint": "Mỗi đơn khớp cùng một dòng chi phí.",
+        "answer": "Kết quả sai là 3 × 300.000 = 900.000đ. Chi phí thật vẫn 300.000đ. Tổng hợp đơn về một dòng của chiến dịch trước khi ghép với chi phí để tránh lặp."
+      }
+    },
+    {
+      "id": "marketing-17",
+      "title": "Data Quality & Reconciliation — Kiểm tra chất lượng và đối soát dữ liệu",
+      "heading": "Thiết lập kiểm tra tính đầy đủ, duy nhất và hợp lệ của dữ liệu.",
+      "intro": "Có hai bản ghi O01 cùng thời điểm, một đơn bị hủy và một đơn hợp lệ khác. Doanh thu nên tính thế nào?",
+      "goals": [
+        "Thiết lập kiểm tra tính đầy đủ, duy nhất và hợp lệ của dữ liệu.",
+        "Tính AOV sau làm sạch và lập bảng ghi nhận các dòng bị loại."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Thiết lập kiểm tra tính đầy đủ, duy nhất và hợp lệ của dữ liệu.\n\nKiểm tra mã đơn trùng, trạng thái, ngày ghi nhận và các trường bắt buộc. Giá trị thiếu cần được phân biệt với số 0. Chỉ loại bản ghi sau khi xác định quy tắc nghiệp vụ; lưu bảng cách ly và lý do để truy vết.\n\nMột báo cáo kiểm tra nên có tổng nguồn, tổng sau xử lý và chênh lệch. Nếu nguồn cập nhật muộn, hiển thị thời điểm làm mới và đánh dấu kỳ chưa chốt thay vì so sánh với kỳ đã đủ dữ liệu."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Có hai bản ghi O01 cùng thời điểm, một đơn bị hủy và một đơn hợp lệ khác. Doanh thu nên tính thế nào?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: tổng thô = 1.200.000đ. Xác nhận hai dòng O01 là bản sao cùng giao dịch, không phải hai sản phẩm.\n\nBước 2: loại một bản sao 300.000đ; loại O02 bị hủy 200.000đ theo định nghĩa doanh thu đã thanh toán của bài. Tổng hợp lệ = 700.000đ, gồm 2 đơn.\n\nBước 3: lưu biên bản: tổng thô 1.200.000 − trùng 300.000 − hủy 200.000 = 700.000đ. Tỷ lệ dòng trùng là 1/4 = 25%, mẫu số là số dòng thô."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Tính AOV sau làm sạch và lập bảng ghi nhận các dòng bị loại.\n\nLời giải tham khảo: AOV = 700.000 / 2 = 350.000đ. Cách ly một bản sao O01 với lý do trùng và O02 với lý do hủy; không xóa dấu vết khỏi dữ liệu nguồn."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có hai bản ghi O01 cùng thời điểm, một đơn bị hủy và một đơn hợp lệ khác. Doanh thu nên tính thế nào?",
+        "answer": "Không loại mã đơn trùng trước khi kiểm tra đơn vị dữ liệu: bảng sản phẩm có thể hợp lệ với nhiều dòng cùng đơn.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Đối soát chất lượng dữ liệu trước khi phân tích · Dữ liệu giả lập",
+        "columns": [
+          "Mã đơn",
+          "Trạng thái",
+          "Doanh thu (đ)"
+        ],
+        "rows": [
+          [
+            "O01",
+            "Đã thanh toán",
+            300000
+          ],
+          [
+            "O01",
+            "Đã thanh toán",
+            300000
+          ],
+          [
+            "O02",
+            "Đã hủy",
+            200000
+          ],
+          [
+            "O03",
+            "Đã thanh toán",
+            400000
+          ]
+        ]
+      },
+      "pitfall": "Không loại mã đơn trùng trước khi kiểm tra đơn vị dữ liệu: bảng sản phẩm có thể hợp lệ với nhiều dòng cùng đơn.",
+      "visual": {
+        "kind": "bars",
+        "title": "Đối soát chất lượng dữ liệu trước khi phân tích · Đối chiếu kết quả",
+        "labels": [
+          "Tổng thô",
+          "Tổng hợp lệ"
+        ],
+        "values": [
+          1200000,
+          700000
+        ],
+        "unit": "đ",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Đối soát",
+            "meaning": "So các nguồn hoặc các bước xử lý để giải thích vì sao số tổng khớp hoặc chênh lệch."
+          },
+          {
+            "term": "Bảng cách ly",
+            "meaning": "Nơi giữ các dòng chưa dùng để phân tích cùng lý do, thay vì xóa mất chúng."
+          }
+        ],
+        "explanation": "Một bảng kết quả đáng tin cần trả lời được “500.000đ chênh lệch đã đi đâu?”. Trong bài, phần chênh gồm một bản sao 300.000đ và đơn hủy 200.000đ, nên có thể nối lại từ tổng thô đến tổng hợp lệ. Đừng chỉ ghi “đã làm sạch”. Ghi số dòng, số tiền và quy tắc ở mỗi bước; nếu một dòng vi phạm nhiều quy tắc, tránh trừ tiền hai lần. Với dữ liệu ngày hôm nay, kiểm tra nguồn đã cập nhật đủ chưa trước khi diễn giải sụt giảm.",
+        "question": "Nếu cùng một dòng vừa trùng vừa bị hủy, có trừ giá trị của nó ở cả hai bước không?",
+        "hint": "Một dòng bị loại chỉ nên làm giảm tổng một lần.",
+        "answer": "Không. Cần thứ tự xử lý hoặc tập các dòng bị loại duy nhất. Có thể lưu nhiều nhãn lỗi nhưng chỉ trừ tiền một lần trong bảng đối soát."
       }
     },
     {
       "id": "marketing-05",
-      "title": "Campaign Performance Analysis",
+      "title": "Campaign Performance Analysis — Phân tích hiệu quả chiến dịch",
       "heading": "Đánh giá hiệu quả chiến dịch và kênh",
       "intro": "Hai kênh quảng cáo áo thun của Mầm có chi phí thu hút khách mới khác nhau. Sếp Dưa muốn dồn toàn bộ tiền sang kênh B.",
       "sections": [
@@ -378,11 +811,28 @@
           125000
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 3 · Phân tích chiến dịch và chuyển đổi",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Chiến dịch",
+            "meaning": "Một nhóm hoạt động quảng cáo được quản lý theo mục tiêu, thời gian hoặc đối tượng."
+          },
+          {
+            "term": "Biên đóng góp",
+            "meaning": "Phần còn lại sau các chi phí được nêu rõ; phải nói đã trừ chi quảng cáo hay chưa."
+          }
+        ],
+        "explanation": "So CAC giống như so giá mua một khách mới, nhưng chưa biết “khách đó mang lại gì”. Một kênh rẻ có thể thu hút nhiều đơn nhỏ hoặc hoàn hàng cao; kênh đắt có thể có khách mua lại tốt. Vì vậy, hãy đặt CAC cạnh giá trị khách trong cùng thời gian theo dõi. Không cần xây mô hình phức tạp ngay: bắt đầu bằng bảng kênh, chi, khách mới, hoàn hàng và đóng góp. Đánh dấu cột còn thiếu thay vì thay dữ liệu thiếu bằng giả định không được công bố.",
+        "question": "Kênh B có CAC 125.000đ, đóng góp trước thu hút là 100.000đ/khách. B đã bù chi thu hút chưa?",
+        "hint": "So hai số ở cùng đơn vị đồng/khách và cùng cửa sổ theo dõi.",
+        "answer": "Chưa: 100.000 − 125.000 = −25.000đ/khách trước chi phí cố định. CAC thấp hơn A vẫn chưa đủ để gọi B là kênh có lãi."
       }
     },
     {
       "id": "marketing-06",
-      "title": "Marketing Funnel Analysis",
+      "title": "Marketing Funnel Analysis — Phân tích phễu chuyển đổi Marketing",
       "heading": "Tìm bước rơi rụng trong hành trình",
       "intro": "Mầm theo dõi 1.000 người xem trang áo thun: 200 người gửi thông tin đặt hàng, nhưng chỉ 40 người thanh toán trong bảy ngày. Dừa xem từng bước trước khi chọn việc cần sửa.",
       "sections": [
@@ -450,11 +900,297 @@
           40
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 3 · Phân tích chiến dịch và chuyển đổi",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phễu chuyển đổi",
+            "meaning": "Chuỗi bước người dùng đi qua để đến một hành động mục tiêu."
+          },
+          {
+            "term": "Người duy nhất",
+            "meaning": "Mỗi người chỉ được tính một lần trong phạm vi đã định, dù lặp lại cùng hành động."
+          }
+        ],
+        "explanation": "Để đọc phễu, đặt ngón tay vào mẫu số trước: 40 người thanh toán trên 200 người gửi form là 20%; trên 1.000 người xem là 4%. Cả hai đều đúng nhưng mô tả hai đoạn khác nhau. Trước khi đề xuất sửa một bước, kiểm tra các bước có cùng tập người và thời gian không. Nếu người thanh toán được tính từ mọi nguồn còn người xem chỉ tính một quảng cáo, tỷ lệ sẽ không còn thể hiện một hành trình nhất quán.",
+        "question": "Nếu 40 người thanh toán tạo 50 đơn, tỷ lệ người thanh toán trên 1.000 người xem là 4% hay 5%?",
+        "hint": "Chỉ số đang đếm người hay đơn?",
+        "answer": "Là 4% vì có 40 người thanh toán. 50/1.000 = 5% là số đơn trên số người xem, không phải tỷ lệ người dùng hoàn thành phễu."
+      }
+    },
+    {
+      "id": "marketing-10",
+      "title": "Marketing Attribution Analysis — Phân tích đóng góp của các kênh Marketing",
+      "heading": "Hiểu cách phân bổ công lao chuyển đổi",
+      "intro": "Một khách của Mầm thấy quảng cáo, đọc email rồi tìm tên shop để mua áo. Sếp Dưa hỏi vì sao báo cáo các kênh đều nhận công cho cùng một đơn.",
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Thống nhất lookback window, quy tắc direct traffic, định danh khách và đơn vị conversion. Xây hành trình có thứ tự thời gian trước khi phân bổ. Kiểm tra tổng credit của mỗi đơn bằng 1 và đối soát doanh thu sau phân bổ với dữ liệu đơn gốc."
+        },
+        {
+          "title": "Một đơn áo có ba điểm chạm: kênh nào được ghi nhận?",
+          "text": "Cùng xem bảng dưới đây để trả lời câu hỏi trong tình huống. Các ví dụ dùng số liệu được biên soạn cho bài học; mỗi bài có phạm vi riêng, không phải các phần của một báo cáo thực tế duy nhất."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ví dụ một đơn áo trị giá 900.000đ, các điểm chạm đều trước khi mua và nằm trong cửa sổ 30 ngày. Giữ cùng quy tắc nhận diện khách và xử lý direct.\n\nBước 2: first-touch ghi toàn bộ cho Paid Social; last-touch ghi toàn bộ cho Search; linear chia đều ba điểm chạm, mỗi điểm 300.000đ. Mỗi mô hình vẫn có tổng credit = 1 và tổng doanh thu = 900.000đ.\n\nBước 3: thứ hạng kênh thay đổi theo quy tắc ghi nhận, không phải doanh thu thật thay đổi. Muốn biết doanh thu tăng thêm do quảng cáo cần thiết kế đo tác động phù hợp; attribution quan sát chưa trả lời được."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa đặt tên mô hình attribution ngay trên báo cáo và đối soát tổng với orders. Không cộng báo cáo tự ghi nhận từ nhiều nền tảng thành doanh thu của shop."
+        }
+      ],
+      "goals": [
+        "Hiểu cách phân bổ công lao chuyển đổi.",
+        "Áp dụng first-touch, last-touch và linear cho cùng tập đơn, rồi so sánh thứ hạng kênh."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "Cả ba kênh báo có đơn thì cộng doanh thu lại được không?",
+        "answer": "Không anh ạ. Một đơn chỉ có một doanh thu gốc; mình phải thống nhất quy tắc chia phần ghi nhận.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun của Mầm"
+      },
+      "table": {
+        "caption": "Một đơn áo có ba điểm chạm: kênh nào được ghi nhận? · Số liệu minh họa",
+        "columns": [
+          "Điểm chạm theo thứ tự",
+          "First-touch (đ)",
+          "Last-touch (đ)",
+          "Linear (đ)"
+        ],
+        "rows": [
+          [
+            "Paid Social",
+            900000,
+            0,
+            300000
+          ],
+          [
+            "Email",
+            0,
+            0,
+            300000
+          ],
+          [
+            "Search",
+            0,
+            900000,
+            300000
+          ]
+        ]
+      },
+      "pitfall": "Attribution chịu giới hạn theo dõi và không thay thế thử nghiệm đo tác động nhân quả.",
+      "visual": {
+        "kind": "flow",
+        "title": "Quy trình kiểm tra của Data Analyst",
+        "steps": [
+          "Sắp thứ tự điểm chạm",
+          "Chốt cửa sổ và quy tắc",
+          "Phân bổ credit cho mỗi đơn",
+          "Đối soát tổng với orders"
+        ],
+        "note": "Mỗi bước cần có định nghĩa và kết quả đối soát trước khi chuyển sang bước tiếp theo."
+      },
+      "category": "Phần 3 · Phân tích chiến dịch và chuyển đổi",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Điểm chạm",
+            "meaning": "Một lần khách tương tác với kênh trước khi mua, chẳng hạn xem quảng cáo hoặc nhấp email."
+          },
+          {
+            "term": "Quy gán",
+            "meaning": "Quy tắc chia công ghi nhận doanh thu cho các điểm chạm; không tự chứng minh kênh tạo ra tác động."
+          }
+        ],
+        "explanation": "Quy gán giống như chia công cho một nhóm cùng tham gia bán hàng. Người mở lời, người nhắc lại và người chốt có thể được chia khác nhau tùy quy tắc, nhưng tiền khách trả không đổi. Với ba điểm chạm trong bài, tổng phần được ghi nhận luôn phải bằng 900.000đ cho mỗi mô hình. Nếu hai nền tảng cùng nhận toàn bộ đơn đó, cộng báo cáo của chúng sẽ làm tăng giả doanh thu. Hãy tách doanh thu sổ đơn và doanh thu nền tảng tự ghi nhận.",
+        "question": "Trong mô hình chia đều, thêm một điểm chạm hợp lệ thứ tư thì mỗi điểm được ghi nhận bao nhiêu?",
+        "hint": "Giữ nguyên doanh thu đơn và chia cho số điểm chạm theo giả định chia đều.",
+        "answer": "900.000 / 4 = 225.000đ/điểm chạm. Tổng vẫn 900.000đ. Đây chỉ là kết quả theo quy tắc chia đều, không phải số doanh thu tăng thêm do mỗi kênh tạo ra."
+      }
+    },
+    {
+      "id": "marketing-18",
+      "title": "Budget Allocation — Phân bổ ngân sách theo hiệu quả biên",
+      "heading": "Đánh giá phần chi tăng thêm thay vì chỉ nhìn hiệu quả bình quân.",
+      "intro": "Kênh A có ROAS bình quân tốt. Có nên tăng chi từ 2 triệu lên 3 triệu không?",
+      "goals": [
+        "Đánh giá phần chi tăng thêm thay vì chỉ nhìn hiệu quả bình quân.",
+        "Tính đóng góp sau quảng cáo tại hai mức và đề xuất bước tiếp theo."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Đánh giá phần chi tăng thêm thay vì chỉ nhìn hiệu quả bình quân.\n\nROAS bình quân mô tả toàn bộ ngân sách đã chi. Khi mở rộng, phần ngân sách tiếp theo có thể kém hiệu quả hơn vì tệp tốt đã được khai thác. So mức chi và doanh thu ở hai mức ngân sách, đồng thời nêu rõ đây là so sánh quan sát nếu chưa có thử nghiệm.\n\nVới biên đóng góp trước quảng cáo cố định, phần doanh thu tăng thêm phải đủ bù phần chi tăng thêm. Theo dõi hoàn hàng, năng lực giao và giới hạn tiền mặt trước khi ra quyết định."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Kênh A có ROAS bình quân tốt. Có nên tăng chi từ 2 triệu lên 3 triệu không?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: ROAS bình quân ở mức cơ sở = 4, ở mức tăng chi ≈ 3,33. Doanh thu tăng 2.000.000đ khi chi tăng 1.000.000đ; ROAS phần tăng thêm = 2.\n\nBước 2: giả định biên đóng góp trước quảng cáo là 40%, phần đóng góp tăng thêm = 2.000.000 × 40% − 1.000.000 = −200.000đ. ROAS hòa vốn theo giả định này = 1 / 40% = 2,5.\n\nBước 3: chưa mở rộng toàn bộ. Kiểm tra cơ cấu đơn và thử mức ngân sách nhỏ có nhóm so sánh; khác biệt thời gian có thể làm sai suy luận."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Tính đóng góp sau quảng cáo tại hai mức và đề xuất bước tiếp theo.\n\nLời giải tham khảo: Cơ sở: 8.000.000 × 40% − 2.000.000 = 1.200.000đ; tăng chi: 10.000.000 × 40% − 3.000.000 = 1.000.000đ. Chọn thử nghiệm có giới hạn thay vì kết luận tăng chi chắc chắn gây giảm lợi nhuận."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Kênh A có ROAS bình quân tốt. Có nên tăng chi từ 2 triệu lên 3 triệu không?",
+        "answer": "Không dùng ROAS bình quân làm cam kết cho phần ngân sách sắp tăng.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Phân bổ ngân sách theo hiệu quả biên · Dữ liệu giả lập",
+        "columns": [
+          "Mức ngân sách",
+          "Chi (đ)",
+          "Doanh thu (đ)"
+        ],
+        "rows": [
+          [
+            "Cơ sở",
+            2000000,
+            8000000
+          ],
+          [
+            "Tăng chi",
+            3000000,
+            10000000
+          ]
+        ]
+      },
+      "pitfall": "Không dùng ROAS bình quân làm cam kết cho phần ngân sách sắp tăng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Phân bổ ngân sách theo hiệu quả biên · Đối chiếu kết quả",
+        "labels": [
+          "ROAS cơ sở",
+          "ROAS tăng chi",
+          "ROAS phần tăng"
+        ],
+        "values": [
+          4,
+          3.3333333333333335,
+          2
+        ],
+        "unit": "lần",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 3 · Phân tích chiến dịch và chuyển đổi",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Hiệu quả biên",
+            "meaning": "Kết quả của phần nguồn lực tăng thêm, chẳng hạn doanh thu thêm khi chi thêm 1 triệu."
+          },
+          {
+            "term": "ROAS hòa vốn",
+            "meaning": "Tỷ lệ doanh thu trên chi đủ bù chi quảng cáo theo biên đóng góp và phạm vi chi phí giả định."
+          }
+        ],
+        "explanation": "“Bình quân” nhìn toàn bộ chiếc bánh; “biên” nhìn riêng miếng vừa thêm. Ở mức chi 3 triệu, doanh thu 10 triệu có thể trông tốt, nhưng quyết định tăng chi cần hỏi riêng: thêm 1 triệu đã đi kèm bao nhiêu doanh thu và đóng góp? Biên 40% có nghĩa mỗi 100đ doanh thu còn 40đ trước quảng cáo trong giả định của bài. Vì vậy, doanh thu tăng thêm 2 triệu chỉ tạo 800.000đ để bù 1 triệu chi thêm. Không cần học đạo hàm để hiểu phép so này.",
+        "question": "Nếu biên đóng góp là 50% thay vì 40%, phần doanh thu tăng 2 triệu có bù 1 triệu quảng cáo thêm không?",
+        "hint": "Tính đóng góp tăng thêm trước, rồi trừ chi tăng thêm.",
+        "answer": "2.000.000 × 50% − 1.000.000 = 0đ. Phần tăng thêm vừa hòa vốn theo những chi phí đã tính, chưa tạo thêm đóng góp cho chi phí cố định."
+      }
+    },
+    {
+      "id": "marketing-19",
+      "title": "Conversion Analysis — Phân tích chuyển đổi theo thiết bị",
+      "heading": "Phân rã phễu theo nhóm trước khi tối ưu toàn bộ trải nghiệm.",
+      "intro": "Cả hai thiết bị đều có người thêm giỏ. Đội sản phẩm nên kiểm tra bước thanh toán ở đâu trước?",
+      "goals": [
+        "Phân rã phễu theo nhóm trước khi tối ưu toàn bộ trải nghiệm.",
+        "Nếu di động đạt tỷ lệ giỏ → thanh toán 30%, có thêm bao nhiêu đơn theo mô phỏng?"
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Phân rã phễu theo nhóm trước khi tối ưu toàn bộ trải nghiệm.\n\nCác bước phễu phải dùng cùng định danh, cửa sổ thời gian và thứ tự sự kiện. Tỷ lệ mỗi bước lấy số người đạt bước sau chia số người ở bước trước; tỷ lệ toàn phễu dùng đầu vào ban đầu.\n\nSo sánh thiết bị có thể gợi ý điểm cần kiểm tra, nhưng chưa chứng minh thiết bị là nguyên nhân. Kiểm tra nguồn truy cập, khách mới/cũ và lỗi đo trước khi thử thay đổi giao diện."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Cả hai thiết bị đều có người thêm giỏ. Đội sản phẩm nên kiểm tra bước thanh toán ở đâu trước?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: tỷ lệ thêm giỏ đều là 20%. Từ giỏ đến thanh toán: di động 40/200 = 20%, máy tính 40/100 = 40%.\n\nBước 2: chuyển đổi toàn phễu lần lượt 4% và 8%. Phễu gộp là 80/1.500 ≈ 5,33%, dễ che mất khoảng cách giữa hai nhóm.\n\nBước 3: kiểm tra lỗi form, tốc độ và phương thức thanh toán trên di động; chưa khẳng định lỗi giao diện nếu chưa kiểm tra chất lượng traffic và sự kiện."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Nếu di động đạt tỷ lệ giỏ → thanh toán 30%, có thêm bao nhiêu đơn theo mô phỏng?\n\nLời giải tham khảo: 200 × 30% = 60 đơn, tăng 20 đơn so với 40 hiện tại, giữ nguyên số người vào giỏ. Đây là kịch bản tính toán, không phải dự báo tác động chắc chắn."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Cả hai thiết bị đều có người thêm giỏ. Đội sản phẩm nên kiểm tra bước thanh toán ở đâu trước?",
+        "answer": "Không lấy 40/1.000 để gọi là tỷ lệ hoàn tất thanh toán từ giỏ.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Tìm điểm nghẽn chuyển đổi theo thiết bị · Dữ liệu giả lập",
+        "columns": [
+          "Thiết bị",
+          "Người xem",
+          "Thêm giỏ",
+          "Thanh toán"
+        ],
+        "rows": [
+          [
+            "Di động",
+            1000,
+            200,
+            40
+          ],
+          [
+            "Máy tính",
+            500,
+            100,
+            40
+          ]
+        ]
+      },
+      "pitfall": "Không lấy 40/1.000 để gọi là tỷ lệ hoàn tất thanh toán từ giỏ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tìm điểm nghẽn chuyển đổi theo thiết bị · Đối chiếu kết quả",
+        "labels": [
+          "Di động: giỏ → trả tiền",
+          "Máy tính: giỏ → trả tiền"
+        ],
+        "values": [
+          20,
+          40
+        ],
+        "unit": "%",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 3 · Phân tích chiến dịch và chuyển đổi",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phân rã",
+            "meaning": "Tách một số tổng thành các nhóm để tìm nơi có khác biệt."
+          },
+          {
+            "term": "Điểm nghẽn",
+            "meaning": "Bước có dấu hiệu cản trở hành trình và cần kiểm tra; không nhất thiết là nguyên nhân đã được chứng minh."
+          }
+        ],
+        "explanation": "Đừng bắt đầu bằng “di động có vấn đề”, hãy bắt đầu bằng “tỷ lệ từ giỏ đến thanh toán trên di động thấp hơn”. Câu thứ hai bám sát số liệu và mở đường kiểm tra. Sau đó xem vài phiên thao tác, thử form hoặc đối chiếu sự kiện thanh toán để phân biệt lỗi trải nghiệm với lỗi ghi nhận. Ưu tiên một thay đổi cụ thể, ví dụ hiển thị phí giao sớm hơn, rồi đo lại. Nếu sửa nhiều thứ cùng lúc, sẽ khó biết thay đổi nào đi cùng kết quả.",
+        "question": "Nếu máy tính có thêm 500 người xem nhưng tỷ lệ qua các bước giữ nguyên, số thanh toán tăng bao nhiêu?",
+        "hint": "Tỷ lệ toàn phễu máy tính hiện là 40/500 = 8%.",
+        "answer": "Thêm 500 × 8% = 40 người thanh toán theo kịch bản giữ tỷ lệ không đổi. Đây là phép mô phỏng; cơ cấu traffic mới có thể làm tỷ lệ thực tế khác."
       }
     },
     {
       "id": "marketing-07",
-      "title": "Customer Segmentation Analysis",
+      "title": "Customer Segmentation Analysis — Phân tích phân khúc khách hàng",
       "heading": "Phân khúc khách hàng bằng hành vi và RFM",
       "intro": "Mầm chuẩn bị gửi tin giới thiệu mẫu áo mới. Dừa tách khách vừa mua khỏi khách từng mua nhiều nhưng đã lâu không quay lại.",
       "sections": [
@@ -530,11 +1266,125 @@
           3
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 4 · Phân tích và phát triển khách hàng",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phân khúc khách hàng",
+            "meaning": "Chia khách thành các nhóm có đặc điểm liên quan đến một quyết định chăm sóc hoặc tiếp thị."
+          },
+          {
+            "term": "Cửa sổ quan sát",
+            "meaning": "Khoảng thời gian dùng để tính hành vi, ví dụ đơn hàng trong 12 tháng gần nhất."
+          }
+        ],
+        "explanation": "Một nhóm có ích cần dẫn tới cách phục vụ khác nhau. Nếu chia khách theo màu áo thích nhất nhưng shop chưa có hành động theo màu, việc chia nhóm có thể chưa đáng ưu tiên. Với người mới, bắt đầu bằng quy tắc dễ đọc như lần mua gần nhất và số đơn, rồi kiểm tra quy mô mỗi nhóm. Luôn so khách có thời gian quan sát phù hợp: người vừa mua lần đầu hôm qua chưa có cơ hội tạo nhiều đơn như khách đã theo dõi một năm.",
+        "question": "Khách C mới mua 3 ngày trước và có 1 đơn. Có nên xếp vào nhóm “ít trung thành” chỉ vì số đơn thấp?",
+        "hint": "Khách đã có đủ thời gian thể hiện việc quay lại chưa?",
+        "answer": "Chưa nên. C phù hợp nhóm khách mới cần chăm sóc sau mua. Một đơn phản ánh lịch sử ngắn, chưa đủ để kết luận mức độ trung thành."
+      }
+    },
+    {
+      "id": "marketing-20",
+      "title": "RFM Segmentation — Thực hành phân nhóm khách hàng bằng RFM",
+      "heading": "Phân nhóm khách theo lần mua gần nhất, số lần mua và giá trị mua.",
+      "intro": "Chốt dữ liệu ngày 30/6. Khách nào phù hợp chăm sóc trung thành, khách nào cần tìm hiểu lý do ngừng mua?",
+      "goals": [
+        "Phân nhóm khách theo lần mua gần nhất, số lần mua và giá trị mua.",
+        "Phân loại khách D có R = 50, F = 4, M = 800.000đ; đề xuất một chỉ số đo kết quả."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Phân nhóm khách theo lần mua gần nhất, số lần mua và giá trị mua.\n\nRecency là số ngày từ lần mua gần nhất đến ngày chốt; nhỏ hơn thường tốt hơn. Frequency là số đơn hợp lệ trong cửa sổ, Monetary là tổng giá trị mua theo định nghĩa đã chốt. Cần cùng kỳ quan sát và xử lý hoàn hàng.\n\nVới tập nhỏ, dùng ngưỡng nghiệp vụ rõ thay vì chia phân vị không ổn định. RFM mô tả lịch sử; không đồng nghĩa lợi nhuận hoặc xác suất phản hồi ưu đãi."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Chốt dữ liệu ngày 30/6. Khách nào phù hợp chăm sóc trung thành, khách nào cần tìm hiểu lý do ngừng mua?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: quy ước trung thành là R ≤ 14 ngày và F ≥ 3 đơn; có nguy cơ ngừng mua là R > 45 và F ≥ 3; khách mới là F = 1 và R ≤ 14.\n\nBước 2: A thuộc trung thành, B có nguy cơ ngừng mua, C là khách mới. Ngưỡng này phục vụ bài tập, cần hiệu chỉnh theo chu kỳ mua thực tế.\n\nBước 3: A nhận nội dung sản phẩm mới; B nhận khảo sát lý do lâu chưa quay lại; C nhận hướng dẫn sử dụng và chăm sóc sau mua. Giữ nhóm đối chứng khi đánh giá chiến dịch."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Phân loại khách D có R = 50, F = 4, M = 800.000đ; đề xuất một chỉ số đo kết quả.\n\nLời giải tham khảo: D thuộc nhóm có nguy cơ ngừng mua. Đo tỷ lệ quay lại mua trong 30 ngày so với nhóm đối chứng cùng điều kiện; theo dõi đóng góp sau ưu đãi để tránh mua thêm nhưng lỗ."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Chốt dữ liệu ngày 30/6. Khách nào phù hợp chăm sóc trung thành, khách nào cần tìm hiểu lý do ngừng mua?",
+        "answer": "Monetary cao chưa chắc lợi nhuận cao khi khách dùng nhiều ưu đãi hoặc hoàn hàng.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Thực hành phân nhóm RFM · Dữ liệu giả lập",
+        "columns": [
+          "Khách",
+          "Ngày từ lần mua cuối",
+          "Số đơn trong 90 ngày",
+          "Giá trị mua (đ)"
+        ],
+        "rows": [
+          [
+            "A",
+            5,
+            6,
+            1800000
+          ],
+          [
+            "B",
+            60,
+            5,
+            1500000
+          ],
+          [
+            "C",
+            3,
+            1,
+            300000
+          ]
+        ]
+      },
+      "pitfall": "Monetary cao chưa chắc lợi nhuận cao khi khách dùng nhiều ưu đãi hoặc hoàn hàng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thực hành phân nhóm RFM · Đối chiếu kết quả",
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "values": [
+          1800000,
+          1500000,
+          300000
+        ],
+        "unit": "đ",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 4 · Phân tích và phát triển khách hàng",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "RFM",
+            "meaning": "Ba góc nhìn: R là số ngày từ lần mua gần nhất; F là số đơn; M là giá trị mua trong kỳ."
+          },
+          {
+            "term": "Ngưỡng phân nhóm",
+            "meaning": "Mốc được chọn để xếp nhóm; cần phù hợp chu kỳ mua và mục đích sử dụng."
+          }
+        ],
+        "explanation": "R khác F và M ở chiều tốt–xấu thường gặp: R nhỏ nghĩa là mới mua gần đây, trong khi F và M lớn nghĩa là đã mua nhiều. Đây là lý do phải ghi chú trước khi chấm điểm, tránh cho khách lâu không mua điểm cao chỉ vì số ngày lớn. Các ngưỡng 14 hay 45 ngày trong bài là quy ước để học, không phải chuẩn cho mọi cửa hàng. Sau khi phân nhóm, thử đọc vài khách thật trong từng nhóm để xem quy tắc có hợp lý không.",
+        "question": "Khách có R = 8 ngày, F = 4 đơn thuộc nhóm nào theo quy tắc của bài? Vì sao chưa cần biết M để trả lời?",
+        "hint": "Đọc lại điều kiện của nhóm trung thành: R ≤ 14 và F ≥ 3.",
+        "answer": "Thuộc nhóm trung thành vì thỏa cả hai điều kiện. Quy tắc minh họa này chưa dùng M; không có nghĩa M vô ích, mà chỉ cho thấy mỗi cách phân nhóm phải nêu rõ trường được sử dụng."
       }
     },
     {
       "id": "marketing-08",
-      "title": "Customer Retention & Cohort Analysis",
+      "title": "Customer Retention & Cohort Analysis — Phân tích giữ chân khách hàng và Cohort",
       "heading": "Theo dõi khả năng giữ chân qua từng nhóm khách",
       "intro": "Mầm muốn biết khách mới có tiếp tục mua áo. Dừa nhóm khách theo tháng mua đầu, thay vì trộn mọi người vào một tỷ lệ mua lại.",
       "sections": [
@@ -612,11 +1462,117 @@
           25
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 4 · Phân tích và phát triển khách hàng",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Cohort",
+            "meaning": "Nhóm khách có chung một mốc bắt đầu, ví dụ cùng tháng mua lần đầu."
+          },
+          {
+            "term": "Giữ chân",
+            "meaning": "Việc khách quay lại thực hiện hành động đã định trong những kỳ theo dõi tiếp theo."
+          }
+        ],
+        "explanation": "Bảng cohort đọc theo tuổi của nhóm, không chỉ theo ngày lịch. M1 của nhóm tháng 1 là tháng 2; M1 của nhóm tháng 2 là tháng 3. So hai ô M1 giúp đặt khách ở cùng giai đoạn sau lần mua đầu. Ô trống do chưa đến thời điểm quan sát mang nghĩa “chưa biết”, hoàn toàn khác 0% là “đã theo dõi nhưng không ai quay lại”. Ngoài ra, khách mua ở M1 có thể tiếp tục mua ở M2 nên không cộng các phần trăm để ra số khách duy nhất.",
+        "question": "Cohort tháng 2 có 80 khách và M1 = 25%. Có bao nhiêu khách quay lại trong M1?",
+        "hint": "Lấy quy mô cohort nhân tỷ lệ quay lại; đừng dùng tổng khách của cả shop.",
+        "answer": "80 × 25% = 20 khách. Nếu muốn biết số người đã quay lại ít nhất một lần qua nhiều tháng, cần danh sách mã khách để loại trùng giữa các tháng."
+      }
+    },
+    {
+      "id": "marketing-21",
+      "title": "Repeat Purchase & Retention Campaigns — Phân tích mua lại và chiến dịch giữ chân khách hàng",
+      "heading": "Đo tỷ lệ mua lại trên nhóm khách đã có đủ thời gian theo dõi.",
+      "intro": "Nhóm mua tháng 5 có vẻ mua lại thấp. Có thể kết luận chương trình giữ chân kém hơn tháng 4 chưa?",
+      "goals": [
+        "Đo tỷ lệ mua lại trên nhóm khách đã có đủ thời gian theo dõi.",
+        "Khi đủ 30 ngày, tháng 5 có 36 khách mua lại. Tính tỷ lệ và chênh lệch với tháng 4."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Đo tỷ lệ mua lại trên nhóm khách đã có đủ thời gian theo dõi.\n\nTỷ lệ mua lại trong 30 ngày là số khách có đơn thứ hai hợp lệ trong 30 ngày từ đơn đầu chia số khách trong cohort đủ cửa sổ quan sát. Đây là chỉ số khách, không phải số đơn.\n\nKhông so cohort mới chỉ quan sát 10 ngày với cohort đủ 30 ngày. Khi triển khai nhắc mua lại, dùng phân nhóm ngẫu nhiên nếu khả thi và kiểm tra tác động đến lợi nhuận, hủy đăng ký và trải nghiệm."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Nhóm mua tháng 5 có vẻ mua lại thấp. Có thể kết luận chương trình giữ chân kém hơn tháng 4 chưa?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: cohort tháng 4 có tỷ lệ mua lại 30 ngày là 25/100 = 25%.\n\nBước 2: tháng 5 mới ghi nhận 18/120 = 15% trong tối thiểu 10 ngày; chưa phải kết quả 30 ngày hoàn chỉnh. Hai tỷ lệ hiện tại khác cửa sổ nên không so trực tiếp.\n\nBước 3: chờ đủ 30 ngày hoặc so cả hai tại cùng mốc 10 ngày bằng dữ liệu sự kiện. Dashboard cần đánh dấu cohort chưa trưởng thành."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Khi đủ 30 ngày, tháng 5 có 36 khách mua lại. Tính tỷ lệ và chênh lệch với tháng 4.\n\nLời giải tham khảo: Tỷ lệ tháng 5 = 36/120 = 30%; cao hơn 5 điểm phần trăm. Chênh lệch quan sát chưa chứng minh chương trình giữ chân gây ra cải thiện vì cơ cấu khách có thể khác."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Nhóm mua tháng 5 có vẻ mua lại thấp. Có thể kết luận chương trình giữ chân kém hơn tháng 4 chưa?",
+        "answer": "Không coi khách chưa đủ cửa sổ theo dõi là khách chắc chắn không mua lại.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Đo mua lại và thiết kế chiến dịch giữ chân · Dữ liệu giả lập",
+        "columns": [
+          "Nhóm mua đầu",
+          "Khách mới",
+          "Khách mua lại đã ghi nhận",
+          "Ngày theo dõi tối thiểu"
+        ],
+        "rows": [
+          [
+            "Tháng 4",
+            100,
+            25,
+            30
+          ],
+          [
+            "Tháng 5",
+            120,
+            18,
+            10
+          ]
+        ]
+      },
+      "pitfall": "Không coi khách chưa đủ cửa sổ theo dõi là khách chắc chắn không mua lại.",
+      "visual": {
+        "kind": "bars",
+        "title": "Đo mua lại và thiết kế chiến dịch giữ chân · Đối chiếu kết quả",
+        "labels": [
+          "Tháng 4: đủ 30 ngày",
+          "Tháng 5: mới 10 ngày"
+        ],
+        "values": [
+          25,
+          15
+        ],
+        "unit": "% ghi nhận",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 4 · Phân tích và phát triển khách hàng",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Mua lại trong 30 ngày",
+            "meaning": "Khách có đơn tiếp theo hợp lệ trong 30 ngày tính từ lần mua đầu."
+          },
+          {
+            "term": "Đủ thời gian theo dõi",
+            "meaning": "Khách đã đi hết cửa sổ đo đến ngày chốt, nên có cơ hội được ghi nhận đầy đủ."
+          }
+        ],
+        "explanation": "Hãy tưởng tượng hai người cùng thi chạy nhưng một người mới chạy được 10 phút, người kia đã chạy 30 phút. So quãng đường lúc đó sẽ không công bằng. Cohort chưa đủ 30 ngày cũng vậy: tỷ lệ hiện tại chỉ là kết quả đến thời điểm quan sát, không phải tỷ lệ cuối cửa sổ. Ngày chốt cần được ghi ngay cạnh báo cáo. Khi muốn xem sớm, có thể so ở mốc 10 ngày cho cả hai cohort nếu có lịch sử tương ứng.",
+        "question": "Giả sử hôm nay là ngày 20/6, khách mua đầu ngày 10/6 có nên nằm trong mẫu số đánh giá đủ 30 ngày không?",
+        "hint": "Khách mới có khoảng 10 ngày để mua lại.",
+        "answer": "Không nên nằm trong nhóm đã đủ cửa sổ 30 ngày. Có thể báo cáo riêng kết quả tạm thời của khách này, hoặc chờ đủ 30 ngày theo quy ước mốc thời gian đã chốt."
       }
     },
     {
       "id": "marketing-09",
-      "title": "Customer Lifetime Value Analysis",
+      "title": "Customer Lifetime Value Analysis — Phân tích giá trị vòng đời khách hàng",
       "heading": "Đặt CAC trong bối cảnh giá trị khách hàng",
       "intro": "Mầm muốn biết chi phí tìm khách mới có được bù lại sau các lần mua áo. Dừa dùng giá trị đóng góp trong 90 ngày để so với CAC của cùng nhóm khách.",
       "sections": [
@@ -682,86 +1638,28 @@
           150000
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
-      }
-    },
-    {
-      "id": "marketing-10",
-      "title": "Marketing Attribution Analysis",
-      "heading": "Hiểu cách phân bổ công lao chuyển đổi",
-      "intro": "Một khách của Mầm thấy quảng cáo, đọc email rồi tìm tên shop để mua áo. Sếp Dưa hỏi vì sao báo cáo các kênh đều nhận công cho cùng một đơn.",
-      "sections": [
-        {
-          "title": "Hiểu nghiệp vụ trước khi phân tích",
-          "text": "Thống nhất lookback window, quy tắc direct traffic, định danh khách và đơn vị conversion. Xây hành trình có thứ tự thời gian trước khi phân bổ. Kiểm tra tổng credit của mỗi đơn bằng 1 và đối soát doanh thu sau phân bổ với dữ liệu đơn gốc."
-        },
-        {
-          "title": "Một đơn áo có ba điểm chạm: kênh nào được ghi nhận?",
-          "text": "Cùng xem bảng dưới đây để trả lời câu hỏi trong tình huống. Các ví dụ dùng số liệu được biên soạn cho bài học; mỗi bài có phạm vi riêng, không phải các phần của một báo cáo thực tế duy nhất."
-        },
-        {
-          "title": "Cùng Dừa phân tích từng bước",
-          "text": "Bước 1: ví dụ một đơn áo trị giá 900.000đ, các điểm chạm đều trước khi mua và nằm trong cửa sổ 30 ngày. Giữ cùng quy tắc nhận diện khách và xử lý direct.\n\nBước 2: first-touch ghi toàn bộ cho Paid Social; last-touch ghi toàn bộ cho Search; linear chia đều ba điểm chạm, mỗi điểm 300.000đ. Mỗi mô hình vẫn có tổng credit = 1 và tổng doanh thu = 900.000đ.\n\nBước 3: thứ hạng kênh thay đổi theo quy tắc ghi nhận, không phải doanh thu thật thay đổi. Muốn biết doanh thu tăng thêm do quảng cáo cần thiết kế đo tác động phù hợp; attribution quan sát chưa trả lời được."
-        },
-        {
-          "title": "Kết luận từ tình huống",
-          "text": "Dừa đặt tên mô hình attribution ngay trên báo cáo và đối soát tổng với orders. Không cộng báo cáo tự ghi nhận từ nhiều nền tảng thành doanh thu của shop."
-        }
-      ],
-      "goals": [
-        "Hiểu cách phân bổ công lao chuyển đổi.",
-        "Áp dụng first-touch, last-touch và linear cho cùng tập đơn, rồi so sánh thứ hạng kênh."
-      ],
-      "story": {
-        "scene": "desk",
-        "question": "Cả ba kênh báo có đơn thì cộng doanh thu lại được không?",
-        "answer": "Không anh ạ. Một đơn chỉ có một doanh thu gốc; mình phải thống nhất quy tắc chia phần ghi nhận.",
-        "description": "Sếp Dưa và Dừa phân tích dữ liệu bán áo thun của Mầm"
       },
-      "table": {
-        "caption": "Một đơn áo có ba điểm chạm: kênh nào được ghi nhận? · Số liệu minh họa",
-        "columns": [
-          "Điểm chạm theo thứ tự",
-          "First-touch (đ)",
-          "Last-touch (đ)",
-          "Linear (đ)"
+      "category": "Phần 4 · Phân tích và phát triển khách hàng",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "CLV",
+            "meaning": "Giá trị khách hàng theo thời gian; cần nói rõ đang đo doanh thu hay đóng góp, quan sát hay dự báo."
+          },
+          {
+            "term": "Chi phí biến đổi",
+            "meaning": "Chi phí thay đổi theo đơn hoặc hoạt động, ví dụ đóng gói và phần phí giao do shop chịu."
+          }
         ],
-        "rows": [
-          [
-            "Paid Social",
-            900000,
-            0,
-            300000
-          ],
-          [
-            "Email",
-            0,
-            0,
-            300000
-          ],
-          [
-            "Search",
-            0,
-            900000,
-            300000
-          ]
-        ]
-      },
-      "pitfall": "Attribution chịu giới hạn theo dõi và không thay thế thử nghiệm đo tác động nhân quả.",
-      "visual": {
-        "kind": "flow",
-        "title": "Quy trình kiểm tra của Data Analyst",
-        "steps": [
-          "Sắp thứ tự điểm chạm",
-          "Chốt cửa sổ và quy tắc",
-          "Phân bổ credit cho mỗi đơn",
-          "Đối soát tổng với orders"
-        ],
-        "note": "Mỗi bước cần có định nghĩa và kết quả đối soát trước khi chuyển sang bước tiếp theo."
+        "explanation": "Trong bài, 300.000đ/khách là đóng góp đã quan sát trong 90 ngày, không phải lời hứa về toàn bộ đời khách. Có thể gọi chính xác là “đóng góp 90 ngày trước chi phí thu hút”. Muốn dự báo xa hơn cần thêm giả định về mua lại và chi phí; người mới nên nắm chắc phần đã quan sát trước. Khi trừ CAC, phải chắc rằng chi phí thu hút chưa được trừ từ số đóng góp ban đầu, nếu không sẽ trừ hai lần.",
+        "question": "Đóng góp 90 ngày trước thu hút là 300.000đ/khách và CAC là 150.000đ. Phần còn lại đã là lợi nhuận ròng chưa?",
+        "hint": "Còn những chi phí nào chưa xuất hiện trong bài?",
+        "answer": "Chưa. Còn 150.000đ/khách sau thu hút nhưng trước chi phí cố định và các khoản chưa được tính. Không gọi đó là lợi nhuận ròng hoặc giá trị trọn đời đã biết chắc."
       }
     },
     {
       "id": "marketing-11",
-      "title": "Marketing Experimentation",
+      "title": "Marketing Experimentation — Thiết kế và phân tích thử nghiệm Marketing",
       "heading": "Thiết kế A/B test trước khi nhìn kết quả",
       "intro": "Khách thường hỏi chọn cỡ M hay L. Mầm thử hai phiên bản trang áo: A giữ nguyên, B thêm bảng kích cỡ rõ hơn. Dừa kiểm tra thiết kế thử nghiệm trước khi đọc kết quả.",
       "sections": [
@@ -829,11 +1727,28 @@
           6
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 5 · Thử nghiệm, báo cáo và đề xuất",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Thử nghiệm A/B",
+            "meaning": "Chia người dùng thành các nhóm theo thiết kế để so hai phiên bản trong điều kiện tương đồng."
+          },
+          {
+            "term": "Điểm phần trăm",
+            "meaning": "Hiệu giữa hai tỷ lệ phần trăm: từ 5% lên 6% là tăng 1 điểm phần trăm."
+          }
+        ],
+        "explanation": "Đọc 5% và 6% trước khi đọc công thức sai số: cứ 100 người, A có khoảng 5 người mua còn B khoảng 6 người. Phần hơn một người có thể đến từ thay đổi, cũng có thể có dao động ngẫu nhiên của mẫu. Khoảng ước tính trong bài còn đi qua 0 nghĩa là kết quả chưa đủ rõ để loại khả năng không có chênh lệch theo cách tính đó. Người mới chưa cần tự suy ra công thức, nhưng cần hiểu giới hạn này và phân biệt “chưa rõ” với “chắc chắn không hiệu quả”.",
+        "question": "Từ 5% lên 6% là tăng 1% hay 20%? Cách viết nào tránh nhầm?",
+        "hint": "Phân biệt hiệu hai tỷ lệ với hiệu chia tỷ lệ ban đầu.",
+        "answer": "Tăng 1 điểm phần trăm theo chênh tuyệt đối, hoặc tăng 20% tương đối vì (6−5)/5 = 20%. Nêu rõ cách tính. Chưa gọi đó là tác động chắc chắn vì khoảng bất định còn chứa 0."
       }
     },
     {
       "id": "marketing-12",
-      "title": "Marketing Dashboard & Data Storytelling",
+      "title": "Marketing Dashboard & Data Storytelling — Dashboard Marketing và trình bày câu chuyện dữ liệu",
       "heading": "Biến dashboard thành công cụ ra quyết định",
       "intro": "Dashboard Mầm có nhiều biểu đồ nhưng Sếp Dưa vẫn hỏi nên tăng tiền cho kênh nào. Dừa tổ chức lại báo cáo quanh quyết định ngân sách và chất lượng khách.",
       "sections": [
@@ -903,11 +1818,386 @@
           166666.66666666666
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 5 · Thử nghiệm, báo cáo và đề xuất",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Dashboard",
+            "meaning": "Trang tập hợp các chỉ số và biểu đồ để theo dõi một nhóm quyết định."
+          },
+          {
+            "term": "Kể chuyện bằng dữ liệu",
+            "meaning": "Trình bày câu hỏi, bằng chứng và hành động theo một mạch dễ hiểu; không thêm nguyên nhân chưa được kiểm tra."
+          }
+        ],
+        "explanation": "Bắt đầu thiết kế bằng tờ giấy với ba câu: “đang thế nào?”, “khác biệt nằm ở đâu?”, “cần làm gì tiếp?”. Mỗi biểu đồ phải phục vụ một câu. Một bảng nhỏ có chi, khách mới và CAC thường hữu ích hơn nhiều biểu đồ chỉ lặp lại cùng thông tin. Đặt nguồn và kỳ đo gần kết quả để người đọc không phải đoán. Khi số tổng thay đổi sau lọc kênh, kiểm tra mẫu số cũng đổi đúng theo bộ lọc.",
+        "question": "Tổng chi là 30 triệu và khách mới là 180. CAC gộp có bằng trung bình 200.000đ và 125.000đ không?",
+        "hint": "Tính trực tiếp từ hai số tổng.",
+        "answer": "CAC gộp = 30.000.000 / 180 ≈ 166.667đ/khách. Trung bình đơn giản hai CAC là 162.500đ và sai cho số tổng vì hai kênh có số khách khác nhau."
+      }
+    },
+    {
+      "id": "marketing-22",
+      "title": "Dashboard Design — Thiết kế Dashboard theo câu hỏi kinh doanh",
+      "heading": "Chọn chỉ số và mức tổng hợp theo người dùng báo cáo.",
+      "intro": "Dashboard có hai kênh với quy mô rất khác. ROAS toàn shop có bằng trung bình hai tỷ lệ không?",
+      "goals": [
+        "Chọn chỉ số và mức tổng hợp theo người dùng báo cáo.",
+        "Phác thảo ba khối báo cáo cho chủ shop, nêu bộ lọc và cách kiểm tra số tổng."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Chọn chỉ số và mức tổng hợp theo người dùng báo cáo.\n\nChủ shop cần biết có đạt mục tiêu và cần hành động gì; người vận hành cần phân rã kênh, ngày và chiến dịch để xử lý. Dashboard nên có kỳ đo, bộ lọc, định nghĩa, thời điểm làm mới và cảnh báo nguồn thiếu.\n\nĐặt số tổng cùng mẫu số phù hợp. ROAS gộp bằng tổng doanh thu chia tổng chi, không phải trung bình đơn giản ROAS từng kênh. Tách số thực tế khỏi mục tiêu và số dự báo."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Dashboard có hai kênh với quy mô rất khác. ROAS toàn shop có bằng trung bình hai tỷ lệ không?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: ROAS A = 5; B = 2. Trung bình đơn giản = 3,5, sai cho tỷ lệ gộp.\n\nBước 2: tổng doanh thu 23.000.000đ, tổng chi 10.000.000đ; ROAS gộp = 2,3. Có thể kiểm tra lại bằng trọng số chi: 5 × 10% + 2 × 90% = 2,3.\n\nBước 3: đặt thẻ tổng ROAS 2,3 trên cùng; bên dưới là bảng chi và doanh thu theo kênh, bộ lọc kỳ và chú thích quy tắc ghi nhận."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Phác thảo ba khối báo cáo cho chủ shop, nêu bộ lọc và cách kiểm tra số tổng.\n\nLời giải tham khảo: Khối mục tiêu: chi, doanh thu, đóng góp; khối chẩn đoán: phễu và hiệu quả theo kênh; khối hành động: vấn đề, người phụ trách, hạn kiểm tra. Lọc theo kỳ, kênh; đối soát tổng chi/doanh thu với nguồn trước khi tính tỷ lệ."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Dashboard có hai kênh với quy mô rất khác. ROAS toàn shop có bằng trung bình hai tỷ lệ không?",
+        "answer": "Không lấy trung bình các tỷ lệ khi mẫu số giữa nhóm khác nhau.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Thiết kế Dashboard theo câu hỏi kinh doanh · Dữ liệu giả lập",
+        "columns": [
+          "Kênh",
+          "Chi (đ)",
+          "Doanh thu được ghi nhận (đ)"
+        ],
+        "rows": [
+          [
+            "A",
+            1000000,
+            5000000
+          ],
+          [
+            "B",
+            9000000,
+            18000000
+          ]
+        ]
+      },
+      "pitfall": "Không lấy trung bình các tỷ lệ khi mẫu số giữa nhóm khác nhau.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thiết kế Dashboard theo câu hỏi kinh doanh · Đối chiếu kết quả",
+        "labels": [
+          "ROAS A",
+          "ROAS B",
+          "ROAS gộp"
+        ],
+        "values": [
+          5,
+          2,
+          2.3
+        ],
+        "unit": "lần",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 5 · Thử nghiệm, báo cáo và đề xuất",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tỷ lệ gộp",
+            "meaning": "Tỷ lệ tính lại từ tổng tử số và tổng mẫu số của các nhóm phù hợp."
+          },
+          {
+            "term": "Bộ lọc",
+            "meaning": "Điều kiện giới hạn dữ liệu đang xem; cần áp dụng nhất quán cho những chỉ số được so sánh."
+          }
+        ],
+        "explanation": "Có thể hiểu trọng số bằng quy mô tiền chi: kênh B dùng 90% ngân sách nên ảnh hưởng đến ROAS tổng nhiều hơn A. Lấy trung bình 5 và 2 lại ngầm coi hai kênh có vai trò ngang nhau, dù tiền chi khác nhau gấp chín lần. Khi chưa quen trọng số, cứ cộng doanh thu, cộng chi rồi chia là cách dễ kiểm tra nhất. Luôn giữ bảng số gốc ngay cạnh thẻ tỷ lệ để người khác tái tính được.",
+        "question": "Nếu báo cáo lọc chỉ còn kênh A, ROAS nên hiển thị 2,3 hay 5?",
+        "hint": "Doanh thu và chi đều phải theo cùng phạm vi lọc.",
+        "answer": "Hiển thị 5 = 5.000.000/1.000.000. 2,3 là ROAS toàn bộ A+B; chỉ giữ số đó nếu thẻ được ghi rõ là tổng toàn shop và không chịu bộ lọc."
+      }
+    },
+    {
+      "id": "marketing-23",
+      "title": "Data Storytelling — Trình bày kết luận có bằng chứng và đề xuất kiểm chứng được",
+      "heading": "Tách quan sát, giả thuyết và đề xuất trong báo cáo.",
+      "intro": "Doanh thu tăng cùng lúc với ngân sách quảng cáo. Có thể viết “quảng cáo giúp tăng doanh thu 20%” không?",
+      "goals": [
+        "Tách quan sát, giả thuyết và đề xuất trong báo cáo.",
+        "Viết một đoạn kết luận ba câu gồm phát hiện, giới hạn và hành động."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Tách quan sát, giả thuyết và đề xuất trong báo cáo.\n\nMột nhận xét tốt nêu số thay đổi, kỳ so sánh, phạm vi và giới hạn; sau đó mới đề xuất hành động. Tránh dùng “do” khi dữ liệu chỉ cho thấy hai biến cùng thay đổi.\n\nĐề xuất cần có người phụ trách, thời gian, chỉ số đánh giá và điều kiện dừng. Nếu dữ liệu chưa đủ, hành động hợp lý có thể là kiểm tra tracking hoặc chạy thử nghiệm, thay vì tăng ngân sách ngay."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Doanh thu tăng cùng lúc với ngân sách quảng cáo. Có thể viết “quảng cáo giúp tăng doanh thu 20%” không?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: doanh thu tăng 20%, ngân sách tăng 50%; ROAS giảm từ 5 xuống 4.\n\nBước 2: viết quan sát: “Trong hai kỳ so sánh, doanh thu tăng 10 triệu đồng khi chi tăng 5 triệu; hiệu quả doanh thu trên chi giảm 20%.” Kiểm tra thêm giá, mùa vụ, khách cũ và tồn kho.\n\nBước 3: giao người vận hành đối soát theo kênh, đề xuất thử nghiệm ngân sách với giới hạn chi và tiêu chí đóng góp. Chỉ kết luận tác động khi thiết kế và dữ liệu cho phép."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Viết một đoạn kết luận ba câu gồm phát hiện, giới hạn và hành động.\n\nLời giải tham khảo: ROAS ghi nhận giảm từ 5 xuống 4 dù doanh thu tăng 20%. So sánh hai kỳ chưa loại được mùa vụ hoặc thay đổi cơ cấu khách. Người phụ trách quảng cáo cần đối soát theo kênh và chạy thử có giới hạn trước lần tăng chi tiếp theo."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Doanh thu tăng cùng lúc với ngân sách quảng cáo. Có thể viết “quảng cáo giúp tăng doanh thu 20%” không?",
+        "answer": "Mức tăng đồng thời không chứng minh quan hệ nhân quả.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Viết kết luận có bằng chứng và đề xuất kiểm chứng được · Dữ liệu giả lập",
+        "columns": [
+          "Kỳ",
+          "Doanh thu (đ)",
+          "Ngân sách quảng cáo (đ)"
+        ],
+        "rows": [
+          [
+            "Trước",
+            50000000,
+            10000000
+          ],
+          [
+            "Sau",
+            60000000,
+            15000000
+          ]
+        ]
+      },
+      "pitfall": "Mức tăng đồng thời không chứng minh quan hệ nhân quả.",
+      "visual": {
+        "kind": "bars",
+        "title": "Viết kết luận có bằng chứng và đề xuất kiểm chứng được · Đối chiếu kết quả",
+        "labels": [
+          "ROAS trước",
+          "ROAS sau"
+        ],
+        "values": [
+          5,
+          4
+        ],
+        "unit": "lần",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 5 · Thử nghiệm, báo cáo và đề xuất",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Quan sát",
+            "meaning": "Điều dữ liệu trực tiếp cho thấy trong phạm vi được đo."
+          },
+          {
+            "term": "Giả thuyết",
+            "meaning": "Một cách giải thích cần thêm kiểm tra, chưa phải kết luận về nguyên nhân."
+          }
+        ],
+        "explanation": "Dùng khuôn câu ngắn: “Chúng ta thấy…; hiện chưa biết…; bước tiếp theo là…”. Ví dụ, dữ liệu cho thấy ROAS giảm; chưa biết do giá quảng cáo, tệp khách hay giá trị đơn; bước tiếp theo là tách các thành phần và kiểm tra tracking. Mỗi câu nên có số hoặc hành động cụ thể. Không cần cố đưa ra đề xuất mạnh khi thiếu dữ liệu. Một đề xuất kiểm tra rõ người phụ trách và thời hạn thường giúp đội vận hành hơn câu “cần tối ưu quảng cáo”.",
+        "question": "“ROAS giảm vì đội quảng cáo chọn sai khách” là quan sát hay giả thuyết?",
+        "hint": "Bảng chỉ có doanh thu và ngân sách, chưa có đặc điểm khách.",
+        "answer": "Là giả thuyết về nguyên nhân. Có thể viết: ROAS giảm từ 5 xuống 4; cần kiểm tra cơ cấu khách và chi phí trước khi kết luận về cách chọn đối tượng."
+      }
+    },
+    {
+      "id": "marketing-24",
+      "title": "Capstone Project: Analytics Brief & Analysis Plan — Dự án tổng hợp: xác định đề bài và lập kế hoạch phân tích",
+      "heading": "Xây kế hoạch phân tích trước khi tính chỉ số cho dự án cuối khóa.",
+      "intro": "Chủ shop muốn chọn kênh để thử tăng ngân sách tháng tới. Bạn sẽ nhận những nguồn nào và kiểm tra gì?",
+      "goals": [
+        "Xây kế hoạch phân tích trước khi tính chỉ số cho dự án cuối khóa.",
+        "Nộp brief, sơ đồ nối dữ liệu và danh sách năm kiểm tra bắt buộc."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Xây kế hoạch phân tích trước khi tính chỉ số cho dự án cuối khóa.\n\nDự án gồm ba bài: nhận đề bài, đối soát nguồn và tổng hợp đề xuất. Dùng bộ dữ liệu chiến dịch trong bài tổng hợp cuối khóa cho phần tính hiệu quả; bảng dưới đây là bảng kế hoạch đối soát riêng, không cộng gộp vào doanh thu của bài cuối.\n\nSản phẩm gồm brief, sơ đồ dữ liệu, từ điển chỉ số, bảng tính tái lập kết quả và bản trình bày ngắn. Ghi rõ dữ liệu mô phỏng và các giả định khi không có lịch sử khách hàng hoặc nhóm đối chứng."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Chủ shop muốn chọn kênh để thử tăng ngân sách tháng tới. Bạn sẽ nhận những nguồn nào và kiểm tra gì?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: viết quyết định chọn kênh để thử tăng chi, không cam kết dự báo lợi nhuận. Chốt kỳ, ngày hoàn tất nguồn và định nghĩa đơn hợp lệ.\n\nBước 2: xác định đơn hàng nối chi tiết theo order_id; tổng hợp doanh thu về ngày–chiến dịch trước khi nối chi phí. 360 dòng sản phẩm không phải 360 đơn.\n\nBước 3: lập checklist trùng, đơn hủy, thiếu mã chiến dịch và tổng chi. Chỉ sau khi ký xác nhận số tổng mới tính CAC, ROAS và đóng góp."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Nộp brief, sơ đồ nối dữ liệu và danh sách năm kiểm tra bắt buộc.\n\nLời giải tham khảo: Brief nêu người duyệt, kỳ, ngân sách thử và tiêu chí đóng góp. Sơ đồ thể hiện mức dữ liệu trước/sau tổng hợp. Năm kiểm tra: khóa đơn, bản ghi trùng, đơn hủy/hoàn, mã chiến dịch không khớp, tổng tiền trước/sau nối."
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Chủ shop muốn chọn kênh để thử tăng ngân sách tháng tới. Bạn sẽ nhận những nguồn nào và kiểm tra gì?",
+        "answer": "Không ghép các bảng minh họa ở các bài khác nhau thành một báo cáo khi phạm vi không trùng khớp.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Dự án: nhận đề bài và lập kế hoạch phân tích · Dữ liệu giả lập",
+        "columns": [
+          "Nguồn dự kiến",
+          "Số dòng",
+          "Số khóa chiến dịch"
+        ],
+        "rows": [
+          [
+            "Chi quảng cáo ngày–chiến dịch",
+            60,
+            3
+          ],
+          [
+            "Đơn hàng",
+            240,
+            3
+          ],
+          [
+            "Chi tiết sản phẩm",
+            360,
+            3
+          ]
+        ]
+      },
+      "pitfall": "Không ghép các bảng minh họa ở các bài khác nhau thành một báo cáo khi phạm vi không trùng khớp.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dự án: nhận đề bài và lập kế hoạch phân tích · Đối chiếu kết quả",
+        "labels": [
+          "Quảng cáo",
+          "Đơn hàng",
+          "Chi tiết"
+        ],
+        "values": [
+          60,
+          240,
+          360
+        ],
+        "unit": "dòng",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 6 · Dự án phân tích thực tế",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Sản phẩm bàn giao",
+            "meaning": "Tệp hoặc tài liệu người nhận có thể dùng và kiểm tra, không chỉ là kết luận miệng."
+          },
+          {
+            "term": "Phạm vi dự án",
+            "meaning": "Những câu hỏi, kỳ và nguồn dữ liệu được nhận xử lý; phần ngoài phạm vi phải được nêu rõ."
+          }
+        ],
+        "explanation": "Chia dự án thành những lần hoàn thành nhỏ: xác nhận brief, nhận dữ liệu, kiểm tra, tính chỉ số, viết kết luận rồi bàn giao. Ở mỗi lần, ghi điều kiện để chuyển bước. Chẳng hạn chỉ tính hiệu quả kênh khi đã giải thích tổng chi sau nối; chưa cần chờ dashboard đẹp. Người mới có thể hoàn thành bằng bảng tính trước, sau đó mới tái lập bằng SQL. Giá trị của dự án nằm ở cách kiểm tra và giải thích quyết định, không nằm ở số công cụ sử dụng.",
+        "question": "Có 240 dòng đơn và 360 dòng chi tiết sản phẩm. Có thể nói hệ thống thiếu 120 đơn không?",
+        "hint": "Hai bảng có cùng đơn vị dữ liệu không?",
+        "answer": "Không. Một đơn có thể có nhiều dòng sản phẩm. Cần so khóa đơn duy nhất và các đơn không khớp giữa hai bảng; hiệu số dòng không trực tiếp là số đơn thiếu."
+      }
+    },
+    {
+      "id": "marketing-25",
+      "title": "Capstone Project: Revenue Reconciliation & Data Limitations — Dự án tổng hợp: đối soát doanh thu và nêu giới hạn dữ liệu",
+      "heading": "Hoàn thành biên bản đối soát trước khi đưa ra khuyến nghị.",
+      "intro": "Nền tảng quảng cáo báo 12 triệu đồng doanh thu, trong khi sổ đơn sau hoàn chỉ có 9 triệu. Báo cáo nên dùng số nào?",
+      "goals": [
+        "Hoàn thành biên bản đối soát trước khi đưa ra khuyến nghị.",
+        "Với chi quảng cáo 3 triệu, tính ROAS theo hai nguồn và viết một chú thích báo cáo."
+      ],
+      "sections": [
+        {
+          "title": "Khái niệm và cách áp dụng",
+          "text": "Hoàn thành biên bản đối soát trước khi đưa ra khuyến nghị.\n\nChênh lệch giữa nguồn bán hàng và nền tảng quảng cáo có thể do quy tắc ghi nhận, cửa sổ chuyển đổi, múi giờ và cập nhật muộn. Đối soát không có nghĩa ép hai nguồn bằng nhau; cần giải thích phần chênh và chọn nguồn chuẩn cho từng chỉ số.\n\nBài này là một tình huống kiểm tra độc lập của dự án. Dùng sổ đơn làm nguồn doanh thu đã thanh toán sau hoàn trong phạm vi giả định; báo cáo nền tảng chỉ dùng để so sánh quy tắc ghi nhận."
+        },
+        {
+          "title": "Tình huống và dữ liệu thực hành",
+          "text": "Nền tảng quảng cáo báo 12 triệu đồng doanh thu, trong khi sổ đơn sau hoàn chỉ có 9 triệu. Báo cáo nên dùng số nào?\n\nDữ liệu dưới đây được biên soạn cho shop áo thun Mầm. Tải CSV, tính bằng bảng tính hoặc SQL rồi đối chiếu với lời giải ở mục tiếp theo."
+        },
+        {
+          "title": "Phân tích từng bước",
+          "text": "Bước 1: doanh thu sổ đơn hợp lệ = 11.000.000 − 1.000.000 − 1.000.000 = 9.000.000đ. Quy ước các nhóm loại trừ không chồng lặp.\n\nBước 2: chênh với nền tảng = 3.000.000đ, bằng 33,33% doanh thu sổ đơn. Kiểm tra cửa sổ chuyển đổi và đơn bị nhiều nền tảng cùng nhận công; không tự chọn một nguyên nhân khi thiếu dữ liệu.\n\nBước 3: dùng 9 triệu cho báo cáo doanh thu sau hoàn trong bài, giữ 12 triệu ở cột nền tảng cùng chú thích. Khi dùng dữ liệu bài tổng hợp tiếp theo, áp dụng lại kiểm tra trên chính bảng của bài đó."
+        },
+        {
+          "title": "Bài tập tự làm và lời giải",
+          "text": "Yêu cầu: Với chi quảng cáo 3 triệu, tính ROAS theo hai nguồn và viết một chú thích báo cáo.\n\nLời giải tham khảo: ROAS sổ đơn = 3; ROAS nền tảng = 4. Chú thích: “Doanh thu sổ đơn sau hủy/hoàn, theo kỳ đã chốt; doanh thu nền tảng theo quy tắc ghi nhận riêng, chưa đối soát ở mức đơn. Không cộng doanh thu ghi nhận của các nền tảng.”"
+        }
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Nền tảng quảng cáo báo 12 triệu đồng doanh thu, trong khi sổ đơn sau hoàn chỉ có 9 triệu. Báo cáo nên dùng số nào?",
+        "answer": "Không cộng các khoản hủy và hoàn nếu cùng một giao dịch đã được loại hai lần.",
+        "description": "Dừa cùng Sếp Dưa phân tích dữ liệu của shop Mầm"
+      },
+      "table": {
+        "caption": "Dự án: đối soát doanh thu và công bố giới hạn dữ liệu · Dữ liệu giả lập",
+        "columns": [
+          "Nguồn / bước đối soát",
+          "Giá trị (đ)"
+        ],
+        "rows": [
+          [
+            "Doanh thu thô sổ đơn",
+            11000000
+          ],
+          [
+            "Đơn hủy cần loại",
+            1000000
+          ],
+          [
+            "Hoàn tiền cần trừ",
+            1000000
+          ],
+          [
+            "Doanh thu nền tảng ghi nhận",
+            12000000
+          ]
+        ]
+      },
+      "pitfall": "Không cộng các khoản hủy và hoàn nếu cùng một giao dịch đã được loại hai lần.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dự án: đối soát doanh thu và công bố giới hạn dữ liệu · Đối chiếu kết quả",
+        "labels": [
+          "Sổ đơn sau hoàn",
+          "Nền tảng ghi nhận"
+        ],
+        "values": [
+          9000000,
+          12000000
+        ],
+        "unit": "đ",
+        "note": "Đọc cùng bảng nguồn và lời giải. Đây là số liệu minh họa, không phải kết quả doanh nghiệp thực tế."
+      },
+      "category": "Phần 6 · Dự án phân tích thực tế",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Doanh thu sau hoàn",
+            "meaning": "Doanh thu sau khi xử lý các khoản hủy, hoàn theo quy tắc và kỳ đã chốt."
+          },
+          {
+            "term": "Nguồn chuẩn",
+            "meaning": "Nguồn được chọn làm căn cứ cho một chỉ số cụ thể; không nhất thiết đúng cho mọi loại chỉ số."
+          }
+        ],
+        "explanation": "Khi hai nguồn khác nhau, đừng vội sửa một số để trông khớp. Trước tiên viết nguồn A đang đo gì và nguồn B đang đo gì. Sổ đơn có thể theo ngày thanh toán, trong khi nền tảng theo ngày tương tác quảng cáo; một đơn cũng có thể bị nhiều nền tảng cùng nhận công. Với dữ liệu hiện tại chỉ có thể ghi các khả năng cần kiểm tra, chưa thể phân bổ chính xác 3 triệu chênh lệch cho từng nguyên nhân. Giữ cả hai con số với nhãn rõ sẽ minh bạch hơn.",
+        "question": "ROAS theo nền tảng là 4 còn theo sổ đơn là 3. Có nên chọn 4 vì đẹp hơn để đưa vào đề xuất?",
+        "hint": "Chọn số theo câu hỏi kinh doanh và định nghĩa, không theo mức cao thấp.",
+        "answer": "Không. Báo cáo dùng doanh thu sau hoàn theo sổ đơn phải dùng ROAS 3 trong giả định của bài. Có thể đặt ROAS nền tảng 4 bên cạnh với chú thích quy tắc ghi nhận và phần chênh chưa đối soát."
       }
     },
     {
       "id": "marketing-13",
-      "title": "Marketing Analytics Case Study",
+      "title": "Marketing Analytics Case Study — Bài toán phân tích Marketing tổng hợp",
       "heading": "Ghép dữ liệu, phân tích và đề xuất thành một dự án",
       "intro": "Mầm có ngân sách để thử mở rộng một kênh bán áo. Dừa tổng hợp chi phí và đóng góp 90 ngày của hai nhóm khách đủ thời gian quan sát trước khi đưa đề xuất.",
       "sections": [
@@ -975,6 +2265,23 @@
           2.8
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và phần lời giải; kết quả quan sát không tự chứng minh quan hệ nhân quả."
+      },
+      "category": "Phần 6 · Dự án phân tích thực tế",
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Đóng góp sau thu hút",
+            "meaning": "Đóng góp trước thu hút trừ chi phí thu hút trong cùng phạm vi."
+          },
+          {
+            "term": "Trần thử ngân sách",
+            "meaning": "Mức chi thêm tối đa được đồng ý cho lần thử; không tự bảo đảm kết quả đủ chính xác về thống kê."
+          }
+        ],
+        "explanation": "Đọc bài cuối theo ba lớp. Lớp số học: kiểm tra CAC và đóng góp/khách. Lớp quyết định: B đang có kết quả quan sát tốt hơn, nên là ứng viên cho thử nghiệm. Lớp giới hạn: kết quả quá khứ và quy tắc quy gán chưa nói chắc phần chi thêm sẽ hiệu quả. Trong bản bàn giao, dành riêng một đoạn cho dữ liệu còn thiếu và thời điểm đánh giá lại. Sau thử, cần chờ đủ cửa sổ 90 ngày để so đóng góp thay vì so khách mới một tuần với khách đã theo dõi ba tháng.",
+        "question": "Nếu thêm 2 triệu cho B và thu hút 10 khách mới, CAC phần thử là bao nhiêu? Có thể mặc định đóng góp/khách vẫn là 350.000đ không?",
+        "hint": "Tính riêng tiền và khách của phần thử; giá trị 350.000đ là quan sát của nhóm cũ.",
+        "answer": "CAC phần thử = 2.000.000/10 = 200.000đ/khách. Không mặc định đóng góp giữ 350.000đ; cần theo dõi nhóm mới đủ 90 ngày, cùng định nghĩa và kiểm tra hoàn hàng. CAC tăng chưa tự quyết định có nên dừng nếu giá trị khách cũng thay đổi."
       }
     }
   ],

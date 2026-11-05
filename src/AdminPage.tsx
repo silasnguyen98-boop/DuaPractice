@@ -1,3 +1,6 @@
+import AdminLessonFeedback from './AdminLessonFeedback'
+import AdminPromoCodes from './AdminPromoCodes'
+import AdminLessonContent from './AdminLessonContent'
 import AdminWorldEvents from './AdminWorldEvents'
 import AdminCommunityMissions from './AdminCommunityMissions'
 import AdminGiftCampaigns from './AdminGiftCampaigns'
@@ -16,12 +19,15 @@ import { ArrowLeft, ArrowRight, RefreshCw, ShieldCheck, LayoutDashboard, Users, 
 import { useAuth } from './authState'
 import AdminUsers from './AdminUsers'
 const features = [
+  { id: 'lesson-feedback', title: 'Phản hồi bài học', description: 'Xem đánh giá sao và xử lý góp ý của từng bài tự học.', icon: BookOpen },
+  { id: 'lesson-content', title: 'Nội dung tự học', description: 'Chỉnh sửa nội dung từng bài học của các lớp tự học.', icon: BookOpen },
   { id: 'world-events', title: 'Sự kiện bản đồ', description: 'Tạo sự kiện, chọn trang trí và hẹn lịch hiển thị trên bản đồ.', icon: Bell },
   { id: 'overview', title: 'Tổng quan', description: 'Theo dõi lớp học, học viên và các yêu cầu cần xử lý.', icon: LayoutDashboard },
   { id: 'courses', title: 'Lớp học', description: 'Quản lý thông tin, minh họa, học phí và quyền vào học của tất cả lớp.', icon: BookOpen },
   { id: 'pending', title: 'Chờ duyệt', description: 'Xử lý yêu cầu ghi danh đang chờ từ tất cả lớp học.', icon: GraduationCap },
+  { id: 'promo-codes', title: 'Mã quà tặng', description: 'Tạo mã quà tặng theo thời hạn và giới hạn số lượt nhận.', icon: ShieldCheck },
   { id: 'pro-claims', title: 'Link nhận quà', description: 'Tạo, xuất bản link nhận gói tài khoản và duyệt các yêu cầu claim.', icon: ShieldCheck },
-  { id: 'community-missions', title: 'Nhiệm vụ cộng đồng', description: 'Duyệt bài chia sẻ Threads và tặng Plus 30 ngày.', icon: ShieldCheck },
+  { id: 'community-missions', title: 'Nhiệm vụ cộng đồng', description: 'Cấp Plus 14 + 16 ngày cho feedback và xem lịch sử sự kiện Threads.', icon: ShieldCheck },
   { id: 'enrollments', title: 'Ghi danh', description: 'Duyệt yêu cầu, cấp quyền học và theo dõi học viên trong từng lớp.', icon: GraduationCap },
   { id: 'resources', title: 'Tài nguyên', description: 'Quản lý dataset, cheatsheet, sách, hướng dẫn và các liên kết xem hoặc tải.', icon: BookOpen },
   { id: 'notifications', title: 'Thông báo', description: 'Soạn và gửi thông báo trên chuông cho mọi người.', icon: Bell },
@@ -84,11 +90,14 @@ export default function AdminPage() {
     {active === 'overview' && <>{error ? <p className="auth-error" role="alert">{error}</p> : counts ? <section className="admin-stats" aria-label="Tổng quan người dùng">{[['Tổng người dùng', (counts.guest || 0) + (counts.plus || 0) + (counts.student || 0) + (counts.admin || 0)], ['Lớp học', overview?.summary?.courses ?? 0], ['Chờ duyệt', overview?.summary?.pending ?? 0], ['Người học hoạt động · 7 ngày', overview?.summary?.activeLearners ?? 0]].map(([label, count]) => <article className="admin-stat" key={label}><span>{label}</span><strong>{label === 'Chờ duyệt' ? <a href="/admin?tab=pending" aria-label={`${count} yêu cầu chờ duyệt`}>{count}</a> : count}</strong></article>)}</section> : <LoadingScreen compact message="Đang tải tổng quan…"/>}
       {overview?.userGrowth && <AdminUserGrowth data={overview.userGrowth}/>}
       <section className="admin-shortcuts" aria-label="Truy cập nhanh">{features.filter(feature => ['courses','pending','pro-claims','users'].includes(feature.id)).map(({id, title, description, icon: Icon}) => <a key={id} href={featurePath(id)} onClick={event => navigate(event, id)}><Icon size={22} aria-hidden="true"/><div><h2>{title}</h2><p>{description}</p></div><ArrowRight size={18} aria-hidden="true"/></a>)}</section><div className="admin-overview-grid"><section className="admin-panel"><header className="admin-panel-heading"><div><h2>Lớp học đang được quan tâm</h2><p>Sắp xếp theo số người đã được cấp quyền học.</p></div></header>{overview?.popular?.length?<ol className="admin-popular-list">{overview.popular.map((c,i)=><li key={c.course}><span className="admin-rank">{i+1}</span><div><a href={`/admin?tab=enrollments&course=${encodeURIComponent(c.course)}`}>{c.title}</a><small>{c.approved.toLocaleString('vi-VN')} người tham gia{c.pending?` · ${c.pending} chờ duyệt`:''}</small></div><ArrowRight size={16}/></li>)}</ol>:<p className="admin-empty">Chưa có dữ liệu ghi danh.</p>}</section><section className="admin-panel"><header className="admin-panel-heading"><div><h2>Hoạt động quản trị gần đây</h2><p>Những thay đổi mới nhất trên hệ thống.</p></div></header>{overview?.recent?.length?<ul className="admin-recent-list">{overview.recent.map(e=><li key={e.id}><strong>{adminActionLabels[e.action]??e.action}</strong><span>{e.actor} · {new Date(e.createdAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</span></li>)}</ul>:<p className="admin-empty">Chưa ghi nhận thao tác quản trị.</p>}<a className="admin-text-link" href="/admin?tab=administration" onClick={event=>navigate(event,'administration')}>Xem nhật ký<ArrowRight size={15}/></a></section></div></>}
+    {active === 'lesson-feedback' && <AdminLessonFeedback/>}
+    {active === 'lesson-content' && <AdminLessonContent/>}
     {active === 'courses' && <AdminCourses reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'pending' && <AdminPendingEnrollments reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'enrollments' && <AdminEnrollments reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'resources' && <AdminResources reload={version}/>}
     {active === 'notifications' && <AdminNotifications reload={version}/>}
+    {active === 'promo-codes' && <AdminPromoCodes reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'pro-claims' && <AdminGiftCampaigns reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'world-events' && <AdminWorldEvents reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'community-missions' && <AdminCommunityMissions reload={version} onChanged={()=>setVersion(value=>value+1)}/>}

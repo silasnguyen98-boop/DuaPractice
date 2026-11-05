@@ -1,3 +1,4 @@
+import useEditableLessons from './useEditableLessons'
 import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
 import { useState } from 'react'
 import katex from 'katex'
@@ -22,10 +23,11 @@ const glossary = [
   ['Data leakage', 'Dùng thông tin chưa được phép có lúc dự đoán hoặc để dữ liệu đánh giá ảnh hưởng đến việc học.'],
 ]
 export default function MlLab({onLanguage,onSection}: {onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}) {
+  const editedLessons = useEditableLessons('theory/machine-learning', mlLessons)
   const { entries } = useLearningProgress()
-  const [activeId, setActiveId] = useState(() => initialLesson('theory/machine-learning', mlLessons, entries))
-  const index=mlLessons.findIndex(item=>item.id===activeId)
-  const lesson=mlLessons[index]
+  const [activeId, setActiveId] = useState(() => initialLesson('theory/machine-learning', editedLessons, entries))
+  const index=editedLessons.findIndex(item=>item.id===activeId)
+  const lesson=editedLessons[index]
   function select(id:string) {
     setActiveId(id)
     const params=new URLSearchParams(window.location.search)
@@ -34,7 +36,7 @@ export default function MlLab({onLanguage,onSection}: {onLanguage:(language:Lear
     window.scrollTo({top:0,behavior:'auto'})
   }
   return <div className="app-shell ai-shell ai-docs-shell ai-sharing-shell ml-shell">
-    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>Machine Learning nền tảng</span><span>{index+1}/{mlLessons.length}</span></div><KnowledgeTopicNav topics={topics} selected={topics[index]} onSelect={select}/></aside>
+    <aside className="sidebar ai-sidebar"><div className="sidebar-heading"><span>Machine Learning nền tảng</span><span>{index+1}/{editedLessons.length}</span></div><KnowledgeTopicNav topics={editedLessons.map(({id,title,category})=>({id,title,category}))} selected={lesson} onSelect={select}/></aside>
     <main className="main-area"><AppNavigation language="machine-learning" section="knowledge" onLanguage={onLanguage} onSection={onSection} trail={lesson.category}/>
       <div className="ai-mobile-lesson-picker"><label htmlFor="ml-lesson">Machine Learning · Chọn bài</label><select id="ml-lesson" value={activeId} onChange={e=>select(e.target.value)}>{groups.map(group=><optgroup key={group} label={group}>{topics.filter(item=>item.category===group).map(item=><option key={item.id} value={item.id}>{item.id.slice(-2)} · {item.title}</option>)}</optgroup>)}</select></div>
       <div className="ai-docs-layout"><article className="ai-doc-article" key={activeId}>
@@ -49,8 +51,8 @@ export default function MlLab({onLanguage,onSection}: {onLanguage:(language:Lear
         </section>)}
         <section className="ai-doc-section" id="ml-visual"><h2>Khám phá trực quan</h2><MlVisual key={activeId} lesson={index}/></section>
         <section className="ai-doc-section" id="ml-worked"><h2>{lesson.worked.title}</h2><ol className="stat-worked-steps">{lesson.worked.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
-        <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(mlLessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{mlLessons[index-1]?.title??'Bắt đầu Machine Learning'}</span></button><button disabled={index===mlLessons.length-1} onClick={()=>select(mlLessons[index+1].id)}><span><small>Bài tiếp</small>{mlLessons[index+1]?.title??'Hoàn thành Machine Learning'}</span><ArrowRight size={16}/></button></nav>
-      <TheoryProgress course="theory/machine-learning" lesson={activeId} /></article></div>
+        <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(editedLessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{editedLessons[index-1]?.title??'Bắt đầu Machine Learning'}</span></button><button disabled={index===editedLessons.length-1} onClick={()=>select(editedLessons[index+1].id)}><span><small>Bài tiếp</small>{editedLessons[index+1]?.title??'Hoàn thành Machine Learning'}</span><ArrowRight size={16}/></button></nav>
+      <TheoryProgress course="theory/machine-learning" lesson={activeId} onComplete={() => { const next = editedLessons[index + 1]; if (next) select(next.id) }} /></article></div>
     </main>
   </div>
 }

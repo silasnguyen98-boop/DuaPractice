@@ -1,0 +1,48 @@
+{
+  "id": "thinking-course-merge-v1",
+  "source": "theory/data-mindset",
+  "target": "theory/data-driven",
+  "title": "Data Mindset & Data-Driven",
+  "mapping": {
+    "theory/data-mindset": {
+      "mindset-01": "data-driven-01",
+      "mindset-02": "data-driven-04",
+      "mindset-03": "mindset-03",
+      "mindset-04": "mindset-04",
+      "mindset-05": "data-driven-17",
+      "mindset-06": "data-driven-15",
+      "mindset-07": "mindset-07",
+      "mindset-08": "mindset-08",
+      "mindset-09": "mindset-09",
+      "mindset-10": "data-driven-09",
+      "mindset-11": "mindset-11",
+      "mindset-12": "mindset-12",
+      "mindset-13": "data-driven-16",
+      "mindset-14": "mindset-14",
+      "mindset-15": "data-driven-19"
+    },
+    "theory/data-driven": {
+      "data-driven-01": "data-driven-01",
+      "data-driven-02": "data-driven-01",
+      "data-driven-03": "data-driven-01",
+      "data-driven-04": "data-driven-04",
+      "data-driven-05": "data-driven-04",
+      "data-driven-06": "data-driven-15",
+      "data-driven-07": "data-driven-09",
+      "data-driven-08": "data-driven-09",
+      "data-driven-09": "data-driven-09",
+      "data-driven-10": "data-driven-10",
+      "data-driven-11": "data-driven-11",
+      "data-driven-12": "data-driven-12",
+      "data-driven-13": "data-driven-13",
+      "data-driven-14": "data-driven-14",
+      "data-driven-15": "data-driven-15",
+      "data-driven-16": "data-driven-16",
+      "data-driven-17": "data-driven-17",
+      "data-driven-18": "data-driven-18",
+      "data-driven-19": "data-driven-19",
+      "data-driven-20": "data-driven-20",
+      "data-driven-21": "data-driven-21"
+    }
+  }
+}

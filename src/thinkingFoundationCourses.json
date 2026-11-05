@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "theory/data-storytelling",
+    "slug": "data-storytelling",
+    "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
+    "description": "Từ yêu cầu của quản lý đến một báo cáo dễ hiểu: đọc bảng, chọn thông điệp, viết slide và email có bước tiếp theo.",
+    "introduction": {
+      "title": "Cùng Dừa làm báo cáo đầu tiên cho Dưa Home",
+      "paragraphs": [
+        "Bạn vừa vào làm analyst ở Dưa Home, cửa hàng bán đồ dùng gia đình qua web và tại cửa hàng. Dưa là quản lý, thường hỏi những câu ngắn như “doanh thu giảm ở đâu?” hoặc “nên kiểm tra ca nào trước?”. Bạn cùng Dừa biến các câu hỏi đó thành báo cáo có thể dùng để giao việc.",
+        "Không cần biết công cụ vẽ chart hay kỹ thuật thống kê trước. Trong ba bài đầu, bạn tập hiểu yêu cầu và viết một thông điệp. Ba bài tiếp giải thích bằng chứng và cách vẽ. Sau đó chuyển kết quả thành slide, email, trả lời phản biện và hoàn thiện báo cáo cuối khóa.",
+        "Mỗi bài bắt đầu từ công việc, chỉ cách đọc từng dòng bảng, giải phép tính rồi viết câu trả lời cho Dưa. Các báo cáo là những lần phân tích riêng của cùng cửa hàng; không cần ghép số ở các bài thành một bộ dữ liệu. Thuật ngữ tiếng Anh được giải thích khi xuất hiện.",
+        "Các tình huống và số liệu được biên soạn cho mục đích học tập. Bạn có thể đọc theo thứ tự và dùng các câu trả lời mẫu làm điểm bắt đầu cho báo cáo của mình."
+      ]
+    },
+    "chapters": [
+      "1. Từ yêu cầu đến thông điệp",
+      "2. Giải thích và trình bày bằng chứng",
+      "3. Từ biểu đồ đến slide và email",
+      "4. Kiểm tra kết luận và hoàn thiện báo cáo"
+    ],
+    "lessons": [
+      {
+        "id": "story-01",
+        "title": "Có nhiều con số, nên báo điều gì trước?",
+        "category": "1. Từ yêu cầu đến thông điệp",
+        "intro": "Cùng Dừa chọn thông tin để Dưa quyết định nơi kiểm tra.",
+        "goals": [
+          "Nói rõ Dưa cần quyết định gì từ bảng đơn hàng.",
+          "Chọn thông tin mở đầu và nêu dữ liệu cần xem thêm."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Bạn vừa vào làm analyst, tức người giúp đội đọc dữ liệu và trả lời câu hỏi công việc. Khi Dưa gửi một bảng đơn hàng, việc đầu tiên là hỏi: anh cần dùng báo cáo để quyết định điều gì? Nếu anh chỉ cần chọn nơi kiểm tra sáng nay, hãy giúp anh chọn nơi đó trước. Bạn chưa cần trình bày tất cả những gì có thể tính từ bảng."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Sáng thứ Hai, Dưa phụ trách vận hành kiểm tra danh sách 100 đơn của cửa hàng Dưa Home. Tại thời điểm chốt báo cáo, 80 đơn đã hoàn tất, 20 đơn còn nằm ở ba bước dưới đây. Mỗi đơn chỉ thuộc một bước. Dưa chỉ có một buổi để cùng trưởng ca rà soát, nên nhờ Dừa chọn nơi bắt đầu và chuẩn bị danh sách đơn cần xem."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Bắt đầu từ quyết định của người nhận",
+            "text": "Audience là người nhận báo cáo. Dưa phụ trách vận hành cần biết nơi nên kiểm tra; trưởng ca cần danh sách đơn để xử lý; người duyệt tuyển dụng cần khối lượng và thời gian làm việc. Cùng một bảng có thể mở đầu cuộc trao đổi với cả ba người, nhưng chưa đủ để trả lời cả ba quyết định.\n\nỞ đây, bảng là ảnh chụp tình trạng đơn tại một thời điểm. Nó cho thấy đơn đang nằm ở đâu, chưa cho thấy đã nằm đó bao lâu. Vì vậy, ta chọn nơi bắt đầu kiểm tra chứ chưa kết luận nơi đó làm chậm."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Cộng số đơn chưa hoàn tất: 5 + 12 + 3 = 20 đơn. Trong nhóm 100 đơn, phần chưa hoàn tất là 20/100 = 20%.\n\nBước 2 — Tính phần nằm ở đóng gói: 12/20 = 60%. Mẫu số 20 trả lời “trong các đơn đang vướng, bao nhiêu ở đóng gói?”. Nếu chia 12/100 = 12%, ta đang nói về toàn nhóm theo dõi.\n\nBước 3 — Viết câu mở đầu: “Đóng gói có 12 trong 20 đơn đang vướng; em đề xuất kiểm tra bước này trước”. Kèm thời điểm chốt để người nghe biết bảng phản ánh lúc nào.\n\nBước 4 — Nêu việc cần xem tiếp: lấy thời gian chờ của 12 đơn và kiểm tra chúng có đang quá hạn hay vừa mới đến. Kết quả đó mới giúp chọn cách xử lý."
+          },
+          "pitfall": "Đừng chuyển từ “đóng gói có nhiều đơn chờ” sang “cần tuyển thêm người” khi chưa kiểm tra nguyên nhân.",
+          "table": {
+            "caption": "Đơn chưa hoàn tất theo bước",
+            "columns": [
+              "Bước đang vướng",
+              "Số đơn"
+            ],
+            "rows": [
+              [
+                "Xác nhận",
+                5
+              ],
+              [
+                "Đóng gói",
+                12
+              ],
+              [
+                "Bàn giao",
+                3
+              ]
+            ]
+          },
+          "conclusion": "Với quyết định chọn nơi kiểm tra, mở bằng 12/20 đơn đang ở đóng gói. Muốn quyết định thêm người, phải bổ sung khối lượng và thời gian xử lý.",
+          "tableGuide": "Mỗi dòng là một bước mà đơn đang chờ. Dòng “Đóng gói — 12” nghĩa là có 12 đơn chưa hoàn tất đang nằm tại bước đóng gói. Cột “Số đơn” chỉ đếm những đơn đang vướng, nên cộng bảng sẽ được 20, không phải toàn bộ 100 đơn theo dõi. Biểu đồ dùng cột dài hơn cho bước có nhiều đơn chờ hơn.",
+          "application": "Khi nhận một yêu cầu “em làm báo cáo giúp anh”, hãy hỏi thêm: “Sau khi xem, anh cần chọn việc gì?”. Với bảng này, tin nhắn gửi Dưa có thể là: “Em đề xuất mình xem 12 đơn ở đóng gói trước. Em sẽ lấy giờ nhận và hạn giao của từng đơn để anh cùng trưởng ca kiểm tra”. Người nhận biết ngay sẽ dùng báo cáo vào việc gì.",
+          "bridge": "Bạn đã chọn được thông tin phục vụ người nghe. Bài 2 sẽ tập viết thông tin đó thành một câu chính, để người đọc hiểu kết quả trước khi xem bảng."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Anh chỉ có một buổi để kiểm tra quy trình. Em sẽ đưa con số nào lên đầu?",
+          "answer": "Em sẽ đưa 12 đơn đang ở đóng gói lên đầu: đó là 60% trong 20 đơn còn vướng. Em chuẩn bị thêm thời gian chờ từng đơn để anh cùng trưởng ca kiểm tra trong buổi sáng.",
+          "description": "Dưa giao việc cho Dừa: Có nhiều con số, nên báo điều gì trước?"
+        },
+        "visual": {
+          "title": "Đơn chưa hoàn tất theo bước",
+          "unit": "đơn",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Nhìn cột đóng gói: 12 đơn, lớn nhất trong ba bước. Hình chưa cho biết mỗi đơn đã chờ bao lâu.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-02",
+        "title": "Viết một câu để người đọc hiểu kết quả chính",
+        "category": "1. Từ yêu cầu đến thông điệp",
+        "intro": "Cùng Dừa viết một câu chính từ kết quả hai kênh bán.",
+        "goals": [
+          "Tính tổng thay đổi và phần tăng, giảm của từng kênh.",
+          "Viết một câu chính khớp với toàn bộ bảng."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Ở bài trước, bạn chọn thông tin theo quyết định của Dưa. Bây giờ hãy thử gói kết quả vào một câu. Câu “Báo cáo doanh thu theo kênh” mới nói tên tài liệu; người đọc vẫn chưa biết tình hình tốt lên hay xấu đi. Một câu có ích hơn sẽ nói tổng doanh thu thay đổi bao nhiêu và phần thay đổi nằm ở đâu. Câu chính đó thường gọi là key message."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Trong buổi họp kết quả tháng, Dưa hỏi vì sao doanh thu Dưa Home thấp hơn kỳ trước dù cửa hàng vẫn bán tốt. Dừa lấy doanh thu từ đơn đã thanh toán (Paid), chia theo web và cửa hàng. Hai kỳ có cùng độ dài và cùng quy tắc ghi nhận; đây là hai kênh bán của cửa hàng."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Đọc tổng trước, tách các phần sau",
+            "text": "Trước hết nhìn toàn cửa hàng, sau đó nhìn từng kênh. Một kênh giảm không có nghĩa toàn cửa hàng giảm đúng bằng số đó, vì kênh khác có thể tăng bù. Khi viết, cần nối được hai mức: kết quả chung và phần thay đổi của từng nhóm. Đây là phép đối chiếu số học, chưa giải thích vì sao khách mua ít hơn."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính tổng: kỳ trước 120 + 80 = 200 triệu; kỳ này 80 + 90 = 170 triệu. Tổng giảm 30 triệu, tương đương 30/200 = 15%.\n\nBước 2 — Tách chênh lệch: web giảm 80 − 120 = −40 triệu; cửa hàng tăng 90 − 80 = 10 triệu. Kiểm tra −40 + 10 = −30 triệu, khớp thay đổi tổng.\n\nBước 3 — Viết thông điệp: “Doanh thu giảm 15%; web giảm 40 triệu, được cửa hàng bù 10 triệu”. Người đọc biết cả mức giảm chung và nơi cần xem tiếp.\n\nBước 4 — Dùng bảng hai kỳ làm bằng chứng. Chưa thêm câu “do quảng cáo kém” vì bảng chưa có dữ liệu quảng cáo hoặc hành vi mua."
+          },
+          "pitfall": "Chỉ nói web giảm 40 triệu dễ khiến người đọc tưởng toàn công ty cũng giảm 40 triệu. Giữ phần tăng bù của cửa hàng trong lời giải thích.",
+          "table": {
+            "caption": "Thay đổi doanh thu ở hai kênh",
+            "columns": [
+              "Kênh",
+              "Kỳ trước (triệu VND)",
+              "Kỳ này (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Web",
+                120,
+                80
+              ],
+              [
+                "Cửa hàng",
+                80,
+                90
+              ]
+            ]
+          },
+          "conclusion": "Tổng giảm 30 triệu, tương đương 15%. Web giảm 40 triệu và cửa hàng tăng bù 10 triệu; cả hai phần phải khớp với thông điệp chung.",
+          "tableGuide": "Mỗi dòng là một kênh bán. Hai cột tiền là doanh thu kỳ trước và kỳ này, đều tính bằng triệu VND. Dòng web ghi 120 và 80: web giảm 40 triệu. Dòng cửa hàng ghi 80 và 90: cửa hàng tăng 10 triệu. Muốn biết toàn cửa hàng, cộng hai dòng trong từng cột trước khi so hai kỳ.",
+          "application": "Có thể đặt đầu email hoặc đầu slide: “Doanh thu giảm 15%; web giảm 40 triệu, cửa hàng bù 10 triệu”. Phía dưới giữ bảng để Dưa kiểm tra. Nếu Dưa hỏi nguyên nhân, trả lời rằng bạn sẽ xem tiếp số người truy cập, số người mua và tiền mỗi đơn; bảng theo kênh chưa đủ để chọn tăng quảng cáo.",
+          "bridge": "Bạn đã có câu chính đúng với tổng và từng phần. Bài 3 sẽ đặt câu đó vào một đoạn báo cáo có bối cảnh và việc cần làm tiếp."
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Web giảm 40 triệu, vậy mình có thể viết doanh thu công ty giảm 40 triệu không?",
+          "answer": "Không ạ. Tổng chỉ giảm 30 triệu, vì cửa hàng tăng bù 10 triệu. Em sẽ ghi “Doanh thu giảm 15%; web giảm 40 triệu, cửa hàng bù 10 triệu”.",
+          "description": "Dưa giao việc cho Dừa: Viết một câu để người đọc hiểu kết quả chính"
+        },
+        "visual": {
+          "title": "Thay đổi doanh thu ở hai kênh",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "So hai kỳ trong từng kênh: web giảm, cửa hàng tăng. Cộng hai phần thay đổi sẽ ra mức giảm chung.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-03",
+        "title": "Từ một nhận xét đến một đề xuất có thể làm",
+        "category": "1. Từ yêu cầu đến thông điệp",
+        "intro": "Cùng Dừa nối nhận xét với một việc đội hỗ trợ có thể bắt đầu.",
+        "goals": [
+          "Đọc đúng hai cách chia từ cùng số yêu cầu trễ.",
+          "Viết đề xuất nêu rõ việc sẽ kiểm tra tiếp."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Một nhận xét đúng vẫn có thể khiến người đọc hỏi: “Rồi bây giờ làm gì?”. Hãy nối ba ý: đội đang muốn giải quyết việc gì; dữ liệu nào khiến bạn chú ý; bước tiếp theo sẽ tạo thêm thông tin hoặc xử lý việc đó thế nào. Đây là mạch kể của báo cáo. Bạn có thể viết nó bằng ba câu bình thường, không cần thêm ngôn ngữ thuyết trình."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Cuối tuần, trưởng nhóm hỗ trợ đội hỗ trợ Dưa Home nhận phản ánh khách phải chờ lâu. Dưa muốn chọn một nhóm yêu cầu để rà soát trong tuần tới. Dừa tổng hợp số yêu cầu và số xử lý trễ ở ba nhóm. Mỗi yêu cầu thuộc đúng một nhóm, dùng cùng thời hạn xử lý và được ghi nhận trong cùng tuần."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Vì sao cần cả số đếm và tỷ lệ?",
+            "text": "Trong bài này, đếm số yêu cầu trễ để biết khối lượng vấn đề, rồi chia cho tổng yêu cầu của nhóm để biết vấn đề phổ biến đến đâu. “25 trong 50 yêu cầu trễ thuộc thanh toán” và “25 trong 100 yêu cầu thanh toán bị trễ” là hai câu khác nhau. Câu đầu giúp phân bổ việc kiểm tra; câu sau giúp so tỷ lệ giữa các nhóm có quy mô khác nhau."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính tổng trễ: 25 + 20 + 5 = 50 yêu cầu. Thanh toán có 25/50 = 50% tổng số trễ.\n\nBước 2 — Tính tỷ lệ trong nhóm: thanh toán 25/100 = 25%; giao hàng 20/200 = 10%; tài khoản 5/100 = 5%. Thanh toán vừa nhiều yêu cầu trễ nhất vừa có tỷ lệ trễ cao nhất.\n\nBước 3 — Ghép thành đoạn báo cáo: “Đội cần chọn nhóm để kiểm tra trong tuần tới. Thanh toán chiếm một nửa số yêu cầu trễ và có tỷ lệ trễ 25%. Em đề xuất xem lịch sử xử lý của 25 yêu cầu này”.\n\nBước 4 — Chốt đầu việc: Dừa cùng đội thanh toán tách thời gian chờ và thời gian thao tác, báo lại ở cuộc họp kế tiếp. Đây là bước điều tra cụ thể trước khi đề xuất đổi công cụ."
+          },
+          "pitfall": "50% là tỷ trọng của thanh toán trong tổng yêu cầu trễ; 25% là rate trễ của nhóm thanh toán. Không dùng hai số thay cho nhau.",
+          "table": {
+            "caption": "Yêu cầu xử lý trễ trong tuần",
+            "columns": [
+              "Nhóm yêu cầu",
+              "Tổng yêu cầu",
+              "Xử lý trễ"
+            ],
+            "rows": [
+              [
+                "Thanh toán",
+                100,
+                25
+              ],
+              [
+                "Giao hàng",
+                200,
+                20
+              ],
+              [
+                "Tài khoản",
+                100,
+                5
+              ]
+            ]
+          },
+          "conclusion": "Mạch kể kết thúc bằng việc xem lịch sử 25 yêu cầu thanh toán. Bằng chứng giúp chọn nơi kiểm tra; kết quả kiểm tra sẽ giúp chọn giải pháp.",
+          "tableGuide": "Mỗi dòng là một loại yêu cầu khách gửi cho đội hỗ trợ của Dưa Home. “Tổng yêu cầu” gồm cả đúng hạn và trễ; “Xử lý trễ” là một phần nằm trong tổng đó. Dòng thanh toán có 100 yêu cầu, trong đó 25 trễ. Trước khi nhìn biểu đồ số trễ, hãy đọc cả mẫu số để không nhầm nhóm nhiều việc với nhóm có tỷ lệ trễ cao.",
+          "application": "Bản giao việc có thể viết: “Để chọn nơi giảm xử lý trễ tuần tới, em đề xuất kiểm tra thanh toán trước. Nhóm này có 25 trong 50 yêu cầu trễ và tỷ lệ trễ 25%. Em cùng trưởng nhóm sẽ xem thời điểm nhận, chờ và hoàn tất của 25 yêu cầu, rồi báo lại bước nào chiếm nhiều thời gian”. Cách viết này giúp người nhận biết ai sẽ làm gì từ báo cáo.",
+          "bridge": "Bạn đã biết nối dữ liệu với việc cần làm. Trước khi nói vì sao vấn đề xảy ra, bài 4 sẽ tách điều đã quan sát được khỏi cách giải thích còn cần kiểm tra."
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Báo cáo có 50 yêu cầu trễ. Sau khi đọc xong, đội nên bắt đầu từ đâu?",
+          "answer": "Em đề xuất bắt đầu ở thanh toán: nhóm này có 25 trong 50 yêu cầu trễ và tỷ lệ trễ 25%. Em sẽ cùng đội xem lịch sử 25 yêu cầu để tách thời gian chờ với thời gian xử lý.",
+          "description": "Dưa giao việc cho Dừa: Từ một nhận xét đến một đề xuất có thể làm"
+        },
+        "visual": {
+          "title": "Yêu cầu xử lý trễ trong tuần",
+          "unit": "yêu cầu",
+          "labelColumn": 0,
+          "valueColumns": [
+            2
+          ],
+          "note": "Cột thanh toán có nhiều yêu cầu trễ nhất. Quay lại bảng để chia số trễ cho tổng yêu cầu của từng nhóm.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-04",
+        "title": "Thấy kết quả giảm có đủ để kết luận nguyên nhân?",
+        "category": "2. Giải thích và trình bày bằng chứng",
+        "intro": "Cùng Dừa kiểm tra điều có thể kết luận từ hai tỷ lệ mua.",
+        "goals": [
+          "Phân biệt điều bảng cho thấy với cách giải thích nguyên nhân.",
+          "Nêu bằng chứng cần thêm trước khi đổi giao diện."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Ở bài 3, ta dùng dữ liệu để chọn việc kiểm tra. Bây giờ Dưa muốn đi xa hơn: giao diện mới có làm giảm tỷ lệ mua không? Hãy tách hai câu. “Tỷ lệ mua giảm sau khi đổi giao diện” là điều nhìn thấy trong dữ liệu, gọi là observation. “Giao diện mới khiến khách khó mua” là một cách giải thích, gọi là hypothesis. Cách giải thích cần thêm bằng chứng."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Đội Dưa Home vừa đưa giao diện thanh toán mới lên web. Trong buổi xem kết quả, Dưa thấy số người mua giảm và hỏi có nên quay lại giao diện cũ. Dừa so hai kỳ dài bằng nhau, mỗi kỳ có 1.000 người truy cập và cùng cách đếm người mua. Báo cáo hiện chưa tách nguồn khách, thiết bị hoặc các chiến dịch chạy cùng thời điểm."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Điều đã thấy và điều còn cần kiểm tra",
+            "text": "Conversion rate trong bảng là số người mua chia số người truy cập, rồi nhân 100%. Nó mô tả trong nhóm đã ghé web có bao nhiêu phần trăm mua hàng. Hai kỳ đều có 1.000 người vẫn có thể khác về nhu cầu mua, nguồn truy cập hoặc thiết bị. Vì thế, việc xảy ra sau thay đổi giao diện chưa tự chứng minh là do giao diện."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính tỷ lệ mua: trước là 50/1.000 = 5%; sau là 40/1.000 = 4%. Đây là observation.\n\nBước 2 — Ghi đúng mức giảm: 5% − 4% = 1 điểm phần trăm. So với mức cũ, giảm 1/5 = 20% tương đối.\n\nBước 3 — Viết hypothesis: “Giao diện có thể làm bước thanh toán khó hơn”. Kiểm tra lỗi theo thiết bị và tỷ lệ đi từ giỏ hàng sang thanh toán để tìm bằng chứng liên quan.\n\nBước 4 — Báo cáo: “Tỷ lệ mua giảm 1 điểm phần trăm sau thay đổi giao diện. Cần kiểm tra lỗi thanh toán và cơ cấu nguồn khách trước khi quy mức giảm cho giao diện”. Nếu nguồn khách đổi mạnh, hướng điều tra cần tính đến thay đổi đó."
+          },
+          "pitfall": "“Xảy ra sau” không tự động có nghĩa “do thay đổi đó gây ra”. Đừng đưa hypothesis lên tiêu đề như một nguyên nhân đã được xác nhận.",
+          "table": {
+            "caption": "Tỷ lệ người mua trước và sau thay đổi",
+            "columns": [
+              "Kỳ",
+              "Người truy cập",
+              "Người mua",
+              "Conversion rate (%)"
+            ],
+            "rows": [
+              [
+                "Trước",
+                1000,
+                50,
+                5
+              ],
+              [
+                "Sau",
+                1000,
+                40,
+                4
+              ]
+            ]
+          },
+          "conclusion": "Bảng xác nhận mức giảm từ 5% xuống 4%. Ảnh hưởng của giao diện vẫn là hypothesis cần kiểm tra thêm.",
+          "tableGuide": "Mỗi dòng là một kỳ trước hoặc sau thay đổi. Dòng đầu có 50 người mua trên 1.000 người truy cập nên rate là 5%; dòng sau có 40 trên 1.000 nên rate là 4%. Cột rate được tính từ hai cột số người, không phải một số độc lập do người viết tự chọn. Biểu đồ giúp nhìn mức thay đổi; bảng giúp kiểm tra cách tính.",
+          "application": "Trong báo cáo, viết “Tỷ lệ mua giảm từ 5% xuống 4% sau khi đổi giao diện”. Sau đó nêu giả thuyết và bước kiểm tra: xem lỗi thanh toán trên điện thoại, tỷ lệ đi tiếp từ giỏ hàng và nguồn khách. Nếu chưa có bằng chứng, chưa đề xuất quay lại giao diện cũ chỉ dựa vào hai tỷ lệ này.",
+          "bridge": "Bạn đã giữ đúng mức chắc chắn của kết luận. Bài 5 chuyển sang cách vẽ: chọn hình nào để người nghe thấy đúng diễn biến đã quan sát?"
+        },
+        "story": {
+          "scene": "present",
+          "question": "Sau khi đổi giao diện, tỷ lệ mua giảm. Có thể kết luận giao diện mới gây ra việc này chưa?",
+          "answer": "Mình mới biết tỷ lệ mua giảm từ 5% xuống 4%. Em sẽ kiểm tra lỗi thanh toán theo thiết bị và nguồn khách trước khi đề xuất quay lại giao diện cũ.",
+          "description": "Dưa giao việc cho Dừa: Thấy kết quả giảm có đủ để kết luận nguyên nhân?"
+        },
+        "visual": {
+          "title": "Tỷ lệ người mua trước và sau thay đổi",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Tỷ lệ mua đi từ 5% xuống 4%. Hình cho thấy mức giảm, chưa chứng minh giao diện là nguyên nhân.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-05",
+        "title": "Doanh thu cuối kỳ cao hơn có nghĩa tháng nào cũng tăng?",
+        "category": "2. Giải thích và trình bày bằng chứng",
+        "intro": "Cùng Dừa chọn cách trình bày diễn biến qua bốn tháng.",
+        "goals": [
+          "Phân biệt tăng giữa hai đầu kỳ và tăng liên tục.",
+          "Chọn biểu đồ và tiêu đề đúng với diễn biến."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Đừng chọn biểu đồ ngay khi mở bảng. Hãy hỏi bạn muốn người đọc nhìn thấy gì. Nếu muốn theo dõi doanh thu đi lên hoặc xuống qua từng tháng, line chart là biểu đồ đường nối các tháng theo thứ tự. Nếu muốn so mức doanh thu riêng của từng tháng, bar chart là biểu đồ cột giúp so độ lớn. Bạn vẫn phải đọc số trước khi viết nhận xét."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dừa đang chuẩn bị trang đầu cho báo cáo bán hàng bốn tháng của Dưa Home. Dưa muốn thấy doanh thu diễn biến thế nào, thay vì chỉ xem con số tháng cuối. Bảng có đủ bốn tháng liên tiếp, cùng đơn vị triệu VND và cùng cách ghi nhận doanh thu."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Hai câu hỏi về cùng một chuỗi tháng",
+            "text": "Có hai câu hỏi khác nhau: điểm cuối có cao hơn điểm đầu không, và các tháng ở giữa có tăng liên tục không? Một giai đoạn có thể kết thúc cao hơn nhưng từng giảm ở giữa. Đường nối giúp nhìn điều đó; nó không cho biết doanh thu từng ngày bên trong tháng vì bảng chỉ có tổng theo tháng."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — So hai đầu kỳ: 100 − 80 = 20 triệu; mức tăng là 20/80 = 25%. Câu “cuối kỳ cao hơn đầu kỳ 25%” đúng.\n\nBước 2 — So từng tháng: tháng 2 tăng 10 triệu, tháng 3 giảm 5 triệu, tháng 4 tăng 15 triệu. Vì có một lần giảm nên câu “tăng đều” sai.\n\nBước 3 — Chọn line chart để thấy điểm giảm ở tháng 3 rồi hồi lên tháng 4. Có thể chuyển sang cột để so mức từng tháng, giữ nguyên dữ liệu và đơn vị.\n\nBước 4 — Viết tiêu đề: “Doanh thu tháng 4 đạt 100 triệu, sau nhịp giảm ở tháng 3”. Nếu cần giải thích vì sao giảm, xin dữ liệu đơn hàng và giá trị đơn thay vì suy ra từ hình."
+          },
+          "pitfall": "Chỉ nhìn tháng đầu và tháng cuối sẽ bỏ qua biến động ở giữa. Đừng dùng “tăng liên tục” nếu có tháng giảm.",
+          "table": {
+            "caption": "Doanh thu qua bốn tháng",
+            "columns": [
+              "Tháng",
+              "Doanh thu (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Tháng 1",
+                80
+              ],
+              [
+                "Tháng 2",
+                90
+              ],
+              [
+                "Tháng 3",
+                85
+              ],
+              [
+                "Tháng 4",
+                100
+              ]
+            ]
+          },
+          "conclusion": "Doanh thu tăng 25% giữa hai đầu kỳ nhưng không tăng liên tục. Chart và tiêu đề cần thể hiện cả nhịp giảm ở tháng 3.",
+          "tableGuide": "Mỗi dòng là một tháng; cột tiền là tổng doanh thu của tháng đó, đơn vị triệu VND. Hãy đọc lần lượt 80 → 90 → 85 → 100. Hai điểm đầu và cuối cho mức tăng cả giai đoạn. Cặp 90 → 85 cho thấy một lần giảm. Khi đổi giữa đường và cột, kiểm tra rằng bốn con số này vẫn giữ nguyên.",
+          "application": "Nếu chuẩn bị báo cáo tháng, bạn có thể dùng tiêu đề “Doanh thu tháng 4 đạt 100 triệu, sau nhịp giảm ở tháng 3”. Đưa chart ngay bên dưới. Câu “tăng đều suốt bốn tháng” sẽ khiến Dưa hiểu sai diễn biến và có thể bỏ qua việc cần kiểm tra ở tháng 3.",
+          "bridge": "Bạn đã chọn hình phù hợp với câu hỏi. Bài 6 kiểm tra thang đo của hình, vì cùng số đúng vẫn có thể tạo cảm giác sai về mức thay đổi."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "Tháng 4 cao hơn tháng 1. Có thể ghi doanh thu tăng đều trong bốn tháng không?",
+          "answer": "Chưa đúng ạ, vì tháng 3 giảm từ 90 xuống 85 triệu. Em sẽ ghi tháng 4 đạt 100 triệu sau nhịp giảm tháng 3, rồi dùng line chart để anh thấy cả diễn biến.",
+          "description": "Dưa giao việc cho Dừa: Doanh thu cuối kỳ cao hơn có nghĩa tháng nào cũng tăng?"
+        },
+        "visual": {
+          "title": "Doanh thu qua bốn tháng",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Đi theo đường tháng 1 → 4: có một lần giảm ở tháng 3, dù điểm cuối cao hơn điểm đầu.",
+          "kind": "line"
+        }
+      },
+      {
+        "id": "story-06",
+        "title": "Đọc mức tăng mà không bị chiều cao cột đánh lừa",
+        "category": "2. Giải thích và trình bày bằng chứng",
+        "intro": "Cùng Dừa đọc đúng mức thay đổi giữa hai tỷ lệ.",
+        "goals": [
+          "Giải thích 0,6 điểm phần trăm bằng hai tỷ lệ cụ thể.",
+          "Nhận ra thang đo có thể làm mức tăng trông sai."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Ở bài trước, ta chọn kiểu biểu đồ. Lần này hãy nhìn trục số. Cột biểu diễn độ lớn bằng chiều dài tính từ gốc. Nếu cắt bỏ phần lớn chiều dài ở dưới, một thay đổi nhỏ có thể trông rất lớn. Với bar chart so độ lớn, giữ gốc 0 giúp chiều dài khớp với giá trị. Luôn đọc nhãn số trước khi nhận xét từ hình."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Trong bản nháp báo cáo đăng ký tài khoản Dưa Home, Dưa thấy hai cột có chiều cao rất khác nhau dù nhãn chỉ ghi 10,2% và 10,8%. Dừa cần sửa cách vẽ trước khi gửi. Hai kỳ dùng cùng định nghĩa completion rate; bảng này chưa kèm số người quan sát hoặc thiết kế so sánh."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Hiểu đơn vị trước khi nhìn hình",
+            "text": "Completion rate là tỷ lệ người hoàn tất một quy trình, chẳng hạn xác nhận tài khoản. “Điểm phần trăm” là khoảng cách giữa hai tỷ lệ: từ 10% lên 11% là tăng 1 điểm phần trăm. “Tăng bao nhiêu phần trăm so với mức cũ” lại cần lấy khoảng cách chia mức cũ. Đừng dùng hai cách nói thay cho nhau, vì chúng trả lời hai câu hỏi khác nhau."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Trừ hai tỷ lệ: 10,8 − 10,2 = 0,6 điểm phần trăm.\n\nBước 2 — Tính tăng tương đối: 0,6/10,2 × 100% ≈ 5,88%. Đây không phải tăng 0,6% tương đối.\n\nBước 3 — Xem điều gì xảy ra nếu trục cột bắt đầu ở 10: phần nhìn thấy dài 0,2 và 0,8, tạo cảm giác gấp bốn. Giá trị thật chỉ tăng từ 10,2 lên 10,8. Minh họa dùng gốc 0 và nhãn số để thể hiện mức đó.\n\nBước 4 — Đặt tiêu đề “Tỷ lệ hoàn tất tăng 0,6 điểm phần trăm”. Chưa kết luận thay đổi có ý nghĩa thống kê vì bảng thiếu cỡ mẫu và thiết kế đo."
+          },
+          "pitfall": "“Tăng 0,6 điểm phần trăm” không giống “tăng 0,6% tương đối”. Đừng dùng một nhãn mơ hồ cho hai phép tính.",
+          "table": {
+            "caption": "Completion rate ở hai kỳ",
+            "columns": [
+              "Kỳ",
+              "Completion rate (%)"
+            ],
+            "rows": [
+              [
+                "Kỳ trước",
+                10.2
+              ],
+              [
+                "Kỳ này",
+                10.8
+              ]
+            ]
+          },
+          "conclusion": "Mức tăng là 0,6 điểm phần trăm, tương đương khoảng 5,88% tương đối. Trục và nhãn cần giúp người đọc nhận đúng độ lớn này.",
+          "tableGuide": "Bảng chỉ có hai kỳ với completion rate 10,2% và 10,8%. Mỗi giá trị đã là tỷ lệ, không phải số người. Trừ hai giá trị cho biết khoảng cách giữa hai kỳ. Chưa có tổng số người tham gia, nên bạn chưa thể suy ra có thêm bao nhiêu người hoàn tất. Biểu đồ giữ trục từ 0 và ghi lại hai nhãn số.",
+          "application": "Khi rà slide của đồng nghiệp, kiểm tra đơn vị, gốc trục và nhãn. Với bài này, tiêu đề đủ rõ là “Tỷ lệ hoàn tất tăng từ 10,2% lên 10,8%, chênh 0,6 điểm phần trăm”. Cách nói này giúp Dưa hiểu mức tăng ngay cả khi chưa biết công thức phần trăm tương đối.",
+          "bridge": "Bạn đã kiểm tra được hình có thể làm người đọc hiểu quá mức hay không. Bài 7 sẽ xử lý một điểm thật sự tăng mạnh: cần giải thích điểm đó ra sao?"
+        },
+        "story": {
+          "scene": "decision",
+          "question": "Tỷ lệ từ 10,2% lên 10,8%. Vì sao một biểu đồ lại khiến mức tăng trông rất lớn?",
+          "answer": "Bản nháp cắt trục ở 10% nên làm mức tăng trông lớn hơn. Em sửa cột về gốc 0 và ghi rõ tăng 0,6 điểm phần trăm, từ 10,2% lên 10,8%.",
+          "description": "Dưa giao việc cho Dừa: Đọc mức tăng mà không bị chiều cao cột đánh lừa"
+        },
+        "visual": {
+          "title": "Completion rate ở hai kỳ",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Đọc nhãn 10,2% và 10,8% cùng gốc 0. Khoảng cách là 0,6 điểm phần trăm.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-07",
+        "title": "Giải thích tuần tăng đột biến bằng một chú thích",
+        "category": "3. Từ biểu đồ đến slide và email",
+        "intro": "Cùng Dừa giải thích đơn hàng lớn trong báo cáo doanh thu.",
+        "goals": [
+          "Đối chiếu tổng doanh thu với phần không gồm đơn sỉ.",
+          "Viết chú thích giúp người đọc hiểu tuần tăng mạnh."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Khi một điểm dữ liệu cao khác thường, đừng xóa nó ngay và cũng đừng vội coi đó là mức mới sẽ lặp lại. Trước tiên kiểm tra xem đó là giao dịch thật, ghi lặp hay nhập sai. Nếu đã xác minh là thật, có thể ghi một annotation: chú thích ngắn đặt gần điểm liên quan để người xem hiểu sự kiện phía sau con số."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Khi chuẩn bị kế hoạch nhập hàng cho Dưa Home, Dưa thấy doanh thu tuần 3 lên 160 triệu. Dừa đối chiếu sổ đơn và tìm được một đơn sỉ 60 triệu trong tuần đó. Đơn đã được xác minh và vẫn thuộc doanh thu. Dừa trình bày thêm chuỗi không gồm riêng đơn sỉ này để đội xem phần bán hàng còn lại qua bốn tuần."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Giữ tổng và giải thích phần khác thường",
+            "text": "Tuần 3 có đơn sỉ đã xác minh nên vẫn phải nằm trong tổng doanh thu. Dừa thêm một góc nhìn: doanh thu không gồm riêng đơn sỉ đó. Hai chuỗi phục vụ hai câu hỏi: cửa hàng thu tổng cộng bao nhiêu, và nếu tách đơn lớn này thì phần còn lại ra sao? Chuỗi bổ sung không thay thế tổng doanh thu."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Đối chiếu tuần 3: 160 − 60 = 100 triệu không gồm đơn sỉ. Các tuần khác hai chuỗi bằng nhau.\n\nBước 2 — Cộng bốn tuần: tổng là 100 + 102 + 160 + 101 = 463 triệu; không gồm đơn sỉ là 403 triệu. Chênh 60 triệu khớp đơn đã xác minh.\n\nBước 3 — Gắn chú thích “Tuần 3 có đơn sỉ 60 triệu, đã đối chiếu” gần điểm 160. Giữ tên hai chuỗi trên biểu đồ để người đọc biết đang xem tổng hay phần loại đơn sỉ.\n\nBước 4 — Khi lập kế hoạch, nói rõ muốn lặp lại 160 triệu sẽ cần giả định có thêm giao dịch tương tự. Phần còn lại dao động quanh 100 triệu trong bốn tuần này, nhưng vẫn cần xem lịch sử dài hơn."
+          },
+          "pitfall": "Không xóa giao dịch thật chỉ để chart trông ổn định. Nếu tách khoản đặc biệt, giữ cả tổng và ghi rõ phần đã tách.",
+          "table": {
+            "caption": "Tổng và phần không gồm đơn sỉ",
+            "columns": [
+              "Tuần",
+              "Tổng doanh thu (triệu VND)",
+              "Không gồm đơn sỉ (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Tuần 1",
+                100,
+                100
+              ],
+              [
+                "Tuần 2",
+                102,
+                102
+              ],
+              [
+                "Tuần 3",
+                160,
+                100
+              ],
+              [
+                "Tuần 4",
+                101,
+                101
+              ]
+            ]
+          },
+          "conclusion": "Giữ tổng 463 triệu và trình bày thêm phần 403 triệu không gồm đơn sỉ. Chú thích giải thích điểm cao mà không xóa giao dịch thật.",
+          "tableGuide": "Mỗi dòng là một tuần. Hai cột tiền dùng cùng đơn vị triệu VND. Ở tuần 3, tổng là 160, phần không gồm đơn sỉ là 100: khoảng cách 60 chính là giá trị đơn sỉ. Các tuần khác hai cột bằng nhau. Đồ thị có hai chuỗi; bật/tắt một chuỗi để thấy phần chênh, rồi bật lại để đọc cùng tổng.",
+          "application": "Trên báo cáo, ghi cạnh tuần 3: “Có đơn sỉ 60 triệu, đã đối chiếu”. Khi Dưa lập kế hoạch nhập hàng, giải thích rằng lấy 160 triệu làm mức lặp lại sẽ cần thêm đơn sỉ tương tự. Nên xem lịch sử đơn lớn và phần bán thông thường trước khi nâng kế hoạch.",
+          "bridge": "Bạn đã biết thêm ngữ cảnh vào chart mà giữ nguyên số. Bài 8 dùng những lựa chọn đó để dựng một slide phục vụ đúng một quyết định."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Tuần 3 đạt 160 triệu. Có nên lấy đó làm mức doanh thu thông thường để lập kế hoạch?",
+          "answer": "Chưa nên lấy 160 triệu làm mức thông thường. Tuần đó có đơn sỉ 60 triệu; em giữ nó trong tổng và thêm chuỗi không gồm đơn này để mình xem phần còn lại.",
+          "description": "Dưa giao việc cho Dừa: Giải thích tuần tăng đột biến bằng một chú thích"
+        },
+        "visual": {
+          "title": "Tổng và phần không gồm đơn sỉ",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Tuần 3 có khoảng cách 60 triệu giữa hai chuỗi. Các tuần còn lại hai chuỗi trùng nhau.",
+          "kind": "line"
+        }
+      },
+      {
+        "id": "story-08",
+        "title": "Dựng một slide để chọn ca cần kiểm tra",
+        "category": "3. Từ biểu đồ đến slide và email",
+        "intro": "Cùng Dừa chuẩn bị một slide cho cuộc họp vận hành.",
+        "goals": [
+          "So cả số lỗi và tỷ lệ trước khi chọn ca kiểm tra.",
+          "Viết một slide có kết quả, bằng chứng và đề xuất."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Một slide công việc có thể gồm ba phần: tiêu đề nói kết quả; bảng hoặc biểu đồ cho bằng chứng; dòng cuối nói việc cần làm. Hãy để ba phần cùng trả lời một câu hỏi. Trong bài này, câu hỏi là ca nào nên được kiểm tra trước. Đừng thêm biểu đồ doanh thu hoặc danh sách mọi lỗi nếu chúng chưa giúp chọn ca."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Buổi giao ban kho Dưa Home chỉ dành một slide để chọn ca cần kiểm tra lỗi bàn giao. Dừa tổng hợp đơn của cùng một tuần theo ca sáng, chiều và tối. Mỗi đơn thuộc một ca, cùng quy tắc ghi nhận lỗi. Dưa cần chọn nơi rà soát trước khi bàn đến thay đổi nhân sự hoặc quy trình."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Chọn đủ bằng chứng cho một quyết định",
+            "text": "Error rate là số đơn lỗi chia tổng đơn của ca. Số lỗi cho biết khối lượng vấn đề; error rate cho biết lỗi phổ biến đến đâu trong ca đó. Đọc cả hai vì ca nhiều đơn có thể có nhiều lỗi dù tỷ lệ thấp. Các tỷ lệ 2%, 6%, 4% không tự nói lên có bao nhiêu đơn phía sau."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Cộng lỗi: 4 + 12 + 4 = 20 đơn. Ca chiều có 12/20 = 60% tổng số lỗi.\n\nBước 2 — Tính tỷ lệ theo ca: sáng 4/200 = 2%, chiều 12/200 = 6%, tối 4/100 = 4%. Ca chiều cao nhất cả số lỗi lẫn tỷ lệ.\n\nBước 3 — Tạo slide: tiêu đề “Ca chiều chiếm 60% đơn lỗi trong tuần”; chart so 2%, 6%, 4%; bảng ghi 200, 200, 100 đơn làm mẫu số. Giữ kỳ đo và định nghĩa lỗi cạnh bằng chứng.\n\nBước 4 — Chốt đề xuất kiểm tra loại lỗi và điều kiện bàn giao của 12 đơn ca chiều. Chưa quy nguyên nhân cho nhân viên vì chưa có dữ liệu về độ khó đơn hay nguồn lực từng ca."
+          },
+          "pitfall": "Nhiều lỗi hơn chưa chắc rate cao hơn nếu lượng việc khác nhau. Xem cả số lỗi và tổng đơn trước khi so ca.",
+          "table": {
+            "caption": "Tỷ lệ lỗi bàn giao theo ca",
+            "columns": [
+              "Ca",
+              "Tổng đơn",
+              "Đơn lỗi",
+              "Error rate (%)"
+            ],
+            "rows": [
+              [
+                "Sáng",
+                200,
+                4,
+                2
+              ],
+              [
+                "Chiều",
+                200,
+                12,
+                6
+              ],
+              [
+                "Tối",
+                100,
+                4,
+                4
+              ]
+            ]
+          },
+          "conclusion": "Ca chiều là điểm kiểm tra đầu tiên vì có 12 lỗi và tỷ lệ 6%. Một slide đủ rõ khi người đọc thấy bằng chứng và biết việc sẽ làm tiếp.",
+          "tableGuide": "Mỗi dòng là một ca trong cùng tuần. Đọc dòng chiều: có 200 đơn, trong đó 12 đơn lỗi; 12/200 = 6%. Dòng tối chỉ có 100 đơn nên 4 lỗi tương ứng 4%. Biểu đồ so tỷ lệ; bảng bên trên giữ số đơn để người xem kiểm tra quy mô.",
+          "application": "Bản slide có thể viết: tiêu đề “Ca chiều chiếm 60% đơn lỗi trong tuần”; bằng chứng là bảng ba ca và chart tỷ lệ; đề xuất “Rà loại lỗi và điều kiện bàn giao của 12 đơn ca chiều”. Dưa có thể dùng slide để giao việc cho trưởng ca, thay vì tự suy ra rằng nhân viên ca chiều yếu hơn.",
+          "bridge": "Bạn đã dựng được một trang trình bày. Nếu người quản lý không dự họp, bài 9 sẽ chuyển cùng cách suy nghĩ sang một email có thể đọc độc lập."
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Anh chỉ xem một slide. Làm sao thấy ngay ca nào cần kiểm tra và vì sao?",
+          "answer": "Em sẽ ghi ca chiều có 12 trong 20 đơn lỗi, kèm tỷ lệ 6% trên 200 đơn. Cuối slide là đề xuất xem loại lỗi và điều kiện bàn giao của ca này trước.",
+          "description": "Dưa giao việc cho Dừa: Dựng một slide để chọn ca cần kiểm tra"
+        },
+        "visual": {
+          "title": "Tỷ lệ lỗi bàn giao theo ca",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Chart so tỷ lệ lỗi, không phải tổng lỗi. Dùng bảng để xem số đơn đứng sau từng tỷ lệ.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-09",
+        "title": "Viết email để quản lý biết cần phản hồi điều gì",
+        "category": "3. Từ biểu đồ đến slide và email",
+        "intro": "Cùng Dừa viết email xin xác nhận ưu tiên kiểm tra.",
+        "goals": [
+          "Hiểu median qua một nhóm thời gian nhỏ.",
+          "Viết email để Dưa biết cần xác nhận việc gì."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Email phân tích cần giúp người nhận biết ngay bạn đang xin quyết định gì. Mở bằng kết quả liên quan và việc cần xác nhận, sau đó bổ sung bằng chứng và phạm vi. Người quản lý có thể chỉ đọc trên điện thoại giữa hai cuộc họp, nên cần hiểu mà không phải mở bảng trước. Bảng đi kèm phục vụ người muốn kiểm tra sâu."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa phải chuyển sang cuộc họp khác, nên nhờ Dừa gửi email để xác nhận nhóm yêu cầu sẽ được kiểm tra trong buổi tới. Bảng đội hỗ trợ Dưa Home đo thời gian từ lúc nhận đến lúc hoàn tất trong một tuần, cùng quy tắc cho ba nhóm. Mỗi nhóm có số yêu cầu và median thời gian xử lý; Dừa cần giải thích đủ ngắn để Dưa phản hồi ngay."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Hiểu median trước khi đưa vào email",
+            "text": "Bài này có median, tức trung vị. Hãy tưởng tượng năm yêu cầu mất 1, 2, 3, 4 và 20 giờ: sau khi sắp xếp, số ở giữa là 3 giờ. Trung bình lại là 30/5 = 6 giờ. Median giúp nhìn giá trị ở giữa mà không bị một yêu cầu rất lâu kéo lên nhiều. Với số quan sát chẵn, lấy trung bình hai giá trị giữa.\n\nMedian 18 giờ không có nghĩa mọi yêu cầu đều mất 18 giờ. Cũng không thể nhân 18 với số yêu cầu để tính tổng thời gian; muốn tổng cần thời gian từng yêu cầu."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Đọc dòng thanh toán: có 80 yêu cầu, median 18 giờ. Nghĩa là thời gian ở giữa nhóm đã sắp xếp là 18 giờ, không phải mọi yêu cầu đều mất 18 giờ.\n\nBước 2 — So cùng cột thời gian: tài khoản là 6 giờ, giao hàng là 9 giờ. Thanh toán có median cao nhất; 18/6 = 3 nên gấp ba nhóm tài khoản. Đây là so vị trí trung tâm của hai nhóm, chưa so tổng thời gian xử lý.\n\nBước 3 — Chọn thông tin mở email: nhóm nào, kỳ nào, có bao nhiêu yêu cầu và median bao nhiêu. Giữ “80 yêu cầu, median 18 giờ trong tuần” thay vì chỉ ghi “nhóm này chậm”.\n\nBước 4 — Xin một quyết định: ưu tiên kiểm tra lịch sử nhóm thanh toán trong buổi tới. Việc kiểm tra sẽ tách chờ và thao tác để biết nơi cần cải thiện. Mẫu email đầy đủ ở phần “Đưa vào công việc” bên dưới."
+          },
+          "pitfall": "Không tính 80 × 18 để gọi là tổng giờ xử lý. Median không phải average và không dùng được cho phép suy ra tổng như vậy.",
+          "table": {
+            "caption": "Median thời gian xử lý theo nhóm",
+            "columns": [
+              "Nhóm",
+              "Số yêu cầu",
+              "Median xử lý (giờ)"
+            ],
+            "rows": [
+              [
+                "Thanh toán",
+                80,
+                18
+              ],
+              [
+                "Tài khoản",
+                120,
+                6
+              ],
+              [
+                "Giao hàng",
+                100,
+                9
+              ]
+            ]
+          },
+          "conclusion": "Email và lời nói cùng nêu trung vị 18 giờ, quy mô 80 yêu cầu và đề nghị xác nhận ưu tiên kiểm tra. Giữ đúng ý nghĩa trung vị trong cả hai.",
+          "tableGuide": "Mỗi dòng là một nhóm yêu cầu của Dưa Home trong cùng tuần. “Số yêu cầu” là quy mô nhóm; “Median xử lý” là thời gian ở giữa sau khi sắp xếp. Dòng thanh toán có 80 yêu cầu và median 18 giờ. Chart so thời gian giữa các nhóm, không biểu diễn tổng giờ của đội.",
+          "application": "Email mẫu: “Anh xác nhận giúp em ưu tiên kiểm tra nhóm thanh toán trong buổi tới. Trong tuần này, 80 yêu cầu có median xử lý 18 giờ, cao nhất ba nhóm. Em đề xuất xem lịch sử để tách thời gian chờ và thao tác. Bảng đính kèm đo cùng mốc nhận đến hoàn tất ở cả ba nhóm”. Khi nói ngắn, giữ nguyên kết quả và câu xin xác nhận.",
+          "bridge": "Bạn đã có cả slide và email. Bài 10 đặt thêm một thử thách: báo cáo sao cho hữu ích khi dữ liệu mới có rất ít người?"
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Anh cần một email ngắn để xác nhận nhóm kiểm tra. Em viết thế nào từ bảng này?",
+          "answer": "Em sẽ mở email bằng đề nghị anh xác nhận ưu tiên thanh toán. Bằng chứng là median 18 giờ của 80 yêu cầu trong tuần; em sẽ kiểm tra lịch sử để tách chờ và thao tác.",
+          "description": "Dưa giao việc cho Dừa: Viết email để quản lý biết cần phản hồi điều gì"
+        },
+        "visual": {
+          "title": "Median thời gian xử lý theo nhóm",
+          "unit": "giờ",
+          "labelColumn": 0,
+          "valueColumns": [
+            2
+          ],
+          "note": "Chart so median giờ xử lý giữa các nhóm. Nó không cho biết tổng giờ làm của đội.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-10",
+        "title": "Chỉ hơn một người, đã đủ để chọn phương án?",
+        "category": "4. Kiểm tra kết luận và hoàn thiện báo cáo",
+        "intro": "Cùng Dừa trình bày kết quả của lượt thử với 20 người.",
+        "goals": [
+          "Quy chênh lệch 70% và 80% về số người.",
+          "Nêu bước kiểm tra trước khi triển khai rộng."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Khi nhóm quan sát nhỏ, đọc số người trước rồi mới đọc phần trăm. Với 10 người, mỗi người chiếm 1/10, tức 10 điểm phần trăm. Vì vậy, chênh lệch nhìn lớn trên chart có thể chỉ đến từ một người. Small sample là nhóm quan sát ít; điều quan trọng là nói rõ giới hạn khi dùng kết quả đó để quyết định cho nhiều người hơn."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Đội Dưa Home thử hai bản hướng dẫn đăng ký với 10 người mỗi bản trước khi mở rộng. A có 7 người hoàn thành, B có 8. Dưa hỏi có nên chọn B cho toàn bộ khách mới. Dừa mới nhận bảng tổng hợp, chưa có thông tin về cách phân nhóm, đặc điểm người thử hoặc điều kiện thực hiện."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Phần trăm lớn có thể chỉ là một người",
+            "text": "Tách hai việc: mô tả đúng lượt thử đã diễn ra, và đánh giá kết quả có đủ chắc để áp dụng rộng không. Ta biết B có thêm một người hoàn thành. Ta chưa biết nhóm B có dễ hoàn thành hơn từ đầu không, vì chưa xem cách chia nhóm. Không đủ bằng chứng để chọn B ngay cũng không có nghĩa đã chứng minh A và B tốt ngang nhau."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính tỷ lệ: A là 7/10 = 70%; B là 8/10 = 80%. Chênh lệch quan sát là 10 điểm phần trăm.\n\nBước 2 — Quy về người: B chỉ hơn một người hoàn thành. Nếu một người ở B đổi kết quả, tỷ lệ B sẽ về 70%.\n\nBước 3 — Viết báo cáo: “B ghi nhận 8/10 người hoàn thành so với 7/10 ở A trong lượt thử nhỏ. Cần kiểm tra cách chia nhóm và thu thập thêm bằng chứng trước khi triển khai rộng”.\n\nBước 4 — Nếu người thử cùng vướng một câu hướng dẫn, ghi riêng bước đó, hành vi quan sát và cách sửa dự kiến. Bằng chứng thao tác giúp sửa nội dung; chưa dùng nó để tuyên bố B thắng về tỷ lệ hoàn thành."
+          },
+          "pitfall": "Không gọi B là phương án thắng chắc chắn chỉ vì 80% cao hơn 70%. Cũng không kết luận hai bản chắc chắn như nhau chỉ vì sample nhỏ.",
+          "table": {
+            "caption": "Kết quả của lượt thử nhỏ",
+            "columns": [
+              "Bản hướng dẫn",
+              "Người thử",
+              "Hoàn thành",
+              "Tỷ lệ (%)"
+            ],
+            "rows": [
+              [
+                "A",
+                10,
+                7,
+                70
+              ],
+              [
+                "B",
+                10,
+                8,
+                80
+              ]
+            ]
+          },
+          "conclusion": "B hơn một người trong lượt thử này. Báo cả 8/10 và 7/10, rồi kiểm tra thiết kế và bằng chứng bổ sung trước khi chọn triển khai rộng.",
+          "tableGuide": "Mỗi dòng là một bản hướng dẫn, được thử với 10 người. Cột hoàn thành cho biết 7 hoặc 8 người đi hết quy trình. Tỷ lệ là số đó chia 10. Biểu đồ 70% và 80% chỉ biểu diễn lại cùng số người; nó không tạo thêm bằng chứng so với bảng.",
+          "application": "Trong buổi duyệt, báo “B có 8/10 người hoàn thành, A có 7/10”. Xin xem cách phân nhóm và ghi chép người dùng vướng ở bước nào. Nếu nhiều người cùng hiểu sai một câu, đội có việc cụ thể để sửa câu đó. Kết quả quan sát thao tác và kết quả so tỷ lệ cần được ghi riêng.",
+          "bridge": "Bạn đã biết giữ mức chắc chắn phù hợp khi số người ít. Bài 11 xử lý trường hợp khó khác: có số liệu tốt lên, nhưng một phần quan trọng lại xấu đi."
+        },
+        "story": {
+          "scene": "present",
+          "question": "B đạt 80%, A đạt 70%. Mình triển khai B ngay được chưa?",
+          "answer": "B mới hơn A một người hoàn thành thôi ạ: 8/10 so với 7/10. Em cần xem cách chia nhóm và các bước người dùng bị vướng trước khi đề xuất triển khai rộng.",
+          "description": "Dưa giao việc cho Dừa: Chỉ hơn một người, đã đủ để chọn phương án?"
+        },
+        "visual": {
+          "title": "Kết quả của lượt thử nhỏ",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Chênh lệch giữa hai cột tương ứng một người: 8/10 so với 7/10.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-11",
+        "title": "Trả lời khi doanh thu tăng nhưng tiền còn lại giảm",
+        "category": "4. Kiểm tra kết luận và hoàn thiện báo cáo",
+        "intro": "Cùng Dừa trả lời phản biện bằng cả doanh thu và chi phí.",
+        "goals": [
+          "Tính phần còn lại sau biến phí ở hai kỳ.",
+          "Trả lời phản biện theo mục tiêu đang đánh giá."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Khi bị hỏi ngược trong cuộc họp, hãy quay lại mục tiêu đang đánh giá và đọc phép tính cùng người hỏi. Trong bài này, doanh thu là tổng tiền từ bán hàng. Variable cost là phần chi phí thay đổi theo việc bán, như hàng hóa và phục vụ đơn. Contribution margin là doanh thu trừ phần chi phí đó: số tiền còn lại để tiếp tục bù các khoản cố định."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Sau chiến dịch bán hàng của Dưa Home, đội marketing báo doanh thu tăng 20%. Trong cuộc họp, Dưa hỏi chiến dịch có giúp tăng phần còn lại sau biến phí hay không. Dừa đối chiếu hai kỳ dài bằng nhau, cùng phạm vi doanh thu và variable cost. Bảng chưa có fixed cost hay dữ liệu khách quay lại mua."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Đọc số tiền còn lại sau biến phí",
+            "text": "Ba con số này nối với nhau: bán được bao nhiêu, tốn bao nhiêu để tạo số bán đó, và còn lại bao nhiêu. Nếu mục tiêu chiến dịch là tăng doanh thu, cột doanh thu trả lời được. Nếu mục tiêu là tăng phần còn lại sau biến phí, phải tính thêm cột contribution. Đừng đổi mục tiêu giữa chừng chỉ để gọi chiến dịch là thành công. Contribution cũng chưa phải lợi nhuận ròng vì bảng chưa có đủ chi phí."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính thay đổi doanh thu: 120 − 100 = 20 triệu, tương đương 20%. Nhận xét doanh thu tăng là đúng.\n\nBước 2 — Tính contribution: kỳ trước 100 − 70 = 30 triệu; kỳ chiến dịch 120 − 100 = 20 triệu. Phần này giảm 10 triệu dù doanh thu tăng.\n\nBước 3 — Trả lời: “Anh đúng là doanh thu tăng 20%. Tuy nhiên, biến phí tăng 30 triệu nên contribution còn 20 triệu, thấp hơn 10 triệu. Nếu mục tiêu là contribution trong kỳ, chiến dịch chưa cải thiện kết quả”.\n\nBước 4 — Nếu đề xuất tiếp tục vì kỳ vọng mua lại, nêu đó là giả thuyết và yêu cầu theo dõi nhóm khách qua thời gian. Bảng hiện tại chưa đo lợi ích tương lai đó."
+          },
+          "pitfall": "Đừng bỏ doanh thu tăng để chỉ kể phần xấu, hoặc bỏ chi phí tăng để chỉ kể phần tốt. Người quyết định cần thấy mối liên hệ giữa hai phần.",
+          "table": {
+            "caption": "Revenue và contribution margin trước/sau chiến dịch",
+            "columns": [
+              "Kỳ",
+              "Revenue (triệu VND)",
+              "Variable cost (triệu VND)",
+              "Contribution margin (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Trước",
+                100,
+                70,
+                30
+              ],
+              [
+                "Có chiến dịch",
+                120,
+                100,
+                20
+              ]
+            ]
+          },
+          "conclusion": "Doanh thu tăng 20 triệu nhưng contribution giảm 10 triệu. Kết luận phải gắn với mục tiêu và giữ cả hai kết quả trong báo cáo.",
+          "tableGuide": "Mỗi dòng là một kỳ trước hoặc trong chiến dịch. Cả ba cột đều là triệu VND. Dòng trước có 100 doanh thu, trừ 70 biến phí thì còn 30. Dòng chiến dịch có 120, trừ 100 thì còn 20. Đọc ngang từng dòng trước, rồi mới so cùng một cột giữa hai kỳ.",
+          "application": "Bạn có thể trả lời: “Đúng là doanh thu tăng 20 triệu. Nhưng biến phí tăng 30 triệu nên phần còn lại giảm 10 triệu. Nếu đang đánh giá contribution trong kỳ, chiến dịch chưa cải thiện kết quả”. Nếu có mục tiêu khác như thu hút khách mua lại, xin dữ liệu mua lại để đánh giá riêng, chưa lấy kỳ vọng đó bù vào số đã tính.",
+          "bridge": "Bạn đã có các mảnh của một báo cáo: câu chính, bằng chứng, giới hạn và hành động. Bài 12 ghép chúng thành một báo cáo hoàn chỉnh để gửi Dưa."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "Chiến dịch tăng doanh thu 20%. Vì sao báo cáo vẫn chưa gọi là thành công?",
+          "answer": "Doanh thu đúng là tăng 20 triệu, nhưng biến phí tăng 30 triệu nên contribution giảm 10 triệu. Nếu mục tiêu là phần còn lại sau biến phí trong kỳ, chiến dịch chưa đạt.",
+          "description": "Dưa giao việc cho Dừa: Trả lời khi doanh thu tăng nhưng tiền còn lại giảm"
+        },
+        "visual": {
+          "title": "Revenue và contribution margin trước/sau chiến dịch",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            3
+          ],
+          "note": "Đọc từng chuỗi theo hai kỳ: doanh thu tăng trong khi phần còn lại sau biến phí giảm.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "story-12",
+        "title": "Viết báo cáo hoàn chỉnh: doanh thu giảm thì kiểm tra gì?",
+        "category": "4. Kiểm tra kết luận và hoàn thiện báo cáo",
+        "intro": "Cùng Dừa viết báo cáo doanh thu từ đầu đến cuối.",
+        "goals": [
+          "Viết báo cáo có tổng, phần thay đổi và bước tiếp theo.",
+          "Giữ rõ phần chưa biết khi đưa ra đề xuất."
+        ],
+        "sections": [
+          {
+            "title": "Cách suy nghĩ từng bước",
+            "text": "Lần này bạn nhận một bảng mới và phải tự nối toàn bộ mạch đã học. Bắt đầu từ người nhận: Dưa cần chọn việc ưu tiên tuần tới. Tiếp theo tính kết quả chung, tìm phần thay đổi theo kênh, chọn câu chính và viết bước kiểm tra. Một báo cáo hoàn chỉnh giúp người nhận vừa hiểu kết quả vừa biết bạn đề xuất làm gì tiếp."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa chuẩn bị họp với đội bán hàng Dưa Home để chọn việc ưu tiên tuần tới. Dừa được giao trả lời ba câu: doanh thu giảm bao nhiêu, phần giảm nằm ở đâu và cần kiểm tra dữ liệu nào tiếp theo. Bảng gồm đủ web và cửa hàng, so hai kỳ dài bằng nhau theo cùng cách ghi nhận. Chưa có traffic, số đơn hoặc dữ liệu chiến dịch."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Ghép lại những bước đã học",
+            "text": "Ở bài 2, bạn đã học cách tổng giảm bằng phần giảm cộng phần tăng bù. Ở bài 4, bạn đã tách số quan sát được với nguyên nhân. Bài 9 giúp viết email, còn bài 11 nhắc giữ cả kết quả trái chiều. Bài tổng hợp này dùng lại các kỹ năng đó; không cần thêm một thuật ngữ mới.\n\nSố liệu dưới đây là báo cáo riêng của lần phân tích này. Hãy dùng đúng hai cột trong bảng, không cộng với bảng đã dùng ở bài 2."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính tổng từng kỳ: 180 + 120 = 300 triệu ở kỳ trước; 150 + 125 = 275 triệu ở kỳ này. Mức giảm là 300 − 275 = 25 triệu.\n\nBước 2 — Đặt mức giảm cạnh mốc cũ: 25/300 × 100% ≈ 8,33%. Nghĩa là cứ 100 đồng doanh thu ở kỳ trước, kỳ này còn khoảng 91,67 đồng.\n\nBước 3 — Xem từng kênh: web giảm 180 − 150 = 30 triệu; cửa hàng tăng 125 − 120 = 5 triệu. Phần tăng bù 5 triệu khiến tổng chỉ giảm 25 triệu.\n\nBước 4 — Chọn một câu chính: “Doanh thu giảm 8,33%; web giảm 30 triệu, cửa hàng bù 5 triệu”. Giữ bảng hai kỳ làm bằng chứng.\n\nBước 5 — Chọn việc tiếp theo: kiểm tra số người truy cập web, phần người truy cập trở thành người mua và tiền trung bình mỗi đơn. Ba phần này lần lượt thường gọi là traffic, conversion rate và AOV. Chưa chọn giải pháp quảng cáo hay đổi giao diện khi chưa biết phần nào thay đổi."
+          },
+          "pitfall": "Đừng tự thêm một nguyên nhân để câu chuyện nghe trọn vẹn. Một báo cáo tốt có thể kết thúc bằng câu hỏi điều tra rõ ràng.",
+          "table": {
+            "caption": "Doanh thu hai kênh trong bài tổng hợp",
+            "columns": [
+              "Kênh",
+              "Kỳ trước (triệu VND)",
+              "Kỳ này (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Web",
+                180,
+                150
+              ],
+              [
+                "Cửa hàng",
+                120,
+                125
+              ]
+            ]
+          },
+          "conclusion": "Báo cáo hoàn chỉnh nêu giảm 25 triệu, phần web giảm 30 và cửa hàng bù 5, rồi đề xuất kiểm tra các thành phần của doanh thu web.",
+          "tableGuide": "Mỗi dòng là một kênh bán của Dưa Home, hai cột là doanh thu hai kỳ dài bằng nhau, tính bằng triệu VND. Cộng cột kỳ trước ra 300; cột kỳ này ra 275. Khi xem biểu đồ, chú ý web giảm nhưng cửa hàng tăng. Cả hai thay đổi cùng tạo nên kết quả chung.",
+          "application": "Bản gửi Dưa: “Doanh thu giảm từ 300 xuống 275 triệu, khoảng 8,33%. Web giảm 30 triệu, cửa hàng tăng bù 5 triệu. Em đề xuất ưu tiên kiểm tra web theo số người truy cập, tỷ lệ mua và giá trị mỗi đơn. Bảng theo kênh chưa cho biết nguyên nhân; em sẽ đối chiếu ba thành phần đó bằng cùng kỳ đo trước khi đề xuất thay đổi”.",
+          "bridge": "Bạn đã hoàn thành một chuỗi công việc: nhận câu hỏi, đọc và đối chiếu số, chọn cách trình bày, rồi đề xuất bước tiếp theo. Hãy dùng cùng chuỗi này khi gặp một báo cáo khác, thay vì bắt đầu bằng việc chọn chart."
+        },
+        "story": {
+          "scene": "decision",
+          "question": "Doanh thu giảm, anh cần biết giảm bao nhiêu, ở đâu và tuần tới kiểm tra việc gì?",
+          "answer": "Tổng giảm 25 triệu, khoảng 8,33%. Web giảm 30 triệu, cửa hàng bù 5 triệu. Tuần tới em sẽ tách traffic, conversion rate và AOV của web để tìm phần thay đổi chính.",
+          "description": "Dưa giao việc cho Dừa: Viết báo cáo hoàn chỉnh: doanh thu giảm thì kiểm tra gì?"
+        },
+        "visual": {
+          "title": "Doanh thu hai kênh trong bài tổng hợp",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Web giảm và cửa hàng tăng bù. Nhìn cùng hai kênh để giải thích mức giảm chung.",
+          "kind": "bars"
+        }
+      }
+    ]
+  },
+  {
+    "id": "theory/business-thinking",
+    "slug": "business-thinking",
+    "title": "Business Thinking for Data Analyst",
+    "description": "Đọc công việc bán hàng từ doanh thu, tiền thu và chi phí; tính điều kiện để một phương án có hiệu quả.",
+    "introduction": {
+      "title": "Cùng Dừa đọc công việc kinh doanh của Dưa Home",
+      "paragraphs": [
+        "Dưa Home bán đồ dùng gia đình qua web và tại cửa hàng, đồng thời bán trả chậm cho một số khách cửa hàng nhỏ. Bạn cùng Dừa hỗ trợ quản lý Dưa trả lời: bán được nhiều hơn đã tốt hơn chưa, tiền đã về đủ chưa, và phương án mới cần đạt mức nào để đáng làm?",
+        "Khóa học đi từ một lần bán hàng. Trước hết phân biệt doanh thu, tiền thu và phần còn lại; sau đó học chi phí, hòa vốn, thu hút khách, giảm giá và công suất. Bạn chỉ cần phép cộng, trừ, nhân, chia. Mỗi thuật ngữ được giải thích bằng việc tiền đi đâu trước khi dùng tên tiếng Anh.",
+        "Đọc theo thứ tự từ bài 1 đến bài 9 để có nền tảng. Bài 10 là phần mở rộng về dự án có xác suất thành công, có thể quay lại sau. Hai bài cuối giúp đánh giá tự động hóa và viết đề xuất hoàn chỉnh. Mỗi bảng là một báo cáo hoặc dự toán riêng cho câu hỏi đang xét, không ghép thành sổ kế toán chung.",
+        "Mỗi bài chỉ rõ cách đọc bảng, đơn vị của phép tính và một câu trả lời có thể gửi cho Dưa. Tình huống và số liệu được biên soạn cho mục đích học tập; điều kiện về giá, chi phí và công suất luôn đi cạnh kết quả."
+      ]
+    },
+    "chapters": [
+      "1. Bán được, thu được và còn lại",
+      "2. Chi phí và số đơn cần bán",
+      "3. Tăng trưởng đi cùng nguồn lực",
+      "4. Dự toán và đề xuất quyết định"
+    ],
+    "lessons": [
+      {
+        "id": "business-01",
+        "title": "Cửa hàng bán được 500 triệu thì giữ lại được bao nhiêu?",
+        "category": "1. Bán được, thu được và còn lại",
+        "intro": "Bắt đầu từ cách Dưa Home bán hàng và những khoản còn phải trả.",
+        "goals": [
+          "Giải thích doanh thu đến từ việc bán hàng thế nào.",
+          "Tính phần còn lại sau giá vốn và nêu khoản chưa trừ."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Trước khi phân tích tăng trưởng, hãy hình dung một lần mua bán. Dưa Home nhập đồ dùng gia đình từ nhà cung cấp, rồi bán cho khách qua web và tại cửa hàng. Khách trả tiền để nhận hàng; cửa hàng dùng doanh thu đó trang trải giá vốn hàng đã bán và các chi phí khác. Cách doanh nghiệp tạo giá trị và thu tiền như vậy gọi là business model."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa đang xem kết quả bán hàng tháng của Dưa Home. Cửa hàng ghi nhận 500 triệu VND doanh thu; giá vốn của số hàng đã bán là 450 triệu. Bảng tóm tắt doanh thu và phần còn lại sau giá vốn. Các chi phí khác chưa có trong bảng. Dưa hỏi Dừa có thể gọi khoản 500 triệu này là tiền cửa hàng kiếm được sau chi phí hay chưa."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Từ một lần bán hàng đến kết quả cửa hàng",
+            "text": "Revenue là doanh thu từ việc bán hàng theo cách ghi nhận đã thống nhất. Giá vốn là chi phí của chính số hàng đã bán. Lấy doanh thu trừ giá vốn cho biết phần còn lại sau hàng hóa, nhưng chưa trừ tiền thuê, lương, giao hàng hoặc quảng cáo. Vì vậy, “bán được 500 triệu” và “lãi 500 triệu” là hai câu hoàn toàn khác nhau.\n\nỞ bài đầu, bạn chỉ cần nhận ra dòng tiền kiếm từ đâu và phần nào chưa được trừ. Các bài 4–6 sẽ bổ sung chi phí để đánh giá kết quả đầy đủ hơn."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Đọc giá trị bán: Dưa Home ghi nhận 500 triệu doanh thu trong tháng. Đây là giá trị hàng bán theo cách ghi nhận của báo cáo, chưa trừ chi phí.\n\nBước 2 — Trừ giá vốn của số hàng đã bán: 500 − 450 = 50 triệu. Nghĩa là cứ 500 triệu bán ra, cửa hàng còn 50 triệu trước các chi phí khác.\n\nBước 3 — Quy về mỗi 100 đồng doanh thu: 50/500 × 100% = 10%. Sau riêng giá vốn, còn 10 đồng trên 100 đồng bán ra.\n\nBước 4 — Trả lời Dưa: “Doanh thu là 500 triệu; sau giá vốn còn 50 triệu. Em cần thêm tiền thuê, lương, giao hàng và các khoản khác để tính tiếp kết quả”. Không cộng 500 và 50 vì 50 đã là phần nằm trong 500."
+          },
+          "pitfall": "Không cộng doanh thu với phần còn lại nằm trong doanh thu. Không gọi 50 triệu là lợi nhuận ròng khi còn chi phí chưa được trừ.",
+          "table": {
+            "caption": "Doanh thu và phần còn lại sau giá vốn",
+            "columns": [
+              "Khoản mục",
+              "Giá trị (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Doanh thu bán hàng",
+                500
+              ],
+              [
+                "Còn lại sau giá vốn",
+                50
+              ]
+            ]
+          },
+          "conclusion": "Dưa Home có 500 triệu doanh thu và còn 50 triệu sau giá vốn. Đây chưa phải kết quả sau toàn bộ chi phí.",
+          "tableGuide": "Bảng có hai khoản cùng đơn vị triệu VND. Dòng đầu là 500 triệu doanh thu. Dòng thứ hai là 50 triệu còn lại sau khi trừ 450 triệu giá vốn. Hai dòng là tổng và phần nằm trong tổng đó, nên không cộng 500 + 50. Biểu đồ so độ lớn để bạn thấy doanh thu lớn không có nghĩa toàn bộ tiền đó được giữ lại.",
+          "application": "Khi Dưa hỏi “cửa hàng làm ra tiền bằng cách nào?”, bạn có thể vẽ dòng ngắn: nhập hàng → bán cho khách → lấy doanh thu bù chi phí. Với báo cáo tháng này, ghi “Doanh thu 500 triệu; sau giá vốn còn 50 triệu, chưa trừ các chi phí khác”. Cách đọc này giúp bạn hỏi tiếp đúng khoản còn thiếu thay vì gọi doanh thu là lợi nhuận.",
+          "bridge": "Bạn đã phân biệt doanh thu với phần còn lại. Bài 2 quay lại doanh thu để xem nó được tạo ra từ số đơn và giá trị mỗi đơn thế nào."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Tháng này bán được 500 triệu, vậy cửa hàng lãi 500 triệu đúng không?",
+          "answer": "Chưa ạ. Trừ 450 triệu giá vốn thì còn 50 triệu. Mình còn phải trả tiền thuê, lương và các khoản khác; em cần thêm các khoản đó để tính tiếp.",
+          "description": "Dưa và Dừa cùng xem quyết định: Cửa hàng bán được 500 triệu thì giữ lại được bao nhiêu?"
+        },
+        "visual": {
+          "title": "Doanh thu và phần còn lại sau giá vốn",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "50 triệu là phần còn lại nằm trong 500 triệu doanh thu. Không cộng hai cột thành một tổng.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-02",
+        "title": "Vì sao số đơn tăng mà doanh thu vẫn giảm?",
+        "category": "1. Bán được, thu được và còn lại",
+        "intro": "Tính từng phần để hiểu một kết quả tưởng như trái ngược.",
+        "goals": [
+          "Tính doanh thu từ số đơn và tiền trung bình mỗi đơn.",
+          "Giải thích vì sao nhiều đơn hơn vẫn có thể thu ít hơn."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Ở bài trước, bạn biết doanh thu là phần cửa hàng bán được. Bây giờ tách nó thành hai câu dễ kiểm tra: có bao nhiêu đơn, và trung bình mỗi đơn mang về bao nhiêu? Lấy số đơn nhân tiền trung bình mỗi đơn sẽ ra doanh thu. AOV là viết tắt của Average Order Value, tức giá trị trung bình mỗi đơn; tính bằng doanh thu chia số đơn."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Trong cuộc họp bán hàng tháng của Dưa Home, Dưa thấy số đơn đã thanh toán tăng từ 1.000 lên 1.100 nhưng doanh thu thấp hơn. Dừa kiểm tra hai kỳ dài bằng nhau, cùng cách ghi nhận đơn và doanh thu. AOV kỳ trước là 200 nghìn VND, kỳ này là 180 nghìn; mỗi AOV được tính từ toàn bộ đơn của đúng kỳ đó."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Doanh thu bằng số đơn nhân tiền mỗi đơn",
+            "text": "Hãy thử ví dụ nhỏ trước: bán 10 đơn, mỗi đơn trung bình 200 nghìn thì được 2 triệu. Nếu lên 11 đơn nhưng trung bình còn 180 nghìn, tổng chỉ còn 1,98 triệu. Nhiều đơn hơn chưa đủ khi mỗi đơn mang về ít hơn. Bảng của Dưa Home dùng cùng phép tính ở quy mô lớn hơn.\n\nAOV là số trung bình của tất cả đơn thuộc kỳ, không có nghĩa đơn nào cũng đúng giá đó. Nó có thể đổi vì giảm giá hoặc khách chọn sản phẩm khác; cần dữ liệu chi tiết để biết lý do."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính kỳ trước: 1.000 đơn × 200 nghìn/đơn = 200.000 nghìn, tức 200 triệu. Có thể kiểm tra ngược 200 triệu chia 1.000 đơn bằng 200 nghìn mỗi đơn.\n\nBước 2 — Tính kỳ này: 1.100 × 180 nghìn = 198.000 nghìn, tức 198 triệu. Đơn vị “nghìn” phải đổi sang “triệu” trước khi so với cột doanh thu.\n\nBước 3 — So tổng: 198 − 200 = −2 triệu. So với 200 triệu cũ, giảm 2/200 = 1%, dù số đơn tăng 100/1.000 = 10%.\n\nBước 4 — Trả lời Dưa: “Đơn tăng nhưng tiền trung bình mỗi đơn giảm từ 200 xuống 180 nghìn, đủ khiến doanh thu thấp hơn”. Muốn giải thích vì sao tiền mỗi đơn giảm, xem sản phẩm và mức giảm giá thực tế."
+          },
+          "pitfall": "Không lấy +10% số đơn cộng −10% AOV rồi kết luận doanh thu không đổi. Công thức revenue ở đây là phép nhân.",
+          "table": {
+            "caption": "Revenue khi số đơn và AOV cùng thay đổi",
+            "columns": [
+              "Kỳ",
+              "Số đơn",
+              "AOV (nghìn VND)",
+              "Revenue (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Kỳ trước",
+                1000,
+                200,
+                200
+              ],
+              [
+                "Kỳ này",
+                1100,
+                180,
+                198
+              ]
+            ]
+          },
+          "conclusion": "Doanh thu giảm 1% vì 1,10 × 0,90 = 0,99. Luôn đọc số đơn và AOV cùng nhau trước khi đánh giá tăng trưởng doanh thu.",
+          "tableGuide": "Mỗi dòng là một kỳ. Đọc từ trái sang phải: số đơn × AOV = doanh thu. AOV dùng nghìn VND, còn doanh thu dùng triệu VND, nên tích phải chia 1.000 để đổi đơn vị. Dòng đầu là 1.000 × 200 nghìn = 200 triệu. Chart tiền chỉ so doanh thu hai kỳ; bảng giải thích hai thành phần phía sau.",
+          "application": "Trong báo cáo bán hàng, đặt số đơn, AOV và doanh thu cạnh nhau. Với bài này, viết “Đơn tăng 100, nhưng AOV giảm 20 nghìn, nên doanh thu thấp hơn 2 triệu”. Sau đó xem cơ cấu sản phẩm và các chương trình giảm giá. Không nên thưởng chỉ theo số đơn nếu mục tiêu thật sự là tăng doanh thu.",
+          "bridge": "Bạn đã hiểu cửa hàng bán được bao nhiêu. Bài 3 kiểm tra một chuyện khác: tiền bán đó đã được khách thanh toán hết chưa?"
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Số đơn tăng từ 1.000 lên 1.100. Vì sao doanh thu vẫn thấp hơn kỳ trước?",
+          "answer": "Số đơn tăng 10%, nhưng AOV giảm từ 200 xuống 180 nghìn. Nhân lại thì doanh thu còn 198 triệu, thấp hơn 2 triệu. Em sẽ kiểm tra cơ cấu sản phẩm và giảm giá để tìm phần khiến AOV giảm.",
+          "description": "Dưa và Dừa cùng xem quyết định: Vì sao số đơn tăng mà doanh thu vẫn giảm?"
+        },
+        "visual": {
+          "title": "Revenue khi số đơn và AOV cùng thay đổi",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Hai cột doanh thu gần nhau: 200 và 198 triệu. Các cột số đơn và AOV trong bảng giải thích vì sao.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-03",
+        "title": "Bán được hàng rồi, vì sao tiền chưa về đủ?",
+        "category": "1. Bán được, thu được và còn lại",
+        "intro": "Đối chiếu hai tháng để phân biệt việc bán với việc khách trả tiền.",
+        "goals": [
+          "Đối chiếu doanh thu, tiền thu và tiền khách còn nợ.",
+          "Chọn đúng số khi Dưa hỏi bán hàng hay tiền về."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Dưa Home có cả khách cửa hàng nhỏ được mua trả chậm. Khi giao hàng theo điều kiện đã thống nhất, kế toán ghi doanh thu; khách có thể thanh toán ở tháng sau. Revenue là số ghi nhận từ việc bán, còn cash collection là tiền khách đã trả trong kỳ. Phần khách còn phải trả gọi là accounts receivable, tức khoản phải thu."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Bộ phận bán sỉ của Dưa Home bán hàng cho các cửa hàng đối tác và cho phép thanh toán sau. Đầu tháng 1, sổ phải thu bằng 0. Bảng dưới ghi doanh thu từ các khoản khách cần thanh toán và tiền đã thu trong tháng 1–2. Trong hai tháng này không phát sinh trả trước, hoàn tiền, xóa nợ hoặc khoản thu khác. Dưa muốn biết vì sao doanh thu và tiền về tài khoản không bằng nhau. Đơn vị: triệu VND."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Khách mua và khách thanh toán là hai thời điểm",
+            "text": "Hãy tưởng tượng khách mua 100 nghìn và trả trước 70 nghìn: việc bán có giá trị 100 nghìn, bạn nhận 70 nghìn và khách còn nợ 30 nghìn. Tháng sau khách trả nốt thì bạn có tiền về nhưng không bán lại cùng món hàng một lần nữa. Bài này đối chiếu cùng cách đó trên hai tháng.\n\nĐể tính phải thu cuối kỳ, lấy nợ đầu kỳ cộng số tiền khách cần trả từ doanh thu mới, rồi trừ tiền thu được. Cách đối chiếu này áp dụng cho các khoản trong bài; nếu có hoàn tiền, trả trước hoặc xóa nợ thì phải thêm chúng vào."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Đối chiếu tháng 1: 0 + 100 − 70 = 30 triệu còn phải thu. Doanh thu 100 và tiền thu 70 có thể cùng đúng.\n\nBước 2 — Chuyển 30 triệu sang đầu tháng 2. Cuối tháng 2: 30 + 80 − 100 = 10 triệu phải thu. Tiền thu tháng 2 có thể gồm khoản của tháng trước.\n\nBước 3 — Kiểm tra cả hai tháng: doanh thu 100 + 80 = 180 triệu; tiền thu 70 + 100 = 170 triệu. Chênh 10 triệu khớp khoản phải thu cuối kỳ trên sổ đối chiếu.\n\nBước 4 — Khi Dưa hỏi bán được bao nhiêu, báo doanh thu theo kỳ. Khi hỏi tiền khách đã trả, báo cash collection. Muốn biết khả năng thanh toán chi phí, cần bổ sung các dòng chi và số dư tiền."
+          },
+          "pitfall": "Cash collection tháng 2 là 100 triệu không có nghĩa revenue tháng đó cũng là 100 triệu. Trong tiền thu có 30 triệu của tháng trước.",
+          "table": {
+            "caption": "Revenue và cash collection theo tháng",
+            "columns": [
+              "Tháng",
+              "Revenue (triệu VND)",
+              "Cash collection (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Tháng 1",
+                100,
+                70
+              ],
+              [
+                "Tháng 2",
+                80,
+                100
+              ]
+            ]
+          },
+          "conclusion": "180 triệu doanh thu và 170 triệu tiền thu có thể đồng thời đúng; Dưa Home còn 10 triệu phải thu cuối tháng 2.",
+          "tableGuide": "Mỗi dòng là một tháng, cả hai cột đều tính bằng triệu VND. Cột revenue nói giá trị bán đã ghi nhận; cột cash collection nói tiền thu trong đúng tháng đó, có thể bao gồm tiền của đơn tháng trước. Vì vậy, không trừ ngang rồi gọi ngay đó là khoản nợ cuối tháng nếu tháng đó còn nợ chuyển từ trước.",
+          "application": "Nếu Dưa hỏi có đủ tiền trả nhà cung cấp không, chỉ đưa doanh thu là chưa đủ. Hãy đối chiếu tiền khách đã trả, khoản còn phải thu, số dư tiền và các khoản sắp chi. Báo cáo này giúp tách câu hỏi bán hàng khỏi câu hỏi tiền về, tránh cho rằng dashboard sai chỉ vì hai số không bằng nhau.",
+          "bridge": "Bạn đã tách giá trị bán với thời điểm thu tiền. Bài 4 chuyển sang phần cửa hàng phải chi để tạo ra hoạt động bán đó."
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Tháng 1 ghi nhận 100 triệu doanh thu nhưng chỉ thu 70 triệu. Có sai số liệu không?",
+          "answer": "Hai số có thể cùng đúng ạ. Tháng 1 khách còn nợ 30 triệu; sang tháng 2 mình thu thêm khoản cũ. Đối chiếu cả hai tháng thì Dưa Home còn 10 triệu phải thu.",
+          "description": "Dưa và Dừa cùng xem quyết định: Bán được hàng rồi, vì sao tiền chưa về đủ?"
+        },
+        "visual": {
+          "title": "Revenue và cash collection theo tháng",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Hai chuỗi dùng hai thời điểm: bán hàng và khách thanh toán. Đừng gọi khoảng cách mỗi tháng là lợi nhuận.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-04",
+        "title": "Bán gấp đôi thì chi phí có gấp đôi không?",
+        "category": "2. Chi phí và số đơn cần bán",
+        "intro": "So hai mức sản lượng để hiểu khoản nào tăng và khoản nào giữ nguyên.",
+        "goals": [
+          "Tính tổng chi phí ở hai mức sản lượng.",
+          "Phân biệt tổng chi phí và chi phí bình quân mỗi sản phẩm."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Không phải chi phí nào cũng thay đổi giống nhau khi bán thêm. Tiền thuê mặt bằng có thể giữ nguyên trong tháng dù bán 100 hay 200 sản phẩm: đó là fixed cost trong phạm vi này. Vật tư và các khoản tính theo mỗi sản phẩm tăng khi làm thêm: đó là variable cost. Tổng chi phí bằng phần cố định cộng phần biến đổi."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Xưởng đóng gói Dưa Home đang nhận đơn cho tháng tới. Dưa muốn so chi phí ở hai mức 100 và 200 sản phẩm. Tiền thuê và các khoản cố định trong tháng là 20 triệu VND; vật tư và phần biến đổi là 100 nghìn mỗi sản phẩm. Máy móc và mặt bằng hiện có đáp ứng được cả hai mức, nên chưa cần thuê thêm."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Cộng chi phí theo cách chúng thay đổi",
+            "text": "Phân biệt tổng tiền với tiền trên mỗi sản phẩm. Nếu tổng 30 triệu cho 100 sản phẩm, bình quân là 300 nghìn mỗi sản phẩm. Nếu tổng 40 triệu cho 200 sản phẩm, bình quân là 200 nghìn. Bình quân giảm vì cùng tiền thuê được chia trên nhiều sản phẩm hơn; không có nghĩa nhà cung cấp vừa giảm giá vật tư.\n\nPhần tăng thêm khi đi từ 100 lên 200 là 10 triệu. Con số này khác chi phí bình quân của toàn bộ 200 sản phẩm. Khi vượt sức chứa và phải thuê thêm chỗ, fixed cost cũng có thể tăng."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Ở 100 sản phẩm: biến phí 100 × 0,1 = 10 triệu; tổng 20 + 10 = 30 triệu. Average cost là 30/100 = 0,3 triệu, tức 300 nghìn mỗi sản phẩm.\n\nBước 2 — Ở 200 sản phẩm: biến phí 20 triệu; tổng 20 + 20 = 40 triệu. Average cost còn 200 nghìn mỗi sản phẩm.\n\nBước 3 — Tính incremental cost: 40 − 30 = 10 triệu cho 100 sản phẩm tăng thêm. Sản lượng gấp đôi nhưng tổng chi phí tăng 10/30 ≈ 33,33%.\n\nBước 4 — Trước khi áp dụng cho 300 sản phẩm, kiểm tra công suất và điều kiện hợp đồng. Nếu phải thuê thêm máy, cần cập nhật phần cố định thay vì kéo nguyên công thức cũ."
+          },
+          "pitfall": "Không dùng average cost để mặc định đó là chi phí của một sản phẩm bán thêm. Kiểm tra khoản nào thực sự phát sinh khi nhận thêm đơn.",
+          "table": {
+            "caption": "Chi phí ở hai mức sản lượng",
+            "columns": [
+              "Sản lượng tháng",
+              "Fixed cost (triệu VND)",
+              "Variable cost (triệu VND)",
+              "Total cost (triệu VND)"
+            ],
+            "rows": [
+              [
+                "100 sản phẩm",
+                20,
+                10,
+                30
+              ],
+              [
+                "200 sản phẩm",
+                20,
+                20,
+                40
+              ]
+            ]
+          },
+          "conclusion": "Với công suất hiện có, tăng từ 100 lên 200 sản phẩm làm tổng chi phí tăng từ 30 lên 40 triệu. Average cost giảm nhờ phân bổ fixed cost trên nhiều sản phẩm hơn.",
+          "tableGuide": "Mỗi dòng là một phương án sản lượng trong cùng tháng, không phải hai tháng liên tiếp. Đơn vị chi phí là triệu VND. Ở 100 sản phẩm: cố định 20, biến đổi 10, cộng thành 30. Ở 200 sản phẩm: cố định vẫn 20, biến đổi lên 20, tổng 40. Đọc từng khoản trước khi so tổng.",
+          "application": "Khi nhận yêu cầu “bán thêm 100 sản phẩm tốn bao nhiêu?”, kiểm tra khoản nào thực sự đổi. Với năng lực hiện tại của bài, phần tăng là 10 triệu. Trước khi áp dụng cho mức cao hơn, hỏi kho còn chỗ và đội có cần ca làm hoặc thiết bị mới không.",
+          "bridge": "Bạn đã biết chi phí đổi thế nào khi sản lượng đổi. Bài 5 ghép doanh thu với chi phí để chọn phương án giữ lại nhiều tiền hơn."
+        },
+        "story": {
+          "scene": "present",
+          "question": "Từ 100 lên 200 sản phẩm, tổng chi phí có tăng gấp đôi không?",
+          "answer": "Không tăng gấp đôi ạ. Với máy móc hiện có, fixed cost vẫn 20 triệu; biến phí tăng từ 10 lên 20 triệu. Tổng vì thế tăng từ 30 lên 40 triệu.",
+          "description": "Dưa và Dừa cùng xem quyết định: Bán gấp đôi thì chi phí có gấp đôi không?"
+        },
+        "visual": {
+          "title": "Chi phí ở hai mức sản lượng",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Phần cố định giữ nguyên, phần biến đổi tăng theo sản lượng. Tổng tăng từ 30 lên 40 triệu.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-05",
+        "title": "Phương án bán nhiều hơn có để lại nhiều tiền hơn?",
+        "category": "2. Chi phí và số đơn cần bán",
+        "intro": "Dùng cùng một chuỗi phép trừ để so A với B.",
+        "goals": [
+          "Tính tiền còn lại sau biến phí và sau phần cố định.",
+          "Chọn phương án theo cùng phạm vi chi phí."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Bài 2 giúp bạn đọc doanh thu; bài 4 giúp bạn tách chi phí. Giờ ghép hai phần lại. Contribution margin trong bài là doanh thu trừ variable cost. Hãy hiểu đơn giản: đây là số tiền mỗi phương án còn lại để bù fixed cost. Sau khi bù tiếp phần cố định, ta mới có kết quả sau các chi phí đang xét."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa đang duyệt hai phương án bán hàng A và B cho cùng một kỳ. B dự kiến thu nhiều hơn, nhưng chi phí hàng hóa và phục vụ đơn cũng cao hơn. Dừa tổng hợp doanh thu, variable cost và fixed cost để kiểm tra phương án nào giữ lại nhiều hơn. Fixed cost đều 25 triệu VND; các khoản ngoài bảng cần được bổ sung nếu muốn lập báo cáo lợi nhuận đầy đủ."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Tiền còn lại sau từng nhóm chi phí",
+            "text": "Đừng học thuộc tên trước khi đọc phép trừ. Với A: bán 100 triệu, dùng 60 triệu cho phần biến đổi, còn 40; tiếp tục trả 25 triệu cố định thì còn 15. B cũng làm đúng chuỗi đó. Số 40 và 15 ở A là hai mức khác nhau vì đã trừ chi phí đến hai bước khác nhau.\n\nTỷ lệ contribution margin lấy 40 chia 100, cho biết mỗi 100 đồng doanh thu còn 40 đồng sau biến phí. Bạn có thể dùng tỷ lệ để so, nhưng quyết định trong bài vẫn dựa trên số tiền cuối cùng. Chưa gọi đó là lợi nhuận ròng khi còn khoản chưa đưa vào bảng."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính A: contribution = 100 − 60 = 40 triệu; trừ 25 triệu cố định còn 15 triệu. Contribution margin rate = 40/100 = 40%.\n\nBước 2 — Tính B: contribution = 120 − 84 = 36 triệu; trừ 25 còn 11 triệu. Tỷ lệ là 36/120 = 30%.\n\nBước 3 — So chênh lệch: B có doanh thu cao hơn 20 triệu nhưng biến phí cao hơn 24 triệu, nên contribution và kết quả sau chi phí cùng thấp hơn 4 triệu.\n\nBước 4 — Để tăng phần còn lại sau các chi phí trong bảng, A đang là phương án tốt hơn. Nếu B có lợi ích khác như phục vụ khách chiến lược, cần nêu và kiểm chứng lợi ích đó riêng; doanh thu cao hơn chưa đủ để bù phần giảm đã tính."
+          },
+          "pitfall": "Đừng dùng revenue cao hơn làm lý do duy nhất để nói một phương án có profit tốt hơn. Cũng không gọi contribution margin là net profit.",
+          "table": {
+            "caption": "Contribution margin và kết quả sau fixed cost",
+            "columns": [
+              "Phương án",
+              "Revenue (triệu VND)",
+              "Variable cost (triệu VND)",
+              "Fixed cost (triệu VND)",
+              "Contribution margin (triệu VND)",
+              "Kết quả sau cost đã liệt kê (triệu VND)"
+            ],
+            "rows": [
+              [
+                "A",
+                100,
+                60,
+                25,
+                40,
+                15
+              ],
+              [
+                "B",
+                120,
+                84,
+                25,
+                36,
+                11
+              ]
+            ]
+          },
+          "conclusion": "A tạo kết quả 15 triệu, B tạo 11 triệu trong phạm vi chi phí đã cho. Contribution giúp giải thích vì sao doanh thu cao hơn chưa tạo kết quả tốt hơn.",
+          "tableGuide": "Mỗi dòng là một phương án A hoặc B cho cùng kỳ. Các cột đều là triệu VND. Bắt đầu bằng revenue, trừ variable cost để đối chiếu cột contribution margin, rồi trừ fixed cost để đối chiếu cột kết quả. Một số cột là kết quả tính từ cột khác, nên không cộng tất cả cột lại.",
+          "application": "Khi đội bán hàng đề xuất B vì doanh thu cao, bạn có thể trả lời: “B thu thêm 20 triệu nhưng tốn thêm 24 triệu biến phí, nên kết quả cuối thấp hơn 4 triệu. Với mục tiêu hiện tại, em chọn A”. Nếu có lợi ích dài hạn khác, đề nghị nêu và đo riêng thay vì trộn vào số đã có.",
+          "bridge": "Bạn đã thấy phần còn lại dùng để bù chi phí cố định. Bài 6 hỏi cần bao nhiêu đơn để bù vừa đủ khoản cố định đó."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "B thu 120 triệu, A chỉ thu 100 triệu. Nếu muốn tăng kết quả sau chi phí thì chọn B đúng không?",
+          "answer": "A đang giữ lại 15 triệu, còn B là 11 triệu sau các chi phí trong bảng. B thu thêm 20 triệu nhưng tốn thêm 24 triệu biến phí. Em đề xuất A nếu mình ưu tiên phần còn lại trong kỳ.",
+          "description": "Dưa và Dừa cùng xem quyết định: Phương án bán nhiều hơn có để lại nhiều tiền hơn?"
+        },
+        "visual": {
+          "title": "Contribution margin và kết quả sau fixed cost",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            4,
+            5
+          ],
+          "note": "Đối chiếu kết quả cuối: A còn 15 triệu, B còn 11 triệu. Các khoản còn lại giải thích phép trừ.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-06",
+        "title": "Cần bán bao nhiêu đơn để bù hết chi phí?",
+        "category": "2. Chi phí và số đơn cần bán",
+        "intro": "Cộng phần đóng góp của từng đơn cho tới khi bù đủ chi phí cố định.",
+        "goals": [
+          "Giải thích mỗi đơn góp bao nhiêu để bù chi phí.",
+          "Tính và kiểm tra số đơn hòa vốn với công suất."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Ở bài 5, mỗi phương án tạo một khoản còn lại sau biến phí. Giờ nhìn trên từng đơn: bán một đơn 200 nghìn, trừ 120 nghìn biến phí thì còn 80 nghìn. Số 80 nghìn đó góp dần để bù 24 triệu fixed cost của tháng. Khi vừa bù đủ, hoạt động đạt break-even, tức hòa vốn theo các khoản chi phí đang xét."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa Home đang chốt kế hoạch bán hàng trong tháng. Giá bán là 200 nghìn VND mỗi đơn, variable cost 120 nghìn mỗi đơn và fixed cost 24 triệu. Với nhân sự và thiết bị hiện có, đội phục vụ được tối đa 400 đơn mà chưa cần thêm khoản cố định. Dưa muốn biết số đơn tối thiểu để bù hết các chi phí này."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Hiểu phép chia từ phần góp của từng đơn",
+            "text": "Có thể hình dung mỗi đơn đặt thêm 80 nghìn vào một khoản để trả fixed cost. Bán 100 đơn góp được 8 triệu; 200 đơn góp được 16 triệu; 300 đơn góp đủ 24 triệu. Vì vậy, công thức chia fixed cost cho contribution mỗi đơn chỉ là cách viết gọn của việc cộng nhiều lần.\n\nCông thức cần giá và biến phí mỗi đơn giữ nguyên. Nếu phải tăng thêm tiền thuê hoặc thêm ca trước khi tới mốc đó, hãy tính lại. Nếu số đơn tính ra có phần lẻ, làm tròn lên vì cửa hàng không bán được một phần của một đơn."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Contribution mỗi đơn: 200 − 120 = 80 nghìn VND.\n\nBước 2 — Số đơn hòa vốn: 24.000/80 = 300 đơn. Mức này thấp hơn công suất 400 nên đội có thể đáp ứng mà chưa cần tăng fixed cost.\n\nBước 3 — Kiểm tra ngược: 300 đơn tạo doanh thu 60 triệu và biến phí 36 triệu; còn 24 triệu, vừa đủ bù fixed cost. Kết quả bằng 0.\n\nBước 4 — Đọc hai mức bên cạnh: 250 đơn tạo 20 triệu contribution, còn thiếu 4 triệu; 350 đơn tạo 28 triệu, dư 4 triệu. Mỗi 50 đơn làm kết quả đổi 50 × 80 nghìn = 4 triệu. Nếu giá hoặc biến phí đổi, tính lại mốc hòa vốn."
+          },
+          "pitfall": "Nếu phép chia ra số đơn không nguyên, làm tròn lên để bù đủ fixed cost. Mốc tính ra ngoài công suất cũng chưa phải kế hoạch khả thi.",
+          "table": {
+            "caption": "Kết quả quanh break-even",
+            "columns": [
+              "Số đơn",
+              "Contribution margin (triệu VND)",
+              "Fixed cost (triệu VND)",
+              "Kết quả (triệu VND)"
+            ],
+            "rows": [
+              [
+                "250 đơn",
+                20,
+                24,
+                -4
+              ],
+              [
+                "300 đơn",
+                24,
+                24,
+                0
+              ],
+              [
+                "350 đơn",
+                28,
+                24,
+                4
+              ]
+            ]
+          },
+          "conclusion": "300 đơn là mốc hòa vốn theo giá 200 nghìn, biến phí 120 nghìn và fixed cost 24 triệu. Luôn kiểm tra mốc đó với công suất thực tế.",
+          "tableGuide": "Mỗi dòng là một mức số đơn có thể bán trong tháng. Contribution margin là tổng 80 nghìn từ từng đơn; fixed cost giữ 24 triệu. Cột kết quả lấy contribution trừ 24. Số âm nghĩa là chưa bù đủ, số 0 là vừa đủ, số dương là phần vượt sau các khoản này.",
+          "application": "Khi đặt kế hoạch, báo Dưa cả mốc và điều kiện: “Cần 300 đơn ở giá 200 nghìn, biến phí 120 nghìn/đơn để bù fixed cost 24 triệu. Công suất hiện tại 400 đơn đáp ứng được”. Nếu đội giảm giá, mốc 300 không còn dùng nguyên được; bài 8 sẽ tính lại cho trường hợp đó.",
+          "bridge": "Bạn đã đọc hiệu quả theo đơn. Bài 7 thêm một khoản chưa có trong phép tính này: tiền bỏ ra để có một khách mới."
+        },
+        "story": {
+          "scene": "decision",
+          "question": "Mỗi đơn đều có phần tiền còn lại. Vì sao bán 250 đơn vẫn chưa hòa vốn?",
+          "answer": "Mỗi đơn còn 80 nghìn để bù fixed cost. Bán 250 đơn mới bù được 20 trong 24 triệu, còn thiếu 4 triệu. Mình cần 300 đơn; đội hiện có công suất 400 nên phục vụ được mốc này.",
+          "description": "Dưa và Dừa cùng xem quyết định: Cần bán bao nhiêu đơn để bù hết chi phí?"
+        },
+        "visual": {
+          "title": "Kết quả quanh break-even",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Mốc 300 đơn có kết quả 0; 250 đơn chưa bù đủ, 350 đơn vượt chi phí 4 triệu.",
+          "kind": "line"
+        }
+      },
+      {
+        "id": "business-07",
+        "title": "Có khách mua rồi, vì sao vẫn chưa bù tiền quảng cáo?",
+        "category": "3. Tăng trưởng đi cùng nguồn lực",
+        "intro": "Đọc hiệu quả lần mua đầu trên cùng đơn vị một khách mới.",
+        "goals": [
+          "So phần còn lại từ đơn đầu với chi phí thu hút khách.",
+          "Nêu dữ liệu cần thêm trước khi đánh giá khách mua lại."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Để có khách mới, Dưa Home có thể trả tiền quảng cáo hoặc các khoản thu hút khác. CAC là Customer Acquisition Cost: chi phí thu hút chia số khách mới theo cùng phạm vi. Bài này so tiền còn lại từ đơn đầu của một khách với CAC của chính nhóm khách đó. Nhìn mỗi khách như vậy là một cách đọc unit economics."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa đang so hiệu quả hai kênh thu hút khách mới của Dưa Home. Dừa lấy contribution của đơn đầu và CAC, cùng quy tắc phân bổ cho mỗi khách mới. Bảng tính bằng nghìn VND/khách; contribution đã trừ biến phí đơn hàng. Báo cáo hiện mới theo dõi lần mua đầu, chưa có lịch sử mua lại hoặc chi phí phục vụ về sau."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Đọc tiền trên cùng một khách mới",
+            "text": "Ví dụ, một khách tạo 100 nghìn contribution từ đơn đầu nhưng cần 80 nghìn để thu hút: còn 20 nghìn sau cả hai khoản. Khoản này vẫn chưa bao gồm fixed cost của cửa hàng. Phải giữ cùng đơn vị mỗi khách; không lấy tổng ngân sách của cả kênh trừ cho contribution của một người.\n\nKhách có thể mua lại và đem thêm contribution. Nhưng khi chưa có dữ liệu, bạn mới biết kết quả của lần mua đầu. Không cần học công thức giá trị vòng đời ở đây; chỉ cần biết phải theo dõi cùng nhóm khách và chi phí những lần mua sau."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Kênh A: 100 − 80 = 20 nghìn còn lại mỗi khách sau chi phí thu hút ở lần đầu.\n\nBước 2 — Kênh B: 70 − 90 = −20 nghìn. Contribution đơn đầu chưa đủ bù CAC. Chênh lệch giữa A và B là 40 nghìn mỗi khách trong phạm vi này.\n\nBước 3 — Nếu mỗi kênh thu hút được 100 khách mới, A còn 2 triệu và B thiếu 2 triệu. Đây là phép quy đổi để hiểu quy mô; bảng chưa cho số khách thật của từng kênh.\n\nBước 4 — Nếu muốn tiếp tục B, theo dõi cùng nhóm khách qua các lần mua, trừ thêm chi phí phục vụ và nói rõ thời hạn. Chưa ghi lợi ích mua lại dự kiến thành kết quả đã đạt."
+          },
+          "pitfall": "Không so CAC trên khách mới với contribution margin trên mọi đơn rồi trừ trực tiếp. Cùng unit và cùng phạm vi là điều kiện trước khi tính.",
+          "table": {
+            "caption": "Phần còn lại ở lần mua đầu",
+            "columns": [
+              "Kênh",
+              "Contribution margin đơn đầu/khách (nghìn VND)",
+              "CAC (nghìn VND/khách)",
+              "Còn lại lần đầu/khách (nghìn VND)"
+            ],
+            "rows": [
+              [
+                "A",
+                100,
+                80,
+                20
+              ],
+              [
+                "B",
+                70,
+                90,
+                -20
+              ]
+            ]
+          },
+          "conclusion": "A còn 20 nghìn, B thiếu 20 nghìn mỗi khách ở lần mua đầu. Đánh giá dài hạn cần dữ liệu theo dõi tiếp, cùng phạm vi chi phí.",
+          "tableGuide": "Mỗi dòng là một kênh thu hút khách mới, không phải một khách riêng. Các cột đều là nghìn VND trên một khách mới. Contribution của đơn đầu đã trừ biến phí đơn hàng; tiếp tục trừ CAC sẽ ra cột còn lại. Số −20 ở B nghĩa là lần đầu còn thiếu 20 nghìn để bù CAC, chưa mô tả toàn bộ thời gian khách gắn bó.",
+          "application": "Khi so kênh quảng cáo, đặt CAC cạnh phần đóng góp của đơn đầu thay vì chỉ khoe số khách mới. Nếu Dưa muốn giữ B vì nghĩ khách sẽ mua lại, đề xuất theo dõi nhóm khách B qua một khoảng thời gian đã chọn và cộng thêm contribution sau khi trừ chi phí phục vụ.",
+          "bridge": "Bạn đã biết tăng khách chưa tự bảo đảm hiệu quả. Bài 8 xem một cách tăng đơn phổ biến khác: giảm giá bán."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Kênh B có khách mua ngay. Vì sao lần mua đầu vẫn chưa bù được tiền thu hút?",
+          "answer": "Đơn đầu ở B tạo 70 nghìn contribution nhưng CAC là 90 nghìn, nên còn thiếu 20 nghìn mỗi khách. Muốn đánh giá B có bù lại về sau không, em cần theo dõi mua lại và chi phí phục vụ.",
+          "description": "Dưa và Dừa cùng xem quyết định: Có khách mua rồi, vì sao vẫn chưa bù tiền quảng cáo?"
+        },
+        "visual": {
+          "title": "Phần còn lại ở lần mua đầu",
+          "unit": "nghìn VND/khách",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Nhìn mốc 0: A còn 20 nghìn mỗi khách, B còn thiếu 20 nghìn ở lần mua đầu.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-08",
+        "title": "Giảm giá thì cần bán thêm bao nhiêu mới bù được?",
+        "category": "3. Tăng trưởng đi cùng nguồn lực",
+        "intro": "Tính mốc sản lượng trước khi duyệt một chương trình giảm giá.",
+        "goals": [
+          "Tính số đơn cần để giữ mức đóng góp cũ.",
+          "Nêu điều kiện đi cùng đề xuất giảm giá."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Quay lại số tiền còn lại trên một đơn ở bài 6. Khi giá từ 200 giảm còn 180 nghìn nhưng biến phí vẫn 120 nghìn, mỗi đơn chỉ còn 60 thay vì 80 nghìn để bù chi phí. Vì vậy, muốn giữ tổng contribution cũ thì phải có thêm đơn. Mục tiêu cần bù là số tiền còn lại, không chỉ doanh thu."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Đội bán hàng Dưa Home đề xuất giảm giá từ 200 xuống 180 nghìn VND để tăng đơn trong đợt tới. Hiện cửa hàng bán 100 đơn, variable cost là 120 nghìn mỗi đơn. Dưa muốn biết mốc sản lượng cần đạt trước khi duyệt. Bản dự toán chưa thêm ngân sách chiến dịch, giữ nguyên fixed cost và sử dụng năng lực phục vụ sẵn có."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Lấy mức cần giữ chia phần mỗi đơn còn lại",
+            "text": "Đầu tiên tính mức đang có: 100 đơn × 80 nghìn = 8 triệu. Sau giảm giá, mỗi đơn góp 60 nghìn. Câu hỏi trở thành “cần bao nhiêu lần 60 nghìn để đủ 8 triệu?”. Đó là lý do lấy 8 triệu chia 60 nghìn. Bạn không cần đoán rằng giá giảm 10% thì chỉ cần đơn tăng 10%."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Contribution ban đầu: 100 × (200 − 120) nghìn = 8 triệu. Đây là mức cần giữ.\n\nBước 2 — Sau giảm giá, mỗi đơn còn 180 − 120 = 60 nghìn. Cần 8.000/60 ≈ 133,33 đơn, làm tròn lên 134 đơn.\n\nBước 3 — Kiểm tra kịch bản 120 đơn: contribution = 120 × 60 nghìn = 7,2 triệu, thiếu 0,8 triệu. Doanh thu vẫn tăng lên 21,6 triệu so với 20 triệu ban đầu.\n\nBước 4 — Ở 134 đơn, contribution là 8,04 triệu, vừa vượt mức cũ. Cần tăng ít nhất 34% số đơn nguyên ở mức giá mới. Nếu có thêm chi phí chiến dịch, cộng khoản đó vào mức cần bù và tính lại."
+          },
+          "pitfall": "Giá giảm 10% không có nghĩa chỉ cần tăng 10% đơn để bù. Ở đây contribution margin mỗi đơn giảm từ 80 xuống 60 nghìn, tức 25%.",
+          "table": {
+            "caption": "Contribution margin trước và sau discount",
+            "columns": [
+              "Phương án",
+              "Số đơn",
+              "Giá/đơn (nghìn VND)",
+              "Contribution margin (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Không giảm giá",
+                100,
+                200,
+                8
+              ],
+              [
+                "Giảm giá, 120 đơn",
+                120,
+                180,
+                7.2
+              ],
+              [
+                "Giảm giá, 134 đơn",
+                134,
+                180,
+                8.04
+              ]
+            ]
+          },
+          "conclusion": "120 đơn chưa bù đủ contribution cũ. Với giá mới 180 nghìn và variable cost 120 nghìn/đơn, cần ít nhất 134 đơn để giữ contribution 8 triệu.",
+          "tableGuide": "Mỗi dòng là một phương án, không phải các nhóm đơn để cộng lại. Giá dùng nghìn VND/đơn, contribution tổng dùng triệu VND. Biến phí 120 nghìn/đơn được giữ trong phần mô tả, nên hãy trừ giá cho 120 trước khi nhân số đơn. Hai dòng giảm giá giúp kiểm tra 120 đơn còn thiếu và 134 đơn vừa vượt mốc cũ.",
+          "application": "Trong đề xuất khuyến mãi, ghi “Để giữ contribution 8 triệu, cần ít nhất 134 đơn tại giá 180 nghìn, khi biến phí giữ 120 nghìn và chưa có ngân sách chiến dịch bổ sung”. Sau đó xin căn cứ dự báo số đơn. Mốc cần đạt giúp Dưa biết sẽ đo gì để đánh giá, thay vì chỉ nghe “giảm giá sẽ bán tốt hơn”.",
+          "bridge": "Bạn đã tính được số đơn cần có. Bài 9 kiểm tra đội vận hành có thực sự xử lý được số đơn đó không."
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Giá giảm 10% và số đơn tăng 20%. Như vậy đã bù được phần đóng góp cũ chưa?",
+          "answer": "Chưa đủ ạ. 120 đơn chỉ tạo 7,2 triệu contribution, thấp hơn mức 8 triệu cũ. Ở giá mới mình cần ít nhất 134 đơn, và còn phải tính thêm nếu chiến dịch có ngân sách riêng.",
+          "description": "Dưa và Dừa cùng xem quyết định: Giảm giá thì cần bán thêm bao nhiêu mới bù được?"
+        },
+        "visual": {
+          "title": "Contribution margin trước và sau discount",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "120 đơn sau giảm giá vẫn dưới mức 8 triệu cũ. 134 đơn tạo 8,04 triệu, vừa vượt mốc.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-09",
+        "title": "Tăng người ở đâu mới giúp giao thêm được đơn?",
+        "category": "3. Tăng trưởng đi cùng nguồn lực",
+        "intro": "Nhìn toàn bộ quy trình, từ chuẩn bị đến giao đi.",
+        "goals": [
+          "Xác định bước đang giới hạn số đơn hoàn tất.",
+          "Giải thích vì sao tăng riêng bước khác chưa tăng đầu ra."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Bán thêm chỉ có ích khi quy trình hoàn tất được đơn. Dưa Home có hai bước nối tiếp: chuẩn bị xong mới giao đi. Capacity là năng lực xử lý của mỗi bước trong một ngày. Nếu một bước làm được ít hơn bước kia, nó giới hạn đầu ra của cả chuỗi; bước đó thường gọi là bottleneck."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Kho Dưa Home có hai bước liên tiếp: chuẩn bị và giao đi. Đơn đang chờ đủ để sử dụng hết năng lực mỗi bước. Đội chuẩn bị xử lý được 100 đơn/ngày, đội giao đi 80 đơn/ngày. Dưa cân nhắc tăng người ở một trong hai bước. Bảng so công suất theo ngày, chưa đưa vào dao động theo ca, hàng làm lại hoặc thời gian dừng."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Bước chậm hơn giới hạn cả quy trình",
+            "text": "Hãy hình dung sáng nay chuẩn bị được 100 đơn nhưng chỉ giao được 80. Cửa hàng mới hoàn tất được 80 đơn, còn 20 chờ. Nếu chuẩn bị nhanh hơn mà giao vẫn vậy, lượng chờ tăng chứ khách chưa nhận thêm hàng. Throughput là đầu ra qua quy trình; trong bảng là mức tối đa có thể đạt khi đủ đơn chờ và công suất ổn định.\n\nMuốn tính mức tối đa, chọn số nhỏ hơn trong hai bước. Đây là cách đọc quy trình hai bước của bài; khi có thêm bước, nghỉ máy hoặc làm lại thì cần kiểm tra thêm."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Hiện tại: min(100, 80) = 80 đơn/ngày. Giao đi đang giới hạn đầu ra.\n\nBước 2 — Chỉ tăng chuẩn bị: min(120, 80) vẫn là 80. Nếu thực sự chuẩn bị 120 và giao 80 trong ngày, lượng chờ tăng 40 đơn khi không có dòng xử lý khác.\n\nBước 3 — Tăng giao đi lên 100: min(100, 100) = 100 đơn/ngày. Với đủ đơn chờ và công suất giữ ổn định, mức tối đa tăng 20 đơn; cả hai bước lúc này cùng giới hạn.\n\nBước 4 — Trước khi chọn tăng giao đi, so chi phí với contribution từ số đơn hoàn tất tăng thêm, kiểm tra nhu cầu và chất lượng. Bảng công suất chỉ xác định hướng cần đánh giá, chưa cho biết phương án có đáng chi tiền hay không."
+          },
+          "pitfall": "Đừng đánh giá hiệu quả toàn quy trình chỉ bằng năng suất một bộ phận. Tăng việc hoàn thành ở đầu vào có thể chỉ làm hàng chờ nhiều hơn.",
+          "table": {
+            "caption": "Đầu ra tối đa theo phương án",
+            "columns": [
+              "Phương án",
+              "Capacity chuẩn bị (đơn/ngày)",
+              "Capacity giao đi (đơn/ngày)",
+              "Throughput tối đa (đơn/ngày)"
+            ],
+            "rows": [
+              [
+                "Hiện tại",
+                100,
+                80,
+                80
+              ],
+              [
+                "Tăng chuẩn bị",
+                120,
+                80,
+                80
+              ],
+              [
+                "Tăng giao đi",
+                100,
+                100,
+                100
+              ]
+            ]
+          },
+          "conclusion": "Tăng chuẩn bị riêng lẻ vẫn giữ đầu ra tối đa 80. Tăng giao đi có thể nâng mức tối đa lên 100, sau khi kiểm tra nhu cầu và chi phí.",
+          "tableGuide": "Mỗi dòng là một phương án bố trí năng lực. Ba cột cùng đơn vị đơn/ngày. Dòng “Tăng chuẩn bị” có 120 ở bước đầu và 80 ở bước sau, nên mức cuối vẫn là 80. Dòng “Tăng giao đi” có 100 và 100 nên tối đa là 100. Các dòng là phương án thay thế, không cộng lại.",
+          "application": "Trước khi duyệt tăng người, bạn có thể nói “Bước giao đi đang giới hạn ở 80 đơn/ngày; tăng chuẩn bị chưa tăng đầu ra. Em sẽ so chi phí nâng giao đi lên 100 với contribution của 20 đơn có thể giao thêm”. Cần kiểm tra nhu cầu thật và chất lượng trước khi coi 20 đơn là chắc chắn bán thêm được.",
+          "bridge": "Bạn đã kiểm tra chi phí và năng lực. Bài 10 mở rộng sang lựa chọn có kết quả chưa chắc chắn, khi hai dự án có mức lợi ích khác nhau."
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Đội chuẩn bị tăng từ 100 lên 120 đơn/ngày. Vì sao đầu ra vẫn chỉ 80?",
+          "answer": "Bước giao đi vẫn chỉ xử lý được 80 đơn/ngày. Tăng chuẩn bị riêng sẽ thêm hàng chờ. Em sẽ tính chi phí tăng năng lực giao đi, vì nâng bước đó lên 100 mới có thể tăng đầu ra toàn kho.",
+          "description": "Dưa và Dừa cùng xem quyết định: Tăng người ở đâu mới giúp giao thêm được đơn?"
+        },
+        "visual": {
+          "title": "Đầu ra tối đa theo phương án",
+          "unit": "đơn/ngày",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Công suất chuẩn bị tăng riêng không đổi đầu ra. Phương án nâng giao đi mới đưa mức tối đa lên 100.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-10",
+        "title": "Bài mở rộng: so dự án khi chưa chắc thành công",
+        "category": "4. Dự toán và đề xuất quyết định",
+        "intro": "Học thêm cách đọc dự toán khi lợi ích chưa chắc xảy ra.",
+        "goals": [
+          "Tính kỳ vọng ròng của hai dự án từ dữ liệu cho trước.",
+          "Kiểm tra lựa chọn khi thay một xác suất ước tính."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Các bài trước giữ giá và số đơn trong từng phương án để tính. Dự án mới có thể thành công hoặc không, nên chưa thể đọc lợi ích tối đa như tiền chắc chắn có. Expected value là cách tính giá trị trung bình theo xác suất của các kết quả. Bạn có thể đọc bài này sau khi đã quen phép tính contribution; nó không cần cho các bài bán hàng cơ bản."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa đang cân nhắc hai dự án cải tiến. Theo bản dự toán, A có lợi ích 120 triệu nếu thành công, xác suất đội phụ trách ước tính là 50% và chi phí 40 triệu. B tương ứng 60 triệu, 80% và 20 triệu. Cả hai đều phải trả chi phí khi triển khai; nếu thất bại thì không thu được lợi ích. Dừa cần kiểm tra phép so và chỉ ra ước tính nào phải được xem kỹ trước khi duyệt."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Hiểu kỳ vọng bằng một phép tính đơn giản",
+            "text": "Xác suất 50% có thể hiểu là mức ước tính tương đương 5 lần thành công trong 10 lần có cùng điều kiện. Không có nghĩa cứ làm hai lần thì một lần chắc chắn thành công. Nếu chỉ khi thành công mới có lợi ích, lấy xác suất nhân lợi ích cho phần kỳ vọng, rồi trừ chi phí phải trả dù kết quả ra sao.\n\nGiá trị kỳ vọng không phải kết quả của một lần cụ thể. Nó hữu ích khi so phương án, nhưng cần xem ước tính xác suất có căn cứ không và đội có chịu được mức lỗ nếu thất bại không."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính A: 50% × 120 = 60 triệu lợi ích kỳ vọng trước chi phí. Trừ 40 triệu phải trả thì còn 20 triệu kỳ vọng ròng. Nếu thất bại, lợi ích bằng 0 và kết quả là −40 triệu.\n\nBước 2 — Tính B: 80% × 60 = 48 triệu lợi ích kỳ vọng. Trừ 20 triệu chi phí còn 28 triệu kỳ vọng ròng. Nếu thất bại, kết quả là −20 triệu.\n\nBước 3 — So trên dự toán: B có lợi ích tối đa thấp hơn, nhưng kỳ vọng ròng cao hơn 8 triệu. Kết quả này phụ thuộc mức xác suất đội dự án đưa vào.\n\nBước 4 — Thử đổi một ước tính: nếu B chỉ có 50% khả năng thành công, kỳ vọng ròng còn 50% × 60 − 20 = 10 triệu. Lúc này A cao hơn. Việc thay một đầu vào để xem lựa chọn đổi thế nào gọi là sensitivity analysis; nó giúp biết ước tính nào cần kiểm tra kỹ."
+          },
+          "pitfall": "Expected value 28 triệu không có nghĩa dự án B chắc chắn thu ròng 28 triệu. Trong hai kịch bản đã cho, B có thể được 40 triệu hoặc mất 20 triệu.",
+          "table": {
+            "caption": "Expected value và kết quả nếu thất bại",
+            "columns": [
+              "Dự án",
+              "Lợi ích khi thành công (triệu VND)",
+              "Xác suất ước tính (%)",
+              "Cost (triệu VND)",
+              "Expected value ròng (triệu VND)",
+              "Nếu thất bại (triệu VND)"
+            ],
+            "rows": [
+              [
+                "A",
+                120,
+                50,
+                40,
+                20,
+                -40
+              ],
+              [
+                "B",
+                60,
+                80,
+                20,
+                28,
+                -20
+              ]
+            ]
+          },
+          "conclusion": "B có kỳ vọng ròng 28 triệu theo bản dự toán, cao hơn A 8 triệu. Trước khi duyệt, cần kiểm tra căn cứ cho xác suất 80% và khả năng chịu khoản lỗ 20 triệu nếu dự án thất bại.",
+          "tableGuide": "Mỗi dòng là một dự án cải tiến cho Dưa Home. Lợi ích và chi phí đều tính bằng triệu VND. “Xác suất ước tính” là đầu vào do đội dự án đề xuất; expected value ròng được tính từ các cột trước đó. Cột thất bại ghi khoản mất khi lợi ích bằng 0 nhưng chi phí vẫn trả.",
+          "application": "Khi trình duyệt, nói “Theo dự toán, B có kỳ vọng ròng 28 triệu so với 20 triệu ở A. Em muốn kiểm tra căn cứ mức 80% và khả năng chịu lỗ 20 triệu trước”. Đội có thể thử nhỏ để thu thêm thông tin. Không ghi 28 triệu vào kết quả kinh doanh như tiền đã kiếm được.",
+          "bridge": "Bạn đã thấy cách dùng dự toán có điều kiện. Bài 11 dùng cùng sự cẩn thận khi đánh giá một dự án dữ liệu: giảm giờ làm chưa tự thành tiền tiết kiệm."
+        },
+        "story": {
+          "scene": "present",
+          "question": "A có thể đem lại 120 triệu, B chỉ 60 triệu. Vì sao Dừa lại đề xuất xem xét B trước?",
+          "answer": "Với xác suất đội dự án đang ước tính, B có kỳ vọng ròng 28 triệu, A là 20 triệu. Nhưng em muốn kiểm tra căn cứ của mức 80% trước; nếu B chỉ có 50% khả năng thành công thì lựa chọn sẽ đổi.",
+          "description": "Dưa và Dừa cùng xem quyết định: Bài mở rộng: so dự án khi chưa chắc thành công"
+        },
+        "visual": {
+          "title": "Expected value và kết quả nếu thất bại",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            4,
+            5
+          ],
+          "note": "Đọc kỳ vọng ròng cùng cột thất bại. Kỳ vọng cao hơn chưa phải kết quả chắc chắn của một lần làm.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-11",
+        "title": "Tự động hóa giảm giờ làm thì giá trị nằm ở đâu?",
+        "category": "4. Dự toán và đề xuất quyết định",
+        "intro": "Cộng đủ công việc để phân biệt giảm giờ làm với giảm tiền chi.",
+        "goals": [
+          "Tính giờ được giải phóng, gồm cả công duy trì.",
+          "Phân biệt năng lực làm việc với tiền thực chi giảm."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Dự án dữ liệu không chỉ tạo giá trị bằng doanh thu tăng. Nó có thể giúp đội làm cùng việc trong ít thời gian hơn. Hãy cộng đủ thời gian trước và sau, gồm cả kiểm tra và duy trì, rồi tính chênh lệch. Phần giờ bớt đi là năng lực được giải phóng; muốn gọi là tiền tiết kiệm cần chứng minh có khoản chi thực sự giảm."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Đội báo cáo Dưa Home muốn tự động hóa phần tổng hợp hàng tháng. Bảng kê công việc cho một chu kỳ bốn tuần: trước đây chuẩn bị và kiểm tra đều mất 8 giờ; quy trình mới còn 2 giờ mỗi việc, cộng 2 giờ duy trì. Dự toán có thêm 8 giờ xây dựng ban đầu, chỉ phát sinh một lần. Dưa muốn biết lợi ích nên được ghi theo giờ làm hay tiền tiết kiệm."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Giờ được giải phóng sẽ được dùng vào đâu?",
+            "text": "Nếu nhân viên vẫn nhận cùng lương, bớt 10 giờ thao tác chưa khiến tiền trả lương giảm 10 giờ. Đội có thể dùng thời gian đó kiểm tra đơn hoặc phân tích việc khác; lợi ích phụ thuộc việc sử dụng nó. Nếu giảm được tiền làm thêm hoặc khoản thuê ngoài thì có căn cứ nói về tiền tiết kiệm.\n\nCông xây dựng ban đầu và công duy trì là hai khoản khác nhau: xây một lần, duy trì lặp lại. Đừng bỏ khoản duy trì khỏi thời gian sau triển khai, hoặc trừ công xây dựng ở mọi tháng."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Trước: 8 + 8 + 0 = 16 giờ/tháng. Sau: 2 + 2 + 2 = 6 giờ/tháng. Giải phóng 10 giờ định kỳ.\n\nBước 2 — Tính tháng đầu có xây dựng: 6 + 8 = 14 giờ, ít hơn quy trình cũ 2 giờ. Các tháng sau mới giảm đủ 10 giờ nếu công việc giữ ổn định.\n\nBước 3 — Quy đổi thời gian bù công xây dựng: 8/10 = 0,8 tháng theo tốc độ tiết kiệm đều. Công việc có thể diễn ra theo đợt nên cần đối chiếu mốc này với lịch thực hiện.\n\nBước 4 — Báo cáo “giải phóng 10 giờ/tháng sau triển khai”, kèm tỷ lệ lỗi và cách sử dụng thời gian đó. Chỉ ghi tiết kiệm tiền khi đối chiếu được khoản chi đã giảm."
+          },
+          "pitfall": "Đừng bỏ giờ maintenance để làm lợi ích trông lớn hơn. Mốc 0,8 tháng chỉ bù công tính theo giờ, chưa phải cash payback.",
+          "table": {
+            "caption": "Thời gian cần theo tháng",
+            "columns": [
+              "Hoạt động",
+              "Trước (giờ/tháng)",
+              "Sau (giờ/tháng)"
+            ],
+            "rows": [
+              [
+                "Chuẩn bị báo cáo",
+                8,
+                2
+              ],
+              [
+                "Kiểm tra báo cáo",
+                8,
+                2
+              ],
+              [
+                "Duy trì tự động hóa",
+                0,
+                2
+              ]
+            ]
+          },
+          "conclusion": "Quy trình mới dự kiến giải phóng 10 giờ mỗi chu kỳ bốn tuần, đã tính cả công duy trì. Tiền tiết kiệm cần được chứng minh bằng thay đổi khoản chi thực tế.",
+          "tableGuide": "Mỗi dòng là một hoạt động trong chu kỳ báo cáo bốn tuần. Hai cột thời gian tính bằng giờ cho một chu kỳ; hãy cộng dọc từng cột để ra tổng. Dòng duy trì trước bằng 0 và sau bằng 2. Ngoài bảng còn 8 giờ xây dựng ban đầu, chỉ cộng thêm khi xét lần triển khai đầu tiên.",
+          "application": "Báo Dưa “Quy trình mới dự kiến giải phóng 10 giờ mỗi chu kỳ, sau khi đã tính 2 giờ duy trì; cần 8 giờ xây dựng ban đầu”. Theo dõi thêm độ đúng của báo cáo và công phát sinh sau triển khai. Nếu muốn định giá bằng tiền, xác định khoản chi giảm hoặc công việc có giá trị mà đội làm thêm được.",
+          "bridge": "Bạn đã phân biệt kết quả ghi trên dự toán với giá trị cần đo. Bài cuối ghép doanh thu, chi phí, công suất và phép thử thành một đề xuất cho Dưa."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "Tự động hóa giảm 10 giờ mỗi tháng. Mình có thể ghi đã tiết kiệm tiền lương tương ứng không?",
+          "answer": "Em sẽ ghi giải phóng 10 giờ mỗi chu kỳ bốn tuần, đã tính công duy trì. Nếu lương vẫn trả như cũ thì chưa có tiền mặt tiết kiệm; mình cần theo dõi 10 giờ đó được dùng vào việc gì.",
+          "description": "Dưa và Dừa cùng xem quyết định: Tự động hóa giảm giờ làm thì giá trị nằm ở đâu?"
+        },
+        "visual": {
+          "title": "Thời gian cần theo tháng",
+          "unit": "giờ/tháng",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Cộng đủ ba việc trong mỗi chu kỳ. Quy trình sau có thêm công duy trì, dù hai việc đầu giảm thời gian.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "business-12",
+        "title": "Ghép lại: chọn giảm giá hay cải thiện quy trình?",
+        "category": "4. Dự toán và đề xuất quyết định",
+        "intro": "Dùng các bước đã học để viết một đề xuất có mức cần đạt.",
+        "goals": [
+          "Tính cùng một kết quả cho ba phương án.",
+          "Tìm số đơn tối thiểu và viết cách kiểm tra lần thử."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu dòng tiền và công việc",
+            "text": "Bài cuối dùng lại một chuỗi đã quen: doanh thu đến từ số đơn và giá; mỗi đơn còn một phần sau biến phí; phần đó tiếp tục bù fixed cost; số đơn phải nằm trong công suất. Mục tiêu của Dưa là tăng kết quả sau các khoản chi phí trong bảng. Hãy so mọi phương án theo cùng mục tiêu đó."
+          },
+          {
+            "title": "Bối cảnh công việc và dữ liệu",
+            "text": "Dưa Home đang chốt phương án bán hàng kỳ tới. Đội có thể phục vụ tối đa 1.200 đơn. Đội bán hàng dự kiến giảm giá còn 180 nghìn để đạt 1.200 đơn; đội vận hành đề xuất cải thiện quy trình để đạt 1.100 đơn ở giá 200 nghìn, đổi lại fixed cost tăng từ 40 lên 45 triệu. Variable cost giữ 120 nghìn/đơn. Dưa giao Dừa so với hiện tại và tìm mốc sản lượng để đánh giá lần thử. Hai phương án mới là dự toán, cần đối chiếu lại sau triển khai."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Làm lại cùng chuỗi tính trên từng phương án",
+            "text": "Bạn không cần thêm công thức mới. Làm lần lượt trên mỗi dòng: giá trừ biến phí để ra contribution mỗi đơn, nhân số đơn để ra tổng contribution, rồi trừ fixed cost. Sau khi chọn phương án tốt hơn trên dự toán, hỏi nó cần đạt mức sản lượng nào để ít nhất giữ kết quả cũ.\n\nĐặc biệt phân biệt hiện tại với dự kiến: số đơn 1.100 của quy trình mới cần được kiểm tra qua lần thử. Tính đúng chỉ cho biết nếu các điều kiện xảy ra thì kết quả ra sao; chưa chứng minh khách sẽ mua đủ số đơn."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Hiện tại: mỗi đơn còn 200 − 120 = 80 nghìn. 1.000 đơn tạo 80 triệu contribution; trừ 40 triệu fixed cost còn 40 triệu.\n\nBước 2 — Giảm giá: mỗi đơn còn 180 − 120 = 60 nghìn. 1.200 đơn tạo 72 triệu; trừ 40 còn 32 triệu. Nhiều đơn hơn nhưng kết quả thấp hơn hiện tại 8 triệu.\n\nBước 3 — Quy trình mới: 1.100 đơn × 80 nghìn = 88 triệu; trừ 45 triệu fixed cost còn 43 triệu. Trên dự toán, đây là mức cao nhất.\n\nBước 4 — Tìm mốc cần đạt: muốn còn 40 triệu sau khi trả 45 triệu fixed cost, cần tạo 85 triệu contribution. Mỗi đơn góp 80 nghìn nên cần 85.000/80 = 1.062,5 đơn; làm tròn lên 1.063 đơn.\n\nBước 5 — Kiểm tra rủi ro: nếu quy trình mới vẫn chỉ bán 1.000 đơn, contribution là 80 triệu, trừ 45 còn 35 triệu. Vì vậy, Dưa cần theo dõi số đơn thực tế tăng được thay vì duyệt chỉ từ con số 43 triệu."
+          },
+          "pitfall": "Phương án có revenue cao nhất chưa chắc có kết quả sau chi phí cao nhất. Không báo 43 triệu như số đã đạt khi 1.100 đơn còn là giả định.",
+          "table": {
+            "caption": "Kết quả sau chi phí trong ba kịch bản",
+            "columns": [
+              "Phương án",
+              "Số đơn",
+              "Giá/đơn (nghìn VND)",
+              "Variable cost/đơn (nghìn VND)",
+              "Fixed cost (triệu VND)",
+              "Revenue (triệu VND)",
+              "Kết quả (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Hiện tại",
+                1000,
+                200,
+                120,
+                40,
+                200,
+                40
+              ],
+              [
+                "Giảm giá",
+                1200,
+                180,
+                120,
+                40,
+                216,
+                32
+              ],
+              [
+                "Cải thiện quy trình",
+                1100,
+                200,
+                120,
+                45,
+                220,
+                43
+              ]
+            ]
+          },
+          "conclusion": "Quy trình mới có kết quả dự kiến cao nhất: 43 triệu sau các chi phí trong bảng. Cần ít nhất 1.063 đơn để giữ mức 40 triệu cũ, rồi xác minh sản lượng và chi phí qua lần thử.",
+          "tableGuide": "Mỗi dòng là một phương án cho cùng kỳ, không cộng ba dòng. Giá và biến phí mỗi đơn là nghìn VND; fixed cost, doanh thu và kết quả là triệu VND. Hãy đổi tổng contribution sang triệu trước khi trừ fixed cost. Cột doanh thu là giá nhân số đơn, còn cột kết quả đã trừ các chi phí trong bảng.",
+          "application": "Bản đề xuất gửi Dưa: “Em ưu tiên thử quy trình mới: dự toán cho 43 triệu sau chi phí, cao hơn hiện tại 3 triệu. Cần ít nhất 1.063 đơn để giữ mức 40 triệu cũ; nếu chỉ có 1.000 đơn thì còn 35 triệu. Em sẽ đo số đơn thực tế, chi phí tăng và chất lượng giao hàng trước khi mở rộng”.",
+          "bridge": "Bạn đã hoàn thành cách đọc một quyết định kinh doanh bằng số: hiểu cách bán, kiểm tra tiền thu, tính chi phí và điều kiện để phương án có hiệu quả. Khi nhận bảng mới, hãy bắt đầu từ mục tiêu và những khoản có trong phép tính."
+        },
+        "story": {
+          "scene": "decision",
+          "question": "Giảm giá đem lại nhiều đơn hơn. Đó có phải phương án tốt nhất để tăng kết quả sau chi phí?",
+          "answer": "Dự toán giảm giá cho 32 triệu sau chi phí, thấp hơn 40 triệu hiện tại. Quy trình mới cho 43 triệu nếu đạt 1.100 đơn. Em đề xuất thử quy trình và theo dõi mốc tối thiểu 1.063 đơn cùng chi phí thực tế.",
+          "description": "Dưa và Dừa cùng xem quyết định: Ghép lại: chọn giảm giá hay cải thiện quy trình?"
+        },
+        "visual": {
+          "title": "Kết quả sau chi phí trong ba kịch bản",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            6
+          ],
+          "note": "So kết quả 40, 32 và 43 triệu. Hai phương án mới vẫn là dự toán cần kiểm tra bằng lần thử.",
+          "kind": "bars"
+        }
+      }
+    ]
+  },
+  {
+    "id": "theory/kpi-metrics",
+    "slug": "kpi-metrics",
+    "title": "KPI & Metrics Fundamentals",
+    "description": "Hiểu con số đang đếm gì, đọc đúng tỷ lệ và kiểm tra dữ liệu trước khi dùng KPI để quyết định.",
+    "introduction": {
+      "title": "Cùng Dừa kiểm tra dashboard đầu tiên của Dưa Home",
+      "paragraphs": [
+        "Bạn cùng Dừa làm analyst ở Dưa Home, cửa hàng bán đồ dùng gia đình qua web và tại cửa hàng. Quản lý Dưa hỏi về đăng ký tài khoản, giao hàng và hỗ trợ khách. Để trả lời, trước tiên bạn phải hiểu từng con số đang đếm gì và dùng để quyết định việc nào.",
+        "Không cần biết SQL, thống kê hay các chữ viết tắt trước. Bài 1 dùng một nhóm 100 người để giải thích tỷ lệ. Từ đó đi đến chọn KPI, đọc các thành phần của kết quả, đếm đúng đơn và người, theo dõi đủ thời gian, kiểm tra dữ liệu rồi so với mục tiêu.",
+        "Mỗi bài bắt đầu bằng một việc Dưa giao, chỉ cách đọc từng cột rồi giải phép tính. Các bảng là các báo cáo riêng cho câu hỏi trong bài. Bài 12 là phần mở rộng về thuê bao; nếu chưa làm lĩnh vực đó, bạn có thể quay lại sau khi đã quen 11 bài nền tảng.",
+        "Cuối mỗi bài có câu trả lời dùng trong công việc và lý do chuyển sang bài tiếp. Tình huống và số liệu được biên soạn cho mục đích học tập; các mục tiêu trong bài là lựa chọn của đội trong bối cảnh đó."
+      ]
+    },
+    "chapters": [
+      "1. Hiểu câu hỏi và chọn con số",
+      "2. Đếm đúng người và đủ thời gian",
+      "3. Kiểm tra dữ liệu và đọc kết quả",
+      "4. Dùng cùng định nghĩa trong công việc"
+    ],
+    "lessons": [
+      {
+        "id": "metrics-01",
+        "title": "Cùng 100 người, vì sao có báo cáo 90% và 72%?",
+        "category": "1. Hiểu câu hỏi và chọn con số",
+        "intro": "Bắt đầu từ một nhóm người và hai cách đặt câu hỏi.",
+        "goals": [
+          "Giải thích vì sao 72/80 và 72/100 có nghĩa khác nhau.",
+          "Đặt tên tỷ lệ để người khác biết bạn đang đo bước nào."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Metric là một con số dùng để mô tả hoạt động, như số người đăng ký hoặc tỷ lệ hoàn tất. Rate là tỷ lệ: lấy số đạt kết quả chia số có cơ hội đạt kết quả đó, rồi nhân 100%. Trước khi chia, hãy đọc thành câu “trong nhóm nào, bao nhiêu người đã làm xong?”. Cách chọn nhóm để chia sẽ quyết định ý nghĩa của kết quả."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Bạn cùng Dừa phụ trách báo cáo cho web Dưa Home. Khách đăng ký tài khoản qua ba bước: bắt đầu, gửi form, rồi xác nhận hoàn tất. Dưa nhận hai báo cáo, một ghi hoàn tất 90%, một ghi 72%, nên nhờ bạn kiểm tra. Cùng nhóm 100 người bắt đầu có 80 người gửi form và 72 người xác nhận xong; mỗi người được đếm một lần và đã được theo dõi đủ bảy ngày."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Trong nhóm nào, có bao nhiêu người làm xong?",
+            "text": "Tưởng tượng 100 người bước vào cửa hàng, 80 người mang hàng tới quầy, 72 người trả tiền xong. Nếu hỏi từ cửa vào đến trả tiền, chia 72 cho 100. Nếu chỉ hỏi người đã tới quầy có trả tiền được không, chia 72 cho 80. Cùng 72 người nhưng hai câu hỏi có hai nhóm so khác nhau.\n\nViệc ghi rõ ai được đếm, khi nào được coi là hoàn tất và chia cho nhóm nào gọi là metric definition. Ở bài đầu chỉ cần viết đủ câu đó. Các bài sau sẽ kiểm tra thời gian, dữ liệu lặp và cách ghép nhóm."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Từ bắt đầu đến gửi form: 80/100 × 100% = 80%. Cứ 100 người bắt đầu thì có 80 người gửi form.\n\nBước 2 — Từ gửi form đến hoàn tất: 72/80 × 100% = 90%. Cứ 100 người đã gửi form thì có 90 người hoàn tất. Tỷ lệ này giúp xem bước sau khi gửi form có hoạt động tốt không.\n\nBước 3 — Từ bắt đầu đến hoàn tất: 72/100 × 100% = 72%. Cứ 100 người bắt đầu thì có 72 người đi hết quy trình. Tỷ lệ này giúp xem toàn bộ quy trình.\n\nVì vậy, 90% và 72% đều tính đúng, nhưng trả lời hai câu hỏi khác nhau. Nếu Dưa muốn biết toàn bộ quy trình, Dừa cần báo 72% và ghi tên “completion rate từ bắt đầu đến hoàn tất”."
+          },
+          "pitfall": "Chỉ ghi “completion rate = 90%” sẽ khiến người đọc tưởng 90 trong 100 người bắt đầu đã hoàn tất. Hãy ghi rõ đang chia cho nhóm nào.",
+          "table": {
+            "caption": "Ba bước trong quy trình đăng ký",
+            "columns": [
+              "Bước được đo",
+              "Người đạt bước sau",
+              "Người ở bước đầu",
+              "Rate (%)"
+            ],
+            "rows": [
+              [
+                "Bắt đầu → Gửi form",
+                80,
+                100,
+                80
+              ],
+              [
+                "Gửi form → Hoàn tất",
+                72,
+                80,
+                90
+              ],
+              [
+                "Bắt đầu → Hoàn tất",
+                72,
+                100,
+                72
+              ]
+            ]
+          },
+          "conclusion": "Trước khi tính một rate, viết rõ: ai đạt kết quả và chia cho ai. Trong ví dụ này, toàn bộ quy trình có completion rate 72%; riêng bước sau khi gửi form có completion rate 90%.",
+          "tableGuide": "Mỗi dòng là một đoạn của quy trình, không phải ba nhóm người độc lập. Cột “Người đạt bước sau” là số đã đi đến đích của đoạn; cột “Người ở bước đầu” là nhóm đem ra chia. Dòng cuối dùng toàn bộ 100 người bắt đầu. Vì các dòng có người trùng nhau, không cộng ba dòng thành tổng người.",
+          "application": "Trước khi đưa một tỷ lệ vào dashboard, viết tên đầy đủ: “Tỷ lệ hoàn tất từ bắt đầu đăng ký” hoặc “Tỷ lệ hoàn tất sau khi gửi form”. Gửi kèm phép chia 72/100 hoặc 72/80. Như vậy, đồng nghiệp biết bạn đang đánh giá toàn bộ đăng ký hay chỉ bước xác nhận cuối.",
+          "bridge": "Bạn đã biết một con số cần có định nghĩa. Bài 2 sẽ chọn trong nhiều con số ấy một kết quả quan trọng để theo dõi mục tiêu của đội."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Cùng một nhóm mà báo cáo của anh là 90%, của em là 72%. Sao lại lệch?",
+          "answer": "90% là 72 người hoàn tất chia cho 80 người đã gửi form. Còn 72% là chia cho cả 100 người bắt đầu. Anh muốn xem toàn bộ quy trình thì mình dùng 72% ạ.",
+          "description": "Dưa giao việc cho Dừa: Cùng 100 người, vì sao có báo cáo 90% và 72%?"
+        },
+        "visual": {
+          "title": "Ba bước trong quy trình đăng ký",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Mỗi cột dùng nhóm đem ra chia khác nhau. Đọc tên đoạn quy trình trước khi so tỷ lệ.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-02",
+        "title": "Đội giao hàng nên dùng con số nào để biết có làm tốt?",
+        "category": "1. Hiểu câu hỏi và chọn con số",
+        "intro": "Chọn kết quả gắn với lời hứa giao hàng cho khách.",
+        "goals": [
+          "Chọn KPI gắn với mục tiêu giao hàng.",
+          "Tính khoảng cách tới target bằng số đơn cụ thể."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Một đội có thể đo nhiều metric: số đơn, thời gian giao, số đơn đúng hẹn và chi phí. KPI là metric được chọn để đánh giá một mục tiêu quan trọng. Nếu mục tiêu là giữ lời hứa giao hàng, tỷ lệ đúng hẹn phù hợp hơn việc chỉ đếm tổng đơn. Tính bằng số đơn đúng hẹn chia số đơn cần giao trong kỳ."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Sau khi giải quyết báo cáo đăng ký, Dưa nhờ Dừa xem đội giao hàng Dưa Home. Đội đang giao nhiều đơn hơn, nhưng mục tiêu là giữ đúng thời gian đã hứa với khách. Bảng lấy các đơn có hạn giao trong từng kỳ; đơn còn chưa giao nhưng đã quá hạn vẫn tính là trễ. Hai kỳ dùng cùng quy tắc."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Phân biệt số đo với mục tiêu cần đạt",
+            "text": "KPI là thứ đội theo dõi, còn target là mức đội muốn đạt và thời hạn đạt. “Tỷ lệ đúng hẹn” là KPI; “đạt 98% ở kỳ tiếp theo” là target. Tuyển người hoặc đổi tuyến là cách làm để đạt mức đó, không phải kết quả đã đạt. Hãy đọc hiện tại trước rồi mới tính khoảng cách tới mục tiêu."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Kỳ trước: 1.900/2.000 × 100% = 95%. Kỳ này: 2.112/2.200 × 100% = 96%. KPI tăng 1 điểm phần trăm. Đồng thời, số đơn trễ giảm từ 100 xuống 88, dù đội phải giao nhiều đơn hơn.\n\nĐể hình dung khoảng cách tới target, giữ nguyên quy mô 2.200 đơn. Đạt 98% cần 2.200 × 98% = 2.156 đơn đúng hẹn. So với 2.112 đơn hiện tại, còn thiếu 44 đơn.\n\nCon số 44 giúp đội hiểu cần cải thiện bao nhiêu ở quy mô này. Nó chưa chỉ ra phải làm gì. Dừa cần xem 88 đơn trễ bị chậm ở bước nào, rồi mới đánh giá việc đổi tuyến hay thêm người. Nếu kỳ tới có tổng đơn khác, số đơn cần để đạt 98% cũng thay đổi."
+          },
+          "pitfall": "Số đơn đúng hẹn tăng có thể chỉ vì tổng đơn tăng. Muốn đánh giá KPI dạng rate, phải tính cả phần chia cho tổng đơn.",
+          "table": {
+            "caption": "On-time delivery rate qua hai kỳ",
+            "columns": [
+              "Kỳ",
+              "Đơn cần giao trong kỳ",
+              "Đơn đúng hẹn",
+              "On-time delivery rate (%)"
+            ],
+            "rows": [
+              [
+                "Kỳ trước",
+                2000,
+                1900,
+                95
+              ],
+              [
+                "Kỳ này",
+                2200,
+                2112,
+                96
+              ]
+            ]
+          },
+          "conclusion": "Metric cho biết đang xảy ra điều gì; KPI là metric được chọn để đánh giá mục tiêu; target là mức cần đạt. Trong ví dụ, KPI hiện là 96%, còn target là 98%.",
+          "tableGuide": "Mỗi dòng là một kỳ giao hàng. Cột tổng đơn gồm đúng hẹn và trễ. Đọc dòng kỳ này: cần giao 2.200 đơn, có 2.112 đúng hẹn, chia ra 96%. Chênh giữa hai số đếm là đơn trễ. Chart chỉ vẽ tỷ lệ, nên cần quay về bảng nếu Dưa hỏi có bao nhiêu đơn trễ.",
+          "application": "Trong buổi họp giao hàng, ghi “Kỳ này đạt 96%, còn 88 đơn trễ. Nếu vẫn có 2.200 đơn, để đạt 98% cần thêm 44 đơn đúng hẹn”. Sau đó kiểm tra 88 đơn trễ để chọn hướng cải thiện. Target cụ thể không có nghĩa tự động biết phải tuyển thêm bao nhiêu người.",
+          "bridge": "Bạn đã chọn được kết quả cần theo dõi. Bài 3 tập tách một kết quả lớn thành các phần nhỏ để biết nên kiểm tra phần nào."
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Giao đúng hẹn nhiều đơn hơn rồi, mình đã đạt mức 98% muốn có chưa?",
+          "answer": "Kỳ này là 96% anh ạ. Nếu vẫn có 2.200 đơn, cần thêm 44 đơn đúng hẹn để lên 98%. Em sẽ xem 88 đơn trễ đang vướng ở đâu.",
+          "description": "Dưa giao việc cho Dừa: Đội giao hàng nên dùng con số nào để biết có làm tốt?"
+        },
+        "visual": {
+          "title": "On-time delivery rate qua hai kỳ",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Tỷ lệ từ 95% lên 96%. Số đơn trong bảng giúp tính còn bao xa tới mức muốn đạt.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-03",
+        "title": "Muốn tăng doanh thu, cần nhìn những phần nào?",
+        "category": "1. Hiểu câu hỏi và chọn con số",
+        "intro": "Tách kết quả lớn thành những phần có thể kiểm tra.",
+        "goals": [
+          "Tính doanh thu qua khách, số đơn và tiền mỗi đơn.",
+          "Phân biệt kết quả đã có với kế hoạch chưa đạt."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Một kết quả lớn thường được tạo từ những phần dễ kiểm tra hơn. Trước tiên, số khách mua nhân số đơn trung bình mỗi khách cho ra tổng số đơn. Sau đó nhân tiền trung bình mỗi đơn để ra doanh thu. Tiền trung bình mỗi đơn gọi là AOV, tính bằng doanh thu chia số đơn. Cách nối các metric bằng quan hệ tính toán như vậy gọi là metric tree."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa muốn lập kế hoạch doanh thu cho Dưa Home. Thay vì chỉ ghi “doanh thu tăng”, Dừa chuẩn bị số khách mua, số đơn bình quân mỗi khách và tiền bình quân mỗi đơn. Bảng gồm kết quả hiện tại và một kế hoạch cho kỳ sau; hai dòng dùng cùng phạm vi khách và đơn. Dòng kế hoạch chưa phải kết quả đã xảy ra."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Đọc phép nhân thành hai bước",
+            "text": "Đọc số trung bình đúng nghĩa: 2,2 đơn mỗi khách không có nghĩa một người đặt 2,2 đơn lẻ. Nếu 10 khách có tổng 22 đơn thì bình quân là 22/10 = 2,2. Tương tự, AOV 160 nghìn không có nghĩa đơn nào cũng 160 nghìn.\n\nCác thành phần phải thuộc cùng kỳ và nhóm đơn. Khi kế hoạch không đạt, bạn có thể xem khách ít hơn, mua ít lần hơn hay tiền mỗi đơn thấp hơn. Quan hệ tính toán chỉ ra nơi cần kiểm tra, chưa chứng minh tăng một phần sẽ không ảnh hưởng phần khác."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Tính số đơn hiện tại: 1.000 khách × 2 đơn mỗi khách = 2.000 đơn. Lấy 2.000 đơn × 150 nghìn mỗi đơn = 300.000 nghìn, tức 300 triệu doanh thu.\n\nBước 2 — Tính số đơn theo kế hoạch: 1.100 × 2,2 = 2.420 đơn. Số 2,2 là bình quân; có người đặt một đơn, có người nhiều đơn.\n\nBước 3 — Tính doanh thu dự kiến: 2.420 × 160 nghìn = 387.200 nghìn, tức 387,2 triệu. Chênh so với hiện tại là 387,2 − 300 = 87,2 triệu.\n\nBước 4 — Đọc ý nghĩa: kế hoạch chỉ ra ba mức đội cần đạt để tạo doanh thu đó. Khi có dữ liệu thực tế, so từng thành phần với kế hoạch. Phép nhân đúng chưa bảo đảm khách sẽ mua đúng số lần hoặc đúng giá trị dự kiến."
+          },
+          "pitfall": "Dòng kế hoạch là mức dự kiến, chưa phải kết quả đã đạt. Các thành phần cần cùng kỳ và nhóm đơn; giảm giá có thể tăng đơn nhưng làm tiền mỗi đơn thấp hơn.",
+          "table": {
+            "caption": "Doanh thu tính từ ba thành phần",
+            "columns": [
+              "Kịch bản",
+              "Khách mua",
+              "Đơn/khách",
+              "AOV (nghìn VND)",
+              "Doanh thu (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Hiện tại",
+                1000,
+                2,
+                150,
+                300
+              ],
+              [
+                "Kế hoạch",
+                1100,
+                2.2,
+                160,
+                387.2
+              ]
+            ]
+          },
+          "conclusion": "Metric tree giúp biết cần kiểm tra thành phần nào khi doanh thu lệch kế hoạch. Mức 387,2 triệu chỉ đạt nếu cả ba giả định của kế hoạch cùng đúng.",
+          "tableGuide": "Mỗi dòng là một kịch bản. Đọc ngang từ khách mua đến đơn/khách rồi AOV. Cột doanh thu là kết quả của phép nhân ba cột đó, đã đổi từ nghìn sang triệu VND. Dòng hiện tại: 1.000 khách × 2 đơn = 2.000 đơn; mỗi đơn 150 nghìn tạo 300 triệu.",
+          "application": "Trong kế hoạch gửi Dưa, đặt ba mức cần đạt cạnh doanh thu dự kiến. Khi có kết quả thực tế, đối chiếu từng mức. Nếu giảm giá để có thêm đơn nhưng AOV giảm, cập nhật lại doanh thu; không giữ nguyên cả ba mức chỉ vì chúng đã xuất hiện trong kế hoạch.",
+          "bridge": "Bạn đã biết số tổng được tạo từ các phần nào. Bài 4 quay về nguồn dữ liệu để kiểm tra: một dòng dữ liệu có đúng là một đơn không?"
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Muốn tăng doanh thu, em sẽ chia nhỏ báo cáo thế nào để anh biết cần kiểm tra gì?",
+          "answer": "Em tách số khách mua, số đơn bình quân mỗi khách và tiền bình quân mỗi đơn. Từ đó mình tính lại được doanh thu và xem phần nào đang thấp hơn kế hoạch.",
+          "description": "Dưa giao việc cho Dừa: Muốn tăng doanh thu, cần nhìn những phần nào?"
+        },
+        "visual": {
+          "title": "Doanh thu tính từ ba thành phần",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            4
+          ],
+          "note": "387,2 triệu là doanh thu theo kế hoạch, 300 triệu là hiện tại. Hai mức có trạng thái khác nhau.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-04",
+        "title": "Bốn dòng dữ liệu có chắc là bốn đơn hàng?",
+        "category": "2. Đếm đúng người và đủ thời gian",
+        "intro": "Kiểm tra một dòng dữ liệu đại diện cho điều gì trước khi đếm.",
+        "goals": [
+          "Phân biệt đếm dòng với đếm mã đơn không lặp.",
+          "Nêu dữ liệu cần thêm nếu muốn đếm khách."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Trước khi đếm, hỏi mỗi dòng đại diện cho điều gì. Một dòng có thể là một đơn, một khách hoặc một lần hệ thống ghi nhận hành động. Data grain là cách gọi mức chi tiết đó. Event log là danh sách sự kiện hệ thống ghi lại; một đơn có thể tạo nhiều sự kiện nên số dòng chưa chắc bằng số đơn."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa Home xuất dữ liệu thanh toán từ hệ thống. Dừa thấy bốn dòng Paid, nghĩa là ghi nhận đã thanh toán, có mã đơn lần lượt O01, O01, O02, O03. Đã xác minh dòng O01 thứ hai là bản gửi lại của cùng thông báo, không phải một đơn mới. Dưa cần số đơn đã thanh toán; chưa có hủy hoặc hoàn tiền trong bảng nguồn này."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Dòng dữ liệu, mã đơn và người mua khác nhau",
+            "text": "Order_id là mã nhận diện đơn. Hai dòng có cùng mã đơn có thể là hai sự kiện khác nhau hoặc một sự kiện bị gửi lại. Trong bài đã xác minh đó là bản lặp, nên đơn O01 chỉ được tính một lần. Nếu cần đếm khách thì phải có mã khách, vì một người có thể đặt nhiều đơn.\n\nKhông cần biết SQL để hiểu bước này: liệt kê các mã đơn không lặp trên giấy, rồi đếm danh sách đó. Chỉ sau khi hiểu đang đếm thứ gì mới chọn công cụ."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Đếm toàn bộ dòng sẽ được 4. Đếm các order_id khác nhau chỉ còn O01, O02 và O03, tức 3 đơn Paid. Nếu câu hỏi là “bao nhiêu đơn đã thanh toán?”, kết quả cần báo là 3.\n\nNếu Dưa hỏi “bao nhiêu khách đã thanh toán?”, ba order_id vẫn chưa đủ. Một khách có thể mua cả O01 và O02. Dừa cần user_id của từng đơn rồi mới đếm số khách khác nhau.\n\nCũng không nên bỏ mọi dòng cùng order_id mà chưa xem event. Paid rồi Refunded là hai event khác nhau. Khi có refund, cần chốt metric muốn đếm đơn từng Paid hay chỉ các đơn còn hợp lệ ở thời điểm báo cáo."
+          },
+          "pitfall": "COUNT dòng và đếm order_id khác nhau trả lời hai câu hỏi khác nhau. Chọn cách đếm sau khi đã xác định metric cần đo.",
+          "table": {
+            "caption": "Số dòng log và số đơn Paid",
+            "columns": [
+              "Cách đếm",
+              "Kết quả"
+            ],
+            "rows": [
+              [
+                "Dòng Paid trong log",
+                4
+              ],
+              [
+                "order_id khác nhau có Paid",
+                3
+              ]
+            ]
+          },
+          "conclusion": "Trước mỗi phép đếm, hỏi “một dòng là gì?” và “mình cần đếm gì?”. Với log trong bài, có 4 dòng nhưng chỉ 3 đơn Paid.",
+          "tableGuide": "Bảng bên dưới tóm tắt hai cách đếm trên cùng nguồn, không phải danh sách các đơn. Dòng đầu là 4 dòng Paid; dòng sau là 3 mã order_id khác nhau. Chênh một đơn vị chính là bản O01 được gửi lại. Không cộng 4 + 3 vì đây là hai cách nhìn cùng dữ liệu.",
+          "application": "Khi báo số đơn, ghi rõ “3 đơn đã thanh toán, đếm mã đơn khác nhau sau khi kiểm tra bản gửi lại”. Nếu báo số khách, xin thêm mã khách trước. Cách ghi này giúp người nhận biết bạn đếm đơn thật, không chỉ đếm dòng trong file.",
+          "bridge": "Bạn đã kiểm tra đơn vị đếm. Bài 5 thêm điều kiện thời gian: đã cho mọi người đủ cơ hội để xuất hiện kết quả cần đo chưa?"
+        },
+        "story": {
+          "scene": "present",
+          "question": "Log có bốn dòng Paid, sao em chỉ báo ba đơn?",
+          "answer": "O01 bị gửi lại nên xuất hiện hai dòng anh ạ. Bốn dòng này chỉ có ba order_id khác nhau: O01, O02 và O03.",
+          "description": "Dưa giao việc cho Dừa: Bốn dòng dữ liệu có chắc là bốn đơn hàng?"
+        },
+        "visual": {
+          "title": "Số dòng log và số đơn Paid",
+          "unit": "lượt đếm",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Hai cột là hai cách đếm cùng nguồn. Chênh một vì đơn O01 bị gửi lại, không phải có thêm một đơn.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-05",
+        "title": "Người mới đăng ký hôm qua có thể tính là không quay lại?",
+        "category": "2. Đếm đúng người và đủ thời gian",
+        "intro": "Cho mọi người cùng khoảng thời gian để xuất hiện hành vi.",
+        "goals": [
+          "Giải thích vì sao người mới cần chờ đủ thời gian.",
+          "Tính tỷ lệ quay lại trên nhóm đã đủ 168 giờ."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Muốn đo hành vi sau đăng ký, cần cho mỗi người cùng thời gian theo dõi. Cohort là nhóm có cùng mốc bắt đầu, ở đây là cùng tuần đăng ký. Observation window là khoảng được theo dõi sau mốc đó. Với bài này, mỗi người có 7 × 24 = 168 giờ; một lần quay lại sau phiên đăng ký và trước khi hết khoảng đó được tính là có quay lại."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa muốn biết khách đăng ký tài khoản Dưa Home có quay lại web trong bảy ngày đầu không. Dừa chia khách theo tuần đăng ký. Nhóm A có 100 người, nhóm B có 200; cả hai đã được theo dõi đủ 168 giờ từ lúc mỗi người đăng ký. Ngoài bảng còn 60 người mới đăng ký chưa đủ thời gian, được để riêng."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Vì sao phải chờ đủ bảy ngày?",
+            "text": "Ví dụ, một người đăng ký lúc 10 giờ thứ Hai cần được quan sát tới 10 giờ thứ Hai tuần sau. Nếu bạn chốt vào thứ Ba đầu tiên, họ mới có một ngày; chưa quay lại lúc đó không có nghĩa sẽ không quay lại trong bảy ngày. Theo quy tắc báo cáo này, cả người quay lại sớm lẫn chưa quay lại đều chờ đủ window rồi mới đưa vào kết quả cuối cùng.\n\nRetention rate trong bài là số người quay lại ít nhất một lần trong khoảng theo dõi chia số đã đủ khoảng đó. Nó khác số người quay lại đúng ngày thứ bảy."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Cohort A: 40/100 × 100% = 40%. Cohort B: 60/200 × 100% = 30%. Mỗi người quay lại được đếm một lần, dù họ mở ứng dụng nhiều lần.\n\nGộp hai cohort đã đủ window: có 40 + 60 = 100 người quay lại trên 100 + 200 = 300 người. Retention rate chung = 100/300 × 100% ≈ 33,33%. Bài tiếp theo sẽ giải thích vì sao không lấy trung bình 40% và 30%.\n\nKhông cộng 60 người mới vào số 300. Nếu làm vậy trong khi chưa có kết quả đầy đủ của họ, báo cáo sẽ coi thời gian chưa quan sát như một kết quả không quay lại. Khi nhóm này đủ window, tính kết quả của họ rồi mới cập nhật báo cáo theo quy tắc đã chọn."
+          },
+          "pitfall": "“Quay lại ít nhất một lần trong 7 ngày” khác với “quay lại vào ngày thứ 7”. Hai metric này cần tên và observation window riêng.",
+          "table": {
+            "caption": "Retention trong 7 × 24 giờ sau đăng ký",
+            "columns": [
+              "Nhóm đăng ký (cohort)",
+              "Người đã đủ 168 giờ",
+              "Người quay lại",
+              "Retention rate (%)"
+            ],
+            "rows": [
+              [
+                "Cohort A",
+                100,
+                40,
+                40
+              ],
+              [
+                "Cohort B",
+                200,
+                60,
+                30
+              ]
+            ]
+          },
+          "conclusion": "Chốt observation window trước khi tính retention. Trong bài, kết quả cuối cùng chỉ dùng người đã đủ 168 giờ sau đăng ký; người mới hơn được báo riêng.",
+          "tableGuide": "Mỗi dòng là một nhóm đăng ký đã đủ thời gian. Cột “Người đã đủ 168 giờ” là nhóm được chia; cột quay lại là số người đạt điều kiện, mỗi người chỉ đếm một lần. Nhóm A có 40 trên 100; nhóm B có 60 trên 200. Số lần mở web không được cộng thay số người.",
+          "application": "Trên báo cáo, ghi “Trong các nhóm đã đủ bảy ngày theo dõi, A có 40% và B có 30% quay lại. Còn 60 người mới đang chờ đủ thời gian”. Như vậy, Dưa thấy phần đã có kết quả và phần chưa thể chốt. Không biến người chưa có đủ cơ hội thành một kết quả xấu.",
+          "bridge": "Bạn đã có tỷ lệ của hai nhóm. Bài 6 giải thích vì sao muốn có tỷ lệ chung phải quay lại số người, thay vì lấy trung bình hai phần trăm."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "Có thêm 60 người mới đăng ký, anh cộng luôn vào tổng được không?",
+          "answer": "Chưa cộng vào kết quả chốt anh ạ. Mỗi người cần có đủ bảy ngày để theo dõi. Hiện các nhóm đã đủ thời gian có 100 người quay lại trên 300 người.",
+          "description": "Dưa giao việc cho Dừa: Người mới đăng ký hôm qua có thể tính là không quay lại?"
+        },
+        "visual": {
+          "title": "Retention trong 7 × 24 giờ sau đăng ký",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "A có tỷ lệ cao hơn dù B có nhiều người quay lại hơn. Hãy đọc cả số người được chia.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-06",
+        "title": "Hai nhóm đạt 50% và 10%, tỷ lệ chung có phải 30%?",
+        "category": "2. Đếm đúng người và đủ thời gian",
+        "intro": "Quay về số người trước khi ghép các tỷ lệ.",
+        "goals": [
+          "Tính tỷ lệ chung từ hai số đếm tổng.",
+          "Giải thích vì sao không lấy trung bình hai phần trăm."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Nếu hỏi trong tất cả mọi người có bao nhiêu phần trăm hoàn tất, mỗi người phải được tính như nhau. Vì nhóm B đông gấp chín lần A, kết quả của B ảnh hưởng nhiều hơn. Cách dễ kiểm tra nhất là bỏ các phần trăm sang một bên: cộng số người hoàn tất, cộng tổng người, rồi chia hai tổng."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dừa đang gộp hai nhóm khách mới của Dưa Home để báo tỷ lệ hoàn tất đăng ký. A có 20 người, 10 hoàn tất; B có 180 người, 18 hoàn tất. Hai nhóm không trùng người, dùng cùng định nghĩa hoàn tất và thời gian theo dõi. Dưa hỏi có thể lấy trung bình 50% và 10% thành 30% không."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Mỗi người có vai trò như nhau trong tỷ lệ chung",
+            "text": "Thử hình dung một lớp 20 người và một lớp 180 người. Cho hai lớp trọng số ngang nhau sẽ khiến một người ở lớp nhỏ ảnh hưởng nhiều hơn một người ở lớp lớn. Cộng số người trước giúp tránh điều đó. Cách gộp theo quy mô nhóm thường gọi là weighted average; bạn không cần thêm công thức nếu đã có số đếm gốc.\n\nChỉ cộng trực tiếp khi các nhóm không trùng và cùng cách xác định kết quả. Nếu cùng một người ở cả hai nhóm, phải xử lý việc đếm trùng trước."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Đọc từng nhóm: A có 10/20 = 50% hoàn tất, B có 18/180 = 10%. Hai tỷ lệ đều đúng cho nhóm riêng.\n\nBước 2 — Đếm tất cả người hoàn tất: 10 + 18 = 28 người. Đếm tất cả người tham gia: 20 + 180 = 200 người.\n\nBước 3 — Chia hai tổng: 28/200 × 100% = 14%. Nghĩa là trong 200 người của cả hai nhóm, có 28 người hoàn tất; nếu quy về 100 người thì tương đương 14 người.\n\nBước 4 — Kiểm tra câu trả lời 30%: 30% của 200 là 60 người, nhưng nguồn chỉ có 28 người hoàn tất. Như vậy, lấy trung bình hai phần trăm đã không còn khớp số người thật. Kết quả chung 14% gần 10% vì 180 trong 200 người thuộc B."
+          },
+          "pitfall": "Không thể kết luận cả hai nhóm đều tốt lên chỉ vì rate chung tăng. Kiểm tra cả rate từng nhóm và số người của từng nhóm.",
+          "table": {
+            "caption": "Completion rate của từng nhóm",
+            "columns": [
+              "Nhóm",
+              "Tổng người",
+              "Người hoàn tất",
+              "Completion rate (%)"
+            ],
+            "rows": [
+              [
+                "A",
+                20,
+                10,
+                50
+              ],
+              [
+                "B",
+                180,
+                18,
+                10
+              ]
+            ]
+          },
+          "conclusion": "Rate chung trong ví dụ là 14%: 28 người hoàn tất trên 200 người. Muốn gộp rate, ưu tiên cộng các số đếm gốc rồi chia.",
+          "tableGuide": "Mỗi dòng là một nhóm người, các cột đếm người và phần trăm được ghi riêng. Dòng B có phần lớn số người: 180 trong tổng 200. Để tính chung, cộng cột hoàn tất và cột tổng người; không cộng cột phần trăm. Chart so tỷ lệ riêng của A và B, chưa phải tỷ lệ chung.",
+          "application": "Khi gom báo cáo của các kênh hoặc chi nhánh, xin cả tử số và mẫu số, nghĩa là số đạt kết quả và số đem ra chia. Chỉ nhận hai tỷ lệ 50% và 10% thì chưa đủ để tính đúng tỷ lệ của tất cả mọi người. Báo cáo này có đủ số gốc nên ra được 14%.",
+          "bridge": "Bạn đã biết gộp đúng người. Bài 7 kiểm tra một điều dễ gây lệch báo cáo khác: cùng một giao dịch nhưng có thể bị xếp vào hai ngày khác nhau."
+        },
+        "story": {
+          "scene": "decision",
+          "question": "50% với 10%, lấy trung bình là 30% chứ?",
+          "answer": "Nếu hỏi rate của tất cả mọi người thì phải lấy 28 chia 200, ra 14% anh ạ. Nhóm B đông gấp chín lần nhóm A nên mình không cho hai nhóm trọng số bằng nhau.",
+          "description": "Dưa giao việc cho Dừa: Hai nhóm đạt 50% và 10%, tỷ lệ chung có phải 30%?"
+        },
+        "visual": {
+          "title": "Completion rate của từng nhóm",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            3
+          ],
+          "note": "Chart chỉ so hai tỷ lệ riêng 50% và 10%. Muốn tỷ lệ chung, cộng số người trong bảng rồi chia.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-07",
+        "title": "Một đơn lúc nửa đêm nên nằm trong báo cáo ngày nào?",
+        "category": "3. Kiểm tra dữ liệu và đọc kết quả",
+        "intro": "Đọc thời điểm và đổi giờ trước khi xếp ngày báo cáo.",
+        "goals": [
+          "Xếp hai đơn vào đúng ngày tại Việt Nam.",
+          "Ghi rõ múi giờ và thời điểm dùng cho báo cáo."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Cùng một thời điểm có thể hiện bằng các giờ khác nhau tùy nơi. Timezone là múi giờ dùng để đọc thời điểm đó. Trong bài, giờ Việt Nam bằng UTC cộng bảy giờ. Vì có thể qua nửa đêm, đổi giờ xong mới lấy ngày để đưa giao dịch vào báo cáo của Việt Nam. Khi so hai báo cáo ngày, kiểm tra múi giờ trước khi cho rằng một nơi đã mất đơn."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa xem báo cáo ngày của cửa hàng tại Việt Nam, trong khi hệ thống Dưa Home lưu thời gian theo UTC. Dừa chọn thời điểm giao dịch xảy ra để xếp ngày, không dùng lúc log đến. Bảng có hai đơn khác nhau và không có log đến muộn. Đội muốn giải thích vì sao số đơn ngày 01/10 khác giữa hai dashboard."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Cùng thời điểm, hai cách hiển thị giờ",
+            "text": "Hãy làm như chỉnh đồng hồ: 16:30 cộng bảy giờ thành 23:30 cùng ngày; 17:30 cộng bảy giờ thành 00:30 ngày hôm sau. Không có thêm hay mất đơn, chỉ khác ngày chứa đơn.\n\nĐể tránh một giao dịch nằm ở hai ngày, mỗi ngày lấy từ 00:00 đến trước 00:00 ngày tiếp theo. Đơn đúng 00:00 thuộc ngày mới. Từ timestamp có nghĩa dấu thời gian của giao dịch; bạn chỉ cần chọn thống nhất dấu thời gian dùng cho mọi dòng."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Đơn thứ nhất: 16:30 UTC ngày 01/10 + 7 giờ = 23:30 ngày 01/10 ở Việt Nam. Đơn này thuộc báo cáo ngày 01/10.\n\nĐơn thứ hai: 17:30 UTC ngày 01/10 + 7 giờ = 00:30 ngày 02/10 ở Việt Nam. Đơn này thuộc báo cáo ngày 02/10. Theo UTC, ngày 01/10 có hai đơn; theo giờ Việt Nam, mỗi ngày có một đơn. Tổng hai ngày vẫn là hai.\n\nBáo cáo ngày 01/10 ở Việt Nam lấy giao dịch từ 00:00 ngày 01/10 đến trước 00:00 ngày 02/10. Hai mốc này tương ứng 17:00 UTC ngày 30/09 và 17:00 UTC ngày 01/10. Một đơn xảy ra đúng mốc cuối thuộc ngày kế tiếp, giúp không bị đếm ở cả hai ngày."
+          },
+          "pitfall": "Đừng lấy ngày từ timestamp UTC rồi mới đổi nhãn thành “giờ Việt Nam”. Cần đổi timezone trước khi xếp giao dịch theo ngày.",
+          "table": {
+            "caption": "Cùng giao dịch, hai cách hiển thị ngày giờ",
+            "columns": [
+              "Timestamp UTC",
+              "Giờ Việt Nam (UTC+7)",
+              "Số đơn"
+            ],
+            "rows": [
+              [
+                "01/10/2026 16:30",
+                "01/10/2026 23:30",
+                1
+              ],
+              [
+                "01/10/2026 17:30",
+                "02/10/2026 00:30",
+                1
+              ]
+            ]
+          },
+          "conclusion": "Ghi rõ timezone và timestamp dùng cho báo cáo. Chuyển timezone có thể đổi ngày của giao dịch, nhưng không làm thay đổi tổng số giao dịch.",
+          "tableGuide": "Mỗi dòng là một đơn. Hai cột thời gian là hai cách hiện cùng thời điểm, không phải hai giao dịch. Dòng thứ hai ngày UTC là 01/10 nhưng ngày Việt Nam đã là 02/10. Cột số đơn đều bằng 1. Chart về số đếm không thể thay việc đọc hai cột thời gian này.",
+          "application": "Ghi ở báo cáo ngày “Theo giờ Việt Nam, dùng thời điểm giao dịch xảy ra”. Khi so dashboard, kiểm tra cả hai nơi dùng cùng timezone và cùng loại timestamp. Nếu chỉ đổi timezone, tổng cả khoảng vẫn cần đối chiếu đủ các ngày ở hai đầu để không bỏ các đơn bị chuyển ngày.",
+          "bridge": "Bạn đã kiểm tra đơn vị, nhóm và ngày. Bài 8 ghép các kiểm tra đó với tình huống dữ liệu còn thiếu trước khi công bố một con số chính thức."
+        },
+        "story": {
+          "scene": "question",
+          "question": "Hai đơn đều ghi ngày 01/10, sao báo cáo Việt Nam chỉ có một đơn ngày đó?",
+          "answer": "Đơn lúc 17:30 UTC đã là 00:30 ngày 02/10 ở Việt Nam anh ạ. Vì báo cáo theo giờ Việt Nam nên đơn đó chuyển sang ngày 02/10.",
+          "description": "Dưa giao việc cho Dừa: Một đơn lúc nửa đêm nên nằm trong báo cáo ngày nào?"
+        },
+        "visual": {
+          "title": "Cùng giao dịch, hai cách hiển thị ngày giờ",
+          "unit": "đơn",
+          "labelColumn": 0,
+          "valueColumns": [
+            2
+          ],
+          "note": "Mỗi dòng vẫn là một đơn. Việc xếp vào ngày nào cần đọc cột giờ Việt Nam, không chỉ nhìn chart số đếm.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-08",
+        "title": "Dữ liệu còn thiếu, nên báo con số thế nào?",
+        "category": "3. Kiểm tra dữ liệu và đọc kết quả",
+        "intro": "Tính phần đã biết và nêu rõ phần còn cần đối chiếu.",
+        "goals": [
+          "Tính phần doanh thu đã có dữ liệu đầy đủ.",
+          "Báo rõ khoản còn thiếu trước khi chốt tổng."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Data quality là kiểm tra dữ liệu có đủ và phù hợp với câu hỏi cần tính không. Bài 4 đã nhắc kiểm tra một dòng có phải một đơn. Ở đây còn hai việc: đơn có trạng thái cần tính không, và tiền có được ghi đủ không? Mỗi vấn đề có cách xử lý riêng; không nên xóa tất cả dòng khác thường bằng một thao tác chung."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa cần doanh thu đơn đã thanh toán của Dưa Home. File nguồn có O01 Paid 100 nghìn, một bản gửi lại của O01, O02 Paid 200 nghìn, O03 Cancelled 400 nghìn và O04 Paid nhưng thiếu số tiền. Paid nghĩa là đã thanh toán; Cancelled là đã hủy. Dừa phải đối chiếu file trước khi cộng tiền."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Chưa biết không có nghĩa là bằng không",
+            "text": "Amount là số tiền của đơn. Giá trị thiếu, thường viết là null, nghĩa là chưa biết; số 0 nghĩa là đã biết số tiền bằng không. Nếu thay thiếu bằng 0, bạn đang tự thêm một kết luận vào nguồn. Trong bài, đơn O04 vẫn là Paid, chỉ thiếu amount; phải giữ việc còn thiếu đó trong báo cáo.\n\nCó thể báo một tổng tạm tính cho phần đủ dữ liệu, miễn nói rõ chưa phải tổng đầy đủ. Nếu dùng để chốt kết quả, cần xử lý theo quy tắc của đội trước khi công bố chính thức."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Trước hết, bỏ bản gửi lại của O01 đã được xác minh là trùng. O01 còn được tính một lần với 100 nghìn. Tiếp theo, loại O03 khỏi metric đang đo vì status là Cancelled.\n\nCòn ba đơn Paid: O01, O02 và O04. O01 và O02 có amount đầy đủ, cộng được 100 + 200 = 300 nghìn. O04 vẫn chưa biết amount, nên chưa xác định được tổng tiền của cả ba đơn Paid.\n\nCách báo cáo rõ ràng là: “Tạm tính 300 nghìn từ hai đơn Paid có amount; còn một đơn Paid thiếu amount. Chưa có tổng đầy đủ”. Dừa cần đối chiếu O04 với nguồn giao dịch và cập nhật khi có giá trị. Nếu KPI được dùng để chốt kết quả chính thức, cần xử lý theo quy tắc data quality của đội trước khi công bố."
+          },
+          "pitfall": "300 nghìn là tổng của phần dữ liệu đã biết, chưa phải tổng đầy đủ của các đơn Paid. Không tự thay amount thiếu bằng 0.",
+          "table": {
+            "caption": "Kết quả kiểm tra data quality",
+            "columns": [
+              "Nội dung kiểm tra",
+              "Số lượng"
+            ],
+            "rows": [
+              [
+                "Bản gửi lại cần bỏ của O01",
+                1
+              ],
+              [
+                "Đơn Paid thiếu amount",
+                1
+              ],
+              [
+                "Đơn Paid có amount đầy đủ",
+                2
+              ]
+            ]
+          },
+          "conclusion": "Khi dữ liệu chưa đủ, nói rõ phần đã tính và phần chưa biết. Trong bài, có hai đơn Paid đủ amount và một đơn Paid cần bổ sung dữ liệu.",
+          "tableGuide": "Bảng dưới là bản tóm tắt kiểm tra, không phải danh sách từng đơn để cộng tiền. Có 1 bản gửi lại cần bỏ, 1 đơn Paid thiếu amount và 2 đơn Paid đủ amount. Một số dòng tóm tắt có thể nói về cùng nguồn; đừng cộng chúng thành tổng doanh thu. Phép cộng tiền sẽ dùng 100 và 200 nghìn trong mô tả nguồn.",
+          "application": "Gửi Dưa: “Tạm tính 300 nghìn từ hai đơn Paid có số tiền đầy đủ; còn một đơn Paid đang thiếu amount nên chưa chốt được tổng”. Sau đó đối chiếu O04 với nguồn giao dịch và cập nhật. Câu này rõ hơn việc báo 300 nghìn mà người nhận tưởng đã đủ mọi đơn.",
+          "bridge": "Bạn đã kiểm tra con số trước khi dùng. Bài 9 học cách đọc nó theo ba mốc khác nhau: mức cũ, mức muốn đạt và mức cần cảnh báo."
+        },
+        "story": {
+          "scene": "compare",
+          "question": "Em cộng được 300 nghìn rồi, mình chốt KPI được chưa?",
+          "answer": "Chưa đủ anh ạ. 300 nghìn mới là O01 và O02; O04 cũng Paid nhưng thiếu amount. Em cần bổ sung đơn đó trước khi chốt tổng.",
+          "description": "Dưa giao việc cho Dừa: Dữ liệu còn thiếu, nên báo con số thế nào?"
+        },
+        "visual": {
+          "title": "Kết quả kiểm tra data quality",
+          "unit": "lượt phát hiện",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Các cột là số lượng phát hiện qua kiểm tra, không phải số tiền. Dùng mô tả nguồn để cộng doanh thu đủ dữ liệu.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-09",
+        "title": "Chưa đạt mục tiêu đã cần báo động ngay chưa?",
+        "category": "3. Kiểm tra dữ liệu và đọc kết quả",
+        "intro": "Đọc riêng mức tham chiếu, mục tiêu và điều kiện cảnh báo.",
+        "goals": [
+          "Đọc kết quả theo ba mốc có ý nghĩa khác nhau.",
+          "Chọn việc cần làm theo quy tắc đã thống nhất."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Ba mốc có ba việc riêng. Baseline là mức tham chiếu để hỏi tốt hơn hay xấu hơn trước. Target là mức muốn đạt trong thời hạn đã chọn. Alert threshold là ngưỡng đội thống nhất để kích hoạt kiểm tra. Hãy đọc từng câu hỏi một thay vì gọi mọi đường trên chart là mục tiêu."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa Home đang cải thiện giao đúng hẹn. Đội chọn 90% của kỳ tham chiếu để so; muốn đạt 95% ở cuối giai đoạn; và yêu cầu kiểm tra khẩn nếu một tuần xuống dưới 85%. Bảng có kết quả từng tuần nhưng chưa có số đơn mỗi tuần. Dưa thấy tuần 2 đạt 88% và muốn biết nên phản ứng thế nào."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Ba mốc cho ba quyết định khác nhau",
+            "text": "Bạn có thể hình dung kế hoạch: xuất phát từ 90%, muốn tới 95%, và nếu xuống dưới 85% thì phải kiểm tra ngay. Một kết quả 88% thấp hơn điểm xuất phát và chưa tới đích, nhưng chưa chạm điều kiện báo động đó. Nó vẫn cần theo dõi và tìm cách cải thiện.\n\nNhững mức này là lựa chọn cho công việc cụ thể của đội, không phải chuẩn áp cho mọi doanh nghiệp. Khi đặt cảnh báo, cần thống nhất ai nhận và việc sẽ làm sau khi nhận."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Tuần 2 đạt 88%. So với baseline 90%, thấp hơn 2 điểm phần trăm. So với target 95%, còn thiếu 7 điểm phần trăm. Nhưng 88% vẫn cao hơn alert threshold 85%, nên chưa phát cảnh báo theo quy tắc “dưới 85%”. Mức đúng 85% cũng chưa thỏa quy tắc này.\n\nTuần 4 đạt 96%, vượt target 1 điểm phần trăm. Có thể nói tuần 4 đạt target; chưa thể nói cả tháng đạt 95% vì chưa biết số đơn từng tuần. Muốn tính rate tháng, cần cộng số đơn đúng hẹn và tổng đơn của cả tháng rồi chia, như bài 6.\n\nKhi đặt alert threshold trong công việc, ghi thêm ai nhận cảnh báo và cần kiểm tra gì. Nếu chỉ vẽ một đường 85% mà không có người xử lý, cảnh báo chưa giúp đội phản ứng tốt hơn."
+          },
+          "pitfall": "Hạ target từ 95% xuống 88% không làm kết quả thực tế tốt lên. Nếu đổi mốc, ghi rõ lý do và ngày áp dụng.",
+          "table": {
+            "caption": "Kết quả từng tuần so với target và alert threshold",
+            "columns": [
+              "Tuần",
+              "On-time delivery rate (%)",
+              "Target (%)",
+              "Alert threshold (%)"
+            ],
+            "rows": [
+              [
+                "Tuần 1",
+                92,
+                95,
+                85
+              ],
+              [
+                "Tuần 2",
+                88,
+                95,
+                85
+              ],
+              [
+                "Tuần 3",
+                94,
+                95,
+                85
+              ],
+              [
+                "Tuần 4",
+                96,
+                95,
+                85
+              ]
+            ]
+          },
+          "conclusion": "Đọc 88% theo ba câu riêng: thấp hơn baseline, chưa đạt target và chưa xuống dưới alert threshold. Sau đó chọn hành động phù hợp với từng câu.",
+          "tableGuide": "Mỗi dòng là một tuần. Ba cột số đều là phần trăm: kết quả thực tế, target 95 và ngưỡng 85. Baseline 90 được nêu trong bối cảnh, không phải một chuỗi trong bảng. Đừng lấy trung bình bốn phần trăm để báo tỷ lệ cả tháng khi chưa biết số đơn từng tuần; quay lại cách gộp ở bài 6.",
+          "application": "Báo tuần 2 theo ba ý: “88% thấp hơn baseline 2 điểm phần trăm, thiếu 7 điểm so với target và chưa xuống dưới ngưỡng cảnh báo 85%”. Việc tiếp theo có thể là xem đơn trễ để cải thiện; không tự phát cảnh báo khẩn khác với quy tắc đã chốt chỉ vì chưa đạt target.",
+          "bridge": "Bạn đã biết đọc một KPI theo đúng mốc. Bài 10 kiểm tra một nguy cơ khác: làm một con số đẹp lên nhưng khiến việc phục vụ khách kém đi."
+        },
+        "story": {
+          "scene": "desk",
+          "question": "Tuần 2 chỉ đạt 88%. Gửi cảnh báo khẩn luôn nhé?",
+          "answer": "Quy tắc hiện tại là dưới 85% mới cảnh báo khẩn anh ạ. Tuần 2 chưa đạt target 95%, nhưng chưa thỏa điều kiện cảnh báo đó.",
+          "description": "Dưa giao việc cho Dừa: Chưa đạt mục tiêu đã cần báo động ngay chưa?"
+        },
+        "visual": {
+          "title": "Kết quả từng tuần so với target và alert threshold",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2,
+            3
+          ],
+          "note": "So đường kết quả với target 95% và ngưỡng 85%. Baseline 90% được nêu ở phần bối cảnh.",
+          "kind": "line"
+        }
+      },
+      {
+        "id": "metrics-10",
+        "title": "Xử lý nhanh hơn có thật sự phục vụ khách tốt hơn?",
+        "category": "4. Dùng cùng định nghĩa trong công việc",
+        "intro": "Nhìn cả kết quả phục vụ thay vì chỉ tối ưu tốc độ.",
+        "goals": [
+          "Đọc tốc độ cùng kết quả giải quyết và khiếu nại.",
+          "Nêu dữ liệu cần kiểm tra trước khi đánh giá quy trình."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "Mục tiêu của đội là khách được giải quyết vấn đề, nên tốc độ chỉ là một phần. Resolution rate là tỷ lệ yêu cầu đã giải quyết được trên tổng yêu cầu theo quy tắc đã chọn. Guardrail là metric theo dõi để phát hiện điều bị xấu đi khi tối ưu metric khác. Trong bài, khi tập trung giảm thời gian, cần nhìn thêm kết quả giải quyết và khiếu nại."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Đội hỗ trợ Dưa Home thử rút ngắn thời gian xử lý yêu cầu. Dưa thấy thời gian trung bình từ 5 xuống 3 phút và muốn ghi thành công. Dừa kiểm tra thêm tỷ lệ yêu cầu được giải quyết và số khiếu nại. Hai kỳ dùng cùng quy tắc tính; chưa có thông tin để kết luận nguyên nhân thay đổi."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Đọc phần chất lượng cạnh phần tốc độ",
+            "text": "Hãy tưởng tượng nhân viên đóng yêu cầu nhanh nhưng khách vẫn chưa được hỗ trợ xong. Thời gian ngắn hơn lúc này không đủ để gọi chất lượng tốt hơn. Guardrail giúp phát hiện dấu hiệu đó, chưa chứng minh nhân viên thực sự làm vậy. Dừa cần kiểm tra hồ sơ và loại yêu cầu.\n\nTrong công việc, kết quả sau hoạt động thường gọi là lagging metric. Một hoạt động được kỳ vọng giúp tạo kết quả, như tỷ lệ phân loại đúng ngay từ đầu, có thể được chọn làm leading metric. Bảng này chưa đo hoạt động đó; trước hết hãy đọc được ba cột đã có, chưa cần học thuộc các nhãn."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Thời gian xử lý giảm 2 phút, tương ứng 2/5 × 100% = 40%. Đây là cải thiện về tốc độ ghi nhận trong bảng.\n\nTuy nhiên, resolution rate giảm từ 80% xuống 60%, tức giảm 20 điểm phần trăm. Khiếu nại tăng từ 10 lên 30 trên mỗi 1.000 yêu cầu. Hai metric về chất lượng đều xấu đi. Vì vậy, chưa thể đánh giá quy trình mới tốt hơn chỉ từ thời gian xử lý.\n\nDừa cần xem yêu cầu có bị đóng trước khi giải quyết xong không, loại yêu cầu giữa hai kỳ có khác nhau không và quy tắc ghi nhận có được thực hiện đúng không. Bảng giúp phát hiện dấu hiệu cần điều tra; nó chưa chứng minh thay đổi quy trình là nguyên nhân duy nhất."
+          },
+          "pitfall": "Đừng chọn tốc độ làm bằng chứng duy nhất cho chất lượng support. Đóng ticket nhanh và giải quyết được vấn đề của khách là hai việc khác nhau.",
+          "table": {
+            "caption": "Resolution rate trước và sau thay đổi",
+            "columns": [
+              "Kỳ",
+              "Thời gian xử lý trung bình (phút)",
+              "Resolution rate (%)",
+              "Khiếu nại/1.000 yêu cầu"
+            ],
+            "rows": [
+              [
+                "Trước",
+                5,
+                80,
+                10
+              ],
+              [
+                "Sau",
+                3,
+                60,
+                30
+              ]
+            ]
+          },
+          "conclusion": "Khi tối ưu một metric, chọn guardrail để kiểm tra những phần có thể xấu đi. Trong bài, tốc độ tốt hơn nhưng resolution rate và khiếu nại chưa cho phép kết luận chất lượng tốt hơn.",
+          "tableGuide": "Mỗi dòng là một kỳ. Chỉ so cùng cột giữa hai kỳ: phút với phút, phần trăm với phần trăm, khiếu nại trên 1.000 yêu cầu với cùng đơn vị đó. Không cộng hoặc so trực tiếp 3 phút với 60%. Biểu đồ tỷ lệ chỉ cho một phần câu chuyện; bảng giữ các đơn vị còn lại.",
+          "application": "Báo “Thời gian trung bình giảm 40%, nhưng tỷ lệ giải quyết giảm 20 điểm phần trăm và khiếu nại tăng từ 10 lên 30 trên 1.000 yêu cầu. Chưa đủ để gọi quy trình tốt hơn”. Đề nghị xem yêu cầu có bị đóng sớm, nhóm khách có khác và cách ghi nhận có đổi không.",
+          "bridge": "Bạn đã biết tránh tối ưu một metric đơn lẻ. Bài 11 kiểm tra xem thay đổi số liệu đến từ hoạt động thật hay chỉ do đội đổi cách tính."
+        },
+        "story": {
+          "scene": "present",
+          "question": "Thời gian giảm 40%, mình công nhận quy trình mới thành công chứ?",
+          "answer": "Em chưa chốt được ạ. Tỷ lệ giải quyết yêu cầu giảm từ 80% xuống 60%, còn khiếu nại tăng. Mình cần xem thời gian ngắn hơn có đi cùng việc xử lý đủ cho khách không.",
+          "description": "Dưa giao việc cho Dừa: Xử lý nhanh hơn có thật sự phục vụ khách tốt hơn?"
+        },
+        "visual": {
+          "title": "Resolution rate trước và sau thay đổi",
+          "unit": "%",
+          "labelColumn": 0,
+          "valueColumns": [
+            2
+          ],
+          "note": "Chart tỷ lệ chỉ cho một phần kết quả. Đọc thêm phút xử lý và khiếu nại trong bảng vì chúng dùng đơn vị khác.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-11",
+        "title": "Đổi cách tính, còn so tháng trước với tháng này được không?",
+        "category": "4. Dùng cùng định nghĩa trong công việc",
+        "intro": "Giữ cùng thước đo trước khi tính tăng giảm.",
+        "goals": [
+          "So hai tháng bằng cùng phiên bản cách tính.",
+          "Giải thích việc tính lại lịch sử và thông báo thay đổi."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "So theo thời gian cần giữ cùng thước đo. Version là phiên bản quy tắc tính metric. Nếu một số chưa trừ refund còn số kia đã trừ, bạn đang vừa đổi tháng vừa đổi thước đo. Trước khi tính tăng giảm, chọn cùng một version cho cả hai tháng. Cách kiểm tra nhanh là chọn một cột trong bảng và so hai tháng ở đúng cột đó."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa Home cập nhật báo cáo doanh thu để trừ thêm khoản refund, tức tiền hoàn lại cho khách. Dưa thấy tháng 1 trong báo cáo cũ là 100 triệu, tháng 2 trên báo cáo mới là 99 triệu và nghĩ doanh thu giảm. Dừa có đủ dữ liệu để tính cả hai tháng theo cả cách cũ lẫn cách mới."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Chỉ so hai tháng bằng cùng một quy tắc",
+            "text": "Ở cách mới, Dừa tính lại tháng 1 từ 100 thành 90 triệu và tháng 2 từ 110 thành 99 triệu. Tính lại dữ liệu lịch sử theo quy tắc mới thường gọi là backfill. Nếu chưa tính lại được, để rõ hai chuỗi riêng thay vì nối chúng thành một đường tăng trưởng.\n\nMetric owner là người phụ trách làm rõ quy tắc và phối hợp cập nhật báo cáo. Người này cần thông báo cách tính đổi gì, bắt đầu khi nào và phần lịch sử nào đã được tính lại."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Theo version cũ, tháng 1 là 100 triệu và tháng 2 là 110 triệu. Growth rate = (110 − 100)/100 × 100% = 10%.\n\nTheo version mới, tháng 1 là 90 triệu và tháng 2 là 99 triệu. Growth rate = (99 − 90)/90 × 100% = 10%. Kết quả tiền khác đi vì definition đổi, nhưng cả hai chuỗi đều cho thấy tăng trưởng 10%.\n\nNếu ghép tháng 1 cũ là 100 với tháng 2 mới là 99, sẽ ra giảm 1%. Đây là so sánh sai vì vừa thay tháng vừa thay cách tính. Báo cáo mới nên dùng chuỗi 90 → 99 và ghi “đã backfill tháng 1 theo definition trừ refund”. Nếu chưa backfill được, cần trình bày rõ hai version và tránh báo growth rate từ hai số khác cách tính."
+          },
+          "pitfall": "Đường biểu đồ nối liền không bảo đảm mọi điểm dùng cùng definition. Khi thấy số thay đổi bất thường, kiểm tra version trước khi giải thích kinh doanh.",
+          "table": {
+            "caption": "Hai version của cùng metric",
+            "columns": [
+              "Tháng",
+              "Version cũ (triệu VND)",
+              "Version mới (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Tháng 1",
+                100,
+                90
+              ],
+              [
+                "Tháng 2",
+                110,
+                99
+              ]
+            ]
+          },
+          "conclusion": "So sánh theo thời gian cần cùng metric definition. Trong ví dụ, 90 → 99 là chuỗi dùng version mới; tăng trưởng đúng là 10%.",
+          "tableGuide": "Mỗi dòng là một tháng, hai cột là hai cách tính cùng tháng đó. So thời gian phải đi dọc trong cùng một cột: 100 → 110 hoặc 90 → 99. So ngang cho thấy tác động của đổi cách tính. Cặp chéo 100 → 99 trộn hai version nên không dùng để báo tăng trưởng.",
+          "application": "Gửi kèm báo cáo mới: “Đã trừ refund và tính lại tháng 1 theo cùng quy tắc. Chuỗi mới là 90 → 99 triệu, tăng 10%”. Nếu dashboard khác vẫn dùng cách cũ, thống nhất với người phụ trách trước khi hai đội trình hai con số khác nhau trong cùng buổi họp.",
+          "bridge": "Bạn đã có nền tảng định nghĩa, đếm, thời gian, dữ liệu và so sánh. Bài 12 là phần mở rộng: áp dụng các nguyên tắc đó vào một hoạt động thu tiền định kỳ."
+        },
+        "story": {
+          "scene": "detective",
+          "question": "Tháng này 99 thấp hơn số 100 trong báo cáo cũ. Vậy giảm 1%?",
+          "answer": "Số 100 chưa trừ refund anh ạ. Theo version mới, tháng trước là 90. Mình so 99 với 90 thì tăng 10%.",
+          "description": "Dưa giao việc cho Dừa: Đổi cách tính, còn so tháng trước với tháng này được không?"
+        },
+        "visual": {
+          "title": "Hai version của cùng metric",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1,
+            2
+          ],
+          "note": "Theo từng chuỗi cùng version, cả hai đều tăng. Không nối một điểm version cũ với một điểm version mới.",
+          "kind": "bars"
+        }
+      },
+      {
+        "id": "metrics-12",
+        "title": "Bài mở rộng: tổng thuê bao tăng, khách cũ có đang rời đi?",
+        "category": "4. Dùng cùng định nghĩa trong công việc",
+        "intro": "Áp dụng nền tảng đã học vào dịch vụ thu tiền hàng tháng.",
+        "goals": [
+          "Tách tổng thuê bao với phần của nhóm khách đầu kỳ.",
+          "Tính lần lượt tổng cuối kỳ, NRR và GRR."
+        ],
+        "sections": [
+          {
+            "title": "Hiểu ý nghĩa trước khi tính",
+            "text": "MRR, viết đầy đủ Monthly Recurring Revenue, là phần thuê bao được quy về một tháng theo quy ước báo cáo. Bài này chỉ có gói tháng, chưa tính thuế, khoản thu một lần, điều chỉnh giữa tháng hoặc khách quay lại sau khi đã rời. Starting MRR là mức đầu kỳ; ending MRR là mức cuối kỳ. Hãy đọc được hai mức đó và các khoản ở giữa trước."
+          },
+          {
+            "title": "Công việc tại Dưa Home",
+            "text": "Dưa Home đang thử dịch vụ giao đồ dùng định kỳ theo gói tháng. Đây là hoạt động khác bán lẻ từng đơn: khách tiếp tục trả phí mỗi tháng khi còn dùng gói. Dưa thấy mức thuê bao quy theo tháng tăng từ 100 lên 110 triệu. Dừa cần xem phần tăng có đến từ khách mới trong khi khách cũ giảm gói hoặc rời đi hay không."
+          }
+        ],
+        "detail": {
+          "explanation": {
+            "title": "Tách từng nhóm trước khi dùng các chữ viết tắt",
+            "text": "Nhóm khách có từ đầu kỳ có thể tăng gói, giảm gói hoặc rời đi. Khách mới được tách riêng. NRR là tỷ lệ tiền thuê bao còn tạo ra từ nhóm đầu kỳ, có tính tăng gói. GRR cũng nhìn nhóm đầu kỳ nhưng chỉ tính phần còn giữ được, không cộng phần tăng gói. Cả hai đều loại tiền của khách mới.\n\nĐây là bài mở rộng vì một lượt có nhiều tên mới. Bạn có thể làm ba lượt: trước hết tính tổng cuối kỳ, sau đó bỏ khách mới để tính NRR, cuối cùng bỏ thêm tăng gói để tính GRR. Không cần ghi nhớ ba công thức cùng lúc."
+          },
+          "worked": {
+            "title": "Cùng tính và giải thích từng bước",
+            "text": "Bước 1 — Ending MRR: 100 + 20 + 10 − 5 − 15 = 110 triệu. Tổng MRR tăng (110 − 100)/100 × 100% = 10%.\n\nBước 2 — Chỉ nhìn nhóm khách đầu kỳ: bỏ 20 triệu new MRR. Nhóm này còn 100 + 10 − 5 − 15 = 90 triệu. NRR = 90/100 × 100% = 90%. Nghĩa là nhóm khách cũ tạo ra mức MRR bằng 90% so với đầu kỳ, sau khi đã tính cả tăng gói.\n\nBước 3 — Tính GRR: không cộng 10 triệu expansion MRR. Phần giữ lại = 100 − 5 − 15 = 80 triệu. GRR = 80/100 × 100% = 80%.\n\nBáo cáo nên nêu cả hai ý: tổng MRR tăng 10% nhờ có thêm khách mới; MRR từ nhóm khách đầu kỳ giảm ròng 10 triệu. Dừa cần xem khách nào giảm gói hoặc rời đi để tìm nguyên nhân. NRR 90% không có nghĩa chỉ giữ được 90% số khách, vì đây là metric theo tiền, không phải số người."
+          },
+          "pitfall": "Không cộng new MRR vào NRR hoặc GRR. Cũng không cộng hàng ending MRR vào các khoản thay đổi lần nữa, vì đó đã là kết quả cuối cùng.",
+          "table": {
+            "caption": "MRR đầu kỳ, các khoản thay đổi và kết quả cuối kỳ",
+            "columns": [
+              "Thành phần",
+              "MRR / thay đổi (triệu VND)"
+            ],
+            "rows": [
+              [
+                "Starting MRR",
+                100
+              ],
+              [
+                "New MRR",
+                20
+              ],
+              [
+                "Expansion MRR",
+                10
+              ],
+              [
+                "Contraction MRR",
+                -5
+              ],
+              [
+                "Churned MRR",
+                -15
+              ],
+              [
+                "Ending MRR",
+                110
+              ]
+            ]
+          },
+          "conclusion": "Ending MRR cho biết tổng cuối kỳ. NRR và GRR giúp đọc riêng nhóm khách đầu kỳ. Trong bài, tổng tăng lên 110 triệu nhưng nhóm khách đầu kỳ chỉ còn 90 triệu sau cả tăng gói.",
+          "tableGuide": "Mỗi dòng là một phần của phép đối chiếu tiền, đơn vị triệu VND. Starting MRR là số đầu kỳ; new, expansion, contraction và churned là các khoản thay đổi; ending MRR đã là kết quả, không cộng lại lần nữa. Số âm ở giảm gói và rời đi biểu diễn phần bị mất, không phải tiền thu âm từ một khách. New là khách mới; expansion là tăng gói; contraction là giảm gói; churned là rời đi.",
+          "application": "Bản báo cáo có thể viết “Tổng thuê bao quy tháng tăng 10%, nhưng nhóm khách đầu kỳ còn tạo 90% mức cũ sau cả tăng gói. Em đề xuất xem khách giảm gói và rời đi, thay vì chỉ đánh giá qua tổng”. Nếu công việc chưa có thuê bao, bạn vẫn có thể dùng nguyên tắc tách nhóm khách cũ và khách mới, chưa cần dùng MRR.",
+          "bridge": "Ba câu hỏi có thể mang theo sau khóa học: con số được tính từ ai và trong thời gian nào; dữ liệu có đủ và cùng cách tính không; kết quả giúp đội quyết định việc gì? Đó là nền tảng trước khi thêm metric mới vào bất kỳ dashboard nào."
+        },
+        "story": {
+          "scene": "decision",
+          "question": "Tổng tiền thuê bao quy tháng tăng từ 100 lên 110 triệu. Vậy giữ khách đang tốt rồi đúng không?",
+          "answer": "Em sẽ tách khách đầu kỳ ra trước. Nhóm đó giờ chỉ tạo 90 triệu, dù đã tính cả tăng gói. Tổng vẫn lên 110 triệu vì có thêm 20 triệu từ khách mới.",
+          "description": "Dưa giao việc cho Dừa: Bài mở rộng: tổng thuê bao tăng, khách cũ có đang rời đi?"
+        },
+        "visual": {
+          "title": "MRR đầu kỳ, các khoản thay đổi và kết quả cuối kỳ",
+          "unit": "triệu VND",
+          "labelColumn": 0,
+          "valueColumns": [
+            1
+          ],
+          "note": "Các khoản tăng, giảm nằm giữa mức đầu và cuối. Không cộng lại ending MRR vì đó đã là kết quả.",
+          "kind": "bars"
+        }
+      }
+    ]
+  }
+]

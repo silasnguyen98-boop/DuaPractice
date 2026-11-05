@@ -1,0 +1,15 @@
+.sheets-shell .ai-doc-article{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.8;letter-spacing:normal}
+.sheets-shell .ai-doc-article :is(h1,h2,h3){font-family:inherit;letter-spacing:normal}
+.sheets-shell .ai-doc-article .ai-doc-section :is(p,li),.sheets-shell .ai-doc-article .ai-doc-lead{font-size:16px;line-height:1.8;color:#3e5146}
+.sheets-shell .ai-doc-article .ai-doc-section h2{font-size:22px;line-height:1.5;font-weight:700}
+.sheets-learning-goal{margin:24px 0;padding:20px;border:1px solid #d6e4cc;border-radius:14px;background:#f3f7ec;color:#4a6643}
+.sheets-learning-goal>strong{font-size:15px}.sheets-learning-goal p{font-size:15px;margin:8px 0 12px}.sheets-learning-goal>span{display:block;font-size:13px;line-height:1.7;color:#738568}
+.sheets-starter,.sheets-optional{margin:24px 0;border:1px solid #dce4d5;border-radius:12px;background:#fbfcf6;padding:16px 20px}
+.sheets-starter>summary,.sheets-optional>summary{font-size:14px;font-weight:700;color:#55734c;cursor:pointer;line-height:1.7}
+.sheets-starter>div{padding-top:12px}.sheets-starter p,.sheets-optional p{font-size:15px;line-height:1.8;color:#4a5e4f}
+.sheets-small-steps{padding-left:25px;margin:16px 0 22px}.sheets-small-steps li{padding-left:5px;margin-bottom:12px;font-size:16px;line-height:1.8;color:#425948}
+.sheets-check-result{margin:20px 0;padding:15px 18px;border-left:3px solid #8eae77;background:#f2f6e9;border-radius:0 10px 10px 0}.sheets-check-result>strong{font-size:12px;color:#6c865a}.sheets-check-result p{margin:7px 0 0!important;font-size:15px!important;color:#4d6643}
+.sheets-shell .sheets-formula code{font-family:'IBM Plex Mono',Consolas,monospace;font-size:13px;line-height:1.8}
+.sheets-shell .sheets-formula pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.sheets-starter .sheets-downloads{flex-wrap:wrap}.sheets-starter .ai-case-table{max-width:100%;overflow-x:auto}
+@media(max-width:540px){.sheets-starter,.sheets-optional,.sheets-learning-goal{padding:16px}.sheets-shell .ai-doc-article .ai-doc-section h2{font-size:21px}.sheets-shell .sheets-downloads button{font-size:12px}}

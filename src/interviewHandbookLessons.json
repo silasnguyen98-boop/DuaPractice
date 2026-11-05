@@ -1,0 +1,681 @@
+[
+  {
+    "id": "interview-intern-01",
+    "title": "Hiểu về DA Interview",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "15–20 phút",
+    "intro": "Buổi phỏng vấn DA Intern thường bắt đầu từ những việc bạn đã học và đã làm. Bài này giúp bạn đọc yêu cầu tuyển dụng, chọn phần cần ôn và chuẩn bị cách giải thích khi gặp câu hỏi mới.",
+    "takeaway": "Em chưa cần có kinh nghiệm như người đi làm. Nhưng điều đã học, mình nên hiểu và giải thích được. Cứ làm cẩn thận, hỏi rõ rồi sửa dần khi có góp ý.",
+    "sections": [
+      {
+        "title": "Intern được kỳ vọng làm gì?",
+        "paragraphs": [
+          "DA Intern có thể hỗ trợ làm báo cáo, làm sạch dữ liệu hoặc viết truy vấn SQL, tùy vị trí. Hãy đọc bản mô tả công việc (JD) để biết đội đang cần người làm việc gì trước khi chọn nội dung ôn.",
+          "Với mỗi yêu cầu chính, tìm một ví dụ bạn từng làm: đồ án, bài tập hoặc công việc trong câu lạc bộ. Chuẩn bị cách giải thích phần bạn trực tiếp thực hiện và cách kiểm tra kết quả."
+        ]
+      },
+      {
+        "title": "Một quy trình bạn có thể gặp",
+        "bullets": [
+          "Sàng lọc hồ sơ: người đọc cần thấy nền tảng, thời gian có thể thực tập và một vài bằng chứng về kỹ năng.",
+          "Trao đổi với HR: làm rõ động lực ứng tuyển, cách giao tiếp, lịch học và sự phù hợp ban đầu.",
+          "Trao đổi chuyên môn hoặc bài thực hành: kiểm tra cách đọc dữ liệu, kiến thức công cụ và cách suy nghĩ khi chưa có đáp án ngay.",
+          "Thảo luận dự án hoặc tình huống kinh doanh: xem bạn có giải thích được cách làm và giới hạn của kết luận không.",
+          "Trao đổi với người hướng dẫn hoặc quản lý: làm rõ công việc, kỳ vọng, cách nhận phản hồi và các bước tiếp theo."
+        ],
+        "paragraphs": [
+          "Quy trình tuyển dụng có thể gồm các bước dưới đây. Có nơi gộp nhiều nội dung trong một buổi, có nơi thêm bài thực hành; bạn nên xác nhận hình thức cụ thể với HR.",
+          "Nếu có bài làm tại nhà, hỏi rõ thời hạn, đầu ra và cách nộp. Nếu làm trực tiếp, tập vừa thao tác vừa giải thích để người phỏng vấn theo được suy nghĩ của bạn."
+        ]
+      },
+      {
+        "title": "Đọc JD thành một kế hoạch chuẩn bị",
+        "example": {
+          "question": "JD ghi: hỗ trợ báo cáo doanh thu bằng Excel, biết SQL, giao tiếp với bộ phận kinh doanh. Nên ôn gì trước?",
+          "answer": "Chuẩn bị một bảng tổng hợp doanh thu có kiểm tra tổng; một truy vấn lọc và nhóm đơn hàng; một câu chuyện ngắn về cách bạn làm rõ yêu cầu báo cáo. Nếu JD không nhắc mô hình dự đoán, chưa cần dành phần lớn thời gian để học thêm Machine Learning.",
+          "note": "Đây là cách ưu tiên việc ôn, không phải dự đoán chính xác đề phỏng vấn."
+        },
+        "paragraphs": [
+          "Gạch chân các công việc chính trong JD, rồi nối mỗi việc với một kỹ năng và một ví dụ bạn có thể trình bày. Chẳng hạn, yêu cầu hỗ trợ báo cáo doanh thu có thể dẫn đến việc ôn Pivot Table, truy vấn tổng hợp và cách đối soát số liệu.",
+          "Ưu tiên phần phục vụ công việc đó. Nếu JD tập trung vào SQL và Excel, bạn nên làm chắc một bài tổng hợp dữ liệu trước khi dành thời gian học thêm mô hình dự đoán."
+        ]
+      },
+      {
+        "title": "Người phỏng vấn có thể quan sát điều gì?",
+        "bullets": [
+          "Đúng nền tảng: dùng được khái niệm mình nêu và đưa ví dụ.",
+          "Có trình tự: làm rõ câu hỏi, xem dữ liệu, tính và kiểm tra rồi mới kết luận.",
+          "Có trách nhiệm với kết quả: nhận ra giả định và điều chưa xác minh.",
+          "Có thể hợp tác: lắng nghe, trình bày dễ hiểu và tiếp nhận phản hồi."
+        ],
+        "paragraphs": [
+          "Qua một bài nhỏ, người phỏng vấn có thể xem bạn hiểu yêu cầu đến đâu, có kiểm tra dữ liệu và giải thích được cách làm hay không. Viết xong truy vấn là một bước; bạn còn cần biết phép nối có làm lặp đơn hàng hoặc điều kiện lọc có bỏ sót dữ liệu không.",
+          "Câu hỏi “doanh thu có tính đơn hủy không?” giúp làm rõ cách tính. Hãy hỏi ngắn gọn ở điểm ảnh hưởng đến kết quả, rồi nói rõ giả định nếu chưa có đủ thông tin."
+        ]
+      },
+      {
+        "title": "Khi gặp câu hỏi chưa biết",
+        "example": {
+          "question": "Em chưa dùng window function bao giờ, em sẽ trả lời thế nào?",
+          "answer": "Em chưa có kinh nghiệm dùng hàm cửa sổ trong dự án nên chưa muốn khẳng định cú pháp. Nếu mục tiêu là lấy đơn gần nhất của từng khách, em hiểu mình cần nhóm theo khách và so sánh thời điểm đơn hàng. Em xin trình bày cách em đang nghĩ, rồi mình có thể trao đổi cách viết phù hợp hơn.",
+          "note": "Chỉ nói phần bạn thật sự hiểu. Bạn cũng có thể xin chuyển sang một ví dụ đơn giản hơn."
+        },
+        "paragraphs": [
+          "Khi chưa biết một công cụ hoặc cách giải, nói rõ phần bạn chưa từng làm. Sau đó trình bày phần liên quan mà bạn hiểu và thử một bước nhỏ nếu có hướng.",
+          "Ví dụ, bạn chưa dùng một hàm SQL nhưng có thể mô tả bảng kết quả cần tạo và cách kiểm tra bằng vài dòng dữ liệu. Nếu chưa hiểu yêu cầu, xin một ví dụ cụ thể trước khi tiếp tục."
+        ]
+      },
+      {
+        "title": "Chốt lại phạm vi trước buổi phỏng vấn",
+        "paragraphs": [
+          "Trước buổi gặp, xác nhận thời lượng, ngôn ngữ trao đổi, hình thức thực hành và công cụ cần chuẩn bị. Với buổi online, kiểm tra đường dẫn tham gia và cách chia sẻ màn hình.",
+          "Chuẩn bị cả lịch học, ngày có thể bắt đầu và số buổi có thể thực tập. Đây là những thông tin bạn cần trao đổi để hai bên sắp xếp công việc."
+        ]
+      }
+    ],
+    "checklist": [
+      "Chọn một JD Intern thực tế và viết lại ba công việc chính bằng lời của bạn.",
+      "Nối mỗi công việc với một ví dụ bạn có thể giải thích.",
+      "Ghi ra phần biết chắc, phần cần ôn và phần chưa từng làm.",
+      "Xác nhận hình thức phỏng vấn, công cụ cần có và lịch học có thể sắp xếp."
+    ],
+    "practice": [
+      {
+        "prompt": "Bạn chỉ có hai ngày chuẩn bị cho JD yêu cầu Excel và SQL. Bạn chia thời gian thế nào?",
+        "answer": "Ưu tiên kiểm tra lại một dự án đã làm, ôn lọc/nhóm/nối bảng và thao tác tổng hợp Excel. Dành một lượt tự giới thiệu và luyện nói thành lời. Không mở thêm nhiều công cụ mới chỉ để thêm tên vào CV."
+      },
+      {
+        "prompt": "Bạn chưa có dự án ngoài trường học, có nên bỏ qua ứng tuyển không?",
+        "answer": "Bạn có thể dùng đồ án và công việc học tập liên quan, mô tả đúng phạm vi và vai trò. Căn cứ yêu cầu cụ thể của vị trí để quyết định; đừng tự biến việc chưa đi làm thành việc không có gì để trình bày."
+      }
+    ],
+    "opening": {
+      "question": "Dừa, mai phỏng vấn Intern rồi. Em chuẩn bị đến đâu?",
+      "answer": "Em mở cả SQL, Excel, BI với Machine Learning anh ạ. Tab thì nhiều mà em vẫn chưa biết nên ôn gì trước.",
+      "description": "Dưa cùng Dừa chọn điều cần chuẩn bị cho buổi phỏng vấn đầu tiên"
+    }
+  },
+  {
+    "id": "interview-intern-02",
+    "title": "CV & Portfolio",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "15–20 phút",
+    "intro": "CV giúp người tuyển dụng hiểu nền tảng của bạn; portfolio cho họ xem cách bạn làm việc. Với người chưa có kinh nghiệm, một dự án nhỏ được trình bày rõ vẫn có nhiều điều để trao đổi.",
+    "takeaway": "Đừng cố làm hồ sơ trông như mình có nhiều năm kinh nghiệm, Dừa nhé. Mình làm cho phần thật sự đã biết trở nên dễ nhìn, dễ mở và dễ hỏi tiếp là được.",
+    "sections": [
+      {
+        "title": "CV nên trả lời nhanh những câu hỏi nào?",
+        "bullets": [
+          "Thông tin liên hệ: email đang dùng và đường dẫn portfolio có thể mở.",
+          "Giới thiệu ngắn: nền tảng, vị trí quan tâm và điểm liên quan nhất.",
+          "Kỹ năng có minh chứng: mô tả bạn dùng được công cụ vào việc gì.",
+          "Dự án: bài toán, phần bạn tự làm, đầu ra và giới hạn.",
+          "Học vấn, hoạt động hoặc kinh nghiệm liên quan; thời gian có thể thực tập nếu phù hợp."
+        ],
+        "paragraphs": [
+          "Người đọc CV cần tìm được bạn đang học gì, ứng tuyển vị trí nào và đã làm được việc gì liên quan. Đặt thông tin liên hệ, học vấn, kỹ năng và dự án ở những mục dễ nhìn.",
+          "Chọn nội dung phù hợp với vị trí thay vì liệt kê toàn bộ hoạt động. Nếu lịch học ảnh hưởng đến thời gian thực tập, chuẩn bị lịch cụ thể để trao đổi khi được hỏi."
+        ]
+      },
+      {
+        "title": "Viết kỹ năng bằng việc đã làm",
+        "table": {
+          "columns": [
+            "Cách viết mơ hồ",
+            "Cách viết có minh chứng"
+          ],
+          "rows": [
+            [
+              "Thành thạo SQL",
+              "Dùng JOIN và GROUP BY để tổng hợp đơn hàng theo khách; kiểm tra trùng khóa trước khi tính."
+            ],
+            [
+              "Có tư duy phân tích",
+              "Phân tách doanh thu thành số đơn và giá trị đơn trung bình trong dự án dữ liệu mô phỏng."
+            ],
+            [
+              "Tăng doanh thu cho doanh nghiệp",
+              "Dự án cá nhân: đề xuất giả thuyết để kiểm tra; chưa triển khai thực tế nên chưa có tác động doanh thu đo được."
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Một thanh kỹ năng “SQL 90%” không cho biết bạn đã làm được gì. Cách viết như “lọc, nối và tổng hợp dữ liệu đơn hàng bằng SQL” giúp người đọc hình dung rõ hơn.",
+          "Gắn kỹ năng với bài tập hoặc dự án có thể mở ra xem. Nếu dùng dữ liệu mô phỏng, ghi rõ; chỉ nêu tác động kinh doanh khi bạn thực sự có căn cứ đo lường."
+        ]
+      },
+      {
+        "title": "Viết một gạch đầu dòng cho dự án",
+        "example": {
+          "question": "Một cách mô tả dự án bán hàng cho người chưa đi làm?",
+          "answer": "Dự án cá nhân trên dữ liệu bán hàng mô phỏng: làm sạch trạng thái đơn bằng SQL, tổng hợp doanh thu theo tháng và kênh, xây báo cáo Power BI và đối chiếu tổng với bảng nguồn; ghi lại các giả định và chưa đưa ra kết luận về nguyên nhân khi thiếu dữ liệu.",
+          "note": "Thay dữ liệu, công cụ và phạm vi bằng những gì bạn thực sự đã làm. Không chép ví dụ thành kinh nghiệm của mình."
+        },
+        "paragraphs": [
+          "Một gạch đầu dòng về dự án nên cho biết bạn làm gì, dùng dữ liệu nào, xử lý ra sao và tạo được đầu ra gì. Có thể thêm cách kiểm tra nếu đó là phần đáng chú ý của công việc.",
+          "Không cần cố thêm một con số tăng trưởng vào mọi dòng. Với dự án học tập, kết quả có thể là bảng phân tích, báo cáo hoặc một lỗi dữ liệu bạn phát hiện và sửa được."
+        ]
+      },
+      {
+        "title": "Một portfolio nhỏ nhưng đủ để trò chuyện",
+        "bullets": [
+          "Mở đầu bằng câu hỏi và người sẽ dùng kết quả.",
+          "Mô tả nguồn dữ liệu, thời gian quan sát và mỗi dòng đại diện cho điều gì.",
+          "Ghi các bước làm sạch, khóa nối và cách tính chỉ số.",
+          "Cho người đọc thấy một kết quả chính, thay vì chỉ ảnh dashboard.",
+          "Nói rõ phần bạn tự làm trong bài nhóm hoặc bài hướng dẫn.",
+          "Thêm giới hạn, việc muốn làm tiếp và hướng dẫn mở tệp."
+        ],
+        "paragraphs": [
+          "Chọn một hoặc hai dự án bạn hiểu rõ nhất. Người phỏng vấn có thể hỏi vì sao bạn lọc một trạng thái, chọn khóa nối đó hoặc dùng chỉ số ấy; hãy chuẩn bị để mở dữ liệu và giải thích.",
+          "Trước khi đưa link lên CV, thử mở bằng cửa sổ chưa đăng nhập. Kiểm tra quyền xem, đường dẫn và tệp cần thiết để người khác đọc được dự án."
+        ]
+      },
+      {
+        "title": "README là người giới thiệu dự án khi bạn chưa có mặt",
+        "code": "Tên dự án\n1. Câu hỏi cần trả lời\n2. Nguồn dữ liệu và đơn vị phân tích\n3. Công cụ và cách mở/chạy\n4. Các bước kiểm tra dữ liệu\n5. Kết quả chính\n6. Phần tôi trực tiếp thực hiện\n7. Giới hạn và giả định\n8. Việc muốn cải thiện tiếp",
+        "bullets": [
+          "Kiểm tra liên kết bằng cửa sổ riêng tư để tránh lỗi chỉ mình bạn có quyền xem.",
+          "Có ảnh hoặc bản PDF xem nhanh nếu tệp BI yêu cầu cài ứng dụng.",
+          "Dùng dữ liệu được phép chia sẻ; bỏ mật khẩu kết nối và thông tin khách hàng thật.",
+          "Đặt tên tệp dễ hiểu, ghi phiên bản công cụ nếu cần và kiểm tra trước khi gửi."
+        ],
+        "paragraphs": [
+          "README là tệp giới thiệu để người mới biết bắt đầu từ đâu. Viết ngắn gọn câu hỏi phân tích, nguồn dữ liệu, cách chạy, kết quả chính và phần bạn trực tiếp làm.",
+          "Nếu đây là bài nhóm, phân biệt phần đóng góp của bạn với kết quả chung. Khung dưới đây giúp bạn kiểm tra xem người đọc đã có đủ thông tin để xem dự án chưa."
+        ]
+      },
+      {
+        "title": "Cách nói về dự án làm theo hướng dẫn",
+        "paragraphs": [
+          "Dự án làm theo hướng dẫn vẫn có thể dùng để trao đổi về quá trình học. Ghi rõ nguồn hướng dẫn và phần bạn đã tự thay đổi, chẳng hạn thêm phép kiểm tra hoặc thử một cách tổng hợp khác.",
+          "Nếu mới làm theo toàn bộ, giới thiệu đó là bài thực hành. Quan trọng là bạn hiểu các bước và có thể tự làm lại hoặc sửa một yêu cầu nhỏ."
+        ]
+      }
+    ],
+    "checklist": [
+      "Đọc CV ở kích thước bình thường, không thu nhỏ chữ quá mức.",
+      "Mỗi kỹ năng quan trọng có một ví dụ thực tế để kể.",
+      "Dự án có README, nguồn dữ liệu và vai trò cá nhân rõ ràng.",
+      "Đường dẫn mở được khi chưa đăng nhập tài khoản của bạn.",
+      "Không ghi tác động kinh doanh chưa từng đo hoặc chưa triển khai."
+    ],
+    "practice": [
+      {
+        "prompt": "Hãy sửa câu “Em thành thạo Power BI, SQL và Excel”.",
+        "answer": "Có thể thay bằng phạm vi cụ thể: em dùng SQL để lọc, nối và tổng hợp dữ liệu bán hàng; Excel để kiểm tra tổng bằng Pivot Table; Power BI để trình bày chỉ số theo tháng. Giữ lại đúng phần em có thể làm và giải thích."
+      },
+      {
+        "prompt": "Trong dự án nhóm, bạn chỉ phụ trách dữ liệu. Nên kể thế nào?",
+        "answer": "Nêu kết quả chung trước, sau đó tách rõ phần mình kiểm tra dữ liệu, viết truy vấn hoặc đối soát. Không nhận toàn bộ công việc của nhóm; chuẩn bị một ví dụ cho quyết định bạn trực tiếp đưa ra."
+      }
+    ],
+    "opening": {
+      "question": "CV có mấy dòng mà em sửa đến tối vậy, Dừa?",
+      "answer": "Em chưa đi làm nên cứ thấy trống trống. Em đang định thêm vài thanh phần trăm kỹ năng cho nhìn có kinh nghiệm hơn.",
+      "description": "Dưa và Dừa cùng xem một CV và hồ sơ dự án"
+    }
+  },
+  {
+    "id": "interview-intern-03",
+    "title": "HR Interview",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "15–20 phút",
+    "intro": "Ở vòng HR, bạn cần nói rõ mình đang học gì, vì sao ứng tuyển và có thể tham gia công việc ra sao. Bài này đi qua các câu hỏi thường gặp và cách chuẩn bị câu trả lời từ trải nghiệm của bạn.",
+    "takeaway": "Mình chuẩn bị câu chuyện thật và vài ý chính thôi. Các câu mẫu ở đây để em tập cách nói, không phải để học thuộc một nhân vật khác.",
+    "sections": [
+      {
+        "title": "Giới thiệu bản thân trong khoảng một phút",
+        "example": {
+          "question": "Em giới thiệu ngắn về mình nhé?",
+          "answer": "Em đang học năm cuối và muốn bắt đầu ở vị trí Data Analyst Intern. Trong dự án môn học, em phụ trách làm sạch dữ liệu đơn hàng, dùng SQL để tổng hợp theo tháng và kiểm tra lại bằng Excel. Qua đó em thích phần đặt câu hỏi và giải thích vì sao một chỉ số thay đổi. Em ứng tuyển vì muốn được làm với yêu cầu thực tế và nhận phản hồi từ người hướng dẫn.",
+          "note": "Đây là ví dụ giả định. Nếu bạn không học năm cuối hoặc chưa dùng SQL, hãy đổi đúng hoàn cảnh thay vì giữ nguyên câu mẫu."
+        },
+        "paragraphs": [
+          "Chuẩn bị phần giới thiệu khoảng một phút với ba ý: bạn đang học hoặc làm gì, có trải nghiệm nào liên quan và đang tìm cơ hội gì. Chọn một ví dụ cụ thể để người nghe có thể hỏi tiếp.",
+          "Tập nói thành lời rồi bỏ những chi tiết chưa phục vụ vị trí ứng tuyển. Không cần kể lại toàn bộ CV theo thứ tự thời gian."
+        ]
+      },
+      {
+        "title": "Vì sao em chọn Data Analyst và công ty này?",
+        "paragraphs": [
+          "Nói về điều khiến bạn muốn làm công việc phân tích: một bài tập, dự án hoặc trải nghiệm bạn từng có. Sau đó nối với nhiệm vụ trong JD hoặc sản phẩm của công ty mà bạn đã tìm hiểu.",
+          "Nếu chưa biết cách đội vận hành, bạn có thể nói điều mình muốn tìm hiểu thêm. Tránh dùng một lời khen chung đến mức có thể gửi cho bất kỳ công ty nào."
+        ]
+      },
+      {
+        "title": "Kể chuyện hành vi bằng STAR",
+        "example": {
+          "question": "Kể một lần em phát hiện hoặc sửa một lỗi trong công việc nhóm.",
+          "answer": "Trong bài nhóm, báo cáo theo sản phẩm có tổng doanh thu lớn hơn tổng nguồn. Em phụ trách phần đối soát nên kiểm tra số dòng trước và sau khi nối. Em thấy một đơn có nhiều dòng chi tiết nhưng doanh thu đầu đơn bị lặp. Em đổi cách tổng hợp, so lại một số đơn bằng tay và cùng nhóm cập nhật báo cáo. Bài học của em là kiểm tra đơn vị phân tích trước khi cộng chỉ số.",
+          "note": "Kết quả có thể là sửa được lỗi hoặc hiểu được giới hạn; không cần bịa ra một mức tăng doanh thu để câu chuyện hấp dẫn."
+        },
+        "paragraphs": [
+          "STAR là cách sắp xếp câu chuyện theo bối cảnh, nhiệm vụ, hành động và kết quả. Dùng khung này để chọn thông tin khi chuẩn bị; lúc trả lời, bạn có thể kể liền mạch mà không đọc tên từng phần.",
+          "Dành đủ thời gian cho hành động của chính bạn. Kết quả có thể là sửa được lỗi, hoàn thành một đầu việc hoặc rút ra điều cần làm khác ở lần sau."
+        ]
+      },
+      {
+        "title": "Điểm mạnh và điểm cần cải thiện",
+        "example": {
+          "question": "Điểm yếu của em là gì?",
+          "answer": "Em từng mất nhiều thời gian chỉnh biểu đồ trước khi chốt câu hỏi. Gần đây em viết một trang gồm người xem, quyết định cần hỗ trợ và chỉ số chính trước khi mở công cụ. Cách này giúp em tập trung hơn; em vẫn đang luyện cách hỏi lại yêu cầu sớm.",
+          "note": "Nêu một thay đổi bạn thực sự đã thử, không hứa rằng vấn đề đã được giải quyết hoàn toàn."
+        },
+        "paragraphs": [
+          "Chọn một điểm mạnh có ví dụ kiểm chứng được. Nếu nói mình cẩn thận, kể một lần bạn đối soát tổng và phát hiện chênh lệch.",
+          "Với điểm cần cải thiện, giải thích nó ảnh hưởng đến công việc thế nào và bạn đã thử sửa ra sao. Chuẩn bị một thay đổi cụ thể để trao đổi thay vì chỉ nêu một tính từ."
+        ]
+      },
+      {
+        "title": "Khi được hỏi về lịch học, thời gian và kỳ vọng",
+        "paragraphs": [
+          "Nói đúng lịch học, ngày có thể bắt đầu và thời gian có thể tham gia. Nếu lịch thi chưa chốt, nêu rõ phần còn cần xác nhận thay vì nhận một lịch bạn khó đáp ứng.",
+          "Về kỳ vọng, chuẩn bị những điều bạn cần làm rõ như nhiệm vụ, người hướng dẫn, thời gian và chế độ thực tập. Mức phù hợp còn tùy vị trí và điều kiện của hai bên."
+        ]
+      },
+      {
+        "title": "Giữ cuộc trao đổi tự nhiên",
+        "paragraphs": [
+          "Ghi vài ý chính cho mỗi câu hỏi rồi tập nói bằng lời của mình. Bạn có thể dừng vài giây để nghĩ hoặc hỏi lại khi chưa hiểu.",
+          "Trả lời ý chính trước, thêm ví dụ rồi dừng để người nghe hỏi tiếp. Cách này giúp cuộc trao đổi bớt lan man và dễ điều chỉnh theo câu hỏi thực tế."
+        ]
+      }
+    ],
+    "checklist": [
+      "Có bản tự giới thiệu ngắn theo hoàn cảnh thật.",
+      "Chuẩn bị hai câu chuyện: một lần giải quyết vấn đề và một lần nhận phản hồi.",
+      "Nêu được phần mình trực tiếp làm trong mỗi câu chuyện.",
+      "Biết lịch có thể thực tập và thông tin còn cần xác nhận.",
+      "Đã tìm hiểu sản phẩm, JD và chuẩn bị một câu hỏi về đội nhóm."
+    ],
+    "practice": [
+      {
+        "prompt": "Bạn muốn nói “em chưa có kinh nghiệm” ngay đầu câu trả lời. Có thể đổi thế nào?",
+        "answer": "Nói rõ phạm vi: em chưa làm trong doanh nghiệp, nhưng trong dự án môn học em đã làm phần X, kiểm tra bằng Y và rút ra Z. Điều này không che giấu việc chưa đi làm, nhưng giúp người nghe thấy bằng chứng cụ thể."
+      },
+      {
+        "prompt": "Người phỏng vấn hỏi tiếp một chi tiết mà bạn không nhớ.",
+        "answer": "Nêu phần bạn nhớ và phần cần mở lại tệp để xác nhận. Có thể xin phép kiểm tra sau thay vì dựng một con số. Nếu là số liệu minh họa, nói rõ đó là số minh họa."
+      }
+    ],
+    "opening": {
+      "question": "Anh làm người phỏng vấn nhé. Em giới thiệu ngắn về mình nào.",
+      "answer": "Dạ... em có học SQL, Excel, Power BI, Python... Khoan, hình như em đang đọc tên công cụ chứ chưa giới thiệu mình.",
+      "description": "Dưa đóng vai người phỏng vấn để Dừa tập trả lời"
+    }
+  },
+  {
+    "id": "interview-intern-04",
+    "title": "Technical Interview",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "20–30 phút",
+    "intro": "Phần chuyên môn cần cả thao tác lẫn cách giải thích. Cùng ôn cách đọc một bảng dữ liệu, viết SQL, kiểm tra Excel và trình bày những kiến thức BI, thống kê cơ bản qua ví dụ nhỏ.",
+    "takeaway": "Em nói thành lời cách làm rõ yêu cầu, chọn phép tính và kiểm tra kết quả nhé. Một câu SQL chạy được vẫn có thể trả lời sai câu hỏi.",
+    "sections": [
+      {
+        "title": "Trước khi mở công cụ: mỗi dòng là gì?",
+        "paragraphs": [
+          "Trước khi tính toán, xác định mỗi dòng biểu diễn một đơn hàng, một sản phẩm trong đơn hay một lần thanh toán. Kiểm tra khóa nối, đơn vị tiền, mốc thời gian và trạng thái được tính.",
+          "Xem số dòng, số khóa khác nhau, giá trị thiếu và vài bản ghi cụ thể. Những bước này giúp bạn tránh cộng tiền ở sai cấp dữ liệu hoặc nối làm nhân số dòng."
+        ]
+      },
+      {
+        "title": "SQL: từ yêu cầu đến một truy vấn có thể giải thích",
+        "code": "SELECT\n  c.customer_id,\n  COUNT(o.order_id) AS paid_orders,\n  COALESCE(SUM(o.amount), 0) AS paid_amount\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.customer_id\n AND o.status = 'Paid'\nGROUP BY c.customer_id;",
+        "bullets": [
+          "LEFT JOIN giữ các khách không có đơn phù hợp. Đặt điều kiện Paid trong ON để không loại họ ở WHERE.",
+          "COUNT(o.order_id) chỉ đếm đơn khớp có mã; COUNT(*) sẽ đếm cả dòng khách không có đơn sau phép nối trái.",
+          "SUM trên nhóm không có giá trị sẽ là NULL; ở ví dụ này yêu cầu số tiền 0 nên dùng COALESCE.",
+          "GROUP BY gom kết quả theo khách; WHERE lọc dòng trước khi nhóm, HAVING lọc kết quả nhóm.",
+          "Nếu nối thêm order_items, cần kiểm tra lặp đầu đơn trước khi SUM(amount). Không dùng DISTINCT một cách máy móc để che lỗi nối."
+        ],
+        "paragraphs": [
+          "Giả sử customers có một dòng cho mỗi khách; orders có một dòng cho mỗi đơn với order_id, customer_id, status và amount. Yêu cầu là đếm đơn Paid và cộng tiền cho mọi khách, kể cả khách chưa có đơn Paid.",
+          "Giữ customers bên trái và đặt điều kiện Paid trong ON của LEFT JOIN. COUNT(o.order_id) bỏ qua dòng không có đơn phù hợp; COUNT(*) vẫn đếm dòng đó. COALESCE đưa tổng về 0 khi không có giá trị để cộng. Ví dụ giả định amount là số tiền cần tính và không có phép nối khác làm lặp đơn."
+        ]
+      },
+      {
+        "title": "SQL: tự tạo ba trường hợp để thử",
+        "paragraphs": [
+          "Thử ít nhất ba trường hợp: khách chưa có đơn, khách chỉ có đơn Cancelled và khách có hai đơn Paid. Đối chiếu từng kết quả với phép đếm và cộng bằng tay.",
+          "Nếu amount bị NULL, cần tìm hiểu đó là dữ liệu thiếu hay có ý nghĩa khác. Không mặc nhiên coi tiền thiếu là 0. Bạn cũng có thể đổi sang INNER JOIN để quan sát những khách nào bị mất khỏi kết quả."
+        ]
+      },
+      {
+        "title": "Excel: ôn thao tác và cách đối chiếu",
+        "code": "=SUMIFS(D2:D100,B2:B100,\"Paid\",C2:C100,\">=\"&DATE(2026,1,1),C2:C100,\"<\"&DATE(2026,2,1))",
+        "bullets": [
+          "SUMIFS cộng theo nhiều điều kiện; các vùng điều kiện và vùng cộng cần cùng kích thước.",
+          "Một số thiết lập Excel dùng dấu chấm phẩy thay dấu phẩy trong công thức. Hãy theo thiết lập máy đang dùng.",
+          "Dùng Pivot Table để kiểm tra cùng tổng theo tháng hoặc trạng thái, rồi đối chiếu vài dòng bằng tay.",
+          "Khi tra cứu tên khách theo mã, kiểm tra mã trùng và giá trị không tìm thấy; đừng tự thay mọi lỗi bằng 0.",
+          "Ôn thêm COUNTIFS, lọc/sắp xếp, xử lý trùng và dữ liệu ngày. Cần giải thích mục đích trước khi kể tên nhiều hàm."
+        ],
+        "paragraphs": [
+          "Trong ví dụ dưới đây, cột B là trạng thái, C là thời điểm đơn và D là tiền, từ dòng 2 đến 100. Dùng SUMIFS để cộng đơn Paid từ ngày 01/01/2026 đến trước ngày 01/02/2026.",
+          "Cận trên trước ngày 01/02 bao gồm cả giao dịch có giờ trong ngày 31/01. Kiểm tra cột ngày có đúng kiểu ngày của Excel, kích thước các vùng và dấu phân cách trên máy; sau đó đối chiếu bằng Pivot Table hoặc vài dòng tính tay."
+        ]
+      },
+      {
+        "title": "BI: giải thích mô hình trước khi kể tên biểu đồ",
+        "paragraphs": [
+          "Với Power BI, bắt đầu từ câu hỏi cần trả lời và mô hình dữ liệu. Bảng giao dịch thường đóng vai trò fact; khách hàng, sản phẩm và lịch là các dimension. Kiểm tra khóa và quan hệ một–nhiều trước khi dựng biểu đồ.",
+          "Measure được tính theo ngữ cảnh lọc. Trong mô hình Import, calculated column được tính theo từng dòng khi nạp hoặc làm mới rồi lưu trong mô hình. Có thể dùng ví dụ tổng doanh thu thay đổi theo bộ lọc tháng để giải thích sự khác nhau."
+        ]
+      },
+      {
+        "title": "Thống kê: vài phép tính cần nói rõ",
+        "paragraphs": [
+          "Dãy 4, 4, 5, 7, 80 có trung bình là 20 và trung vị là 5. Giá trị 80 kéo trung bình lên; chọn chỉ số nào còn tùy câu hỏi bạn đang trả lời.",
+          "Hai nhóm có tỷ lệ 10/100 và 10/1.000 thì tỷ lệ chung là 20/1.100, khoảng 1,82%. Không lấy trung bình hai tỷ lệ khi kích thước nhóm khác nhau. Từ 2% lên 3% là tăng 1 điểm phần trăm, tương ứng tăng tương đối 50%; muốn đánh giá ý nghĩa thống kê còn cần số quan sát và thiết kế đo lường."
+        ]
+      },
+      {
+        "title": "Nếu truy vấn hoặc thao tác đầu tiên sai",
+        "paragraphs": [
+          "Nếu kết quả sai, thu nhỏ bài toán về một khách hoặc một ngày để kiểm tra. Nói rõ bạn đang xem tên cột, điều kiện lọc hay số dòng sau phép nối.",
+          "Khi nhận gợi ý, sửa rồi giải thích điều vừa thay đổi và kiểm tra lại kết quả. Sau buổi phỏng vấn, ghi lỗi đó thành một bài nhỏ để luyện lại."
+        ]
+      }
+    ],
+    "checklist": [
+      "Giải thích được mỗi dòng, khóa, đơn vị và trạng thái trong một bảng mới.",
+      "Tự viết một truy vấn lọc, nhóm và nối; kiểm tra cả trường hợp không có dữ liệu.",
+      "Làm được một tổng có điều kiện bằng Excel và đối chiếu độc lập.",
+      "Giải thích đơn giản fact/dimension và measure.",
+      "Tính đúng tỷ lệ chung, điểm phần trăm và phân biệt quan sát với nguyên nhân."
+    ],
+    "practice": [
+      {
+        "prompt": "Vì sao COUNT(*) sau LEFT JOIN có thể không trả 0 cho khách chưa có đơn?",
+        "answer": "Phép nối vẫn tạo một dòng cho khách, với các cột đơn hàng là NULL. COUNT(*) đếm dòng đó; COUNT(o.order_id) bỏ qua NULL nên trả 0 trong ví dụ."
+      },
+      {
+        "prompt": "Kết quả SQL và Pivot lệch nhau, bạn kiểm tra gì trước?",
+        "answer": "Đối chiếu cùng kỳ thời gian, trạng thái hợp lệ và đơn vị phân tích. Kiểm tra đơn có lặp sau JOIN, dữ liệu ngày dạng text, vùng dữ liệu Pivot chưa cập nhật và cách xử lý NULL. Chọn một nhóm nhỏ để so từng bản ghi."
+      },
+      {
+        "prompt": "Doanh thu tăng cùng chi phí quảng cáo, có thể nói quảng cáo tạo ra toàn bộ mức tăng không?",
+        "answer": "Chưa thể. Có thể còn mùa vụ, thay đổi giá, kênh bán hoặc nhóm khách khác. Mối quan hệ quan sát được giúp đặt giả thuyết; để kết luận tác động cần thêm thiết kế kiểm tra phù hợp."
+      }
+    ],
+    "opening": {
+      "question": "Anh đưa bảng dữ liệu rồi. Em định làm gì đầu tiên?",
+      "answer": "Mở SQL ngay ạ. Nhưng anh nhìn em như thế thì chắc em vừa bỏ qua một bước quan trọng rồi.",
+      "description": "Dưa và Dừa kiểm tra dữ liệu trước khi viết truy vấn"
+    }
+  },
+  {
+    "id": "interview-intern-05",
+    "title": "Project & Business Case",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "15–20 phút",
+    "intro": "Khi kể dự án, hãy giúp người nghe theo được câu hỏi, cách xử lý và kết quả. Sau phần trình bày dự án, bài này dùng một tình huống doanh thu giảm để luyện cách phân tích khi dữ liệu còn ít.",
+    "takeaway": "Cứ để người nghe theo được cách em thu hẹp vấn đề. Chưa có đủ dữ liệu thì mình nói điều chưa biết, không cần đoán nguyên nhân cho có vẻ chắc chắn.",
+    "sections": [
+      {
+        "title": "Kể một dự án trong khoảng ba phút",
+        "bullets": [
+          "Bài toán: người dùng cần ra quyết định nào?",
+          "Dữ liệu: nguồn, thời gian và mỗi dòng đại diện cho gì?",
+          "Vai trò: phần nào bạn trực tiếp làm?",
+          "Cách làm: chọn hai hoặc ba quyết định đáng giải thích.",
+          "Kết quả: đầu ra chính và cách kiểm tra.",
+          "Giới hạn: thiếu gì, chưa biết gì, sẽ làm tiếp điều gì?"
+        ],
+        "paragraphs": [
+          "Mở đầu bằng câu hỏi dự án cần trả lời và dữ liệu bạn sử dụng. Tiếp theo, chọn hai hoặc ba quyết định quan trọng trong quá trình làm để giải thích, rồi nêu kết quả và giới hạn.",
+          "Nói rõ phần bạn trực tiếp làm, nhất là với bài nhóm. Không cần mở mọi trang dashboard trong ba phút; chọn phần giúp người nghe hiểu cách bạn xử lý câu hỏi."
+        ]
+      },
+      {
+        "title": "Một đoạn mở đầu có thể tham khảo",
+        "example": {
+          "question": "Em giới thiệu dự án gần nhất nhé?",
+          "answer": "Em dùng dữ liệu bán hàng mô phỏng để xem doanh thu thay đổi ở kênh nào. Em kiểm tra đơn trùng và trạng thái hợp lệ, sau đó tổng hợp theo tháng và kênh bằng SQL. Em đối chiếu tổng bằng Excel rồi làm báo cáo. Kết quả chỉ ra phần chênh lệch tập trung ở kênh Web; em chưa kết luận nguyên nhân vì thiếu dữ liệu lỗi thanh toán và tồn kho.",
+          "note": "Ví dụ minh họa cách kể, không phải một dự án hoặc thành tích mặc định của người học."
+        },
+        "paragraphs": [
+          "Đoạn mở đầu nên cho người nghe biết bối cảnh và kết quả chính trước khi đi vào công cụ. Mẫu dưới đây dùng để tham khảo cách sắp xếp ý; khi luyện, thay bằng dự án của bạn.",
+          "Tách điều nhìn thấy trong dữ liệu khỏi nguyên nhân bạn chưa kiểm chứng. Nếu chỉ xác định được doanh thu giảm ở một kênh, hãy nói đúng phạm vi đó."
+        ]
+      },
+      {
+        "title": "Case: doanh thu giảm 20%, em làm gì?",
+        "table": {
+          "columns": [
+            "Chỉ số",
+            "Kỳ trước",
+            "Kỳ này"
+          ],
+          "rows": [
+            [
+              "Lượt truy cập",
+              "10.000",
+              "10.000"
+            ],
+            [
+              "Tỷ lệ mua",
+              "5%",
+              "4%"
+            ],
+            [
+              "Đơn đã thanh toán",
+              "500",
+              "400"
+            ],
+            [
+              "Giá trị đơn trung bình",
+              "200.000 VND",
+              "200.000 VND"
+            ],
+            [
+              "Doanh thu",
+              "100 triệu VND",
+              "80 triệu VND"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Với câu hỏi “doanh thu giảm 20%, em làm gì?”, trước hết làm rõ kỳ so sánh, định nghĩa doanh thu, đơn vị tiền và trạng thái đơn được tính. Kiểm tra hai kỳ có cùng độ dài và dữ liệu đã đầy đủ chưa.",
+          "Bảng dưới dùng hai kỳ cùng độ dài, đơn vị VND và chỉ tính đơn đã thanh toán. Đây là số liệu giả lập để luyện cách tách mức thay đổi theo kênh."
+        ]
+      },
+      {
+        "title": "Nói điều dữ liệu cho phép, rồi đặt giả thuyết",
+        "bullets": [
+          "Kiểm tra đo lường trước: có mất sự kiện hoặc đổi cách ghi nhận không?",
+          "Xem chênh lệch tập trung ở nhóm nào; đối chiếu mẫu số và số tuyệt đối.",
+          "Kiểm tra log lỗi thanh toán, tồn kho và các thay đổi liên quan nếu có dữ liệu.",
+          "Đề xuất bước kiểm tra cụ thể trước khi đề nghị một hành động tốn nhiều nguồn lực."
+        ],
+        "paragraphs": [
+          "Từ bảng, xác định phần chênh lệch của từng kênh và đối chiếu với mức giảm tổng. Sau đó mới chọn câu hỏi cần xem sâu hơn như số đơn, tiền trung bình mỗi đơn hoặc tỷ lệ mua hàng.",
+          "Doanh thu giảm ở một kênh chưa đủ để kết luận khách không thích sản phẩm. Đó có thể là giả thuyết cần thêm dữ liệu về lượt truy cập, tồn kho, lỗi mua hàng hoặc chương trình bán."
+        ]
+      },
+      {
+        "title": "Nếu chỉ có 30 phút và dữ liệu chưa đủ",
+        "paragraphs": [
+          "Nếu chỉ có 30 phút, ưu tiên kiểm tra định nghĩa, tính đầy đủ và phần đóng góp lớn vào chênh lệch. Ghi lại bước đã kiểm tra và thông tin chưa có.",
+          "Khi kết thúc, nêu điều có thể khẳng định từ bảng hiện tại, một giả thuyết cần kiểm tra và dữ liệu cần bổ sung. Tránh gộp cả ba thành một kết luận nguyên nhân."
+        ]
+      },
+      {
+        "title": "Khi người phỏng vấn phản biện dự án",
+        "paragraphs": [
+          "Câu hỏi “vì sao loại dòng này?” là cơ hội để giải thích quy tắc xử lý. Dẫn lại yêu cầu hoặc đặc điểm dữ liệu đã khiến bạn chọn cách đó, rồi xem có trường hợp nào mình bỏ sót không.",
+          "Nếu phát hiện phép nối làm lặp doanh thu, thừa nhận lỗi, chỉ ra bước cần sửa và kiểm tra lại kết luận. Việc bảo vệ một kết quả sai sẽ khiến phần trao đổi khó đi tiếp."
+        ]
+      }
+    ],
+    "checklist": [
+      "Kể dự án theo bài toán trước, công cụ sau.",
+      "Có thể mở một truy vấn và giải thích vì sao viết như vậy.",
+      "Tách kết quả quan sát được khỏi giả thuyết nguyên nhân.",
+      "Kiểm tra phép tính trong ví dụ và đơn vị phân tích.",
+      "Chuẩn bị câu trả lời cho giới hạn, vai trò cá nhân và điều sẽ cải thiện."
+    ],
+    "practice": [
+      {
+        "prompt": "Từ bảng minh họa, nên đề xuất ngay tăng ngân sách quảng cáo không?",
+        "answer": "Chưa. Truy cập không đổi trong khi tỷ lệ mua giảm; tăng truy cập có thể không giải quyết điểm nghẽn. Cần kiểm tra dữ liệu và các nhóm chuyển đổi thấp, sau đó mới chọn hành động dựa trên bằng chứng."
+      },
+      {
+        "prompt": "Nếu người phỏng vấn hỏi số liệu này có giúp doanh nghiệp tăng trưởng không?",
+        "answer": "Nêu đúng phạm vi: đây là dự án mô phỏng nên chưa có tác động doanh nghiệp được đo. Dự án giúp luyện phát hiện chênh lệch, đối soát và thiết kế bước kiểm tra tiếp theo. Không biến đề xuất thành kết quả đã triển khai."
+      }
+    ],
+    "opening": {
+      "question": "Dừa, kể anh nghe dự án em tự tin nhất trong ba phút nhé.",
+      "answer": "Dạ em dùng SQL rồi Power BI... Em mới nói một câu mà đã đi thẳng vào công cụ mất rồi.",
+      "description": "Dừa trình bày dự án và trao đổi tình huống kinh doanh với Dưa"
+    }
+  },
+  {
+    "id": "interview-intern-06",
+    "title": "Interview Preparation",
+    "category": "Luyện phỏng vấn Intern",
+    "duration": "15–20 phút",
+    "intro": "Những ngày trước phỏng vấn nên dành cho việc ôn phần liên quan, tập trình bày và kiểm tra điều kiện tham gia. Bạn có thể dùng lịch trong bài rồi điều chỉnh theo thời gian còn lại.",
+    "takeaway": "Sau mỗi lần phỏng vấn, em chọn một điều cụ thể để luyện tiếp. Kết quả một buổi chưa nói hết khả năng của mình đâu.",
+    "sections": [
+      {
+        "title": "Nếu còn một tuần: một lịch gợi ý",
+        "table": {
+          "columns": [
+            "Ngày",
+            "Việc chính",
+            "Đầu ra nhỏ"
+          ],
+          "rows": [
+            [
+              "1",
+              "Đọc JD và rà CV",
+              "Ba yêu cầu chính, mỗi yêu cầu một minh chứng"
+            ],
+            [
+              "2",
+              "Đọc lại dự án",
+              "README mở được và câu chuyện ba phút"
+            ],
+            [
+              "3",
+              "Ôn SQL nền tảng",
+              "Tự làm một bài lọc, một bài nhóm, một bài nối"
+            ],
+            [
+              "4",
+              "Ôn Excel / BI liên quan JD",
+              "Một phép tổng có kiểm tra và một báo cáo giải thích được"
+            ],
+            [
+              "5",
+              "Luyện HR",
+              "Tự giới thiệu và hai câu chuyện thực tế"
+            ],
+            [
+              "6",
+              "Phỏng vấn thử",
+              "Ghi lại câu hỏi và ba điểm cần chỉnh"
+            ],
+            [
+              "7",
+              "Kiểm tra công cụ và nghỉ ngơi",
+              "Tệp dự phòng, lịch, đường đi hoặc link họp"
+            ]
+          ]
+        },
+        "paragraphs": [
+          "Dành thời gian cho ba việc: ôn kỹ năng trong JD, tập kể dự án và luyện một buổi trao đổi thử. Lịch dưới đây là một cách chia việc khi còn một tuần.",
+          "Điều chỉnh theo phần bạn đã làm chắc và hình thức phỏng vấn. Để lại thời gian kiểm tra hồ sơ, công cụ và nghỉ ngơi trước buổi gặp."
+        ]
+      },
+      {
+        "title": "Một buổi mock interview có thể tổ chức thế nào?",
+        "paragraphs": [
+          "Nhờ một người đóng vai phỏng vấn, hoặc tự ghi âm khi trả lời. Có thể bắt đầu với phần giới thiệu, vài câu hỏi về dự án và một bài chuyên môn nhỏ.",
+          "Sau buổi thử, xin phản hồi cụ thể: đoạn nào khó hiểu, câu nào quá dài và bước kiểm tra nào còn thiếu. Chọn một hoặc hai điểm để sửa rồi tập lại."
+        ]
+      },
+      {
+        "title": "Những lỗi người mới dễ gặp khi chuẩn bị",
+        "bullets": [
+          "Học thuộc câu mẫu đến mức không trả lời được câu hỏi phụ.",
+          "Kể tên công cụ nhưng không mở được một ví dụ do chính mình làm.",
+          "Dành phần lớn thời gian chỉnh giao diện CV hoặc dashboard, bỏ qua kiểm tra số liệu.",
+          "Đoán ý câu hỏi rồi làm ngay, chưa hỏi rõ chỉ số và kỳ so sánh.",
+          "Giấu phần chưa biết hoặc nhận công việc của cả nhóm thành phần cá nhân.",
+          "Luyện quá khuya và quên xác nhận giờ, địa điểm hoặc công cụ cần dùng."
+        ],
+        "paragraphs": [
+          "Gần ngày phỏng vấn, người mới dễ học thêm quá nhiều công cụ hoặc cố nhớ nguyên văn câu trả lời. Điều đó có thể khiến phần đã biết cũng khó trình bày rõ.",
+          "Rà các lỗi dưới đây và chọn lỗi đang ảnh hưởng đến mình. Chuyển nó thành việc nhỏ có thể làm ngay, chẳng hạn mở lại link portfolio hoặc giải thích một truy vấn mà không nhìn ghi chú."
+        ]
+      },
+      {
+        "title": "Hỏi lại nhà tuyển dụng để hiểu cơ hội",
+        "bullets": [
+          "Trong thời gian đầu, Intern thường hỗ trợ đầu ra hoặc bài toán nào?",
+          "Ai sẽ hướng dẫn và phản hồi công việc của em? Việc phản hồi diễn ra thế nào?",
+          "Một bài làm được xem là đạt yêu cầu thường cần những tiêu chí gì?",
+          "Đội hiện dùng dữ liệu và công cụ nào hằng ngày?",
+          "Các bước tiếp theo là gì và em nên chờ phản hồi theo mốc nào?"
+        ],
+        "paragraphs": [
+          "Chuẩn bị vài câu hỏi về công việc thực tế: tháng đầu thường làm gì, ai hướng dẫn và kết quả được phản hồi ra sao. Chọn những điều giúp bạn hiểu cơ hội có phù hợp không.",
+          "Trong buổi trao đổi, ghi nhận phần đã được trả lời để hỏi tiếp đúng chỗ. Bạn không cần đọc hết danh sách chuẩn bị sẵn."
+        ]
+      },
+      {
+        "title": "Trước buổi: kiểm tra những việc dễ quên",
+        "paragraphs": [
+          "Nếu phỏng vấn online, thử camera, micro, mạng và chia sẻ màn hình. Mở sẵn CV, dự án và công cụ được yêu cầu; đóng các cửa sổ có thông tin riêng trước khi chia sẻ.",
+          "Nếu gặp trực tiếp, kiểm tra địa chỉ, đường đi và thời gian đến. Lưu thông tin liên hệ để báo nếu có sự cố."
+        ]
+      },
+      {
+        "title": "Sau buổi: cảm ơn và ghi lại điều học được",
+        "example": {
+          "question": "Một lời cảm ơn ngắn có thể viết thế nào?",
+          "answer": "Em cảm ơn anh/chị và đội đã dành thời gian trao đổi hôm nay. Qua phần thảo luận về báo cáo vận hành, em hiểu rõ hơn công việc của vị trí. Em gửi lại đường dẫn dự án đã nhắc trong buổi trao đổi. Nếu cần thêm thông tin, em sẵn sàng bổ sung. Em cảm ơn anh/chị.",
+          "note": "Chỉ dùng khi nội dung đúng với buổi trao đổi của bạn; không có yêu cầu bắt buộc phải gửi hoặc một lời hứa rằng thư này sẽ thay đổi kết quả."
+        },
+        "paragraphs": [
+          "Sau buổi gặp, ghi lại câu hỏi đã gặp và phần bạn muốn xem lại khi còn nhớ. Gửi bổ sung tệp đã hứa nếu có.",
+          "Bạn có thể gửi lời cảm ơn ngắn qua kênh trao đổi phù hợp. Theo dõi kết quả theo mốc hai bên đã thống nhất; mẫu dưới đây chỉ dùng khi đúng với nội dung buổi gặp."
+        ]
+      },
+      {
+        "title": "Nếu chưa được chọn",
+        "paragraphs": [
+          "Nếu chưa được chọn, bạn có thể xin phản hồi khi người tuyển dụng có thể chia sẻ. Đồng thời tự ghi ba mục: phần làm tốt, phần còn vướng và bước luyện tiếp.",
+          "Chọn một việc cụ thể để cải thiện, như kiểm tra phép nối bằng dữ liệu nhỏ hoặc rút gọn phần kể dự án. Dùng ghi chú đó để chuẩn bị cho cơ hội tiếp theo."
+        ]
+      }
+    ],
+    "checklist": [
+      "CV, portfolio và tệp dự phòng đều mở được.",
+      "Đã xác nhận giờ, địa điểm/link họp và hình thức làm bài.",
+      "Có ba câu hỏi muốn hỏi lại và lịch thực tập thực tế.",
+      "Đã kiểm tra công cụ hoặc đường đi, không ôn dồn tới sát giờ.",
+      "Sau buổi, ghi ba điểm rút kinh nghiệm và một việc sẽ luyện tiếp."
+    ],
+    "practice": [
+      {
+        "prompt": "Bạn còn một buổi tối trước phỏng vấn, có nên học thêm một công cụ mới để ghi vào CV?",
+        "answer": "Không cần thêm một kỹ năng chưa có minh chứng. Rà JD, đọc lại dự án, làm một bài nền tảng, luyện tự giới thiệu và kiểm tra điều kiện tham gia sẽ có trọng tâm hơn."
+      },
+      {
+        "prompt": "Sau một buổi chưa tốt, viết kế hoạch cải thiện thế nào?",
+        "answer": "Đổi nhận xét chung thành việc làm: thay vì “em kém SQL”, ghi “em đặt điều kiện bảng phải ở WHERE sau LEFT JOIN; tuần này tự tạo ba bộ dữ liệu nhỏ để kiểm tra”. Chọn mục tiêu cụ thể, làm thử và tự giải thích lại."
+      }
+    ],
+    "opening": {
+      "question": "Còn một tuần nữa phỏng vấn. Kế hoạch của em là gì?",
+      "answer": "Em định mỗi ngày học thêm một công cụ. Đến hôm cuối chắc CV em dài thêm, còn em thì thiếu ngủ anh ạ.",
+      "description": "Dưa cùng Dừa chốt kế hoạch trước ngày phỏng vấn"
+    }
+  }
+]

@@ -8,7 +8,8 @@ import './MarketingLessonBody.css'
 type ChartView = {label:string;unit:string;values:number[];note:string}
 type Visual = {title:string;note:string} & ({kind:'flow';steps:string[]}|{kind:'bars'|'funnel';labels:string[];values:number[];unit:string;views?:ChartView[]})
 export type MarketingLesson = {
- id:string;title:string;heading:string;intro:string;sections:{title:string;text:string}[]
+ id:string;title:string;category?:string;heading:string;intro:string;sections:{title:string;text:string}[]
+ learningSupport?:{terms:{term:string;meaning:string}[];explanation:string;question:string;hint:string;answer:string}
  goals?:string[]
  story?:{scene:ThinkingCharacterScene;question:string;answer:string;description:string}
  table?:{caption:string;columns:string[];rows:(string|number)[][]}
@@ -46,15 +47,17 @@ function downloadTable(lesson:MarketingLesson) {
  setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 export default function MarketingLessonBody({lesson}:{lesson:MarketingLesson}) {
- return <>{lesson.sections.map((section,index)=><section className={`ai-doc-section thinking-prose${index===3?' thinking-case-conclusion':''}`} key={section.title}>
+ const support=lesson.learningSupport
+ return <>{support&&<aside className="marketing-terms" aria-label="Thuật ngữ trong bài"><h2>Hiểu nhanh trước khi bắt đầu</h2><dl>{support.terms.map(item=><div key={item.term}><dt>{item.term}</dt><dd>{item.meaning}</dd></div>)}</dl></aside>}{lesson.sections.map((section,index)=><section className={`ai-doc-section thinking-prose${index===3?' thinking-case-conclusion':''}`} key={section.title}>
   <h2>{section.title}</h2>
   {index===1&&lesson.story&&<ThinkingCharacters lessonId={lesson.id} story={lesson.story}/>}
   <Paragraphs text={section.text}/>
+  {index===0&&support&&<Paragraphs text={support.explanation}/>}
   {index===1&&lesson.table&&<>
    <div className="thinking-data-heading"><p>Số liệu giả lập · {lesson.table.rows.length} dòng</p><button className="marketing-download" onClick={()=>downloadTable(lesson)}><Download size={14} aria-hidden="true"/>Tải bảng CSV</button></div>
    <div className="thinking-data-table"><table><caption>{lesson.table.caption}</caption><thead><tr>{lesson.table.columns.map(column=><th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{lesson.table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j}>{typeof cell==='number'?format(cell):cell}</td>)}</tr>)}</tbody></table></div>
   </>}
   {index===1&&lesson.visual&&<MarketingVisual key={lesson.id} visual={lesson.visual}/>}
   {index===2&&lesson.pitfall&&<aside className="thinking-caution"><h3>Điểm dễ nhầm</h3><p>{lesson.pitfall}</p></aside>}
- </section>)}</>
+ </section>)}{support&&<section className="marketing-self-check" aria-labelledby={`${lesson.id}-self-check`}><h2 id={`${lesson.id}-self-check`}>Dừng lại và thử tự giải</h2><p>{support.question}</p><details><summary>Xem gợi ý</summary><p>{support.hint}</p></details><details><summary>Xem lời giải và cách hiểu</summary><p>{support.answer}</p></details></section>}</>
 }

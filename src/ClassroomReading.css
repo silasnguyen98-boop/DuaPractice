@@ -32,6 +32,24 @@
 
 @media(max-width:600px) { .classroom-goals { padding: 16px; } }
 
+/* Editorial lessons share one reading column, including their tables and charts. */
+.thinking-editorial .thinking-article > :is(.classroom-lesson-header,.classroom-goals,.ai-doc-section,.lesson-progress-panel,.ai-doc-pagination) {
+ width: 100%;
+ max-width: 780px;
+ box-sizing: border-box;
+ margin-inline: auto;
+}
+.thinking-editorial .thinking-article .thinking-prose > p,
+.thinking-editorial .classroom-lesson-header :is(h1,.ai-doc-lead) {
+ max-width: none;
+ overflow-wrap: break-word;
+}
+.thinking-editorial .classroom-lesson-header { padding-right: 0; }
+.thinking-editorial .classroom-lesson-header h1 { padding-right: 100px; }
+@media(max-width:850px) {
+ .thinking-editorial .classroom-lesson-header h1 { padding-right: 0; }
+}
+
 /* Growth lesson prose follows the same width as its introduction and examples. */
 .classroom-reading.thinking-growth .classroom-lesson-header { padding-right: 0; }
 .classroom-reading.thinking-growth .classroom-lesson-header h1 { max-width: none; padding-right: 100px; }

@@ -1,8 +1,8 @@
 {
   "title": "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst",
   "domain": "Banking Analytics cho Data Analyst",
-  "subtitle": "Hiểu nghiệp vụ ngân hàng qua dữ liệu khách hàng, huy động, tín dụng, giao dịch và rủi ro",
-  "description": "14 bài Banking Data Analytics có tình huống, đối thoại, bảng dữ liệu, minh họa và lời giải từng bước.",
+  "subtitle": "Học theo 6 phần với 16 bài: hiểu nghiệp vụ, kiểm tra dữ liệu, phân tích và hoàn thành dự án. Mỗi bài giải nghĩa thuật ngữ và có gợi ý, lời giải để tự học.",
+  "description": "6 phần, 16 bài học có thuật ngữ, ví dụ từng bước, dữ liệu thực hành và câu hỏi tự kiểm tra.",
   "audience": "Người học Data Analyst muốn hiểu nghiệp vụ ngân hàng và xây báo cáo bằng Excel, SQL, Power BI.",
   "objective": "Hiểu cấu trúc dữ liệu ngân hàng, tính KPI đúng phạm vi, phân tích khách hàng, tiền gửi, dư nợ, rủi ro cơ bản, giao dịch và chi nhánh; đề xuất có căn cứ và giới hạn rõ ràng.",
   "tools": "Excel hoặc Google Sheets, SQL, Power BI; Python là phần mở rộng.",
@@ -10,11 +10,11 @@
   "lessons": [
     {
       "id": "banking-01",
-      "title": "Introduction to Banking Analytics",
+      "title": "Introduction to Banking Analytics — Nhập môn phân tích dữ liệu ngân hàng",
       "heading": "Tổng quan ngành ngân hàng, các hoạt động chính, vai trò của Data Analyst",
       "intro": "Sếp Dưa thấy báo cáo cho vay tháng này tăng. Dừa kiểm tra cả tiền gửi và chất lượng tín dụng trước khi đề xuất chỉ tiêu tháng tới.",
       "goals": [
-        "Tổng quan ngành ngân hàng, các hoạt động chính, vai trò của Data Analyst.",
+        "Nhập môn phân tích dữ liệu ngân hàng.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -80,15 +80,32 @@
           3
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Dư nợ",
+            "meaning": "Số tiền gốc còn được ghi nhận tại ngày chốt."
+          },
+          {
+            "term": "Tiền gửi",
+            "meaning": "Nghĩa vụ của ngân hàng đối với người gửi trong phạm vi dữ liệu."
+          }
+        ],
+        "explanation": "Hãy đọc tăng trưởng cạnh chất lượng và nguồn vốn. Dư nợ tăng là quy mô lớn hơn tại một ngày, chưa phải thu nhập tăng tương ứng. Người phân tích cần xác nhận số dư, kỳ và cách phân loại với nghiệp vụ trước khi tính tỷ lệ. Các con số trong lớp là tình huống học tập, không dùng làm ngưỡng phê duyệt thực tế.",
+        "question": "Dư nợ từ 700 lên 800 tỷ có nghĩa doanh thu tăng 100 tỷ không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Đó là tăng 100 tỷ số dư gốc. Doanh thu cần dữ liệu thu nhập và cách ghi nhận riêng."
+      },
+      "category": "Phần 1 · Nền tảng nghiệp vụ và chỉ số"
     },
     {
       "id": "banking-02",
-      "title": "Banking Data Fundamentals",
+      "title": "Banking Data Fundamentals — Nền tảng dữ liệu ngân hàng",
       "heading": "Dữ liệu khách hàng, tài khoản, giao dịch, tiền gửi, khoản vay; cấu trúc dữ liệu ngân hàng",
       "intro": "Dừa nhận bảng khách hàng, tài khoản, giao dịch và khoản vay. Sếp Dưa muốn nối tất cả thành một bảng để đếm khách và cộng số dư.",
       "goals": [
-        "Dữ liệu khách hàng, tài khoản, giao dịch, tiền gửi, khoản vay; cấu trúc dữ liệu ngân hàng.",
+        "Hiểu khách hàng, tài khoản và giao dịch.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -156,15 +173,32 @@
           "JOIN và đối soát số dư"
         ],
         "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Khách hàng",
+            "meaning": "Đối tượng được nhận diện bằng mã khách đã chuẩn hóa."
+          },
+          {
+            "term": "Tài khoản",
+            "meaning": "Một quan hệ hoặc sản phẩm mà một khách có thể có nhiều."
+          }
+        ],
+        "explanation": "Trước khi đếm, viết rõ bạn muốn biết số người, số tài khoản hay số giao dịch. Một khách có thể có cả tài khoản thanh toán và tiết kiệm nên đếm tài khoản sẽ lớn hơn đếm khách. Khi nối nhiều bảng, thử một mã khách trước và xem các dòng có lặp số dư không. Giữ riêng các mã chưa khớp để xử lý, không tự gán chúng cho khách khác.",
+        "question": "Một khách có 3 tài khoản tạo 10 giao dịch. Có bao nhiêu khách?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Một khách nếu cùng mã định danh hợp lệ. Ba tài khoản và mười giao dịch là các cấp dữ liệu khác, không thay cho số người."
+      },
+      "category": "Phần 1 · Nền tảng nghiệp vụ và chỉ số"
     },
     {
       "id": "banking-03",
-      "title": "Banking Metrics & KPIs",
+      "title": "Banking Metrics & KPIs — Chỉ số ngân hàng và KPI",
       "heading": "CASA, LDR, NIM, NPL Ratio, Cost-to-Income Ratio, ROA, ROE",
       "intro": "Sếp Dưa nhận một bảng có CASA, LDR và NIM nhưng chưa biết chỉ số nào là số dư cuối tháng, chỉ số nào đo thu nhập trong tháng. Dừa chuẩn hóa cách đọc.",
       "goals": [
-        "CASA, LDR, NIM, NPL Ratio, Cost-to-Income Ratio, ROA, ROE.",
+        "Đọc các chỉ số ngân hàng cơ bản.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -264,15 +298,32 @@
           3
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "CASA",
+            "meaning": "Tỷ trọng tiền gửi không kỳ hạn trong tổng tiền gửi theo định nghĩa của báo cáo."
+          },
+          {
+            "term": "NPL ratio",
+            "meaning": "Tỷ lệ dư nợ được gắn cờ nợ xấu trên dư nợ thuộc phạm vi."
+          }
+        ],
+        "explanation": "Không cần nhớ mọi chữ viết tắt ngay. Với mỗi tỷ lệ, đọc thành câu: trong tổng bao nhiêu, phần nào đang được xét? Ghi rõ ngày chốt, đơn vị và tập đủ điều kiện. Một tỷ lệ nội bộ có thể dùng phạm vi khác tỷ lệ công bố hoặc pháp định; bài học không tự thay thế định nghĩa của ngân hàng.",
+        "question": "Nợ được gắn cờ 24 tỷ trên dư nợ 800 tỷ thì tỷ lệ là bao nhiêu?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "24/800 × 100 = 3%. Chỉ kết luận trong phạm vi gắn cờ và ngày chốt của dữ liệu; không suy ra tiêu chuẩn pháp lý từ phép chia."
+      },
+      "category": "Phần 1 · Nền tảng nghiệp vụ và chỉ số"
     },
     {
       "id": "banking-04",
-      "title": "Banking Data Preparation",
+      "title": "Banking Data Preparation — Chuẩn bị dữ liệu ngân hàng",
       "heading": "Làm sạch dữ liệu, chuẩn hóa mã khách hàng, xử lý dữ liệu giao dịch và kết hợp bảng",
       "intro": "File giao dịch có mã khách 00123 bị Excel đổi thành 123. Một giao dịch xuất hiện hai lần do tải lại file; một giao dịch bị đảo sau khi ghi nhận.",
       "goals": [
-        "Làm sạch dữ liệu, chuẩn hóa mã khách hàng, xử lý dữ liệu giao dịch và kết hợp bảng.",
+        "Làm sạch dữ liệu ngân hàng có kiểm soát.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -345,15 +396,123 @@
           "Đối soát số lượng và giá trị"
         ],
         "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Bút toán đảo",
+            "meaning": "Ghi nhận dùng để đảo một giao dịch theo quy tắc của hệ thống."
+          },
+          {
+            "term": "Khóa dữ liệu",
+            "meaning": "Trường nhận diện một bản ghi theo cấp dữ liệu đã chọn."
+          }
+        ],
+        "explanation": "Một số âm có thể phản ánh đảo giao dịch hoặc điều chỉnh, không nhất thiết sai. Một mã giao dịch cũng có thể có nhiều dòng bút toán hợp lệ. Giữ dữ liệu gốc, hỏi ý nghĩa nghiệp vụ trước khi loại dòng và lập bảng đối soát số tiền. Không sửa để số đẹp nếu chưa xác nhận được quy tắc xử lý.",
+        "question": "Có nên xóa mọi giao dịch âm để báo cáo dễ đọc hơn?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần phân loại đảo, hoàn và điều chỉnh, rồi tính theo định nghĩa chỉ số. Xóa tất cả số âm có thể làm sai tổng tiền."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu"
+    },
+    {
+      "id": "banking-15",
+      "title": "Customer & Account Data Join — Kết nối dữ liệu khách hàng và tài khoản không đếm trùng",
+      "heading": "Phân biệt tổng người với tổng tài khoản trước khi làm báo cáo.",
+      "intro": "Phân biệt tổng người với tổng tài khoản trước khi làm báo cáo. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Phân biệt tổng người với tổng tài khoản trước khi làm báo cáo.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Phân biệt tổng người với tổng tài khoản trước khi làm báo cáo.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: một dòng là một tài khoản tại cùng ngày chốt; K01 có hai tài khoản.\n\nBước 2: có 3 tài khoản, 2 khách duy nhất và tổng số dư 350 triệu. Số dư theo khách là 150 và 200 triệu.\n\nBước 3: nếu nối thêm nhiều dòng giao dịch, tổng hợp trước khi cộng số dư. Đối soát tổng vẫn 350 triệu sau nối."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Thực hành nối khách hàng và tài khoản không đếm trùng · Số liệu giả lập",
+        "columns": [
+          "Mã khách",
+          "Tài khoản",
+          "Số dư (triệu)"
+        ],
+        "rows": [
+          [
+            "K01",
+            "A01",
+            100
+          ],
+          [
+            "K01",
+            "A02",
+            50
+          ],
+          [
+            "K02",
+            "A03",
+            200
+          ]
+        ]
+      },
+      "pitfall": "Không. Vẫn 2 khách, số tài khoản thành 4 và tổng số dư vẫn 350 triệu.",
+      "visual": {
+        "kind": "bars",
+        "title": "Thực hành nối khách hàng và tài khoản không đếm trùng · Đối chiếu kết quả",
+        "labels": [
+          "K01",
+          "K02"
+        ],
+        "values": [
+          150,
+          200
+        ],
+        "unit": "triệu đồng",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Khách duy nhất",
+            "meaning": "Mỗi mã khách hợp lệ được tính một lần."
+          },
+          {
+            "term": "Số dư tài khoản",
+            "meaning": "Giá trị tại cùng ngày chốt của từng tài khoản."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Phân biệt tổng người với tổng tài khoản trước khi làm báo cáo. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Thêm một tài khoản K02 số dư 0 có làm số khách thành 3 không?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "Không. Vẫn 2 khách, số tài khoản thành 4 và tổng số dư vẫn 350 triệu."
+      },
+      "category": "Phần 2 · Chuẩn bị và kiểm tra dữ liệu"
     },
     {
       "id": "banking-05",
-      "title": "Customer Analytics",
+      "title": "Customer Analytics — Phân tích khách hàng",
       "heading": "Phân khúc khách hàng, hành vi sử dụng sản phẩm, giá trị khách hàng",
       "intro": "An Tín muốn tăng sử dụng tài khoản thanh toán. Dừa chia khách theo hoạt động gần đây và quan hệ sản phẩm, thay vì gửi cùng một ưu đãi cho mọi người.",
       "goals": [
-        "Phân khúc khách hàng, hành vi sử dụng sản phẩm, giá trị khách hàng.",
+        "Phân nhóm khách hàng theo nhu cầu sử dụng.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -421,15 +580,216 @@
           60
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Phân khúc",
+            "meaning": "Nhóm khách được tạo theo quy tắc phục vụ một quyết định."
+          },
+          {
+            "term": "Nhóm chồng lấn",
+            "meaning": "Một khách đồng thời thuộc nhiều nhóm."
+          }
+        ],
+        "explanation": "Chọn phân khúc để có cách phục vụ khác nhau, không chỉ tạo thêm nhãn. Khách nhận lương có thể đồng thời gửi tiết kiệm và vay. Nếu cần tổng nhóm bằng tổng khách, hãy chốt thứ tự ưu tiên hoặc quy tắc loại trừ. Nếu chấp nhận nhóm chồng lấn, ghi rõ tổng các nhóm không phải số khách duy nhất.",
+        "question": "Khách vừa có tiền gửi vừa có khoản vay: cộng hai nhóm có đếm người này hai lần không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Có, nếu hai nhóm cho phép chồng lấn. Dùng mã khách duy nhất để tính tổng người hoặc thiết kế nhóm loại trừ nhau."
+      },
+      "category": "Phần 3 · Khách hàng và sản phẩm"
+    },
+    {
+      "id": "banking-09",
+      "title": "Banking Transaction Analytics — Phân tích giao dịch ngân hàng",
+      "heading": "Phân tích số lượng, giá trị, tần suất giao dịch và hành vi giao dịch khách hàng",
+      "intro": "An Tín ghi nhận nhiều bút toán Nợ/Có cho cùng một lần chuyển tiền. Dừa xây báo cáo theo giao dịch nghiệp vụ đã hoàn tất, tách riêng giá trị và tần suất.",
+      "goals": [
+        "Phân tích số lượng và giá trị giao dịch.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "desk",
+        "question": "File có gấp đôi số dòng, giao dịch tăng gấp đôi đúng không?",
+        "answer": "Có thể đó là hai vế hạch toán của cùng giao dịch anh ạ. Em sẽ dùng mã giao dịch nghiệp vụ và trạng thái cuối.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Transaction Analytics cần quy tắc về giao dịch thành công, đảo, thất bại và chuyển nội bộ. Đếm sự kiện khách thực hiện bằng khóa nghiệp vụ đã khử lặp, không đếm mọi dòng sổ cái. Giá trị chuyển tiền không phải thu nhập phí.\n\nVới chuyển nội bộ, báo cáo toàn ngân hàng cần quy tắc đếm một giao dịch; báo cáo hoạt động tài khoản có thể ghi cả hai phía nhưng phải đặt tên khác. So sánh kênh cần cùng kỳ, cùng loại nghiệp vụ và cùng tiền tệ."
+        },
+        {
+          "title": "Đếm giao dịch khách hàng mà không đếm đôi bút toán",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: ứng dụng chiếm 9.000 / 10.000 = 90% số giao dịch, nhưng chỉ 90 / 140 ≈ 64,29% giá trị. Giá trị bình quân là 10 triệu/giao dịch ở ứng dụng, 50 triệu ở quầy.\n\nBước 2: tần suất theo khách trong kênh = 9.000 / 500 = 18 và 1.000 / 200 = 5 giao dịch. Cùng một khách có thể dùng cả hai kênh nên không cộng 500 và 200 thành khách duy nhất toàn ngân hàng.\n\nBước 3: kiểm tra loại giao dịch, hạn mức và tập khách trước khi kết luận kênh hiệu quả hơn. Muốn đánh giá chi phí cần thêm chi phí phục vụ, lỗi và thời gian xử lý."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa báo số lượng, giá trị và khách duy nhất riêng biệt. Mỗi chỉ số mô tả một mặt của hành vi."
+        }
+      ],
+      "table": {
+        "caption": "Đếm giao dịch khách hàng mà không đếm đôi bút toán · Dữ liệu minh họa",
+        "columns": [
+          "Kênh trong 30 ngày",
+          "Giao dịch hoàn tất",
+          "Giá trị (tỷ)",
+          "Khách duy nhất"
+        ],
+        "rows": [
+          [
+            "Ứng dụng",
+            9000,
+            90,
+            500
+          ],
+          [
+            "Quầy",
+            1000,
+            50,
+            200
+          ]
+        ]
+      },
+      "pitfall": "Không dùng tổng giá trị giao dịch để suy ra doanh thu hoặc lợi nhuận ngân hàng.",
+      "visual": {
+        "kind": "bars",
+        "title": "Tỷ trọng theo kênh phụ thuộc thước đo",
+        "unit": "%",
+        "labels": [
+          "Ứng dụng: số lượng",
+          "Ứng dụng: giá trị",
+          "Quầy: số lượng",
+          "Quầy: giá trị"
+        ],
+        "values": [
+          90,
+          64.28571428571429,
+          10,
+          35.714285714285715
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Số lượng giao dịch",
+            "meaning": "Số giao dịch hợp lệ theo quy tắc đếm."
+          },
+          {
+            "term": "Giá trị giao dịch",
+            "meaning": "Tổng tiền chuyển trong phạm vi, không phải thu nhập ngân hàng."
+          }
+        ],
+        "explanation": "Một kênh có nhiều giao dịch nhỏ có thể dẫn đầu về số lượng nhưng không về số tiền. Do đó đọc hai thước đo cạnh nhau và nêu rõ chỉ số nào phục vụ câu hỏi. Để phân tích doanh thu phí, cần thêm biểu phí, miễn giảm và khoản phí được ghi nhận; không lấy số tiền khách chuyển làm thu nhập.",
+        "question": "Khách chuyển 100 triệu, ngân hàng có doanh thu 100 triệu không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Đó là giá trị giao dịch của khách. Thu nhập liên quan cần dữ liệu phí hoặc nguồn thu khác theo định nghĩa riêng."
+      },
+      "category": "Phần 3 · Khách hàng và sản phẩm"
+    },
+    {
+      "id": "banking-10",
+      "title": "Banking Product Analytics — Phân tích sản phẩm ngân hàng",
+      "heading": "Phân tích mức độ sử dụng sản phẩm, Cross-selling, Product Penetration",
+      "intro": "An Tín muốn tăng bán chéo. Dừa phân biệt khách sở hữu sản phẩm với khách thật sự sử dụng và khách phù hợp để được giới thiệu sản phẩm.",
+      "goals": [
+        "Đo mức sử dụng sản phẩm và cơ hội phục vụ thêm.",
+        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
+      ],
+      "story": {
+        "scene": "team",
+        "question": "Khách chưa có thẻ thì gửi lời mời cho tất cả nhé?",
+        "answer": "Em sẽ xem điều kiện, nhu cầu và khách có muốn nhận thông tin không anh ạ. Tỷ lệ sở hữu thấp chưa tự nói mọi người cần thêm thẻ.",
+        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
+      },
+      "sections": [
+        {
+          "title": "Hiểu nghiệp vụ trước khi phân tích",
+          "text": "Product Penetration = khách có hoặc dùng sản phẩm / tập khách đủ điều kiện theo định nghĩa. Cross-selling đo thêm quan hệ sản phẩm; cần làm rõ đếm sản phẩm sở hữu, còn hiệu lực hay có sử dụng.\n\nCác sản phẩm có thể chồng lấn trên cùng khách. Tỷ lệ riêng từng sản phẩm không cộng thành tỷ lệ bao phủ; để biết khách dùng ít nhất một sản phẩm cần hợp nhất định danh. Chỉ giới thiệu sản phẩm theo điều kiện và nhu cầu phù hợp."
+        },
+        {
+          "title": "Có tài khoản không đồng nghĩa đang dùng sản phẩm",
+          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
+        },
+        {
+          "title": "Cùng Dừa phân tích từng bước",
+          "text": "Bước 1: penetration sở hữu tài khoản = 60%, thẻ còn hiệu lực = 30%. Khách có ít nhất một trong hai = 600 + 300 − 200 = 700, tức 70%.\n\nBước 2: trong khách có thẻ, tỷ lệ đã dùng 30 ngày = 180 / 300 = 60%. Nếu mục tiêu là kích hoạt sử dụng, mẫu số là 300; nếu là penetration sử dụng trong tập đủ điều kiện, tỷ lệ = 180 / 1.000 = 18%.\n\nBước 3: tách nhóm cần hướng dẫn sử dụng khỏi nhóm chưa có nhu cầu. Theo dõi kích hoạt, sử dụng, phí, phản hồi và rủi ro; không tối ưu số sản phẩm mở nhưng bỏ không."
+        },
+        {
+          "title": "Kết luận từ tình huống",
+          "text": "Dừa chọn chỉ số theo hành động: tăng sở hữu phù hợp hay tăng sử dụng. Báo cáo ghi rõ mẫu số và định nghĩa sản phẩm."
+        }
+      ],
+      "table": {
+        "caption": "Có tài khoản không đồng nghĩa đang dùng sản phẩm · Dữ liệu minh họa",
+        "columns": [
+          "Chỉ tiêu trong 1.000 khách đủ điều kiện",
+          "Khách"
+        ],
+        "rows": [
+          [
+            "Có tài khoản thanh toán",
+            600
+          ],
+          [
+            "Có thẻ còn hiệu lực",
+            300
+          ],
+          [
+            "Có cả tài khoản và thẻ",
+            200
+          ],
+          [
+            "Có thẻ và đã giao dịch trong 30 ngày",
+            180
+          ]
+        ]
+      },
+      "pitfall": "Không cộng tỷ lệ penetration của các sản phẩm chồng lấn để thành tỷ lệ khách được phục vụ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Sở hữu và sử dụng thẻ trong tập khách đủ điều kiện",
+        "unit": "%",
+        "labels": [
+          "Thẻ còn hiệu lực",
+          "Thẻ có sử dụng 30 ngày"
+        ],
+        "values": [
+          30,
+          18
+        ],
+        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Độ phủ sản phẩm",
+            "meaning": "Tỷ lệ khách đủ điều kiện có sử dụng một sản phẩm theo quy ước."
+          },
+          {
+            "term": "Bán chéo",
+            "meaning": "Giới thiệu thêm sản phẩm phù hợp nhu cầu của khách đang có."
+          }
+        ],
+        "explanation": "Đếm “có sản phẩm” và “đang sử dụng” có thể cho hai kết quả khác nhau. Chốt một hành động và cửa sổ để định nghĩa hoạt động. Khi khách có nhiều sản phẩm, dùng phép hợp các mã khách để tính số người được phục vụ. Tỷ lệ thấp gợi ý cần tìm hiểu nhu cầu và điều kiện, không có nghĩa cứ giới thiệu thêm là tốt.",
+        "question": "60% khách dùng A, 50% dùng B. Có thể nói 110% khách được phục vụ không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Một khách có thể dùng cả hai. Cần số khách trùng giữa A và B để tính số người dùng ít nhất một sản phẩm."
+      },
+      "category": "Phần 3 · Khách hàng và sản phẩm"
     },
     {
       "id": "banking-06",
-      "title": "Deposit Analytics",
+      "title": "Deposit Analytics — Phân tích tiền gửi",
       "heading": "Phân tích tiền gửi, CASA, tiền gửi có kỳ hạn, tăng trưởng huy động và cơ cấu nguồn vốn",
       "intro": "Tiền gửi khách hàng An Tín tăng 100 tỷ trong tháng. Sếp Dưa muốn biết phần tăng đến từ tài khoản không kỳ hạn hay tiền gửi kỳ hạn.",
       "goals": [
-        "Phân tích tiền gửi, CASA, tiền gửi có kỳ hạn, tăng trưởng huy động và cơ cấu nguồn vốn.",
+        "Phân tích tiền gửi và cơ cấu nguồn vốn.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -490,15 +850,32 @@
           30
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tiền gửi có kỳ hạn",
+            "meaning": "Tiền gửi với điều kiện kỳ hạn theo sản phẩm."
+          },
+          {
+            "term": "Số dư bình quân",
+            "meaning": "Số dư được lấy bình quân theo các mốc và trọng số đã định."
+          }
+        ],
+        "explanation": "So số dư tại hai ngày chỉ cho biết thay đổi giữa hai ảnh chụp. Muốn hiểu dòng tiền, cần thêm phát sinh vào và ra; muốn so chi phí vốn, cần dữ liệu phù hợp hơn số dư cuối kỳ đơn lẻ. Một tỷ trọng tăng cũng có thể do nhóm khác giảm, nên luôn đặt tỷ trọng cạnh số tiền thực tế.",
+        "question": "CASA tăng có chắc tiền gửi không kỳ hạn tăng về số tiền không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Tỷ trọng có thể tăng vì tổng tiền gửi hoặc nhóm có kỳ hạn giảm. Cần nhìn cả tử số lẫn mẫu số."
+      },
+      "category": "Phần 4 · Tiền gửi, cho vay và rủi ro"
     },
     {
       "id": "banking-07",
-      "title": "Loan Portfolio Analytics",
+      "title": "Loan Portfolio Analytics — Phân tích danh mục cho vay",
       "heading": "Phân tích dư nợ theo sản phẩm, khách hàng, chi nhánh, ngành nghề và kỳ hạn",
       "intro": "Dừa phân tích 800 tỷ dư nợ gốc của An Tín theo sản phẩm. Sếp Dưa muốn biết sản phẩm lớn nhất có đồng thời là nơi rủi ro tập trung nhất không.",
       "goals": [
-        "Phân tích dư nợ theo sản phẩm, khách hàng, chi nhánh, ngành nghề và kỳ hạn.",
+        "Phân tích danh mục cho vay.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -566,15 +943,32 @@
           2.5
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Danh mục cho vay",
+            "meaning": "Tập khoản vay trong phạm vi ngày chốt."
+          },
+          {
+            "term": "Mức tập trung",
+            "meaning": "Tỷ trọng dư nợ nằm ở một nhóm khách hoặc ngành."
+          }
+        ],
+        "explanation": "Bắt đầu từ tổng danh mục rồi tách theo sản phẩm, ngành hoặc chi nhánh. Mỗi lần tách, kiểm tra tổng nhóm có quay về số tổng ban đầu không. Không cộng cùng khoản vay ở nhiều ngày để nói quy mô hiện tại. Nhóm dư nợ lớn giúp nhận diện mức tập trung, nhưng chưa tự chứng minh nhóm đó rủi ro cao nhất.",
+        "question": "Một khoản còn 100 triệu ngày 1 và 90 triệu ngày 2. Dư nợ ngày 2 là 190 triệu?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Dư nợ tại ngày 2 là 90 triệu. Hai số ở hai thời điểm không phải hai khoản vay độc lập."
+      },
+      "category": "Phần 4 · Tiền gửi, cho vay và rủi ro"
     },
     {
       "id": "banking-08",
-      "title": "Credit Risk Analytics",
+      "title": "Credit Risk Analytics — Phân tích rủi ro tín dụng",
       "heading": "PD, Delinquency Rate, Overdue Loans, phân nhóm nợ, phân tích rủi ro tín dụng cơ bản",
       "intro": "Sếp Dưa muốn dùng tỷ lệ khoản vay quá hạn làm xác suất vỡ nợ cho mọi khách. Dừa tách tình trạng hiện tại khỏi dự báo rủi ro tương lai.",
       "goals": [
-        "PD, Delinquency Rate, Overdue Loans, phân nhóm nợ, phân tích rủi ro tín dụng cơ bản.",
+        "Phân biệt quá hạn và các chỉ số rủi ro tín dụng.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -644,165 +1038,32 @@
           24
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
-    },
-    {
-      "id": "banking-09",
-      "title": "Banking Transaction Analytics",
-      "heading": "Phân tích số lượng, giá trị, tần suất giao dịch và hành vi giao dịch khách hàng",
-      "intro": "An Tín ghi nhận nhiều bút toán Nợ/Có cho cùng một lần chuyển tiền. Dừa xây báo cáo theo giao dịch nghiệp vụ đã hoàn tất, tách riêng giá trị và tần suất.",
-      "goals": [
-        "Phân tích số lượng, giá trị, tần suất giao dịch và hành vi giao dịch khách hàng.",
-        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
-      ],
-      "story": {
-        "scene": "desk",
-        "question": "File có gấp đôi số dòng, giao dịch tăng gấp đôi đúng không?",
-        "answer": "Có thể đó là hai vế hạch toán của cùng giao dịch anh ạ. Em sẽ dùng mã giao dịch nghiệp vụ và trạng thái cuối.",
-        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
       },
-      "sections": [
-        {
-          "title": "Hiểu nghiệp vụ trước khi phân tích",
-          "text": "Transaction Analytics cần quy tắc về giao dịch thành công, đảo, thất bại và chuyển nội bộ. Đếm sự kiện khách thực hiện bằng khóa nghiệp vụ đã khử lặp, không đếm mọi dòng sổ cái. Giá trị chuyển tiền không phải thu nhập phí.\n\nVới chuyển nội bộ, báo cáo toàn ngân hàng cần quy tắc đếm một giao dịch; báo cáo hoạt động tài khoản có thể ghi cả hai phía nhưng phải đặt tên khác. So sánh kênh cần cùng kỳ, cùng loại nghiệp vụ và cùng tiền tệ."
-        },
-        {
-          "title": "Đếm giao dịch khách hàng mà không đếm đôi bút toán",
-          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
-        },
-        {
-          "title": "Cùng Dừa phân tích từng bước",
-          "text": "Bước 1: ứng dụng chiếm 9.000 / 10.000 = 90% số giao dịch, nhưng chỉ 90 / 140 ≈ 64,29% giá trị. Giá trị bình quân là 10 triệu/giao dịch ở ứng dụng, 50 triệu ở quầy.\n\nBước 2: tần suất theo khách trong kênh = 9.000 / 500 = 18 và 1.000 / 200 = 5 giao dịch. Cùng một khách có thể dùng cả hai kênh nên không cộng 500 và 200 thành khách duy nhất toàn ngân hàng.\n\nBước 3: kiểm tra loại giao dịch, hạn mức và tập khách trước khi kết luận kênh hiệu quả hơn. Muốn đánh giá chi phí cần thêm chi phí phục vụ, lỗi và thời gian xử lý."
-        },
-        {
-          "title": "Kết luận từ tình huống",
-          "text": "Dừa báo số lượng, giá trị và khách duy nhất riêng biệt. Mỗi chỉ số mô tả một mặt của hành vi."
-        }
-      ],
-      "table": {
-        "caption": "Đếm giao dịch khách hàng mà không đếm đôi bút toán · Dữ liệu minh họa",
-        "columns": [
-          "Kênh trong 30 ngày",
-          "Giao dịch hoàn tất",
-          "Giá trị (tỷ)",
-          "Khách duy nhất"
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Quá hạn",
+            "meaning": "Khoản chưa được trả đúng thời điểm theo định nghĩa đang dùng."
+          },
+          {
+            "term": "PD",
+            "meaning": "Xác suất vỡ nợ trong một khoảng thời gian theo mô hình và định nghĩa cụ thể."
+          }
         ],
-        "rows": [
-          [
-            "Ứng dụng",
-            9000,
-            90,
-            500
-          ],
-          [
-            "Quầy",
-            1000,
-            50,
-            200
-          ]
-        ]
+        "explanation": "Một bảng tại ngày chốt cho thấy khoản nào đang ở trạng thái nào, nhưng không tự cho ra xác suất vỡ nợ tương lai. Trước tiên tách số ngày quá hạn, cờ nghiệp vụ và kết quả mô hình. Khi bài cho sẵn PD để tính, coi đó là đầu vào giả định. Không biến các khoảng ngày minh họa thành phân nhóm pháp lý hoặc quyết định cấp tín dụng.",
+        "question": "Tỷ lệ nợ xấu hiện tại 3% có nghĩa PD của mọi khách là 3% không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Tỷ lệ quan sát của danh mục và xác suất theo khách, kỳ dự báo, mô hình là các đại lượng khác nhau."
       },
-      "pitfall": "Không dùng tổng giá trị giao dịch để suy ra doanh thu hoặc lợi nhuận ngân hàng.",
-      "visual": {
-        "kind": "bars",
-        "title": "Tỷ trọng theo kênh phụ thuộc thước đo",
-        "unit": "%",
-        "labels": [
-          "Ứng dụng: số lượng",
-          "Ứng dụng: giá trị",
-          "Quầy: số lượng",
-          "Quầy: giá trị"
-        ],
-        "values": [
-          90,
-          64.28571428571429,
-          10,
-          35.714285714285715
-        ],
-        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
-    },
-    {
-      "id": "banking-10",
-      "title": "Banking Product Analytics",
-      "heading": "Phân tích mức độ sử dụng sản phẩm, Cross-selling, Product Penetration",
-      "intro": "An Tín muốn tăng bán chéo. Dừa phân biệt khách sở hữu sản phẩm với khách thật sự sử dụng và khách phù hợp để được giới thiệu sản phẩm.",
-      "goals": [
-        "Phân tích mức độ sử dụng sản phẩm, Cross-selling, Product Penetration.",
-        "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
-      ],
-      "story": {
-        "scene": "team",
-        "question": "Khách chưa có thẻ thì gửi lời mời cho tất cả nhé?",
-        "answer": "Em sẽ xem điều kiện, nhu cầu và khách có muốn nhận thông tin không anh ạ. Tỷ lệ sở hữu thấp chưa tự nói mọi người cần thêm thẻ.",
-        "description": "Sếp Dưa và Dừa phân tích dữ liệu ngân hàng An Tín trong ví dụ học tập"
-      },
-      "sections": [
-        {
-          "title": "Hiểu nghiệp vụ trước khi phân tích",
-          "text": "Product Penetration = khách có hoặc dùng sản phẩm / tập khách đủ điều kiện theo định nghĩa. Cross-selling đo thêm quan hệ sản phẩm; cần làm rõ đếm sản phẩm sở hữu, còn hiệu lực hay có sử dụng.\n\nCác sản phẩm có thể chồng lấn trên cùng khách. Tỷ lệ riêng từng sản phẩm không cộng thành tỷ lệ bao phủ; để biết khách dùng ít nhất một sản phẩm cần hợp nhất định danh. Chỉ giới thiệu sản phẩm theo điều kiện và nhu cầu phù hợp."
-        },
-        {
-          "title": "Có tài khoản không đồng nghĩa đang dùng sản phẩm",
-          "text": "Bảng dưới đây là dữ liệu biên soạn để giải tình huống. Các ví dụ có phạm vi được nêu riêng; không dùng số liệu này như báo cáo của một ngân hàng thực tế."
-        },
-        {
-          "title": "Cùng Dừa phân tích từng bước",
-          "text": "Bước 1: penetration sở hữu tài khoản = 60%, thẻ còn hiệu lực = 30%. Khách có ít nhất một trong hai = 600 + 300 − 200 = 700, tức 70%.\n\nBước 2: trong khách có thẻ, tỷ lệ đã dùng 30 ngày = 180 / 300 = 60%. Nếu mục tiêu là kích hoạt sử dụng, mẫu số là 300; nếu là penetration sử dụng trong tập đủ điều kiện, tỷ lệ = 180 / 1.000 = 18%.\n\nBước 3: tách nhóm cần hướng dẫn sử dụng khỏi nhóm chưa có nhu cầu. Theo dõi kích hoạt, sử dụng, phí, phản hồi và rủi ro; không tối ưu số sản phẩm mở nhưng bỏ không."
-        },
-        {
-          "title": "Kết luận từ tình huống",
-          "text": "Dừa chọn chỉ số theo hành động: tăng sở hữu phù hợp hay tăng sử dụng. Báo cáo ghi rõ mẫu số và định nghĩa sản phẩm."
-        }
-      ],
-      "table": {
-        "caption": "Có tài khoản không đồng nghĩa đang dùng sản phẩm · Dữ liệu minh họa",
-        "columns": [
-          "Chỉ tiêu trong 1.000 khách đủ điều kiện",
-          "Khách"
-        ],
-        "rows": [
-          [
-            "Có tài khoản thanh toán",
-            600
-          ],
-          [
-            "Có thẻ còn hiệu lực",
-            300
-          ],
-          [
-            "Có cả tài khoản và thẻ",
-            200
-          ],
-          [
-            "Có thẻ và đã giao dịch trong 30 ngày",
-            180
-          ]
-        ]
-      },
-      "pitfall": "Không cộng tỷ lệ penetration của các sản phẩm chồng lấn để thành tỷ lệ khách được phục vụ.",
-      "visual": {
-        "kind": "bars",
-        "title": "Sở hữu và sử dụng thẻ trong tập khách đủ điều kiện",
-        "unit": "%",
-        "labels": [
-          "Thẻ còn hiệu lực",
-          "Thẻ có sử dụng 30 ngày"
-        ],
-        "values": [
-          30,
-          18
-        ],
-        "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      "category": "Phần 4 · Tiền gửi, cho vay và rủi ro"
     },
     {
       "id": "banking-11",
-      "title": "Branch Performance Analytics",
+      "title": "Branch Performance Analytics — Phân tích hiệu quả chi nhánh",
       "heading": "Phân tích hiệu quả chi nhánh, tăng trưởng huy động, tín dụng và năng suất kinh doanh",
       "intro": "Sếp Dưa thấy chi nhánh A huy động nhiều hơn B. Dừa đặt thêm quy mô nhân sự và chất lượng tín dụng vào cùng bảng so sánh.",
       "goals": [
-        "Phân tích hiệu quả chi nhánh, tăng trưởng huy động, tín dụng và năng suất kinh doanh.",
+        "So sánh hiệu quả giữa các chi nhánh.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -869,15 +1130,32 @@
           4.5
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Năng suất",
+            "meaning": "Đầu ra theo một đơn vị nguồn lực trong phạm vi đã chọn."
+          },
+          {
+            "term": "Cơ cấu khách",
+            "meaning": "Thành phần khách hoặc sản phẩm có thể làm khác biệt kết quả."
+          }
+        ],
+        "explanation": "So chi nhánh cần cùng thời gian, mẫu số và phạm vi sản phẩm. Chi nhánh có dư nợ trên nhân sự cao có thể phục vụ khách lớn hơn, chưa chắc nhân sự làm việc tốt hơn. Đặt quy mô cạnh chất lượng khoản vay, dịch vụ và nguồn lực; kiểm tra cơ cấu trước khi đề xuất chỉ tiêu. Dùng số tổng để tính lại tỷ lệ chung.",
+        "question": "Chi nhánh có dư nợ/nhân sự cao nhất có chắc lợi nhuận cao nhất không?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Còn chi phí vốn, thu nhập, tổn thất, chi phí phục vụ và cơ cấu khách. Năng suất theo số dư chỉ là một góc nhìn."
+      },
+      "category": "Phần 5 · Hiệu quả và báo cáo"
     },
     {
       "id": "banking-12",
-      "title": "Customer Retention Analytics",
+      "title": "Customer Retention Analytics — Phân tích giữ chân khách hàng",
       "heading": "Phân tích khách hàng ngừng hoạt động, tỷ lệ duy trì và dấu hiệu rời bỏ",
       "intro": "An Tín có khách không dùng tài khoản thanh toán tháng này nhưng vẫn giữ tiền gửi kỳ hạn. Dừa cần định nghĩa rõ duy trì hoạt động trước khi tính churn.",
       "goals": [
-        "Phân tích khách hàng ngừng hoạt động, tỷ lệ duy trì và dấu hiệu rời bỏ.",
+        "Theo dõi khách tiếp tục và ngừng hoạt động.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -941,15 +1219,32 @@
           8.571428571428571
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Giữ chân",
+            "meaning": "Tỷ lệ khách trong nhóm gốc tiếp tục đáp ứng định nghĩa hoạt động."
+          },
+          {
+            "term": "Không hoạt động",
+            "meaning": "Không có hành vi đã chọn trong cửa sổ đã nêu."
+          }
+        ],
+        "explanation": "Đánh dấu nhóm khách gốc trước rồi xem chính họ có hoạt động ở kỳ sau không. Khách mới thuộc nhóm khác, không dùng để làm đẹp tỷ lệ giữ chân của khách cũ. Không có giao dịch cũng chưa đồng nghĩa đã đóng tài khoản hoặc muốn rời ngân hàng. Cần xét chu kỳ dùng sản phẩm và kiểm tra thêm với nghiệp vụ.",
+        "question": "100 khách gốc, 70 người quay lại và có thêm 40 khách mới. Giữ chân là 110%?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Giữ chân nhóm gốc là 70/100 = 70%. Tổng người hoạt động kỳ sau có thể là 110 nhưng trả lời câu hỏi khác."
+      },
+      "category": "Phần 5 · Hiệu quả và báo cáo"
     },
     {
       "id": "banking-13",
-      "title": "Banking Dashboard & Reporting",
+      "title": "Banking Dashboard & Reporting — Dashboard và báo cáo ngân hàng",
       "heading": "Thiết kế dashboard và báo cáo nghiệp vụ ngân hàng bằng Power BI",
       "intro": "Sếp Dưa cần xem huy động, tín dụng, khách và rủi ro trên Power BI. Dừa thiết kế trang tổng quan có thể truy xuống các bảng đối soát.",
       "goals": [
-        "Thiết kế dashboard và báo cáo nghiệp vụ ngân hàng bằng Power BI.",
+        "Thiết kế báo cáo ngân hàng dễ đối soát.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -1027,15 +1322,120 @@
           "Đối soát, quyền và định nghĩa"
         ],
         "note": "Ghi rõ định nghĩa, phạm vi và kết quả đối soát ở mỗi bước."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Ngày chốt",
+            "meaning": "Mốc xác định số dư và trạng thái dữ liệu."
+          },
+          {
+            "term": "Tỷ lệ có trọng số",
+            "meaning": "Tỷ lệ chung phản ánh quy mô mẫu số của từng nhóm."
+          }
+        ],
+        "explanation": "Một thẻ tỷ lệ nên có số tử, số mẫu, ngày chốt và định nghĩa. Nhờ vậy người đọc tính lại được và hiểu vì sao tỷ lệ đổi sau bộ lọc. Tách các chỉ tiêu nội bộ khỏi tên chỉ tiêu công bố nếu cách tính khác nhau. Trên trang tổng quan, ưu tiên câu hỏi về quy mô, chất lượng và thay đổi cần kiểm tra.",
+        "question": "Hai chi nhánh có NPL ratio 1% và 5%. Tỷ lệ chung luôn là 3%?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Không. Cần tổng dư nợ được gắn cờ chia tổng dư nợ cùng phạm vi. Trung bình đơn giản bỏ qua quy mô mỗi chi nhánh."
+      },
+      "category": "Phần 5 · Hiệu quả và báo cáo"
+    },
+    {
+      "id": "banking-16",
+      "title": "Loan Portfolio Analysis — Đánh giá quy mô và chất lượng danh mục cho vay",
+      "heading": "Tách phép tính quan sát khỏi giả thuyết và quyết định nghiệp vụ.",
+      "intro": "Tách phép tính quan sát khỏi giả thuyết và quyết định nghiệp vụ. Bài thực hành này dùng dữ liệu giả lập riêng, không cộng với các bảng ở bài khác.",
+      "goals": [
+        "Tách phép tính quan sát khỏi giả thuyết và quyết định nghiệp vụ.",
+        "Tái lập phép tính, giải thích kết quả và nêu điều kiện áp dụng."
+      ],
+      "story": {
+        "scene": "question",
+        "question": "Có thể kết luận ngay từ số tổng trong bảng này không?",
+        "answer": "Mình sẽ kiểm tra đơn vị dữ liệu, kỳ đo và tính lại từng bước trước khi đề xuất.",
+        "description": "Dừa cùng Sếp Dưa giải bài thực hành dữ liệu giả lập."
+      },
+      "sections": [
+        {
+          "title": "Hiểu câu hỏi và giả định",
+          "text": "Tách phép tính quan sát khỏi giả thuyết và quyết định nghiệp vụ.\n\nDữ liệu được biên soạn cho bài tập, với đơn vị ghi ở bảng. Chỉ dùng các giả định được nêu trong lời giải; những thông tin còn thiếu cần được ghi thành câu hỏi kiểm tra."
+        },
+        {
+          "title": "Bảng dữ liệu để tự thực hành",
+          "text": "Tải CSV và thử tính trước khi đọc lời giải. Ghi riêng số đầu vào, công thức, kết quả và đơn vị để người khác có thể kiểm tra lại."
+        },
+        {
+          "title": "Cùng tính từng bước",
+          "text": "Bước 1: tỷ lệ A = 4/200 = 2%; B = 32/800 = 4%, cùng ngày và định nghĩa gắn cờ của ví dụ.\n\nBước 2: toàn danh mục = (4 + 32)/(200 + 800) = 3,6%, không phải trung bình 3%.\n\nBước 3: đề xuất kiểm tra cơ cấu và lịch sử của B. Bảng không đủ để gán nguyên nhân hoặc đưa ra phê duyệt tín dụng; các tỷ lệ không phải ngưỡng pháp định."
+        },
+        {
+          "title": "Tự kiểm tra và bàn giao kết quả",
+          "text": "Viết một đoạn gồm kết quả đã tính, giới hạn dữ liệu và bước kiểm tra tiếp theo. Đính kèm bảng tính hoặc các bước xử lý đủ để người nhận tái lập kết quả."
+        }
+      ],
+      "table": {
+        "caption": "Dự án: viết kết luận từ quy mô và chất lượng danh mục · Số liệu giả lập",
+        "columns": [
+          "Nhóm",
+          "Dư nợ (tỷ)",
+          "Dư nợ gắn cờ (tỷ)"
+        ],
+        "rows": [
+          [
+            "A",
+            200,
+            4
+          ],
+          [
+            "B",
+            800,
+            32
+          ]
+        ]
+      },
+      "pitfall": "B chiếm 80% dư nợ, nên ảnh hưởng nhiều hơn. Tính trực tiếp 36/1.000 = 3,6% thay vì trung bình hai tỷ lệ.",
+      "visual": {
+        "kind": "bars",
+        "title": "Dự án: viết kết luận từ quy mô và chất lượng danh mục · Đối chiếu kết quả",
+        "labels": [
+          "A",
+          "B",
+          "Toàn danh mục"
+        ],
+        "values": [
+          2,
+          4,
+          3.6
+        ],
+        "unit": "%",
+        "note": "Các giá trị thuộc mô hình minh họa. Đọc đầy đủ giả định và lời giải trước khi diễn giải."
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Tỷ lệ danh mục",
+            "meaning": "Tổng dư nợ gắn cờ chia tổng dư nợ phù hợp."
+          },
+          {
+            "term": "Phạm vi gắn cờ",
+            "meaning": "Quy tắc nghiệp vụ xác định phần dư nợ được xét."
+          }
+        ],
+        "explanation": "Đọc một dòng và nói rõ nó đại diện cho điều gì trước khi cộng số. Tách phép tính quan sát khỏi giả thuyết và quyết định nghiệp vụ. Sau đó tính trên bảng nguồn, ghi đơn vị ở từng kết quả và kiểm tra số tổng có giải thích được không. Nếu dữ liệu thiếu một điều kiện của phép tính, hãy ghi phần cần xác nhận thay vì tự điền giả định. Phép tính đúng số học vẫn có thể trả lời sai câu hỏi nếu dùng khác kỳ hoặc khác tập dữ liệu.",
+        "question": "Vì sao tỷ lệ chung gần 4% hơn 2%?",
+        "hint": "Bắt đầu từ số đầu vào đã thay đổi trong câu hỏi. Giữ nguyên các giả định còn lại, rồi kiểm tra mẫu số, đơn vị và khoản đã tính trước.",
+        "answer": "B chiếm 80% dư nợ, nên ảnh hưởng nhiều hơn. Tính trực tiếp 36/1.000 = 3,6% thay vì trung bình hai tỷ lệ."
+      },
+      "category": "Phần 6 · Dự án thực tế"
     },
     {
       "id": "banking-14",
-      "title": "Banking Analytics Case Study",
+      "title": "Banking Analytics Case Study — Bài toán phân tích ngân hàng tổng hợp",
       "heading": "Phân tích dữ liệu ngân hàng tổng hợp, xác định vấn đề và đề xuất giải pháp",
       "intro": "An Tín muốn tăng quy mô nhưng giữ chất lượng tín dụng. Dừa tổng hợp dữ liệu hai chi nhánh để đề xuất việc cần làm trước khi tăng chỉ tiêu.",
       "goals": [
-        "Phân tích dữ liệu ngân hàng tổng hợp, xác định vấn đề và đề xuất giải pháp.",
+        "Dự án: tìm vấn đề và đề xuất bước kiểm tra.",
         "Tái lập phép tính từ bảng nguồn, phân biệt quan sát và giả thuyết."
       ],
       "story": {
@@ -1110,7 +1510,24 @@
           66
         ],
         "note": "Đọc biểu đồ cùng bảng nguồn và giả định trong lời giải. Các tỷ lệ là chỉ số của ví dụ, không phải ngưỡng pháp định."
-      }
+      },
+      "learningSupport": {
+        "terms": [
+          {
+            "term": "Bằng chứng quan sát",
+            "meaning": "Điều trực tiếp tính được từ dữ liệu đã chốt."
+          },
+          {
+            "term": "Giả thuyết",
+            "meaning": "Giải thích cần kiểm tra thêm, chưa phải nguyên nhân đã xác nhận."
+          }
+        ],
+        "explanation": "Bản kết luận nên tách ba đoạn: thấy gì, chưa biết gì, cần kiểm tra gì. Không chỉ ra khách cần duyệt hoặc từ chối từ một bảng minh họa. Với người mới, sản phẩm bàn giao tốt là bảng chỉ số tái tính được, nhật ký đối soát và danh sách câu hỏi cho bộ phận nghiệp vụ. Đề xuất hành động nên có phạm vi và người xác nhận.",
+        "question": "Chi nhánh A có tỷ lệ quan sát cao hơn B. Đã đủ kết luận do nhân viên A làm kém chưa?",
+        "hint": "Đọc lại định nghĩa và đơn vị trong bài; xác định tập dữ liệu hoặc thời điểm mà câu hỏi đang nói tới trước khi tính hay kết luận.",
+        "answer": "Chưa. Cần kiểm tra cơ cấu khách, sản phẩm, lứa giải ngân, cập nhật dữ liệu và các yếu tố khác trước khi gán nguyên nhân."
+      },
+      "category": "Phần 6 · Dự án thực tế"
     }
   ],
   "exercises": [

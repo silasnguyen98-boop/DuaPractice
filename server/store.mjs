@@ -1,4 +1,10 @@
+import {mergeThinkingCourses} from './merge-thinking-courses.mjs'
+import {createMonthlyAttendance} from './monthly-attendance.mjs'
+import {createLearningActivity} from './learning-activity.mjs'
+import {createStreakGoals} from './streak-goals.mjs'
+import {createPromoCodes} from './promo-codes.mjs'
 import {createShop} from './shop.mjs'
+import {createRankingRewards} from './ranking-rewards.mjs'
 import {createWorldEvents} from './world-events.mjs'
 import {createCommunityMissions} from './community-missions.mjs'
 import {createGiftCampaigns} from './gift-campaigns.mjs'
@@ -24,6 +30,16 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 export const hash = value => createHash('sha256').update(value).digest('hex')
+// Match the effective enrollment shown to learners without making temporary gifts permanent.
+const effectiveEnrollments = `WITH active_gifts AS (
+  SELECT * FROM promo_course_grants WHERE expires_at > unixepoch('subsec') * 1000
+), effective_enrollments AS (
+  SELECT user_id, course, enrolled_at, status, reviewed_at, zalo_phone, availability
+  FROM course_enrollments e
+  WHERE NOT EXISTS (SELECT 1 FROM active_gifts g WHERE g.user_id=e.user_id AND g.course=e.course)
+  UNION ALL
+  SELECT user_id, course, granted_at, 'approved', granted_at, NULL, NULL FROM active_gifts
+)`
 const presentEnrollment = ({zaloPhone, ...entry}) => entry.course.startsWith('classes/') ? {...entry, needsZaloPhone:!zaloPhone} : entry
 export const publicMemberId = id => hash(`member:${id}`).slice(0,32)
 export const token = () => randomBytes(32).toString('base64url')
@@ -44,6 +60,16 @@ export function createStore(path) {
       attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at INTEGER NOT NULL DEFAULT 0,
       lease TEXT, locked_until INTEGER, created_at INTEGER NOT NULL, sent_at INTEGER, message_id TEXT
     );
+    CREATE TABLE IF NOT EXISTS course_referral_links (
+      code TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), course TEXT NOT NULL,
+      created_at INTEGER NOT NULL, UNIQUE(user_id, course)
+    );
+    CREATE TABLE IF NOT EXISTS course_referrals (
+      user_id TEXT NOT NULL REFERENCES users(id), course TEXT NOT NULL,
+      code TEXT NOT NULL REFERENCES course_referral_links(code), created_at INTEGER NOT NULL,
+      PRIMARY KEY(user_id, course)
+    );
+    CREATE INDEX IF NOT EXISTS course_referrals_code ON course_referrals(code);
     CREATE TABLE IF NOT EXISTS zoom_enrollment_emails (
       id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       course TEXT NOT NULL, enrolled_at INTEGER NOT NULL, payload TEXT NOT NULL,
@@ -141,10 +167,27 @@ export function createStore(path) {
     for (const c of libraryCatalog) db.prepare('INSERT INTO theory_courses (id,title,description,level,tag,visible,sort_order) VALUES (?,?,?,?,?,1,?) ON CONFLICT(id) DO NOTHING').run(c.id,c.title,c.description,c.level,c.tag,c.sortOrder)
     const marketing = libraryCatalog.find(c=>c.id==='domain-knowledge')
     if (marketing) db.prepare("UPDATE theory_courses SET title=?, group_id='domain' WHERE id='domain-knowledge' AND title IN ('Domain Knowledge cho Data Analyst','Marketing Data Analyst - Phân tích dữ liệu domain Marketing cho Data Analyst')").run(marketing.title)
-    for (const [id, previousTitle] of [['data-driven-marketing', 'Data-Driven Marketing Fundamentals'], ['data-driven-marketing', 'Data-Driven Marketing Fundamentals - Nền tảng Marketing dựa trên dữ liệu'], ['domain-knowledge', 'Marketing Analytics cho Data Analyst']]) {
+    for (const [id, previousTitle] of [['sheets', 'Google Sheets cho Data'], ['sheets-case', 'Sales Case · Google Sheets'], ['data-driven-marketing', 'Data-Driven Marketing Fundamentals'], ['data-driven-marketing', 'Data-Driven Marketing Fundamentals - Nền tảng Marketing dựa trên dữ liệu'], ['domain-knowledge', 'Marketing Analytics cho Data Analyst']]) {
       const card = libraryCatalog.find(c => c.id === id)
       if (card) db.prepare('UPDATE theory_courses SET title=? WHERE id=? AND title=?').run(card.title, id, previousTitle)
     }
+    // Rename SQL practice cards without changing IDs, enrollment, or learner progress.
+    for(const id of ['sql-basic','sql-advanced','sql-marketing','sql-product']){
+      const card=libraryCatalog.find(c=>c.id===id)
+      if(card)db.prepare("UPDATE theory_courses SET title=? WHERE id=? AND (title IN ('SQL Cơ bản','SQL cơ bản','SQL nâng cao') OR title LIKE 'Thực hành SQL%')").run(card.title,id)
+    }
+    // Normalize the five banking practice titles while preserving IDs and custom metadata.
+    for(const [id,previousTitle] of [["sql-credit", "Thực chiến SQL trên bộ dữ liệu tín dụng ngân hàng (Credit Analytics)"], ["sql-retail-banking", "Thực chiến SQL trên bộ dữ liệu Retail Banking"], ["sql-banking-fraud", "Thực chiến bộ dữ liệu ngân hàng - Banking Fraud Analytics"], ["sql-banking-debt-collection", "Thực chiến bộ dữ liệu ngân hàng - Banking Debt Collection"], ["sql-digital-banking", "Thực chiến bộ dữ liệu ngân hàng - Digital Banking Analytics"]]){
+      const card=libraryCatalog.find(c=>c.id===id)
+      if(card)db.prepare('UPDATE theory_courses SET title=? WHERE id=? AND title=?').run(card.title,id,previousTitle)
+    }
+    // Restore the original English keywords for previously translated domain course titles.
+    for (const [previousTitle, title] of [["Phân tích dữ liệu tiếp thị cho chuyên viên phân tích dữ liệu", "Marketing Analytics - Phân tích dữ liệu Marketing cho Data Analyst"], ["Phân tích dữ liệu tài chính cho chuyên viên phân tích dữ liệu", "Financial Data Analytics - Phân tích dữ liệu tài chính cho Data Analyst"], ["Phân tích dữ liệu ngân hàng cho chuyên viên phân tích dữ liệu", "Banking Data Analytics - Phân tích dữ liệu ngân hàng cho Data Analyst"], ["Phân tích dữ liệu thương mại điện tử cho chuyên viên phân tích dữ liệu", "E-commerce Data Analytics - Phân tích dữ liệu thương mại điện tử cho Data Analyst"], ["Phân tích dữ liệu vận hành doanh nghiệp cho chuyên viên phân tích dữ liệu", "Operations Data Analytics - Phân tích dữ liệu vận hành doanh nghiệp cho Data Analyst"], ["Phân tích dữ liệu sản phẩm số cho chuyên viên phân tích dữ liệu", "Digital Product Analytics - Phân tích dữ liệu sản phẩm số cho Data Analyst"]]) {
+      const card=libraryCatalog.find(c=>c.title===title)
+      if(card)db.prepare('UPDATE theory_courses SET title=? WHERE id=? AND title=?').run(title,card.id,previousTitle)
+    }
+    const sheetsCard=libraryCatalog.find(c=>c.id==='sheets')
+    if(sheetsCard)db.prepare('UPDATE theory_courses SET description=? WHERE id=? AND description IN (?,?)').run(sheetsCard.description,'sheets','Làm sạch dữ liệu, dùng công thức và tổng hợp báo cáo trên Sheets.','Công thức, làm sạch và tổng hợp dữ liệu bằng bảng tính.')
     db.exec('COMMIT')
   } catch(error) { db.exec('ROLLBACK'); throw error }
   db.exec(`CREATE TABLE IF NOT EXISTS earned_badges (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, id TEXT NOT NULL, name TEXT NOT NULL, detail TEXT NOT NULL, celebrated INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(user_id,id))`)
@@ -184,6 +227,7 @@ export function createStore(path) {
     for (const course of courseCatalog) db.prepare('INSERT INTO course_policies (course, mode, pricing, price_vnd) VALUES (?, ?, ?, ?) ON CONFLICT(course) DO NOTHING').run(course.id, course.mode, course.pricing ?? null, course.priceVnd ?? null)
     for (const course of courseCatalog.filter(course => course.pricing)) db.prepare('UPDATE course_policies SET pricing = ?, price_vnd = ? WHERE course = ? AND pricing IS NULL').run(course.pricing, course.priceVnd ?? null, course.id)
     db.prepare("UPDATE course_policies SET pricing = 'free' WHERE pricing IS NULL AND mode = 'open'").run()
+    for(const course of ['theory/domain-knowledge','theory/financial-analytics','theory/banking-analytics','theory/ecommerce-analytics','theory/operations-analytics','theory/product-analytics'])if(requiresProAccount(course))db.prepare("UPDATE course_policies SET mode='approval',pricing='members',price_vnd=NULL WHERE course=?").run(course)
     db.exec('COMMIT')
   } catch (error) { db.exec('ROLLBACK'); throw error }
   db.exec(`CREATE TABLE IF NOT EXISTS community_posts (
@@ -223,14 +267,27 @@ export function createStore(path) {
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),course.startsWith('classes/')?'Đã nhận đăng ký lớp Zoom':'Đã nhận yêu cầu ghi danh',course.startsWith('classes/')?`DUA Edu đã nhận đăng ký lớp Zoom “${title}”. Vui lòng liên hệ DUA Edu để được tư vấn lịch học, học phí và hoàn tất ghi danh. Khi nhắn tin, bạn gửi tên lớp và email đã đăng ký để DUA Edu kiểm tra.`:`Đã nhận yêu cầu ghi danh lớp “${title}”. Vui lòng liên hệ DUA Edu để được duyệt vào lớp. Khi nhắn tin, bạn gửi tên lớp và email đã ghi danh để DUA Edu kiểm tra.`,'https://www.facebook.com/profile.php?id=61568059236647','Liên hệ DUA Edu qua Facebook',userId,publishedAt,now,now)
   }
+  const learningActivity=createLearningActivity(db,course=>{
+    if(isAdminOnlyCourse(course))return null
+    const info=courseCatalog.find(c=>c.id===course)
+    if(!info)return null
+    const card=libraryCatalog.find(c=>c.course===course)
+    const current=card?db.prepare('SELECT title,visible FROM theory_courses WHERE id=?').get(card.id):null
+    if(current&&!current.visible)return null
+    return {...info,title:current?.title||info.title}
+  },rankingCatalog)
   const garden = createGarden(db,rankingCatalog)
-  const shop = createShop(db)
+  const rankingRewards = createRankingRewards(db,rankingLessons)
+  const shop = createShop(db,rankingRewards)
   const proClaims = createProClaims(db,notifyProGranted)
   const gifts = createGiftCampaigns(db,notifyProGranted)
   const communityMissions = createCommunityMissions(db)
+  const promoCodes=createPromoCodes(db)
+  mergeThinkingCourses(db)
   return {
     worldEvents: createWorldEvents(db),
     communityMissions,
+    promoCodes,
     proClaims,
     gifts,
     garden(userId) {return garden.sync(userId)},
@@ -276,6 +333,7 @@ export function createStore(path) {
 
     db,
     listNotifications({admin = false, page = 1, readThrough = 0, unreadOnly = false, userId} = {}) {
+      rankingRewards.settle()
       const role = userId ? db.prepare('SELECT role FROM users WHERE id=? AND disabled=0').get(userId)?.role : null
       const audience = role === 'admin' ? 'admin' : role === 'student' ? 'pro' : role === 'guest' ? 'free' : 'visitor'
       const visibility = "published_at IS NOT NULL AND ((recipient_user_id IS NULL AND (audience='all' OR audience=?)) OR recipient_user_id=?)"
@@ -286,7 +344,7 @@ export function createStore(path) {
       const parameters = admin ? [] : [audience, recipient, ...(unreadOnly ? [readThrough,recipient] : [])]
       const total = db.prepare('SELECT COUNT(*) AS n FROM notifications ' + where).get(...parameters).n
       const items = db.prepare(`SELECT ${admin ? '(SELECT COUNT(*) FROM notification_views v WHERE v.notification_id=notifications.id) AS readCount,' : ''} id,title,body,link,cta_label AS ctaLabel,audience,published_at AS publishedAt,created_at AS createdAt,updated_at AS updatedAt FROM notifications ${where}
-        ORDER BY COALESCE(published_at,created_at) DESC,id LIMIT 20 OFFSET ?`).all(...parameters, (page - 1) * 20).map(item => ({...item, read:item.publishedAt !== null && (item.publishedAt <= readThrough || viewed.has(item.id))}))
+        ORDER BY COALESCE(published_at,created_at) DESC,id LIMIT 20 OFFSET ?`).all(...parameters, (page - 1) * 20).map(item => {const reward=recipient?rankingRewards.forNotification(item.id,recipient):null;return {...item,...(reward?{reward}:{}),read:item.publishedAt !== null && (item.publishedAt <= readThrough || viewed.has(item.id))}})
       const unreadCount = db.prepare(`SELECT COUNT(*) AS n FROM notifications WHERE ${visibility} AND ${unreadCondition}`).get(audience,recipient,readThrough,recipient).n
       const latestPublishedAt = db.prepare('SELECT value FROM notification_clock WHERE id=1').get().value
       return {items,total,page,pageSize:20,unreadCount,latestPublishedAt}
@@ -345,7 +403,13 @@ export function createStore(path) {
     deleteResource(id) { return db.prepare('DELETE FROM resources WHERE id=?').run(id).changes > 0 },
     expireProMemberships(now = Date.now()) {
       db.prepare("UPDATE users SET role='guest',plus_expires_at=NULL,updated_at=? WHERE role='plus' AND plus_expires_at<=?").run(now,now)
-      return db.prepare("UPDATE users SET role='guest',updated_at=? WHERE role='student' AND pro_expires_at IS NOT NULL AND pro_expires_at<=?").run(now,now).changes
+      const changed=db.prepare("UPDATE users SET role=CASE WHEN plus_expires_at>? THEN 'plus' ELSE 'guest' END,updated_at=? WHERE role='student' AND pro_expires_at IS NOT NULL AND pro_expires_at<=?").run(now,now,now).changes
+      this.promoCodes.restoreMemberships(now)
+      db.prepare(`UPDATE course_enrollments SET status='approved',reviewed_at=?,reviewed_by=NULL
+        WHERE status='pending' AND course LIKE 'elearning/%' AND user_id IN (
+          SELECT id FROM users WHERE disabled=0 AND (role='admin' OR (role='student' AND (pro_expires_at IS NULL OR pro_expires_at>?)))
+        )`).run(now,now)
+      return changed
     },
     cleanup(now = Date.now()) {
       this.expireProMemberships(now)
@@ -405,7 +469,7 @@ export function createStore(path) {
           const added = db.prepare('INSERT OR IGNORE INTO earned_badges(user_id,id,name,detail) VALUES(?,?,?,?)').run(userId,id,name,detail).changes
           if (added) {
             const now=Date.now(), publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
-            db.prepare('INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)').run(randomUUID(),`Huy hiệu mới: ${name}`,`Chúc mừng bạn đã mở khóa huy hiệu “${name}”! ${detail}. Mỗi nỗ lực đều xứng đáng được ghi nhận.`,'/profile','Xem huy hiệu','all',userId,publishedAt,now,now)
+            db.prepare('INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)').run(randomUUID(),`Huy hiệu mới: ${name}`,`Chúc mừng bạn đã mở khóa huy hiệu “${name}”! ${detail}. Mỗi nỗ lực đều xứng đáng được ghi nhận.`,'/profile#badges','Xem huy hiệu','all',userId,publishedAt,now,now)
           }
           db.exec('COMMIT')
         } catch (error) {db.exec('ROLLBACK');throw error}
@@ -435,12 +499,17 @@ export function createStore(path) {
       garden.sync(userId,now)
       return {today, current:run, longest, total:days.length, days}
     },
+    monthlyAttendance:createMonthlyAttendance(db),
     shop,
+    rankingRewards,
+    learningActivity,
+    streakGoals:createStreakGoals(db,publicMemberId,shop.frame),
     session(sessionToken, now = Date.now()) {
       this.expireProMemberships(now)
       if (!sessionToken) return null
-      return db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame FROM sessions
+      const account = db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame,(SELECT background FROM shop_backgrounds WHERE user_id=users.id) AS profileBackground FROM sessions
         JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ? AND users.disabled=0`).get(hash(sessionToken), now) ?? null
+      return account?{...account,avatarFrame:shop.frame(account.id,now)}:null
     },
     libraryCourses() {
       const rows = new Map(db.prepare('SELECT id,title,description,level,tag,visible,sort_order AS sortOrder,group_id,graphic,updated_at AS updatedAt FROM theory_courses').all().map(row=>[row.id,row]))
@@ -499,17 +568,31 @@ export function createStore(path) {
     hasCourseAccess(user, course) {
       this.expireProMemberships()
       if(user)user={...user,role:db.prepare('SELECT role FROM users WHERE id=? AND disabled=0').get(user.id)?.role}
+      if (isAdminOnlyCourse(course)) return user?.role==='admin'
+      if(user?.role&&this.promoCodes.hasCourseAccess(user.id,course))return true
       if (requiresProAccount(course) && !hasCourseTier(user?.role, course)) return false
       if (isAdminOnlyCourse(course)) return user?.role==='admin'
+      if(course==='theory/domain-knowledge'&&user?.role==='admin')return true
       return Boolean(user && db.prepare("SELECT 1 FROM course_enrollments WHERE user_id = ? AND course = ? AND status = 'approved'").get(user.id, course))
     },
     hasAnyCourseAccess(userId) {
-      return Boolean(db.prepare("SELECT 1 FROM course_enrollments WHERE user_id = ? AND status = 'approved' LIMIT 1").get(userId))
+      return this.promoCodes.courseGrants(userId).length>0 || Boolean(db.prepare("SELECT 1 FROM course_enrollments WHERE user_id = ? AND status = 'approved' LIMIT 1").get(userId))
     },
     enrollments(userId) {
-      return db.prepare('SELECT course, enrolled_at AS enrolledAt, status, reviewed_at AS reviewedAt, zalo_phone AS zaloPhone FROM course_enrollments WHERE user_id = ? ORDER BY enrolled_at DESC, course').all(userId).map(presentEnrollment)
+      const existing=db.prepare('SELECT course, enrolled_at AS enrolledAt, status, reviewed_at AS reviewedAt, zalo_phone AS zaloPhone FROM course_enrollments WHERE user_id = ? ORDER BY enrolled_at DESC, course').all(userId).map(presentEnrollment)
+      const grants=this.promoCodes.courseGrants(userId),courses=new Set(grants.map(g=>g.course))
+      return [...grants,...existing.filter(e=>!courses.has(e.course))]
     },
-    enroll(userId, course, zaloPhone = null, availability = null) {
+    referralLink(userId, course) {
+      const info = this.coursePolicies().find(item => item.id === course)
+      if (!info || course.startsWith('classes/') || isAdminOnlyCourse(course)) return null
+      db.prepare('INSERT INTO course_referral_links(code,user_id,course,created_at) VALUES(?,?,?,?) ON CONFLICT(user_id,course) DO NOTHING').run(token(),userId,course,Date.now())
+      const {code} = db.prepare('SELECT code FROM course_referral_links WHERE user_id=? AND course=?').get(userId,course)
+      const {count} = db.prepare("SELECT COUNT(*) AS count FROM course_referrals r JOIN course_referral_links l ON l.code=r.code JOIN course_enrollments e ON e.user_id=r.user_id AND e.course=r.course WHERE l.user_id=? AND r.course=? AND e.status='approved'").get(userId,course)
+      const {total} = db.prepare("SELECT COUNT(*) AS total FROM course_referrals r JOIN course_referral_links l ON l.code=r.code JOIN course_enrollments e ON e.user_id=r.user_id AND e.course=r.course WHERE l.user_id=? AND e.status='approved'").get(userId)
+      return {code, path:info.path, count, total}
+    },
+    enroll(userId, course, zaloPhone = null, availability = null, referral = null) {
       this.expireProMemberships()
       db.exec('BEGIN IMMEDIATE')
       try {
@@ -518,15 +601,20 @@ export function createStore(path) {
         if (!policy) throw new Error('UNKNOWN_COURSE')
         const role = db.prepare('SELECT role FROM users WHERE id = ?').get(userId)?.role
         if (requiresProAccount(course) && !hasCourseTier(role, course)) throw new Error('PRO_REQUIRED')
-        const proAccess = !course.startsWith('elearning/') && !course.startsWith('classes/') && !isAdminOnlyCourse(course) && (['plus','student','admin'].includes(role))
+        const proAccess = !course.startsWith('classes/') && !isAdminOnlyCourse(course) && hasCourseTier(role,course)
         const status = (course.startsWith('elearning/') || policy.mode === 'approval') && !proAccess ? 'pending' : 'approved'
         db.prepare(`INSERT INTO course_enrollments (user_id, course, enrolled_at, status, zalo_phone, availability) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, course) DO UPDATE SET status = CASE WHEN ? THEN 'approved' ELSE course_enrollments.status END, zalo_phone = COALESCE(NULLIF(course_enrollments.zalo_phone, ''), excluded.zalo_phone), availability = COALESCE(excluded.availability, course_enrollments.availability)`).run(userId, course, Date.now(), status, zaloPhone, availability, proAccess ? 1 : 0)
         const enrollment = db.prepare('SELECT course, enrolled_at AS enrolledAt, status, reviewed_at AS reviewedAt, zalo_phone AS zaloPhone FROM course_enrollments WHERE user_id = ? AND course = ?').get(userId, course)
         if (!previous) {
+          if (typeof referral === 'string' && referral.length <= 100) {
+            const link = db.prepare("SELECT code FROM course_referral_links WHERE code=? AND (course=? OR (?='theory/data-driven' AND course='theory/data-mindset')) AND user_id<>?").get(referral,course,course,userId)
+            if (link) db.prepare('INSERT OR IGNORE INTO course_referrals(user_id,course,code,created_at) VALUES(?,?,?,?)').run(userId,course,link.code,Date.now())
+          }
+          learningActivity.enrolled(userId,course)
           if(enrollment.status==='pending'||course.startsWith('classes/'))notifyEnrollmentPending(course,userId)
           if(course.startsWith('classes/')){
-            const info=courseCatalog.find(item=>item.id===course)
-            db.prepare('INSERT INTO zoom_enrollment_emails(id,user_id,course,enrolled_at,payload,created_at) VALUES(?,?,?,?,?,?)').run(randomUUID(),userId,course,enrollment.enrolledAt,JSON.stringify({courseTitle:info.title,coursePath:info.path,scheduleLabel:info.scheduleLabel||'',timeLabel:info.timeLabel||''}),Date.now())
+            const info=applyClassOffer(this.coursePolicies().find(item=>item.id===course),enrollment.enrolledAt)
+            db.prepare('INSERT INTO zoom_enrollment_emails(id,user_id,course,enrolled_at,payload,created_at) VALUES(?,?,?,?,?,?)').run(randomUUID(),userId,course,enrollment.enrolledAt,JSON.stringify({courseTitle:info.title,coursePath:info.path,pricing:info.pricing,priceVnd:info.priceVnd,tuitionCapturedAt:enrollment.enrolledAt}),Date.now())
           }
         }
         db.exec('COMMIT')
@@ -577,9 +665,9 @@ export function createStore(path) {
       const courses = this.coursePolicies()
       const popular = new Set([...courses].sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, 3).filter(course => (counts.get(course.id) ?? 0) >= 50).map(course => course.id))
       const avatars = new Map()
-      const rows = db.prepare(`SELECT course, image FROM (
+      const rows = db.prepare(`${effectiveEnrollments} SELECT course, image FROM (
         SELECT e.course, u.image, ROW_NUMBER() OVER (PARTITION BY e.course ORDER BY e.enrolled_at DESC, u.id) AS position
-        FROM course_enrollments e JOIN users u ON u.id = e.user_id
+        FROM effective_enrollments e JOIN users u ON u.id = e.user_id
         WHERE e.status = 'approved' AND u.image LIKE 'https://%'
       ) WHERE position <= 3`).all()
       for (const row of rows) {
@@ -594,7 +682,7 @@ export function createStore(path) {
       return courses.map(course => ({...applyClassOffer(course), participantCount: counts.get(course.id) ?? 0, isPopular: popular.has(course.id), participantAvatars: avatars.get(course.id) ?? []}))
     },
     enrollmentCounts() {
-      return db.prepare("SELECT course, COUNT(*) AS count, SUM(status = 'pending') AS pending, SUM(status = 'approved') AS approved, SUM(status = 'rejected') AS rejected FROM course_enrollments GROUP BY course").all()
+      return db.prepare(`${effectiveEnrollments} SELECT course, COUNT(*) AS count, SUM(status = 'pending') AS pending, SUM(status = 'approved') AS approved, SUM(status = 'rejected') AS rejected FROM effective_enrollments GROUP BY course`).all()
     },
     pendingEnrollments(search = '', page = 1, course = '') {
       const filter = '%' + search.replace(/[\\%_]/g, value => '\\' + value) + '%'
@@ -604,45 +692,46 @@ export function createStore(path) {
       const requests = db.prepare(`SELECT u.id, u.name, u.email, u.role, e.zalo_phone AS zaloPhone, e.availability, e.course, e.enrolled_at AS enrolledAt ${where}
         ORDER BY e.enrolled_at ASC, e.course, u.id LIMIT 50 OFFSET ?`).all(course, course, filter, filter, (page - 1) * 50)
         .map(row => ({...row, courseTitle: titles.get(row.course) ?? row.course}))
-      const counts = new Map(this.enrollmentCounts().map(row => [row.course, row.pending]))
+      const counts = new Map(db.prepare("SELECT course, COUNT(*) AS pending FROM course_enrollments WHERE status='pending' GROUP BY course").all().map(row => [row.course, row.pending]))
       const courses = this.coursePolicies().map(item => ({id: item.id, title: item.title, kind: item.kind, pending: counts.get(item.id) ?? 0}))
         .filter(item => item.pending > 0 || item.id === course)
       return {requests, total, page, pageSize: 50, courses}
     },
     enrolledLearners(course, search = '', page = 1, status = 'all') {
       const filter = '%' + search.replace(/[\\%_]/g, value => '\\' + value) + '%'
-      const where = "FROM course_enrollments e JOIN users u ON u.id = e.user_id WHERE e.course = ? AND (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\') AND (? = 'all' OR e.status = ?)"
+      const where = "FROM effective_enrollments e JOIN users u ON u.id = e.user_id WHERE e.course = ? AND (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\') AND (? = 'all' OR e.status = ?)"
       const args = [course, filter, filter, status, status]
-      const total = db.prepare('SELECT COUNT(*) AS total ' + where).get(...args).total
-      const learners = db.prepare(`SELECT u.id, u.name, u.email, u.role, e.zalo_phone AS zaloPhone, e.availability, e.enrolled_at AS enrolledAt, e.status, e.reviewed_at AS reviewedAt,
+      const total = db.prepare(effectiveEnrollments + ' SELECT COUNT(*) AS total ' + where).get(...args).total
+      const learners = db.prepare(`${effectiveEnrollments} SELECT u.id, u.name, u.email, u.role, e.zalo_phone AS zaloPhone, e.availability, e.enrolled_at AS enrolledAt, e.status, e.reviewed_at AS reviewedAt,
         (SELECT MAX(p.updated_at) FROM learning_progress p WHERE p.user_id = u.id AND p.course = e.course) AS lastStudiedAt,
         (SELECT COUNT(*) FROM learning_progress p WHERE p.user_id = u.id AND p.course = e.course AND p.completed = 1) AS completedLessons
         ${where} ORDER BY e.enrolled_at DESC, u.id LIMIT 50 OFFSET ?`).all(...args, (page - 1) * 50)
       return { learners, total, page, pageSize: 50 }
     },
     progress(userId) {
-      return db.prepare('SELECT course, lesson, code, completed, updated_at AS updatedAt FROM learning_progress WHERE user_id = ? ORDER BY updated_at DESC').all(userId).map(row => ({ ...row, completed: Boolean(row.completed) }))
+      return db.prepare('SELECT course, lesson, code, completed, completed_at AS completedAt, updated_at AS updatedAt FROM learning_progress WHERE user_id = ? ORDER BY updated_at DESC').all(userId).map(row => ({ ...row, completed: Boolean(row.completed) }))
     },
     saveProgress(userId, value) {
+      const wasCompleted=db.prepare('SELECT completed FROM learning_progress WHERE user_id=? AND course=? AND lesson=?').get(userId,value.course,value.lesson)?.completed
       db.prepare(`INSERT INTO learning_progress (user_id, course, lesson, code, completed, updated_at, completed_at) VALUES (?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id, course, lesson) DO UPDATE SET
         code=COALESCE(excluded.code, learning_progress.code),
         completed=MAX(learning_progress.completed, excluded.completed), updated_at=excluded.updated_at,
         completed_at=COALESCE(learning_progress.completed_at, excluded.completed_at)`).run(userId, value.course, value.lesson, value.code ?? null, value.completed ? 1 : 0, Date.now(), value.completed ? Date.now() : null)
-      if (value.completed) {this.awardBadges(userId);garden.sync(userId)}
+      if (value.completed) {this.awardBadges(userId);garden.sync(userId);if(!wasCompleted&&rankingCatalog[value.course]?.includes(value.lesson))learningActivity.completed(userId,value.course)}
     },
     practiceLeaderboard(currentUserId, course) {
       const lessons = rankingCatalog[course] ?? []
       const rows = db.prepare(`WITH scores AS (
         SELECT u.id,u.name,u.image,SUM(p.completed=1) AS completed
         FROM users u JOIN learning_progress p ON p.user_id=u.id
-        WHERE u.disabled=0 AND p.course=? AND p.lesson IN (SELECT value FROM json_each(?))
+        WHERE u.disabled=0 AND u.role<>'admin' AND p.course=? AND p.lesson IN (SELECT value FROM json_each(?))
         GROUP BY u.id
       ), ranked AS (
         SELECT *,completed*${experienceRules.practice} AS points,RANK() OVER (ORDER BY completed DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY completed DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
       ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(course,JSON.stringify(lessons),currentUserId)
-      const present = row => ({memberId:publicMemberId(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
+      const present = row => ({memberId:publicMemberId(row.id),avatarFrame:shop.frame(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
       return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:experienceRules.practice}
     },
     memberProfile(id) {
@@ -651,18 +740,20 @@ export function createStore(path) {
       const lessons=db.prepare('SELECT course,lesson FROM learning_progress WHERE user_id=? AND completed=1').all(user.id).filter(p=>rankingCatalog[p.course]?.includes(p.lesson))
       const xp=lessons.reduce((sum,p)=>sum+(p.course.startsWith('practice/')?experienceRules.practice:experienceRules.knowledge),0)
       const earned=db.prepare('SELECT COALESCE(SUM(CASE WHEN amount>0 THEN amount ELSE 0 END),0) AS n FROM garden_coin_events WHERE user_id=?').get(user.id).n
-      return {member:{id:publicMemberId(user.id),name:user.name,image:user.image?.startsWith('https://')?user.image:null,...(shop.frame(user.id)?{avatarFrame:shop.frame(user.id)}:{}),xp,level:levelFromXP(xp),completed:lessons.length,earned},garden:garden.visit(user.id)}
+      return {member:{...(shop.background(user.id)?{profileBackground:shop.background(user.id)}:{}),id:publicMemberId(user.id),name:user.name,image:user.image?.startsWith('https://')?user.image:null,...(shop.frame(user.id)?{avatarFrame:shop.frame(user.id)}:{}),xp,level:levelFromXP(xp),completed:lessons.length,earned},garden:garden.visit(user.id)}
     },
-    wealthLeaderboard(currentUserId) {
+    wealthLeaderboard(currentUserId, period = 'all', now = Date.now()) {
+      const { start, end } = rankingPeriod(period, now)
       const rows=db.prepare(`WITH scores AS (
         SELECT u.id,u.name,u.image,COALESCE(SUM(CASE WHEN e.amount>0 THEN e.amount ELSE 0 END),0) AS points
-        FROM users u LEFT JOIN garden_coin_events e ON e.user_id=u.id WHERE u.disabled=0 GROUP BY u.id
+        FROM users u LEFT JOIN garden_coin_events e ON e.user_id=u.id AND e.created_at>=? AND e.created_at<? WHERE u.disabled=0 AND u.role<>'admin' GROUP BY u.id
+        HAVING (? != 'previous-week' OR SUM(CASE WHEN e.amount>0 THEN 1 ELSE 0 END)>0)
       ), ranked AS (
         SELECT *,RANK() OVER (ORDER BY points DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
-      ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(currentUserId)
-      const present=row=>({memberId:publicMemberId(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://')?row.image:null,points:row.points,isCurrentUser:row.id===currentUserId})
-      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total??0,metric:'dua-earned',period:'all'}
+      ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(start,end,period,currentUserId)
+      const present=row=>({memberId:publicMemberId(row.id),avatarFrame:shop.frame(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://')?row.image:null,points:row.points,isCurrentUser:row.id===currentUserId})
+      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total??0,metric:'dua-earned',period,periodStart:start,periodEnd:end}
     },
     leaderboard(currentUserId, subject = 'all', period = 'all', now = Date.now()) {
       const { start, end } = rankingPeriod(period, now)
@@ -675,7 +766,7 @@ export function createStore(path) {
           COALESCE(SUM(CASE WHEN p.lesson IS NULL THEN 0 WHEN p.course LIKE 'practice/%' THEN ? ELSE ? END),0) AS points,
           SUM(CASE WHEN p.course IN ('practice/sql','practice/sql-advanced') THEN 1 ELSE 0 END) AS sqlCompleted,
           SUM(CASE WHEN p.course IN ('practice/python','practice/python-data-analyst','practice/python-thinking','practice/python-visualization') THEN 1 ELSE 0 END) AS pythonCompleted
-        FROM users u LEFT JOIN eligible p ON p.user_id=u.id GROUP BY u.id
+        FROM users u LEFT JOIN eligible p ON p.user_id=u.id WHERE u.disabled=0 AND u.role<>'admin' GROUP BY u.id
         HAVING (? NOT IN ('previous-week','previous-month') OR COUNT(p.lesson)>0)
       ), levels AS (
         SELECT *,learning_level(points) AS level FROM scores
@@ -683,7 +774,7 @@ export function createStore(path) {
         SELECT *,RANK() OVER (ORDER BY level DESC,points DESC) AS rank,
           ROW_NUMBER() OVER (ORDER BY level DESC,points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM levels
       ) SELECT * FROM ranked WHERE position<=? OR id=? ORDER BY position`).all(JSON.stringify(rankingLessons),start,end,subject,subject,subject,subject,experienceRules.practice,experienceRules.knowledge,period,limit,currentUserId)
-      const present = row => ({ memberId:publicMemberId(row.id), rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
+      const present = row => ({ memberId:publicMemberId(row.id),avatarFrame:shop.frame(row.id), rank: row.rank, name: row.name, image: row.image?.startsWith('https://') ? row.image : null, points: row.points, xp:row.points, level:row.level, completed: row.completed,
         sqlCompleted: row.sqlCompleted, pythonCompleted: row.pythonCompleted, isCurrentUser: row.id === currentUserId })
       return { entries: rows.filter(row => row.position <= limit).map(present),
         currentUser: rows.find(row => row.id === currentUserId) ? present(rows.find(row => row.id === currentUserId)) : null,

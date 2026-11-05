@@ -1,7 +1,8 @@
 import proOnlyCourses from '../server/pro-only-courses.json'
 export const isProOnlyCourse = (course:string) => proOnlyCourses.includes(course) || course.startsWith('elearning/')
 import upcomingDomainCourses from '../server/upcoming-domain-courses.json'
-export const isUpcomingDomainCourse = (course:string) => upcomingDomainCourses.includes(course)
+const upcomingDomainCourseIds = new Set<string>(upcomingDomainCourses)
+export const isUpcomingDomainCourse = (course:string) => upcomingDomainCourseIds.has(course)
 import adminOnlyCourses from '../server/admin-only-courses.json'
 export const isAdminOnlyCourse = (course:string) => adminOnlyCourses.includes(course)
 import catalog from '../server/course-catalog.json'
@@ -11,4 +12,6 @@ export function courseForPath(path: string) {
 }
 export const enrollmentIntentKey = 'datalab-enrollment-intent'
 
-export const hasCourseTier = (role: string | undefined, course: string) => role === 'admin' || role === 'student' || (role === 'plus' && (course.startsWith('theory/') || course.startsWith('practice/')))
+export {hasCourseTier} from './courseMembership.mjs'
+import {hasCourseTier} from './courseMembership.mjs'
+export const memberCourseLabel=(course:string)=>hasCourseTier('plus',course)?'Miễn phí cho Plus và Pro':'Dành riêng cho DataLab Pro'

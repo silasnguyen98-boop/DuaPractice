@@ -1,0 +1,499 @@
+{
+  "tables": [
+    {
+      "name": "customers",
+      "meaning": "Khách hàng mô phỏng, không có thông tin cá nhân thật",
+      "fields": [
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_code",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "full_name",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "date_of_birth",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "gender",
+          "type": "VARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "id_number",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(80)",
+          "key": ""
+        },
+        {
+          "name": "address",
+          "type": "NVARCHAR(120)",
+          "key": ""
+        },
+        {
+          "name": "customer_segment",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "join_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "credit_profiles",
+      "meaning": "Tối đa một hồ sơ hiện tại mỗi khách hàng",
+      "fields": [
+        {
+          "name": "profile_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK/UNIQUE",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "annual_income",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "employment_type",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "credit_score",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "risk_grade",
+          "type": "VARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "created_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "updated_date",
+          "type": "DATE",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loans",
+      "meaning": "Khoản vay; original_amount là hạn mức gốc được duyệt",
+      "fields": [
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "customers.customer_id"
+        },
+        {
+          "name": "branch_id",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "loan_code",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "loan_product",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "loan_purpose",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "approval_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "disbursement_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "original_amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "interest_rate",
+          "type": "DECIMAL(9,6)",
+          "key": ""
+        },
+        {
+          "name": "loan_term_months",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loan_disbursements",
+      "meaning": "Từng đợt giải ngân thực tế; có thể có đợt tương lai",
+      "fields": [
+        {
+          "name": "disbursement_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "disbursement_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "disbursement_amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "method",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "reference_no",
+          "type": "VARCHAR(40)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loan_payment_schedule",
+      "meaning": "Kỳ trả nợ, số phải thu gốc/lãi/phí",
+      "fields": [
+        {
+          "name": "schedule_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "installment_no",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "due_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "principal_due",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "interest_due",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "fee_due",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "total_due",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loan_payments",
+      "meaning": "Từng lần thanh toán, phân bổ về kỳ trả nợ",
+      "fields": [
+        {
+          "name": "payment_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "schedule_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loan_payment_schedule.schedule_id"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "payment_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "payment_amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "principal_paid",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "interest_paid",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "fee_paid",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "reference_no",
+          "type": "VARCHAR(40)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "collaterals",
+      "meaning": "Tài sản bảo đảm, giá trị và ngày định giá",
+      "fields": [
+        {
+          "name": "collateral_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "collateral_type",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "asset_type",
+          "type": "VARCHAR(30)",
+          "key": ""
+        },
+        {
+          "name": "asset_description",
+          "type": "NVARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "asset_value",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "valuation_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "valuation_unit",
+          "type": "VARCHAR(40)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loan_balance_daily",
+      "meaning": "Snapshot dư nợ gốc và lãi phát sinh trong ngày",
+      "fields": [
+        {
+          "name": "balance_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "balance_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "opening_principal",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "principal_increase",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "principal_decrease",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "closing_principal",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "interest_accrued",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "days_past_due",
+          "type": "INT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "loan_risk_history",
+      "meaning": "Lịch sử đánh giá khoản vay; chỉ status VALID có hiệu lực",
+      "fields": [
+        {
+          "name": "risk_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "loan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "loans.loan_id"
+        },
+        {
+          "name": "as_of_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "days_past_due",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "delinquency_bucket",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "risk_grade",
+          "type": "VARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "provision_amount",
+          "type": "DECIMAL(18,2)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "relations": [
+    "customers.customer_id (1) → credit_profiles.customer_id (0..1)",
+    "customers.customer_id (1) → loans.customer_id (N)",
+    "loans.loan_id (1) → loan_disbursements.loan_id (N)",
+    "loans.loan_id (1) → loan_payment_schedule.loan_id (N)",
+    "loan_payment_schedule.schedule_id (1) → loan_payments.schedule_id (N)",
+    "loans.loan_id (1) → loan_payments.loan_id (N)",
+    "loans.loan_id (1) → collaterals.loan_id (N)",
+    "loans.loan_id (1) → loan_balance_daily.loan_id (N)",
+    "loans.loan_id (1) → loan_risk_history.loan_id (N)"
+  ],
+  "conventions": "Dữ liệu và định danh hoàn toàn mô phỏng. Mốc báo cáo 31/03/2026, cutoff loại trừ 01/04/2026. Mọi số tiền VND; interest_rate là tỷ lệ/năm, annual_income là thu nhập năm. original_amount là số được duyệt, không đồng nghĩa đã giải ngân. loan_disbursements là các đợt thực tế: chỉ lấy disbursement_date trước cutoff; loans.disbursement_date là ngày đợt đầu và có thể NULL. branch_id là mã phân nhóm, không có bảng branches trong mô hình. Một khách có tối đa một credit_profiles (có thể chưa có); risk_grade hồ sơ khách khác risk_grade khoản vay. payment_amount=principal_paid+interest_paid+fee_paid, chỉ SUCCESS trước cutoff được ghi nhận; FAILED/REVERSED và khoản thanh toán tương lai không giảm nghĩa vụ. total_due=principal_due+interest_due+fee_due. Khoản thanh toán phải có cùng loan_id với schedule_id. Trạng thái loans/schedule là snapshot hiện tại; không dùng để suy ra quá hạn lịch sử. Quá hạn tái tính: ngày đến hạn cũ nhất còn thiếu tiền tổng gốc+lãi+phí, DPD=max(ngày báo cáo-due_date,0). Lịch trả nợ có cả các kỳ tương lai. interest_accrued là lãi phát sinh từng ngày, không phải lũy kế. Dư nợ dùng snapshot closing_principal đúng ngày được yêu cầu. Rủi ro lịch sử: lấy bản ghi VALID mới nhất có as_of_date<=ngày báo cáo; loại VOID và bản ghi tương lai, không thay thiếu bằng DPD=0. Ngưỡng DPD>=90 là định nghĩa NPL nội bộ cho bài mô phỏng, không khẳng định quy định pháp lý hay phân loại nợ thực tế. provision_amount là số dự phòng đã ghi nhận trong snapshot, không tự suy từ bảng tỷ lệ pháp lý. Tài sản dùng ACTIVE và valuation_date<=mốc, không suy ngược giá tương lai. Không trộn dư nợ hiện tại với tổng tiền phải thu cả hợp đồng."
+}

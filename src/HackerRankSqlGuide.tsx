@@ -1,3 +1,4 @@
+import useEditableLessons from './useEditableLessons'
 import {TheoryProgress} from './LearningProgress'
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Target } from 'lucide-react'
@@ -49,7 +50,8 @@ export default function HackerRankSqlGuide({ backLink, onLanguage, onSection }: 
   const advancedOnly = window.location.pathname.endsWith('hackerrank-sql-advanced')
   const course = advancedOnly ? 'certification/hackerrank-sql-advanced' : 'certification/hackerrank-sql'
   const basicOnly = !advancedOnly
-  const lessons = advancedOnly ? allLessons.filter(lesson=>lesson.round === 'intermediate') : basicOnly ? allLessons.filter(lesson=>lesson.round === 'basic') : allLessons
+  const editedLessons=useEditableLessons(course,allLessons)
+  const lessons = advancedOnly ? editedLessons.filter(lesson=>lesson.round === 'intermediate') : basicOnly ? editedLessons.filter(lesson=>lesson.round === 'basic') : editedLessons
   const guidePath = advancedOnly ? baseGuidePath+'-advanced' : baseGuidePath + (basicOnly ? '?level=basic' : '')
   const lessonUrl = (id:string) => `${guidePath}${basicOnly ? '&' : '?'}lesson=${encodeURIComponent(id)}`
   const [selectedId, setSelectedId] = useState(readLesson)
@@ -92,7 +94,7 @@ export default function HackerRankSqlGuide({ backLink, onLanguage, onSection }: 
         <p className="tutorial-dialect">Các ví dụ dùng cú pháp SQL Server. Khi luyện trên HackerRank, hãy chọn hệ quản trị tương ứng; TOP, IIF, ký tự [ ] trong LIKE và các hàm ngày tháng có thể khác giữa các hệ.</p>
         {active.id === 'basic-1' && <p className="tutorial-dialect">Dùng TOP cùng ORDER BY nếu cần lấy các dòng theo thứ tự xác định. Khi chưa có ORDER BY, thứ tự trả về không được bảo đảm.</p>}
         {active.id === 'intermediate-3' && <p className="tutorial-dialect">ORDER BY trong OVER xác định cách tính, còn ORDER BY ở cuối truy vấn xác định thứ tự hiển thị. Với ROW_NUMBER, LAG và LEAD, thêm khóa phụ khi có giá trị đồng hạng để kết quả ổn định.</p>}
-        <LessonContent blocks={active.blocks}/>{(basicOnly || advancedOnly) && <TheoryProgress course={course} lesson={active.id}/>}
+        <LessonContent blocks={active.blocks}/>{(basicOnly || advancedOnly) && <TheoryProgress course={course} lesson={active.id} onComplete={() => { const next = lessons[activeIndex + 1]; if (next) navigate(next.id) }}/>}
         <section className="tutorial-check"><CheckCircle2 size={22}/><div><h2>Trước khi sang bài tiếp theo</h2><p>Tự viết lại một truy vấn trong bài, giải thích từng mệnh đề và thử đổi điều kiện. Hoàn thành các bài tập được liên kết trong nội dung trước khi chuyển tiếp.</p></div></section>
         <div className="tutorial-pagination"><a href={activeIndex > 0 ? lessonUrl(lessons[activeIndex - 1].id) : guidePath} onClick={event => linkClick(event, lessons[activeIndex - 1]?.id)}><ArrowLeft size={16}/>{activeIndex > 0 ? 'Bài trước' : 'Tổng quan'}</a>{activeIndex < lessons.length - 1 ? <a href={lessonUrl(lessons[activeIndex + 1].id)} onClick={event => linkClick(event, lessons[activeIndex + 1].id)}>Bài tiếp theo<ArrowRight size={16}/></a> : <a href={`https://www.hackerrank.com/skills-verification/sql_${basicOnly ? 'basic' : 'intermediate'}`} target="_blank" rel="noopener noreferrer">{basicOnly ? 'Thi SQL Basic' : 'Thi SQL Intermediate'}<ArrowUpRight size={16}/></a>}</div>
       </> : <>

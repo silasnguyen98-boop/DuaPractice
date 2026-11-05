@@ -8,3 +8,9 @@
 .marketing-download:focus-visible{outline:2px solid var(--thinking-accent);outline-offset:4px}
 @media(max-width:650px){.marketing-flow{grid-template-columns:1fr}.marketing-flow li{flex-direction:row;align-items:center}.marketing-flow li>span{flex-shrink:0}.marketing-flow li:not(:last-child)::after{content:'↓';right:22px;top:auto;bottom:-16px}.marketing-visual .thinking-funnel-heading{font-size:12px}}
 .marketing-classroom .thinking-prose>p{overflow-wrap:anywhere}
+
+.marketing-terms,.marketing-self-check{margin:28px 0;padding:20px;border:1px solid #d8e5d6;border-radius:8px;background:#f6faf3}
+.marketing-terms h2,.marketing-self-check h2{font-size:18px;line-height:1.5;margin:0 0 14px;color:#2a5239}
+.marketing-terms dl{margin:0;display:grid;gap:14px}.marketing-terms dt{font-weight:650;font-size:14px;color:#30583e}.marketing-terms dd{margin:4px 0 0;font-size:14px;line-height:1.85;color:#485b4d}
+.marketing-self-check p{font-size:14px;line-height:1.9;color:#485b4d;overflow-wrap:anywhere}.marketing-self-check details{border-top:1px solid #d8e5d6;padding:12px 0}.marketing-self-check summary{cursor:pointer;font-size:14px;font-weight:600;line-height:1.7;color:#2f654a}.marketing-self-check summary:focus-visible{outline:2px solid #2f7d4b;outline-offset:4px}
+@media(max-width:600px){.marketing-terms,.marketing-self-check{padding:16px}}

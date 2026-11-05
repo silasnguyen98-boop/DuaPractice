@@ -5,6 +5,7 @@ export const membershipBenefits=[
  {name:'Tham gia cộng đồng chung',free:true},
  {name:'Mở tất cả các lớp tự học',free:false,plus:true},
  {name:'Mở tất cả bài thực hành',free:false,plus:true},
+ {name:'Hướng dẫn luyện thi chứng chỉ',free:false,plus:true},
  {name:'Tham gia các lớp E-learning miễn phí',free:false},
  {name:'Workshop chuyên đề',free:false},
  {name:'Meetup & Networking',free:false},

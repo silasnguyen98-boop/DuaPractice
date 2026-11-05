@@ -175,3 +175,46 @@ test('garden snapshots expose authoritative time and enforce maturity at the exa
   assert.throws(()=>garden.action(owner.id,{type:'sell-animal',pet:pet.id,version:state.version},ready),/Không tìm thấy/)
  }finally{store.close()}
 })
+
+test('new farmers choose one free welcome pet, persisted across reloads and rejected on replay',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'dua-welcome-')),path=join(dir,'garden.sqlite')
+ let store=createStore(path)
+ try{
+  for(const species of ['cow','snake']){
+   const owner=user(store,`welcome-${species}`),before=store.garden(owner.id)
+   assert.equal(before.welcomeGift,'pending')
+   assert.throws(()=>act(store,owner.id,{type:'claim-welcome-gift',animal:'chicken'}),/chọn một chú bò/)
+   assert.equal(store.garden(owner.id).pets.length,0)
+   const state=act(store,owner.id,{type:'claim-welcome-gift',animal:species})
+   assert.equal(state.coins,before.coins)
+   assert.equal(state.welcomeGift,species)
+   assert.equal(state.pets.length,1)
+   assert.equal(state.pets[0].species,species)
+   assert.ok(Number.isFinite(state.pets[0].bornAt))
+   assert.equal(state.animals[species],1)
+   assert.equal(state.gardenPlots.meadow.pets[0].id,state.pets[0].id)
+   assert.equal(state.history.filter(item=>item.event==='welcome-gift').length,1)
+   assert.throws(()=>store.gardenAction(owner.id,{type:'claim-welcome-gift',animal:species,version:before.version}),/thay đổi/)
+   assert.throws(()=>act(store,owner.id,{type:'claim-welcome-gift',animal:species==='cow'?'snake':'cow'}),/đã nhận/)
+   store.close();store=createStore(path)
+   assert.equal(store.garden(owner.id).welcomeGift,species)
+   assert.deepEqual(store.garden(owner.id).pets,state.pets)
+  }
+ }finally{store.close();rmSync(dir,{recursive:true,force:true})}
+})
+
+test('gardens created before the welcome feature can claim their gift exactly once',()=>{
+ const store=createStore(':memory:')
+ try{
+  const owner=user(store,'old-farmer'),state=store.garden(owner.id)
+  delete state.welcomeGift
+  store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),owner.id)
+  assert.equal(store.garden(owner.id).welcomeGift,'pending')
+  const claimed=act(store,owner.id,{type:'claim-welcome-gift',animal:'cow'})
+  assert.equal(claimed.pets.length,1)
+  assert.equal(claimed.pets[0].species,'cow')
+  assert.equal(store.garden(owner.id).welcomeGift,'cow')
+  assert.throws(()=>act(store,owner.id,{type:'claim-welcome-gift',animal:'snake'}),/đã nhận/)
+  assert.equal(store.garden(owner.id).pets.length,1)
+ }finally{store.close()}
+})

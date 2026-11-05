@@ -1,10 +1,12 @@
 import {lessonXP,levelFromXP} from './experience.mjs'
-const dayAt=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)
+const dayFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'})
+const dayAt=now=>dayFormatter.format(now)
 export {dayAt}
 export function weekAt(now){const day=dayAt(now),date=new Date(`${day}T00:00:00Z`);date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);return date.toISOString().slice(0,10)}
 export function applyGardenProgression(db,userId,state,entries,now,reward,longest){
  const today=dayAt(now),week=weekAt(now)
- const lessons=db.prepare('SELECT course,lesson,completed_at FROM learning_progress WHERE user_id=? AND completed=1 AND completed_at IS NOT NULL').all(userId).filter(p=>entries.some(e=>e.course===p.course&&e.lesson===p.lesson))
+ const completed=new Set(entries.map(entry=>`${entry.course}:${entry.lesson}`))
+ const lessons=db.prepare('SELECT course,lesson,completed_at FROM learning_progress WHERE user_id=? AND completed=1 AND completed_at IS NOT NULL').all(userId).filter(p=>completed.has(`${p.course}:${p.lesson}`))
  for(const [days,label,apply] of [
   [3,'Chuỗi 3 ngày · +2 nước',()=>state.water+=2],
   [14,'Chuỗi 14 ngày · +2 hạt hồng',()=>state.seeds.rose+=2],
@@ -19,7 +21,8 @@ export function applyGardenProgression(db,userId,state,entries,now,reward,longes
   [30,'Học 30 phút · +1 hạt hướng dương',()=>state.seeds.sunflower++],
   [60,'Học 60 phút · rương vườn: +2 nước, +1 phân, +1 hạt hồng',()=>{state.water+=2;state.fertilizer++;state.seeds.rose++}],
  ])if(seconds>=minutes*60)reward(`study:${today}:${minutes}`,label,apply)
- const daily=lessons.filter(p=>dayAt(p.completed_at)===today),weekly=lessons.filter(p=>dayAt(p.completed_at)>=week)
+ const dated=lessons.map(lesson=>({...lesson,day:dayAt(lesson.completed_at)}))
+ const daily=dated.filter(p=>p.day===today),weekly=dated.filter(p=>p.day>=week)
  const missions=[
   {id:`daily:${today}:theory`,name:'Một bài lý thuyết hôm nay',value:daily.filter(p=>!p.course.startsWith('practice/')).length,goal:1,prize:'+2 nước',period:'daily',apply:()=>state.water+=2},
   {id:`daily:${today}:practice`,name:'Hai bài thực hành hôm nay',value:daily.filter(p=>p.course.startsWith('practice/')).length,goal:2,prize:'+1 hạt hồng',period:'daily',apply:()=>state.seeds.rose++},

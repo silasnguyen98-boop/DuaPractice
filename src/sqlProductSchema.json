@@ -1,0 +1,369 @@
+{
+  "tables": [
+    {
+      "name": "users",
+      "meaning": "Người dùng đăng ký",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "signup_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "country",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "acquisition_channel",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "signup_device",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "gender",
+          "type": "VARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "age",
+          "type": "INT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "sessions",
+      "meaning": "Phiên truy cập của người dùng",
+      "fields": [
+        {
+          "name": "session_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "users.user_id"
+        },
+        {
+          "name": "started_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "ended_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "device_type",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "os",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "browser",
+          "type": "VARCHAR(50)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "features",
+      "meaning": "Danh mục tính năng",
+      "fields": [
+        {
+          "name": "feature_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "feature_name",
+          "type": "VARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "feature_category",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "launch_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "plans",
+      "meaning": "Gói sản phẩm; monthly_price đã quy về một tháng",
+      "fields": [
+        {
+          "name": "plan_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "plan_name",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "monthly_price",
+          "type": "DECIMAL(10,2)",
+          "key": ""
+        },
+        {
+          "name": "billing_period",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "plan_type",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "subscriptions",
+      "meaning": "Lịch sử đăng ký; end_date loại trừ",
+      "fields": [
+        {
+          "name": "subscription_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "users.user_id"
+        },
+        {
+          "name": "plan_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "plans.plan_id"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "cancel_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "cancel_reason",
+          "type": "VARCHAR(100)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "meaning": "Lần thanh toán; amount dương kể cả refunded",
+      "fields": [
+        {
+          "name": "payment_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "subscription_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "subscriptions.subscription_id"
+        },
+        {
+          "name": "paid_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "key": ""
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(10)",
+          "key": ""
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(50)",
+          "key": ""
+        },
+        {
+          "name": "payment_status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "experiments",
+      "meaning": "Thử nghiệm sản phẩm; end_date bao gồm cả ngày",
+      "fields": [
+        {
+          "name": "experiment_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "experiment_name",
+          "type": "VARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "key": ""
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(20)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "experiment_assignments",
+      "meaning": "Phân nhóm người dùng; duy nhất mỗi thử nghiệm/người",
+      "fields": [
+        {
+          "name": "assignment_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "experiment_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "experiments.experiment_id"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "users.user_id"
+        },
+        {
+          "name": "variant",
+          "type": "VARCHAR(20)",
+          "key": ""
+        },
+        {
+          "name": "assigned_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "meaning": "Sự kiện trong phiên; feature_id có thể NULL",
+      "fields": [
+        {
+          "name": "event_id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "users.user_id"
+        },
+        {
+          "name": "session_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "sessions.session_id"
+        },
+        {
+          "name": "feature_id",
+          "type": "INT",
+          "key": "FK",
+          "references": "features.feature_id"
+        },
+        {
+          "name": "event_name",
+          "type": "VARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "event_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "screen_name",
+          "type": "VARCHAR(100)",
+          "key": ""
+        },
+        {
+          "name": "event_params",
+          "type": "NVARCHAR(MAX)",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "relations": [
+    "users.user_id (1) → sessions.user_id (N)",
+    "users.user_id (1) → subscriptions.user_id (N)",
+    "plans.plan_id (1) → subscriptions.plan_id (N)",
+    "subscriptions.subscription_id (1) → payments.subscription_id (N)",
+    "experiments.experiment_id (1) → experiment_assignments.experiment_id (N)",
+    "users.user_id (1) → experiment_assignments.user_id (N)",
+    "users.user_id (1) → events.user_id (N)",
+    "sessions.session_id (1) → events.session_id (N)",
+    "features.feature_id (1) → events.feature_id (N)"
+  ],
+  "conventions": "Dữ liệu mô phỏng SaaS, UTC; quan sát đến trước 01/04/2026. Hoạt động = ít nhất một event (không phải chỉ session). signup_at là thời điểm đăng ký, không đồng nghĩa event signup. end_date subscription là mốc loại trừ; NULL là chưa có ngày kết thúc. cancel_at là yêu cầu hủy, không tự kết thúc quyền trước end_date. monthly_price là USD/tháng kể cả gói Yearly, không chia 12 lần nữa. Revenue chỉ tính payment_status=succeeded và currency=USD, trừ khi đề nêu khác. JSON trong ảnh được lưu NVARCHAR(MAX) + ISJSON trên SQL Server. experiment_assignments.user_id nối users, không nối plans. Đây là dữ liệu phân nhóm mô phỏng, không chứng minh ý nghĩa thống kê."
+}

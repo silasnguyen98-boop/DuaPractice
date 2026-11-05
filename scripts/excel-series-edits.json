@@ -1,0 +1,1861 @@
+[
+  {
+    "exercise": "Tạo workbook mới, nhập tiêu đề Doanh thu tại A1 và các số 100, 200, 300 vào A2:A4. Tính tổng tại A5, đổi tên sheet thành Sales và lưu tệp .xlsx.",
+    "answer": "A5 dùng =SUM(A2:A4), kết quả 600. Thanh công thức hiển thị công thức khi chọn A5; tên file và tên sheet là hai thứ khác nhau.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Bắt đầu từ một ô dữ liệu: tìm đúng vị trí, nhập số và viết phép tính đầu tiên. Bạn chưa cần nhớ hết các nút trên thanh công cụ.",
+    "goals": [
+      "Nhập dữ liệu và kiểm tra kết quả của một công thức đơn giản.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Làm quen với ô và công thức",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở một workbook trống và nhấp ô A2. Nhập 10, 20, 30 lần lượt vào A2:A4."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn A5, nhập =SUM(A2:A4), rồi nhấn Enter."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn lại A5: ô hiển thị 60, thanh công thức hiển thị phép tính."
+          },
+          {
+            "kind": "code",
+            "text": "=SUM(A2:A4)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: A5 trả về 60; chọn ô để xem công thức trên thanh công thức."
+          }
+        ]
+      }
+    ],
+    "illustrations": []
+  },
+  {
+    "exercise": "Tạo workbook có hai sheet Raw và Report. Nhập 120 vào Raw!B2 và tham chiếu giá trị đó tại Report!B2. Đổi Raw!B2 thành 150.",
+    "answer": "Report!B2 dùng =Raw!B2 và cập nhật từ 120 lên 150. Hai worksheet thuộc cùng một workbook.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Workbook là tệp Excel; worksheet là từng trang bên trong. Thử liên kết hai trang để thấy dữ liệu cập nhật ra sao.",
+    "goals": [
+      "Phân biệt tệp, trang tính và tham chiếu giữa hai trang.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Một tệp, nhiều trang tính",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo hai worksheet, đặt tên Raw và Report."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 120 vào Raw!B2, rồi nhập =Raw!B2 tại Report!B2."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi số trong Raw!B2 thành 150 và kiểm tra Report!B2."
+          },
+          {
+            "kind": "code",
+            "text": "=Raw!B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Đổi Raw!B2 thành 150 thì Report!B2 cũng thành 150."
+          }
+        ]
+      }
+    ],
+    "illustrations": []
+  },
+  {
+    "exercise": "Nhập số 0.75 bằng dấu thập phân theo thiết lập vùng. Hiển thị dưới dạng số, phần trăm và tiền tệ ở ba ô có cùng giá trị.",
+    "answer": "Cùng giá trị 0,75 có thể hiển thị 0,75; 75%; hoặc một số tiền tùy định dạng. Đổi định dạng không nhân giá trị gốc với 100.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "replace": {
+      "0.00 \"M\" cho hàng triệu": "0.00,, \"M\" để thu nhỏ số hiển thị theo triệu",
+      "0.00 \"M\"": "0.00,, \"M\""
+    },
+    "intro": "Định dạng giúp người đọc hiểu số, phần trăm và ngày tháng. Đổi cách hiển thị không làm thay đổi giá trị số đang lưu trong ô.",
+    "goals": [
+      "Chọn định dạng phù hợp mà không làm sai giá trị gốc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Cùng giá trị, khác cách hiển thị",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =0.75 theo thiết lập vùng; nếu dấu thập phân của máy là dấu phẩy, nhập =0,75."
+          },
+          {
+            "kind": "step",
+            "text": "Sao chép ô sang hai ô bên cạnh. Dùng Home → Number để chọn Number, Percentage và Fraction."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn từng ô và đối chiếu thanh công thức; đừng nhân thêm 100 khi chỉ muốn hiện phần trăm."
+          },
+          {
+            "kind": "code",
+            "text": "=0.75"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Ba ô có cùng giá trị 0,75; chỉ cách trình bày khác nhau."
+          }
+        ]
+      }
+    ],
+    "illustrations": []
+  },
+  {
+    "exercise": "Nhập =3/4 tại A2, =1/2 tại B2. Tính tổng, hiệu, tích, thương rồi đổi ô tổng từ Fraction sang Number.",
+    "answer": "Lần lượt được 1 1/4; 1/4; 3/8; 1 1/2. Tổng là 1,25 khi hiển thị Number; giá trị số không thay đổi.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Để nhập 3/4 dưới dạng số, dùng =3/4 hoặc nhập 0 3/4. Nhập 3/4 trực tiếp vào ô General có thể bị nhận thành ngày. Định dạng Fraction chỉ đổi hiển thị; không sửa được ngày đã nhập nhầm."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · Phân số trong Excel",
+        "url": "https://support.microsoft.com/en-us/excel/display-numbers-as-fractions"
+      }
+    ],
+    "replace": {
+      "Hỗn số (Mixed number): ? ?/?": "Hỗn số (Mixed number): # ?/?"
+    },
+    "intro": "Nhập phân số thành số thật rồi mới đổi định dạng. Bạn sẽ so sánh kết quả tính với cách Excel hiển thị trên màn hình.",
+    "goals": [
+      "Nhập và tính với phân số mà không bị nhận nhầm thành ngày.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-5",
+        "title": "Tính toán bằng phân số",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =3/4 tại A2 và =1/2 tại B2 để tạo giá trị số."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =A2+B2 tại C2; đổi định dạng ô C2 sang Fraction."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi C2 về Number và kiểm tra kết quả vẫn là 1,25."
+          },
+          {
+            "kind": "code",
+            "text": "=A2+B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Tổng bằng 1,25; Fraction hiển thị 1 1/4."
+          }
+        ]
+      }
+    ],
+    "illustrations": []
+  },
+  {
+    "exercise": "Nhập =TIME(18,0,0) vào A2, =TIME(9,0,0) vào A3. Tính A2+A3 và hiển thị cả h:mm lẫn [h]:mm.",
+    "answer": "Tổng là 27 giờ: h:mm hiển thị 3:00 vì quay vòng sau 24 giờ; [h]:mm hiển thị 27:00. Không dùng h:mm để trình bày thời lượng nhiều ngày.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Dùng [h]:mm cho thời lượng vượt 24 giờ. NOW() cập nhật khi Excel tính toán lại, không phải đồng hồ chạy từng giây."
+    ],
+    "sources": [],
+    "intro": "Excel lưu ngày giờ bằng số. Phân biệt giờ trong ngày với thời lượng giúp bạn tránh báo cáo 27 giờ thành 3 giờ.",
+    "goals": [
+      "Chọn đúng định dạng cho giờ trong ngày và thời lượng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Hiển thị thời lượng vượt 24 giờ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =TIME(18,0,0) và =TIME(9,0,0) vào hai ô."
+          },
+          {
+            "kind": "step",
+            "text": "Cộng hai ô, chọn ô kết quả rồi mở Format Cells bằng Ctrl+1 trên Windows."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Custom, thử h:mm rồi [h]:mm và đối chiếu hai cách hiển thị."
+          },
+          {
+            "kind": "code",
+            "text": "=TIME(18,0,0)+TIME(9,0,0)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Dùng [h]:mm để không quay vòng khi tổng vượt 24 giờ."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-05",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-05-datetime-3.jpg",
+        "text": "Trong Format Cells, nhìn danh sách Category ở bên trái và phần Type ở bên phải để chọn cách hiển thị ngày/giờ.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/xl-14-datetime1.jpg",
+        "sourceAlt": "Format Cells dialog box",
+        "sha256": "691c907634837bd3030e7365b52ff30b53f33b724bda14af1013fa549f06b858"
+      },
+      {
+        "lesson": "excel-05",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-05-datetime-5.jpg",
+        "text": "Ô Sample xem trước cách hiển thị. Đối chiếu phần xem trước trước khi nhấn OK.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/format-numbers-as-dates-or-times",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/xl-14-datetime3.jpg",
+        "sourceAlt": "Sample box selected in Format Cells dialog box",
+        "sha256": "49486f14544a0cffc9a9325be4d50818164576f0a68c1da9d4bee1a2925afd8a"
+      }
+    ]
+  },
+  {
+    "exercise": "Tạo bảng ba cột Mã, Tên, Doanh thu với hai dòng P01/Bút/100 và P02/Sổ/200. Chuyển cột Doanh thu đứng trước cột Tên bằng Cut → Insert Cut Cells.",
+    "answer": "Thứ tự mới là Mã, Doanh thu, Tên; từng mã vẫn khớp đúng doanh thu và tên. Di chuyển cả cột hoặc toàn bộ trường dữ liệu để không làm lệch dòng.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Đổi thứ tự cột để bảng dễ đọc hơn, đồng thời giữ nguyên quan hệ giữa mã, tên và doanh thu.",
+    "goals": [
+      "Di chuyển cột mà không ghi đè hoặc làm lệch dữ liệu.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-1",
+        "title": "Di chuyển cả cột để giữ đúng dòng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn toàn bộ cột Doanh thu, dùng Cut hoặc Ctrl+X."
+          },
+          {
+            "kind": "step",
+            "text": "Nhấp phải vào tiêu đề cột Tên và chọn Insert Cut Cells."
+          },
+          {
+            "kind": "step",
+            "text": "Đối chiếu P01 vẫn đi với 100 và Bút; P02 vẫn đi với 200 và Sổ."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Thứ tự mới: Mã → Doanh thu → Tên."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-06",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-06-move-easy-9.png",
+        "text": "Ảnh chụp menu Cut: chọn cả cột cần chuyển rồi cắt cột đó.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/move-columns.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/move-columns/click-cut.png",
+        "sourceAlt": "Click Cut",
+        "sha256": "d345b470b1e89423262e1342a3a4e86dc3389fc6059462a8d6d7480e525c3c6f"
+      },
+      {
+        "lesson": "excel-06",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-06-move-easy-11.png",
+        "text": "Ảnh chụp Insert Cut Cells: chèn cột đã cắt vào trước vị trí đang chọn, thay vì ghi đè dữ liệu.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/move-columns.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/move-columns/insert-cut-cells.png",
+        "sourceAlt": "Insert Cut Cells",
+        "sha256": "66c445df81e0e975c1dc2662b3ed763ac284880e49aa2a8995f1fa758d8b16e2"
+      }
+    ]
+  },
+  {
+    "exercise": "Nhập 80, 120, 100 vào B2:B4. Tô những giá trị lớn hơn 100 bằng Conditional Formatting.",
+    "answer": "Chỉ B3 = 120 được tô. Quy tắc lớn hơn 100 không bao gồm giá trị đúng bằng 100; kiểm tra Applies to là B2:B4.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Thay vì dò từng dòng, đặt một quy tắc để Excel tự đánh dấu số cần chú ý. Màu chỉ hỗ trợ đọc, không thay đổi giá trị.",
+    "goals": [
+      "Đặt quy tắc tô màu và kiểm tra đúng điều kiện biên.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Tô nổi bật giá trị lớn hơn ngưỡng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 80, 120, 100 vào B2:B4 rồi chọn vùng này."
+          },
+          {
+            "kind": "step",
+            "text": "Vào Home → Conditional Formatting → Highlight Cells Rules → Greater Than; nhập 100."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn kiểu tô và kiểm tra chỉ B3 được đánh dấu."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Chỉ 120 lớn hơn 100; giá trị bằng 100 không được tô."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-07",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-07-conditional-7.jpg",
+        "text": "Vị trí Conditional Formatting trên thanh Home. Mở menu này trước khi chọn quy tắc tô màu.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/o15-xl-home-styles-condfmtg.jpg",
+        "sourceAlt": "Conditional Formatting",
+        "sha256": "7015028c1c7de92904572e9b760138e03404f08adeadb3db3ceea2f7687e78a7"
+      },
+      {
+        "lesson": "excel-07",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-07-conditional-17.jpg",
+        "text": "Ảnh chụp kết quả tô màu theo điều kiện: chỉ các ô đáp ứng quy tắc được đánh dấu.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/o15-xl-addchange-condfmtg-sheet5.jpg",
+        "sourceAlt": "Formatting shows cities with more than 2 million, and top 30% of high temperatures",
+        "sha256": "56b392a7870fd9b87a58f1c3043e1a7df8c96879491cc6e86841847d174f137d"
+      }
+    ]
+  },
+  {
+    "exercise": "Nhập A2:A4 là P01, P02, P02 và B2:B4 là P02, P03, P04. Phân biệt trùng trong một danh sách và xuất hiện ở cả hai danh sách.",
+    "answer": "Remove Duplicates trên riêng A2:A4 giữ P01 và P02. P02 nằm trong cả hai cột. Duplicate Values trên vùng hai cột còn đánh dấu cả các mã lặp trong cùng cột, nên chưa chứng minh mọi ô được tô đều có đối ứng bên kia.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Duplicate Values trên hai cột tìm mọi giá trị trùng trong vùng, kể cả trùng nội bộ một cột. Để tìm mã ở A có xuất hiện trong B, dùng =COUNTIF($B$2:$B$100,A2)>0. Cố định cột B nhưng để số dòng A2 thay đổi."
+    ],
+    "sources": [],
+    "intro": "So sánh hai ô cùng dòng khác với tìm một giá trị ở bất kỳ dòng nào của danh sách khác. Chọn đúng câu hỏi trước khi xóa dữ liệu.",
+    "goals": [
+      "Phân biệt so sánh theo dòng với kiểm tra có trong danh sách.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "So khớp cùng dòng và kiểm tra xuất hiện",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập các mã theo bảng minh họa và dùng =A2=B2 ở C2."
+          },
+          {
+            "kind": "step",
+            "text": "Kéo công thức xuống; kết quả FALSE chỉ nói hai ô cùng dòng khác nhau."
+          },
+          {
+            "kind": "step",
+            "text": "Nếu muốn biết có trong cột B không, dùng =COUNTIF($B$2:$B$4,A2)>0. Chỉ xóa khi đã xác định quy tắc trùng."
+          },
+          {
+            "kind": "code",
+            "text": "=A2=B2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: P01 có trong cả hai danh sách nhưng không cùng dòng."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-08",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-08-duplicates-3.png",
+        "text": "Trong Remove Duplicates, chọn các cột tạo nên quy tắc trùng trước khi xóa. Làm trên bản sao dữ liệu.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/remove-duplicates-2.png",
+        "sourceAlt": "Remove Duplicates 2",
+        "sha256": "b628339e560119b1373fe90b2043e2fd6d200472c6cbadc51687c2a88c20907d"
+      },
+      {
+        "lesson": "excel-08",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-08-duplicates-5.jpg",
+        "text": "Các giá trị trùng được tô nổi bật để kiểm tra trước; tô màu chưa phải là xóa dữ liệu.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/highlight-dupes.jpg",
+        "sourceAlt": "Duplicate values highlighted",
+        "sha256": "06c362c2b3ca8f22574cb25ae85a97e81a390d985323db60ab9a4b1a0c4a10cf"
+      }
+    ]
+  },
+  {
+    "exercise": "Với A2:A4 là 100, 200, 300, tính tổng, trung bình, số ô số, giá trị nhỏ nhất và lớn nhất.",
+    "answer": "SUM = 600; AVERAGE = 200; COUNT = 3; MIN = 100; MAX = 300. Thay một giá trị bằng văn bản để quan sát COUNT và COUNTA khác nhau.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Công thức bắt đầu bằng dấu bằng. Thử nhân số lượng với đơn giá, rồi xem tham chiếu thay đổi khi sao chép sang dòng tiếp theo.",
+    "goals": [
+      "Viết công thức theo dòng và kiểm tra tham chiếu tương đối.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Viết công thức và sao chép xuống",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập số lượng và đơn giá theo bảng vào B2:C3."
+          },
+          {
+            "kind": "step",
+            "text": "Tại D2, nhập =B2*C2 rồi nhấn Enter."
+          },
+          {
+            "kind": "step",
+            "text": "Sao chép D2 xuống D3; chọn lại D3 để kiểm tra công thức đổi thành =B3*C3."
+          },
+          {
+            "kind": "code",
+            "text": "=B2*C2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: D2 = 200; D3 dùng =B3*C3 và bằng 600."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-09",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-09-sum-2.png",
+        "text": "Nhìn thanh công thức và vùng ô được chọn: SUM cộng cả vùng thay vì nhập từng số cố định.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/functions/sum-function",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/sum-function-ex11.png",
+        "sourceAlt": "Use the SUM function instead of hard-coding values in formulas. Formula in cell D5 is =SUM(D2:D4)",
+        "sha256": "2e53d00b365828ca3ab7c4e5941283967772c7ffcb6890262325aab201357f57"
+      }
+    ]
+  },
+  {
+    "exercise": "Với A2:A4 là Bắc, Nam, Bắc và B2:B4 là 100, 200, 300, tính tổng toàn bộ và tổng khu vực Bắc.",
+    "answer": "=SUM(B2:B4) cho 600; =SUMIF(A2:A4,\"Bắc\",B2:B4) cho 400. PivotTable đặt khu vực ở Rows, doanh thu ở Values → Sum cũng cho Bắc 400 và Nam 200.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · Tổng hợp giá trị trong PivotTable",
+        "url": "https://support.microsoft.com/en-us/excel/sum-values-in-a-pivottable"
+      }
+    ],
+    "title": "Các hàm tổng hợp trong Excel và tư duy phân nhóm",
+    "intro": "Học cách tính tổng, đếm và gom nhóm từ bảng Sales. Mỗi công thức cần một mẫu số và phạm vi rõ ràng.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Tính tổng và đếm đúng loại dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "SUM cộng các giá trị số trong vùng. COUNT đếm ô có số, bao gồm ngày được lưu dạng số; COUNTA đếm ô không rỗng, kể cả văn bản. Excel không có cú pháp COUNT(*) trong công thức ô. Với một ô trống thật, COUNT và COUNTA đều không đếm; công thức trả chuỗi rỗng có thể vẫn được COUNTA tính."
+          },
+          {
+            "kind": "code",
+            "text": "=SUM(B2:B4)\n=COUNT(B2:B4)\n=COUNTA(A2:A4)"
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Trung bình, lớn nhất và nhỏ nhất",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Dùng AVERAGE, MAX và MIN cho vùng số. AVERAGE bỏ qua ô trống và văn bản trong vùng tham chiếu, nhưng vẫn tính số 0. Cần xác định ý nghĩa nghiệp vụ của ô trống trước khi thay thành 0. Hàm AVG là tên trong SQL, không phải tên hàm trung bình của Excel."
+          },
+          {
+            "kind": "code",
+            "text": "=AVERAGE(B2:B4)\n=MAX(B2:B4)\n=MIN(B2:B4)"
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Gom nhóm theo khu vực",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Nhập Bắc, Nam, Bắc vào A2:A4 và 100, 200, 300 vào B2:B4. Dùng SUMIF để tổng hợp riêng Bắc; SUMIFS mở rộng được nhiều điều kiện. Đây là công thức Excel; GROUP BY là khái niệm tương ứng trong SQL."
+          },
+          {
+            "kind": "code",
+            "text": "=SUMIF(A2:A4,\"Bắc\",B2:B4)"
+          },
+          {
+            "kind": "code",
+            "text": "=SUMIFS(B2:B4,A2:A4,\"Bắc\")"
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Thực hiện bằng PivotTable",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Chọn bảng có một hàng tiêu đề rõ ràng, vào Insert → PivotTable. Đặt khu vực ở Rows và doanh thu ở Values. Chọn Summarize Values By → Sum; kiểm tra dữ liệu số nếu Excel mặc định Count. Đối chiếu Bắc 400, Nam 200 và Grand Total 600."
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Giữ nguyên mức chi tiết của dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Một dòng là một giao dịch trong ví dụ này. Nếu nối bảng làm một giao dịch xuất hiện nhiều lần, SUM có thể tăng sai. Đối chiếu số dòng, khóa và tổng trước/sau khi gộp hoặc nối dữ liệu."
+          }
+        ]
+      }
+    ],
+    "goals": [
+      "Tổng hợp doanh thu Bắc và Nam từ cùng bảng nguồn.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Cộng theo khu vực, không mất dòng gốc",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở sheet Sales trong file thực hành và xác nhận đây là Excel Table tên Sales."
+          },
+          {
+            "kind": "step",
+            "text": "Tại vùng báo cáo riêng, nhập công thức SUMIF cho Bắc; đổi điều kiện để tính Nam."
+          },
+          {
+            "kind": "step",
+            "text": "Cộng hai nhóm và đối chiếu tổng 1.650 với SUM(Sales[Revenue])."
+          },
+          {
+            "kind": "code",
+            "text": "=SUMIF(Sales[Region],\"Bắc\",Sales[Revenue])"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: 600 + 1.050 = 1.650 VND; nguồn Sales vẫn có 6 dòng."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-10",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-10-sumif-easy-5.png",
+        "text": "Ảnh chụp SUMIF với điều kiện văn bản: vùng kiểm tra điều kiện và vùng cần cộng là hai đối số riêng.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/sumif.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/sumif/sum-if-equal-to-text-value.png",
+        "sourceAlt": "Sum If Equal to Text Value",
+        "sha256": "d63971655a6b21d92af12b250ecb75080ae61c9acb9d0fbc30d57036b2deed8b"
+      }
+    ]
+  },
+  {
+    "exercise": "Nhập 49, 50, 80 vào A2:A4. Dùng IF phân loại từ 50 trở lên là Đạt, nhỏ hơn 50 là Chưa đạt.",
+    "answer": "=IF(A2>=50,\"Đạt\",\"Chưa đạt\") trả Chưa đạt, Đạt, Đạt. Kiểm tra riêng giá trị biên 50; dùng IFS khi cần nhiều mức trên phiên bản hỗ trợ.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Dùng IF để trả về hai kết quả theo một điều kiện. Thử cả giá trị nhỏ hơn, bằng và lớn hơn ngưỡng trước khi áp dụng hàng loạt.",
+    "goals": [
+      "Dùng IF và kiểm tra trường hợp bằng ngưỡng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Phân loại bằng một điều kiện IF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 49, 50, 80 vào A2:A4."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập công thức IF tại B2 rồi sao chép xuống B4."
+          },
+          {
+            "kind": "step",
+            "text": "Đối chiếu cả ba dòng, nhất là điểm đúng bằng 50."
+          },
+          {
+            "kind": "code",
+            "text": "=IF(A2>=50,\"Đạt\",\"Chưa đạt\")"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Điểm 50 vẫn là Đạt vì điều kiện dùng >=."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-11",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-11-if-2.png",
+        "text": "Trong ảnh, IF kiểm tra ô C2 có bằng Yes không rồi trả về 1 hoặc 2. Đọc công thức theo ba phần: điều kiện, đúng, sai.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/functions/if-function",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/if-function-simple.png",
+        "sourceAlt": "Cell D2 contains a formula =IF(C2=Yes,1,2)",
+        "sha256": "fd7946e3d83b830d3438f547ecaa0800341e1c167cd3af5b2fcdc26e1c2183a2"
+      },
+      {
+        "lesson": "excel-11",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-11-if-4.png",
+        "text": "Ví dụ IF so sánh Actual với Budget: kết quả văn bản thay đổi theo điều kiện C2>B2.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/functions/if-function",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/if-function-simple3.png",
+        "sourceAlt": "Formula in cell D2 is =IF(C2>B2,Over Budget,Within Budget)",
+        "sha256": "020100027d07465b72dc36676bdfe3f62b4d9fab704a15e1b03fd798dd5a77bf"
+      }
+    ]
+  },
+  {
+    "exercise": "Với A2:A5 là Paid, Cancelled, Paid, Pending, đếm Paid và đếm những trạng thái bắt đầu bằng P.",
+    "answer": "=COUNTIF(A2:A5,\"Paid\") trả 2; =COUNTIF(A2:A5,\"P*\") trả 3. COUNTIF không phân biệt chữ hoa chữ thường.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "COUNTIF đếm ô thỏa một điều kiện. Bạn sẽ so điều kiện khớp cả từ với điều kiện dùng ký tự đại diện.",
+    "goals": [
+      "Đếm chính xác Paid và nhóm trạng thái bắt đầu bằng P.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Đếm theo trạng thái bằng COUNTIF",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập bốn trạng thái vào A2:A5 như hình."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập =COUNTIF(A2:A5,\"Paid\") ở ô trống."
+          },
+          {
+            "kind": "step",
+            "text": "Thử =COUNTIF(A2:A5,\"P*\") và giải thích vì sao kết quả đổi từ 2 sang 3."
+          },
+          {
+            "kind": "code",
+            "text": "=COUNTIF(A2:A5,\"Paid\")"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: \"Paid\" cho 2; \"P*\" cho 3 vì tính thêm Pending."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-12",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-12-countif-easy-1.png",
+        "text": "Ảnh chụp COUNTIF: vùng được đánh dấu là nơi đếm; điều kiện xác định ô nào được tính.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/countif.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/countif/simple-countif-function.png",
+        "sourceAlt": "Simple COUNTIF function in Excel",
+        "sha256": "dd5425b8f5e5cd107ebe48ac7309663d6d8e8c4e0701b111163e8c1ab8e754cd"
+      },
+      {
+        "lesson": "excel-12",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-12-countif-easy-9.png",
+        "text": "Dấu * trong điều kiện COUNTIF đại diện một chuỗi ký tự. Đọc điều kiện trong thanh công thức rồi so các dòng được đếm.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/countif.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/countif/countif-function-asterisk.png",
+        "sourceAlt": "COUNTIF function, Asterisk",
+        "sha256": "f6cab889fcd1387b9e6cb89032050fe5b277b994cfcd166e8b895784a467f23d"
+      }
+    ]
+  },
+  {
+    "exercise": "Lập bảng nhân viên A2:C3: NV01/An/1000; NV02/Bình/1500. Nhập NV02 vào E2 và tra mức lương tại F2.",
+    "answer": "=VLOOKUP(E2,$A$2:$C$3,3,FALSE) trả 1500. Tra NV03 trả #N/A; không tự thay thành 0 khi chưa làm rõ mã bị thiếu.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft · VLOOKUP",
+        "url": "https://support.microsoft.com/en-us/excel/functions/vlookup-function"
+      }
+    ],
+    "replace": {
+      "thành 2:10": "thành $A$2:$C$10",
+      "=VLOOKUP(E2, 2:10, 3, 0)": "=VLOOKUP(E2, $A$2:$C$10, 3, FALSE)"
+    },
+    "intro": "Tra cứu một mã và trả về thông tin ở cột bên phải. Chốt vùng bảng, số thứ tự cột và chế độ khớp chính xác trước khi sao chép công thức.",
+    "goals": [
+      "Dùng VLOOKUP để tìm đúng mã nhân viên và trả về mức lương.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Tra đúng mã bằng VLOOKUP",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập bảng minh họa từ A1:C4; vùng A5:C10 có thể để trống. Nhập NV02 tại E2."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập công thức tại F2. $A$2:$C$10 cố định vùng; 3 chọn cột lương; FALSE yêu cầu đúng mã."
+          },
+          {
+            "kind": "step",
+            "text": "Đổi E2 thành NV01 để kiểm tra F2 thành 8.000.000; mã không có trong bảng cần được kiểm tra khi nhận #N/A."
+          },
+          {
+            "kind": "code",
+            "text": "=VLOOKUP(E2,$A$2:$C$10,3,FALSE)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: E2 = NV02 → F2 = 9.000.000 VND."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-13",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-13-vlookup-3.png",
+        "text": "Trong ảnh, VLOOKUP tìm mã 102 trong cột đầu của A2:C7 và trả về Fontana ở cột thứ hai. FALSE yêu cầu khớp chính xác.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/functions/vlookup-function",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excel-2-vlookup.png",
+        "sourceAlt": "=VLOOKUP (102,A2:C7,2,FALSE) VLOOKUP looks for an exact match (FALSE) of the last name for 102 (lookup_value) in the second column (column B) in the A2:C7 range, and returns Fontana.",
+        "sha256": "074779cadab4bce2fff23732aec4cfb36251a140f86395c441c0435c41614f96"
+      },
+      {
+        "lesson": "excel-13",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-13-vlookup-2.png",
+        "text": "Ảnh chụp cách tìm theo họ: giá trị dò phải nằm trong cột đầu của vùng bảng được chọn.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/functions/vlookup-function",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excel-1-vlookup.png",
+        "sourceAlt": "=VLOOKUP (B3,B2:E7,2,FALSE) VLOOKUP looks for Fontana in the first column (column B) in the table_array B2:E7, and returns Olivier from the second column (column C) of the table_array. False returns an exact match.",
+        "sha256": "ec819ec835c653f108aa567fc4589bde80c8b1c84ebdbbbe6f9b21cb1d92ad0e"
+      }
+    ]
+  },
+  {
+    "exercise": "Với A2 là VN-HN-001, lấy mã quốc gia, mã thành phố và số thứ tự bằng LEFT, MID, RIGHT; tìm dấu gạch ngang đầu tiên.",
+    "answer": "LEFT(A2,2) = VN; MID(A2,4,2) = HN; RIGHT(A2,3) = 001; LEN(A2) = 9; FIND(\"-\",A2) = 3. Giữ số thứ tự dưới dạng văn bản nếu cần bảo toàn số 0 đầu.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Tách chuỗi theo vị trí khi cấu trúc mã đã rõ. Luôn thử dữ liệu khác độ dài trước khi dùng một công thức cho toàn bộ bảng.",
+    "goals": [
+      "Dùng LEFT, MID, RIGHT và FIND để đọc mã có cấu trúc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-6",
+        "title": "Tách ba phần của mã sản phẩm",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập VN-HN-001 vào A2."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập lần lượt LEFT, MID, RIGHT ở ba ô kế bên theo hình."
+          },
+          {
+            "kind": "step",
+            "text": "Đếm lại vị trí ký tự: V=1, N=2, -=3, H=4; kiểm tra công thức trước khi kéo xuống."
+          },
+          {
+            "kind": "code",
+            "text": "=MID(A2,4,2)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: MID bắt đầu từ ký tự thứ 4 và lấy 2 ký tự, nên được HN."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-14",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-14-left-easy-2.png",
+        "text": "LEFT lấy ký tự từ đầu chuỗi. So ô chứa văn bản, thanh công thức và ô kết quả trong ảnh.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/functions/text-functions.html",
+        "sourceImage": "https://www.excel-easy.com/functions/images/text-functions/left-function.png",
+        "sourceAlt": "LEFT function",
+        "sha256": "ac8c5f1cfd5bac7d91a80af856aac7e4a939dee92ad0010194a81892144eb8ff"
+      },
+      {
+        "lesson": "excel-14",
+        "section": "section-5",
+        "src": "/images/excel/screenshots/excel-14-left-easy-4.png",
+        "text": "MID lấy ký tự từ vị trí bắt đầu được chỉ định; vị trí ký tự trong Excel được đếm từ 1.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/functions/text-functions.html",
+        "sourceImage": "https://www.excel-easy.com/functions/images/text-functions/mid-function.png",
+        "sourceAlt": "MID function",
+        "sha256": "e7a48a48c2d5b437468ffb3b7fbe8e4454644cfa3b7bbc65fecbdce5294da449"
+      },
+      {
+        "lesson": "excel-14",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-14-left-easy-6.png",
+        "text": "FIND trả về vị trí của ký tự hoặc đoạn cần tìm. Kết quả là một số vị trí, không phải phần văn bản đã tách.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/functions/text-functions.html",
+        "sourceImage": "https://www.excel-easy.com/functions/images/text-functions/find-function.png",
+        "sourceAlt": "FIND function",
+        "sha256": "235aa50268c21ea8d4b38f27f31004fdb95ff71a14533ce3286ce7354de4df84"
+      }
+    ]
+  },
+  {
+    "exercise": "Dùng sheet Sales trong file thực hành, tạo PivotTable tổng Revenue theo Region. Thêm một dòng doanh thu rồi Refresh.",
+    "answer": "Ban đầu Bắc = 600, Nam = 1050, tổng = 1650. Đặt Region vào Rows và Revenue vào Values với Sum. Sau khi thêm dòng trong Table nguồn, Refresh phải cập nhật số tổng tương ứng.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "PivotTable gom dữ liệu thành báo cáo mà không cần sửa bảng nguồn. Bạn sẽ kéo Region vào Rows và Revenue vào Values rồi đối chiếu tổng.",
+    "goals": [
+      "Tạo PivotTable đúng vùng hàng và phép tổng hợp.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-4",
+        "title": "Kéo trường vào đúng vùng PivotTable",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn một ô trong Table Sales, vào Insert → PivotTable và chọn nơi đặt báo cáo."
+          },
+          {
+            "kind": "step",
+            "text": "Trong danh sách trường, kéo Region vào Rows và Revenue vào Values."
+          },
+          {
+            "kind": "step",
+            "text": "Kiểm tra Values là Sum of Revenue và tổng bằng 1.650. Refresh sau khi nguồn thay đổi."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Dùng SUM cho Revenue; nếu hiện Count, kiểm tra kiểu dữ liệu và Value Field Settings."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-15",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-15-pivot-3.png",
+        "text": "Hộp tạo PivotTable từ Table/Range: xác nhận nguồn và nơi đặt báo cáo trước khi tiếp tục.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/pivottable-from-range-or-table.png",
+        "sourceAlt": "PivotTable from Range or Table",
+        "sha256": "ab0a2fd0fb2eeae112c69bb8291fc2314ca9139a9cdfefe0939b1f6190d9d55c"
+      },
+      {
+        "lesson": "excel-15",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-15-pivot-8.png",
+        "text": "PivotTable Fields có bốn vùng Filters, Columns, Rows và Values. Kéo trường phân nhóm vào Rows, trường số cần tổng hợp vào Values.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/pivot-table-003.png",
+        "sourceAlt": "Pivot Table",
+        "sha256": "ac97177fd596c5dd6f274d38e37f588701077444eb2c5528be92bb01d99f941a"
+      },
+      {
+        "lesson": "excel-15",
+        "section": "section-5",
+        "src": "/images/excel/screenshots/excel-15-pivot-11.png",
+        "text": "Trong Value Field Settings, chọn Sum để tính tổng hoặc Count để đếm. Đừng chỉ dựa vào tên trường đang hiện.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excel-pivottable-valuefieldsettings2.png",
+        "sourceAlt": "Excel Value Field Settings dialog for Summarize Values By options",
+        "sha256": "c6f40d624ae6461c8d2fc8bdda3e8770a55c3c1c1de1728408bbd3b4a324076a"
+      }
+    ]
+  },
+  {
+    "exercise": "Tạo PivotTable từ Sales, chèn Slicer cho Region rồi chọn Bắc. Kết nối Slicer với PivotTable thứ hai dùng chung nguồn/cache nếu phù hợp.",
+    "answer": "Bộ lọc Bắc cho tổng 600 trong dữ liệu mẫu. Xóa bộ lọc trả tổng 1650. Report Connections chỉ liệt kê PivotTable tương thích, không phải mọi PivotTable trong file.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Slicer là bộ lọc bằng nút bấm. Nhìn trạng thái nút và số tổng để biết báo cáo đang hiển thị toàn bộ dữ liệu hay chỉ một phần.",
+    "goals": [
+      "Lọc PivotTable theo Region và biết cách xóa bộ lọc.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Chọn Slicer và kiểm tra phạm vi lọc",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn PivotTable, vào PivotTable Analyze → Insert Slicer và chọn Region."
+          },
+          {
+            "kind": "step",
+            "text": "Nhấn Bắc trong Slicer; đối chiếu tổng Revenue thành 600."
+          },
+          {
+            "kind": "step",
+            "text": "Dùng nút Clear Filter trên Slicer để xem lại Bắc và Nam. Không nhầm xóa lọc với xóa Slicer."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Chọn Bắc → tổng 600; xóa lọc → tổng 1.650."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-16",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-16-slicer-6.png",
+        "text": "Trong Insert Slicers, chọn trường muốn dùng làm bộ lọc. Ví dụ trong bài chọn Region; ảnh nguồn dùng danh sách trường khác.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/insert-slicer-2.png",
+        "sourceAlt": "Screenshot of Insert Slicer options.",
+        "sha256": "631a2dcaacd4d01b34fce2b8f7462683f8e06dc7dbbf4a975705b209602b7091"
+      },
+      {
+        "lesson": "excel-16",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-16-slicer-4.jpg",
+        "text": "Các nút đang chọn quyết định dữ liệu được giữ lại; biểu tượng xóa lọc nằm trên đầu Slicer.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/use-slicers-to-filter-data",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/xl-14-pivottableslicerelements.jpg",
+        "sourceAlt": "Screenshot of PivotTable slicer elements.",
+        "sha256": "0818a7ea2fbe1437ea2057e2a0088127942a9784f72a312ad99f186d8e0f556c"
+      }
+    ]
+  },
+  {
+    "exercise": "Từ tổng doanh thu Bắc 600, Nam 1050, tạo biểu đồ cột, đặt tiêu đề và đơn vị VND.",
+    "answer": "Hai cột có giá trị 600 và 1050; Nam cao hơn Bắc. Dữ liệu nhãn không nằm trong Values; trục giá trị của biểu đồ cột nên bắt đầu từ 0.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Chọn loại biểu đồ theo câu hỏi cần trả lời. Với hai khu vực, biểu đồ cột giúp so sánh quy mô doanh thu rõ ràng.",
+    "goals": [
+      "Tạo biểu đồ cột có tiêu đề, đơn vị và mốc 0.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Từ bảng tổng hợp đến biểu đồ cột",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo bảng hai khu vực theo hình, không đưa dòng tổng vào vùng vẽ."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn hai cột dữ liệu rồi vào Insert để chọn biểu đồ cột."
+          },
+          {
+            "kind": "step",
+            "text": "Đặt tên Doanh thu theo khu vực và ghi đơn vị VND; đối chiếu nhãn 600 và 1.050."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Trục bắt đầu từ 0; Nam cao hơn Bắc 450 VND."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-17",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-17-chart-recommended-2.jpg",
+        "text": "Hộp Recommended Charts cho xem trước biểu đồ từ vùng dữ liệu đã chọn. Kiểm tra kiểu biểu đồ trước khi nhấn OK.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/creating-charts-from-start-to-finish",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/o15-xl-wnrecommendedcharts.jpg",
+        "sourceAlt": "Screenshot that shows Recommended Charts.",
+        "sha256": "46a5e0bac4d66a098b4456b3acf5386636ef8cef2e71ba5475b877a16f1c331f"
+      }
+    ]
+  },
+  {
+    "exercise": "Đổi tiêu đề biểu đồ thành Doanh thu theo khu vực, thêm nhãn số và bỏ các chi tiết trang trí không phục vụ việc đọc.",
+    "answer": "Nhãn cho Bắc 600, Nam 1050, cùng đơn vị với bảng nguồn. Không đặt giới hạn trục làm cắt mất cột hoặc phóng đại chênh lệch.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Định dạng biểu đồ để người xem hiểu thông điệp nhanh hơn. Ưu tiên tiêu đề, đơn vị và nhãn dữ liệu; giảm trang trí không phục vụ việc so sánh.",
+    "goals": [
+      "Chỉnh biểu đồ dễ đọc mà không làm sai mức chênh lệch.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-1",
+        "title": "Giữ lại những chi tiết giúp đọc số",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn biểu đồ, sửa tiêu đề thành Doanh thu theo khu vực."
+          },
+          {
+            "kind": "step",
+            "text": "Bật Data Labels và kiểm tra trục, đơn vị; dùng sắc xanh nhất quán."
+          },
+          {
+            "kind": "step",
+            "text": "Bỏ nền, hiệu ứng hoặc chú giải dư thừa; giữ thông tin cần để đọc đúng số."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Nhãn số và mốc 0 giúp kiểm tra chênh lệch; màu xanh giữ nhất quán."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-18",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-18-layout-real-2.jpg",
+        "text": "Trong Chart Design, nhóm Chart Styles thay đổi cách trình bày của biểu đồ đang chọn.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/powerpoint/change-the-layout-or-style-of-a-chart",
+        "sourceImage": "https://support.microsoft.com/en-us/powerpoint/media/xl-14-r-charttoolsdesign-chartstyles.jpg",
+        "sourceAlt": "Screenshot of Chart Styles gallery in the Chart Design ribbon tab.",
+        "sha256": "8e6af24ed26388ee42da1b25084d4022a9da8c0402540aa10dc848facc81e81e"
+      },
+      {
+        "lesson": "excel-18",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-18-data-labels-4.png",
+        "text": "Mở Chart Elements cạnh biểu đồ và chọn Data Labels để hiện số trực tiếp trên biểu đồ.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/office/add-or-remove-data-labels-in-a-chart",
+        "sourceImage": "https://support.microsoft.com/en-us/office/media/screen-shot-of-chart-elements-with-data-labels-selected.png",
+        "sourceAlt": "Screen shot of Chart elements with data labels selected.",
+        "sha256": "73b6a1802570187f42db7273b8094247121c3a762da93ea593b66482f7eb68ac"
+      }
+    ]
+  },
+  {
+    "exercise": "Tạo biểu đồ tròn cho hai khu vực Bắc 600 và Nam 1050. Tính tỷ trọng mỗi khu vực.",
+    "answer": "Bắc = 600/1650 ≈ 36,36%; Nam ≈ 63,64%. Chỉ dùng phần của cùng một tổng, tránh số âm và quá nhiều lát nhỏ.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Biểu đồ tròn thể hiện các phần của cùng một tổng. Trước khi vẽ, kiểm tra các nhóm không chồng lấn và dùng cùng phạm vi.",
+    "goals": [
+      "Tính tỷ trọng và ghi nhãn cho hai phần của tổng doanh thu.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-1",
+        "title": "Đọc tỷ trọng bằng biểu đồ tròn",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo bảng Bắc 600 và Nam 1.050, bỏ dòng tổng khỏi vùng chọn."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn Insert → Pie và dùng biểu đồ tròn hai chiều."
+          },
+          {
+            "kind": "step",
+            "text": "Thêm tên khu vực và phần trăm; đối chiếu Bắc 36,36%, Nam 63,64%."
+          },
+          {
+            "kind": "code",
+            "text": "=600/(600+1050)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Hai phần cộng thành 100%; không thêm dòng Tổng như một lát cắt."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-19",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-19-pie-easy-3.png",
+        "text": "Ảnh chụp menu chọn Pie: chọn biểu đồ tròn hai chiều để đọc tỷ trọng dễ hơn.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/pie-chart.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/pie-chart/click-pie.png",
+        "sourceAlt": "Click Pie",
+        "sha256": "5eb8d7edb3af356378205298c22695dd63d0e72058fc580cf268f2097973acbc"
+      },
+      {
+        "lesson": "excel-19",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-19-pie-easy-11.png",
+        "text": "Ảnh chụp biểu đồ tròn có nhãn phần trăm. Đọc tên từng phần cùng tỷ trọng thay vì chỉ nhìn diện tích lát cắt.",
+        "source": "Excel Easy",
+        "sourcePage": "https://www.excel-easy.com/examples/pie-chart.html",
+        "sourceImage": "https://www.excel-easy.com/examples/images/pie-chart/pie-chart-with-percentages.png",
+        "sourceAlt": "Pie Chart with Percentages",
+        "sha256": "d5f833fdd287da3d08c33fb9e262d646355b3826c241db972f0ad5871982e624"
+      }
+    ]
+  },
+  {
+    "exercise": "Nhập doanh thu ba tháng 100, 150, 120 vào B2:D2; tạo Sparkline ở E2 và đánh dấu High Point cùng Low Point.",
+    "answer": "Đường nhỏ tăng từ tháng 1 sang tháng 2 rồi giảm ở tháng 3. High Point là 150, Low Point là 100; khi so nhiều Sparkline, cân nhắc dùng chung thang đo.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "intro": "Sparkline là biểu đồ nhỏ đặt trong ô để đọc xu hướng. Nó hỗ trợ nhận biết tăng giảm nhưng không thay thế bảng số gốc.",
+    "goals": [
+      "Tạo Sparkline và phân biệt điểm cao nhất với điểm cuối.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Xem xu hướng ngay trong một ô",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nhập 100, 150, 120 vào B2:D2."
+          },
+          {
+            "kind": "step",
+            "text": "Vào Insert → Sparklines → Line; Data Range là B2:D2, Location Range là E2."
+          },
+          {
+            "kind": "step",
+            "text": "Chọn High Point và Low Point; đối chiếu đỉnh 150 và đáy 100."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Đỉnh ở tháng 2 = 150; điểm cuối tháng 3 = 120 không phải đỉnh."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-20",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-20-sparklines-3.jpg",
+        "text": "Create Sparklines có Data Range và Location Range: một vùng là dữ liệu nguồn, một vùng là nơi đặt biểu đồ nhỏ.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-gb/excel/analyze-trends-in-data-using-sparklines",
+        "sourceImage": "https://support.microsoft.com/en-gb/excel/media/o15-xl-createsparklinesdb.jpg",
+        "sourceAlt": "Screenshot that shows to create Sparklines dialog box.",
+        "sha256": "06a741c2aac7ea5cf462ea5dd764cf88bf0e2414f96bff43c8812ef6b139bbb0"
+      },
+      {
+        "lesson": "excel-20",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-20-sparklines-7.png",
+        "text": "Trong nhóm Show của Sparkline Tools, bật High Point và Low Point để đánh dấu đỉnh và đáy.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-gb/excel/analyze-trends-in-data-using-sparklines",
+        "sourceImage": "https://support.microsoft.com/en-gb/excel/media/o15-xl-sparklinetools-designshow.png",
+        "sourceAlt": "Screenshot that shows the show group on the Design tab of the Sparkline Tools",
+        "sha256": "49eda7779569cbf0823491956bc0b01733dc88d353f67ae88e0614aed9416845"
+      }
+    ]
+  },
+  {
+    "exercise": "Dùng sheet Monthly, tạo danh sách chọn sản phẩm ở F2. Dùng VLOOKUP trả ba tháng sang G2:I2, rồi vẽ biểu đồ từ vùng kết quả.",
+    "answer": "Với P01, ba tháng là 100, 150, 120. =VLOOKUP($F$2,$A$2:$D$4,2,FALSE) trả tháng 1; đổi chỉ số 2 thành 3 và 4 cho hai tháng sau. Chọn P02 phải đổi cả ba số thành 200, 180, 240.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [],
+    "replace": {
+      "=VLOOKUP(2, 2:10, 2, 0)": "=VLOOKUP($F$2, $A$2:$D$10, 2, FALSE)",
+      "(ví dụ 2)": "(ví dụ $F$2)"
+    },
+    "intro": "Tạo danh sách sản phẩm rồi dùng công thức tra cứu để đổi dữ liệu biểu đồ. Nguồn, ô chọn và biểu đồ phải liên kết đúng với nhau.",
+    "goals": [
+      "Liên kết ô chọn sản phẩm với ba giá trị tháng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Danh sách chọn điều khiển bảng và biểu đồ",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Mở sheet Monthly. Đặt danh sách chọn ProductID tại F2 bằng Data Validation."
+          },
+          {
+            "kind": "step",
+            "text": "Tại G2:I2, dùng VLOOKUP với số cột lần lượt 2, 3, 4 và vùng $A$2:$D$4."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo biểu đồ từ G2:I2 rồi đổi F2; đối chiếu cả ba giá trị trước khi dùng báo cáo."
+          },
+          {
+            "kind": "code",
+            "text": "=VLOOKUP($F$2,$A$2:$D$4,2,FALSE)"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: F2 = P02 → G2:I2 lần lượt 200, 180, 240."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-21",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-21-dropdown-real-3.png",
+        "text": "Trong Data Validation, chọn Allow: List và chỉ định Source. Đây là nơi tạo danh sách chọn cho ô điều khiển.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/create-a-drop-down-list",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excel-datavalidation-create3.png",
+        "sourceAlt": "Data Validation List options",
+        "sha256": "145078a51c62a22fc41f859f6a6119075247764c127cee98173a0358d1d98fb7"
+      },
+      {
+        "lesson": "excel-21",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-21-dropdown-real-2.png",
+        "text": "Ảnh chụp danh sách nguồn dùng cho Data Validation. Đặt các lựa chọn trong một vùng rõ ràng trước khi liên kết.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/get-started/create-a-drop-down-list",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excel-datavalidation-create2.png",
+        "sourceAlt": "Excel Table used as a Data Validation list source",
+        "sha256": "637dc6797ff671cf6a16db25a00881e930e615c2836e43eb02707fbc9775caf5"
+      }
+    ]
+  },
+  {
+    "exercise": "Đưa Sales và Products vào Power Query. Merge theo ProductID, mở rộng Category, kiểm tra số dòng trước và sau rồi Close & Load.",
+    "answer": "Sales có 6 dòng, Products có 3 khóa duy nhất. Left outer merge giữ 6 dòng, phân loại đúng từng sản phẩm. Append nối các bảng cùng cấu trúc theo hàng; không thay thế phép Merge thêm cột.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web.",
+      "Merge thêm cột theo khóa và có thể làm tăng số dòng nếu bảng tra cứu trùng khóa. Append thêm hàng; kiểm tra kiểu dữ liệu và tên cột trước khi nối."
+    ],
+    "sources": [],
+    "intro": "Power Query lưu lại các bước xử lý để chạy lại khi có dữ liệu mới. Phân biệt Merge để thêm cột với Append để nối thêm dòng.",
+    "goals": [
+      "Merge Sales với Products theo ProductID mà vẫn giữ đúng 6 dòng.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-4",
+        "title": "Nối bảng bằng Merge và kiểm tra số dòng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Đưa Sales và Products vào Power Query; kiểm tra ProductID cùng kiểu dữ liệu."
+          },
+          {
+            "kind": "step",
+            "text": "Từ Sales, chọn Merge Queries, ghép Products theo ProductID với Left Outer."
+          },
+          {
+            "kind": "step",
+            "text": "Mở rộng Category; xác nhận kết quả còn 6 dòng rồi Close & Load."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Products có khóa duy nhất nên Merge không nhân số dòng Sales."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-22",
+        "section": "section-1",
+        "src": "/images/excel/screenshots/excel-22-query-editor-4.png",
+        "text": "Power Query Editor hiển thị bảng xem trước và các bước đã áp dụng; kiểm tra kiểu dữ liệu trước khi nối bảng.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/create-load-or-edit-a-query-in-excel-power-query",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excelpqqueryeditor.png",
+        "sourceAlt": "A typical Power Query Editor view",
+        "sha256": "3093b9886a69ec977d7c53afceb7c0140233b965cf61737d51c1f3a4140488dd"
+      },
+      {
+        "lesson": "excel-22",
+        "section": "section-4",
+        "src": "/images/excel/screenshots/excel-22-query-excel-3.png",
+        "text": "Hộp Merge trong Excel: chọn hai bảng và cột khóa tương ứng ở cả hai phía trước khi xác nhận.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/merge-queries-power-query",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/mergedialogbox.png",
+        "sourceAlt": "Screenshot that shows the Merge dialog box.",
+        "sha256": "d4f717b069aff500fcd9a6a8ff6d225826e09265689cfc2d6f3621d47962220a"
+      },
+      {
+        "lesson": "excel-22",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-22-query-editor-2.png",
+        "text": "Chọn một ô trong bảng kết quả để hiện tab Query; từ đây có thể mở lại truy vấn để chỉnh sửa.",
+        "source": "Microsoft Support",
+        "sourcePage": "https://support.microsoft.com/en-us/excel/create-load-or-edit-a-query-in-excel-power-query",
+        "sourceImage": "https://support.microsoft.com/en-us/excel/media/excelpqquerytab.png",
+        "sourceAlt": "Selecting a cell in a query to reveal the Query tab",
+        "sha256": "0835f5febc7a9b292d141b887faa5411690105fcbf610dbe21afda68515028f3"
+      }
+    ]
+  },
+  {
+    "exercise": "Với file SQLite thực hành, tạo nguồn ODBC phù hợp trên máy rồi nhập bảng sales vào Excel qua Power Query. Đối chiếu số dòng và tổng doanh thu.",
+    "answer": "Bảng sales có 6 dòng, tổng revenue = 1650. ODBC cần driver tương thích và DSN hoặc chuỗi kết nối đúng đường dẫn file. Nếu không có ODBC, xuất CSV để làm bài tổng hợp thay vì đoán một kết nối thành công.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · ODBC connector",
+        "url": "https://learn.microsoft.com/en-us/power-query/connectors/odbc"
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Chuẩn bị kết nối ODBC",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trên Windows, cài driver SQLite ODBC từ nhà cung cấp được tổ chức chấp thuận; khớp 32/64-bit với Excel. Tạo DSN trong ODBC Data Source Administrator, trỏ đúng đường dẫn tệp .sqlite và kiểm tra quyền đọc. Excel không có connector SQLite riêng trong bài này."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Nhập dữ liệu qua Power Query",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trong Excel desktop, vào Data → Get Data → From Other Sources → From ODBC. Chọn DSN đã tạo; cung cấp thông tin xác thực theo yêu cầu. Chọn bảng sales rồi Transform Data để kiểm tra kiểu dữ liệu và lọc trước khi tải. Có thể dùng Advanced options để nhập truy vấn SQL nếu driver hỗ trợ."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Đối chiếu và tải bảng",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Kiểm tra order_id, region và revenue; lọc hoặc sắp xếp theo yêu cầu. Dữ liệu mẫu có 6 dòng và tổng revenue là 1650. Chọn Close & Load để đưa kết quả về worksheet. Refresh đọc lại nguồn nên đường dẫn tệp và driver phải còn hoạt động."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Khi dùng máy khác hoặc không có driver",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Workbook không tự mang theo driver ODBC. Cần thiết lập lại nguồn trên máy khác hoặc dùng phương án CSV cho phần thực hành bảng tính. Kiểm tra đường dẫn và quyền trước khi kết luận dữ liệu đã cập nhật."
+          }
+        ]
+      }
+    ],
+    "intro": "SQLite là tệp dữ liệu; Excel cần đường kết nối phù hợp để đọc. Bài này minh họa luồng qua ODBC và các bước đối soát sau khi nhập.",
+    "goals": [
+      "Hiểu luồng kết nối và kiểm tra bảng sales sau khi tải.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "SQLite đi qua kết nối ODBC vào Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Chuẩn bị driver SQLite ODBC phù hợp với kiến trúc Excel và trỏ nguồn vào file .db thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Excel, dùng Data → Get Data → From Other Sources → From ODBC; chọn nguồn rồi mở bảng sales."
+          },
+          {
+            "kind": "step",
+            "text": "Trong Power Query, kiểm tra 6 dòng, kiểu dữ liệu và tổng revenue = 1.650 trước khi tải."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Nguồn thực hành có 6 đơn và tổng 1.650 VND."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-23",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-23-odbc-1.png",
+        "text": "Hộp From ODBC trong Power Query: chọn nguồn kết nối đã cấu hình. Tên nguồn trong ảnh là ví dụ, không phải file SQLite của khóa.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-query/connectors/odbc",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-query/connectors/media/odbc/odbc-builder.png",
+        "sourceAlt": "Screenshot of the ODBC connection builder in Power Query Desktop.",
+        "sha256": "1bbea5690918d5ca09aa43d8b9bba9162e7b5ea8a8cf77ccec434f73af385341"
+      },
+      {
+        "lesson": "excel-23",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-23-odbc-3.png",
+        "text": "Navigator cho chọn bảng và xem trước dữ liệu. Ảnh nguồn dùng bảng nhân sự; với bài này, chọn bảng sales trong nguồn SQLite đã cấu hình.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-query/connectors/odbc",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-query/connectors/media/odbc/odbc-desktop-navigator.png",
+        "sourceAlt": "Screenshot of the desktop navigator with employee information selected.",
+        "sha256": "ee201689b674614c96f55a07ca874be043e1828133383b85df24888696a5c940"
+      }
+    ]
+  },
+  {
+    "exercise": "Nạp bảng Sales từ workbook vào Power BI Desktop, tạo biểu đồ tổng Revenue theo Region, rồi phân biệt việc lưu báo cáo và ghim dashboard.",
+    "answer": "Biểu đồ cho Bắc 600, Nam 1050. Report được lưu trong .pbix và có thể publish lên workspace phù hợp; dashboard thuộc Power BI Service, tạo tile bằng cách ghim visual từ report nếu có quyền.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · Excel workbook files in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-excel-workbook-files"
+      }
+    ],
+    "title": "Đưa dữ liệu Excel lên dashboard Power BI",
+    "intro": "Report và dashboard trong Power BI là hai sản phẩm khác nhau. Bạn sẽ đi theo luồng tạo report từ Excel rồi ghim visual khi có quyền phù hợp.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Chuẩn bị bảng Excel",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Chọn dữ liệu có tiêu đề và tạo Table bằng Ctrl + T, lưu .xlsx. Với file thực hành, dùng bảng Sales có Region và Revenue. Không gộp ô hoặc đặt dòng tổng xen giữa nguồn."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Tạo report bằng Power BI Desktop",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Mở Power BI Desktop → Get data → Excel workbook. Chọn file và bảng Sales, kiểm tra kiểu dữ liệu rồi Load hoặc Transform Data. Tạo biểu đồ tổng Revenue theo Region; đối chiếu Bắc 600, Nam 1050."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Publish và ghim visual",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Lưu .pbix, đăng nhập và Publish vào workspace bạn có quyền sử dụng. Mở report trên Power BI Service, chọn Pin visual của biểu đồ và chọn dashboard đích hoặc tạo mới. Khả năng publish, chia sẻ và sử dụng workspace phụ thuộc quyền tài khoản và giấy phép."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Kiểm tra dữ liệu và refresh",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Đối chiếu tile với report và ghi rõ thời điểm dữ liệu. Nếu nguồn là file local, cấu hình gateway cùng thông tin xác thực thích hợp cho refresh; không coi publish là đã thiết lập cập nhật tự động. Luồng upload workbook local cũ trong script không còn là hướng dẫn thực hành cho bài này."
+          }
+        ]
+      }
+    ],
+    "goals": [
+      "Phân biệt lưu report, publish và ghim dashboard.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-3",
+        "title": "Từ workbook đến report và dashboard",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Nạp Table Sales từ workbook bằng Power BI Desktop và tạo biểu đồ Revenue theo Region."
+          },
+          {
+            "kind": "step",
+            "text": "Lưu report .pbix; nếu có quyền phù hợp, publish vào workspace."
+          },
+          {
+            "kind": "step",
+            "text": "Mở report trên Service và ghim visual vào dashboard; kiểm tra lại nguồn và lịch refresh."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Lưu .pbix trên máy không tự tạo dashboard trên Service."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-24",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-24-pbi-excel-1.png",
+        "text": "Navigator của Power BI Desktop hiển thị các bảng trong workbook để chọn trước khi Load hoặc Transform Data.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-bi/create-reports/media/desktop-excel-stunning-report/power-bi-financial-navigator.png",
+        "sourceAlt": "Screenshot of Power BI Navigator with Financial sample data.",
+        "sha256": "547d93ba4c239b7d17f53f4ff68370e9e56bdd8be21e6de280abb6882f0756c5"
+      },
+      {
+        "lesson": "excel-24",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-24-pin-4.png",
+        "text": "Pin to dashboard là thao tác riêng trên Power BI Service, sau khi đã có report và quyền phù hợp.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-create",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-bi/create-reports/media/service-dashboard-create/power-bi-pin-title.png",
+        "sourceAlt": "Screenshot of the Pin to dashboard window.",
+        "sha256": "fd278f66c8d67af9d3eb3e2e243dee2396d4a5e2db1d37e02cc31fae72ae913a"
+      }
+    ]
+  },
+  {
+    "exercise": "Tạo một report Power BI từ Sales, đặt Region ở trục danh mục và tổng Revenue ở giá trị. Lưu .pbix, publish nếu tài khoản có quyền, và kiểm tra lại các tổng.",
+    "answer": "Tổng toàn bộ là 1650. Region phân loại Bắc/Nam, Revenue dùng Sum. Publish report không tự bảo đảm dữ liệu nguồn local sẽ refresh: cần cấu hình thông tin xác thực và gateway hoặc nguồn đám mây phù hợp.",
+    "notes": [
+      "Thực hành trên bản sao dữ liệu; đối chiếu kết quả trước khi thay file báo cáo.",
+      "Các bước menu ưu tiên Excel desktop Microsoft 365 trên Windows; tính năng có thể khác trên Mac hoặc web."
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn · Excel workbook files in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-excel-workbook-files"
+      }
+    ],
+    "intro": "Một report tốt cần đọc được, lọc đúng và đối soát được số tổng. Hoàn thiện một trang báo cáo rồi ghi rõ nguồn và cách cập nhật cho người nhận.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Tải bảng và kiểm tra dữ liệu",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Trong Power BI Desktop, Get data → Excel workbook và chọn bảng Sales. Kiểm tra Revenue là số, OrderDate là ngày, Region là văn bản. Không bỏ qua các lỗi chuyển kiểu hoặc tự thay mọi giá trị lỗi bằng 0."
+          }
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Thiết kế trang báo cáo",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Tạo biểu đồ cột với Region trên trục danh mục và Sum of Revenue ở giá trị. Thêm Card tổng doanh thu 1650 và Slicer Region. Khi lọc Bắc, kiểm tra cả biểu đồ và Card cùng phản ánh 600. Đặt tên biểu đồ, đơn vị và bộ lọc rõ ràng."
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Lưu và đưa lên workspace",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Lưu tệp .pbix, chọn Publish và workspace bạn có quyền. Mở report trong Power BI Service để kiểm tra hình thức và tương tác. Report có thể có nhiều trang; dashboard là nơi ghim các tile trong Service, không phải tên gọi thay thế cho report."
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Bàn giao báo cáo",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Cấp quyền cho đúng người nhận, kiểm tra nguồn và cấu hình refresh. Nguồn local có thể cần gateway; nguồn OneDrive/SharePoint có cách kết nối và thông tin xác thực riêng. Mở lại bằng tài khoản người xem phù hợp để kiểm tra quyền truy cập thay vì chỉ dựa vào phiên tác giả."
+          }
+        ]
+      }
+    ],
+    "goals": [
+      "Bàn giao report có số tổng kiểm tra được và hướng dẫn cập nhật.",
+      "Làm theo ví dụ, rồi đối chiếu kết quả với dữ liệu gốc."
+    ],
+    "sectionEdits": [
+      {
+        "id": "section-2",
+        "title": "Kiểm tra báo cáo trước khi bàn giao",
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "text": "Làm thử trên một sheet trống, trừ khi bài yêu cầu mở sheet trong file thực hành."
+          },
+          {
+            "kind": "step",
+            "text": "Tạo biểu đồ Sum of Revenue theo Region và một thẻ tổng Revenue."
+          },
+          {
+            "kind": "step",
+            "text": "Thử không lọc, lọc Bắc, lọc Nam; đối chiếu lần lượt 1.650, 600, 1.050."
+          },
+          {
+            "kind": "step",
+            "text": "Lưu report, publish nếu có quyền, rồi bàn giao nguồn Excel, đường dẫn và quy trình refresh."
+          },
+          {
+            "kind": "paragraph",
+            "text": "Kết quả cần thấy: Sau publish, mở lại report và thử bộ lọc; không chỉ kiểm tra trong Desktop."
+          }
+        ]
+      }
+    ],
+    "illustrations": [
+      {
+        "lesson": "excel-25",
+        "section": "section-3",
+        "src": "/images/excel/screenshots/excel-25-pbi-publish-1.png",
+        "text": "Publish to Power BI yêu cầu chọn workspace đích. Lưu file trên máy và publish lên workspace là hai thao tác khác nhau.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-upload-desktop-files",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-bi/create-reports/media/desktop-upload-desktop-files/pbid_publish_select_destination.png",
+        "sourceAlt": "Screenshot of the Publish to Power BI dialog.",
+        "sha256": "2d5618bc2c94efe8b9cc47c7d66570bf20caf1deded908929d53e4ded591a0b7"
+      },
+      {
+        "lesson": "excel-25",
+        "section": "section-2",
+        "src": "/images/excel/screenshots/excel-25-pbi-excel-0.png",
+        "text": "Ảnh chụp một report hoàn chỉnh trên Power BI Service: quan sát tiêu đề, biểu đồ, bộ lọc và cách sắp xếp trang.",
+        "source": "Microsoft Learn",
+        "sourcePage": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report",
+        "sourceImage": "https://learn.microsoft.com/en-us/power-bi/create-reports/media/desktop-excel-stunning-report/power-bi-excel-report-service.png",
+        "sourceAlt": "Screenshot of the completed Power BI report in the Power BI service.",
+        "sha256": "bfc5b5d70f61592fac2e8b548dd6a586fe228d92e4a4ccd1dc9c8d02d0f22078"
+      }
+    ]
+  }
+]

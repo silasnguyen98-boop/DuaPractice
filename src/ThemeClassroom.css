@@ -1,0 +1,54 @@
+/* Scope lesson colors to the learning/practice frame so other pages stay light. */
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.app-shell,.main-area,.ai-docs-layout,.knowledge-main){background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.sidebar,.ai-doc-article,.knowledge-article,.applied-math-main,.course-study-bar){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.ai-doc-header,.classroom-lesson-header,.ai-doc-section){border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.ai-doc-article,.knowledge-article) :is(h1,h2,h3,h4,p,li,blockquote,caption,th,td,strong,label,legend){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.ai-doc-lead,.thinking-lesson-meta,.unified-curriculum-label,.course-study-progress span,.topic-progress-label,.knowledge-group-toggle small,.thinking-data-heading p,.thinking-figure-source,.lesson-progress-panel small){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.knowledge-group-toggle,.knowledge-topic,.lesson-list button,.course-outline-toggle){background:transparent;color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.knowledge-topic.selected,.knowledge-topic[aria-current=page],.lesson-list .selected){background:#354e2e;color:#e2facb;border-color:#a5c58d}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.knowledge-topic:hover,.knowledge-group-toggle:hover){background:var(--theme-raised);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.classroom-goals,.classroom-lesson-state,.thinking-caution,.thinking-case-conclusion,.thinking-character-turn,.thinking-character-turn-reply,.lesson-progress-panel){background:var(--theme-raised);color:var(--theme-text);border-color:#8aaa72}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .thinking-character-drawing{background:#e7eddf;border-radius:12px}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.thinking-data-table,.thinking-data-table table,.thinking-data-table th,.thinking-data-table td){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .thinking-data-table thead th{background:var(--theme-raised)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .thinking-data-table tbody tr:nth-child(even)>*{background:#223228}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.thinking-data-heading a,.course-study-bar a,.streak-goal-ranking){color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.course-share>button,.ai-doc-pagination button,.python-lesson-paging button,.foundation-chart-controls button,.thinking-chart-controls button,.course-outline-toggle,.ai-mobile-lesson-picker select){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :is(.ai-doc-pagination small,.lesson-progress-copy span){color:var(--theme-muted)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .lesson-complete-button{background:#b3d990;color:#192711;border-color:#cee8b3;opacity:1}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .lesson-complete-button:disabled{background:var(--theme-raised);color:var(--theme-muted);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .thinking-figure{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .foundation-chart-scroll{background:#e7eddf;border-radius:8px}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .foundation-chart-scroll text{fill:#22382a}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .foundation-chart-controls button[aria-pressed=true]{background:#354e2e;color:#e2facb;border-color:#a5c58d}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .course-study-progress strong{color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .course-study-percent{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .knowledge-group-toggle>span{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .theory-course-context>a{color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .thinking-data-table caption{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .course-outline-handle>button{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] :is(.course-access-card,.course-access-preview .auth-gate){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .course-access-card :is(h1,h2,p,.eyebrow){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] :is(.course-access-back,.course-access-refresh){color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .course-access-icon{background:var(--theme-raised);color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] :is(.auth-loading,.loading-lab,.progress-load-error){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+/* Enrollment is a full lesson state and must theme the card as a whole. */
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-preview .course-access-card{background:#1b2720;color:#f1f5ed;border-color:#617566;box-shadow:none}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card :is(h1,h2,strong){color:#f1f5ed}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card :is(p,.eyebrow){color:#c0cdbc}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-back{color:#c4e9a7}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-back:hover{color:#e2facb}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card .course-price{background:#354e2e;color:#e2facb;border-color:#8aaa72}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card :is(.course-share>button,.course-access-refresh){background:#2a3a2f;color:#f1f5ed;border-color:#617566}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card .course-enrollment-button{background:#b3d990;color:#192711;border-color:#cee8b3}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card .course-enrollment-button:hover:not(:disabled){background:#c9eaaa;color:#14200e}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .course-access-card .course-enrollment-button:is(.is-pending,.is-enrolled,:disabled){background:#344239;color:#e1e9df;border-color:#7e9384;opacity:1}
+html[data-theme=dark][data-dark-content=true] .course-access-shell .theory-course-context>a{color:#c4e9a7}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell :is(.da101-practice-answer,.da101-period,.da101-concept,.da101-concept-detail,.da101-concept-step button,.da101-engineer-example,.da101-channel-picker button,.ai-doc-note){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell :is(.da101-practice-answer summary,.da101-optional-visual summary,.da101-step-count,.da101-period dt,.da101-period dd,.da101-concept-step button,.da101-concept-step button strong,.da101-visual-kicker){color:var(--theme-green)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell .da101-step-count{background:#354e2e}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell :is(.ai-case-table,.ai-case-table caption,.ai-case-table th,.ai-case-table td){background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell .ai-case-table thead th{background:var(--theme-raised)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell :is(.da101-reading-conclusion,.da101-optional-visual,.da101-lesson-bridge){border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell :is(.da101-explorer,.da101-equation){background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .da101-shell .da101-step-name{color:var(--theme-muted)}
