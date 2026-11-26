@@ -1,0 +1,9 @@
+# Cafe movement latency — 2026-11-09
+
+Local/demo fix, not deployed. Previously movement used a 120ms interval and blocked the next step until the prior HTTP move resolved; rendered position and camera were tied to roundtrip latency. Self SSE echoes also reassigned position. The new client integrates intent locally at animation-frame speed, paints only the local DOM node and drives camera from predicted position. Requests send the newest position at most every 160ms with one in-flight request; no queued input backlog. Self move echoes do not rewind the predicted position, server replies update the confirmed point, and prediction is bounded at 22 coordinate units. Error/reconnect reconciles to the last confirmed point. Seat changes retain authoritative snapshots and old walking-out behavior. Server speed/position checks are unchanged. Remote movement keeps CSS interpolation. Static CafeScenery is memoized to avoid rebuilding its SVG on roster updates.
+
+Validation: TypeScript/build passed. Synthetic HTTPS browser with injected 400ms request delay showed local movement before response, no backward position samples, one maximum in-flight request, three move requests for the test and exact final server/client coordinate agreement. Existing desk-seat alignment fix is retained. Production health probe returned 200, measured ~395ms from this environment; this is not a measurement of the user's own network.
+
+Voice audit: production already contains table-scoped WebRTC. Users must join voice by enabling mic initially; muting keeps the audio session joined. No PET_ROOM_TURN_URLS/SECRET configured on the running backend. STUN alone may fail on restrictive NAT/mobile/Wi-Fi, so successful playback on all network pairs has not been established. No TURN credentials invented or infrastructure configured in this change.
+
+Production update: deployed on 2026-11-09. See [release record](cafe-production-20261109.md).

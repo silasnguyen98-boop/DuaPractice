@@ -1,0 +1,153 @@
+.cafe-teacher-position {
+  position: absolute; z-index: 48; left: 50%; top: 54%;
+  transform: translate(calc(-50% + var(--teacher-step, 0px)), -52%);
+}
+.cafe-teacher-position[data-stepping=true] { transition: transform .85s ease-in-out; }
+.cafe-teacher-position[data-spot="1"] { --teacher-step: 18px; }
+.cafe-teacher-position[data-spot="3"] { --teacher-step: -18px; }
+.cafe-teacher-npc {
+  display: grid; justify-items: center; gap: 1px;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: #325239;
+}
+.cafe-teacher-npc .cafe-teacher-name {
+  position: static; transform: none; color: #405b3d;
+}
+.cafe-teacher-npc > svg { width: 78px; height: 78px; filter: drop-shadow(0 5px 3px #55452424); }
+.cafe-teacher-npc:hover img { transform: translateY(-3px); }
+.cafe-teacher-npc:disabled { cursor: wait; }
+.cafe-teacher-round {
+  position: relative;
+  margin: 0 3px 5px; padding: 4px;
+  border: 1px solid #d8dfc5; border-radius: 10px; background: #fcfbec; color: #385039;
+}
+.cafe-teacher-round .cafe-teacher-choices:not([data-long-options]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cafe-teacher-round .cafe-teacher-choices button { min-height: 34px; }
+.cafe-teacher-error { margin: 4px 0 0; color: #8a4032; font-size: 12px; }
+.cafe-teacher-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.cafe-teacher-choices button {
+  display: flex; align-items: flex-start; gap: 7px; padding: 6px 7px;
+  min-width: 0;
+  border: 1px solid #d9e1c9; border-radius: 7px; background: #fffef7; color: #2b4030;
+  text-align: left; cursor: pointer;
+}
+.cafe-teacher-choices button:disabled { cursor: default; }
+.cafe-teacher-choices button[aria-pressed=true] { border-color: #688c61; background: #e7efd8; }
+.cafe-teacher-choices button[data-correct=true] { border-color: #628954; background: #dcebd3; font-weight: 700; }
+.cafe-teacher-choices button > span {
+  display: grid; place-items: center; flex: 0 0 18px; min-height: 18px;
+  border-radius: 4px; background: #e8eedc; color: #3b5333; font: 750 11px/1 system-ui, sans-serif;
+}
+.cafe-teacher-choices code, .cafe-teacher-feedback code {
+  min-width: 0; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5;
+}
+.cafe-teacher-feedback p { margin: 5px 0 0; font-size: 12px; line-height: 1.4; }
+.cafe-teacher-back {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
+  padding: 5px 8px; border: 1px solid #c7d6b7; border-radius: 6px; background: #edf3df; color: #385c35;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.cafe-teacher-dialog {
+  box-sizing: border-box; width: min(540px, calc(100% - 28px)); max-height: calc(100dvh - 28px);
+  padding: 20px; border: 1px solid #cbdab8; border-radius: 20px; color: #35513c; background: #fffdf3;
+  box-shadow: 0 16px 70px #332e2150;
+}
+.cafe-teacher-dialog::backdrop { background: #28392c72; }
+.cafe-teacher-dialog header { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.cafe-teacher-dialog header > svg { width: 62px; height: 62px; object-fit: contain; }
+.cafe-teacher-dialog h2 { margin: 0; font: 700 clamp(19px, 5vw, 25px) Georgia, serif; }
+.cafe-teacher-dialog header p, .cafe-teacher-modes p { font-size: 12px; line-height: 1.5; margin: 4px 0 0; }
+.cafe-teacher-close { color: inherit; border: 0; background: transparent; padding: 5px; margin-left: auto; cursor: pointer; }
+.cafe-teacher-modes, .cafe-teacher-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cafe-teacher-modes p { grid-column: 1/-1; }
+.cafe-teacher-modes button, .cafe-teacher-tiles button {
+  display: grid; justify-items: start; gap: 4px; padding: 10px;
+  border: 1px solid #d4dfc3; border-radius: 10px; background: #f3f6e8; color: #36533e; text-align: left; cursor: pointer;
+}
+.cafe-teacher-modes button>span, .cafe-teacher-tiles span, .cafe-teacher-tiles small { color: #526a4d; font-size: 11px; }
+.cafe-teacher-tiles button[aria-pressed=true] { border-color: #7fa073; background: #e7efd9; }
+.cafe-teacher-lesson { margin: 12px 0; padding-top: 10px; border-top: 1px solid #e2e7d8; }
+.cafe-teacher-lesson h3 { font-size: 14px; margin: 0 0 8px; }
+@media (max-width: 540px) {
+  .cafe-teacher-round .cafe-teacher-choices:not([data-long-options]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cafe-teacher-dialog { padding: 14px; }
+}
+
+.cafe-teacher-speech {
+  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  box-sizing: border-box; width: min(245px, 60vw); padding: 9px 11px;
+  display: grid; gap: 4px; border: 1px solid #becd9f; border-radius: 12px;
+  background: #fffdf0; color: #385239; font-size: 12px; text-align: center;
+  line-height: 1.4; overflow-wrap: anywhere; box-shadow: 0 5px 14px #59482c18;
+  pointer-events: none;
+}
+.cafe-teacher-speech::after {
+  content: ''; position: absolute; bottom: -6px; left: calc(50% - 5px);
+  width: 10px; height: 10px; transform: rotate(45deg);
+  background: inherit; border-bottom: 1px solid #becd9f; border-right: 1px solid #becd9f;
+}
+.cafe-teacher-speech code { font-size: 11px; }
+
+
+.cafe-teacher-speech [role=status] { display: grid; gap: 4px; }
+.cafe-teacher-countdown {
+  position: absolute; left: calc(100% + 5px); top: -2px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 5px; border: 1px solid #d4dbc0; border-radius: 999px;
+  background: #eaf1dc; color: #425a39; white-space: nowrap;
+  font-size: 10px; font-weight: 650; font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.cafe-teacher-reward { color: #526118; }
+.teacher-sql-keyword { color: #663a93; font-weight: 750; }
+.teacher-sql-function { color: #185c98; font-weight: 750; }
+.teacher-sql-literal { color: #226948; font-weight: 650; }
+.teacher-sql-identifier { color: #8c421f; font-weight: 650; }
+.teacher-sql-operator { color: #8a3d70; font-weight: 650; }
+.cafe-teacher-npc > .role-teacher .pet-body { animation: cafe-teacher-sway 3.8s ease-in-out infinite; transform-origin: 80px 135px; }
+.cafe-teacher-npc > .role-teacher.pet-mood-happy .pet-body { animation: cafe-teacher-cheer .55s ease-in-out 3; }
+.cafe-teacher-position[data-stepping=true] .role-teacher .pet-foot-left { animation: data-walk-step .28s ease-in-out 3; }
+.cafe-teacher-position[data-stepping=true] .role-teacher .pet-foot-right { animation: data-walk-step .28s ease-in-out .14s 3; }
+@keyframes cafe-teacher-sway { 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes cafe-teacher-cheer { 50% { transform: translateY(-6px) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cafe-teacher-npc > .role-teacher .pet-body { animation: none; }
+  .cafe-teacher-position[data-spot] { --teacher-step: 0px; transition: none; }
+}
+
+.pet-room-speech.cafe-teacher-answer-bubble { padding: 5px 9px; color: #486438; }
+.cafe-teacher-answer-bubble code { font-size: 11px; }
+
+.cafe-teacher-reward-popup {
+  position: absolute; z-index: 255; top: 94px; right: 22px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; max-width: calc(100% - 24px);
+  border: 1px solid #e2bf70; border-radius: 13px;
+  background: #fffae6; color: #645120; box-shadow: 0 6px 24px #594b2c26;
+  pointer-events: none; animation: cafe-reward-popup 4.6s ease both;
+}
+.cafe-teacher-reward-coin {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px;
+  border-radius: 50%; background: #f8df9b; color: #79570d;
+  animation: cafe-reward-coin .55s cubic-bezier(.24,.75,.29,1.25) both;
+}
+.cafe-teacher-reward-copy { display: grid; line-height: 1.35; }
+.cafe-teacher-reward-copy strong { font-size: 12px; }
+.cafe-teacher-reward-copy > span { font-size: 19px; font-weight: 800; color: #79570d; font-variant-numeric: tabular-nums; }
+.cafe-teacher-reward-sparkles { margin-left: 3px; color: #956a17; animation: cafe-reward-sparkles .75s ease-in-out 2; }
+.cafe-teacher-dialog .cafe-teacher-reward-popup { position: sticky; top: 0; right: auto; width: max-content; margin: 0 0 10px auto; }
+@keyframes cafe-reward-popup {
+  0% { opacity: 0; transform: translateY(-10px) scale(.94); }
+  8%, 93% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-5px) scale(.98); }
+}
+@keyframes cafe-reward-coin { from { transform: rotate(-25deg) scale(.65); } to { transform: rotate(0) scale(1); } }
+@keyframes cafe-reward-sparkles { 50% { transform: scale(1.23); opacity: .6; } }
+@media (max-width: 600px) { .cafe-teacher-reward-popup { top: 83px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cafe-teacher-reward-popup, .cafe-teacher-reward-coin, .cafe-teacher-reward-sparkles { animation: none; }
+}
+
+.cafe-teacher-modes > button { grid-column: 1 / -1; }

@@ -6,7 +6,7 @@ test('one batch plants several plots, consumes seeds exactly once and rejects re
  const {store,id}=setup()
  try{
   const before=store.garden(id)
-  const body={type:'plant-batch',version:before.version,actions:[0,1,2].map(plot=>({type:'plant',plot,flower:'daisy'}))}
+  const body={type:'plant-batch',catalogVersion:2,version:before.version,actions:[0,1,2].map(plot=>({type:'plant',plot,flower:'daisy'}))}
   const after=store.gardenAction(id,body)
   assert.equal(after.plots.filter(Boolean).length,3);assert.equal(after.seeds.daisy,before.seeds.daisy-3)
   assert.equal(after.version,before.version+1);assert.equal(after.coins,before.coins)
@@ -19,7 +19,7 @@ test('a failed batch rolls back every plant and purchase',()=>{
  try{
   const before=store.garden(id)
   const bad=[{type:'plant',plot:0,flower:'daisy'},{type:'buy-and-plant',plot:1,flower:'sunflower'}]
-  assert.throws(()=>store.gardenAction(id,{type:'plant-batch',version:before.version,actions:bad}),/DUA Coins/)
+  assert.throws(()=>store.gardenAction(id,{type:'plant-batch',catalogVersion:2,version:before.version,actions:bad}),/DUA Coins/)
   const after=store.garden(id)
   assert.deepEqual(after.plots,before.plots);assert.deepEqual(after.seeds,before.seeds);assert.equal(after.coins,before.coins)
  }finally{store.close()}
@@ -29,7 +29,7 @@ test('batches reject duplicate plots, non-plant actions, invalid indexes and unb
  try{
   for(const actions of [[],[{type:'plant',plot:0,flower:'daisy'},{type:'plant',plot:0,flower:'daisy'}],[{type:'buy-animal',animal:'cow'}],[{type:'plant',plot:-1,flower:'daisy'}],Array(129).fill({type:'plant',plot:0,flower:'daisy'})]){
    const before=store.garden(id)
-   assert.throws(()=>store.gardenAction(id,{type:'plant-batch',version:before.version,actions}))
+   assert.throws(()=>store.gardenAction(id,{type:'plant-batch',catalogVersion:2,version:before.version,actions}))
    assert.equal(store.garden(id).plots.filter(Boolean).length,0)
   }
  }finally{store.close()}

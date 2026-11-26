@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <title>Dưa Thiên Thần</title>
+ <style>
+  @media (prefers-reduced-motion: no-preference) {
+   .character { animation: hover 2.8s ease-in-out infinite; }
+   .wing-left { animation: flap 1.4s ease-in-out infinite; transform-origin: 52px 110px; }
+   @keyframes hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+   @keyframes flap { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(12deg); } }
+  }
+ </style>
+ <ellipse cx="80" cy="146" rx="35" ry="5" fill="#66543c" opacity=".15"/><g class="character">
+ <g id="angel-wing" class="wing-left" fill="#fffdf2" stroke="#b3c5c9" stroke-width="1.7">
+  <path d="M52 107C37 104 23 87 12 77q-5 25 10 37-9-3-9 2 5 12 33 11l12-9Z"/>
+  <path d="M21 101q8 12 22 16m-22-2q10 8 22 7"/>
+ </g>
+ <use href="#angel-wing" transform="translate(160 0) scale(-1 1)"/>
+ <g fill="#79aa60" stroke="#537d46"><ellipse cx="62" cy="141" rx="13" ry="6"/><ellipse cx="98" cy="141" rx="13" ry="6"/></g><path d="M55 99h50l11 37q-36 12-72 0Z" fill="#fffdf4" stroke="#b5b288" stroke-width="1.7"/>
+ <path d="M48 132q32 10 64 0M65 104l15 12 15-12" stroke="#c29950" stroke-width="2.3"/>
+ <path d="m80 113 4 7-4 7-4-7Z" fill="#e3b85b" stroke="#b58a38"/><g>
+  <ellipse cx="80" cy="72" rx="51" ry="42" fill="#73a65a" stroke="#426e43" stroke-width="2"/>
+  <path d="M38 49q-11 23 0 47m9-58q-13 34 0 66m75-55q11 23 0 47m-9-58q13 34 0 66" stroke="#3e7548" stroke-width="3.5"/>
+  <ellipse cx="80" cy="71" rx="41" ry="34" fill="#fff0c5" stroke="#a2bf72" stroke-width="2"/>
+  <ellipse cx="80" cy="71" rx="37" ry="30" fill="#f69691" stroke="#da7876" stroke-width="1.2"/>
+  <g fill="#784847" opacity=".85">
+   <path d="M62 49q-5 3-1 6 4 1 1-6Zm18-4q-4 5 0 7 4-2 0-7Zm18 4q-3 7 1 6 4-3-1-6ZM52 64q-4 3 0 5 3-2 0-5Zm56 0q-3 3 0 5 4-2 0-5Z"/>
+  </g>
+ </g><g fill="#e76e7c" opacity=".65"><ellipse cx="54" cy="83" rx="7" ry="5.5"/><ellipse cx="106" cy="83" rx="7" ry="5.5"/></g>
+ <g fill="#715746"><ellipse cx="64" cy="76" rx="5" ry="6"/><ellipse cx="96" cy="76" rx="5" ry="6"/></g>
+ <g fill="#fffdf5"><circle cx="65.5" cy="74" r="1.8"/><circle cx="97.5" cy="74" r="1.8"/></g>
+ <path d="M75 88q2 4 5 0 3 4 5 0" stroke="#715746" stroke-width="2"/><path d="M100 141l17-47" stroke="#9c742c" stroke-width="4.6"/>
+ <path d="M100 140l17-46" stroke="#f2cc6c" stroke-width="2.3"/>
+ <path d="m119 78 2.8 8.1 8.6.4-6.7 5.3 2.3 8.2-7-4.7-7.1 4.7 2.4-8.2-6.7-5.3 8.6-.4Z" fill="#ffe69a" stroke="#b98539" stroke-width="1.7"/>
+ <g fill="#79aa60" stroke="#537d46">
+  <ellipse cx="58" cy="121" rx="7" ry="8"/>
+  <ellipse cx="108" cy="118" rx="7" ry="6.5" transform="rotate(-18 108 118)"/>
+  <path d="M108 115q3 0 5 2m-6 1q3 0 5 2" fill="none"/>
+ </g>
+ <ellipse cx="80" cy="19" rx="22" ry="5" fill="#fff6ca" stroke="#c79839" stroke-width="2.3"/>
+ <path d="m24 48 2 5 5 2-5 2-2 5-2-5-5-2 5-2Zm110-11 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#f6d777" stroke="#c79839"/>
+ </g>
+</svg>

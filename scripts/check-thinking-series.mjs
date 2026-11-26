@@ -7,7 +7,7 @@ import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 const require=createRequire(import.meta.url)
 const dir=await mkdtemp('/tmp/thinking-content-check-')
-const names=['dataDrivenLessons','growthLessons','thinkingLessonDetails','thinkingCharts','ThinkingVisual','thinkingCaseWorkshops','ThinkingCharacters','thinkingCharactersContent']
+const names=['dataDrivenLessons','growthLessons','growthJourney','thinkingLessonDetails','thinkingCharts','ThinkingVisual','thinkingCaseWorkshops','ThinkingCharacters','thinkingCharactersContent']
 try{
  for(const name of names){
   let code=ts.transpileModule(await readFile(`src/${name}.${['ThinkingVisual','ThinkingCharacters'].includes(name)?'tsx':'ts'}`,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText

@@ -62,3 +62,19 @@ Giữ nguyên ID, lời giải, dữ liệu và điều kiện chấm của 120 
 Mỗi bài có phần “Hiểu trước khi viết”, ví dụ cú pháp và hướng dẫn theo hàm thực sự dùng trong bài. Mã khởi đầu đọc một cột từ bảng nguồn thay cho SELECT 1; bản nháp đã lưu vẫn được ưu tiên. Chạy build catalog trước khi build cả web và auth để API nhận diện 8 ID mới và tính XP cho các bài hoàn thành mới.
 
 Nội dung nhập môn nằm ở `scripts/sql-basic-beginner-content.py`, được generator chính gọi trước khi xuất JSON/TypeScript. Khi đổi bài, chạy lại kiểm thử đáp án trên cả 4 fixture và kiểm tra starter chưa được chấm hoàn thành.
+
+## Hướng dẫn gọn trên nền trắng - bản local 05/11/2026
+
+Tab Hướng dẫn của Thực chiến SQL cơ bản chỉ giữ “Gợi ý cho bài này” và “Cú pháp cần dùng”. Bỏ mục “Cách đọc một câu lệnh SQL”, khối “Cách bắt đầu” và các phần giải thích/ví dụ chung lặp theo chương. `sqlBasicGuidance.ts` chọn cú pháp thực sự dùng trong từng bài, tránh liệt kê các hàm chưa liên quan; gợi ý nhập môn, sắp xếp, xử lý chữ và số/ngày được diễn đạt lại theo thao tác cụ thể.
+
+`SqlBasicHints.css` tạo nền trắng, chữ tối cả ở light/dark mode, chỉ áp dụng vùng hướng dẫn lớp SQL cơ bản. Không đổi giao diện SQL nâng cao, trình soạn code, đề bài, đáp án hoặc bộ chấm. Kiểm thử `tests/sql-basic-guidance.spec.ts` bao phủ nội dung 128 bài, các bài đại diện ở hai theme và hai kích thước màn hình. Bản xem thử dùng web local cổng 4174; chưa triển khai production.
+
+## Phát hành hướng dẫn nền trắng - 05/11/2026
+
+Đã đưa riêng bản hướng dẫn SQL lên `https://duaedu.net`, image `dua-datalab:sql-guide-white-20261105`; quay lui bằng `dua-datalab:before-sql-guide-white-20261105`. Chỉ cập nhật service web. Backend và dữ liệu giữ nguyên.
+
+Context phát hành riêng tại `/tmp/dua-sql-guide-release-20261105` giữ AdminPage, AdminWorkspace và adminActivityModel của bản production trước thay đổi đăng ký. Bản admin Đăng ký mới tiếp tục nằm ở local, không thuộc lần phát hành này. Bản nguồn hiện tại vẫn chứa các thay đổi admin local, nên không build toàn bộ workspace lên production nếu chưa duyệt chúng.
+
+Build thành công. Năm kiểm thử hướng dẫn chạy trên đúng image phát hành đã đạt: nội dung 128 bài, giao diện sáng/tối, desktop/mobile. Đã xác nhận admin trong image giữ bố cục cũ. Sau cập nhật web healthy, health/API health trả thành công, CSS SQL qua HTTPS có hash khớp image và chứa quy tắc nền trắng; backend không khởi động lại. Kiểm thử giao diện image dùng API giả lập, không tạo dữ liệu thử trên production.
+
+Lần phát hành `admin-complete-20261105` sau đó đã được duyệt đưa toàn bộ code ứng dụng mới lên production, bao gồm admin Đăng ký. Hướng dẫn SQL nền trắng vẫn được giữ trong bản đầy đủ này; xem `docs/admin-registrations.md` để biết image, bản quay lui và xác nhận sau triển khai. Lưu ý loại trừ admin ở lần phát hành trước không còn áp dụng cho bản này.

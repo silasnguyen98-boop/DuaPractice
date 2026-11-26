@@ -1,5 +1,5 @@
 import catalog from './gardenCatalog.json'
-import {availableInGarden,type GardenState} from './gardenModel'
+import {availableInGarden,seedHarvestCoins,type GardenState} from './gardenModel'
 export type GardenPlantAction={type:'plant'|'buy-and-plant';plot:number;flower:string}
 export function previewGardenPlant(garden:GardenState,action:GardenPlantAction,now:number):GardenState{
  const flower=catalog.flowers.find(item=>item.id===action.flower)
@@ -12,6 +12,9 @@ export function previewGardenPlant(garden:GardenState,action:GardenPlantAction,n
   next.coins-=flower.price;next.seeds[flower.id]=1
  }
  if(!(next.seeds[flower.id]>0))throw Error('Bạn đã hết hạt giống này.')
- next.seeds[flower.id]--;next.plots[action.plot]={flower:flower.id,growth:0,care:0,plantedAt:now,readyAt:now+flower.durationSeconds*1000}
+ const legacy=(next.legacySeeds?.[flower.id]??0)>0
+ const harvestCoins=seedHarvestCoins(next,flower)
+ if(legacy)next.legacySeeds![flower.id]--
+ next.seeds[flower.id]--;next.plots[action.plot]={harvestCoins,flower:flower.id,growth:0,care:0,careSeconds:0,plantedAt:now,readyAt:now+flower.durationSeconds*1000}
  return next
 }

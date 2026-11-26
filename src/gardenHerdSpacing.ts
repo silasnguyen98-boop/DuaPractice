@@ -1,13 +1,15 @@
 import type {FarmPoint,FarmRect} from './gardenAnimalNavigation'
 
 type Actor={node:HTMLElement;position:Animation;frames:Keyframe[];duration:number;width:number;height:number;clear:(a:FarmPoint,b:FarmPoint)=>boolean;tracks:Animation[];rate:number;waiting:number}
+// Motion keyframes are immutable for the lifetime of a path. Parse once, then interpolate numbers.
+const parsedPaths=new WeakMap<Keyframe[],{offset:number;x:number;y:number}[]>()
 export function herdPoint(actor:Pick<Actor,'frames'|'duration'>,time:number):FarmPoint{
- const phase=((time%actor.duration)+actor.duration)%actor.duration/actor.duration,frames=actor.frames
+ const phase=((time%actor.duration)+actor.duration)%actor.duration/actor.duration,frames=parsedPaths.get(actor.frames)??actor.frames.map(frame=>{const matrix=new DOMMatrixReadOnly(frame.transform as string);return {offset:Number(frame.offset),x:matrix.m41,y:matrix.m42}})
+ if(!parsedPaths.has(actor.frames))parsedPaths.set(actor.frames,frames)
  let lo=0,hi=frames.length-1
  while(hi-lo>1){const mid=(lo+hi)>>1;if(Number(frames[mid].offset)<=phase)lo=mid;else hi=mid}
  const a=frames[lo],b=frames[hi],t=Math.max(0,Math.min(1,(phase-Number(a.offset))/(Number(b.offset)-Number(a.offset)||1)))
- const from=new DOMMatrixReadOnly(a.transform as string),to=new DOMMatrixReadOnly(b.transform as string)
- return {x:from.m41+(to.m41-from.m41)*t,y:from.m42+(to.m42-from.m42)*t}
+ return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}
 }
 export function createHerdSpacing(){
  const actors:Actor[]=[]
@@ -36,6 +38,8 @@ export function createHerdSpacing(){
    const times=actors.map(a=>Number(a.position.currentTime??0))
    const points=actors.map((a,i)=>center(herdPoint(a,times[i]),a))
    const locked=actors.map(a=>a.position.playState!=='running')
+   const futureOffsets=[400,800,1000,1200,1800]
+   const future=actors.map((a,i)=>futureOffsets.map(offset=>locked[i]?points[i]:center(herdPoint(a,times[i]+offset),a)))
    const targets=actors.map(()=>1)
    for(let i=0;i<actors.length;i++)for(let j=i+1;j<actors.length;j++){
     const a=actors[i],b=actors[j],p=points[i],q=points[j]
@@ -43,11 +47,11 @@ export function createHerdSpacing(){
     const distance=(x:FarmPoint,y:FarmPoint)=>Math.hypot((x.x-y.x)/minX,(x.y-y.y)/minY)
     const current=distance(p,q)
     if(current>4)continue
-    const nextA=center(herdPoint(a,times[i]+(locked[i]?0:1000)),a),nextB=center(herdPoint(b,times[j]+(locked[j]?0:1000)),b)
+    const nextA=future[i][2],nextB=future[j][2]
     const va={x:nextA.x-p.x,y:nextA.y-p.y},vb={x:nextB.x-q.x,y:nextB.y-q.y}
     let closest=current
-    for(const future of [400,800,1200,1800]){
-     const pa=center(herdPoint(a,times[i]+(locked[i]?0:future)),a),pb=center(herdPoint(b,times[j]+(locked[j]?0:future)),b)
+    for(const sample of [0,1,3,4]){
+     const pa=future[i][sample],pb=future[j][sample]
      closest=Math.min(closest,distance(pa,pb))
     }
     // Look ahead on their existing paths. Animals already passing each other keep going.

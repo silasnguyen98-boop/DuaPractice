@@ -1,5 +1,5 @@
-﻿Công việc,Đầu ra cần kiểm tra
-Thống nhất sự kiện,Bản định nghĩa kích hoạt
-Đối soát dữ liệu,Số đăng ký và kích hoạt khớp nguồn
-Tìm điểm nghẽn,Phễu tách nhóm có bằng chứng
-Đề xuất thay đổi,Giả thuyết và kế hoạch đo
+﻿Cần làm gì?,Làm xong cần có gì?
+Thống nhất cách đếm,Một quy tắc viết rõ: đếm người có order đã thanh toán; mỗi người tính một lần trong kỳ.
+Đối chiếu số đã ghi,"Bảng so website với orders hợp lệ, cùng người và cùng thời gian; chỉ rõ phần chênh cần giải thích."
+Xem khách đi tới đâu,"Bảng số người xem sản phẩm, thêm giỏ và mua; chia thêm theo nguồn hoặc thiết bị khi cần."
+Đề xuất việc kiểm tra hoặc thay đổi,"Một đề xuất gắn với điều đã quan sát, thông tin còn thiếu và cách kiểm tra kết quả sau đó."

@@ -1,3 +1,4 @@
+import {excelLabCourses} from './excelLabCatalog'
 import {sqlBankingCourses} from './sqlBankingCourses'
 import {sqlCreditLessons,sqlCreditTitle} from './sqlCreditLessons'
 import {sqlRetailBankingLessons,sqlRetailBankingTitle} from './sqlRetailBankingLessons'
@@ -11,6 +12,7 @@ import { pythonDataAnalystLessons } from './pythonDataAnalystLessons'
 import { sqlLessons, sqlBasicPracticeTitle } from './sqlLessons'
 import type { CatalogCard } from './theoryCatalog'
 export const practiceCatalog: CatalogCard[] = [
+  ...excelLabCourses.map((c):CatalogCard=>({id:c.slug,title:c.title,description:c.slug==='excel-functions'?'8 phần · 24 bài học · công thức chạy trực tiếp trên dữ liệu kinh doanh.':'8 phần · 24 bài học · pandas, openpyxl, xl() và tự động hóa báo cáo Excel.',subject:c.slug==='excel-functions'?'excel':'python',tag:c.slug==='excel-functions'?'Excel · Cơ bản':'Python × Excel · Chỉ admin',group:'mindset',level:c.slug==='excel-functions'?'Cơ bản':'8 phần',cover:c.slug==='excel-functions'?'sheets':'python',course:c.id,lessons:c.lessons,path:c.path,membersOnly:c.slug!=='excel-functions'})),
   ...sqlBankingCourses.map((c):CatalogCard => ({id:c.id,title:c.title,description:c.description,subject:'sql',tag:'SQL Server · '+c.subject,group:'mindset',level:'4 cấp độ',cover:'sql',course:'practice/'+c.id,lessons:c.lessons,path:'/practice/'+c.id,membersOnly:true})),
   {
     id: 'python-basic', title: 'Python cơ bản', description: 'Bắt đầu từ số 0 với 8 bài làm quen, rồi luyện viết Python qua 158 bài có hướng dẫn từng bước.',

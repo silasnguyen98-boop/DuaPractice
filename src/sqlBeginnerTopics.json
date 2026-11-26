@@ -8,7 +8,7 @@
     "sections": [
       {
         "title": "SQL giúp bạn làm gì?",
-        "text": "SQL giúp bạn lấy và tính toán dữ liệu trong các bảng. Mỗi câu lệnh còn được gọi là một truy vấn.\n\nBảng dưới có hai đơn đã thanh toán: `300` và `200`. Đơn đang chờ có giá trị `100` chưa được tính vào tiền đã thu. Câu trả lời cần tìm là `500`. Ở bài này, bạn chỉ cần hiểu luồng: xem bảng → chọn đúng đơn → cộng tiền."
+        "text": "SQL là cách hỏi dữ liệu trong bảng. Một câu hỏi viết bằng SQL gọi là một truy vấn. Hãy tìm tổng tiền của các đơn đã thanh toán trong bảng `orders`.\n\nĐọc truy vấn theo thứ tự xử lý.\n\n`FROM orders` chọn bảng đơn hàng.\n\n`WHERE status = 'đã thanh toán'` giữ hai đơn 300 và 200, bỏ đơn 100 đang chờ khỏi kết quả.\n\n`SELECT SUM(amount) AS paid_revenue` cộng cột tiền của hai dòng còn lại và đặt tên cột kết quả là `paid_revenue`. Kết quả là 500. Bảng gốc vẫn còn đủ ba đơn."
       }
     ],
     "example": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = 'đã thanh toán';",
@@ -106,7 +106,7 @@
     "sections": [
       {
         "title": "Tính toán trên từng dòng",
-        "text": "Lấy `amount * 0.9` để tính 90% số tiền của mỗi đơn. Ví dụ `300 * 0.9` cho kết quả `270`.\n\nĐặt tên kết quả bằng `AS after_discount` để người đọc biết cột mới có ý nghĩa gì."
+        "text": "Lấy `amount * 0.9` để tính 90% số tiền của mỗi đơn. Ví dụ `300 * 0.9` cho kết quả `270`.\n\nĐặt tên kết quả bằng `AS after_discount` để người đọc biết cột mới có ý nghĩa gì.\n\nVì `SELECT` có cả `amount` và biểu thức `amount * 0.9`, kết quả có hai cột tiền: tiền gốc và tiền sau giảm. `AS` chỉ đặt tên cho cột ngay trước nó trong kết quả. `SELECT amount AS order_amount` đổi nhãn hiển thị của một cột; `SELECT amount, amount * 0.9 AS after_discount` giữ cột gốc và hiển thị thêm cột tính toán. Cả hai giữ nguyên bảng nguồn."
       }
     ],
     "example": "SELECT id, amount,\n       amount * 0.9 AS after_discount\nFROM orders;",
@@ -236,7 +236,7 @@
     "sections": [
       {
         "title": "OR: chỉ cần đúng một điều kiện",
-        "text": "Nối điều kiện bằng `OR`. Một dòng được giữ nếu đến từ `'Website'` hoặc có `amount >= 500`.\n\nĐơn `800` ở kênh Ứng dụng vẫn được lấy vì đạt điều kiện số tiền. Khi kết hợp thêm `AND`, dùng ngoặc để thể hiện rõ nhóm điều kiện."
+        "text": "Nối điều kiện bằng `OR`. Một dòng được giữ nếu đến từ `'Website'` hoặc có `amount >= 500`.\n\nĐơn `800` ở kênh Ứng dụng vẫn được lấy vì đạt điều kiện số tiền. Khi kết hợp thêm `AND`, dùng ngoặc để thể hiện rõ nhóm điều kiện.\n\nThử kết hợp: `WHERE (channel = 'Website' OR amount >= 500) AND status = 'đã thanh toán'`. Dùng ngoặc tròn `()` để nhóm hai vế OR. Với bảng mẫu, chỉ đơn 1 và 2 qua cả nhóm OR và điều kiện trạng thái.\n\nNếu muốn lấy riêng đơn từ ứng dụng đủ 500, dùng `WHERE channel = 'Ứng dụng' AND amount >= 500`. Đơn 4 có giá trị 800. Hãy sao chép đúng chữ `Ứng dụng` từ bảng: `ứng dụng` viết thường là chuỗi khác khi dùng phép so sánh mặc định của ví dụ SQLite này."
       }
     ],
     "example": "SELECT id, channel, amount\nFROM orders\nWHERE channel = 'Website'\n   OR amount >= 500;",
@@ -249,7 +249,8 @@
       "orders": [
         "id",
         "channel",
-        "amount"
+        "amount",
+        "status"
       ]
     },
     "visualSteps": [
@@ -367,7 +368,7 @@
     "sections": [
       {
         "title": "LIKE: tìm theo một phần của chữ",
-        "text": "Dùng `LIKE 'An%'`: ký hiệu `%` đại diện cho không, một hoặc nhiều ký tự phía sau `An`.\n\nTên `'An'` khớp mẫu này. Còn `LIKE '%An%'` tìm chữ An ở bất kỳ vị trí nào trong tên."
+        "text": "Dùng `LIKE 'An%'`: ký hiệu `%` đại diện cho không, một hoặc nhiều ký tự phía sau `An`.\n\nTên `'An'` khớp mẫu này. Còn `LIKE '%An%'` tìm chữ An ở bất kỳ vị trí nào trong tên.\n\n`_i` khớp một ký tự bất kỳ rồi tới i; `%i` khớp mọi tên có đuôi i. Với An, Bình và Chi, `%i` chỉ trả Chi. Chọn vị trí dấu % theo điều bạn muốn tìm: bắt đầu, kết thúc hay chứa."
       }
     ],
     "example": "SELECT id, name\nFROM customers\nWHERE name LIKE 'An%';",
@@ -501,7 +502,8 @@
     ],
     "example": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
     "notes": [
-      "Muốn lấy top lớn nhất, hãy sắp xếp trước khi giới hạn dòng."
+      "Muốn lấy top lớn nhất, hãy sắp xếp trước khi giới hạn dòng.",
+      "Bài này và Thực chiến SQL cơ bản chạy SQLite: viết LIMIT 3 ở cuối. Trên SQL Server, viết SELECT TOP (3) id, amount rồi giữ nguyên ORDER BY. Chạy cú pháp theo đúng hệ đang dùng."
     ],
     "stages": [],
     "dataTopicId": "sorting",
@@ -657,7 +659,7 @@
     "sections": [
       {
         "title": "CAST: đổi chữ số thành kiểu số",
-        "text": "`CAST(amount AS REAL)` chuyển chữ như `'300'` thành số để tính toán. `REAL` là kiểu số có thể có phần thập phân trong SQLite.\n\nVí dụ này dùng các chuỗi đã hợp lệ. Dữ liệu bẩn cần được kiểm tra trước vì mỗi hệ quản trị xử lý chuyển kiểu thất bại khác nhau."
+        "text": "`CAST(amount AS REAL)` chuyển chữ như `'300'` thành số để tính toán. `REAL` là kiểu số có thể có phần thập phân trong SQLite.\n\nVí dụ này dùng các chuỗi đã hợp lệ. Dữ liệu bẩn cần được kiểm tra trước vì mỗi hệ quản trị xử lý chuyển kiểu thất bại khác nhau.\n\nHãy thử cộng 50 sau khi chuyển kiểu để thấy kết quả đổi: chuỗi '300' thành số 300 rồi cộng thành 350. CAST cũng dùng để chuyển sang kiểu khác, chẳng hạn CAST(id AS TEXT) khi cần xuất mã dưới dạng văn bản.\n\nNếu nhận chuỗi 'N/A' hoặc chỉ chứa khoảng trắng, xác định nó là giá trị thiếu trước. Trong SQLite, CAST('N/A' AS REAL) trả 0; con số 0 đó không có nghĩa khách chi 0 đồng."
       }
     ],
     "example": "SELECT id, amount,\n       CAST(amount AS REAL) AS amount_numeric\nFROM customers;",
@@ -1061,16 +1063,18 @@
     "language": "sql",
     "category": "7. Chia truy vấn thành các bước",
     "title": "CTE: đặt tên cho một bước xử lý",
-    "intro": "Bạn muốn tìm khách có tổng tiền mua từ 500 trở lên.",
+    "intro": "Một khách có thể mua nhiều lần. Bạn cần cộng tiền của từng khách, rồi giữ những khách có tổng từ 500 trở lên. Ta sẽ làm từng bước và dùng CTE để đặt tên cho kết quả cộng tiền.",
     "sections": [
       {
         "title": "CTE: đặt tên cho một bước xử lý",
-        "text": "Dùng `WITH totals AS (...)` để đặt tên cho bước cộng tiền theo khách. Truy vấn phía sau đọc `totals` như một bảng kết quả trung gian.\n\nỞ đây, An có `550`, Bình có `350`, Chi có `700`. Lọc `revenue >= 500` giữ An và Chi."
+        "text": "Nhìn bảng `orders` trong phần Minh họa: mỗi dòng là một đơn hàng. `customer` là tên khách, `amount` là số tiền của đơn đó. An có hai đơn 300 và 250; Bình có hai đơn 200 và 150; Chi có một đơn 700.\n\nBước 1 — Cộng tiền theo khách. Dùng `GROUP BY customer` để gom các đơn của cùng một khách, rồi `SUM(amount)` để cộng tiền. Viết `SUM(amount) AS revenue` nghĩa là đặt tên cột tổng tiền là `revenue`. Kết quả có hai cột `customer`, `revenue`: An 550, Bình 350, Chi 700. Mỗi khách lúc này chỉ còn một dòng.\n\nBước 2 — Đặt tên cho kết quả vừa tính. Ta chọn tên `totals`, nghĩa là các tổng tiền. Viết `WITH totals AS (` trước câu SELECT cộng tiền và đóng ngoặc `)` sau `GROUP BY customer`. Phần nằm trong ngoặc là cách tính ra kết quả mang tên `totals`.\n\nĐó là một CTE (Common Table Expression): một kết quả truy vấn được đặt tên để phần phía sau của cùng câu lệnh dùng tiếp. Bạn có thể hình dung `totals` như một bảng kết quả để đọc tiếp, gồm An 550, Bình 350, Chi 700.\n\nĐọc `WITH totals AS (...)` là “đặt tên kết quả của truy vấn trong ngoặc là totals”. `WITH` và `AS` là từ khóa SQL. `totals` là tên do ta tự chọn; `revenue` cũng là tên tự đặt nhưng dùng cho một cột. Hai tên này có vai trò khác nhau.\n\nBước 3 — Đọc kết quả đã đặt tên. Ngay sau dấu ngoặc đóng, viết `SELECT customer, revenue FROM totals`. Lúc này ta lấy dữ liệu từ `totals`, nơi đã có tổng tiền theo khách, thay vì đọc lại từng đơn trong `orders`.\n\nBước 4 — Lọc rồi sắp xếp. Thêm `WHERE revenue >= 500` để giữ An 550 và Chi 700. Thêm `ORDER BY revenue DESC` để khách có tổng tiền cao hơn đứng trước: Chi 700, rồi An 550. Ở đây WHERE dùng được vì `revenue` đã là một cột của kết quả `totals`.\n\nTrong phần Minh họa, hãy xem lần lượt: bảng đơn hàng → tổng tiền theo khách → đọc từ totals → lọc từ 500 → sắp xếp kết quả. Sau đó chạy câu SQL đầy đủ bên dưới. Phần WITH và câu SELECT phía sau phải chạy cùng nhau trong một câu lệnh.\n\nBạn đã có thể giải bài này bằng `GROUP BY` và `HAVING`. Ta dùng lại ví dụ quen thuộc để học cách viết CTE: đặt tên cho kết quả của một bước, rồi dùng tên đó ở bước sau. Khi truy vấn có nhiều bước hơn, cách viết này giúp bạn đọc và kiểm tra từng phần dễ hơn."
       }
     ],
     "example": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
     "notes": [
-      "CTE chỉ có hiệu lực trong câu lệnh đang chạy, không tạo bảng lưu lâu dài."
+      "`totals` chỉ dùng trong câu lệnh này. CTE không tạo một bảng mới được lưu lâu dài và không thay đổi bảng `orders`.",
+      "Không đặt dấu chấm phẩy ngay sau dấu ngoặc đóng của CTE. Trong ví dụ này, dấu chấm phẩy nằm ở cuối câu SELECT đọc từ `totals`.",
+      "Tự thử: đổi ngưỡng 500 thành 600 rồi chạy lại toàn bộ câu lệnh. Kết quả chỉ còn Chi với tổng tiền 700."
     ],
     "stages": [],
     "dataTopicId": "cte",
@@ -1083,9 +1087,19 @@
     },
     "visualSteps": [
       [
-        "Bước 1: tính totals",
-        "Cộng số tiền của từng khách trước khi lọc theo ngưỡng.",
+        "Bước 1: cộng tiền theo khách",
+        "An: 300 + 250 = 550; Bình: 200 + 150 = 350; Chi: 700. AS revenue đặt tên cột tổng tiền là revenue.",
         "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;"
+      ],
+      [
+        "Bước 2: đặt tên totals và đọc lại",
+        "WITH totals AS (...) đặt tên cho kết quả cộng tiền. SELECT phía sau đọc FROM totals nên vẫn nhận đủ ba khách.",
+        "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals;"
+      ],
+      [
+        "Bước 3: giữ tổng tiền từ 500",
+        "revenue đã là cột của totals. WHERE revenue >= 500 giữ An 550 và Chi 700, loại Bình 350.",
+        "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500;"
       ]
     ]
   },
@@ -1168,7 +1182,7 @@
     "sections": [
       {
         "title": "NOT EXISTS: tìm khách chưa có đơn thanh toán",
-        "text": "`NOT EXISTS` giữ khách khi không tìm thấy đơn đã thanh toán nào của họ.\n\nBình có đơn nhưng chưa thanh toán, nên vẫn được lấy. Chi chưa có đơn nào cũng được lấy. An bị loại vì đã có đơn thanh toán."
+        "text": "`NOT EXISTS` giữ khách khi không tìm thấy đơn đã thanh toán nào của họ.\n\nBình có đơn nhưng chưa thanh toán, nên vẫn được lấy. Chi chưa có đơn nào cũng được lấy. An bị loại vì đã có đơn thanh toán.\n\n`c` là tên ngắn của bảng khách và `o` của bảng đơn. `o.customer_id = c.id` giữ các đơn của người đang xét. `EXISTS` chỉ kiểm tra câu bên trong có trả dòng nào không, nên `SELECT 1` có thể viết `SELECT 42` mà kết quả vẫn như nhau."
       }
     ],
     "example": "SELECT c.id, c.name\nFROM customers AS c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders AS o\n    WHERE o.customer_id = c.id\n      AND o.status = 'đã thanh toán'\n);",

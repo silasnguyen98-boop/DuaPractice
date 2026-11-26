@@ -1,8 +1,9 @@
 import UserAvatar from './UserAvatar'
+import DesktopMenuArt from './DesktopMenuArt'
 import AccountTierBadge from './AccountTierBadge'
 import { courseForPath } from './courseAccess'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Gift, ArrowUpRight, BookOpen, Sprout, ShieldCheck, LogIn, LogOut, X, ChevronDown } from 'lucide-react'
+import { Gift, ArrowUpRight, ShieldCheck, LogIn, LogOut, X, ChevronDown } from 'lucide-react'
 import { actionLabels, type ProtectedAction } from './authPolicy'
 import { AuthContext, useAuth, type User } from './authState'
 export function GoogleSignIn() {
@@ -24,10 +25,14 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const [reason, setReason] = useState<ProtectedAction | 'general' | null>(() => readCallbackError() ? 'general' : null)
   const dialog = useRef<HTMLDialogElement>(null)
   const requestVersion = useRef(0)
+  const sessionRequest = useRef<{ version: number; promise: Promise<void> } | null>(null)
   const syncChannel = useRef<BroadcastChannel | null>(null)
   const invalidateRequests = useCallback(() => { requestVersion.current++ }, [])
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(() => {
+    // Focus, visibility and tab sync often fire together. Share their request.
+    if (sessionRequest.current?.version === requestVersion.current) return sessionRequest.current.promise
     const version = ++requestVersion.current
+    const promise = (async () => {
     try {
       const response = await fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(10000) })
       if (!response.ok) throw new Error('SESSION_UNAVAILABLE')
@@ -38,9 +43,22 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       setError(session.configured ? '' : 'Đăng nhập Google đang được cấu hình. Vui lòng thử lại sau.')
     } catch {
       if (version !== requestVersion.current) return
-      setUser(null); setConfigured(false); setError('Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại.')
+      // An unreachable server does not mean the session has expired.
+      // Protected actions still require independent server authorization.
+      setError('Chưa kết nối được dịch vụ đăng nhập. Vui lòng thử lại.')
     } finally { if (version === requestVersion.current) setLoading(false) }
+    })()
+    sessionRequest.current = { version, promise }
+    void promise.finally(() => { if (sessionRequest.current?.version === version) sessionRequest.current = null })
+    return promise
   }, [])
+  useEffect(() => {
+    if (!error) return
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState === 'visible' && navigator.onLine) void refresh()
+    }, 15000)
+    return () => clearTimeout(timer)
+  }, [error, refresh])
   useEffect(()=>{
     if(user?.role!=='student'||!user.proExpiresAt)return
     const timer=window.setTimeout(()=>void refresh(),Math.min(2147483647,Math.max(0,user.proExpiresAt-Date.now())+100))
@@ -63,9 +81,10 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     const onVisibility = () => { if (document.visibilityState === 'visible') void refresh() }
     window.addEventListener('focus', onFocus)
     window.addEventListener('pageshow', onFocus)
+    window.addEventListener('online', onFocus)
     document.addEventListener('visibilitychange', onVisibility)
     const interval = window.setInterval(() => { if (document.visibilityState === 'visible') void refresh() }, 60000)
-    return () => { invalidateRequests(); clearTimeout(initial); clearInterval(interval); window.removeEventListener('focus', onFocus); window.removeEventListener('pageshow', onFocus); document.removeEventListener('visibilitychange', onVisibility) }
+    return () => { invalidateRequests(); clearTimeout(initial); clearInterval(interval); window.removeEventListener('focus', onFocus); window.removeEventListener('pageshow', onFocus); window.removeEventListener('online', onFocus); document.removeEventListener('visibilitychange', onVisibility) }
   }, [refresh, invalidateRequests])
   useEffect(() => {
     const url = new URL(window.location.href)
@@ -100,7 +119,19 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={{ user, loading, configured, error: loginError || error, refresh, requireAccess, requestLogin: action => { setLoginError(''); setReason(action || 'general') }, logout }}>{children}<dialog className="auth-dialog" ref={dialog} onClose={() => setReason(null)} onClick={event => { if (event.target === event.currentTarget) setReason(null) }} aria-labelledby="auth-dialog-title"><button className="auth-dialog-close" aria-label="Đóng" onClick={() => setReason(null)}><X size={20}/></button><LogIn size={26}/><h2 id="auth-dialog-title">{user && user.role !== 'student' && user.role !== 'admin' ? 'Dành cho học viên DUA Edu' : 'Đăng nhập để tiếp tục'}</h2><p>{user && user.role !== 'student' && user.role !== 'admin' ? 'Nâng cấp tài khoản để sử dụng quyền lợi phù hợp trên DUA DataLab.' : reason && reason !== 'general' ? `Đăng nhập bằng Google để ${actionLabels[reason]}.` : 'Dùng tài khoản Google của bạn để học và thực hành trên DataLab.'}</p>{user && user.role !== 'student' && user.role !== 'admin' ? <a className="auth-courses-link" href="https://duadata.net/courses">Xem các lớp học của DUA Edu <ArrowUpRight size={16}/></a> : <GoogleSignIn/>}</dialog></AuthContext.Provider>
 }
 export function AccountButton() {
-  const { user, loading, requestLogin, logout } = useAuth()
-  if (!user) return <button className="auth-nav-login" disabled={loading} onClick={() => requestLogin()}><LogIn size={16}/><span>{loading ? 'Đang tải…' : 'Đăng nhập'}</span></button>
-  return <details className="auth-account"><summary aria-label="Menu tài khoản"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><span className="auth-account-name"><span className="auth-account-display-name">{user.name}</span> <AccountTierBadge role={user.role}/></span><ChevronDown className="auth-account-chevron" size={14} aria-hidden="true"/></summary><div className="auth-account-menu"><div className="auth-account-menu-header"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><div className="auth-account-menu-identity"><strong>{user.name}</strong><span>{user.email}</span><AccountTierBadge role={user.role}/></div></div><a href="/community/feedback"><Gift size={15}/>Nhận Plus miễn phí</a><a href="/gifts"><Gift size={15}/>Nhập mã nhận quà</a><a href="/shop"><Gift size={15}/>Khu mua sắm</a><a href="/garden"><Sprout size={15}/>Khu vườn của tôi</a><a href="/profile"><ShieldCheck size={15}/>Hồ sơ của tôi</a><a href="/my-learning"><BookOpen size={15}/>Việc học của tôi</a>{user.role === 'admin' && <a href="/admin"><ShieldCheck size={15}/>Trang admin</a>}<button onClick={() => void logout()}><LogOut size={15}/>Đăng xuất</button></div></details>
+  const { user, loading, requestLogin } = useAuth()
+  if (!user) return <button className="auth-nav-login" aria-label={loading ? 'Đang tải đăng nhập' : 'Đăng nhập'} disabled={loading} onClick={() => requestLogin()}><LogIn size={16}/><span>{loading ? 'Đang tải…' : 'Đăng nhập'}</span></button>
+  return <details className="auth-account"><summary aria-label="Menu tài khoản"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><span className="auth-account-name"><span className="auth-account-display-name">{user.name}</span> <AccountTierBadge role={user.role}/></span><ChevronDown className="auth-account-chevron" size={14} aria-hidden="true"/></summary><div className="auth-account-menu"><div className="auth-account-menu-header"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><div className="auth-account-menu-identity"><strong>{user.name}</strong><span>{user.email}</span><AccountTierBadge role={user.role}/></div></div><a href="/profile"><ShieldCheck size={15}/>Hồ sơ của tôi</a><AccountActions/></div></details>
+}
+
+
+export function AccountActions({illustrated=false,showLogout=true}:{illustrated?:boolean;showLogout?:boolean}={}){
+ const {user,logout}=useAuth()
+ if(!user)return null
+ return <>
+  <a href="/gifts">{illustrated?<DesktopMenuArt kind="missions"/>:<Gift size={16} aria-hidden="true"/>}Nhập mã nhận quà</a>
+  {(user.role==='admin'||user.isMod)&&<a href="/dashboard">{illustrated?<DesktopMenuArt kind="dashboard"/>:<ShieldCheck size={16} aria-hidden="true"/>}Dashboard số liệu</a>}
+  {user.role==='admin'&&<a href="/admin">{illustrated?<DesktopMenuArt kind="admin"/>:<ShieldCheck size={16} aria-hidden="true"/>}Trang admin</a>}
+  {showLogout&&<button type="button" onClick={()=>void logout()}>{illustrated?<DesktopMenuArt kind="logout"/>:<LogOut size={16} aria-hidden="true"/>}Đăng xuất</button>}
+ </>
 }

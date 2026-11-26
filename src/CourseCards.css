@@ -1,0 +1,195 @@
+/* Share row heights across each group of cards; all course copy remains readable. */
+.theory-library-shell .theory-course-grid:has(>.theory-course-item .theory-course-labels){row-gap:10px}
+.theory-library-shell .theory-course-item:has(>.theory-course-card>.theory-course-labels){display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:8px}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels){display:grid;grid-template-columns:80px minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 5;gap:8px 14px;align-content:start}
+.theory-library-shell .theory-course-labels{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:6px;min-width:0;min-height:24px}
+.theory-library-shell .theory-course-labels>:is(.course-new-badge,.course-popular-badge,.theory-course-status){margin:0;align-self:center;white-space:nowrap;font-size:10px;line-height:1.5}
+.theory-library-shell .theory-course-labels>.course-price,.theory-library-shell .theory-course-labels>.theory-course-access{margin-left:auto;flex-shrink:0;font-size:11px;line-height:1.5;white-space:nowrap}
+.theory-library-shell .theory-course-labels .price-free,.theory-library-shell .theory-course-labels .price-unknown{padding:2px 7px;border-radius:5px;background:#eef4e9;color:#43683c;font-weight:600}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels)>.theory-course-cover{grid-column:1;grid-row:2/span 3;width:80px;height:100px;align-self:start}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels)>.theory-course-copy{display:contents;min-height:0}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels) .theory-course-heading{grid-column:2;grid-row:2;display:block;margin:0;min-width:0}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels) h3{display:block;overflow:visible;font-size:16px;line-height:1.45;margin:0;min-height:0;-webkit-line-clamp:unset}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels) .theory-course-description{grid-column:2;grid-row:3;display:block;overflow:visible;overflow-wrap:break-word;font-size:13px;line-height:1.6;margin:0;min-height:0;-webkit-line-clamp:unset}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels) .theory-course-meta{grid-column:2;grid-row:4;margin:0;align-content:start;font-size:11px;line-height:1.6}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels) .theory-card-progress{grid-column:2;grid-row:5;margin:0;align-self:start;font-size:11px;min-width:0}
+.theory-library-shell .theory-course-card:has(>.theory-course-labels)>.theory-card-arrow{display:none}
+.theory-library-shell .theory-course-item:has(>.theory-course-card>.theory-course-labels)>.theory-course-footer{grid-row:6}
+@media(max-width:620px){
+ .theory-library-shell .theory-course-card:has(>.theory-course-labels) h3{font-size:15px}
+ .theory-library-shell .theory-course-card:has(>.theory-course-labels) .theory-course-description{font-size:12px;line-height:1.6}
+}
+html[data-theme=dark] .theory-library-shell .theory-course-labels .price-free,html[data-theme=dark] .theory-library-shell .theory-course-labels .price-unknown{background:#2d412e;color:#ccdfbb}
+
+@media (min-width: 1101px) {
+ .theory-library-shell[data-desktop-menu="expanded"] .theory-library-section {
+  container: library-section / inline-size;
+ }
+ .theory-library-shell[data-desktop-menu="expanded"] .theory-course-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+ @container library-section (min-width: 880px) {
+  .theory-library-shell[data-desktop-menu="expanded"] .theory-course-grid {
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+ }
+}
+
+.theory-library-view-switch {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 4px 8px;
+ margin-bottom: 20px;
+ border-bottom: 1px solid #d5e1d2;
+}
+.theory-library-view-switch button {
+ padding: 10px 14px;
+ border: 0;
+ border-bottom: 3px solid transparent;
+ background: transparent;
+ color: inherit;
+ font: inherit;
+ font-weight: 650;
+ cursor: pointer;
+}
+.theory-library-view-switch button[aria-pressed="true"] {
+ border-bottom-color: #599252;
+ color: #356c3f;
+}
+html[data-theme=dark] .theory-library-view-switch { border-color: #4d654d; }
+html[data-theme=dark] .theory-library-view-switch button[aria-pressed="true"] {
+ border-bottom-color: #a6d17d;
+ color: #c5e4a5;
+}
+.learning-path-embedded .learning-path-main { padding: 0; }
+
+.practice-sql-projects {
+ --project-paper: #fff;
+ --project-line: #d8e3d4;
+ --project-tint: #eaf4e4;
+ --project-accent: #356843;
+ display: grid;
+ gap: 10px;
+}
+.practice-sql-projects h1 { margin: 0 0 8px; font-size: clamp(23px, 3vw, 32px); }
+.practice-sql-projects details {
+ min-width: 0;
+ border: 1px solid var(--project-line);
+ border-radius: 12px;
+ background: var(--project-paper);
+}
+.practice-sql-projects summary {
+ display: grid;
+ grid-template-columns: auto minmax(0, 1fr) auto auto;
+ align-items: center;
+ gap: 12px;
+ padding: 11px 14px;
+ border-radius: 11px;
+ cursor: pointer;
+ list-style: none;
+}
+.practice-sql-projects summary::-webkit-details-marker { display: none; }
+.practice-sql-projects summary:hover, .practice-sql-projects details[open] > summary { background: var(--project-tint); }
+.practice-sql-projects summary:focus-visible { outline: 2px solid var(--project-accent); outline-offset: 2px; }
+.practice-sql-projects details[open] > summary svg { transform: rotate(180deg); }
+.practice-sql-project-number {
+ display: grid;
+ place-items: center;
+ width: 33px;
+ aspect-ratio: 1;
+ border-radius: 7px;
+ background: var(--project-tint);
+ color: var(--project-accent);
+ font-weight: 750;
+}
+.practice-sql-project-count {
+ padding: 3px 8px;
+ border: 1px solid var(--project-line);
+ border-radius: 99px;
+ background: var(--project-paper);
+ color: var(--project-accent);
+ font-size: 12px;
+ white-space: nowrap;
+}
+.practice-sql-project-content { padding: 12px; }
+.practice-sql-project-content > p { margin: 0; font-size: 13px; }
+.theory-library-shell .practice-sql-project-content > .theory-course-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr)); }
+html[data-theme=dark] .practice-sql-projects {
+ --project-paper: #23362a;
+ --project-line: #526650;
+ --project-tint: #304a32;
+ --project-accent: #c5e4a5;
+}
+@media (max-width: 480px) {
+ .practice-sql-projects summary { gap: 7px; padding-inline: 8px; }
+ .practice-sql-project-number { width: 26px; }
+ .practice-sql-project-count { padding-inline: 5px; font-size: 10px; }
+}
+
+.practice-sql-hero {
+ display: grid;
+ grid-template-columns: minmax(0,1fr) minmax(130px, 25%);
+ align-items: center;
+ gap: 20px;
+ padding: clamp(15px, 3vw, 28px);
+ margin-bottom: 8px;
+ border: 1px solid var(--project-line);
+ border-radius: 18px;
+ background: var(--project-tint);
+}
+.practice-sql-hero h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.15; }
+.practice-sql-hero-copy > p { max-width: 60ch; margin: 10px 0 16px; line-height: 1.55; }
+.practice-sql-hero-action {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 9px 13px;
+ border: 1px solid #356843;
+ border-radius: 10px;
+ background: #38743f;
+ box-shadow: 0 2px 0 #275332;
+ color: #fff;
+ font-weight: 750;
+ text-decoration: none;
+}
+.practice-sql-hero-action:hover { background: #2d6134; }
+.practice-sql-hero-action:focus-visible { outline: 2px solid var(--project-accent); outline-offset: 3px; }
+.practice-sql-hero-art {
+ display: grid;
+ place-items: center;
+ justify-self: center;
+ width: min(100%, 174px);
+ aspect-ratio: 1;
+ border: 1px solid var(--project-line);
+ border-radius: 26px;
+ background: var(--project-paper);
+ box-shadow: 0 3px 0 var(--project-line);
+}
+.practice-sql-hero-art > svg { display: block; width: 82%; height: 82%; }
+.practice-sql-overview {
+ grid-column: 1 / -1;
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ gap: 8px;
+ margin: 0;
+}
+.practice-sql-overview > div {
+ display: flex;
+ flex-direction: column-reverse;
+ justify-content: flex-end;
+ gap: 3px;
+ min-width: 0;
+ padding: 10px 12px;
+ border: 1px solid var(--project-line);
+ border-radius: 10px;
+ background: var(--project-paper);
+}
+.practice-sql-overview dt { font-size: 12px; }
+.practice-sql-overview dd { margin: 0; color: var(--project-accent); font-size: 23px; font-weight: 750; }
+@media (max-width: 550px) {
+ .practice-sql-hero { grid-template-columns: minmax(0,1fr); gap: 14px; }
+ .practice-sql-hero-art { display: none; }
+ .practice-sql-overview > div { padding: 7px; }
+}
+.practice-sql-project-list { display: grid; gap: 10px; scroll-margin-top: 100px; }
+.practice-sql-project-list h2 { margin: 0 0 4px; font-size: 19px; }

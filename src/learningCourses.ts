@@ -1,3 +1,4 @@
+import {excelLabCourses} from './excelLabCatalog'
 import {sqlBankingCourses} from './sqlBankingCourses'
 import {thinkingFoundationCourses} from './thinkingFoundationCourses'
 import {cvPortfolioCourse,cvPortfolioTitle,cvPortfolioLessons} from './cvPortfolioLessons'
@@ -41,6 +42,7 @@ import { mlLessons } from './mlLessons'
 import { visualizationTopics } from './dataVisualizationLessons'
 type LearningCourse = { id: string; title: string; kind: string; lessons: { id: string; title: string }[]; path?: string }
 export const learningCourses: LearningCourse[] = [
+  ...excelLabCourses,
   ...thinkingFoundationCourses.map(({id,title,lessons})=>({id,title,kind:'Lý thuyết',lessons})),
   {id:cvPortfolioCourse,title:cvPortfolioTitle,kind:'Tự học',lessons:cvPortfolioLessons},
   {id:interviewHandbookCourse,title:interviewHandbookTitle,kind:'Tự học',lessons:interviewHandbookLessons},

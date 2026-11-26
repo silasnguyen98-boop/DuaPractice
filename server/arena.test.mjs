@@ -1,3 +1,4 @@
+import {formatDua} from '../src/duaCurrency.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createStore } from './store.mjs'
@@ -191,26 +192,27 @@ test('new rooms start after exactly one hundred seconds and idle rooms catch up 
   } finally {store.close()}
 })
 
-test('lobby leaderboard counts revealed correct answers across rooms, deduplicates matches and marks the current user', () => {
+test('daily lobby leaderboard freezes revealed scores, personalizes snapshots and expires the seven-day window', () => {
   const {store,arena,a,b}=fixture()
   try {
     for(const u of [a,b]) arena.join('sql',u.user,start-1)
     arena.answer('sql',a.user,{matchId:String(start),index:0,choice:correct(store)},start+1000)
     assert.equal(arena.lobby(start+1000,a.user.id).leaderboard.entries.length,0)
+    // The first capture remains unchanged through the rest of this Vietnam day.
     arena.answer('sql',b.user,{matchId:String(start),index:0,choice:(correct(store)+1)%4},start+2000)
     let board=arena.lobby(start+2000,a.user.id).leaderboard
+    assert.equal(board.entries.length,0)
+    const midnight=board.nextUpdateAt
+    board=arena.lobby(midnight,a.user.id).leaderboard
     assert.deepEqual(board.entries.map(p=>[p.name,p.score,p.matches,p.rank,p.isYou]),[['alice',1,1,1,true],['bob',0,1,2,false]])
     assert.equal(board.currentUser.score,1)
     assert.ok(!JSON.stringify(board).includes(a.user.id));assert.ok(!JSON.stringify(board).includes(a.user.email))
-    arena.answer('sql',a.user,{matchId:String(start),index:1,choice:correct(store,'sql',1)},start+15000)
-    arena.answer('sql',b.user,{matchId:String(start),index:1,choice:correct(store,'sql',1)},start+16000)
-    board=arena.lobby(start+16000,b.user.id).leaderboard
-    assert.equal(board.entries[0].score,2);assert.equal(board.entries[0].matches,1)
-    assert.equal(board.currentUser.score,1)
+    assert.equal(createArena(store.db).lobby(midnight+100,b.user.id).leaderboard.currentUser.name,'bob')
     store.setRole(a.user.email,'admin')
-    const adminBoard=arena.lobby(start+22000,a.user.id).leaderboard
+    const adminBoard=arena.lobby(midnight+200,a.user.id).leaderboard
     assert.equal(adminBoard.total,1);assert.equal(adminBoard.currentUser,null)
-    assert.deepEqual(adminBoard.entries.map(p=>[p.name,p.rank]),[['bob',1]])
+    // Safety filtering does not silently rerank the immutable daily capture.
+    assert.deepEqual(adminBoard.entries.map(p=>[p.name,p.rank]),[['bob',2]])
     // The seven-day window expires and never includes old persisted answers.
     assert.equal(arena.lobby(start+8*86400000).leaderboard.entries.length,0)
   } finally {store.close()}
@@ -409,7 +411,7 @@ test('empty lobby cycles do not consume the unseen-question history', () => {
   } finally {store.close()}
 })
 
-test('correct answers credit three DUA only after reveal, once across reloads and restarts', () => {
+test('correct answers credit 0.3 DUA only after reveal, once across reloads and restarts', () => {
   const {store,arena,a,b,c}=fixture()
   const wallet=user=>JSON.parse(store.db.prepare('SELECT state FROM gardens WHERE user_id=?').get(user.id)?.state??'{"coins":0}').coins
   try {
@@ -427,7 +429,7 @@ test('correct answers credit three DUA only after reveal, once across reloads an
     assert.equal(wallet(a.user),beforeA+3)
     const event=`arena:sql:${start}:0`
     assert.equal(store.db.prepare('SELECT amount FROM garden_coin_events WHERE user_id=? AND event=?').get(a.user.id,event).amount,3)
-    assert.ok(JSON.parse(store.db.prepare('SELECT state FROM gardens WHERE user_id=?').get(a.user.id).state).history.some(entry=>entry.event===event&&entry.label.includes('+3 DUA')))
+    assert.ok(JSON.parse(store.db.prepare('SELECT state FROM gardens WHERE user_id=?').get(a.user.id).state).history.some(entry=>entry.event===event&&entry.label.includes(`+${formatDua(3)} DUA`)))
     for(let i=0;i<3;i++){arena.join('sql',a.user,start+2002);createArena(store.db).view('sql',a.user.id,start+2002)}
     assert.equal(wallet(a.user),beforeA+3)
     assert.equal(arena.view('sql',a.user.id,start+90000).reward.earned,3)

@@ -1,0 +1,19 @@
+{
+  "version": "20261107-dua-value-v2",
+  "answerUnlock": 100000,
+  "shop": {
+    "mystery-egg": 2000000,
+    "background-meadow": 500000,
+    "background-sunset": 1000000,
+    "background-starlight": 2000000,
+    "plus-7d": 1000000,
+    "scholarship-10": 3000000,
+    "frame-leaf": 300000,
+    "frame-sun": 600000,
+    "frame-sky": 1000000,
+    "universe-message": 500000,
+    "data-squad-box": 2000000,
+    "dreamers-box": 5000000,
+    "noel-box": 10000000
+  }
+}

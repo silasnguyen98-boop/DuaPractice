@@ -4,6 +4,7 @@ import {practiceCatalog} from '../src/practiceCatalog'
 import {parseRoute,routePath,normalizeRoute} from '../src/routeModel'
 import {getSqlDataset} from '../src/sqlDatasets'
 async function setup(page:Page,progress:object[]=[]){
+ await page.route('**/api/learning/answers?**',r=>{const url=new URL(r.request().url());return r.fulfill({json:{allowed:true,purchased:false,price:50000,content:lessons.find(l=>l.id===url.searchParams.get('lesson'))}})})
  await page.route('**/api/notifications**',r=>r.fulfill({json:{items:[],total:0,unreadCount:0}}))
  await page.route('**/api/learning/garden',r=>r.fulfill({json:{garden:{coins:0,version:1}}}))
  await page.route('**/api/auth/session',r=>r.fulfill({json:{configured:true,user:{id:'marketing-user',name:'Học viên Marketing',email:'marketing@example.test',role:'student'}}}))
@@ -27,9 +28,9 @@ for(const width of [1440,390])test(`Marketing cases and schema work at ${width}p
  await page.goto('/practice?subject=sql')
  await page.getByRole('link',{name:`${sqlMarketingTitle} · 40 bài học`,exact:true}).click()
  await expect(page.locator('.lesson-panel h1')).toHaveText('Danh sách khách hàng')
- await expect(page.locator('.lesson-count')).toContainText('/ 40')
- await expect(page.locator('.lesson-badges')).toContainText('SQL Server')
- await expect(page.locator('.lesson-badges')).toContainText('11 bảng')
+ await expect(page.locator('.track-summary')).toContainText('/40')
+ await expect(page.locator('#sql-practice-editor .language-tag')).toContainText('SQL Server')
+ await expect(page.locator('.sql-data-section-heading')).toContainText('11 bảng')
  await expect(page.locator('.sql-data-table')).toHaveCount(11)
  const groups=page.locator(width>850?'.track-link':'.track-tabs button')
  await expect(groups).toHaveCount(4)
@@ -99,7 +100,7 @@ test('Marketing briefs, connected ER diagram and multiline SQL are readable',asy
  await setup(page,[{course:'practice/sql-marketing',lesson:lessons[0].id,code:'SELECT full_name,email,phone,city FROM customers;',completed:false,updatedAt:2}])
  await page.goto('/practice/sql-marketing')
  await expect(page.locator('.learning-overview .eyebrow')).toHaveText('SQL MARKETING · 4 CẤP ĐỘ · 40 BÀI')
- await expect(page.locator('.sql-marketing-brief h3')).toHaveText(['Bối cảnh','Việc cần làm','Kết quả cần trả về','Cách tính và phạm vi dữ liệu'])
+ await expect(page.locator('.sql-marketing-brief h3')).toHaveText(['Bối cảnh','Việc cần làm','Cách tính và phạm vi dữ liệu','Kết quả cần trả về'])
  await expect(page.locator('.sql-case-outputs dt code')).toHaveText(['full_name','email','phone','city'])
  await expect(page.locator('.sql-marketing-erd')).toBeVisible()
  await expect(page.locator('.sql-erd-table')).toHaveCount(11)
@@ -107,7 +108,7 @@ test('Marketing briefs, connected ER diagram and multiline SQL are readable',asy
  await expect(page.locator('[data-relation="customers.customer_id → orders.customer_id"]')).toHaveCount(1)
  await expect(page.locator('[data-relation="orders.order_id → content.order_id"]')).toHaveCount(0)
  await page.getByRole('button',{name:'Định dạng SQL',exact:true}).click()
- await expect(page.locator('#sql-practice-editor > .editor-area .cm-line')).toHaveCount(7)
+ await expect(page.locator('#sql-practice-editor .cm-content[contenteditable="true"] .cm-line')).toHaveCount(7)
  await expect(page.getByRole('textbox',{name:'Mã SQL',exact:true})).toContainText('FROM')
  await page.getByRole('button',{name:'Xem đáp án',exact:true}).click()
  await expect(page.locator('#sql-answer .cm-line')).toHaveCount(7)
@@ -127,7 +128,7 @@ test('Marketing briefs, connected ER diagram and multiline SQL are readable',asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  }
  await page.setViewportSize({width:1440,height:1000})
- await page.locator('.sql-marketing-brief').scrollIntoViewIfNeeded()
+ await page.locator('.sql-marketing-brief').first().scrollIntoViewIfNeeded()
  await page.screenshot({path:'/tmp/sql-marketing-readable-brief.png'})
 })
 

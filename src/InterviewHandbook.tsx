@@ -1,3 +1,4 @@
+import AnswerReveal from './AnswerReveal'
 import ThinkingCharacters from './ThinkingCharacters'
 import type {ThinkingCharacterScene} from './thinkingCharactersContent'
 import {useState} from 'react'
@@ -14,7 +15,7 @@ import './Da101Reading.css'
 import './InterviewHandbook.css'
 const scenes:ThinkingCharacterScene[]=['question','desk','team','detective','present','decision']
 type HandbookNavigation={onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}
-export function HandbookCourse({course,title,sourceLessons,practiceTitle='Thử nói bằng lời của bạn',practiceIntro='Trả lời thành lời trước khi mở gợi ý. Bạn không cần trả lời giống câu mẫu.',onLanguage,onSection}:HandbookNavigation&{course:string;title:string;sourceLessons:InterviewLesson[];practiceTitle?:string;practiceIntro?:string}){
+export function HandbookCourse({course,title,sourceLessons,showPractice=true,practiceTitle='Thử nói bằng lời của bạn',practiceIntro='Trả lời thành lời trước khi mở gợi ý. Bạn không cần trả lời giống câu mẫu.',onLanguage,onSection}:HandbookNavigation&{course:string;title:string;sourceLessons:InterviewLesson[];showPractice?:boolean;practiceTitle?:string;practiceIntro?:string}){
  const lessons=useEditableLessons(course,sourceLessons)
  const {entries}=useLearningProgress()
  const [active,setActive]=useState(()=>new URLSearchParams(window.location.search).get('intro')==='1'?lessons[0].id:initialLesson(course,lessons,entries))
@@ -29,7 +30,7 @@ export function HandbookCourse({course,title,sourceLessons,practiceTitle='Thử 
     <ThinkingCharacters lessonId={lesson.id} story={{...lesson.opening,scene:scenes[index%scenes.length]}}/>
     <div className="interview-reading">{lesson.sections.map((section,i)=><section className="ai-doc-section thinking-prose da101-reading interview-section" key={i}><h2>{section.title}</h2>{(section.paragraphs??section.dialogue?.map(turn=>turn.text)??[]).map((paragraph,j)=><p key={j}>{paragraph}</p>)}{section.code&&<pre tabIndex={0} aria-label={`Ví dụ: ${section.title}`}><code>{section.code}</code></pre>}{section.bullets&&<ul>{section.bullets.map((bullet,j)=><li key={j}>{bullet}</li>)}</ul>}{section.table&&<div className="interview-table-scroll" role="region" aria-label={section.title} tabIndex={0}><table><thead><tr>{section.table.columns.map((column,j)=><th key={j} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row,j)=><tr key={j}>{row.map((cell,k)=><td key={k}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.example&&<div className="interview-example"><h3>Ví dụ</h3><p><strong>{section.example.question}</strong></p><blockquote>{section.example.answer}</blockquote><p>{section.example.note}</p></div>}</section>)}</div>
     <section className="ai-doc-section thinking-prose interview-checklist"><h2>Tự kiểm tra</h2><ul>{lesson.checklist.map((item,i)=><li key={i}>{item}</li>)}</ul></section>
-    <section className="ai-doc-section thinking-prose interview-practice"><h2>{practiceTitle}</h2><p>{practiceIntro}</p>{lesson.practice.map((exercise,i)=><details key={i}><summary>{exercise.prompt}</summary><p>{exercise.answer}</p></details>)}</section>
+    {showPractice&&<section className="ai-doc-section thinking-prose interview-practice"><h2>{practiceTitle}</h2><p>{practiceIntro}</p>{lesson.practice.map((exercise,i)=><div key={i}><h3>{exercise.prompt}</h3><AnswerReveal<{practice:{answer:string}[]}> course={course} lesson={lesson.id} label="Xem cách trả lời gợi ý">{content=><p>{content.practice[i].answer}</p>}</AnswerReveal></div>)}</section>}
 
     <section className="ai-doc-section thinking-prose da101-reading-conclusion"><h2>Điều cần nhớ</h2><p>{lesson.takeaway}</p></section>
     <TheoryProgress course={course} lesson={lesson.id} onComplete={()=>{if(lessons[index+1])select(lessons[index+1].id)}}/>

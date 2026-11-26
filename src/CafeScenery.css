@@ -1,0 +1,27 @@
+.cafe-garland-bulb {
+  animation: cafe-garland-twinkle 3s ease-in-out infinite;
+}
+.cafe-tree-light {
+  animation: cafe-garland-twinkle 2.8s ease-in-out infinite;
+}
+.cafe-snowflake {
+  animation: cafe-snow-fall linear infinite;
+}
+
+@keyframes cafe-garland-twinkle {
+  0%, 100% { opacity: .75; }
+  48% { opacity: 1; filter: drop-shadow(0 0 3px #ffe5a2); }
+  72% { opacity: .62; }
+}
+@keyframes cafe-snow-fall {
+  from { transform: translate(-4px,-6px); opacity: .1; }
+  18% { opacity: .9; }
+  85% { opacity: .85; }
+  to { transform: translate(10px,113px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-garland-bulb, .cafe-tree-light, .cafe-snowflake { animation: none; }
+  .cafe-snowflake { transform: translateY(22px); opacity: .7; }
+  .cafe-snowflake:nth-child(3n+1) { transform: translateY(48px); }
+  .cafe-snowflake:nth-child(3n+2) { transform: translateY(74px); }
+}

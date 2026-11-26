@@ -3,7 +3,7 @@ import data from './sqlBasicLessons.json' with { type: 'json' }
 import fixtures from './sqlBasicData.json' with { type: 'json' }
 export type SqlTable = { name: string; columns: string[]; rows: (string | number | null)[][] }
 export type SqlBrief = {scenario:string;task:string;outputs:{name:string;description:string}[];rules:string[];sources:string[];example?:string}
-export type SqlLesson = { brief?:SqlBrief; id: string; number: string; track: string; title: string; concept: string; explanation?: string; example?: string; instruction: string; hint: string; answer: string; starter: string; ordered?: boolean; datasetId?: string; tables?: string[]; engine?: string; checks?: unknown[] }
+export type SqlLesson = { expectedResults?:{columns:string[];values:(string|number|null)[][]}[]; brief?:SqlBrief; id: string; number: string; track: string; title: string; concept: string; explanation?: string; example?: string; instruction: string; hint: string; answer: string; starter: string; ordered?: boolean; datasetId?: string; tables?: string[]; engine?: string; checks?: unknown[] }
 export const sqlTracks = [
   {
     "id": "intro",

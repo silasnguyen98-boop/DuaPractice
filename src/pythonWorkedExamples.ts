@@ -1,4 +1,4 @@
-import type { Example } from './WorkedExample'
+import type { Example } from './workedExampleData'
 
 export const pythonWorkedExamples: Record<string, Example> = {
   "python-intro": {

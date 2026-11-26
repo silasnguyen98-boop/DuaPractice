@@ -22,7 +22,7 @@ for(const width of [1440,390])test(`classroom shows lesson progress, outline and
  await expect(page.getByRole('navigation',{name:'Các phần trong bài'})).toHaveCount(0)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.screenshot({path:`/tmp/dua-classroom-two-column-growth-${width}.png`,fullPage:false})
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await expect(bar).toContainText(/2\s*\/\s*24/)
  await expect(page.locator('.classroom-lesson-state')).toHaveText('Đã hoàn thành')
  await page.locator('.ai-doc-pagination button').last().click()

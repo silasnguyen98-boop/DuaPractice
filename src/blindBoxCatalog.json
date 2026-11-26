@@ -1,0 +1,298 @@
+[
+  {
+    "id": "cat",
+    "name": "Mèo Dứa",
+    "subtitle": "Một cục nắng mê ngủ",
+    "color": "#ffe2a5",
+    "accent": "#d88b38",
+    "chance": 14
+  },
+  {
+    "id": "duck",
+    "name": "Vịt Matcha",
+    "subtitle": "Lạch bạch tìm niềm vui",
+    "color": "#e3edbd",
+    "accent": "#7a9857",
+    "chance": 14
+  },
+  {
+    "id": "capybara",
+    "name": "Capy Caramel",
+    "subtitle": "Bình tĩnh, mình làm được",
+    "color": "#efcfb6",
+    "accent": "#9b6d4b",
+    "chance": 14
+  },
+  {
+    "id": "dragon",
+    "name": "Rồng Mầm",
+    "subtitle": "Nhỏ xíu mà đầy can đảm",
+    "color": "#ccebd8",
+    "accent": "#548977",
+    "chance": 14
+  },
+  {
+    "id": "rabbit",
+    "name": "Thỏ Mochi",
+    "subtitle": "Mềm như một lời động viên",
+    "color": "#f8d9e1",
+    "accent": "#ba7b91",
+    "chance": 14
+  },
+  {
+    "id": "bear",
+    "name": "Gấu Mật Ong",
+    "subtitle": "Ôm một chút, vui cả ngày",
+    "color": "#f6dfb5",
+    "accent": "#b78445",
+    "chance": 14
+  },
+  {
+    "id": "otter",
+    "name": "Rái Cá Mây",
+    "subtitle": "Giữ hộ bạn một chiếc vỏ sò",
+    "color": "#cee5f1",
+    "accent": "#618da6",
+    "chance": 14
+  },
+  {
+    "id": "unicorn",
+    "name": "Kỳ Lân Tinh Tú",
+    "subtitle": "Một điều kỳ diệu ghé thăm",
+    "color": "#e4daf8",
+    "accent": "#9670bd",
+    "chance": 2,
+    "secret": true
+  },
+  {
+    "id": "data-sql",
+    "name": "Dứa SQL",
+    "subtitle": "Tìm đúng câu trả lời trong từng dòng dữ liệu",
+    "color": "#dceee6",
+    "accent": "#548b76",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-python",
+    "name": "Dứa Python",
+    "subtitle": "Một chút code, muôn vàn khám phá",
+    "color": "#dce8fa",
+    "accent": "#5c84b4",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-dashboard",
+    "name": "Dứa Power BI",
+    "subtitle": "Biến con số thành điều dễ hiểu",
+    "color": "#edddf7",
+    "accent": "#9a78b7",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-excel",
+    "name": "Dứa Excel",
+    "subtitle": "Gọn từng ô, sáng từng ý",
+    "color": "#dceecb",
+    "accent": "#7d9d5d",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-detective",
+    "name": "Dứa Insight",
+    "subtitle": "Theo dấu những điều dữ liệu chưa kể",
+    "color": "#f3dfc5",
+    "accent": "#ad8558",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-story",
+    "name": "Dứa Storyteller",
+    "subtitle": "Mỗi biểu đồ là một câu chuyện",
+    "color": "#f8dce3",
+    "accent": "#b97e91",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-cleaner",
+    "name": "Dứa Data Prep",
+    "subtitle": "Dữ liệu gọn gàng, phân tích nhẹ nhàng.",
+    "color": "#d6edf2",
+    "accent": "#6f9eaa",
+    "chance": 14,
+    "series": "data"
+  },
+  {
+    "id": "data-oracle",
+    "name": "Dứa Oracle",
+    "subtitle": "Nhìn xa hơn, từ những điều đã biết",
+    "color": "#e6daf8",
+    "accent": "#9771be",
+    "chance": 2,
+    "series": "data",
+    "secret": true
+  },
+  {
+    "id": "noel-santa",
+    "name": "Dứa Ông Già Noel",
+    "subtitle": "Mang một hộp quà đi khắp đêm đông",
+    "color": "#f5d8d5",
+    "accent": "#a8474c",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-rudolph",
+    "name": "Dứa Tuần Lộc",
+    "subtitle": "Chiếc mũi đỏ soi đường qua tuyết",
+    "color": "#efdfcc",
+    "accent": "#a16c4f",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-elf",
+    "name": "Dứa Yêu Tinh",
+    "subtitle": "Chuyên gia gói quà của xưởng Noel",
+    "color": "#deebd5",
+    "accent": "#477553",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-snowman",
+    "name": "Dứa Người Tuyết",
+    "subtitle": "Khăn len đỏ, trái tim ấm",
+    "color": "#deedf2",
+    "accent": "#648ca4",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-gingerbread",
+    "name": "Dứa Bánh Gừng",
+    "subtitle": "Mùi quế thơm từ căn bếp nhỏ",
+    "color": "#f3dfc3",
+    "accent": "#9b603f",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-nutcracker",
+    "name": "Dứa Lính Chì",
+    "subtitle": "Canh cửa xưởng quà suốt đêm",
+    "color": "#f0dddf",
+    "accent": "#8e485a",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-angel",
+    "name": "Dứa Thiên Thần",
+    "subtitle": "Giữ ngọn nến sáng giữa mùa đông",
+    "color": "#f5eacb",
+    "accent": "#96783e",
+    "chance": 14,
+    "series": "noel"
+  },
+  {
+    "id": "noel-ice-queen",
+    "name": "Dứa Nữ Hoàng Băng",
+    "subtitle": "Mỗi bông tuyết mang một phép màu",
+    "color": "#dde5f9",
+    "accent": "#6766a8",
+    "chance": 2,
+    "series": "noel",
+    "secret": true
+  },
+  {
+    "id": "dream-stars",
+    "name": "Kẻ nhặt sao trời",
+    "subtitle": "Gom từng ngôi sao rơi vào lòng bàn tay.",
+    "color": "#e5defb",
+    "accent": "#7965b5",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-moon",
+    "name": "Kẻ ôm trăng ngủ",
+    "subtitle": "Ôm vầng trăng nhỏ rồi ngủ quên.",
+    "color": "#e0e7ff",
+    "accent": "#697ebf",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-cloud",
+    "name": "Kẻ dệt mây hồng",
+    "subtitle": "Dệt một đám mây từ những sợi chiều hồng.",
+    "color": "#fce2ee",
+    "accent": "#b86691",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-memory",
+    "name": "Kẻ cất giữ miền ký ức",
+    "subtitle": "Giữ những ngày đáng nhớ trong một cuốn sổ nhỏ.",
+    "color": "#f7e7d5",
+    "accent": "#a47667",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-tears",
+    "name": "Kẻ nhặt những giọt buồn",
+    "subtitle": "Hứng từng giọt buồn vào chiếc lọ xanh.",
+    "color": "#dceff9",
+    "accent": "#548ba7",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-worries",
+    "name": "Kẻ đánh cắp ưu phiền",
+    "subtitle": "Cất ưu phiền vào túi để bạn ngủ ngon.",
+    "color": "#eae1f6",
+    "accent": "#805e97",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-dawn",
+    "name": "Kẻ đánh thức bình minh",
+    "subtitle": "Gọi mặt trời dậy sau một đêm dài.",
+    "color": "#ffe7cd",
+    "accent": "#c27951",
+    "chance": 14,
+    "series": "dreamers"
+  },
+  {
+    "id": "dream-wish",
+    "name": "Kẻ ươm mầm điều ước",
+    "subtitle": "Ươm một hạt nhỏ bằng ánh sao.",
+    "color": "#e4f4df",
+    "accent": "#588b71",
+    "chance": 2,
+    "series": "dreamers",
+    "secret": true
+  },
+  {"id": "zodiac-aries", "name": "Dứa Bạch Dương", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#b35b4d", "chance": 9, "series": "zodiac", "symbol": "♈"},
+  {"id": "zodiac-taurus", "name": "Dứa Kim Ngưu", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#628251", "chance": 9, "series": "zodiac", "symbol": "♉"},
+  {"id": "zodiac-gemini", "name": "Dứa Song Tử", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#99774a", "chance": 9, "series": "zodiac", "symbol": "♊"},
+  {"id": "zodiac-cancer", "name": "Dứa Cự Giải", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#5e87a5", "chance": 9, "series": "zodiac", "symbol": "♋"},
+  {"id": "zodiac-leo", "name": "Dứa Sư Tử", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#b48033", "chance": 8, "series": "zodiac", "symbol": "♌"},
+  {"id": "zodiac-virgo", "name": "Dứa Xử Nữ", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#668e76", "chance": 8, "series": "zodiac", "symbol": "♍"},
+  {"id": "zodiac-libra", "name": "Dứa Thiên Bình", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#9a6790", "chance": 8, "series": "zodiac", "symbol": "♎"},
+  {"id": "zodiac-scorpio", "name": "Dứa Bọ Cạp", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#695980", "chance": 8, "series": "zodiac", "symbol": "♏"},
+  {"id": "zodiac-sagittarius", "name": "Dứa Nhân Mã", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#9d5b6b", "chance": 8, "series": "zodiac", "symbol": "♐"},
+  {"id": "zodiac-capricorn", "name": "Dứa Ma Kết", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#776353", "chance": 8, "series": "zodiac", "symbol": "♑"},
+  {"id": "zodiac-aquarius", "name": "Dứa Bảo Bình", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#4c8393", "chance": 8, "series": "zodiac", "symbol": "♒"},
+  {"id": "zodiac-pisces", "name": "Dứa Song Ngư", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#685d9c", "chance": 8, "series": "zodiac", "symbol": "♓"}
+]

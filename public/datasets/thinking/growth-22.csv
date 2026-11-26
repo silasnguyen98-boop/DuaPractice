@@ -1,7 +1,7 @@
 ﻿Chỉ tiêu,Kỳ 1,Kỳ 2
-Người xem,10000,15000
-Thêm giỏ,2000,2100
-Người mua,500,450
-Xem → giỏ,20%,14%
-Giỏ → mua,25%,"21,43%"
-Toàn phễu,5%,3%
+Viewers,10000,15000
+Add to cart,2000,2100
+Buyers,500,450
+View → Add to cart,20%,14%
+Add to cart → Purchase,25%,"21,43%"
+Overall Conversion Rate,5%,3%

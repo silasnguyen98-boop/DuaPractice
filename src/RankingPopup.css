@@ -1,0 +1,9 @@
+.garden-overlay-panel.ranking-popup{width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 30px);border:1px solid #cbd9b8;border-radius:22px;background:#fffdf3}
+.ranking-popup>.garden-overlay-content{padding:0}.ranking-popup>header{padding:14px 20px;background:#fffdf3;border-color:#e2e8d7}.ranking-popup>header h2{color:#526c44;font-size:19px}
+.ranking-popup .leaderboard-game-shell{min-height:0!important;margin:0;padding:0!important;max-width:none;background:#fafbf3}
+.ranking-popup .leaderboard-main{padding:14px 20px 24px;max-width:none;margin:0}
+.ranking-popup .leaderboard-heading{min-height:0;margin:0 0 10px;justify-content:flex-end}.ranking-popup .leaderboard-title{display:none}.ranking-popup .leaderboard-heading-actions{width:100%;justify-content:flex-end}
+.ranking-popup .ranking-daily-note{font-size:10px;line-height:1.7;margin:10px 0 16px}
+.ranking-popup .leaderboard-wealth>header h2{font-size:23px}.ranking-popup .leaderboard-wealth>header p{font-size:12px;line-height:1.7}
+.ranking-popup-loading{font-size:12px;color:#8a9b77;padding:20px}
+@media(max-width:600px){.ranking-popup .leaderboard-main{padding:12px}.ranking-popup .leaderboard-wealth>header h2{font-size:19px}.ranking-popup .leaderboard-tabs{gap:4px}.ranking-popup .leaderboard-tabs button{font-size:10px;padding:9px 6px}.ranking-popup .leaderboard-scope-tabs button{font-size:11px}.ranking-popup .leaderboard-wealth>header p{font-size:11px}}

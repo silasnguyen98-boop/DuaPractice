@@ -3,7 +3,7 @@ test.beforeEach(async({page})=>{
  await page.route('**/api/**',r=>r.fulfill({json:{}}))
  await page.route('**/api/auth/session',r=>r.fulfill({json:{user:null,configured:true}}))
  await page.route('**/api/learning/courses',r=>r.fulfill({json:{courses:[]}}))
- await page.route('**/api/community-missions',r=>r.fulfill({json:{remaining:73,quantity:100,status:'ended',startsAt:1792602000000,endsAt:1795453200000,claim:null}}))
+ await page.route('**/api/community-missions',r=>r.fulfill({json:{remaining:73,quantity:100,status:'active',startsAt:1792602000000,endsAt:1795453200000,claim:null}}))
 })
 test('events remain accessible from the community menu and link to both active programs',async({page})=>{
  await page.goto('/events')
@@ -13,10 +13,10 @@ test('events remain accessible from the community menu and link to both active p
  await expect(page.getByRole('navigation',{name:'Cộng đồng',exact:true}).getByRole('link',{name:'Sự kiện',exact:true})).toHaveAttribute('aria-current','page')
  await page.keyboard.press('Escape')
  await expect(page.locator('.event-card')).toHaveCount(2)
- await expect(page.getByText('Điền form: 14 ngày Plus',{exact:true})).toBeVisible()
- await expect(page.getByText('Góp ý hữu ích: thêm 16 ngày',{exact:true})).toBeVisible()
- await expect(page.getByRole('region',{name:'Sự kiện đã kết thúc'})).toContainText('Threads')
- await expect(page.getByRole('link',{name:'Tham gia góp ý'})).toHaveAttribute('href','/community/feedback')
+ await expect(page.locator('.event-plus')).toContainText('100 suất mới')
+ await expect(page.getByRole('link',{name:'Tham gia góp ý'})).toHaveCount(0)
+ await expect(page.getByRole('link',{name:'Chia sẻ trên Threads',exact:true})).toHaveAttribute('href','/missions?tab=events&mission=threads')
+ await expect(page.locator('.events-archive')).toContainText('Chia sẻ trải nghiệm')
  await expect(page.getByRole('link',{name:'Vào bảng xếp hạng'})).toHaveAttribute('href','/leaderboard')
  await page.reload()
  await expect(page.getByRole('heading',{name:'Sự kiện',exact:true})).toBeVisible()
@@ -27,12 +27,10 @@ test('events remain accessible from the community menu and link to both active p
   await page.screenshot({path:`/tmp/dua-events-${width}.png`,fullPage:true})
  }
 })
-test('ended events leave the active list and a failed request can be retried',async({page})=>{
+test('a failed history request never invents previous winners',async({page})=>{
  await page.route('**/api/community-missions',r=>r.fulfill({status:503,json:{error:'Unavailable'}}))
  await page.goto('/events')
- await expect(page.getByRole('button',{name:'Tải lại lịch sử',exact:true})).toBeVisible()
- await page.route('**/api/community-missions',r=>r.fulfill({json:{remaining:0,quantity:100,status:'ended',claim:null}}))
- await page.getByRole('button',{name:'Tải lại lịch sử',exact:true}).click()
  await expect(page.locator('.event-plus')).toBeVisible()
+ await expect(page.getByRole('region',{name:'Bạn đã nhận Plus đợt trước'})).toHaveCount(0)
  await expect(page.locator('.event-ranking')).toBeVisible()
 })

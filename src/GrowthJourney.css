@@ -1,11 +1,40 @@
-.growth-practice details{padding:16px 18px;margin-top:18px;border:1px solid #d4e0cc;border-radius:9px;background:#f3f7ef}
-.growth-practice summary{cursor:pointer;color:#355f39;font-size:14px;font-weight:600;line-height:1.6}
-.growth-practice summary:focus-visible{outline:2px solid #426f68;outline-offset:4px}
-.growth-practice details>p{font-size:15px;line-height:1.95;color:#48544b;margin:16px 0 0}
 .growth-lesson-bridge{margin:28px 0;padding:4px 0 4px 18px;border-left:3px solid #8aaa72}
 .growth-lesson-bridge>p{font-size:15px;line-height:1.9;color:#52664a;margin:0}
-html[data-theme=dark][data-dark-content=true] .growth-practice details{background:var(--theme-raised);border-color:var(--theme-border)}
-html[data-theme=dark][data-dark-content=true] .growth-practice summary{color:var(--theme-green)}
-html[data-theme=dark][data-dark-content=true] :is(.growth-practice details>p,.growth-lesson-bridge>p){color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .growth-lesson-bridge>p{color:var(--theme-text)}
 html[data-theme=dark][data-dark-content=true] .growth-lesson-bridge{border-color:var(--theme-border)}
-@media(max-width:700px){.growth-practice details>p,.growth-lesson-bridge>p{font-size:14px}}
+@media(max-width:700px){.growth-lesson-bridge>p{font-size:14px}}
+/* Work/deliverable descriptions need wrapping, rather than the minimum width
+   used by numeric data tables elsewhere in the course. */
+[data-lesson="growth-02"] .thinking-data-table table{min-width:0;table-layout:fixed}
+[data-lesson="growth-02"] .thinking-data-table :is(th,td){min-width:0;white-space:normal;overflow-wrap:break-word}
+[data-lesson="growth-02"] .thinking-data-table th:first-child{width:32%}
+@media(max-width:600px){
+ [data-lesson="growth-02"] .thinking-data-table table{display:block}
+ [data-lesson="growth-02"] .thinking-data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ [data-lesson="growth-02"] .thinking-data-table tbody{display:block}
+ [data-lesson="growth-02"] .thinking-data-table tbody tr{display:block;padding:16px;border-bottom:1px solid #e7eade}
+ [data-lesson="growth-02"] .thinking-data-table tbody tr:last-child{border-bottom:0}
+ [data-lesson="growth-02"] .thinking-data-table tbody :is(th,td){display:block;width:100%;padding:0;border:0;font-size:14px;line-height:1.85}
+ [data-lesson="growth-02"] .thinking-data-table tbody th{font-weight:650;margin-bottom:9px}
+ [data-lesson="growth-02"] .thinking-data-table tbody td::before{content:'Làm xong cần có:';display:block;font-size:11px;font-weight:600;margin-bottom:5px}
+ [data-lesson="growth-02"] .thinking-data-table caption{display:block;font-size:11px}
+}
+@media(max-width:600px){[data-lesson="growth-02"] .thinking-data-table tbody th:first-child{width:100%}}
+@media(max-width:600px){
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table table{display:block;min-width:0}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody{display:block}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody tr{display:block;padding:16px;border-bottom:1px solid #e7eade}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody :is(th,td){display:block;width:100%;min-width:0;padding:0;border:0;font-size:14px;line-height:1.8;white-space:normal}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody th{font-weight:650;margin-bottom:10px}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody td+td{margin-top:10px}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table tbody td::before{content:attr(data-label);display:block;font-size:11px;font-weight:600}
+ :is([data-lesson="growth-07"],[data-lesson="growth-09"]) .thinking-data-table caption{display:block}
+}
+.growth-table-guide{padding:16px 18px;background:#f6f8f3;border:1px solid #e0e7db;border-radius:8px;line-height:1.9}
+.growth-deep-dive{margin:22px 0;padding:16px 18px;border:1px solid #dce5d6;border-radius:8px;background:#fafbf7}
+.growth-deep-dive summary{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#3c6546;line-height:1.7}
+.growth-deep-dive>p{font-size:14px;line-height:1.9;white-space:normal}
+.growth-deep-dive summary:focus-visible{outline:2px solid #689572;outline-offset:4px}
+html[data-theme=dark][data-dark-content=true] :is(.growth-table-guide,.growth-deep-dive){background:var(--theme-raised);border-color:var(--theme-border);color:var(--theme-text)}
+html[data-theme=dark][data-dark-content=true] .growth-deep-dive summary{color:var(--theme-green)}

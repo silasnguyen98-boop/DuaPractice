@@ -1,3 +1,4 @@
+export {isLoginOnlyCourse} from '../shared/login-course-access.mjs'
 import proOnlyCourses from '../server/pro-only-courses.json'
 export const isProOnlyCourse = (course:string) => proOnlyCourses.includes(course) || course.startsWith('elearning/')
 import upcomingDomainCourses from '../server/upcoming-domain-courses.json'

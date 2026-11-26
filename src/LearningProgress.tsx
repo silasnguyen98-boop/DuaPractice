@@ -5,6 +5,8 @@ import { CheckCircle2 } from 'lucide-react'
 import LoadingScreen from './LoadingScreen'
 import LessonFeedback from './LessonFeedback'
 import lessonOrder from '../server/ranking-catalog.json'
+import lessonDuaRewards from './lessonDuaRewards.json'
+import {formatDua} from './duaCurrency.mjs'
 export type ProgressEntry = { course: string; lesson: string; code?: string | null; completed: boolean; completedAt?: number | null; updatedAt: number }
 type ProgressState = { entries: ProgressEntry[]; update: (entry: Omit<ProgressEntry, 'updatedAt'>) => void; status: string; retry: () => void }
 const Context = createContext<ProgressState | null>(null)
@@ -46,6 +48,7 @@ function ProgressSession({ userId, student, children }: { userId?: string; stude
             if (pending.current.get(key) === value) pending.current.delete(key)
             backup()
             window.dispatchEvent(new Event('datalab-progress-saved'))
+            window.dispatchEvent(new Event('datalab-garden-changed'))
           } catch {failed.add(key); reason = 'Không kết nối được máy chủ.'}
         }
       }
@@ -124,11 +127,12 @@ export function TheoryProgress({ course, lesson, compact = false, onComplete }: 
   const completed = entries.some(entry => entry.course === course && entry.lesson === lesson && entry.completed)
   const order=(lessonOrder as Record<string,string[]>)[course]??[]
   const index=order.indexOf(lesson),hasNext=Boolean(onComplete&&index>=0&&order[index+1])
+  const reward=index>=0&&user?.role!=='admin'?(course.startsWith('theory/')?lessonDuaRewards.theory:course.startsWith('practice/')?lessonDuaRewards.practice:0):0
   const allowFeedback=course.startsWith('theory/')
   const continueLesson=hasNext?onComplete:undefined
   useEffect(() => {
     const url = new URL(window.location.href); url.searchParams.set('lesson', lesson); window.history.replaceState(null, '', url.pathname + url.search + url.hash)
     if (userId) update({ course, lesson, completed })
   }, [course, lesson, userId, completed, update])
-  return <><div className={`lesson-progress-panel ${completed ? 'lesson-progress-complete' : ''}`}>{!compact && <div className="lesson-progress-copy"><strong>{completed ? 'Bạn đã hoàn thành bài học này' : 'Đã học xong bài này?'}</strong><span>{completed ? 'Tiến độ của bạn đã được ghi nhận.' : hasNext?'Hoàn thành bài, đánh giá hoặc bỏ qua để học tiếp.':'Bấm xác nhận để lưu tiến độ học của bạn.'}</span></div>}<button className="lesson-complete-button" disabled={completed} onClick={() => { if (!user) { requestLogin(); return } update({ course, lesson, completed: true }); if(!allowFeedback)onComplete?.() }}><CheckCircle2 size={20} aria-hidden="true" />{completed ? 'Đã học xong' : hasNext&&!allowFeedback?'Học xong · sang bài tiếp':'Đánh dấu đã học xong'}</button>{user && (!compact || status.startsWith('Chưa') || status.startsWith('Không')) && <small role="status">{status}{status.startsWith('Chưa') && <button onClick={retry}>Thử đồng bộ lại</button>}</small>}</div>{allowFeedback&&completed&&user&&<LessonFeedback key={`${user.id}:${course}:${lesson}`} course={course} lesson={lesson} userId={user.id} onContinue={continueLesson}/>}</>
+  return <><div className={`lesson-progress-panel ${completed ? 'lesson-progress-complete' : ''}`}>{!compact && <div className="lesson-progress-copy"><strong>{completed ? 'Bạn đã hoàn thành bài học này' : 'Đã học xong bài này?'}</strong><span>{completed ? 'Tiến độ của bạn đã được ghi nhận.' : reward?'Thưởng một lần cho mỗi bài mới.':hasNext?'Hoàn thành bài, đánh giá hoặc bỏ qua để học tiếp.':'Bấm xác nhận để lưu tiến độ học của bạn.'}</span></div>}<button className="lesson-complete-button" disabled={completed} onClick={() => { if (!user) { requestLogin(); return } update({ course, lesson, completed: true }); if(!allowFeedback)onComplete?.() }}><CheckCircle2 size={20} aria-hidden="true" />{completed ? 'Đã học xong' : reward?`Hoàn thành · Nhận ${formatDua(reward)} DUA`:hasNext&&!allowFeedback?'Học xong · sang bài tiếp':'Đánh dấu đã học xong'}</button>{user && (!compact || status.startsWith('Chưa') || status.startsWith('Không')) && <small role="status">{status}{status.startsWith('Chưa') && <button onClick={retry}>Thử đồng bộ lại</button>}</small>}</div>{allowFeedback&&completed&&user&&<LessonFeedback key={`${user.id}:${course}:${lesson}`} course={course} lesson={lesson} userId={user.id} onContinue={continueLesson}/>}</>
 }

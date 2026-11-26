@@ -46,7 +46,7 @@ for(const width of [1440,390])test(`Pro eLearning enrollment, video, resources a
   expect(sidebar!.x).toBeGreaterThan(main!.x+main!.width-1)
  }
  await expect(page.locator('.elearning-text a[href*="drive.google.com"]')).toBeVisible()
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await expect(page.locator('.elearning-classroom-progress progress')).toHaveAttribute('value','1')
  await expect.poll(()=>progress.some(p=>p.completed)).toBe(true)
  await expect(page).toHaveURL(new RegExp(`lesson=${privateCourse.modules.flatMap((module:{lessons:{id:string}[]})=>module.lessons)[1].id}`))

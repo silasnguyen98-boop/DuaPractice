@@ -1,7 +1,7 @@
 import {test,mock,after} from 'node:test'
 import assert from 'node:assert/strict'
 import {createStore} from './store.mjs'
-import {threadsPost,missionStartsAt,missionEndsAt} from './community-missions.mjs'
+import {threadsPost,missionStartsAt,missionEndsAt,missionReopensAt} from './community-missions.mjs'
 import {createAuthServer} from './auth.mjs'
 mock.method(Date,'now',()=>Date.parse('2026-10-24T12:00:00+07:00'))
 after(()=>mock.restoreAll())
@@ -18,11 +18,11 @@ test('mission reviews are idempotent, reject stale submissions, grant 30 days an
  try{
  const a=login(s,'admin'),u=login(s,'learner'),other=login(s,'other');s.setRole(a.user.email,'admin')
  const now=Date.now(),claim=s.communityMissions.submit(u.user.id,link('first'),now)
- assert.equal(s.communityMissions.view(u.user.id).remaining,99)
+ assert.equal(s.communityMissions.view(u.user.id).remaining,149)
  assert.throws(()=>s.communityMissions.submit(other.user.id,link('first')),/DUPLICATE_LINK/)
  assert.throws(()=>s.communityMissions.review(other.user.id,u.user.id,'approved',now),/ADMIN_REQUIRED/)
  s.communityMissions.review(a.user.id,u.user.id,'rejected',claim.requestedAt,'Cần công khai quà tặng',now)
- assert.equal(s.communityMissions.view(u.user.id).remaining,100)
+ assert.equal(s.communityMissions.view(u.user.id).remaining,150)
  const revised=s.communityMissions.submit(u.user.id,link('second'),now)
  assert.ok(revised.requestedAt>claim.requestedAt)
  assert.throws(()=>s.communityMissions.review(a.user.id,u.user.id,'approved',claim.requestedAt),/STALE_REVIEW/)
@@ -55,10 +55,10 @@ test('quota is reserved at submission; permanent Plus and manual grants are pres
  const s=createStore(':memory:')
  try{
  const a=login(s,'admin');s.setRole(a.user.email,'admin')
- const users=Array.from({length:101},(_,i)=>login(s,`u${i}`))
- for(let i=0;i<100;i++)s.communityMissions.submit(users[i].user.id,link(`p${i}`))
+ const users=Array.from({length:151},(_,i)=>login(s,`u${i}`))
+ for(let i=0;i<150;i++)s.communityMissions.submit(users[i].user.id,link(`p${i}`))
  assert.equal(s.communityMissions.view().remaining,0)
- assert.throws(()=>s.communityMissions.submit(users[100].user.id,link('extra')),/SOLD_OUT/)
+ assert.throws(()=>s.communityMissions.submit(users[150].user.id,link('extra')),/SOLD_OUT/)
  const u=users[0],c=s.communityMissions.view(u.user.id).claim
  s.setRole(u.user.email,'plus')
  s.communityMissions.review(a.user.id,u.user.id,'approved',c.requestedAt)
@@ -102,5 +102,64 @@ test('Threads campaign keeps its opening date and closes at the feedback event t
  assert.equal(s.communityMissions.view(null,missionEndsAt-1).status,'active')
  assert.throws(()=>s.communityMissions.submit(v.user.id,link('late'),missionEndsAt),/CAMPAIGN_ENDED/)
  assert.equal(s.communityMissions.view(null,missionEndsAt).status,'ended')
+ }finally{s.close()}
+})
+
+test('Threads reopens with 150 total slots and preserves earlier approvals without a second grant',()=>{
+ const s=createStore(':memory:')
+ try{
+  const a=login(s,'reopen-admin'),old=login(s,'previous-player'),fresh=login(s,'new-player');s.setRole(a.user.email,'admin')
+  const claim=s.communityMissions.submit(old.user.id,link('previous'))
+  const approved=s.communityMissions.review(a.user.id,old.user.id,'approved',claim.requestedAt)
+  assert.equal(s.communityMissions.view(fresh.user.id,missionReopensAt).status,'active')
+  assert.equal(s.communityMissions.view(fresh.user.id,missionReopensAt).endsAt,null)
+  assert.equal(s.communityMissions.view(fresh.user.id,missionReopensAt).quantity,150)
+  assert.equal(s.communityMissions.view(fresh.user.id,missionReopensAt).remaining,149)
+  assert.equal(s.communityMissions.submit(old.user.id,link('again'),missionReopensAt).expiresAt,approved.expiresAt)
+  assert.equal(s.communityMissions.submit(fresh.user.id,link('new'),missionReopensAt).status,'pending')
+  assert.equal(s.communityMissions.view(null,missionReopensAt).remaining,148)
+ }finally{s.close()}
+})
+
+test('expanded quota includes earlier pending/approved claims and public recipients are not truncated to ten',()=>{
+ const s=createStore(':memory:')
+ try{
+  const a=login(s,'history-admin');s.setRole(a.user.email,'admin')
+  for(let i=0;i<12;i++){
+   const u=login(s,`history-${i}`),c=s.communityMissions.submit(u.user.id,link(`history_${i}`))
+   s.communityMissions.review(a.user.id,u.user.id,'approved',c.requestedAt)
+  }
+  const pending=login(s,'history-pending');s.communityMissions.submit(pending.user.id,link('history_waiting'))
+  const data=s.communityMissions.view(null,missionReopensAt)
+  assert.equal(data.previousQuantity,100);assert.equal(data.addedQuantity,50);assert.equal(data.quantity,150)
+  assert.equal(data.approvedCount,12);assert.equal(data.pendingCount,1);assert.equal(data.remaining,137)
+  assert.equal(data.recipientCount,12);assert.equal(data.recipients.length,12)
+  for(const recipient of data.recipients)assert.deepEqual(Object.keys(recipient).sort(),['image','name','receivedAt'])
+ }finally{s.close()}
+})
+
+test('100 new slots are separate from prior rewards and pending posts; a previous recipient cannot claim twice',async()=>{
+ const {missionNewRoundAt}=await import('./community-missions.mjs')
+ const s=createStore(':memory:')
+ try{
+  const admin=login(s,'new-round-admin');s.setRole(admin.user.email,'admin')
+  const old=login(s,'old-reward'),waiting=login(s,'old-waiting')
+  const oldClaim=s.communityMissions.submit(old.user.id,link('old_reward'))
+  const reward=s.communityMissions.review(admin.user.id,old.user.id,'approved',oldClaim.requestedAt)
+  s.communityMissions.submit(waiting.user.id,link('old_pending'))
+  const before=s.communityMissions.view(null,missionNewRoundAt)
+  assert.equal(before.quantity,100);assert.equal(before.remaining,100);assert.equal(before.previousRecipientCount,1);assert.equal(before.previousRecipients[0].name,'old-reward')
+  assert.equal(s.communityMissions.submit(old.user.id,link('again'),missionNewRoundAt).expiresAt,reward.expiresAt)
+  const fresh=Array.from({length:101},(_,i)=>login(s,`new-round-${i}`))
+  for(let i=0;i<100;i++)s.communityMissions.submit(fresh[i].user.id,link(`round_${i}`),missionNewRoundAt)
+  assert.equal(s.communityMissions.view(null,missionNewRoundAt).remaining,0)
+  assert.throws(()=>s.communityMissions.submit(fresh[100].user.id,link('overflow'),missionNewRoundAt),/SOLD_OUT/)
+  const c=s.communityMissions.view(fresh[0].user.id,missionNewRoundAt).claim
+  s.communityMissions.review(admin.user.id,fresh[0].user.id,'approved',c.requestedAt,'',missionNewRoundAt)
+  const view=s.communityMissions.view(null,missionNewRoundAt)
+  assert.equal(view.roundApprovedCount,1);assert.equal(view.roundPendingCount,99);assert.equal(view.previousRecipientCount,1);assert.equal(view.recipientCount,2)
+  for(const p of view.previousRecipients)assert.deepEqual(Object.keys(p).sort(),['image','name','receivedAt'])
+  s.db.prepare('UPDATE users SET disabled=1 WHERE id=?').run(old.user.id)
+  assert.equal(s.communityMissions.view(null,missionNewRoundAt).previousRecipientCount,0)
  }finally{s.close()}
 })

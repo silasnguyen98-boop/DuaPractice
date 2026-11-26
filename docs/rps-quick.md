@@ -1,0 +1,7 @@
+# Compact RPS flow — 2026-11-09
+
+Demo only, not deployed. RPS invites hand off from PetDuel into a persistent room-level RpsQuick component. Closing the social dialog no longer unmounts RPS tracking. Inviter waiting notice auto-hides after 4.5 seconds; close dismisses UI without cancelling. A small reopen chip remains. Recipient consent retains the 5,000 DUA stake disclosure. Acceptance automatically opens three illustrated hand buttons; authoritative countdown, secret choices, timing, stakes and payouts remain server-controlled. Finished/expired notices auto-hide after 6.5 seconds. Win/loss/draw copy includes payout or stake amount and animated returned wallet balance. Stake animation stays inside the compact card to avoid obscuring hand buttons with a global payment popover. Wallet change can explicitly suppress duplicate generic spending feedback.
+
+Uses existing private social revisions and active-match polling fallback; no idle periodic query. Manual reopening retrieves existing state; close never forfeits. Quiz keeps its existing interface. Runtime requests abort/timeout safely; pending expiry and choice deadlines remain enforced by the existing backend.
+
+Validation: TypeScript and Vite build; two independent synthetic browser sessions verified pending auto-dismiss, explicit consent, no invitation charge, acceptance auto-opening, secret hand selection, win/loss +5,000/-5,000 DUA net, draw full refunds and no page errors. Desktop and mobile screenshots inspected. Production accounts/payment data untouched.

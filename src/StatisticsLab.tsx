@@ -1,3 +1,4 @@
+import AnswerReveal from './AnswerReveal'
 import {statisticsEditableLessons} from './statisticsEditableLessons'
 import useEditableLessons from './useEditableLessons'
 import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
@@ -8,10 +9,9 @@ import KnowledgeTopicNav from './KnowledgeTopicNav'
 import TheoryPlayground from './TheoryPlayground'
 import StatisticsVisual from './StatisticsVisual'
 import DataVisualizationVisual from './DataVisualizationVisual'
-import { useAuth } from './authState'
 import { visualizationTopics } from './dataVisualizationLessons'
 import { knowledgeTopics } from './knowledgeTopics'
-import { type StatFormula } from './statisticsContent'
+import { type StatisticsContent, type StatFormula } from './statisticsContent'
 import type { LearningRoute } from './routeModel'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
@@ -21,15 +21,6 @@ const groups = [...new Set(topics.map(topic => topic.category))]
 function MathCard({ formula }: { formula: StatFormula }) {
   const renderedMath = katex.renderToString(formula.math, { displayMode: true, throwOnError: false })
   return <section className="stat-math-card"><h3>{formula.title}</h3><div className="stat-math-expression" dangerouslySetInnerHTML={{ __html: renderedMath }} /><p><strong>Đọc công thức:</strong> {formula.reading}</p><dl><div><dt>Ký hiệu</dt><dd>{formula.symbols}</dd></div><div><dt>Điều kiện áp dụng</dt><dd>{formula.condition}</dd></div></dl></section>
-}
-function ProtectedReveal({ label, children }: { label: string; children: React.ReactNode }) {
-  const { requireAccess } = useAuth()
-  const [revealed, setRevealed] = useState(false)
-  async function toggle() {
-    if (revealed) setRevealed(false)
-    else if (await requireAccess('view-answer')) setRevealed(true)
-  }
-  return <div className="stat-answer-reveal"><button className="worked-toggle" aria-expanded={revealed} onClick={() => void toggle()}>{revealed ? 'Ẩn kết quả' : label}</button>{revealed && children}</div>
 }
 export default function StatisticsLab({ onLanguage, onSection }: { onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
   const editedTopics=useEditableLessons('theory/statistics',statisticsEditableLessons)
@@ -53,9 +44,9 @@ export default function StatisticsLab({ onLanguage, onSection }: { onLanguage: (
         {content.sections.map((section,i)=><section className="ai-doc-section" id={`stat-detail-${i}`} key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
         {!viz && <section className="ai-doc-section" id="stat-math"><h2>Công thức và ý nghĩa từng ký hiệu</h2><p>Đọc công thức cùng đơn vị và điều kiện áp dụng, rồi đối chiếu với ví dụ phía dưới.</p>{content.formulas.map(formula=><MathCard key={formula.title} formula={formula}/>)}</section>}
         {!viz && <section className="ai-doc-section" id="stat-visual"><h2>Hình minh họa</h2><StatisticsVisual id={activeId}/></section>}
-        <section className="ai-doc-section" id="stat-worked"><h2>{content.worked.title}</h2><ProtectedReveal label="Xem kết quả và giải thích"><ol className="stat-worked-steps">{content.worked.steps.map(step=><li key={step}>{step}</li>)}</ol><aside className="ai-doc-note"><strong>Diễn giải kết quả</strong><p>{content.worked.conclusion}</p></aside></ProtectedReveal></section>
+        <section className="ai-doc-section" id="stat-worked"><h2>{content.worked.title}</h2><AnswerReveal<{reading:StatisticsContent}> course="theory/statistics" lesson={activeId} label="Xem kết quả và giải thích">{answer=><><ol className="stat-worked-steps">{answer.reading.worked.steps.map(step=><li key={step}>{step}</li>)}</ol><aside className="ai-doc-note"><strong>Diễn giải kết quả</strong><p>{answer.reading.worked.conclusion}</p></aside></>}</AnswerReveal></section>
         {!viz && <TheoryPlayground topic={topic}/>}
-        <section className="ai-doc-section" id="stat-exercise"><h2>Tự kiểm tra</h2><p>{content.exercise}</p><ProtectedReveal label="Xem lời giải và giải thích"><p className="worked-reason">{content.answer}</p></ProtectedReveal><aside className="ai-doc-note"><strong>Những điều cần nhớ</strong><ul>{topic.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
+        <section className="ai-doc-section" id="stat-exercise"><h2>Tự kiểm tra</h2><p>{content.exercise}</p><AnswerReveal<{reading:StatisticsContent}> course="theory/statistics" lesson={activeId} label="Xem lời giải và giải thích">{answer=><p className="worked-reason">{answer.reading.answer}</p>}</AnswerReveal><aside className="ai-doc-note"><strong>Những điều cần nhớ</strong><ul>{topic.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
         <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(editedTopics[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{editedTopics[index-1]?.title??'Bắt đầu series'}</span></button><button disabled={index===editedTopics.length-1} onClick={()=>select(editedTopics[index+1].id)}><span><small>Bài tiếp</small>{editedTopics[index+1]?.title??'Hoàn thành series'}</span><ArrowRight size={16}/></button></nav>
       <TheoryProgress course="theory/statistics" lesson={activeId} onComplete={() => { const next = editedTopics[index + 1]; if (next) select(next.id) }} /></article></div>
     </main>

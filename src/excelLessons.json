@@ -1435,11 +1435,11 @@
     "sections": [
       {
         "id": "section-1",
-        "title": "So sánh hai cột bằng tính năng định dạng có điều kiện",
+        "title": "Tô các giá trị lặp để kiểm tra",
         "blocks": [
           {
             "kind": "paragraph",
-            "text": "Sử dụng Định dạng có điều kiện (Conditional Formatting) là cách trực quan nhất để so sánh và làm nổi bật các dữ liệu giống nhau giữa hai cột mà không cần gõ công thức."
+            "text": "Conditional Formatting đánh dấu một giá trị xuất hiện nhiều lần trong toàn bộ vùng chọn. Các lần lặp có thể nằm trong cùng một cột hoặc ở cả hai cột."
           },
           {
             "kind": "item",
@@ -1459,7 +1459,7 @@
           },
           {
             "kind": "item",
-            "text": "Nhấp nút OK. Ngay lập tức, tất cả các dữ liệu trùng lặp nằm giữa hai cột sẽ được tự động tô màu nổi bật."
+            "text": "Nhấn OK để tô các giá trị lặp. Để biết một mã ở cột A có xuất hiện ở cột B hay không, dùng COUNTIF như ví dụ bên dưới."
           },
           {
             "kind": "image",
@@ -1472,35 +1472,23 @@
       },
       {
         "id": "section-2",
-        "title": "Lọc và xóa dữ liệu trùng lặp theo màu sắc",
+        "title": "Lọc màu để kiểm tra bản ghi",
         "blocks": [
           {
             "kind": "paragraph",
-            "text": "Sau khi đã làm nổi bật các giá trị trùng lặp bằng màu sắc, bước tiếp theo là gom chúng lại và xóa đi. Chúng ta sẽ sử dụng Bộ lọc (Filter)."
+            "text": "Màu đánh dấu mọi bản ghi có giá trị lặp, kể cả dòng bạn muốn giữ. Dùng bộ lọc màu để xem chúng trước khi quyết định quy tắc trùng."
           },
           {
-            "kind": "item",
-            "text": "Bôi đen toàn bộ vùng dữ liệu hoặc chỉ chọn dòng tiêu đề của các cột."
+            "kind": "step",
+            "text": "Mở bộ lọc ở cột mã, chọn Filter by Color rồi chọn màu đã dùng."
           },
           {
-            "kind": "item",
-            "text": "Vào thẻ Home, tìm nhóm Editing và Click vào Sort & Filter, sau đó chọn Filter. Lúc này, một biểu tượng mũi tên xổ xuống sẽ xuất hiện ở các ô tiêu đề cột."
+            "kind": "step",
+            "text": "Kiểm tra cột mã và ngày. Nếu hai giao dịch có cùng mã khách nhưng khác mã đơn, giữ cả hai."
           },
           {
-            "kind": "item",
-            "text": "Click vào mũi tên thả xuống ở tiêu đề cột mà bạn muốn kiểm tra."
-          },
-          {
-            "kind": "item",
-            "text": "Trỏ chuột vào mục Filter by Color (Lọc theo màu) và Click chọn đúng màu mà bạn đã dùng để tô các ô ở phương pháp trên."
-          },
-          {
-            "kind": "item",
-            "text": "Màn hình giờ đây chỉ hiển thị các dòng chứa giá trị trùng lặp. Bôi đen các dòng này, nhấp chuột phải và chọn Delete Row (Xóa hàng) hoặc Clear Contents (Xóa nội dung)."
-          },
-          {
-            "kind": "item",
-            "text": "Click lại vào biểu tượng bộ lọc trên tiêu đề cột và chọn Clear Filter (Xóa bộ lọc) để hiển thị lại bảng dữ liệu đã được làm sạch."
+            "kind": "step",
+            "text": "Bỏ lọc và dùng Remove Duplicates trên bản sao nếu cần giữ một dòng cho mỗi mã đơn."
           }
         ]
       },
@@ -1540,7 +1528,7 @@
         "blocks": [
           {
             "kind": "paragraph",
-            "text": "Nếu dữ liệu của bạn nằm gọn trong cùng một bảng tính và bạn chỉ muốn Excel tự động tìm, xóa ngay các hàng trùng lặp mà không cần kiểm tra qua màu sắc hay công thức, đây là công cụ mạnh mẽ và nhanh gọn nhất."
+            "text": "Khi đã xác định được cột dùng để nhận diện bản ghi trùng, tạo một bản sao rồi dùng Remove Duplicates để giữ một dòng theo quy tắc đó."
           },
           {
             "kind": "item",
@@ -1559,11 +1547,12 @@
             "text": "Click OK. Excel sẽ tự động xóa các dòng dư thừa và hiển thị một thông báo tóm tắt cho biết có bao nhiêu giá trị trùng lặp đã bị xóa và còn lại bao nhiêu giá trị duy nhất."
           },
           {
-            "kind": "image",
-            "src": "/images/excel/screenshots/excel-08-duplicates-3.png",
-            "text": "Trong Remove Duplicates, chọn các cột tạo nên quy tắc trùng trước khi xóa. Làm trên bản sao dữ liệu.",
-            "url": "https://support.microsoft.com/en-us/excel/find-and-remove-duplicates",
-            "source": "Microsoft Support"
+            "kind": "code",
+            "text": "Mã đơn | Mã khách\nDH01   | K01\nDH01   | K01\nDH02   | K01"
+          },
+          {
+            "kind": "paragraph",
+            "text": "Với bảng trên: chọn vùng chứa cả hai cột, mở Data → Remove Duplicates, đánh dấu My data has headers nếu vùng có tiêu đề, chỉ chọn Mã đơn. Kết quả còn DH01 và DH02. Nếu chọn Mã khách, bạn sẽ làm mất một đơn hợp lệ của K01."
           }
         ]
       },
@@ -1573,7 +1562,7 @@
         "blocks": [
           {
             "kind": "paragraph",
-            "text": "Việc phát hiện và xử lý dữ liệu trùng lặp giữa các cột trong Excel tưởng chừng phức tạp nhưng lại rất đơn giản nếu bạn nắm vững các công cụ có sẵn. Sử dụng tính năng Định dạng có điều kiện giúp bạn quan sát dữ liệu một cách trực quan, trong khi các công thức toán tử cung cấp tính chính xác linh hoạt. Cuối cùng, công cụ tự động xóa trùng lặp sẽ là giải pháp tối ưu để dọn dẹp bảng tính gọn gàng chỉ trong tích tắc. Hãy lựa chọn phương pháp phù hợp nhất để nâng cao hiệu suất công việc của bạn!"
+            "text": "Dùng dấu = để so hai ô cùng dòng, COUNTIF để kiểm tra một mã có xuất hiện ở cột khác và Remove Duplicates sau khi đã chọn đúng cột nhận diện bản ghi. Kiểm tra số bản ghi trước và sau khi xóa."
           }
         ]
       }
@@ -2159,7 +2148,7 @@
           },
           {
             "kind": "step",
-            "text": "Nhập bốn trạng thái vào A2:A5 như hình."
+            "text": "Trong cột A, nhập tiêu đề Trạng thái ở A1. Điền A2 = Paid, A3 = Cancelled, A4 = Paid và A5 = Pending."
           },
           {
             "kind": "step",
@@ -2178,11 +2167,8 @@
             "text": "Kết quả cần thấy: \"Paid\" cho 2; \"P*\" cho 3 vì tính thêm Pending."
           },
           {
-            "kind": "image",
-            "src": "/images/excel/screenshots/excel-12-countif-easy-1.png",
-            "text": "Ảnh chụp COUNTIF: vùng được đánh dấu là nơi đếm; điều kiện xác định ô nào được tính.",
-            "url": "https://www.excel-easy.com/examples/countif.html",
-            "source": "Excel Easy"
+            "kind": "code",
+            "text": "A1  Trạng thái\nA2  Paid       ← đếm cho cả Paid và P*\nA3  Cancelled  ← không đếm\nA4  Paid       ← đếm cho cả Paid và P*\nA5  Pending    ← chỉ đếm cho P*"
           }
         ]
       },
@@ -2209,13 +2195,6 @@
           {
             "kind": "item",
             "text": "Giới hạn một điều kiện: Hàm COUNTIF chỉ có thể xử lý MỘT điều kiện duy nhất. Nếu bạn cần đếm dựa trên nhiều điều kiện cùng lúc (ví dụ: đếm nhân viên thuộc phòng ban IT VÀ có mức lương > 15 triệu), bạn phải sử dụng hàm nâng cấp của nó là hàm COUNTIFS."
-          },
-          {
-            "kind": "image",
-            "src": "/images/excel/screenshots/excel-12-countif-easy-9.png",
-            "text": "Dấu * trong điều kiện COUNTIF đại diện một chuỗi ký tự. Đọc điều kiện trong thanh công thức rồi so các dòng được đếm.",
-            "url": "https://www.excel-easy.com/examples/countif.html",
-            "source": "Excel Easy"
           }
         ]
       },

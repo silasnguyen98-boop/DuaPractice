@@ -32,3 +32,19 @@ test('community ranks globally, requires 50 approved learners and exposes only l
     assert.equal(courses.find(course => course.id === ids[4]).participantAvatars.includes('https://example.com/pending'),false)
   } finally {store.close()}
 })
+
+test('community statistics reuse reads but invalidate on enrollment/photo writes and gift expiry',async()=>{
+ const store=createStore(':memory:');try{
+  const user=store.signIn({sub:'cache-reader',email:'cache@test.local',name:'Learner',picture:'https://example.test/original.png',email_verified:true},60000).user,course='theory/sql'
+  let queries=0;const original=store.enrollmentCounts.bind(store);store.enrollmentCounts=()=>{queries++;return original()}
+  store.publicCourseCommunity();store.publicCourseCommunity();assert.equal(queries,1)
+  store.db.prepare("INSERT INTO course_enrollments(user_id,course,enrolled_at,status) VALUES(?,?,?,'approved')").run(user.id,course,Date.now())
+  const approved=store.publicCourseCommunity().find(c=>c.id===course);assert.equal(approved.participantCount,1);assert.equal(queries,2)
+  approved.participantAvatars.push('https://example.test/mutated.png');assert.equal(store.publicCourseCommunity().find(c=>c.id===course).participantAvatars.length,1);assert.equal(queries,2)
+  store.db.prepare('UPDATE users SET image=? WHERE id=?').run('https://example.test/new.png',user.id);assert.deepEqual(store.publicCourseCommunity().find(c=>c.id===course).participantAvatars,['https://example.test/new.png']);assert.equal(queries,3)
+  store.db.prepare("UPDATE course_enrollments SET status='pending' WHERE user_id=? AND course=?").run(user.id,course)
+  store.db.prepare('INSERT INTO promo_course_grants(user_id,course,expires_at,granted_at) VALUES(?,?,?,?)').run(user.id,course,Date.now()+200,Date.now())
+  assert.equal(store.publicCourseCommunity().find(c=>c.id===course).participantCount,1);const before=queries
+  await new Promise(resolve=>setTimeout(resolve,230));assert.equal(store.publicCourseCommunity().find(c=>c.id===course).participantCount,0);assert.equal(queries,before+1)
+ }finally{store.close()}
+})

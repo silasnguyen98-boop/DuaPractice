@@ -1,3 +1,5 @@
+import {gardenBulkQuote,gardenBulkFee} from '../src/gardenBulk.mjs'
+import {formatDua} from '../src/duaCurrency.mjs'
 import {test,expect} from '@playwright/test'
 import catalog from '../src/gardenCatalog.json' with {type:'json'}
 import type {GardenState} from '../src/gardenModel'
@@ -32,7 +34,8 @@ async function setup(page:import('@playwright/test').Page){
    if(body.type==='plant'||body.type==='buy-and-plant'){if(body.type==='buy-and-plant'&&!(state.seeds[body.flower]>0)){state.coins-=catalog.flowers.find(f=>f.id===body.flower)!.price;state.seeds[body.flower]=1}state.seeds[body.flower]--;state.plots[body.plot]={flower:body.flower,growth:0}}
    if(body.type==='water'){state.water--;state.plots[body.plot]!.growth++}
    if(body.type==='fertilize'){state.fertilizer--;state.plots[body.plot]!.growth+=2}
-   if(body.type==='harvest-all'){state.plots=state.plots.map(plant=>{const species=catalog.flowers.find(f=>f.id===plant?.flower);if(!plant||!species||plant.growth<species.growth)return plant;state.coins+=species.coins;state.harvested++;return null})}
+   if(body.type==='plant-all'){const quote=gardenBulkQuote(state,catalog,'plant-all',body.flower);for(const plot of quote.plots){state.plots[plot]={flower:body.flower,growth:0};state.seeds[body.flower]--}state.coins-=quote.fee}
+   if(body.type==='harvest-all'){state.coins-=gardenBulkQuote(state,catalog,'harvest-all').fee;state.plots=state.plots.map(plant=>{const species=catalog.flowers.find(f=>f.id===plant?.flower);if(!plant||!species||plant.growth<species.growth)return plant;state.coins+=plant.harvestCoins??species.coins;state.harvested++;return null})}
    if(body.type==='harvest'){state.coins+=catalog.flowers.find(f=>f.id===state.plots[body.plot]!.flower)!.coins;state.plots[body.plot]=null;state.harvested++}
    if(body.type==='buy-seed'){const quantity=Number(body.quantity??1);state.coins-=catalog.flowers.find(f=>f.id===body.flower)!.price*quantity;state.seeds[body.flower]=(state.seeds[body.flower]??0)+quantity}
    if(body.type==='expand'){state.coins-=30;state.plots.push(null)}
@@ -575,6 +578,7 @@ for(const species of meadowAnimals)test(`click ${species.id}: distinct growth st
  await adult.click();controls.setFail()
  await dialog.getByRole('button',{name:`Bán · ${species.sellCoins} DUA`,exact:true}).click()
  await expect(dialog.getByRole('alert')).toBeVisible()
+ await expect(page.locator('.garden-sale-effect')).toHaveCount(0)
  await expect(page.locator('.garden-roamer,.garden-swimmer')).toHaveCount(3)
  await page.screenshot({path:`/tmp/garden-pet-${species.id}-adult.png`,fullPage:true})
 })
@@ -590,6 +594,8 @@ test('confirming a mature animal sale removes only that pet and credits DUA',asy
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.getByRole('dialog').getByRole('button',{name:'Bán · 70 DUA',exact:true}).click()
  await expect(page.getByRole('dialog')).toHaveCount(0)
+ await expect(page.locator('.garden-sale-effect .garden-harvest-coins')).toHaveText('+70 DUA')
+ await expect(page.locator('.garden-sale-effect .garden-harvest-coins')).toBeVisible()
  await expect(page.locator('.garden-roamer')).toHaveCount(1)
  await page.getByRole('button',{name:'Gà mái · Còn bé',exact:true}).evaluate(n=>n.scrollIntoView({block:'center',inline:'center'}))
  await expect(page.getByRole('button',{name:'Gà mái · Còn bé',exact:true})).toBeVisible()
@@ -1177,13 +1183,15 @@ test('keeper greets, changes idle dialogue and gives advice for the current gard
  const controls=await setup(page),state=initial();state.water=0;state.plots[0]={flower:'daisy',growth:1};controls.setState(state)
  await page.clock.install();await page.goto('/garden')
  const keeper=page.getByRole('button',{name:'Nói chuyện với Người giữ vườn'})
- await expect(keeper.locator('img')).toHaveAttribute('src','/images/garden/dua-keeper-flat-v3.png')
- await expect.poll(()=>keeper.locator('img').evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true)
+ await expect(keeper.locator('svg.data-squad-art[data-species="data-gardener"]')).toBeVisible()
  await expect(keeper).toContainText('Dứa đây!')
  await page.clock.fastForward(9000)
  await expect(keeper).toContainText('Bình nước của mình đang cạn')
  await keeper.click()
- await expect(page.getByRole('region',{name:'Trò chuyện với Dứa'}).getByRole('status')).toContainText('Bình nước của mình đang cạn')
+ const dialog=page.getByRole('dialog',{name:'Nhiệm vụ nông trại'})
+ await expect(dialog.locator('svg.data-squad-art[data-species="data-gardener"]')).toBeVisible()
+ await dialog.getByText('Trò chuyện với Dứa',{exact:true}).click()
+ await expect(dialog.getByRole('status')).toContainText('Bình nước của mình đang cạn')
  await page.screenshot({path:'/tmp/garden-keeper-cute-dialog.png',fullPage:true})
  await page.keyboard.press('Escape')
  await expect(keeper).toBeFocused()
@@ -1652,11 +1660,11 @@ for(const width of [1440,390])test(`buy several seeds in one request at ${width}
 for(const width of [1440,390])test(`harvest all ripe plants once with effects at ${width}px`,async({page})=>{
  const api=await setup(page);await page.setViewportSize({width,height:950})
  const state=api.getState(),a=catalog.flowers.find(f=>f.id==='daisy')!,b=catalog.flowers.find(f=>f.id==='rose')!
- state.plots=[{flower:a.id,growth:a.growth},{flower:'sunflower',growth:0},{flower:b.id,growth:b.growth}];const expectedCoins=state.coins+a.coins+b.coins,expectedHarvested=state.harvested+2;api.setState(state)
+ state.plots=[{flower:a.id,growth:a.growth},{flower:'sunflower',growth:0},{flower:b.id,growth:b.growth}];const expectedCoins=state.coins+a.coins+b.coins-gardenBulkFee(a.coins+b.coins),expectedHarvested=state.harvested+2;api.setState(state)
  await page.goto('/garden')
  const all=page.getByRole('button',{name:'Thu hoạch tất cả',exact:true})
- await expect(all).toContainText('2 cây đã chín');api.setDelay(300)
- await all.click();await expect(all).toBeDisabled()
+ await expect(all).toContainText('2 cây chín');api.setDelay(300)
+ await all.click();expect(api.posts.filter(p=>p.type==='harvest-all')).toHaveLength(0);await expect(page.getByRole('dialog')).toContainText('Phí thao tác hàng loạt · 5%');await page.getByRole('button',{name:'Xác nhận thu hoạch 2 cây',exact:true}).click();await expect(page.getByRole('button',{name:'Đang xử lý…',exact:true})).toBeDisabled()
  await expect(page.locator('.garden-harvest-effect')).toHaveCount(2)
  expect(api.posts.filter(p=>p.type==='harvest-all')).toHaveLength(1)
  expect(api.getState().coins).toBe(expectedCoins)
@@ -1665,14 +1673,15 @@ for(const width of [1440,390])test(`harvest all ripe plants once with effects at
  await expect(page.getByRole('button',{name:/Chăm sóc ô đất 2: Hướng dương/})).toBeVisible()
  await page.screenshot({path:`/tmp/garden-harvest-all-${width}.png`})
  await expect(page.locator('.garden-harvest-effect')).toHaveCount(0)
- await expect(all).toBeDisabled();await expect(all).toContainText('Chưa có cây chín')
+ await expect(all).toBeDisabled();await expect(all).toContainText('0 cây chín')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })
 test('failed harvest shows no reward effects and leaves the plants intact',async({page})=>{
  const api=await setup(page),state=api.getState(),f=catalog.flowers[0]
  state.plots=[{flower:f.id,growth:f.growth},null,null];api.setState(state);api.setFail()
  await page.goto('/garden');await page.getByRole('button',{name:'Thu hoạch tất cả',exact:true}).click()
- await expect(page.locator('.garden-error')).toBeVisible()
+ await page.getByRole('button',{name:'Xác nhận thu hoạch 1 cây',exact:true}).click()
+ await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible()
  await expect(page.locator('.garden-harvest-effect')).toHaveCount(0)
  expect(api.getState().plots[0]?.flower).toBe(f.id);expect(api.getState().coins).toBe(state.coins)
 })
@@ -1694,9 +1703,91 @@ test('bulk pet sale confirms only mature pets and preserves babies',async({page}
  await page.getByRole('button',{name:'Bán tất cả thú cưng trưởng thành (2)',exact:true}).click();await expect(page.getByRole('group',{name:'Xác nhận bán thú cưng trưởng thành'})).toContainText('Thú cưng còn bé được giữ lại.');expect(controls.posts.filter(p=>p.type==='sell-all-animals')).toHaveLength(0)
  await page.getByRole('button',{name:'Hủy',exact:true}).click();expect(controls.getState().pets).toHaveLength(3)
  await page.getByRole('button',{name:'Bán tất cả thú cưng trưởng thành (2)',exact:true}).click();await page.getByRole('button',{name:'Xác nhận bán',exact:true}).click();await expect.poll(()=>controls.getState().pets?.length).toBe(1);expect(controls.getState().pets?.[0].id).toBe('baby');expect(controls.getState().coins).toBe(40+2*species.sellCoins)
+ await expect(page.getByRole('dialog').locator('.garden-sale-effect .garden-harvest-coins')).toHaveText(`+${(2*species.sellCoins).toLocaleString('vi-VN')} DUA`)
+ await expect(page.getByRole('dialog').locator('.garden-sale-effect .garden-harvest-coins')).toBeVisible()
+ await expect(page.locator('.garden-sale-effect')).toHaveCount(0,{timeout:4000})
 })
 test('bulk harvest collects ripe plants and leaves growing plants in place',async({page})=>{
  const controls=await setup(page),state=initial(),flower=catalog.flowers.find(f=>f.id==='daisy')!
  state.welcomeGift='chicken';state.plots=[{flower:'daisy',growth:flower.growth},{flower:'sunflower',growth:0},null];controls.setState(state)
- await page.goto('/garden');await page.getByRole('button',{name:'Thu hoạch tất cả',exact:true}).click();await expect.poll(()=>controls.getState().harvested).toBe(1);expect(controls.getState().plots[0]).toBe(null);expect(controls.getState().plots[1]?.flower).toBe('sunflower');expect(controls.getState().coins).toBe(40+flower.coins)
+ await page.goto('/garden');await page.getByRole('button',{name:'Thu hoạch tất cả',exact:true}).click();await page.getByRole('button',{name:'Xác nhận thu hoạch 1 cây',exact:true}).click();await expect.poll(()=>controls.getState().harvested).toBe(1);expect(controls.getState().plots[0]).toBe(null);expect(controls.getState().plots[1]?.flower).toBe('sunflower');expect(controls.getState().coins).toBe(40+flower.coins-gardenBulkFee(flower.coins))
+})
+
+for(const [width,height] of [[1440,900],[390,844],[320,568]])test(`seed picker is compact with persistent close and shop controls at ${width}px`,async({page})=>{
+ const controls=await setup(page),state=initial();state.coins=50000;controls.setState(state)
+ await page.setViewportSize({width,height});await page.goto('/garden')
+ await page.getByRole('button',{name:'Gieo hạt ở ô đất 1',exact:true}).click()
+ const dialog=page.getByRole('dialog'),options=dialog.locator('.garden-seed-options')
+ await expect(dialog).toBeVisible()
+ const size=await dialog.boundingBox();expect(size!.width).toBeLessThanOrEqual(560);expect(size!.height).toBeLessThanOrEqual(height-20)
+ const columns=await options.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);expect(columns).toBe(width>540?3:2)
+ await options.evaluate(el=>{el.scrollTop=el.scrollHeight})
+ const close=dialog.getByRole('button',{name:'Đóng chọn hạt giống'}),shop=dialog.getByRole('button',{name:'Mở tiệm vườn'})
+ await expect(close).toBeInViewport();await expect(shop).toBeInViewport()
+ expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+ await dialog.screenshot({path:`/tmp/garden-seed-compact-${width}.png`})
+ await close.click();await expect(dialog).not.toBeVisible()
+ await page.getByRole('button',{name:'Gieo hạt ở ô đất 1',exact:true}).click()
+ await page.getByRole('button',{name:'Gieo Cúc họa mi',exact:true}).click()
+ await expect(page.getByRole('dialog')).toHaveCount(0)
+ await expect.poll(()=>controls.posts.some(p=>p.type==='plant-batch'||p.type==='plant')).toBe(true)
+})
+
+for(const width of [1440,390,320])test(`bulk planting confirms fees and keeps tools aligned at ${width}px`,async({page})=>{
+ const api=await setup(page);await page.setViewportSize({width,height:900});const state=initial();state.coins=100000;state.seeds.daisy=2;api.setState(state)
+ await page.goto('/garden');const toolbox=page.getByRole('region',{name:'Thao tác làm vườn'});await expect(toolbox).toBeVisible()
+ const tools=page.getByRole('group',{name:'Công cụ làm vườn'}).getByRole('button');const boxes=await tools.evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect();return {top:b.top,height:b.height}}));expect(boxes[1].top).toBeGreaterThan(boxes[0].top+boxes[0].height);expect(boxes[2].top).toBeGreaterThan(boxes[1].top+boxes[1].height);expect(new Set(boxes.map(b=>Math.round(b.height))).size).toBe(1)
+ const box=await toolbox.boundingBox();expect(box!.width).toBeLessThanOrEqual(100);expect(box!.x).toBeGreaterThan(width-150);expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width)
+ await page.evaluate(()=>{const layer=document.createElement('div');layer.id='pet-layer-check';layer.className='garden-roaming-animals';Object.assign(layer.style,{position:'fixed',inset:'0',zIndex:'2',pointerEvents:'auto'});document.querySelector('.garden-reference-world')!.append(layer)})
+ await tools.first().click();await expect(tools.first()).toHaveAttribute('aria-pressed','true');await page.evaluate(()=>document.querySelector('#pet-layer-check')!.remove())
+ await page.screenshot({path:`/tmp/garden-toolbox-${width}.png`,fullPage:true})
+ await page.getByRole('button',{name:'Gieo tất cả',exact:true}).click();const dialog=page.getByRole('dialog');await expect(dialog).toContainText('Gieo 2/3 ô trống');const fee=gardenBulkFee(2*catalog.flowers.find(f=>f.id==='daisy')!.price);await expect(dialog).toContainText(`${formatDua(fee)} DUA`);expect(api.posts).toHaveLength(0)
+ await dialog.getByRole('button',{name:'Để sau',exact:true}).click();expect(api.getState().seeds.daisy).toBe(2)
+ await page.getByRole('button',{name:'Gieo tất cả',exact:true}).click();await page.screenshot({path:`/tmp/garden-bulk-confirm-${width}.png`});await page.getByRole('button',{name:'Xác nhận gieo 2 ô',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0)
+ expect(api.posts.filter(p=>p.type==='plant-all')).toHaveLength(1);expect(api.getState().plots.filter(Boolean)).toHaveLength(2);expect(api.getState().coins).toBe(100000-fee);expect(api.getState().seeds.daisy).toBe(0)
+})
+test('bulk planting shows missing service funds without submitting',async({page})=>{
+ const api=await setup(page),state=initial();state.coins=0;api.setState(state);await page.goto('/garden');await page.getByRole('button',{name:'Gieo tất cả',exact:true}).click();await expect(page.getByRole('dialog').getByRole('alert')).toContainText('Bạn thiếu');await expect(page.getByRole('button',{name:'Xác nhận gieo 3 ô',exact:true})).toBeDisabled();expect(api.posts).toHaveLength(0)
+})
+
+test('repriced grape inventory, shop and existing plant show the same current payout',async({page})=>{
+ const api=await setup(page),state=initial(),grape=catalog.flowers.find(f=>f.id==='royalGrape')!;state.returnPolicyVersion=2;state.activeGarden='valley';state.coins=1000000;state.seeds.royalGrape=2;state.legacySeeds={};state.legacySeedCoins={};state.plots=[null,{flower:'royalGrape',growth:grape.growth,harvestCoins:grape.coins},null];api.setState(state)
+ await page.goto('/garden');await page.getByRole('button',{name:'Gieo hạt ở ô đất 1',exact:true}).click();let dialog=page.getByRole('dialog');const card=dialog.locator('.garden-seed-option').filter({has:page.getByRole('heading',{name:'Nho hoàng gia',exact:true})});await expect(card).toContainText(`Thu hoạch ${formatDua(grape.coins)} DUA`);await dialog.getByRole('button',{name:'Đóng chọn hạt giống'}).click()
+ await page.getByRole('button',{name:'Mở cửa hàng khu vườn',exact:true}).click();dialog=page.getByRole('dialog');const shop=dialog.locator('.garden-seed-shop-item').filter({has:page.getByRole('heading',{name:'Nho hoàng gia',exact:true})});await expect(shop).toContainText(`thu ${formatDua(grape.coins)} DUA`);await dialog.getByRole('button',{name:'Đóng Tiệm hạt & đồ xinh',exact:true}).click()
+ await page.getByRole('button',{name:/Chăm sóc ô đất 2: Nho hoàng gia/}).click();dialog=page.getByRole('dialog');await expect(dialog).toContainText(`Thu hoạch cây này: ${formatDua(grape.coins)} DUA`);await expect(dialog.getByRole('button',{name:`Thu hoạch +${formatDua(grape.coins)} DUA`,exact:true})).toBeVisible()
+})
+test('new grape seed picker matches shop payout without a second interest formula',async({page})=>{
+ const api=await setup(page),state=initial(),grape=catalog.flowers.find(f=>f.id==='royalGrape')!;state.activeGarden='valley';state.coins=1000000;state.seeds.royalGrape=1;api.setState(state)
+ await page.goto('/garden');await page.getByRole('button',{name:'Gieo hạt ở ô đất 1',exact:true}).click();const card=page.getByRole('dialog').locator('.garden-seed-option').filter({has:page.getByRole('heading',{name:'Nho hoàng gia',exact:true})});await expect(card).toContainText(`Thu hoạch ${formatDua(grape.coins)} DUA`)
+})
+
+test('care panel explains fixed time reductions on a long-growing crop',async({page})=>{
+ const api=await setup(page),state=initial(),f=catalog.flowers.find(f=>f.id==='starlightRose')!,now=Date.now();state.activeGarden='heaven';state.water=10;state.fertilizer=10;state.plots=[{flower:f.id,growth:0,care:0,careSeconds:0,plantedAt:now,readyAt:now+f.durationSeconds*1000,harvestCoins:f.coins},null,null];api.setState(state)
+ await page.goto('/garden');await page.getByRole('button',{name:/Chăm sóc ô đất 1: Hồng tinh tú/}).click();const dialog=page.getByRole('dialog');await expect(dialog.getByRole('button',{name:'Tưới nước ô 1',exact:true})).toContainText('−15 phút');await expect(dialog.getByRole('button',{name:'Bón phân ô 1',exact:true})).toContainText('−1 giờ');await expect(dialog).toContainText('Có thể thu hoạch sau khoảng');await page.screenshot({path:'/tmp/garden-fixed-care-panel.png'})
+})
+
+test('herd reuses parsed paths across frames without changing collision behavior',async({page})=>{
+ await setup(page);await page.goto('/garden')
+ const result=await page.evaluate(async()=>{
+  const {createHerdSpacing}=await import('/src/gardenHerdSpacing.ts'),Native=window.DOMMatrixReadOnly;let parses=0
+  window.DOMMatrixReadOnly=new Proxy(Native,{construct(target,args){parses++;return Reflect.construct(target,args)}})
+  try{
+   const herd=createHerdSpacing(),frames=Array.from({length:40},(_,i)=>({offset:i/39,transform:`translate(${100+Math.sin(i)*50}px,${200+Math.cos(i)*50}px)`}))
+   for(let i=0;i<16;i++){const position={currentTime:3000+i*5,playState:'running',updatePlaybackRate:()=>{}};herd.add({node:document.createElement('span'),position:position as unknown as Animation,tracks:[position] as unknown as Animation[],frames,duration:10000,width:50,height:50,clear:()=>true},3000)}
+   const initial=parses;for(let i=0;i<120;i++)herd.update(i*16.667)
+   return {initial,additional:parses-initial}
+  }finally{window.DOMMatrixReadOnly=Native}
+ })
+ expect(result.initial).toBe(40);expect(result.additional).toBe(0)
+})
+
+test('garden companion stays idle without per-frame DOM writes and still walks on command',async({page})=>{
+ await setup(page)
+ await page.route('**/api/shop',r=>r.fulfill({json:{products:[],orders:[],coins:40,companion:{species:'bear',name:'Bé thử',hidden:false,resting:false}}}))
+ await page.goto('/garden');const buddy=page.locator('.garden-buddy');await expect(buddy).toHaveAttribute('data-x',/\d+/)
+ const result=await buddy.evaluate(async node=>{let mutations=0;const observer=new MutationObserver(records=>{mutations+=records.length});observer.observe(node,{attributes:true,attributeFilter:['style','data-x','data-y']});await new Promise(resolve=>setTimeout(resolve,350));observer.disconnect();return mutations})
+ expect(result).toBe(0)
+ await page.getByRole('button',{name:/Dạo vườn/}).click();await page.getByRole('button',{name:'Đi phải',exact:true}).click()
+ await expect(buddy).toHaveClass(/is-walking/)
+ await page.getByRole('button',{name:/Chăm vườn/}).click();await expect(buddy).not.toHaveClass(/is-walking/)
 })

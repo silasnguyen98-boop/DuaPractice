@@ -16,7 +16,7 @@ for(const slug of ['data-driven-marketing','domain-knowledge','financial-analyti
  else await expect(page.locator('#marketing-lesson')).toBeVisible()
  const bar=page.getByRole('region',{name:'Tiến độ lớp học'}).filter({visible:true})
  await expect(bar).toContainText(`/${content.lessons.length} bài hoàn thành`)
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect(bar).toContainText(`1/${content.lessons.length} bài hoàn thành`)
  await expect(page).toHaveURL(new RegExp(`lesson=${content.lessons[1].id}`))

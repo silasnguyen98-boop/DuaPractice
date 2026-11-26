@@ -195,9 +195,9 @@ for(const width of [1920,1440,768,390,320])test(`participant counts appear on le
       const action=element.querySelector('.theory-course-footer .course-enrollment-button')!.getBoundingClientRect()
       const heading=element.querySelector('.theory-course-heading')!.getBoundingClientRect()
       const price=element.querySelector('.course-price')!.getBoundingClientRect()
-      return {separateRow:participants.top>=metadata.bottom,contained:participants.right<=action.left && participants.left>=footer.left,sameRow:Math.abs((participants.top+participants.bottom)/2-(action.top+action.bottom)/2)<2,priceWithTitle:price.top>=heading.top && price.bottom<=heading.bottom+1}
+      return {separateRow:participants.top>=metadata.bottom,contained:participants.right<=footer.right && participants.left>=footer.left,noOverlap:participants.bottom<=action.top+1||participants.right<=action.left+1,priceAboveTitle:price.bottom<=heading.top+1}
     })
-    expect(layout).toEqual({separateRow:true,contained:true,sameRow:true,priceWithTitle:true})
+    expect(layout).toEqual({separateRow:true,contained:true,noOverlap:true,priceAboveTitle:true})
     await card.getByRole('button',{name:/^Ghi danh:/}).click()
     await expect(card.locator('.theory-course-participants')).toHaveText(`${after} người tham gia`)
     await expect(page.locator('.theory-course-participants').filter({hasText:'0 người tham gia'}).first()).toBeVisible()

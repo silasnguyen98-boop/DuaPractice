@@ -1,0 +1,7 @@
+/* Shared modal chrome also loads when a panel opens outside the garden page. */
+.garden-overlay-panel{box-sizing:border-box;width:min(600px,calc(100vw - 26px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #c5d29e;border-radius:23px;background:#fffbed;color:#71844b;box-shadow:0 25px 100px #27423055;overflow:auto;font:inherit}
+.garden-overlay-panel::backdrop{background:#283f306b;backdrop-filter:blur(5px)}
+.garden-overlay-panel>header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 22px;border-bottom:1px solid #e3dbb8;background:#fff9e5}
+.garden-overlay-panel>header h2{font-size:20px;line-height:1.4;margin:0;color:#8b7540}
+.garden-overlay-panel>header button{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;padding:6px;border:1px solid #e2d7b3;border-radius:50%;background:#fffdf5;color:#a3a27f;cursor:pointer}
+.garden-overlay-content{padding:20px}.garden-overlay-panel>header button:focus-visible{outline:2px solid #89a96a;outline-offset:3px}

@@ -65,3 +65,45 @@ test('technical issue alone notifies admins while low-star tag-only feedback sta
   assert.equal(f.store.db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE audience='admin'").get().n,1)
  }finally{await f.close()}
 })
+test('empty 4-5 star ratings are aggregated without queue entries or admin notifications; low ratings remain visible',async()=>{
+ const f=await fixture();try{
+  const course=f.input.course,lesson=f.input.lesson,time=Date.now()
+  for(const [i,stars] of [5,5,4,2].entries()){
+   const {user}=f.store.signIn({sub:'summary-user-'+i,email:`summary-${i}@test.example`,email_verified:true},86400000)
+   f.store.db.prepare('INSERT INTO lesson_feedback(id,user_id,course,lesson,stars,comment,tags,created_at,updated_at) VALUES(?,?,?,?,?,\'\',\'[]\',?,?)').run('aggregate-'+i,user.id,course,lesson,stars,time+i,time+i)
+  }
+  let feed=(await f.call(2,'/api/admin/lesson-feedback')).data
+  assert.equal(feed.total,1);assert.equal(feed.items[0].stars,2)
+  assert.equal(feed.summary.total,4);assert.equal(feed.summary.average,4);assert.equal(feed.summary.ratingsOnly,4);assert.equal(feed.summary.ratingsOnlyAverage,4);assert.equal(feed.summary.pending,1)
+  assert.deepEqual(feed.summary.distribution,[{stars:5,count:2},{stars:4,count:1},{stars:2,count:1}])
+  feed=(await f.call(2,'/api/admin/lesson-feedback?view=summary&status=resolved&low=true')).data
+  assert.equal(feed.items.length,0);assert.equal(feed.lessonTotal,1);assert.equal(feed.lessonSummaries[0].count,4);assert.equal(feed.lessonSummaries[0].average,4);assert.equal(feed.lessonSummaries[0].ratingsOnly,4)
+  assert.equal(f.store.db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE audience='admin'").get().n,0)
+  // Ratings submitted through the real API follow the same notification policy.
+  f.complete();await f.call(0,'/api/learning/lesson-feedback','POST',{...f.input,stars:5,comment:'   ',tags:[]})
+  assert.equal(f.store.db.prepare("SELECT COUNT(*) AS n FROM notifications WHERE audience='admin'").get().n,0)
+  feed=(await f.call(2,'/api/admin/lesson-feedback')).data;assert.equal(feed.total,1);assert.equal(feed.summary.total,5);assert.equal(feed.summary.average,4.2)
+  const scoped=(await f.call(2,'/api/admin/lesson-feedback?course=theory%2Fsql')).data;assert.equal(scoped.summary.total,0);assert.equal(scoped.summary.average,null)
+ }finally{await f.close()}
+})
+
+test('low ratings can record one optional step and admin measurement can start on a Vietnam calendar date',async()=>{
+ const f=await fixture()
+ try{
+  f.complete()
+  const submit=tags=>f.call(0,'/api/learning/lesson-feedback','POST',{...f.input,comment:'',tags})
+  const step='Bước vướng: Ví dụ'
+  assert.equal((await submit(['Bước vướng: Giải thích',step])).status,400)
+  assert.equal((await submit(['Diễn đạt khó hiểu',step])).status,200)
+  f.store.db.prepare('UPDATE lesson_feedback SET created_at=?').run(Date.parse('2026-11-19T00:00:00+07:00'))
+  const api='/api/admin/lesson-feedback'
+  const sameDay=await f.call(2,api+'?from=2026-11-19')
+  assert.deepEqual(sameDay.data.items[0].tags,['Diễn đạt khó hiểu',step])
+  assert.equal(sameDay.data.summary.pending,1)
+  const lessonSummary=await f.call(2,api+'?from=2026-11-19&view=summary')
+  assert.equal(lessonSummary.data.lessonSummaries[0].lowCount,1)
+  assert.equal(lessonSummary.data.lessonSummaries[0].confusingCount,1)
+  assert.equal((await f.call(2,api+'?from=2026-11-20&view=summary')).data.summary.total,0)
+  assert.equal((await f.call(2,api+'?from=2026-02-30')).status,400)
+ }finally{await f.close()}
+})

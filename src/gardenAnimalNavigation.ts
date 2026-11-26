@@ -1,8 +1,8 @@
 export type FarmPoint={x:number;y:number}
 export type FarmRect={left:number;top:number;right:number;bottom:number}
 export function farmRandom(seed:string){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296}}
-export function createFarmNavigation({width,height,animalWidth,animalHeight,obstacles}:{width:number;height:number;animalWidth:number;animalHeight:number;obstacles:FarmRect[]}){
- const margin=8,step=24,left=animalWidth/2+margin,right=width-animalWidth/2-margin,top=animalHeight+margin,bottom=height-margin
+export function createFarmNavigation({width,height,animalWidth,animalHeight,obstacles,groundTop=0}:{width:number;height:number;animalWidth:number;animalHeight:number;obstacles:FarmRect[];groundTop?:number}){
+ const margin=8,step=24,left=animalWidth/2+margin,right=width-animalWidth/2-margin,top=Math.max(animalHeight+margin,groundTop+animalHeight+margin),bottom=height-margin
  const blocked=obstacles.map(r=>({left:r.left-animalWidth/2-margin,right:r.right+animalWidth/2+margin,top:r.top-margin,bottom:r.bottom+animalHeight+margin}))
  const clear=(a:FarmPoint,b:FarmPoint)=>[a,b].every(p=>p.x>=left&&p.x<=right&&p.y>=top&&p.y<=bottom)&&!blocked.some(r=>{
   let enter=0,exit=1
@@ -30,7 +30,16 @@ export function createFarmNavigation({width,height,animalWidth,animalHeight,obst
   while(i<ids.length-1){let next=ids.length-1;while(next>i+1&&!clear(points[ids[i]],points[ids[next]]))next--;simple.push(points[ids[next]]);i=next}
   return simple
  }
- return {points:component.map(i=>points[i]),clear,routes(seed:string,index:number){
+ return {route(from:FarmPoint,to:FarmPoint){
+  if(clear(from,to))return [to]
+  if(!component.length)return []
+  const nearest=(p:FarmPoint)=>component.reduce((best,n)=>Math.hypot(points[n].x-p.x,points[n].y-p.y)<Math.hypot(points[best].x-p.x,points[best].y-p.y)?n:best,component[0])
+  const a=nearest(from),b=nearest(to)
+  if(!clear(from,points[a]))return []
+  const result=[points[a],...path(a,b)]
+  if(clear(points[b],to))result.push(to)
+  return result
+ },points:component.map(i=>points[i]),clear,routes(seed:string,index:number){
   if(!component.length)return {start:{x:width/2,y:height-10},routes:[] as FarmPoint[][]}
   const random=farmRandom(seed),nearest=(x:number,y:number)=>component.reduce((best,n)=>Math.hypot(points[n].x-x,points[n].y-y)<Math.hypot(points[best].x-x,points[best].y-y)?n:best,component[0])
   const anchors=[[.13,.45],[.52,.24],[.88,.35],[.89,.64],[.72,.93],[.38,.93],[.17,.62],[.49,.73]]

@@ -1,5 +1,5 @@
 .shop-shell{background:#f4f5df;background-image:radial-gradient(#b1bd8420 1.2px,transparent 1.2px),linear-gradient(#f3f8e9,#f9f3dc 620px,#eef1d8);background-size:20px 20px,100% 100%;color:#644c32;min-height:100vh}
-.shop-main{max-width:1220px;margin:0 auto;padding:22px 28px 50px}.shop-main button{font:inherit;cursor:pointer;touch-action:manipulation}.shop-toolbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}.shop-back{display:inline-flex;align-items:center;gap:7px;color:#67704a;text-decoration:none;font-size:13px;font-weight:600;padding:9px 13px;border:1px solid #c9d3ae;border-bottom-width:3px;background:#fffef0;border-radius:12px}.shop-back:hover{background:#fff8dc}.shop-wallet{display:flex;align-items:center;gap:10px;padding:7px 17px 7px 8px;border:2px solid #d7b974;border-bottom-width:4px;border-radius:17px;background:linear-gradient(#fffdf0,#fff3cb);color:#8e7039;box-shadow:inset 0 2px #fff,0 3px 0 #d8c49426}.shop-wallet>div>span{display:block;font-size:10px;font-weight:600}.shop-wallet strong{font-size:23px;line-height:1.2;color:#805b29;font-weight:800}.shop-wallet strong small{font-size:10px;margin-left:3px;letter-spacing:1px}.shop-coin-medal{width:39px;height:39px;display:grid;place-items:center;border:2px solid #d8a443;border-bottom-width:4px;border-radius:50%;background:linear-gradient(135deg,#fff4a7,#f2c458);color:#b9842d;box-shadow:inset 0 0 0 3px #ffe9a1}
+.shop-main{box-sizing:border-box;width:100%;min-width:0;max-width:1220px;margin:0 auto;padding:22px 28px 50px}.shop-main button{font:inherit;cursor:pointer;touch-action:manipulation}.shop-toolbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}.shop-back{display:inline-flex;align-items:center;gap:7px;color:#67704a;text-decoration:none;font-size:13px;font-weight:600;padding:9px 13px;border:1px solid #c9d3ae;border-bottom-width:3px;background:#fffef0;border-radius:12px}.shop-back:hover{background:#fff8dc}.shop-wallet{display:flex;align-items:center;gap:10px;padding:7px 17px 7px 8px;border:2px solid #d7b974;border-bottom-width:4px;border-radius:17px;background:linear-gradient(#fffdf0,#fff3cb);color:#8e7039;box-shadow:inset 0 2px #fff,0 3px 0 #d8c49426}.shop-wallet>div>span{display:block;font-size:10px;font-weight:600}.shop-wallet strong{font-size:23px;line-height:1.2;color:#805b29;font-weight:800}.shop-wallet strong small{font-size:10px;margin-left:3px;letter-spacing:1px}.shop-coin-medal{width:39px;height:39px;display:grid;place-items:center;border:2px solid #d8a443;border-bottom-width:4px;border-radius:50%;background:linear-gradient(135deg,#fff4a7,#f2c458);color:#b9842d;box-shadow:inset 0 0 0 3px #ffe9a1}
 .shop-heading{display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;min-height:264px;padding:5px 100px 13px 57px;isolation:isolate}.shop-hero-copy{position:relative;z-index:1}.shop-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:2px;font-weight:700;color:#798550}.shop-heading h1{font-size:67px;line-height:1.1;letter-spacing:-2px;margin:9px 0 4px;color:#73502f;font-weight:800;text-shadow:0 3px #fffdf2}.shop-heading h1>span{color:#76974e;position:relative}.shop-heading h1 svg{position:absolute;width:39px;right:-16px;top:-17px;transform:rotate(14deg)}.shop-heading .shop-hero-tagline{display:inline-block;font-size:16px;font-weight:700;color:#93703e;background:#fff8db;padding:4px 10px;border-radius:7px;transform:rotate(-2deg);margin:9px 0 8px;border:1px solid #e8d6a5}.shop-heading p{color:#8d8a6b;font-size:12px;line-height:1.8;margin:4px 0}
 .shop-keeper{display:flex;align-items:center;justify-content:flex-end;align-self:stretch;position:relative;min-width:330px;padding-top:0}.shop-keeper>img{display:block;width:145px;height:218px;object-fit:contain;filter:drop-shadow(0 6px 3px #89704019);position:relative;z-index:1;transform:rotate(3deg)}.shop-keeper-bubble{position:relative;align-self:flex-start;margin:30px -8px 0 0;background:#fffdf2;border:2px solid #dbd1ae;border-bottom-width:4px;border-radius:18px 18px 4px 18px;padding:13px 17px;font-size:12px;line-height:1.7;color:#a18a65;transform:rotate(-4deg);box-shadow:0 4px 0 #d5c9941a;z-index:2}.shop-keeper-bubble strong{font-size:12px;color:#786b48;font-weight:600}.shop-keeper-bubble>span{position:absolute;top:-15px;left:-12px;color:#d7aa53;font-size:26px}.shop-keeper-name{position:absolute;bottom:15px;right:13px;z-index:2;background:#b9804d;border:2px solid #976a3e;border-bottom-width:4px;padding:4px 12px;color:#fff6d6;border-radius:8px;font-size:10px;font-weight:700;transform:rotate(-3deg)}.shop-keeper-sparkle{position:absolute;right:-25px;top:90px;color:#d5b965;transform:rotate(12deg)}.shop-cloud{position:absolute;background:#fffdf0;border-radius:80px;height:20px;width:80px;z-index:-1;opacity:.8}.shop-cloud:before,.shop-cloud:after{content:'';position:absolute;border-radius:50%;background:inherit;bottom:0;width:35px;height:35px;left:13px}.shop-cloud:after{left:38px;width:27px;height:27px}.shop-cloud-one{top:35px;left:51%;transform:scale(.8)}.shop-cloud-two{bottom:47px;left:39%;transform:scale(.5);opacity:.5}
 .shop-market{position:relative;border:3px solid #b59162;border-bottom:0;border-radius:25px 25px 12px 12px;background:#fffbeb;padding:72px 24px 0;box-shadow:0 7px 0 #c3aa792e,0 15px 40px #8a714412;isolation:isolate}.shop-awning{position:absolute;top:-3px;left:-3px;right:-3px;height:48px;display:flex;border:3px solid #ad8355;border-bottom:0;border-radius:24px 24px 0 0;background:#f6ebcc;filter:drop-shadow(0 5px 0 #a3754326)}.shop-awning>span{height:52px;flex:1;border-radius:0 0 16px 16px;border-bottom:4px solid #dec899;border-left:1px solid #e8d3a9;background:linear-gradient(#fff7df,#f4e7c8)}.shop-awning>span:nth-child(odd){background:linear-gradient(#edbb7c,#e4a76b);border-bottom-color:#c48b53;border-left-color:#d9a064}.shop-awning>span:first-child{border-top-left-radius:21px}.shop-awning>span:last-child{border-top-right-radius:21px}
@@ -44,3 +44,96 @@
 @media(max-width:700px){.shop-tabs button{min-width:0;white-space:normal}.shop-tabs button>span{white-space:normal}.shop-plus-pass{padding:12px 13px;gap:4px;border-radius:10px}.shop-plus-pass>svg{width:22px;height:22px}.shop-plus-pass strong{font-size:38px}.shop-plus-pass>span{font-size:6px;letter-spacing:.6px}.shop-card-body>.shop-plus-expiry{font-size:9px;padding:6px}}
 
 .shop-course-link{color:#2d7450;text-decoration:underline;text-underline-offset:3px;font-weight:600}.shop-course-link:hover{color:#1b5137}.shop-course-link:focus-visible{outline:2px solid #759c55;outline-offset:3px}
+
+.shop-item-blind-box{--item-bg:#e4edd0;--item-color:#a6be7a;--item-dark:#537046;--item-border:#c6d7ac}
+.shop-blind-box-preview{isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#fff9df 0%,#e9efce 62%,#dde8c3 100%)}
+.shop-blind-box-bag{position:relative;z-index:2;width:70%;height:93%;display:grid;place-items:center;transform:rotate(-6deg);margin-top:12px}.shop-blind-box-bag>svg{width:100%;height:100%;filter:drop-shadow(0 7px 2px #7e92521c)}
+.shop-blind-box-orbit{position:absolute;width:76%;height:72%;border:1px solid #c7d3a0;border-radius:50%;box-shadow:0 0 0 12px #faffec50;transform:rotate(-20deg)}
+.shop-blind-box-buddy{position:absolute;z-index:3;width:30%;height:35%;bottom:9%}.shop-blind-box-buddy>svg{width:100%;height:100%}.shop-blind-box-buddy-left{left:1%;transform:rotate(-9deg)}.shop-blind-box-buddy-right{right:1%;transform:rotate(9deg)}
+.shop-blind-box-arrow{transform:rotate(180deg)}
+@media(max-width:700px){.shop-item-blind-box .shop-card-body>p{font-size:10px}.shop-blind-box-bag{height:88%;margin-top:14px}.shop-blind-box-orbit{box-shadow:0 0 0 7px #faffec50}}
+
+/* A little life around this collection's bag, with staggered, gentle motion. */
+.shop-blind-box-buddy-left{--buddy-tilt:-9deg}.shop-blind-box-buddy-right{--buddy-tilt:9deg}
+@media(prefers-reduced-motion:no-preference){
+ .shop-blind-box-buddy{animation:shop-buddy-float 4.2s ease-in-out infinite}
+ .shop-blind-box-buddy-left{animation-delay:-.7s}.shop-blind-box-buddy-right{animation-delay:-2.4s}
+ .shop-item-blind-box:hover .shop-blind-box-buddy .pet-body{animation:pet-joy .7s ease-in-out 2}
+ @keyframes shop-buddy-float{0%,100%{transform:translateY(0) rotate(var(--buddy-tilt))}50%{transform:translateY(-5px) rotate(calc(var(--buddy-tilt) + 3deg))}}
+}
+@media(prefers-reduced-motion:reduce){.shop-blind-box-buddy{animation:none}}
+
+.shop-card-body>.shop-universe-daily-note{display:block;margin:-6px 0 16px;font-size:11px;line-height:1.5;color:#78866a}
+
+/* Product cards have their own type scale instead of inheriting reading styles. */
+.shop-main .shop-grid{align-items:stretch;gap:16px}
+.shop-main .shop-grid>.shop-card{min-width:0;box-sizing:border-box;transform:none}
+.shop-main .shop-grid>.shop-card:hover{transform:none;box-shadow:0 4px 0 #dfd0a832}
+.shop-main .shop-grid .shop-preview{height:176px;min-height:176px;flex:0 0 176px}
+.shop-main .shop-grid .shop-card-body{min-width:0;padding:14px;gap:0}
+.shop-main .shop-grid .shop-card-body>h2{font-size:17px;line-height:1.35;margin:6px 0 8px;overflow-wrap:anywhere}
+.shop-main .shop-grid .shop-card-body>p{font-size:13px!important;line-height:1.6!important;margin:0 0 12px;overflow-wrap:anywhere}
+.shop-main .shop-grid .shop-card-body>.shop-universe-daily-note{font-size:11px;line-height:1.5;margin:0 0 12px}
+.shop-main .shop-grid .shop-card-body>footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;margin-top:auto;padding-top:8px;gap:8px;min-height:44px}
+.shop-main .shop-grid .shop-card-body>footer button{box-sizing:border-box;min-width:0;min-height:44px;padding:8px 10px;font-size:12px;line-height:1.4;flex:0 1 auto}
+.shop-main .shop-grid .shop-price{font-size:16px;gap:4px;max-width:100%}
+.shop-main .shop-grid .shop-price-coin{width:20px;height:20px;flex-shrink:0}
+.shop-main .shop-grid .shop-item-display{width:142px;height:150px;transform:scale(.9);margin-top:8px}
+.shop-main .shop-grid .shop-plus-pass{box-sizing:border-box;width:150px;padding:12px;gap:5px;margin-top:10px}
+.shop-main .shop-grid .shop-plus-pass>svg{width:24px;height:24px}
+.shop-main .shop-grid .shop-plus-pass>span{font-size:7px;letter-spacing:.6px}
+.shop-main .shop-grid .shop-plus-pass strong{font-size:44px}
+.shop-main .shop-grid .shop-ticket{box-sizing:border-box;width:145px;padding:10px 8px;margin-top:12px}
+@media(max-width:600px){
+ .shop-main .shop-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .shop-main .shop-grid .shop-preview{height:166px;min-height:166px;flex-basis:166px}
+ .shop-main .shop-grid .shop-card-body{padding:14px}
+ .shop-main .shop-grid .shop-card-body>h2{font-size:18px}
+ .shop-main .shop-grid .shop-card-body>p{font-size:13px!important;line-height:1.6!important}
+ .shop-main .shop-grid .shop-card-body>footer{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+ .shop-main .shop-grid .shop-card-body>footer button{width:auto;min-height:44px;flex:0 1 auto;padding:9px 12px}
+ .shop-main .shop-grid .shop-price{justify-content:flex-start;font-size:17px}
+ .shop-main .shop-grid .shop-kind{font-size:8px;letter-spacing:.6px}
+ .shop-main .shop-grid .shop-item-ribbon{font-size:9px}
+}
+
+.shop-item-noel-box .shop-blind-box-preview {
+  background: radial-gradient(ellipse at center,#fbedd2,#e5efdf);
+}
+.shop-item-noel-box .shop-item-ribbon {
+  background: #883f4b;
+  color: #fff7e4;
+}
+
+.shop-item-outfit-data-field { --item-bg: #e8eddb; }
+.shop-item-outfit-data-studio { --item-bg: #eee5f2; }
+.shop-item-outfit-data-lab { --item-bg: #e3eeed; }
+.shop-outfit-preview > .pet-art { position: relative; width: 100%; height: 100%; z-index: 1; }
+
+.shop-market .shop-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  gap: 5px;
+  max-width: 100%;
+  margin: 0 0 15px;
+  padding: 3px 3px 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.shop-market .shop-tabs > button {
+  flex: none;
+  min-height: 34px;
+  gap: 5px;
+  padding: 5px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.shop-market .shop-tabs > button > span { white-space: nowrap; }
+.shop-market .shop-tabs > button > svg { width: 15px; height: 15px; }
+
+.shop-market > .bb-world { margin: 0 0 18px; }
+
+.shop-item-dreamers-box .shop-blind-box-preview {
+  background: linear-gradient(145deg, #eae2fa, #fbe7f3);
+}

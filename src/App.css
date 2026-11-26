@@ -222,8 +222,8 @@
 .shortcut svg { padding: 1px; border: 1px solid #dce1dc; border-radius: 2px; }
 
 .run-actions { display: flex; flex-wrap: wrap; gap: 9px; padding: 12px 13px 13px; border-bottom: 1px solid #edf0ec; }
-.run-actions button { height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; font-size: 10px; font-weight: 650; border-radius: 4px; cursor: pointer; transition: background 150ms ease, border 150ms ease; }
-.run-actions button:disabled { opacity: 0.7; cursor: progress; }
+.run-actions > button, .run-actions > .answer-access > .answer-access-toggle { height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; font-size: 10px; font-weight: 650; border-radius: 4px; cursor: pointer; transition: background 150ms ease, border 150ms ease; }
+.run-actions > button:disabled, .run-actions > .answer-access > .answer-access-toggle:disabled { opacity: 0.7; cursor: progress; }
 .run-button { color: #fff; background: var(--green); border: 1px solid var(--green); }
 .run-button:hover:not(:disabled) { background: var(--green-dark); }
 .check-button { color: #536057; background: #fff; border: 1px solid #dfe4de; }
@@ -314,7 +314,7 @@
   .editor-area .cm-gutters { min-width: 35px; }
   .editor-footer { padding: 0 9px; font-size: 8px; }
   .run-actions { padding: 10px 9px; }
-  .run-actions button { padding: 0 8px; font-size: 9px; }
+  .run-actions > button, .run-actions > .answer-access > .answer-access-toggle { padding: 0 8px; font-size: 9px; }
   .run-shortcut { display: none; }
   .output-header { padding: 0 10px; }
   .test-list { padding-right: 10px; padding-left: 10px; }

@@ -1,0 +1,132 @@
+.pet-collector-layout { align-items: start; }
+.pet-collector-layout > .wealth-showcase { min-width: 0; margin: 0; }
+
+.pet-collector {
+  --collector-ink: #284634;
+  --collector-paper: #fff;
+  --collector-line: #d7e2d3;
+  --collector-tint: #edf5e3;
+  --collector-muted: #526252;
+  --collector-progress: #699253;
+  align-content: start;
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  color: var(--collector-ink);
+}
+.pet-collector section {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--collector-line);
+  border-radius: 14px;
+  background: var(--collector-paper);
+}
+.pet-collector h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.pet-collector .desktop-menu-symbol { width: 22px; height: 22px; flex: none; }
+.pet-collector-identity { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.pet-collector-identity > div { min-width: 0; overflow-wrap: anywhere; }
+.pet-collector-identity small { display: block; color: var(--collector-muted); font-size: 12px; }
+.pet-collector-avatar, .pet-collector-set-art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--collector-tint);
+}
+.pet-collector-avatar { width: 44px; border-radius: 50%; }
+.pet-collector-set-art { width: 33px; border-radius: 7px; }
+.pet-collector :is(.pet-collector-avatar,.pet-collector-set-art) .pet-art { width: 90%; height: 90%; }
+.pet-collector-rank {
+  margin-inline-start: auto;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--collector-tint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.pet-collector-counts, .pet-collector-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,94px),1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.pet-collector-counts > div, .pet-collector-meter {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--collector-line);
+  color: var(--collector-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.pet-collector-meter > div { flex: 1; min-width: 0; }
+.pet-collector-icon { display: inline-flex; flex: none; }
+.pet-collector-counts strong, .pet-collector-meter strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--collector-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.pet-collector-counts strong { font-size: 17px; }
+.pet-collector-profile p { margin: 9px 0 0; color: var(--collector-muted); font-size: 12px; }
+.pet-collector button { border: 0; padding: 3px 0; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.pet-collector progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-top: 4px;
+  accent-color: var(--collector-progress);
+}
+.pet-collector-inventory > header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+.pet-collector-inventory header button { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 650; }
+.pet-collector-inventory header button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pet-collector-inventory ul { display: grid; gap: 5px; margin: 9px 0; padding: 0; list-style: none; }
+.pet-collector-inventory li a {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid var(--collector-line);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.pet-collector-inventory li a:hover { background: var(--collector-tint); }
+.pet-collector-set-label { min-width: 0; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+.pet-collector-set-count { font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pet-collector a.pet-collector-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 8px;
+  background: #38743f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pet-collector a.pet-collector-cta:hover { background: #2d6134; }
+.pet-collector :is(a,button):focus-visible { outline: 2px solid var(--collector-progress); outline-offset: 2px; }
+
+html[data-theme="dark"] .pet-collector {
+  --collector-ink: #edf3e6;
+  --collector-paper: #25342a;
+  --collector-line: #53694f;
+  --collector-tint: #374d36;
+  --collector-muted: #cedcc6;
+  --collector-progress: #a1c178;
+}

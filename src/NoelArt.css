@@ -1,0 +1,42 @@
+.noel-art :is(.noel-santa-pom,.noel-santa-gift,.noel-elf-hat,.noel-candy,.noel-snow-hat,.noel-scarf-tail,.noel-chef-hat,.noel-whisk,.noel-soldier-hat,.noel-sceptre,.noel-wing,.noel-halo,.noel-candle,.noel-crown,.noel-snowflakes,.noel-nose) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-santa-pom { animation: noel-bob 2.8s ease-in-out infinite; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-ear {
+    animation: noel-ear-flick 4.2s ease-in-out infinite;
+    transform-box: view-box;
+    --ear-tilt: 9deg;
+  }
+  .noel-art .noel-ear-left { transform-origin: 48px 54px; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-ear-right {
+    transform-origin: 112px 54px;
+    animation-delay: -.3s;
+    --ear-tilt: -9deg;
+  }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-santa-gift { animation: noel-bob 3.1s ease-in-out infinite; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-nose { animation: noel-glow 2.6s ease-in-out infinite; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-candy { animation: noel-sway 2s ease-in-out infinite; transform-origin: 30% 45%; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-scarf-tail { animation: noel-sway 1.6s ease-in-out infinite; transform-origin: top left; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-whisk { animation: noel-sway 1.35s ease-in-out infinite; transform-origin: 15% 45%; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-sceptre { animation: noel-sway 2.7s ease-in-out infinite; transform-origin: 18% 52%; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-wing-left { animation: noel-wing 2s ease-in-out infinite; transform-origin: right center; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-wing-right { animation: noel-wing 2s ease-in-out infinite reverse; transform-origin: left center; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-candle { animation: noel-glow .9s ease-in-out infinite; }
+  .noel-art.pet-animated:not(.pet-mood-sleepy) .noel-snowflakes { animation: noel-snow 3.4s ease-in-out infinite; }
+}
+
+@keyframes noel-sway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes noel-bob { 50% { transform: translateY(-4px); } }
+@keyframes noel-glow { 50% { opacity: .67; filter: drop-shadow(0 0 3px #f8a66c); } }
+@keyframes noel-wing { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+@keyframes noel-snow { 0%,100% { transform: translateY(-3px); opacity: .45; } 50% { transform: translateY(5px); opacity: 1; } }
+
+@keyframes noel-ear-flick {
+  0%, 65%, 100% { transform: rotate(0); }
+  73% { transform: rotate(var(--ear-tilt)); }
+  81% { transform: rotate(calc(var(--ear-tilt) * -.35)); }
+  89% { transform: rotate(0); }
+}

@@ -1,5 +1,14 @@
+import FeedbackAnnouncement from './FeedbackAnnouncement'
+import CommunityGroupLink from './CommunityGroupLink'
+import {isLoginOnlyCourse,isAdminOnlyCourse} from './courseAccess'
+import LearningCompanion from './LearningCompanion'
 import ThemeToggle from './ThemeToggle'
+import {applyTheme} from './themeState'
 import './NavigationRefresh.css'
+import './NavigationForest.css'
+import './NavigationMobile.css'
+import './DesktopNavigation.css'
+import DesktopNavigation from './DesktopNavigation'
 import {useLayoutEffect, useRef, useState} from 'react'
 import PracticeLeaderboard from './PracticeLeaderboard'
 import CourseStudyBar from './CourseStudyBar'
@@ -9,7 +18,7 @@ import courseIntroductionKeys from './courseIntroductionKeys.json'
 import './CourseIntroduction.css'
 import CourseEnrollmentButton from './CourseEnrollmentButton'
 import { courseTitles } from './courseTitles'
-import { ArrowLeft, ArrowRight, Menu, Crown } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Menu, X, Crown, Trophy, Sprout, ScrollText, Store } from 'lucide-react'
 import type { LearningRoute } from './routeModel'
 import { AccountButton } from './AuthContext'
 import NotificationBell from './NotificationBell'
@@ -23,18 +32,36 @@ export default function AppNavigation({ language, section, onSection, disabled =
   hideIntroduction?: boolean; hideEnrollment?: boolean; disabled?: boolean; trail: string; practiceTitle?: string; theoryTitle?: string
 }) {
   const { user } = useAuth()
+  const desktopSidebar=!['garden','pet-room','world'].includes(section)
+  const workspace=section==='practice'||(section==='knowledge'&&language==='excel')
+  const mode=workspace?'workspace':'browse'
+  const [sidebarPreferences,setSidebarPreferences]=useState<Partial<Record<'workspace'|'browse',boolean>>>(() => {
+    try{return JSON.parse(sessionStorage.getItem('dua-desktop-menu')??'{}')??{}}catch{return {}}
+  })
+  const compact=sidebarPreferences[mode]??workspace
+  function toggleSidebar(){
+    const next={...sidebarPreferences,[mode]:!compact}
+    setSidebarPreferences(next)
+    try{sessionStorage.setItem('dua-desktop-menu',JSON.stringify(next))}catch{/* The current page still keeps the preference. */}
+  }
+  const themeEnabled=['library','practice-library','knowledge','practice'].includes(section)||(section==='roadmap'&&new URLSearchParams(window.location.search).get('track')!=='data-analyst')
   useLayoutEffect(()=>{
     const root=document.documentElement
-    const enabled=['library','practice-library','knowledge','practice'].includes(section)
-    root.dataset.darkContent=String(enabled)
-    root.style.colorScheme=enabled&&root.dataset.theme==='dark'?'dark':'light'
-    return()=>{const loadingDark=/^\/(theory|practice)(\/|$)/.test(window.location.pathname);root.dataset.darkContent=String(loadingDark);root.style.colorScheme=loadingDark&&root.dataset.theme==='dark'?'dark':'light'}
-  },[section])
+    root.dataset.darkContent=String(themeEnabled)
+    applyTheme()
+    return()=>{const loadingDark=/^\/(theory|practice)(\/|$)/.test(window.location.pathname);root.dataset.darkContent=String(loadingDark);applyTheme()}
+  },[themeEnabled])
   const hasPro = user?.role === 'admin' || (user?.role === 'student' && (user.proExpiresAt == null || user.proExpiresAt > Date.now()))
   const membershipLabel = hasPro ? 'Gói Pro của bạn' : user?.role === 'plus' ? 'Gói Plus của bạn' : 'Nâng cấp'
   const header = useRef<HTMLElement>(null)
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false)
   useLayoutEffect(() => { setMobileMenuOpen(false) }, [section])
+  useLayoutEffect(() => {
+    if (!mobileMenuOpen) return
+    const outside=(event:PointerEvent)=>{if(!header.current?.contains(event.target as Node)&&!(event.target as Element).closest?.('.navigation-explore-panel'))setMobileMenuOpen(false)}
+    document.addEventListener('pointerdown',outside)
+    return()=>document.removeEventListener('pointerdown',outside)
+  },[mobileMenuOpen])
   useLayoutEffect(() => {
     if (!mobileMenuOpen) return
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -49,14 +76,15 @@ export default function AppNavigation({ language, section, onSection, disabled =
   useLayoutEffect(() => {
     const element = header.current, shell = element?.closest<HTMLElement>('.app-shell')
     if (!element || !shell) return
+    if(desktopSidebar)shell.dataset.desktopMenu=compact?'compact':'expanded'
     const previous = shell.style.paddingTop
     const measure = () => {
       shell.style.paddingTop = getComputedStyle(element).position === 'fixed' ? `${element.getBoundingClientRect().height}px` : previous
     }
     const observer = new ResizeObserver(measure)
     observer.observe(element); measure()
-    return () => {observer.disconnect(); shell.style.paddingTop = previous}
-  }, [])
+    return () => {observer.disconnect(); shell.style.paddingTop = previous;if(desktopSidebar)delete shell.dataset.desktopMenu}
+  }, [desktopSidebar,compact])
   useLayoutEffect(()=>{
     const nav=header.current?.querySelector<HTMLElement>('.section-switch'),active=nav?.querySelector<HTMLElement>('[aria-current="page"]')
     if(!nav||!active)return
@@ -72,6 +100,6 @@ export default function AppNavigation({ language, section, onSection, disabled =
   else introductionSearch.set('intro','1')
   const introductionHref=pathname+'?'+introductionSearch.toString()
   const hasIntroduction=Boolean(baseCourse && (courseIntroductionKeys.includes(baseCourse.id) || baseCourse.id==='theory/applied-math'))
-  const enrolled=Boolean(enrollments.some(e=>e.course===baseCourse?.id && e.status==='approved'))
-  return <><header ref={header} className={`app-navigation navigation-refresh${section === 'garden' ? ' garden-navigation' : ''}${section === 'courses' ? ' class-landing-navigation' : ''}${mobileMenuOpen ? ' is-menu-open' : ''}`}><div className="navigation-primary"><a className="navigation-brand" href="/" aria-label="DUA Edu — Trang chủ"><span className="navigation-dua-logo"><img src="/duaedu-favicon.png" alt="DUA Edu — Data Upgrade Ability" width="1600" height="800"/></span></a><button className="class-mobile-menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="class-mobile-menu" onClick={()=>setMobileMenuOpen(value=>!value)}><Menu size={18}/>Menu</button>{section === 'garden' && <RouteLink href="/world" active={false} className="garden-map-return-link" ariaLabel="Quay về bản đồ tri thức" onNavigate={() => onSection('world')}><ArrowLeft size={16} aria-hidden="true"/><span>Bản đồ</span></RouteLink>}<LearningSectionSwitch language={language} section={section} onSwitch={onSection} disabled={disabled} /><RouteLink href="/courses" active={section === 'courses'} className="navigation-courses" disabled={disabled} onNavigate={() => onSection('courses')}>Lớp học Zoom<ArrowRight size={16} /></RouteLink><div className="navigation-account-actions"><RouteLink href={hasPro ? "/profile#profile-membership-title" : "/upgrade"} ariaLabel={membershipLabel} active={section === (hasPro ? 'profile' : 'upgrade')} className="navigation-upgrade-link" disabled={disabled} onNavigate={() => onSection(hasPro ? 'profile' : 'upgrade')}><Crown size={17}/><span>{membershipLabel}</span></RouteLink><DuaCoinBalance disabled={disabled}/><NotificationBell/><ThemeToggle/><AccountButton /></div></div>{(section === 'knowledge' || section === 'practice') && <div className="theory-course-context"><a href={section === 'practice' ? '/practice' : '/theory'}>{section === 'practice' ? 'Thư viện thực hành' : 'Thư viện học tập'}</a><span aria-hidden="true">/</span><strong>{section === 'practice' ? practiceTitle ?? `Thực hành ${language === 'sql' ? 'SQL' : 'Python'}` : enrollmentCourse?.title ?? theoryTitle ?? courseTitles[language]}</strong>{section === 'practice' && enrollmentCourse?.id.startsWith('practice/') && <PracticeLeaderboard key={enrollmentCourse.id} course={enrollmentCourse.id} title={practiceTitle ?? enrollmentCourse.title}/>}</div>}</header>{enrollmentCourse && !hideEnrollment && (enrolled ? <CourseStudyBar disabled={disabled} course={enrollmentCourse.id} introductionHref={hasIntroduction && !hideIntroduction?introductionHref:undefined}/> : <div className="course-enrollment-bar"><span>Nội dung lớp học chỉ mở sau khi ghi danh và có quyền học.</span><CourseEnrollmentButton key={enrollmentCourse.id} course={enrollmentCourse.id} title={enrollmentCourse.title}/></div>)}{baseCourse && !enrolled && !hideEnrollment && !hideIntroduction && (courseIntroductionKeys.includes(baseCourse.id) || baseCourse.id==='theory/applied-math') && <nav className="course-introduction-shortcut" aria-label="Giới thiệu lớp"><a href={introductionHref}>Lời mở đầu</a></nav>}</>
+  const enrolled=Boolean((user&&isLoginOnlyCourse(baseCourse?.id))||(user?.role==='admin'&&isAdminOnlyCourse(baseCourse?.id??''))||enrollments.some(e=>e.course===baseCourse?.id && e.status==='approved'))
+  return <>{desktopSidebar&&<DesktopNavigation section={section} onSection={onSection} disabled={disabled} compact={compact} onToggle={toggleSidebar}/>}<header ref={header} className={`app-navigation navigation-refresh${desktopSidebar?' has-desktop-sidebar':''}${section === 'garden' ? ' garden-navigation' : ''}${section === 'courses' ? ' class-landing-navigation' : ''}${mobileMenuOpen ? ' is-menu-open' : ''}`}><div className="navigation-primary"><a className="navigation-brand" href="/" aria-label="DUA Edu — Trang chủ"><span className="navigation-wordmark"><strong>DUA <span>Edu</span></strong><small>Data Upgrade Ability</small></span></a><button className="class-mobile-menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="class-mobile-menu navigation-mobile-tools" onClick={()=>setMobileMenuOpen(value=>!value)}>{mobileMenuOpen?<X size={20}/>:<Menu size={20}/>}<span>{mobileMenuOpen?'Đóng':'Menu'}</span></button>{section === 'garden' && <RouteLink href="/world" active={false} className="garden-map-return-link" ariaLabel="Quay về bản đồ tri thức" onNavigate={() => onSection('world')}><ArrowLeft size={16} aria-hidden="true"/><span>Bản đồ</span></RouteLink>}<LearningSectionSwitch language={language} section={section} onSwitch={onSection} disabled={disabled} /><div className="navigation-account-actions"><div id="navigation-mobile-tools" className="navigation-mobile-tools"><nav className="navigation-play-shortcuts" aria-label="Hoạt động cộng đồng"><RouteLink href="/leaderboard" ariaLabel="Bảng xếp hạng" className="navigation-play-icon" active={section==='leaderboard'} disabled={disabled} onNavigate={()=>onSection('leaderboard')}><Trophy size={20}/><span className="navigation-shortcut-label">BXH</span></RouteLink><RouteLink href="/garden" ariaLabel="Vườn Dứa" className="navigation-play-icon" active={section==='garden'} disabled={disabled} onNavigate={()=>onSection('garden')}><Sprout size={21}/><span className="navigation-shortcut-label">Vườn Dứa</span></RouteLink><RouteLink href="/missions" ariaLabel="Nhiệm vụ" className="navigation-play-icon" active={section==='missions'||section==='feedback'} disabled={disabled} onNavigate={()=>onSection('missions')}><ScrollText size={20}/><span className="navigation-shortcut-label">Nhiệm vụ</span></RouteLink><RouteLink href="/shop" ariaLabel="Tiệm Dứa" className="navigation-play-icon" active={section==='shop'} disabled={disabled} onNavigate={()=>onSection('shop')}><Store size={20}/><span className="navigation-shortcut-label">Tiệm Dứa</span></RouteLink></nav><RouteLink href={hasPro ? "/profile#profile-membership-title" : "/upgrade"} ariaLabel={membershipLabel} active={section === (hasPro ? 'profile' : 'upgrade')} className="navigation-upgrade-link" disabled={disabled} onNavigate={() => onSection(hasPro ? 'profile' : 'upgrade')}><Crown size={17}/><span>{membershipLabel}</span></RouteLink><DuaCoinBalance disabled={disabled} showLearningStats={desktopSidebar}/><LearningCompanion roomShortcut/><ThemeToggle/></div><NotificationBell/><AccountButton /></div><RouteLink href="/courses" active={section === 'courses'} className="navigation-courses" disabled={disabled} onNavigate={() => onSection('courses')}>Lớp học Zoom<ArrowRight size={16} /></RouteLink></div>{(section === 'knowledge' || section === 'practice') && <div className="theory-course-context"><a href={section === 'practice' ? '/practice' : '/theory'}>{section === 'practice' ? 'Thư viện thực hành' : 'Thư viện học tập'}</a><span aria-hidden="true">/</span><strong>{section === 'practice' ? practiceTitle ?? `Thực hành ${language === 'sql' ? 'SQL' : 'Python'}` : enrollmentCourse?.title ?? theoryTitle ?? courseTitles[language]}</strong><div className="theory-course-context-actions">{section === 'practice' && enrollmentCourse?.id.startsWith('practice/') && <PracticeLeaderboard key={enrollmentCourse.id} course={enrollmentCourse.id} title={practiceTitle ?? enrollmentCourse.title}/>}<CommunityGroupLink compact/></div></div>}</header>{['home','roadmap','practice-library','library'].includes(section) && <FeedbackAnnouncement/>}{enrollmentCourse && !hideEnrollment && (enrolled ? <CourseStudyBar disabled={disabled} course={enrollmentCourse.id} introductionHref={hasIntroduction && !hideIntroduction?introductionHref:undefined}/> : <div className="course-enrollment-bar"><span>Nội dung lớp học chỉ mở sau khi ghi danh và có quyền học.</span><CourseEnrollmentButton key={enrollmentCourse.id} course={enrollmentCourse.id} title={enrollmentCourse.title}/></div>)}{baseCourse && !enrolled && !hideEnrollment && !hideIntroduction && (courseIntroductionKeys.includes(baseCourse.id) || baseCourse.id==='theory/applied-math') && <nav className="course-introduction-shortcut" aria-label="Giới thiệu lớp"><a href={introductionHref}>Lời mở đầu</a></nav>}</>
 }

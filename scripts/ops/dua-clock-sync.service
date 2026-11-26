@@ -1,0 +1,18 @@
+[Unit]
+Description=DUA HTTPS clock fallback with independent source agreement
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/dua-clock-sync.py
+TimeoutStartSec=25
+User=root
+CapabilityBoundingSet=CAP_SYS_TIME
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true

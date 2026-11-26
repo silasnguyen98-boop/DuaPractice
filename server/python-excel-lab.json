@@ -1,0 +1,2068 @@
+{
+  "slug": "python-excel",
+  "title": "Python ứng dụng trong Excel",
+  "description": "Thực hành trên dữ liệu kinh doanh, chạy code, kiểm tra kết quả và lưu tiến độ.",
+  "workbook": {
+    "sheets": [
+      {
+        "name": "Sales",
+        "rows": [
+          [
+            "OrderID",
+            "Date",
+            "Region",
+            "Product",
+            "Qty",
+            "Price",
+            "Revenue",
+            "Status",
+            "Customer",
+            "Channel"
+          ],
+          [
+            "S01",
+            "2026-01-05",
+            "North",
+            "P01",
+            2,
+            100,
+            200,
+            "Paid",
+            "C01",
+            "Web"
+          ],
+          [
+            "S02",
+            "2026-01-12",
+            "North",
+            "P02",
+            1,
+            300,
+            300,
+            "Paid",
+            "C02",
+            "Store"
+          ],
+          [
+            "S03",
+            "2026-02-02",
+            "South",
+            "P01",
+            3,
+            100,
+            300,
+            "Pending",
+            "C01",
+            "Web"
+          ],
+          [
+            "S04",
+            "2026-02-10",
+            "South",
+            "P03",
+            2,
+            200,
+            400,
+            "Paid",
+            "C03",
+            "Store"
+          ],
+          [
+            "S05",
+            "2026-03-01",
+            "North",
+            "P01",
+            5,
+            100,
+            500,
+            "Paid",
+            "C04",
+            "Web"
+          ],
+          [
+            "S06",
+            "2026-03-08",
+            "South",
+            "P02",
+            2,
+            300,
+            600,
+            "Cancelled",
+            "C02",
+            "Web"
+          ],
+          [
+            "S07",
+            "2026-03-11",
+            "Central",
+            "P03",
+            1,
+            200,
+            200,
+            "Paid",
+            "C05",
+            "Store"
+          ],
+          [
+            "S08",
+            "2026-03-20",
+            "Central",
+            "P01",
+            4,
+            100,
+            400,
+            "Paid",
+            "C06",
+            "Web"
+          ]
+        ]
+      },
+      {
+        "name": "Products",
+        "rows": [
+          [
+            "Product",
+            "Name",
+            "Category",
+            "Cost"
+          ],
+          [
+            "P01",
+            "Notebook",
+            "Office",
+            60
+          ],
+          [
+            "P02",
+            "Keyboard",
+            "Tech",
+            180
+          ],
+          [
+            "P03",
+            "Bottle",
+            "Lifestyle",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "Raw",
+        "rows": [
+          [
+            "Customer",
+            "Amount",
+            "Code",
+            "Email",
+            "Date"
+          ],
+          [
+            "  Lan   Anh  ",
+            "1,200",
+            "VN-P01-2026",
+            "lan\t@example.com",
+            "2026-03-01"
+          ],
+          [
+            " MINH ",
+            "850",
+            "VN-P02-2026",
+            "minh@example.com",
+            "2026-03-02"
+          ],
+          [
+            "  Lan   Anh  ",
+            "1,200",
+            "VN-P01-2026",
+            "lan\t@example.com",
+            "2026-03-01"
+          ],
+          [
+            "Hoa",
+            null,
+            "VN-P03-2026",
+            "hoa@example.com",
+            "2026-03-03"
+          ]
+        ]
+      },
+      {
+        "name": "Targets",
+        "rows": [
+          [
+            "Region",
+            "Target"
+          ],
+          [
+            "North",
+            1200
+          ],
+          [
+            "South",
+            1400
+          ],
+          [
+            "Central",
+            800
+          ]
+        ]
+      }
+    ],
+    "names": {
+      "VAT": 0.1,
+      "RevenueTarget": 3000
+    }
+  },
+  "modules": [
+    {
+      "id": "python-excel-m1",
+      "title": "Python Fundamentals for Excel Users",
+      "description": "Biến, kiểu dữ liệu và tư duy lập trình",
+      "lessons": [
+        {
+          "id": "python-excel-m1-l1",
+          "title": "Biến, số và chuỗi",
+          "explanation": "Trong Python, số dùng cho tính toán còn chuỗi dùng cho nhãn. Gán kết quả cần chấm vào biến result.",
+          "exercises": [
+            {
+              "id": "python-excel-1-1-1",
+              "title": "Doanh thu một đơn",
+              "prompt": "Tạo qty=2 và price=100, gán doanh thu vào result.",
+              "solution": "qty = 2\nprice = 100\nresult = qty * price",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dùng phép nhân *.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 200,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-1-1-2",
+              "title": "Nhãn báo cáo",
+              "prompt": "Tạo region=\"North\", trả chuỗi Report: North trong result.",
+              "solution": "region = \"North\"\nresult = f\"Report: {region}\"",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dùng f-string.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Report: North",
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m1-l2",
+          "title": "List, dictionary và điều kiện",
+          "explanation": "List giữ thứ tự; dictionary ánh xạ tên chỉ số tới giá trị. Điều kiện giúp phân nhóm đơn.",
+          "exercises": [
+            {
+              "id": "python-excel-1-2-1",
+              "title": "Tổng ba đơn",
+              "prompt": "Tạo list [200,300,400], tính tổng vào result.",
+              "solution": "revenues = [200, 300, 400]\nresult = sum(revenues)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "sum cộng các phần tử trong list.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 900,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-1-2-2",
+              "title": "Phân hạng đơn",
+              "prompt": "Với revenue=500, trả Large nếu >=400, ngược lại Small.",
+              "solution": "revenue = 500\nresult = \"Large\" if revenue >= 400 else \"Small\"",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dùng conditional expression.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Large",
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m1-l3",
+          "title": "Vòng lặp và hàm",
+          "explanation": "Đóng gói phép tính thành hàm để dùng lại. Không ghi đè dữ liệu nguồn khi chỉ cần kết quả trung gian.",
+          "exercises": [
+            {
+              "id": "python-excel-1-3-1",
+              "title": "Hàm tính VAT",
+              "prompt": "Viết hàm gross(amount,vat=0.1), trả 200 sau thuế vào result.",
+              "solution": "def gross(amount, vat=0.1):\n    return amount * (1 + vat)\nresult = gross(200)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Tham số mặc định đứng sau tham số bắt buộc.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 220.00000000000003,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-1-3-2",
+              "title": "Tổng đơn đủ ngưỡng",
+              "prompt": "Duyệt [200,300,500], chỉ cộng số >=300 vào result.",
+              "solution": "result = 0\nfor value in [200, 300, 500]:\n    if value >= 300:\n        result += value",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Khối for và if cần thụt lề.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 800,
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m2",
+      "title": "Working with Excel Files",
+      "description": "Đọc ghi workbook và truy cập dữ liệu Excel",
+      "lessons": [
+        {
+          "id": "python-excel-m2-l1",
+          "title": "read_excel và ExcelFile",
+          "explanation": "Mỗi lần chạy có workbook sales.xlsx gồm Sales, Products, Raw và Targets. Các file dữ liệu được tạo mới cho từng lượt chạy.",
+          "exercises": [
+            {
+              "id": "python-excel-2-1-1",
+              "title": "Đọc sheet bán hàng",
+              "prompt": "Dùng pd.read_excel đọc Sales từ sales.xlsx, trả số dòng vào result.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = len(df)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "import pandas as pd đã sẵn sàng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 8,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-2-1-2",
+              "title": "Khám phá workbook",
+              "prompt": "Dùng pd.ExcelFile trả danh sách sheet_names.",
+              "solution": "book = pd.ExcelFile(\"sales.xlsx\")\nresult = book.sheet_names",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Giữ nguyên thứ tự sheet trong workbook.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Sales",
+                  "Products",
+                  "Raw",
+                  "Targets"
+                ],
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m2-l2",
+          "title": "Tham chiếu với xl()",
+          "explanation": "Lab cung cấp xl() cho Table[column], Table[#All] và vùng ô; xl(\"Sales[#All]\", headers=True) trả DataFrame. Đây là môi trường luyện tập trong trình duyệt.",
+          "exercises": [
+            {
+              "id": "python-excel-2-2-1",
+              "title": "Đọc Excel Table",
+              "prompt": "Dùng xl đọc toàn Sales với header, trả tổng Revenue.",
+              "solution": "df = xl(\"Sales[#All]\", headers=True)\nresult = int(df[\"Revenue\"].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Truyền headers=True để giữ tên cột.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2900,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-2-2-2",
+              "title": "Đọc vùng ô",
+              "prompt": "Dùng xl đọc Sales!E2:E9, headers=False, trả tổng số lượng.",
+              "solution": "values = xl(\"Sales!E2:E9\", headers=False)\nresult = int(values.iloc[:, 0].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Vùng không chứa hàng tiêu đề.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 20,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m2-l3",
+          "title": "Ghi Excel và openpyxl",
+          "explanation": "to_excel dùng index=False để không sinh thêm cột chỉ số. openpyxl hỗ trợ định dạng và kiểm tra workbook sau khi ghi.",
+          "exercises": [
+            {
+              "id": "python-excel-2-3-1",
+              "title": "Xuất bảng đơn Paid",
+              "prompt": "Ghi đơn Paid vào report.xlsx, sheet Paid, không index; result là số dòng đọc lại.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\npaid = df[df[\"Status\"].eq(\"Paid\")]\npaid.to_excel(\"report.xlsx\", sheet_name=\"Paid\", index=False)\nresult = len(pd.read_excel(\"report.xlsx\", sheet_name=\"Paid\"))",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Chạy xong có thể tải report.xlsx.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 6,
+                "artifact": {
+                  "Paid": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  }
+                }
+              }
+            },
+            {
+              "id": "python-excel-2-3-2",
+              "title": "Kiểm tra tiêu đề nguồn",
+              "prompt": "Dùng load_workbook đọc ô A1 của Sales, trả vào result.",
+              "solution": "wb = load_workbook(\"sales.xlsx\")\nresult = wb[\"Sales\"][\"A1\"].value",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "from openpyxl import load_workbook đã sẵn sàng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "OrderID",
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m3",
+      "title": "Data Cleaning with Python",
+      "description": "Thiếu dữ liệu, trùng lặp và chuẩn hóa",
+      "lessons": [
+        {
+          "id": "python-excel-m3-l1",
+          "title": "Missing values và duplicates",
+          "explanation": "Raw có số tiền trống và bản ghi trùng. Đếm lỗi trước khi quyết định fillna/drop_duplicates để giữ được dấu vết đối soát.",
+          "exercises": [
+            {
+              "id": "python-excel-3-1-1",
+              "title": "Đếm giá trị thiếu",
+              "prompt": "Đọc Raw, trả số Amount bị thiếu.",
+              "solution": "raw = pd.read_excel(\"sales.xlsx\", sheet_name=\"Raw\")\nresult = int(raw[\"Amount\"].isna().sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "isna() trả Series boolean.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 1,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-3-1-2",
+              "title": "Loại bản ghi trùng",
+              "prompt": "Đọc Raw, loại các dòng trùng toàn bộ, trả số dòng còn lại.",
+              "solution": "raw = pd.read_excel(\"sales.xlsx\", sheet_name=\"Raw\")\nresult = len(raw.drop_duplicates())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Không drop theo tên khách vì có thể mất giao dịch hợp lệ.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 3,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m3-l2",
+          "title": "Kiểu dữ liệu và string operations",
+          "explanation": "Số tiền có dấu phân cách cần làm sạch trước khi ép số. Chuẩn hóa tên bằng strip và regex để gộp khoảng trắng bên trong.",
+          "exercises": [
+            {
+              "id": "python-excel-3-2-1",
+              "title": "Chuẩn hóa tên khách",
+              "prompt": "Trả danh sách Customer của Raw sau strip và gộp khoảng trắng.",
+              "solution": "raw = pd.read_excel(\"sales.xlsx\", sheet_name=\"Raw\")\nresult = raw[\"Customer\"].str.strip().str.replace(r\"\\s+\", \" \", regex=True).tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "str.strip chỉ xử lý đầu/cuối chuỗi.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Lan Anh",
+                  "MINH",
+                  "Lan Anh",
+                  "Hoa"
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-3-2-2",
+              "title": "Tính tổng số tiền hợp lệ",
+              "prompt": "Bỏ dấu phẩy, chuyển Amount sang số; thiếu quy về 0, trả tổng.",
+              "solution": "raw = pd.read_excel(\"sales.xlsx\", sheet_name=\"Raw\")\namount = pd.to_numeric(raw[\"Amount\"].astype(str).str.replace(\",\", \"\", regex=False), errors=\"coerce\")\nresult = float(amount.fillna(0).sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "errors=\"coerce\" chuyển chuỗi không hợp lệ thành NaN.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 3250.0,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m3-l3",
+          "title": "DateTime và kiểm tra chất lượng",
+          "explanation": "Dùng pd.to_datetime với errors=\"coerce\" để phát hiện ngày sai. Với ngày đúng, dt.month trả tháng để nhóm báo cáo.",
+          "exercises": [
+            {
+              "id": "python-excel-3-3-1",
+              "title": "Trích tháng giao dịch",
+              "prompt": "Đọc Sales, chuyển Date sang datetime, trả list số tháng.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = pd.to_datetime(df[\"Date\"]).dt.month.tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Cột Date lưu chuỗi ISO trong workbook.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-3-3-2",
+              "title": "Đếm ngày lỗi",
+              "prompt": "Chuyển Date của Raw sang datetime với errors=\"coerce\", trả số NaT.",
+              "solution": "raw = pd.read_excel(\"sales.xlsx\", sheet_name=\"Raw\")\nresult = int(pd.to_datetime(raw[\"Date\"], errors=\"coerce\").isna().sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Các ngày trong dữ liệu mẫu đều hợp lệ.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0,
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m4",
+      "title": "Data Transformation",
+      "description": "Lọc, sắp xếp và tạo biến phân tích",
+      "lessons": [
+        {
+          "id": "python-excel-m4-l1",
+          "title": "Filtering và sorting",
+          "explanation": "Lọc theo boolean mask, kết hợp & và đặt từng điều kiện trong ngoặc. Sắp xếp với stable để kết quả đồng hạng ổn định.",
+          "exercises": [
+            {
+              "id": "python-excel-4-1-1",
+              "title": "Lọc đơn đã thu miền Bắc",
+              "prompt": "Trả list OrderID khi Region=North và Status=Paid.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df.loc[df[\"Region\"].eq(\"North\") & df[\"Status\"].eq(\"Paid\"), \"OrderID\"].tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dùng & giữa hai Series boolean.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "S01",
+                  "S02",
+                  "S05"
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-4-1-2",
+              "title": "Ba đơn doanh thu cao nhất",
+              "prompt": "Trả OrderID của top 3 Revenue, giảm dần và stable.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df.sort_values(\"Revenue\", ascending=False, kind=\"stable\").head(3)[\"OrderID\"].tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "S06 có Revenue cao nhất nhưng chưa phải đơn đã thu.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "S06",
+                  "S05",
+                  "S04"
+                ],
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m4-l2",
+          "title": "map, replace và apply",
+          "explanation": "map phù hợp ánh xạ dictionary; replace thay giá trị; apply linh hoạt cho hàm tự viết nhưng cân nhắc vectorization khi bảng lớn.",
+          "exercises": [
+            {
+              "id": "python-excel-4-2-1",
+              "title": "Ánh xạ kênh",
+              "prompt": "Map Web thành Online và Store thành Offline, trả list.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df[\"Channel\"].map({\"Web\": \"Online\", \"Store\": \"Offline\"}).tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Map trả NaN khi thiếu khóa trong dictionary.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Online",
+                  "Offline",
+                  "Online",
+                  "Offline",
+                  "Online",
+                  "Online",
+                  "Offline",
+                  "Online"
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-4-2-2",
+              "title": "Phân hạng với apply",
+              "prompt": "Dùng apply: Revenue >=400 là Large, còn lại Small; trả list.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df[\"Revenue\"].apply(lambda x: \"Large\" if x >= 400 else \"Small\").tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "lambda là hàm không tên.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Small",
+                  "Small",
+                  "Small",
+                  "Large",
+                  "Large",
+                  "Large",
+                  "Small",
+                  "Large"
+                ],
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m4-l3",
+          "title": "Calculated columns và điều kiện",
+          "explanation": "Giữ dữ liệu nguồn và tạo cột mới cho doanh thu tính lại. Đối soát với Revenue đã ghi để phát hiện sai lệch.",
+          "exercises": [
+            {
+              "id": "python-excel-4-3-1",
+              "title": "Tái tính doanh thu",
+              "prompt": "Thêm Calculated = Qty * Price; trả tổng cột Calculated.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ndf[\"Calculated\"] = df[\"Qty\"] * df[\"Price\"]\nresult = int(df[\"Calculated\"].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Phép nhân hai Series tự căn chỉnh theo index.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2900,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-4-3-2",
+              "title": "Cờ giao dịch đang mở",
+              "prompt": "Dùng replace đổi Paid thành Closed, Pending thành Open, Cancelled thành Closed; trả list.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df[\"Status\"].replace({\"Paid\": \"Closed\", \"Pending\": \"Open\", \"Cancelled\": \"Closed\"}).tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Khớp chính xác tên trạng thái.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Closed",
+                  "Closed",
+                  "Open",
+                  "Closed",
+                  "Closed",
+                  "Closed",
+                  "Closed",
+                  "Closed"
+                ],
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m5",
+      "title": "Data Aggregation & Analysis",
+      "description": "Groupby, pivot và KPI",
+      "lessons": [
+        {
+          "id": "python-excel-m5-l1",
+          "title": "groupby và agg",
+          "explanation": "Tách theo Region, tính Revenue. Dùng sort=True để kết quả có thứ tự rõ ràng; kết quả có thể là dictionary hoặc DataFrame.",
+          "exercises": [
+            {
+              "id": "python-excel-5-1-1",
+              "title": "Doanh thu theo vùng",
+              "prompt": "Trả dictionary tổng Revenue theo Region.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df.groupby(\"Region\")[\"Revenue\"].sum().to_dict()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "groupby chia bảng thành từng nhóm.",
+              "sheet": "Sales",
+              "expected": {
+                "value": {
+                  "Central": 600,
+                  "North": 1000,
+                  "South": 1300
+                },
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-5-1-2",
+              "title": "Số đơn theo trạng thái",
+              "prompt": "Trả dictionary đếm OrderID theo Status.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = df.groupby(\"Status\").agg(orders=(\"OrderID\", \"count\"))[\"orders\"].to_dict()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Named aggregation đặt tên chỉ số dễ đọc.",
+              "sheet": "Sales",
+              "expected": {
+                "value": {
+                  "Cancelled": 1,
+                  "Paid": 6,
+                  "Pending": 1
+                },
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m5-l2",
+          "title": "pivot_table và crosstab",
+          "explanation": "pivot_table tổng hợp chỉ số theo hai chiều; crosstab đếm tần suất. fill_value=0 giúp bảng không có ô thiếu do nhóm không xuất hiện.",
+          "exercises": [
+            {
+              "id": "python-excel-5-2-1",
+              "title": "Doanh thu vùng và kênh",
+              "prompt": "Trả pivot Region × Channel, tổng Revenue, điền 0 và sort index/cột.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = pd.pivot_table(df, index=\"Region\", columns=\"Channel\", values=\"Revenue\", aggfunc=\"sum\", fill_value=0).sort_index().sort_index(axis=1).reset_index()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Gọi reset_index để Region thành cột kết quả.",
+              "sheet": "Sales",
+              "expected": {
+                "value": {
+                  "columns": [
+                    "Region",
+                    "Store",
+                    "Web"
+                  ],
+                  "rows": [
+                    [
+                      "Central",
+                      200,
+                      400
+                    ],
+                    [
+                      "North",
+                      300,
+                      700
+                    ],
+                    [
+                      "South",
+                      400,
+                      900
+                    ]
+                  ]
+                },
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-5-2-2",
+              "title": "Số đơn theo vùng và trạng thái",
+              "prompt": "Trả crosstab Region × Status; sắp thứ tự index/cột rồi reset_index.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = pd.crosstab(df[\"Region\"], df[\"Status\"]).sort_index().sort_index(axis=1).reset_index()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "crosstab đếm số dòng trong từng ô.",
+              "sheet": "Sales",
+              "expected": {
+                "value": {
+                  "columns": [
+                    "Region",
+                    "Cancelled",
+                    "Paid",
+                    "Pending"
+                  ],
+                  "rows": [
+                    [
+                      "Central",
+                      0,
+                      2,
+                      0
+                    ],
+                    [
+                      "North",
+                      0,
+                      3,
+                      0
+                    ],
+                    [
+                      "South",
+                      1,
+                      1,
+                      1
+                    ]
+                  ]
+                },
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m5-l3",
+          "title": "KPI kinh doanh",
+          "explanation": "Tỷ lệ đơn Paid là số đơn Paid chia tổng đơn; AOV đã thu chỉ dùng các đơn Paid. Không dùng nhầm tập lọc cho mẫu số.",
+          "exercises": [
+            {
+              "id": "python-excel-5-3-1",
+              "title": "Tỷ lệ đơn đã thu",
+              "prompt": "Tính tỷ lệ Status=Paid, gán số từ 0 đến 1 vào result.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = float(df[\"Status\"].eq(\"Paid\").mean())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Mean của Series boolean là tỷ lệ TRUE.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0.75,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-5-3-2",
+              "title": "AOV đã thu",
+              "prompt": "Tính Revenue trung bình chỉ của các đơn Paid.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = float(df.loc[df[\"Status\"].eq(\"Paid\"), \"Revenue\"].mean())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Không tính đơn Pending hoặc Cancelled.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 333.3333333333333,
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m6",
+      "title": "Combining Multiple Excel Files",
+      "description": "Ghép sheet, file và nguồn dữ liệu",
+      "lessons": [
+        {
+          "id": "python-excel-m6-l1",
+          "title": "concat theo chiều dọc",
+          "explanation": "jan.xlsx và feb.xlsx có cùng schema Sales và lần lượt chứa đơn tháng 1, tháng 2. ignore_index=True tạo index mới sau khi ghép.",
+          "exercises": [
+            {
+              "id": "python-excel-6-1-1",
+              "title": "Gộp hai file tháng",
+              "prompt": "Đọc Sales từ jan.xlsx và feb.xlsx, concat rồi trả số dòng.",
+              "solution": "jan = pd.read_excel(\"jan.xlsx\", sheet_name=\"Sales\")\nfeb = pd.read_excel(\"feb.xlsx\", sheet_name=\"Sales\")\ncombined = pd.concat([jan, feb], ignore_index=True)\nresult = len(combined)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Mỗi file tháng có hai đơn.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 4,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-6-1-2",
+              "title": "Doanh thu hai tháng",
+              "prompt": "Gộp jan.xlsx và feb.xlsx, trả tổng Revenue.",
+              "solution": "frames = [pd.read_excel(path, sheet_name=\"Sales\") for path in [\"jan.xlsx\", \"feb.xlsx\"]]\nresult = int(pd.concat(frames, ignore_index=True)[\"Revenue\"].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dùng list comprehension để đọc nhiều file.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 1200,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m6-l2",
+          "title": "merge với kiểm soát quan hệ",
+          "explanation": "Bảng Products duy nhất theo Product, nên Sales → Products là many_to_one. validate giúp phát hiện nhân dòng ngoài ý muốn.",
+          "exercises": [
+            {
+              "id": "python-excel-6-2-1",
+              "title": "Nối giá vốn",
+              "prompt": "Merge Sales và Products theo Product, validate many_to_one; trả list Cost.",
+              "solution": "sales = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nproducts = pd.read_excel(\"sales.xlsx\", sheet_name=\"Products\")\nmerged = sales.merge(products, on=\"Product\", how=\"left\", validate=\"many_to_one\")\nresult = merged[\"Cost\"].tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Left join giữ mọi đơn bán hàng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  60,
+                  180,
+                  60,
+                  120,
+                  60,
+                  180,
+                  120,
+                  60
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-6-2-2",
+              "title": "Tổng lợi nhuận gộp",
+              "prompt": "Sau khi merge Products, tính tổng Revenue - Qty*Cost.",
+              "solution": "sales = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nproducts = pd.read_excel(\"sales.xlsx\", sheet_name=\"Products\")\njoined = sales.merge(products, on=\"Product\", validate=\"many_to_one\")\nresult = int((joined[\"Revenue\"] - joined[\"Qty\"] * joined[\"Cost\"]).sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Cost là giá vốn mỗi sản phẩm, phải nhân Qty.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 1160,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m6-l3",
+          "title": "join và kiểm tra khớp khóa",
+          "explanation": "join thường dùng index; merge indicator giúp kiểm tra khóa không khớp. Đối soát số dòng trước/sau nối dữ liệu.",
+          "exercises": [
+            {
+              "id": "python-excel-6-3-1",
+              "title": "Join danh mục qua index",
+              "prompt": "Đặt Product làm index Products, join vào Sales theo Product; trả list Category.",
+              "solution": "sales = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nproducts = pd.read_excel(\"sales.xlsx\", sheet_name=\"Products\").set_index(\"Product\")\nresult = sales.join(products, on=\"Product\")[\"Category\"].tolist()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "on chỉ cột khóa bên Sales.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Office",
+                  "Tech",
+                  "Office",
+                  "Lifestyle",
+                  "Office",
+                  "Tech",
+                  "Lifestyle",
+                  "Office"
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-6-3-2",
+              "title": "Đếm khóa không khớp",
+              "prompt": "Left merge Sales với Products có indicator, đếm left_only.",
+              "solution": "sales = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nproducts = pd.read_excel(\"sales.xlsx\", sheet_name=\"Products\")\njoined = sales.merge(products, on=\"Product\", how=\"left\", indicator=True, validate=\"many_to_one\")\nresult = int(joined[\"_merge\"].eq(\"left_only\").sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "left_only nghĩa là không có mã tương ứng bên phải.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0,
+                "artifact": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m7",
+      "title": "Excel Report Automation",
+      "description": "Xuất, định dạng và tổ chức báo cáo",
+      "lessons": [
+        {
+          "id": "python-excel-m7-l1",
+          "title": "Xuất workbook nhiều sheet",
+          "explanation": "Dùng context manager ExcelWriter để đóng file đúng cách. Tệp report.xlsx được thu lại để tải xuống sau khi chạy.",
+          "exercises": [
+            {
+              "id": "python-excel-7-1-1",
+              "title": "Hai sheet báo cáo",
+              "prompt": "Xuất toàn Sales vào Detail và tổng Revenue theo Region vào Summary; result là danh sách sheet đọc lại.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nwith pd.ExcelWriter(\"report.xlsx\", engine=\"openpyxl\") as writer:\n    df.to_excel(writer, sheet_name=\"Detail\", index=False)\n    df.groupby(\"Region\", as_index=False)[\"Revenue\"].sum().to_excel(writer, sheet_name=\"Summary\", index=False)\nresult = pd.ExcelFile(\"report.xlsx\").sheet_names",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Hai tên sheet phải chính xác Detail và Summary.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "Detail",
+                  "Summary"
+                ],
+                "artifact": {
+                  "Detail": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S03",
+                        "2026-02-02",
+                        "South",
+                        "P01",
+                        3,
+                        100,
+                        300,
+                        "Pending",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S06",
+                        "2026-03-08",
+                        "South",
+                        "P02",
+                        2,
+                        300,
+                        600,
+                        "Cancelled",
+                        "C02",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  },
+                  "Summary": {
+                    "rows": [
+                      [
+                        "Region",
+                        "Revenue"
+                      ],
+                      [
+                        "Central",
+                        600
+                      ],
+                      [
+                        "North",
+                        1000
+                      ],
+                      [
+                        "South",
+                        1300
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  }
+                }
+              }
+            },
+            {
+              "id": "python-excel-7-1-2",
+              "title": "Đối soát file đã xuất",
+              "prompt": "Xuất đơn Paid vào report.xlsx rồi đọc lại, trả tổng Revenue.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ndf[df[\"Status\"].eq(\"Paid\")].to_excel(\"report.xlsx\", index=False)\nresult = int(pd.read_excel(\"report.xlsx\")[\"Revenue\"].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Đọc lại file là bước kiểm tra đầu ra.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2000,
+                "artifact": {
+                  "Sheet1": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m7-l2",
+          "title": "Định dạng với openpyxl",
+          "explanation": "openpyxl chỉnh workbook sau khi pandas xuất. Freeze panes và autofilter làm báo cáo dễ dùng hơn nhưng không thay đổi giá trị dữ liệu.",
+          "exercises": [
+            {
+              "id": "python-excel-7-2-1",
+              "title": "Cố định hàng tiêu đề",
+              "prompt": "Xuất Sales ra report.xlsx, đặt freeze_panes=A2 rồi lưu; result lấy freeze_panes sau khi mở lại.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ndf.to_excel(\"report.xlsx\", index=False)\nwb = load_workbook(\"report.xlsx\")\nws = wb.active\nws.freeze_panes = \"A2\"\nwb.save(\"report.xlsx\")\nresult = load_workbook(\"report.xlsx\").active.freeze_panes",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Freeze A2 giữ hàng 1 khi cuộn.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "A2",
+                "artifact": {
+                  "Sheet1": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S03",
+                        "2026-02-02",
+                        "South",
+                        "P01",
+                        3,
+                        100,
+                        300,
+                        "Pending",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S06",
+                        "2026-03-08",
+                        "South",
+                        "P02",
+                        2,
+                        300,
+                        600,
+                        "Cancelled",
+                        "C02",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": "A2",
+                    "filter": null
+                  }
+                }
+              }
+            },
+            {
+              "id": "python-excel-7-2-2",
+              "title": "Bật bộ lọc báo cáo",
+              "prompt": "Xuất Sales, đặt auto_filter.ref=ws.dimensions, lưu; result đọc lại ref.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ndf.to_excel(\"report.xlsx\", index=False)\nwb = load_workbook(\"report.xlsx\")\nws = wb.active\nws.auto_filter.ref = ws.dimensions\nwb.save(\"report.xlsx\")\nresult = load_workbook(\"report.xlsx\").active.auto_filter.ref",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Dữ liệu gồm 10 cột, 9 hàng tính cả tiêu đề.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "A1:J9",
+                "artifact": {
+                  "Sheet1": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S03",
+                        "2026-02-02",
+                        "South",
+                        "P01",
+                        3,
+                        100,
+                        300,
+                        "Pending",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S06",
+                        "2026-03-08",
+                        "South",
+                        "P02",
+                        2,
+                        300,
+                        600,
+                        "Cancelled",
+                        "C02",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": "A1:J9"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m7-l3",
+          "title": "Xử lý hàng loạt và hàm báo cáo",
+          "explanation": "Tách bước đọc → kiểm tra → tổng hợp → xuất thành hàm. Dùng đường dẫn rõ ràng để tránh vô tình đọc lại file đầu ra.",
+          "exercises": [
+            {
+              "id": "python-excel-7-3-1",
+              "title": "Hàm tổng hợp file",
+              "prompt": "Viết hàm total(path) đọc Sales và sum Revenue; trả list kết quả jan.xlsx và feb.xlsx.",
+              "solution": "def total(path):\n    frame = pd.read_excel(path, sheet_name=\"Sales\")\n    return int(frame[\"Revenue\"].sum())\nresult = [total(path) for path in [\"jan.xlsx\", \"feb.xlsx\"]]",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Tham số path giúp dùng lại hàm với nhiều file.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  500,
+                  700
+                ],
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-7-3-2",
+              "title": "Batch vào một workbook",
+              "prompt": "Đọc jan/feb, ghi sheet Jan và Feb vào report.xlsx; result là số sheet.",
+              "solution": "with pd.ExcelWriter(\"report.xlsx\", engine=\"openpyxl\") as writer:\n    for source, sheet in [(\"jan.xlsx\", \"Jan\"), (\"feb.xlsx\", \"Feb\")]:\n        pd.read_excel(source, sheet_name=\"Sales\").to_excel(writer, sheet_name=sheet, index=False)\nresult = len(pd.ExcelFile(\"report.xlsx\").sheet_names)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Mỗi source gắn với tên sheet đích riêng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2,
+                "artifact": {
+                  "Jan": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  },
+                  "Feb": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S03",
+                        "2026-02-02",
+                        "South",
+                        "P01",
+                        3,
+                        100,
+                        300,
+                        "Pending",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-excel-m8",
+      "title": "Final Project - Automated Excel Reporting",
+      "description": "Pipeline làm sạch, phân tích và xuất báo cáo",
+      "lessons": [
+        {
+          "id": "python-excel-m8-l1",
+          "title": "Kiểm tra đầu vào",
+          "explanation": "Xác thực schema và khóa trước khi tính KPI. Trong dự án cuối, chỉ đơn Paid được đưa vào doanh thu đã thu.",
+          "exercises": [
+            {
+              "id": "python-excel-8-1-1",
+              "title": "Phát hiện đơn trùng",
+              "prompt": "Đọc Sales, kiểm tra OrderID trùng, trả số đơn trùng.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = int(df[\"OrderID\"].duplicated().sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Kiểm tra khóa chính, không kiểm tra toàn dòng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0,
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-8-1-2",
+              "title": "Kiểm tra tổng kiểm soát",
+              "prompt": "Trả boolean mọi Revenue đều bằng Qty*Price.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\nresult = bool(df[\"Revenue\"].eq(df[\"Qty\"] * df[\"Price\"]).all())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "all yêu cầu mọi dòng đều đúng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m8-l2",
+          "title": "Báo cáo thực hiện mục tiêu",
+          "explanation": "Tổng Revenue Paid theo Region rồi nối Targets. Cột achievement là số thực, không phải chuỗi phần trăm.",
+          "exercises": [
+            {
+              "id": "python-excel-8-2-1",
+              "title": "Mức đạt mục tiêu từng vùng",
+              "prompt": "Trả dictionary Revenue Paid/Target theo Region, mỗi tỷ lệ làm tròn 4 số.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ntargets = pd.read_excel(\"sales.xlsx\", sheet_name=\"Targets\").set_index(\"Region\")[\"Target\"]\npaid = df[df[\"Status\"].eq(\"Paid\")].groupby(\"Region\")[\"Revenue\"].sum()\nresult = (paid / targets).round(4).to_dict()",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Index Region giúp căn chỉnh tử số và mẫu số.",
+              "sheet": "Sales",
+              "expected": {
+                "value": {
+                  "Central": 0.75,
+                  "North": 0.8333,
+                  "South": 0.2857
+                },
+                "artifact": null
+              }
+            },
+            {
+              "id": "python-excel-8-2-2",
+              "title": "Khu vực cần ưu tiên",
+              "prompt": "Trả list Region có tỷ lệ đạt mục tiêu dưới 0.6, sắp A-Z.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\ntargets = pd.read_excel(\"sales.xlsx\", sheet_name=\"Targets\").set_index(\"Region\")[\"Target\"]\nratio = df[df[\"Status\"].eq(\"Paid\")].groupby(\"Region\")[\"Revenue\"].sum() / targets\nresult = sorted(ratio[ratio < 0.6].index.tolist())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Ngưỡng 0.6 tương đương 60%.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  "South"
+                ],
+                "artifact": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-excel-m8-l3",
+          "title": "Bàn giao pipeline hoàn chỉnh",
+          "explanation": "Đầu ra gồm Detail chứa đơn Paid và Summary tổng Revenue theo Region. Báo cáo phải đối soát tổng giữa hai sheet và có hàng tiêu đề cố định.",
+          "exercises": [
+            {
+              "id": "python-excel-8-3-1",
+              "title": "Xuất báo cáo cuối kỳ",
+              "prompt": "Tạo report.xlsx có Detail là các đơn Paid, Summary tổng Revenue Paid theo Region. Cố định A2 ở cả hai sheet; result là tổng Summary đọc lại.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\npaid = df[df[\"Status\"].eq(\"Paid\")]\nsummary = paid.groupby(\"Region\", as_index=False)[\"Revenue\"].sum()\nwith pd.ExcelWriter(\"report.xlsx\", engine=\"openpyxl\") as writer:\n    paid.to_excel(writer, sheet_name=\"Detail\", index=False)\n    summary.to_excel(writer, sheet_name=\"Summary\", index=False)\nwb = load_workbook(\"report.xlsx\")\nfor ws in wb:\n    ws.freeze_panes = \"A2\"\nwb.save(\"report.xlsx\")\nresult = int(pd.read_excel(\"report.xlsx\", sheet_name=\"Summary\")[\"Revenue\"].sum())",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Kết quả phải dựa trên file đã xuất, không chỉ biến trong bộ nhớ.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2000,
+                "artifact": {
+                  "Detail": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": "A2",
+                    "filter": null
+                  },
+                  "Summary": {
+                    "rows": [
+                      [
+                        "Region",
+                        "Revenue"
+                      ],
+                      [
+                        "Central",
+                        600
+                      ],
+                      [
+                        "North",
+                        1000
+                      ],
+                      [
+                        "South",
+                        400
+                      ]
+                    ],
+                    "freeze": "A2",
+                    "filter": null
+                  }
+                }
+              }
+            },
+            {
+              "id": "python-excel-8-3-2",
+              "title": "Đối soát hai sheet",
+              "prompt": "Tạo Detail và Summary từ đơn Paid rồi trả boolean tổng Revenue hai sheet bằng nhau sau khi đọc file.",
+              "solution": "df = pd.read_excel(\"sales.xlsx\", sheet_name=\"Sales\")\npaid = df[df[\"Status\"].eq(\"Paid\")]\nwith pd.ExcelWriter(\"report.xlsx\", engine=\"openpyxl\") as writer:\n    paid.to_excel(writer, sheet_name=\"Detail\", index=False)\n    paid.groupby(\"Region\", as_index=False)[\"Revenue\"].sum().to_excel(writer, sheet_name=\"Summary\", index=False)\na = pd.read_excel(\"report.xlsx\", sheet_name=\"Detail\")[\"Revenue\"].sum()\nb = pd.read_excel(\"report.xlsx\", sheet_name=\"Summary\")[\"Revenue\"].sum()\nresult = bool(a == b)",
+              "starter": "# pandas: pd · openpyxl: load_workbook · tham chiếu Excel: xl()\n# File mẫu: sales.xlsx, jan.xlsx, feb.xlsx\n\nresult = None\n",
+              "hint": "Đây là kiểm tra nhất quán giữa chi tiết và bảng tổng hợp.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": {
+                  "Detail": {
+                    "rows": [
+                      [
+                        "OrderID",
+                        "Date",
+                        "Region",
+                        "Product",
+                        "Qty",
+                        "Price",
+                        "Revenue",
+                        "Status",
+                        "Customer",
+                        "Channel"
+                      ],
+                      [
+                        "S01",
+                        "2026-01-05",
+                        "North",
+                        "P01",
+                        2,
+                        100,
+                        200,
+                        "Paid",
+                        "C01",
+                        "Web"
+                      ],
+                      [
+                        "S02",
+                        "2026-01-12",
+                        "North",
+                        "P02",
+                        1,
+                        300,
+                        300,
+                        "Paid",
+                        "C02",
+                        "Store"
+                      ],
+                      [
+                        "S04",
+                        "2026-02-10",
+                        "South",
+                        "P03",
+                        2,
+                        200,
+                        400,
+                        "Paid",
+                        "C03",
+                        "Store"
+                      ],
+                      [
+                        "S05",
+                        "2026-03-01",
+                        "North",
+                        "P01",
+                        5,
+                        100,
+                        500,
+                        "Paid",
+                        "C04",
+                        "Web"
+                      ],
+                      [
+                        "S07",
+                        "2026-03-11",
+                        "Central",
+                        "P03",
+                        1,
+                        200,
+                        200,
+                        "Paid",
+                        "C05",
+                        "Store"
+                      ],
+                      [
+                        "S08",
+                        "2026-03-20",
+                        "Central",
+                        "P01",
+                        4,
+                        100,
+                        400,
+                        "Paid",
+                        "C06",
+                        "Web"
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  },
+                  "Summary": {
+                    "rows": [
+                      [
+                        "Region",
+                        "Revenue"
+                      ],
+                      [
+                        "Central",
+                        600
+                      ],
+                      [
+                        "North",
+                        1000
+                      ],
+                      [
+                        "South",
+                        400
+                      ]
+                    ],
+                    "freeze": null,
+                    "filter": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,4 +8,6 @@ Canvas tạo ảnh trong trình duyệt, không thêm API hoặc tải dữ li�
 
 Kiểm thử `tests/leaderboard-share.spec.ts` xác minh quyền hiển thị, xem trước hai bảng và kích thước thực trong file PNG ở cả hai khổ.
 
-Poster dùng bố cục tập trung dữ liệu: tiêu đề và kỳ xếp hạng, một vùng nhấn cho người dẫn đầu, các vị trí tiếp theo theo hàng có avatar, tên và điểm. Giữ nền kem sáng và xanh lá của Tiệm Dứa; bỏ slogan, ngôi sao, vương miện, huy hiệu và các thẻ bo tròn lặp lại. Ghi thời điểm xuất theo giờ Việt Nam. Avatar được tải cho cả Top 10 với timeout và chữ cái thay thế nếu lỗi.
+Poster dùng nền kem, khối Top 1 xanh đậm chuyển sắc nhẹ với điểm nhấn vàng, avatar viền vàng và hai hàng hạng 2–3 có nền riêng. Quà tuần nằm trong dải màu kem vàng với biểu tượng vòng nguyệt quế. Bố cục tập trung dữ liệu: tiêu đề và kỳ xếp hạng, một vùng nhấn cho người dẫn đầu, các vị trí tiếp theo theo hàng có avatar, tên và điểm. Giữ nền kem sáng và xanh lá của Tiệm Dứa, dùng các đường tròn trang trí nhẹ ở ngoài vùng chữ. Ghi thời điểm xuất theo giờ Việt Nam. Avatar được tải cho cả Top 10 với timeout và chữ cái thay thế nếu lỗi.
+
+Bản concept Tiệm Dứa (đã triển khai production ngày 16/11/2026): mái hiên sọc xanh kem, bảng Top 1 viền gỗ, mascot dứa vẽ trực tiếp trên canvas, vương miện và lá trang trí avatar, huy chương hạng 2–3 và xu ở dải quà. Không thêm nội dung chữ; giữ bố cục và dữ liệu hiện có.

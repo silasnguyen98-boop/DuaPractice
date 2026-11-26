@@ -26,3 +26,8 @@
 /* Keep the introduction, prose and navigation on the same reading column. */
 .da101-shell .thinking-article > :is(.ai-doc-header,.ai-doc-section,.da101-lesson-bridge,.ai-doc-pagination,.theory-progress){width:100%;max-width:780px;box-sizing:border-box;margin-left:auto;margin-right:auto}
 .da101-shell .thinking-article :is(.ai-doc-header h1,.ai-doc-lead,.thinking-prose>p,.da101-case-reasoning>p){max-width:none;overflow-wrap:break-word}
+
+.da101-reading .da101-link-column {
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #86a987;
+}

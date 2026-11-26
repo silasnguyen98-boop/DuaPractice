@@ -6,8 +6,8 @@
       "color": "#fff9df",
       "center": "#e9b844",
       "growth": 4,
-      "price": 8,
-      "coins": 18,
+      "price": 500,
+      "coins": 902,
       "rare": false,
       "durationSeconds": 300
     },
@@ -17,8 +17,8 @@
       "color": "#ffc845",
       "center": "#795137",
       "growth": 5,
-      "price": 14,
-      "coins": 28,
+      "price": 1000,
+      "coins": 1808,
       "rare": false,
       "durationSeconds": 600
     },
@@ -28,8 +28,8 @@
       "color": "#f291a7",
       "center": "#ce557b",
       "growth": 6,
-      "price": 22,
-      "coins": 42,
+      "price": 2000,
+      "coins": 3633,
       "rare": false,
       "durationSeconds": 1200
     },
@@ -39,8 +39,8 @@
       "color": "#c5adf2",
       "center": "#f8dd8b",
       "growth": 7,
-      "price": 30,
-      "coins": 65,
+      "price": 4000,
+      "coins": 7350,
       "rare": true,
       "durationSeconds": 2700
     },
@@ -50,8 +50,8 @@
       "color": "#fa8ba9",
       "center": "#eabb6b",
       "growth": 8,
-      "price": 45,
-      "coins": 90,
+      "price": 6000,
+      "coins": 11100,
       "rare": false,
       "durationSeconds": 3600,
       "gardens": [
@@ -64,8 +64,8 @@
       "color": "#b99be9",
       "center": "#7953ab",
       "growth": 10,
-      "price": 70,
-      "coins": 140,
+      "price": 10000,
+      "coins": 19000,
       "rare": false,
       "durationSeconds": 7200,
       "gardens": [
@@ -78,8 +78,8 @@
       "color": "#8cc9f2",
       "center": "#817cc9",
       "growth": 12,
-      "price": 100,
-      "coins": 220,
+      "price": 18000,
+      "coins": 36000,
       "rare": false,
       "durationSeconds": 14400,
       "gardens": [
@@ -92,8 +92,8 @@
       "color": "#f2a8c2",
       "center": "#e8bf67",
       "growth": 16,
-      "price": 160,
-      "coins": 360,
+      "price": 30000,
+      "coins": 66000,
       "rare": false,
       "durationSeconds": 28800,
       "gardens": [
@@ -106,8 +106,8 @@
       "color": "#f7afcc",
       "center": "#f3cc62",
       "growth": 20,
-      "price": 240,
-      "coins": 550,
+      "price": 50000,
+      "coins": 120000,
       "rare": false,
       "durationSeconds": 43200,
       "gardens": [
@@ -121,8 +121,8 @@
       "color": "#74a854",
       "center": "#ef9a91",
       "growth": 14,
-      "price": 120,
-      "coins": 260,
+      "price": 25000,
+      "coins": 52500,
       "rare": false,
       "durationSeconds": 21600,
       "kind": "crop",
@@ -136,8 +136,8 @@
       "color": "#edc75e",
       "center": "#71994f",
       "growth": 18,
-      "price": 360,
-      "coins": 800,
+      "price": 80000,
+      "coins": 240000,
       "rare": false,
       "durationSeconds": 86400,
       "kind": "crop",
@@ -151,8 +151,8 @@
       "color": "#8bb56b",
       "center": "#aa8358",
       "growth": 24,
-      "price": 200,
-      "coins": 450,
+      "price": 40000,
+      "coins": 92000,
       "rare": false,
       "durationSeconds": 36000,
       "kind": "crop",
@@ -166,8 +166,8 @@
       "color": "#ce557b",
       "center": "#ffe3a1",
       "growth": 12,
-      "price": 240,
-      "coins": 440,
+      "price": 100000,
+      "coins": 220000,
       "rare": false,
       "durationSeconds": 28800,
       "garden": "valley"
@@ -178,8 +178,8 @@
       "color": "#9363b7",
       "center": "#e4c6f1",
       "growth": 16,
-      "price": 400,
-      "coins": 740,
+      "price": 150000,
+      "coins": 390000,
       "rare": false,
       "durationSeconds": 57600,
       "garden": "valley"
@@ -190,8 +190,8 @@
       "color": "#f2a4bb",
       "center": "#ffe7b1",
       "growth": 20,
-      "price": 600,
-      "coins": 1050,
+      "price": 250000,
+      "coins": 750000,
       "rare": false,
       "durationSeconds": 86400,
       "garden": "valley"
@@ -202,8 +202,8 @@
       "color": "#fff5e5",
       "center": "#d9af62",
       "growth": 20,
-      "price": 850,
-      "coins": 1480,
+      "price": 400000,
+      "coins": 1440000,
       "rare": false,
       "durationSeconds": 129600,
       "garden": "valley"
@@ -214,8 +214,8 @@
       "color": "#b99bdf",
       "center": "#f5df93",
       "growth": 20,
-      "price": 1100,
-      "coins": 1900,
+      "price": 600000,
+      "coins": 2520000,
       "rare": false,
       "durationSeconds": 172800,
       "garden": "valley"
@@ -226,8 +226,8 @@
       "color": "#9583d8",
       "center": "#f4d19a",
       "growth": 20,
-      "price": 1450,
-      "coins": 2500,
+      "price": 850000,
+      "coins": 4080000,
       "rare": false,
       "durationSeconds": 216000,
       "garden": "valley"
@@ -238,8 +238,8 @@
       "color": "#efc569",
       "center": "#aa7840",
       "growth": 20,
-      "price": 1800,
-      "coins": 3100,
+      "price": 1200000,
+      "coins": 6480000,
       "rare": false,
       "durationSeconds": 259200,
       "garden": "valley"
@@ -250,8 +250,8 @@
       "color": "#c6a1e2",
       "center": "#f5df9a",
       "growth": 30,
-      "price": 4500,
-      "coins": 7600,
+      "price": 1500000,
+      "coins": 9900000,
       "rare": false,
       "durationSeconds": 345600,
       "garden": "executive"
@@ -262,8 +262,8 @@
       "color": "#ce7486",
       "center": "#efd287",
       "growth": 30,
-      "price": 5500,
-      "coins": 9300,
+      "price": 2000000,
+      "coins": 14400000,
       "rare": false,
       "durationSeconds": 388800,
       "garden": "executive"
@@ -274,8 +274,8 @@
       "color": "#739a78",
       "center": "#e1c78b",
       "growth": 30,
-      "price": 6500,
-      "coins": 11000,
+      "price": 2500000,
+      "coins": 19500000,
       "rare": false,
       "durationSeconds": 432000,
       "garden": "executive"
@@ -286,8 +286,8 @@
       "color": "#86aca0",
       "center": "#e2c487",
       "growth": 30,
-      "price": 7500,
-      "coins": 12700,
+      "price": 3000000,
+      "coins": 27000000,
       "rare": false,
       "durationSeconds": 518400,
       "garden": "executive"
@@ -298,8 +298,8 @@
       "color": "#d891bf",
       "center": "#ffe5a1",
       "growth": 30,
-      "price": 8500,
-      "coins": 14400,
+      "price": 3500000,
+      "coins": 33600000,
       "rare": false,
       "durationSeconds": 561600,
       "garden": "executive"
@@ -310,8 +310,8 @@
       "color": "#edb3c9",
       "center": "#ebcf86",
       "growth": 30,
-      "price": 10000,
-      "coins": 17000,
+      "price": 4000000,
+      "coins": 43200000,
       "rare": false,
       "durationSeconds": 648000,
       "garden": "executive"
@@ -322,8 +322,8 @@
       "color": "#f0d3ed",
       "center": "#e7c770",
       "growth": 30,
-      "price": 18000,
-      "coins": 30000,
+      "price": 5000000,
+      "coins": 63000000,
       "rare": false,
       "durationSeconds": 777600,
       "garden": "heaven"
@@ -334,8 +334,8 @@
       "color": "#b9e6e8",
       "center": "#f7e6a8",
       "growth": 30,
-      "price": 21000,
-      "coins": 35000,
+      "price": 6000000,
+      "coins": 82800000,
       "rare": false,
       "durationSeconds": 864000,
       "garden": "heaven"
@@ -346,8 +346,8 @@
       "color": "#d7c169",
       "center": "#fff0b5",
       "growth": 30,
-      "price": 24000,
-      "coins": 40000,
+      "price": 7000000,
+      "coins": 105000000,
       "rare": false,
       "durationSeconds": 950400,
       "garden": "heaven"
@@ -358,8 +358,8 @@
       "color": "#ecbad0",
       "center": "#e4c686",
       "growth": 30,
-      "price": 28000,
-      "coins": 47000,
+      "price": 8000000,
+      "coins": 129600000,
       "rare": false,
       "durationSeconds": 1036800,
       "garden": "heaven"
@@ -370,8 +370,8 @@
       "color": "#85b9a8",
       "center": "#e0c778",
       "growth": 30,
-      "price": 32000,
-      "coins": 54000,
+      "price": 9000000,
+      "coins": 156600000,
       "rare": false,
       "durationSeconds": 1123200,
       "garden": "heaven"
@@ -382,8 +382,8 @@
       "color": "#b9b0e6",
       "center": "#fff0b5",
       "growth": 30,
-      "price": 36000,
-      "coins": 61000,
+      "price": 10000000,
+      "coins": 186000000,
       "rare": false,
       "durationSeconds": 1209600,
       "garden": "heaven"
@@ -393,25 +393,25 @@
     {
       "id": "pot",
       "name": "Chậu gốm giữ lửa",
-      "price": 40,
+      "price": 10000,
       "symbol": "🏺"
     },
     {
       "id": "fence",
       "name": "Hàng rào trắng",
-      "price": 30,
+      "price": 15000,
       "symbol": "🏡"
     },
     {
       "id": "butterfly",
       "name": "Bướm ghé vườn",
-      "price": 25,
+      "price": 8000,
       "symbol": "🦋"
     },
     {
       "id": "lantern",
       "name": "Đèn vườn nhỏ",
-      "price": 35,
+      "price": 12000,
       "symbol": "🏮"
     },
     {
@@ -425,23 +425,47 @@
   "settings": {
     "maxPlots": 40,
     "plotsPerArea": 40,
-    "maxAnimals": 16
+    "maxAnimals": 16,
+    "economyVersion": 2,
+    "plotPrices": [
+      {
+        "garden": "meadow",
+        "base": 2500,
+        "step": 750
+      },
+      {
+        "garden": "valley",
+        "base": 5000,
+        "step": 1500
+      },
+      {
+        "garden": "executive",
+        "base": 10000,
+        "step": 3000
+      },
+      {
+        "garden": "heaven",
+        "base": 20000,
+        "step": 6000
+      }
+    ],
+    "returnPolicyVersion": 1
   },
   "animals": [
     {
       "id": "chicken",
       "name": "Gà mái",
-      "price": 45,
+      "price": 5000,
       "durationSeconds": 1800,
-      "sellCoins": 70,
+      "sellCoins": 9125,
       "habitat": "land"
     },
     {
       "id": "rabbit",
       "name": "Thỏ trắng",
-      "price": 60,
+      "price": 8000,
       "durationSeconds": 2700,
-      "sellCoins": 95,
+      "sellCoins": 14700,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -450,9 +474,9 @@
     {
       "id": "duck",
       "name": "Vịt con",
-      "price": 70,
+      "price": 10000,
       "durationSeconds": 3600,
-      "sellCoins": 110,
+      "sellCoins": 18500,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -461,17 +485,17 @@
     {
       "id": "cow",
       "name": "Bò sữa",
-      "price": 180,
+      "price": 25000,
       "durationSeconds": 7200,
-      "sellCoins": 280,
+      "sellCoins": 47500,
       "habitat": "land"
     },
     {
       "id": "goldfish",
       "name": "Cá vàng",
-      "price": 55,
+      "price": 7000,
       "durationSeconds": 2400,
-      "sellCoins": 85,
+      "sellCoins": 12833,
       "habitat": "pond",
       "gardens": [
         "meadow"
@@ -480,9 +504,9 @@
     {
       "id": "koi",
       "name": "Cá chép Koi",
-      "price": 120,
+      "price": 22000,
       "durationSeconds": 5400,
-      "sellCoins": 185,
+      "sellCoins": 41250,
       "habitat": "pond",
       "gardens": [
         "meadow",
@@ -492,9 +516,9 @@
     {
       "id": "pig",
       "name": "Heo hồng",
-      "price": 95,
+      "price": 14000,
       "durationSeconds": 4200,
-      "sellCoins": 145,
+      "sellCoins": 26016,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -503,9 +527,9 @@
     {
       "id": "sheep",
       "name": "Cừu bông",
-      "price": 110,
+      "price": 18000,
       "durationSeconds": 4800,
-      "sellCoins": 170,
+      "sellCoins": 33600,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -514,9 +538,9 @@
     {
       "id": "cat",
       "name": "Mèo tam thể",
-      "price": 85,
+      "price": 12000,
       "durationSeconds": 3600,
-      "sellCoins": 130,
+      "sellCoins": 22200,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -525,9 +549,9 @@
     {
       "id": "snake",
       "name": "Rắn xanh",
-      "price": 90,
+      "price": 13000,
       "durationSeconds": 4200,
-      "sellCoins": 140,
+      "sellCoins": 24158,
       "habitat": "land",
       "gardens": [
         "meadow"
@@ -536,171 +560,171 @@
     {
       "id": "peacock",
       "name": "Công xanh",
-      "price": 800,
+      "price": 150000,
       "durationSeconds": 43200,
-      "sellCoins": 1250,
+      "sellCoins": 360000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "deer",
       "name": "Hươu sao",
-      "price": 1200,
+      "price": 250000,
       "durationSeconds": 86400,
-      "sellCoins": 1900,
+      "sellCoins": 750000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "fox",
       "name": "Cáo chiến lược",
-      "price": 1800,
+      "price": 400000,
       "durationSeconds": 129600,
-      "sellCoins": 2800,
+      "sellCoins": 1440000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "owl",
       "name": "Cú thông thái",
-      "price": 2400,
+      "price": 600000,
       "durationSeconds": 172800,
-      "sellCoins": 3700,
+      "sellCoins": 2520000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "bear",
       "name": "Gấu ấm áp",
-      "price": 3000,
+      "price": 800000,
       "durationSeconds": 216000,
-      "sellCoins": 4600,
+      "sellCoins": 3840000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "elephant",
       "name": "Voi vững vàng",
-      "price": 4800,
+      "price": 1500000,
       "durationSeconds": 345600,
-      "sellCoins": 7300,
+      "sellCoins": 9900000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "swan",
       "name": "Thiên nga thanh lịch",
-      "price": 3600,
+      "price": 1000000,
       "durationSeconds": 259200,
-      "sellCoins": 5500,
+      "sellCoins": 5400000,
       "habitat": "land",
       "garden": "valley"
     },
     {
       "id": "lionCEO",
       "name": "Sư tử Chủ tịch",
-      "price": 12000,
+      "price": 2000000,
       "durationSeconds": 432000,
-      "sellCoins": 18000,
+      "sellCoins": 15600000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "eagleCOO",
       "name": "Đại bàng Điều hành",
-      "price": 15000,
+      "price": 2500000,
       "durationSeconds": 518400,
-      "sellCoins": 22500,
+      "sellCoins": 22500000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "wolfCTO",
       "name": "Sói Công nghệ",
-      "price": 18000,
+      "price": 3000000,
       "durationSeconds": 604800,
-      "sellCoins": 27000,
+      "sellCoins": 30600000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "craneCFO",
       "name": "Hạc Tài chính",
-      "price": 21000,
+      "price": 3500000,
       "durationSeconds": 691200,
-      "sellCoins": 31500,
+      "sellCoins": 39900000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "pandaCPO",
       "name": "Gấu trúc Sản phẩm",
-      "price": 24000,
+      "price": 4000000,
       "durationSeconds": 777600,
-      "sellCoins": 36000,
+      "sellCoins": 50400000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "tortoiseCHRO",
       "name": "Rùa Nhân sự",
-      "price": 28000,
+      "price": 5000000,
       "durationSeconds": 864000,
-      "sellCoins": 42000,
+      "sellCoins": 69000000,
       "habitat": "land",
       "garden": "executive"
     },
     {
       "id": "heavenDragon",
       "name": "Thiên Long",
-      "price": 65000,
+      "price": 12000000,
       "durationSeconds": 1296000,
-      "sellCoins": 97500,
+      "sellCoins": 237600000,
       "habitat": "land",
       "garden": "heaven"
     },
     {
       "id": "heavenTiger",
       "name": "Bạch Hổ",
-      "price": 48000,
+      "price": 10000000,
       "durationSeconds": 1036800,
-      "sellCoins": 72000,
+      "sellCoins": 162000000,
       "habitat": "land",
       "garden": "heaven"
     },
     {
       "id": "heavenHorse",
       "name": "Thiên Mã",
-      "price": 55000,
+      "price": 9000000,
       "durationSeconds": 1123200,
-      "sellCoins": 82500,
+      "sellCoins": 156600000,
       "habitat": "land",
       "garden": "heaven"
     },
     {
       "id": "heavenGoat",
       "name": "Kim Dương",
-      "price": 42000,
+      "price": 8000000,
       "durationSeconds": 950400,
-      "sellCoins": 63000,
+      "sellCoins": 120000000,
       "habitat": "land",
       "garden": "heaven"
     },
     {
       "id": "heavenCat",
       "name": "Ngọc Miêu",
-      "price": 36000,
+      "price": 7000000,
       "durationSeconds": 907200,
-      "sellCoins": 54000,
+      "sellCoins": 100800000,
       "habitat": "land",
       "garden": "heaven"
     },
     {
       "id": "heavenRooster",
       "name": "Kim Kê",
-      "price": 32000,
+      "price": 6000000,
       "durationSeconds": 885600,
-      "sellCoins": 48000,
+      "sellCoins": 84600000,
       "habitat": "land",
       "garden": "heaven"
     }
@@ -717,24 +741,24 @@
     {
       "id": "valley",
       "name": "Thung lũng hoa",
-      "price": 5000,
-      "description": "10 loại cây và hoa, 10 vật nuôi; cá vàng và Koi bơi trong hồ, công xanh và hươu sao dạo trong sân.",
+      "price": 750000,
+      "description": "Hoa nở bên hồ, cá Koi bơi lội, công xanh và hươu sao dạo quanh vườn.",
       "image": "/images/garden/valley.svg",
       "previousGarden": "meadow"
     },
     {
       "id": "executive",
-      "name": "Đỉnh cao C-level",
-      "description": "Dinh thự trên đỉnh núi, nơi sáu lãnh đạo cùng chăm một khu vườn lớn.",
-      "price": 45000,
+      "name": "Đồi thông",
+      "description": "Thông xanh trên đồi cao, hoa nở bên lối nhỏ và những người bạn giữa thiên nhiên.",
+      "price": 3000000,
       "image": "/images/garden/executive.svg",
       "previousGarden": "valley"
     },
     {
       "id": "heaven",
-      "name": "Thiên đường hoàng kim",
-      "description": "Dinh thự giữa biển mây, sáu linh vật con giáp và khu vườn ngọc dát vàng.",
-      "price": 150000,
+      "name": "Vườn mây",
+      "description": "Khu vườn giữa biển mây, có hoa ngọc, cây quý và những linh vật cùng dạo chơi.",
+      "price": 12000000,
       "image": "/images/garden/heaven.svg",
       "previousGarden": "executive"
     }

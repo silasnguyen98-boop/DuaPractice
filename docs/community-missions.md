@@ -1,27 +1,17 @@
-# Nhiệm vụ cộng đồng — Threads (đã kết thúc)
+# Chia sẻ Threads — 100 suất mới
 
-Sự kiện Threads đóng nhận bài mới ngày 29/10/2026. Sự kiện hiện tại là feedback trải nghiệm, xem [feedback-event.md](feedback-event.md). Trang `/community/missions` chỉ hiển thị lịch sử; admin vẫn duyệt được bài đã gửi trong tab **Threads · Đã kết thúc**.
+Từ 16/11/2026, mở đợt Threads mới với **100 suất riêng**, mỗi bài được duyệt nhận 30 ngày Plus. Bài chờ duyệt và đã duyệt của đợt này giữ suất; trả bài bổ sung sẽ trả lại suất. Người đã được duyệt ở đợt trước không được nhận trùng, kể cả Plus cũ đã hết hạn. Bài cũ chờ duyệt tiếp tục được xử lý, không trừ hạn mức mới.
 
-- Trang nhiệm vụ: `/community/missions`. Lối vào tại mục sự kiện đã kết thúc. Các lối vào chính trên trang chủ, cộng đồng, menu tài khoản và nâng cấp đã chuyển sang feedback.
-- Duyệt bài tại `/admin?tab=community-missions`. Admin mở link, xác minh tác giả, nội dung trải nghiệm thật, ảnh chụp trên trang DUA Edu và tên DUA Edu trong bài. Không yêu cầu khen hoặc lượt tương tác.
-- Đợt đầu giới hạn 100 suất (hằng `limit` trong `server/community-missions.mjs`). Gửi thành công giữ suất; yêu cầu bổ sung trả suất. Người dùng có thể gửi lại nếu còn suất.
-- Plus được cấp 30 ngày từ lúc duyệt. Plus có thời hạn được cộng 30 ngày, Plus vĩnh viễn hoặc quyền Pro có sẵn được giữ nguyên. Pro/admin không được gửi yêu cầu mới.
-- Dữ liệu lưu trong SQLite `community_mission_claims`; mỗi tài khoản và URL bài đăng chỉ có một yêu cầu. Link `threads.net` và `threads.com` được chuẩn hóa. Không tự truy cập hay thu thập nội dung bài Threads.
-- Duyệt có kiểm tra phiên bản yêu cầu, không cấp lặp khi bấm duyệt lại; ghi nhật ký admin và thông báo cá nhân. Trả bài cần lý do, được hiển thị cho người gửi.
-- Plus có thời hạn lưu ở `users.plus_expires_at`, kiểm tra khi xác thực/quyền truy cập, tự chuyển về Free khi hết hạn. Admin cấp gói trực tiếp sẽ thay thế thời hạn cũ. Cơ sở dữ liệu được bổ sung bảng/cột khi auth server khởi động.
+Migration thêm campaign_id mặc định legacy cho tất cả bài cũ; bài mới mang threads-20261116. Lịch sử, thời hạn Plus và quyền Pro/Plus cũ được giữ nguyên. Gửi bài và duyệt dùng transaction; mỗi tài khoản/link chỉ có một yêu cầu; gửi lại/duyệt lại không cộng thưởng hai lần.
 
-Kiểm tra với Node 24:
+Banner /events, thẻ cộng đồng, trang nâng cấp và /missions?tab=events&mission=threads đều chuyển sang Threads. Trên banner và quầy sự kiện hiện số người đã nhận từ đợt cũ, avatar và tên; có danh sách đầy đủ tên/avatar/ngày nhận. Mọi con số lấy từ API thật, chỉ tính bài approved và tài khoản không bị khóa; không dùng tổng Plus mua hoặc thưởng feedback. API công khai không trả email, ID hay link bài của người khác.
 
-```sh
-node --test --test-isolation=none server/community-missions.test.mjs server/plus-membership.test.mjs server/gift-campaigns.test.mjs
-npx playwright test tests/community-missions.spec.ts
-npm run build
-```
+Link Threads hỗ trợ /@ten/post/ID và /share/TOKEN trên threads.net/threads.com, chuẩn hóa HTTPS và bỏ tracking; không tự truy cập bài đăng. Bài được admin kiểm tra trước khi cấp thưởng.
 
-## Danh sách nhận thưởng
+Sự kiện feedback nhận tới 30 ngày Plus đã đóng trên website; các link công khai không mời điền form nữa, trang cũ chuyển thành thông tin lưu trữ. Admin vẫn có thể đối chiếu các phản hồi đã gửi và cấp phần thưởng cũ; không xóa hoặc thu hồi phần thưởng đã cấp.
 
-Trang nhiệm vụ hiển thị tối đa 10 người được duyệt gần nhất (tên, avatar, ngày nhận), ẩn mục khi chưa có người nhận. API công khai không trả email, ID, link bài hay thời hạn tài khoản của người nhận; tài khoản bị khóa không xuất hiện. Admin xem danh sách đầy đủ qua bộ lọc “Đã nhận thưởng”, có email, ngày duyệt và thời hạn phần thưởng đã cấp. Danh sách chỉ tính nhiệm vụ Threads này, không liệt kê các tài khoản được cấp Plus bằng cách khác.
+## Hướng dẫn cho người mới (bản local tiếp theo)
 
-Chương trình bắt đầu ngày 22/10/2026 và kết thúc lúc 22:37:18 ngày 29/10/2026 (Asia/Ho_Chi_Minh), sớm hơn lịch dự kiến ban đầu. API chặn yêu cầu mới ngoài thời gian này; admin vẫn có thể duyệt bài đã gửi trong đợt.
+Quầy sự kiện đổi sang nội dung cho người tham gia: nhận 30 ngày Plus, giải thích quà, ba bước trải nghiệm → đăng Threads → gửi link. Chỉ hiển thị số suất quà còn lại; bỏ các thống kê quản trị, thông báo về migration/hạn mức cũ và câu Pro/admin. Người đã có quyền Plus trong gói hiện tại nhận thông điệp thân thiện; điều kiện tham gia nằm trong mục có thể mở xem. Giữ bằng chứng nhận thưởng từ dữ liệu thật. Đã triển khai phiên bản này lên production ngày 16/11/2026; xem event-first-production-20261116.md.
 
-Link gửi bài hỗ trợ cả `/@tên/post/ID` và link rút gọn `/share/TOKEN` trên `threads.com`/`threads.net` (có hoặc không `www`). Chuẩn hóa sang `https://www.threads.com`, bỏ query theo dõi, fragment và dấu `/` cuối; token chia sẻ được giữ nguyên. Không tự tải hay đi theo URL người dùng nhập. Link được lưu cho BTC mở kiểm tra trong quy trình duyệt hiện có; vẫn giới hạn HTTPS, tên miền và đường dẫn hợp lệ. Kiểm thử có gửi link share qua API, duyệt/cấp Plus, chống trùng cùng token và gửi từ form mobile.
+Khối người đã nhận đợt trước được đưa lên ngay sau lời mời tham gia, trước hướng dẫn: số người, avatar, tên và danh sách đầy đủ. Preview được nạp bản chụp dữ liệu người nhận công khai từ API production (chỉ tên/avatar/ngày nhận và số lượng); không dùng claim, email hay quyền tài khoản production. Dữ liệu tài khoản và giao dịch trong preview vẫn là RAM giả lập. Lời giới thiệu mới gợi lại một bài học hay/một lần tự gỡ bài khó, mời kể hành trình trên Threads và nói rõ nhận Plus sau khi duyệt.

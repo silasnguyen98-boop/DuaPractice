@@ -20,11 +20,11 @@ export const courseIntroductions:Record<string,CourseIntroduction> = {
  'Dưa sẽ có những yêu cầu khá quen, đôi lúc hơi sốt ruột; Dừa phải tìm cách trả lời dễ hiểu mà vẫn giữ đúng điều số liệu cho phép. Đi cùng các bạn ấy, mình sẽ đọc chỉ số, so sánh, phân biệt quan sát với nguyên nhân và xem một đề xuất cần những điều kiện nào.',
  'Bạn có thể liên hệ từng bài với một báo cáo từng gặp ở chỗ làm. Nếu chỉ nhớ một câu hỏi, hãy giữ câu “mình cần biết thêm gì trước khi quyết định?”. Không cần biến mọi cuộc trao đổi thành bài phân tích dài; mình chỉ muốn mỗi quyết định có cơ sở rõ hơn một chút.'
  ]},
- 'theory/growth-analytics':{title:'Hiểu người dùng để biết nên cải thiện điều gì',paragraphs:[
- 'Website có thêm người truy cập nhưng đơn hàng vẫn như cũ. Ứng dụng có nhiều tài khoản mới, nhưng ít người quay lại. Đây là những tình huống mình sẽ cùng bạn tìm hiểu trong lớp Growth Analytics, tức phân tích dữ liệu tăng trưởng.',
- 'Bạn sẽ lần theo từng bước của người dùng: họ đến từ đâu, có bắt đầu sử dụng không, có quay lại và mua hàng không. Mỗi bước giúp mình trả lời một câu hỏi, thay vì chỉ nhìn xem con số tổng tăng hay giảm.',
- 'Lớp học đi từ các khái niệm cơ bản đến cách đọc bảng số liệu, tính tỷ lệ và tìm việc cần kiểm tra tiếp. Những thuật ngữ tiếng Anh sẽ được giải thích cùng ví dụ. Bạn không cần biết lập trình để theo học.',
- 'Các tình huống đều dùng dữ liệu giả lập. Mình sẽ cùng tính và giải thích từng bước, nhưng không coi một tỷ lệ là mức chuẩn cho mọi doanh nghiệp. Sau mỗi bài, điều bạn cần mang theo là cách đọc đúng con số và biết cần hỏi thêm gì trước khi quyết định.'
+ 'theory/growth-analytics':{title:'Người ghé đông hơn, sao người mua lại ít đi?',paragraphs:[
+ 'Trong buổi họp đầu tuần, sếp Dưa muốn tăng tiền quảng cáo vì website có thêm nhiều người ghé. Dừa nhìn xuống dòng người mua và thấy con số đang giảm. Chuyện gì xảy ra, và có nên chi thêm không?',
+ 'Bạn sẽ theo Dừa, Data Analyst của một công ty bán đồ gia dụng, tìm câu trả lời qua 24 bài. Có lúc phải đối chiếu đơn hàng, có lúc xem khách dừng ở bước nào, rồi theo họ tới lần mua tiếp và tính số tiền còn lại sau chi phí.',
+ 'Mỗi bài có một bảng nhỏ để cùng đọc và tính. Các từ như Activation, funnel, Retention hay A/B test được giữ bằng tiếng Anh và giải thích ngay trong tình huống. Bạn không cần biết lập trình để bắt đầu.',
+ 'Số liệu đều là giả lập. Một vài nhóm khách được theo tiếp qua nhiều bài; có những bảng chỉ là ví dụ riêng và được ghi rõ. Bạn sẽ gặp lại báo cáo đầu khóa ở bài 22, còn cohort A của bài 3 trở lại ở bài 23. Mục tiêu là đọc được báo cáo và biết hỏi tiếp điều gì trước khi quyết định.'
  ]},
  'theory/data-mindset':{title:'Chậm lại một nhịp trước một kết luận rất nhanh',paragraphs:[
  'Có những nhận định nghe hợp lý đến mức mình gần như không muốn hỏi thêm. Chiến dịch vừa chạy thì doanh thu tăng; một nhóm có tỷ lệ thấp hơn nên có vẻ làm chưa tốt. Chính ở những lúc câu chuyện có vẻ quá rõ ấy, tư duy phân tích lại đáng được dùng nhất.',

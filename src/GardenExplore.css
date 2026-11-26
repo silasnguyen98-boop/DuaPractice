@@ -1,0 +1,243 @@
+.garden-explore-shell{position:relative;height:calc(100dvh - 64px);min-height:420px;overflow:hidden;background:#a9ce81}
+.garden-explore-shell .garden-world-viewport{height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-behavior:auto;touch-action:pan-x pan-y}
+.garden-explore-shell .garden-world-viewport::-webkit-scrollbar{display:none}
+.garden-explore-shell .garden-world-canvas{width:2400px;min-width:2400px;min-height:1700px}
+.garden-explore-shell .garden-main.garden-reference-world{width:2400px;min-height:1700px;box-sizing:border-box}
+.garden-explore-shell>.garden-play-hud{position:absolute;inset:12px 144px auto 12px;z-index:45;padding:0;gap:10px;pointer-events:none}
+.garden-explore-shell>.garden-play-hud>*{pointer-events:auto}
+.garden-explore-shell>.garden-play-hud button{border-width:1px;border-bottom-width:2px;border-color:#cedcbb;border-radius:15px;background:#fffdf0ed;box-shadow:0 4px 15px #334e2920}
+.garden-explore-shell .garden-play-hud .garden-player-card{min-width:190px;max-width:240px;gap:10px;padding:7px 12px 7px 7px}
+.garden-explore-shell .garden-player-avatar{width:40px;height:40px;border-width:1px}
+.garden-explore-shell .garden-player-card strong{font-size:16px}.garden-explore-shell .garden-player-card small{font-size:9px}
+.garden-explore-shell .garden-resource-add{width:20px;height:20px;border-width:1px}.garden-explore-shell .garden-resource-add svg{width:13px;height:13px}
+.garden-explore-shell .garden-play-menu{gap:6px;padding:0}.garden-explore-shell .garden-play-menu button{width:40px;height:43px}.garden-explore-shell .garden-play-menu svg{width:20px;height:20px}
+.garden-explore-shell>.garden-current-world{position:absolute;left:12px;top:86px;transform:none;width:210px;min-height:48px;padding:6px 8px;border:1px solid #b8c99a;border-radius:14px;background:#fffdf0ed;z-index:42;gap:7px}
+.garden-explore-shell>.garden-current-world .garden-current-world-preview{width:36px;height:36px;border-radius:9px}
+.garden-explore-shell>.garden-current-world strong{font-size:12px}.garden-explore-shell>.garden-current-world small{font-size:7px}
+.garden-explore-shell>.garden-current-world .garden-current-world-action{font-size:0;min-height:30px;padding:0 5px;border:0;border-radius:8px;background:#e9efdd;color:#6c8654}
+.garden-explore-controls{position:absolute;left:16px;bottom:18px;z-index:42;display:flex;align-items:flex-start;flex-direction:column;gap:8px;pointer-events:auto;color:#637c50}
+.garden-explore-controls>button{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #becda5;border-radius:13px;background:#fffdf0ed;color:#6b8258;box-shadow:0 4px 15px #344d2820;font:inherit;font-size:11px;cursor:pointer}
+.garden-explore-controls>button.is-following{background:#e7efda}
+.garden-walk-pad{display:grid;grid-template-columns:repeat(3,32px);gap:4px;padding:7px;border-radius:16px;background:#fffdf0d9;border:1px solid #d5dfc6;box-shadow:0 3px 15px #344d2810}
+.garden-walk-pad button{width:32px;height:32px;display:grid;place-items:center;background:#f6f8ed;border:1px solid #d6e0c6;border-radius:10px;color:#789363;cursor:pointer}
+.garden-walk-pad button:first-child{grid-column:2}.garden-walk-pad button:nth-child(2){grid-column:1;grid-row:2}.garden-walk-pad button:nth-child(3){grid-column:2;grid-row:2}.garden-walk-pad button:nth-child(4){grid-column:3;grid-row:2}
+.garden-explore-controls small{font-size:10px;text-shadow:0 1px 4px #fffef3}
+.garden-buddy.is-controlled{left:0;top:0;width:0;height:0;z-index:20;will-change:transform;--buddy-distance:0px}
+.garden-buddy.is-controlled .garden-buddy-traveler{animation:none;transform:translate(-50%,-91%);width:88px;height:88px}
+.garden-buddy.is-controlled .garden-buddy-traveler .pet-body{animation:none}
+.garden-buddy.is-controlled.is-walking .garden-buddy-traveler .pet-body{animation:pet-waddle .5s ease-in-out infinite}
+.garden-buddy.is-controlled .garden-buddy-name{font-size:11px}
+.garden-buddy.is-controlled .garden-buddy-gift{position:absolute;bottom:105px;left:0;transform:translateX(-50%);width:230px;max-width:none;font-size:11px;text-align:center}
+.garden-reference-world.has-walk-target:after{content:'';position:absolute;pointer-events:none;z-index:19;left:var(--garden-destination-x);top:var(--garden-destination-y);width:22px;height:12px;border:2px solid #fff8c9;border-radius:50%;box-shadow:0 0 0 4px #6e9c4e50;transform:translate(-50%,-50%);animation:garden-walk-target .9s ease-out both}
+@keyframes garden-walk-target{from{opacity:1;scale:.8}to{opacity:0;scale:1.6}}
+@media(prefers-reduced-motion:reduce){.garden-buddy.is-controlled.is-walking .pet-body{animation:none!important}}
+
+@media(max-width:800px){.garden-explore-shell>.garden-play-hud{inset:8px 8px auto 8px;gap:6px;flex-wrap:wrap}.garden-explore-shell .garden-play-hud .garden-player-card{min-width:145px;max-width:180px;padding:6px}.garden-explore-shell .garden-player-card small{max-width:110px}.garden-explore-shell .garden-player-avatar{width:30px;height:30px}.garden-explore-shell .garden-player-card strong{font-size:13px}.garden-explore-shell .garden-play-menu{margin-left:auto}.garden-explore-shell .garden-play-menu button{width:33px;height:33px}.garden-explore-shell>.garden-current-world{top:115px;left:8px;width:165px;min-height:42px}.garden-explore-controls{left:10px;bottom:12px}.garden-explore-controls small{max-width:170px;line-height:1.5}}
+.garden-explore-shell .garden-reference-world .garden-area-bar{margin-top:640px}
+.garden-explore-shell .garden-player-card>span:last-child{min-width:0;width:100%;overflow:hidden}
+.garden-explore-shell .garden-player-card progress{width:100%;max-width:100%}
+/* Place the actual field below the painted horizon, independent of old area selectors. */
+.garden-explore-shell .garden-reference-world .garden-v2-content{padding-top:680px}
+/* One flat world-space grid: owned, expansion and locked cells share geometry. */
+.garden-explore-shell .garden-reference-world .garden-field.garden-field-single{padding-top:0}
+.garden-explore-shell .garden-reference-world .garden-yard .garden-field-grid{width:980px;max-width:none;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:76px;gap:14px;align-items:stretch;margin:0 auto;padding:24px 0 100px;transform:none;transform-origin:center;box-sizing:border-box}
+.garden-explore-shell .garden-reference-world .garden-tile,.garden-explore-shell .garden-reference-world .garden-locked-tile{box-sizing:border-box;width:100%;height:76px;min-height:0;min-width:0;margin:0;padding:0;border-radius:12px;transform:none}
+.garden-explore-shell .garden-reference-world .garden-tile-earth{position:absolute;inset:0;width:auto;height:auto;box-sizing:border-box;transform:none;border-radius:12px}
+
+/* Edge tool handle, expanded only while choosing a tool. */
+.garden-reference-world .garden-toolbox.is-collapsible{position:fixed;inset:50% 6px auto auto;transform:translateY(-35%);width:46px;height:auto;max-height:none;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;z-index:48}
+.garden-tools-toggle{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:46px;min-height:66px;padding:9px 4px;box-sizing:border-box;border:1px solid #b9cba6;border-radius:16px 5px 5px 16px;background:#fffdf0ed;color:#607e4c;box-shadow:0 3px 15px #3a542826;font:inherit;cursor:pointer}
+.garden-tools-toggle small{font-size:8px;line-height:1.4;font-weight:650}
+.garden-tools-toggle[aria-expanded=true]{background:#e4eed7;border-color:#8fae76}
+.garden-toolbox-panel[hidden]{display:none!important}
+.garden-toolbox-panel{position:absolute;right:54px;top:50%;transform:translateY(-50%);box-sizing:border-box;width:244px;max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px;border:1px solid #d2dfc4;border-radius:20px;background:#fffdf5;box-shadow:0 10px 35px #29432326;animation:garden-tools-open .15s ease-out}
+.garden-tools-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.garden-tools-heading .garden-toolbox-title{margin:0;font-size:10px;letter-spacing:1.5px}
+.garden-tools-heading>button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#f0f4e9;color:#829372;cursor:pointer}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-play-dock{grid-template-columns:1fr 1fr;gap:8px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-play-dock button,.garden-reference-world .garden-toolbox.is-collapsible .garden-play-dock button:first-child{height:76px;min-height:76px;gap:5px;padding:10px 4px;font-size:11px;border-radius:13px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-play-dock button:first-child{padding-top:23px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-play-dock button>svg{width:23px;height:23px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-tool-hint{display:none}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-bulk-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:12px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-bulk-actions button{min-height:58px;padding:7px 4px;font-size:10px;border-radius:12px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-bulk-actions small{font-size:9px}
+.garden-reference-world .garden-toolbox.is-collapsible .garden-bulk-fee-note{font-size:9px;margin:10px 0 0}
+.garden-tools-toggle:focus-visible,.garden-tools-heading>button:focus-visible{outline:2px solid #72985a;outline-offset:3px}
+@keyframes garden-tools-open{from{opacity:0;translate:8px 0}to{opacity:1;translate:0 0}}
+@media(max-width:600px){.garden-reference-world .garden-toolbox.is-collapsible{right:4px;top:50%;width:42px}.garden-tools-toggle{width:42px;min-height:62px}.garden-toolbox-panel{right:49px;width:min(244px,calc(100vw - 64px));padding:12px}}
+@media(max-height:500px){.garden-toolbox-panel{max-height:calc(100dvh - 110px)}}
+@media(prefers-reduced-motion:reduce){.garden-toolbox-panel{animation:none}}
+@media(min-width:801px){.garden-explore-shell>.garden-play-hud{right:68px}}
+.garden-reference-world .garden-toolbox.is-collapsible{top:calc(50% + 35px)}
+@media(max-height:500px){.garden-toolbox-panel{max-height:calc(100dvh - 160px)}}
+/* Persistent category label makes the edge tab recognizable as a menu. */
+.garden-reference-world .garden-toolbox.is-collapsible{width:72px}
+.garden-tools-toggle{width:72px;min-height:82px;gap:4px;padding:10px 5px;border-radius:17px 5px 5px 17px;border-color:#8eac72;background:#fffdef;box-shadow:0 4px 16px #3a54282b}
+.garden-tools-toggle-icon{display:flex;align-items:center;justify-content:center;gap:4px}
+.garden-tools-toggle strong{font-size:11px;line-height:1.3;font-weight:750}
+.garden-tools-toggle small{font-size:9px;font-weight:500;color:#8a9b78}
+.garden-toolbox-panel{right:80px;width:min(244px,calc(100vw - 96px))}
+.garden-tools-discover{position:absolute;right:82px;top:50%;transform:translateY(-50%);box-sizing:border-box;width:200px;padding:12px 14px;border:1px solid #c1d1a8;border-radius:15px;background:#fffdf0;color:#62794d;box-shadow:0 6px 22px #344b2324;text-align:left;pointer-events:none}
+.garden-tools-discover:after{content:'';position:absolute;right:-5px;top:calc(50% - 5px);width:8px;height:8px;transform:rotate(-45deg);background:#fffdf0;border-right:1px solid #c1d1a8;border-bottom:1px solid #c1d1a8}
+.garden-tools-discover strong{font-size:12px}.garden-tools-discover p{font-size:11px;line-height:1.6;margin:5px 0 0;color:#879673}
+.has-hint .garden-tools-toggle{animation:garden-tools-nudge 1.3s ease-in-out 2}
+@keyframes garden-tools-nudge{50%{box-shadow:0 0 0 5px #eaf5cc99,0 4px 16px #3a54282b}}
+@media(prefers-reduced-motion:reduce){.has-hint .garden-tools-toggle{animation:none}}
+.garden-toolbox-panel{width:min(244px,calc(100vw - 120px))}
+/* Player identity and world picker share one small HUD surface. */
+.garden-player-hud{width:224px;flex-shrink:0;min-width:0;border:1px solid #d4dfc5;border-radius:17px;background:#fffdf1f2;box-shadow:0 4px 18px #34522a18;overflow:hidden;color:#496542}
+.garden-explore-shell .garden-player-hud .garden-player-card{display:flex;align-items:center;width:100%;min-width:0;max-width:none;gap:9px;padding:10px;border:0;border-radius:0;background:none;box-shadow:none;text-align:left}
+.garden-explore-shell .garden-player-hud .garden-player-avatar{width:36px;height:36px;border:0;background:#e7f0db}
+.garden-explore-shell .garden-player-hud .garden-player-summary{display:grid;gap:5px;min-width:0;width:100%;overflow:hidden}
+.garden-player-identity{display:flex;align-items:center;gap:6px;min-width:0}
+.garden-explore-shell .garden-player-hud .garden-player-identity strong{flex:1;min-width:0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#45613f}
+.garden-player-identity b{flex-shrink:0;padding:3px 5px;border-radius:6px;background:#e8efdc;color:#809366;font-size:9px;font-weight:650;line-height:1.3}
+.garden-explore-shell .garden-player-hud progress{display:block;appearance:none;height:4px;border:0;background:#e5ebdc;border-radius:10px;overflow:hidden;width:100%;max-width:100%}
+.garden-player-hud progress::-webkit-progress-bar{background:#e5ebdc}.garden-player-hud progress::-webkit-progress-value{background:#92b579;border:0;border-radius:10px}.garden-player-hud progress::-moz-progress-bar{background:#92b579;border:0;border-radius:10px}
+.garden-explore-shell .garden-player-hud .garden-player-summary>small{font-size:9px;line-height:1.2;color:#9aa58b;max-width:none}
+.garden-explore-shell .garden-player-hud .garden-hud-world{display:flex;align-items:center;gap:7px;width:100%;min-height:31px;padding:6px 10px;border:0;border-top:1px solid #e7ecdf;border-radius:0;background:none;box-shadow:none;color:#7c9068;font:inherit;font-size:11px;cursor:pointer;text-align:left}
+.garden-hud-world>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.garden-player-hud button:hover{background:#eff4e6!important}.garden-player-hud button:focus-visible{outline:2px solid #8dab74;outline-offset:-3px}
+@media(max-width:800px){.garden-player-hud{width:160px;border-radius:14px}.garden-explore-shell .garden-player-hud .garden-player-card{padding:8px;gap:7px}.garden-explore-shell .garden-player-hud .garden-player-avatar{width:29px;height:29px}.garden-explore-shell .garden-player-hud .garden-player-identity strong{font-size:10px}.garden-player-identity b{font-size:8px;padding:2px 4px}.garden-explore-shell .garden-player-hud .garden-player-summary{gap:4px}.garden-explore-shell .garden-player-hud .garden-player-summary>small{font-size:8px}.garden-explore-shell .garden-player-hud .garden-hud-world{min-height:29px;padding:5px 9px;font-size:10px}}
+/* Keeper uses a fixed foot anchor in world space, beside the arrival clearing. */
+.garden-explore-shell .garden-main.garden-reference-world>.garden-keeper-trigger.is-world-npc{position:absolute;inset:660px auto auto 46%;width:90px;height:116px;transform:translate(-50%,-100%);z-index:18;margin:0;padding:0;border:0;background:none;overflow:visible;isolation:isolate}
+.garden-keeper-trigger.is-world-npc .garden-keeper-sprite{display:block;width:90px;height:116px;transform-origin:50% 96%;animation:garden-keeper-breathe 3.4s ease-in-out infinite;will-change:transform}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-character{display:block;width:90px;height:116px;max-width:none;filter:drop-shadow(0 2px 1px #526b3518)}
+.garden-keeper-ground{position:absolute;z-index:-1;left:50%;bottom:0;width:58px;height:10px;transform:translateX(-50%);background:#556b3a25;border-radius:50%;filter:blur(1px)}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-name{position:absolute;left:50%;top:-18px;bottom:auto;transform:translateX(-50%);display:block;padding:0;border:0;border-radius:0;background:none;color:#567343;font-size:11px;line-height:1.4;font-weight:700;text-shadow:0 1px 3px #fff8dd}
+.garden-keeper-action{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;white-space:nowrap;padding:4px 8px;border:1px solid #c3d2ae;border-radius:10px;background:#fffdf0de;color:#80936b;font-size:9px;font-weight:600;line-height:1.4}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-bubble{display:flex;left:50%;right:auto;bottom:calc(100% + 28px);width:190px;box-sizing:border-box;transform:translateX(-50%);padding:9px 11px;border:1px solid #d9d9b8;border-radius:13px;background:#fffdf0;color:#84946c;font-size:10px;line-height:1.6;white-space:normal;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;pointer-events:none}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-bubble:after{left:calc(50% - 4px);right:auto;bottom:-5px;transform:rotate(45deg);background:#fffdf0;border-color:#d9d9b8}
+.garden-keeper-trigger.is-world-npc:hover .garden-keeper-sprite,.garden-keeper-trigger.is-world-npc:focus-visible .garden-keeper-sprite{animation:garden-keeper-hello .8s ease-in-out infinite}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc:is(:hover,:focus-visible,.is-greeting) .garden-keeper-bubble{opacity:1;visibility:visible}
+.garden-keeper-trigger.is-world-npc.is-greeting .garden-keeper-sprite{animation:garden-keeper-greet .4s ease-in-out}
+.garden-keeper-greet-spark{position:absolute;right:-3px;top:25px;font-size:17px;color:#dec16f;opacity:0;transform:scale(.7);pointer-events:none}
+.garden-keeper-trigger.is-world-npc:is(:hover,:focus-visible,.is-greeting) .garden-keeper-greet-spark{animation:garden-keeper-spark 1s ease-in-out infinite}
+.garden-keeper-trigger.is-world-npc:is(.is-paused,.is-offscreen,.is-tab-hidden) *{animation-play-state:paused!important}
+@keyframes garden-keeper-breathe{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.012,1.025) rotate(1deg)}}
+@keyframes garden-keeper-hello{0%,100%{transform:rotate(-3deg) scaleY(1)}50%{transform:rotate(3deg) scaleY(1.03)}}
+@keyframes garden-keeper-greet{0%,100%{transform:scaleY(1)}45%{transform:scale(1.04,.94) rotate(-4deg)}}
+@keyframes garden-keeper-spark{0%,100%{opacity:.2;transform:scale(.8) rotate(-15deg)}50%{opacity:1;transform:scale(1.15) rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){.garden-keeper-trigger.is-world-npc .garden-keeper-sprite,.garden-keeper-trigger.is-world-npc .garden-keeper-greet-spark{animation:none!important}.garden-keeper-trigger.is-world-npc:is(:hover,:focus-visible) .garden-keeper-greet-spark{opacity:1}}
+
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-bubble{transform:translateX(calc(-50% + var(--keeper-bubble-shift,0px)))}
+.garden-explore-shell .garden-keeper-trigger.is-world-npc .garden-keeper-bubble:after{left:calc(50% - 4px - var(--keeper-bubble-shift,0px))}
+
+/* Keep the large world inside the available page width. */
+.garden-shell{min-width:0;max-width:100%;overflow-x:clip}
+.garden-explore-shell{width:100%;max-width:100%;min-width:0;contain:inline-size}
+.garden-explore-shell .garden-world-viewport{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+
+.garden-view-modes{display:grid;gap:4px;padding:5px;background:#fffdf3f5;border:1px solid #b4c79f;border-radius:17px;box-shadow:0 4px 16px #344d2826;width:174px;box-sizing:border-box}
+.garden-view-modes button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:9px 10px;border:1px solid transparent;border-radius:12px;background:transparent;color:#526b42;text-align:left;cursor:pointer;font:inherit}
+.garden-view-modes button>svg{flex-shrink:0}
+.garden-view-modes button>span{display:grid;gap:4px}
+.garden-view-modes button strong{font-size:13px;font-weight:750;line-height:1.2}
+.garden-explore-controls .garden-view-modes button small{font-size:10px;line-height:1.3;text-shadow:none;color:#657b54}
+.garden-view-modes button.is-active{background:#e4efd7;border-color:#9ebd82;color:#345c2b;box-shadow:inset 3px 0 #608c45}
+.garden-view-modes button:hover{background:#edf3e5}
+.garden-view-modes button:focus-visible{outline:2px solid #4e793c;outline-offset:1px}
+@media(max-width:600px){.garden-view-modes{width:155px}.garden-view-modes button{min-height:49px;padding:7px 8px;gap:8px}.garden-view-modes button strong{font-size:12px}.garden-explore-controls .garden-view-modes button small{font-size:9px}}
+
+
+/* The farm fills the space below the actual navigation, including tablet sizes. */
+.garden-shell:has(.garden-explore-shell){display:flex;flex-direction:column;box-sizing:border-box;height:100dvh;min-height:0}
+.garden-shell>.garden-explore-shell{flex:1 1 0%;min-height:0;height:auto!important;isolation:isolate;z-index:0}
+@media(max-width:700px){
+ .garden-shell .garden-explore-shell>.garden-play-hud{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:start;gap:8px;inset:8px 8px auto;padding:0}
+ .garden-explore-shell>.garden-play-hud>.garden-player-hud{grid-column:1;grid-row:1;width:100%;min-width:0;max-width:220px;box-sizing:border-box}
+ .garden-explore-shell>.garden-play-hud .garden-player-hud .garden-player-card{min-width:0;box-sizing:border-box}
+ .garden-explore-shell>.garden-play-hud>.garden-play-menu{grid-column:2;grid-row:1;display:flex;gap:4px;margin:0;padding:0;align-self:start}
+ .garden-explore-shell>.garden-play-hud>.garden-play-menu button{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:13px}
+ .garden-explore-shell .garden-reference-world .garden-toolbox.is-collapsible{position:fixed;right:4px;top:50%;width:56px}
+ .garden-explore-shell .garden-tools-toggle{width:56px;min-height:72px;padding:8px 4px}
+ .garden-explore-shell .garden-tools-discover{right:64px;max-width:calc(100vw - 80px);width:180px;padding:10px 12px}
+ .garden-explore-shell .garden-toolbox-panel{right:64px;width:min(244px,calc(100vw - 76px));max-height:calc(100dvh - 180px)}
+ .garden-explore-shell .garden-explore-controls{bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100% - 80px)}
+ .garden-explore-shell .garden-travel-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:8px;right:8px;width:auto;max-width:none;transform:none;gap:2px}
+ .garden-explore-shell .garden-travel-dock .garden-travel-item{min-width:0;width:100%;padding-inline:2px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+}
+@media(max-height:600px) and (max-width:1000px){
+ .garden-explore-shell .garden-tools-discover{display:none}
+ .garden-explore-shell .garden-explore-controls{bottom:calc(88px + env(safe-area-inset-bottom));left:8px}
+ .garden-explore-shell .garden-view-modes{display:flex;width:auto;max-width:calc(100vw - 80px);gap:4px}
+ .garden-explore-shell .garden-view-modes button{width:auto;min-height:44px;padding:7px;gap:5px}
+ .garden-explore-shell .garden-view-modes button small,.garden-explore-shell .garden-walk-pad,.garden-explore-controls>small{display:none}
+ .garden-explore-shell .garden-toolbox-panel{max-height:calc(100dvh - 130px)}
+}
+@media(max-height:600px) and (max-width:1000px){
+ body:has(.garden-explore-shell) .world-chat{right:92px;bottom:100px}
+ body:has(.garden-explore-shell) .world-chat-toggle{justify-content:center;width:44px;height:44px;padding:10px;box-sizing:border-box}
+ body:has(.garden-explore-shell) .world-chat-toggle>strong,body:has(.garden-explore-shell) .world-chat-toggle>span{display:none}
+ body:has(.garden-explore-shell) .world-chat-panel{position:fixed;top:120px;bottom:150px;right:12px;width:min(350px,calc(100vw - 24px));height:auto;max-height:none;margin:0}
+}
+
+/* Reserve space for controls, leaving the field itself free of floating buttons. */
+@media(max-width:700px),(max-width:1000px) and (max-height:600px){
+ html body .garden-shell>.garden-explore-shell{display:grid;grid-template-rows:62px minmax(0,1fr) 64px calc(72px + env(safe-area-inset-bottom));gap:0;background:#b4d393}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud{position:relative;inset:auto;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:46px;align-items:center;gap:6px 8px;padding:8px;margin:0;min-width:0;background:#eef5df;border-bottom:1px solid #bdcfa8;z-index:45}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud>.garden-player-hud{grid-row:1;grid-column:1;min-width:0;width:100%;height:46px;max-width:none;box-sizing:border-box;box-shadow:none;border-radius:12px}
+ html body .garden-explore-shell>.garden-play-hud .garden-player-hud .garden-player-card{height:44px;min-height:44px;padding:5px 7px;box-sizing:border-box}
+ html body .garden-explore-shell>.garden-play-hud .garden-player-hud .garden-player-identity strong{font-size:11px}
+ html body .garden-explore-shell>.garden-play-hud .garden-player-summary>small,html body .garden-explore-shell>.garden-play-hud .garden-player-summary>progress,html body .garden-explore-shell>.garden-play-hud .garden-hud-world{display:none}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud>.garden-play-menu{grid-row:1;grid-column:2;gap:4px;align-self:center}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud>.garden-play-menu button{width:44px;height:44px;min-width:44px;min-height:44px}
+ html body .garden-shell .garden-explore-shell>.garden-world-viewport{grid-row:2;min-height:0;height:100%;width:100%;touch-action:pan-x pan-y}
+ html body .garden-shell .garden-explore-shell>.garden-explore-controls{position:relative;inset:auto;transform:none;grid-row:3;display:flex;flex-direction:row;align-items:center;gap:5px;box-sizing:border-box;height:64px;width:calc(100% - 76px);max-width:none;margin:0;padding:8px;background:transparent;z-index:46}
+ html body .garden-explore-shell .garden-view-modes{display:flex;align-items:center;width:auto;min-width:0;gap:4px;padding:3px;border-radius:13px;box-shadow:none}
+ html body .garden-explore-shell .garden-view-modes button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;width:auto;gap:5px;padding:6px 8px;box-sizing:border-box}
+ html body .garden-explore-shell .garden-view-modes button strong{font-size:10px;white-space:nowrap}
+ html body .garden-explore-shell .garden-view-modes button>svg{width:17px;height:17px}
+ html body .garden-explore-shell .garden-view-modes button small,html body .garden-explore-shell .garden-explore-controls>small,html body .garden-explore-shell .garden-walk-pad{display:none}
+ html body .garden-explore-shell .garden-explore-controls>button{flex-shrink:0;width:44px;min-height:44px;padding:10px;box-sizing:border-box;justify-content:center}
+ html body .garden-explore-shell .garden-explore-controls>button>span{display:none}
+ html body .garden-explore-shell .garden-reference-world .garden-toolbox.is-collapsible{position:fixed;inset:auto 8px calc(80px + env(safe-area-inset-bottom)) auto;transform:none;width:56px;padding:0;z-index:48}
+ html body .garden-explore-shell .garden-tools-toggle{height:56px;min-height:56px;width:56px;box-sizing:border-box;padding:5px;gap:1px;border-radius:12px}
+ html body .garden-explore-shell .garden-tools-toggle strong{font-size:9px}html body .garden-explore-shell .garden-tools-toggle small{font-size:8px}
+ html body .garden-explore-shell .garden-tools-discover{display:none}
+ html body .garden-explore-shell .garden-toolbox-panel{top:auto;bottom:calc(100% + 8px);right:0;transform:none;width:min(280px,calc(100vw - 16px));max-height:calc(100dvh - 240px);box-sizing:border-box;border-radius:16px}
+ html body .garden-explore-shell .garden-toolbox-panel .garden-play-dock button{min-height:56px;height:56px}
+ html body .garden-shell .garden-explore-shell>.garden-travel-dock{position:relative;inset:auto;grid-row:4;transform:none;width:auto;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0 8px calc(8px + env(safe-area-inset-bottom));padding:4px;align-self:stretch;box-sizing:border-box;border-radius:16px;z-index:46}
+ html body .garden-explore-shell .garden-travel-dock .garden-travel-item{height:54px;min-height:54px;min-width:0;padding:4px 2px;gap:3px;white-space:normal;text-align:center;font-size:9px;box-sizing:border-box}
+ html body:has(.garden-explore-shell) .world-chat{position:fixed;inset:121px 8px auto auto;z-index:80}
+ html body:has(.garden-explore-shell) .world-chat-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:8px;box-sizing:border-box}
+ html body:has(.garden-explore-shell) .world-chat-toggle>strong,body:has(.garden-explore-shell) .world-chat-toggle>span{display:none}
+ html body:has(.garden-explore-shell) .world-chat-toggle>b{position:absolute;top:-4px;right:-3px}
+ html body:has(.garden-explore-shell) .world-chat-panel{position:fixed;inset:172px 8px 150px auto;width:min(350px,calc(100vw - 16px));height:auto;max-height:none;margin:0}
+}
+/* Landscape phones keep one compact header and one bottom control rail. */
+@media(orientation:landscape) and (max-width:1000px) and (max-height:600px){
+ html body .garden-shell .app-navigation.navigation-refresh{height:61px;box-sizing:border-box;z-index:200}
+ html body .garden-shell .app-navigation.navigation-refresh .navigation-primary{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 52px;gap:4px;padding:8px 12px;min-height:60px;box-sizing:border-box;align-content:start;background:inherit}
+ html body .garden-shell .navigation-refresh .navigation-brand{grid-column:1;grid-row:1;border:0;margin:0;padding:0}
+ html body .garden-shell .navigation-refresh .navigation-account-actions{display:contents}
+ html body .garden-shell .navigation-refresh .notification-bell{grid-column:2;grid-row:1}
+ html body .garden-shell .navigation-refresh .notification-trigger{width:44px;height:44px;padding:11px}
+ html body .garden-shell .navigation-refresh :is(.auth-account,.auth-nav-login){grid-column:3;grid-row:1;justify-self:center}
+ html body .garden-shell .navigation-refresh .auth-account>summary{min-width:44px;min-height:44px;display:grid;place-items:center;box-sizing:border-box}
+ html body .garden-shell .navigation-refresh .class-mobile-menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:4;grid-row:1;min-height:44px;width:52px;padding:3px;font-size:10px}
+ html body .garden-shell .navigation-refresh .navigation-primary>.navigation-courses,html body .garden-shell .navigation-refresh .garden-map-return-link{display:none}
+ html body .garden-shell .app-navigation.navigation-refresh .navigation-primary>.section-switch{display:none;grid-column:1/-1;grid-row:2;padding:8px 0}
+ html body .garden-shell .app-navigation.navigation-refresh.is-menu-open .navigation-primary>.section-switch{display:flex}
+ html body .garden-shell .navigation-refresh .navigation-primary .navigation-study-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ html body .garden-shell .app-navigation.navigation-refresh .navigation-mobile-tools{display:none;grid-column:1/-1;grid-row:3;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0}
+ html body .garden-shell .app-navigation.navigation-refresh.is-menu-open .navigation-mobile-tools{display:grid}
+ html body .garden-shell .navigation-refresh .navigation-play-shortcuts{grid-column:1/-1;display:flex;justify-content:center;gap:16px;border:0}
+ html body .garden-shell .navigation-refresh.is-menu-open .navigation-primary{max-height:100dvh;overflow-y:auto;box-shadow:0 12px 24px #18351e26}
+ html body .garden-shell .garden-explore-shell{grid-template-rows:60px minmax(0,1fr) calc(72px + env(safe-area-inset-bottom))}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud{grid-template-columns:minmax(120px,1fr) auto;grid-template-rows:46px;padding:7px 8px;gap:8px}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud>.garden-player-hud{grid-column:1;grid-row:1}
+ html body .garden-shell .garden-explore-shell>.garden-play-hud>.garden-play-menu{grid-column:2;grid-row:1}
+ html body .garden-shell .garden-explore-shell>.garden-explore-controls{grid-row:3;width:196px;height:64px;padding:8px}
+ html body .garden-shell .garden-explore-shell>.garden-travel-dock{position:absolute;inset:auto 8px 0 268px;margin-bottom:calc(8px + env(safe-area-inset-bottom));height:64px}
+ html body .garden-explore-shell .garden-view-modes button{padding:6px;gap:3px}
+ html body .garden-explore-shell .garden-view-modes button strong{font-size:9px}
+ html body .garden-explore-shell .garden-reference-world .garden-toolbox.is-collapsible{inset:auto auto calc(16px + env(safe-area-inset-bottom)) 204px}
+ html body .garden-explore-shell .garden-toolbox-panel{max-height:calc(100dvh - 150px)}
+ html body:has(.garden-explore-shell) .world-chat{top:71px;right:156px}
+ html body:has(.garden-explore-shell) .world-chat-panel{top:130px;bottom:85px}
+}
+@media(orientation:landscape) and (max-width:1000px) and (max-height:600px){
+ html body .garden-explore-shell .garden-view-modes button>svg{display:none}
+}

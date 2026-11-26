@@ -1,8 +1,9 @@
-export type LearningRoute = { memberId?:string; claimToken?:string; elearningCourse?: string; section: 'gifts' | 'events' | 'shop' | 'world' | 'arena' | 'member' | 'feedback' | 'missions' | 'claim' | 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'excel' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'data-storytelling' | 'business-thinking' | 'kpi-metrics' | 'cv-portfolio-da' | 'da-interview-intern' | 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'sql-banking-fraud' | 'sql-banking-debt-collection' | 'sql-digital-banking' | 'sql-credit' | 'sql-retail-banking' | 'sql-product' | 'sql-marketing' | 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
+export type LearningRoute = { memberId?:string; claimToken?:string; elearningCourse?: string; section: 'pet-room' | 'team-battle' | 'gifts' | 'events' | 'shop' | 'world' | 'arena' | 'member' | 'feedback' | 'missions' | 'claim' | 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'excel' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'data-storytelling' | 'business-thinking' | 'kpi-metrics' | 'cv-portfolio-da' | 'da-interview-intern' | 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'excel-functions' | 'python-excel' | 'sql-banking-fraud' | 'sql-banking-debt-collection' | 'sql-digital-banking' | 'sql-credit' | 'sql-retail-banking' | 'sql-product' | 'sql-marketing' | 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
 export const defaultRoute: LearningRoute = { section: 'home', language: 'python' }
 
 
 export function normalizeRoute(route: LearningRoute): LearningRoute {
+  if(route.section==='practice'&&(route.practiceCourse==='excel-functions'||route.practiceCourse==='python-excel')){const language=route.practiceCourse==='excel-functions'?'excel':'python';return route.language===language?route:normalizeRoute({...route,practiceCourse:undefined})}
   if(route.section==='knowledge'&&route.language==='data-mindset')return normalizeRoute({...route,language:'data-driven'})
   if (route.theoryCourse && (route.section !== 'knowledge' || (['data-storytelling','business-thinking','kpi-metrics','cv-portfolio-da','da-interview-intern','domain-knowledge','data-driven-marketing','financial-analytics','banking-analytics','ecommerce-analytics','operations-analytics','product-analytics'].includes(route.theoryCourse) ? route.language !== 'da101' : route.theoryCourse === 'applied-math' ? route.language !== 'statistics' : route.theoryCourse === 'sql-advanced' ? route.language !== 'sql' : route.language !== 'python'))) return normalizeRoute({ ...route, theoryCourse: undefined })
   if (route.section === 'certification' && route.guide?.startsWith('hackerrank-sql') && route.language !== 'sql') return { ...route, language: 'sql' }
@@ -15,21 +16,24 @@ export function normalizeRoute(route: LearningRoute): LearningRoute {
 export function routePath(route: LearningRoute): string {
   const normalized = normalizeRoute(route)
   const { section, language } = normalized
+  if(section==='practice'&&(normalized.practiceCourse==='excel-functions'||normalized.practiceCourse==='python-excel'))return `/practice/${normalized.practiceCourse}`
   if (section === 'knowledge' && normalized.theoryCourse) return `/theory/${normalized.theoryCourse}`
   if (section === 'elearning') return normalized.elearningCourse ? `/elearning/${normalized.elearningCourse}` : '/elearning'
   if (section === 'member') return `/members/${normalized.memberId??''}`
   if (section === 'feedback') return '/community/feedback'
-  if (section === 'missions') return '/community/missions'
+  if (section === 'missions') return '/missions'
   if (section === 'claim') return `/claim/${normalized.claimToken??''}`
   if (section === 'gifts') return '/gifts'
   if (section === 'upgrade') return '/upgrade'
   if (section === 'events') return '/events'
+  if (section === 'pet-room') return '/tiem-tra-dua'
   if (section === 'shop') return '/shop'
   if (section === 'world') return '/world'
   if (section === 'garden') return '/garden'
   if (section === 'profile') return '/profile'
   if (section === 'home') return '/'
   if (section === 'arena') return '/arena'
+  if (section === 'team-battle') return '/team-battle'
   if (section === 'practice' && language === 'sql' && route.practiceCourse && ['sql-banking-fraud','sql-banking-debt-collection','sql-digital-banking','sql-advanced','sql-marketing','sql-product','sql-retail-banking','sql-credit'].includes(route.practiceCourse)) return `/practice/${route.practiceCourse}`
   if (section === 'practice' && language === 'python' && route.practiceCourse && !['sql-banking-fraud','sql-banking-debt-collection','sql-digital-banking','sql-advanced','sql-marketing','sql-product','sql-retail-banking','sql-credit'].includes(route.practiceCourse)) return `/practice/${route.practiceCourse}`
   if (section === 'practice-library') return '/practice'
@@ -41,9 +45,12 @@ export function routePath(route: LearningRoute): string {
 }
 
 export function parseRoute(pathname: string): LearningRoute {
+  const excelLab=/^\/practice\/(excel-functions|python-excel)\/?$/.exec(pathname)
+  if(excelLab)return normalizeRoute({section:'practice',language:excelLab[1]==='excel-functions'?'excel':'python',practiceCourse:excelLab[1] as 'excel-functions'|'python-excel'})
   const member=/^\/members\/([A-Za-z0-9_-]{1,128})\/?$/.exec(pathname)
   if(member)return {section:'member',language:'python',memberId:member[1]}
   if (/^\/community\/feedback\/?$/.test(pathname)) return {section:'feedback',language:'python'}
+  if (/^\/missions\/?$/.test(pathname)) return {section:'missions',language:'python'}
   if (/^\/community\/missions\/?$/.test(pathname)) return {section:'missions',language:'python'}
   const claim=/^\/claim\/([A-Za-z0-9_-]{1,128})\/?$/.exec(pathname)
   if(claim)return {section:'claim',language:'python',claimToken:claim[1]}
@@ -81,7 +88,8 @@ export function parseRoute(pathname: string): LearningRoute {
   if (/^\/theory\/?$/.test(pathname)) return { section: 'library', language: 'python' }
   const guide = /^\/certification\/(python|sql|power-bi|ai|google-sheets|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics)\/guide\/(hackerrank-sql-advanced|hackerrank-sql|power-bi|tableau|datacamp|google-data|ibm|google-advanced)\/?$/.exec(pathname)
   if (guide) return normalizeRoute({ section: 'certification', language: guide[1] as LearningRoute['language'], guide: guide[2] })
-  const general = /^\/(gifts|events|shop|world|arena|garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
+  if (/^\/tiem-tra-dua\/?$/.test(pathname)) return { section: 'pet-room', language: 'python' }
+  const general = /^\/(pet-room|team-battle|gifts|events|shop|world|arena|garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
   if (general) return { section: general[1] as LearningRoute['section'], language: 'python' }
   const match = /^\/(theory|practice|certification)(?:\/(python|sql|power-bi|ai|google-sheets|excel|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics))?\/?$/.exec(pathname)
   if (!match) return defaultRoute

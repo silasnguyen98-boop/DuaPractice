@@ -1,0 +1,19 @@
+# Khôi phục trạng thái đăng nhập khi kết nối lỗi — 17/11/2026
+
+Trạng thái: đã triển khai production ngày 17/11/2026.
+
+AuthProvider trước đây xóa user và configured khi GET /api/auth/session lỗi mạng, HTTP lỗi hoặc vượt timeout 10 giây. Vì kiểm tra định kỳ mỗi phút và khi quay lại tab, lỗi kết nối tạm thời có thể khiến giao diện chuyển sang chưa đăng nhập dù cookie/phiên máy chủ vẫn còn. Đây là cơ chế gây mất trạng thái đã xác nhận từ code; chưa kết luận nguyên nhân máy chủ/đường truyền chậm 5–10 phút theo phản ánh.
+
+Bản sửa giữ trạng thái đã xác nhận gần nhất khi kết nối lỗi. Phản hồi phiên thành công với user=null, /api/auth/access trả 401 và đăng xuất vẫn xóa tài khoản. Quyền thao tác tiếp tục được máy chủ kiểm tra độc lập. Các sự kiện focus/visibility/pageshow/đồng bộ tab dùng chung một request đang chạy. Request cũ không được khôi phục tài khoản sau đăng xuất. Sau lỗi có thêm một lần thử sau 15 giây khi tab hiển thị và có mạng; vẫn giữ kiểm tra mỗi phút, và kiểm tra ngay khi nhận sự kiện online.
+
+Kiểm chứng: TypeScript đạt; kiểm thử trình duyệt riêng cho network error, HTTP 503, timeout 10 giây, gộp request, phiên hết hạn, access 401 và phản hồi muộn sau logout đều đạt. Kiểm thử dùng phiên giả lập, không tác động tài khoản production.
+
+Kiểm thử bổ sung tự phục hồi sau lỗi lúc mở trang cũng đạt: tổng cộng 8 bài. Full npm run build thành công. Để không phát hành các tính năng khác còn trong workspace, image production được tạo từ image web đang chạy, chỉ thay AuthProvider bằng hàm được biên dịch từ source đã kiểm thử. Đổi URL các asset phụ thuộc; giữ asset cũ cho tab đã mở. 65 tệp có SHA256 khớp manifest. Kiểm tra trình duyệt trên ứng viên và trên https://duaedu.net đạt: giữ tài khoản khi network/503, gộp yêu cầu, xóa phiên khi server xác nhận, Google login URL, roadmap và link Facebook ở 1440/390/320px, không lỗi JS/asset. Mọi ghi API trong phép thử đều bị chặn, không tạo phiên/tài khoản thật.
+
+Image web mới: dua-datalab:auth-recovery-20261117, đồng thời tag production, ID e5f0dc8db43a. Rollback: tag dua-datalab:before-auth-recovery-20261117 về production và recreate riêng web bằng compose.production.yaml --no-build --no-deps. Backend image không đổi. Auth từng unhealthy, CPU gần 100%; đã restart riêng auth cùng image và volume. Kiểm tra cuối: web/auth healthy; API công khai session 200 trong 2,96 giây, health 200 trong 2 giây, session qua loopback 200 trong 0,85 giây. CPU auth một mẫu sau restart khoảng 23%; không xem đây là chứng minh đã xử lý dứt điểm nguyên nhân nghẽn. Google discovery công khai từ container trả 200 trong 423 ms tại một lần kiểm tra. Phép đo Python từng nhận HTTPError; phép đo curl tiếp theo nêu trên thành công.
+
+Dọn tài nguyên: dừng 9 container preview, giữ container và dữ liệu. Xóa 85 nhóm image DUA mà mọi tag đều cũ hơn 10/11 và không được bất kỳ container chạy/dừng nào tham chiếu; không force-delete image hay prune volume. Build cache prune cũ hơn 24 giờ không thu hồi thêm dung lượng. Proxy duadata-nginx có log 6,6 GB không xoay; thêm json-file max-size=10m/max-file=3 trong /home/ubuntu/Duadata/docker-compose.yml và recreate riêng nginx sau khi kiểm tra cấu hình. Log cũ bị xóa khi recreate. Ổ đĩa từ 83% (16 GB trống) xuống 69% (30 GB trống); RAM khả dụng từ khoảng 2,8 lên 3,5 GiB ở mẫu đo sau build. Không xóa DB, volume hay dữ liệu học viên.
+
+Bật Inspector trên auth đã bị duyệt tự động từ chối vì rủi ro lộ trạng thái chạy; không thực hiện và không tìm cách bật gián tiếp. Chẩn đoán tiếp bằng chỉ số tiến trình, health và log.
+
+Artifacts: /tmp/dua-auth-recovery-production-20261117 gồm baseline-image.txt, prepare.cjs, manifest.json, web, full-build.log, image-build.log, candidate-check.log, live-check.log, deployed-file-verification.log, cleanup-images.json và cleanup-images-result.log. Container ứng viên đã được gỡ sau kiểm chứng. Cấu hình proxy trước sửa nằm trong proxy-compose-before.yml, giữ tại máy chủ.

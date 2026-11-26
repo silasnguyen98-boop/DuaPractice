@@ -3,6 +3,8 @@ export type ThinkingLessonDetail = {
   worked: { title: string; text: string }
   pitfall: string
   table: { columns: string[]; rows: string[][]; caption: string }
+  tableGuide?: string
+  deepDive?: {title:string;text:string}
   conclusion: string
 }
 
@@ -842,14 +844,14 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
   },
   "growth-01": {
     "explanation": {
-      "title": "Nhiều người đến hơn, nhưng họ có sử dụng sản phẩm không?",
-      "text": "Hãy hình dung nhóm marketing báo rằng có nhiều người vào website hơn. Cùng lúc đó, nhóm bán hàng lại thấy số người mua không tăng. Cả hai báo cáo đều có thể đúng: có thêm người đến chưa chắc đã có thêm người muốn mua. Growth Analytics giúp bạn nối các bước này lại. Người dùng biết đến sản phẩm từ đâu? Họ có làm điều mà sản phẩm hướng tới không? Họ có quay lại và trả tiền không? Mỗi câu hỏi cần một con số phù hợp để trả lời.\n\nVới website bán hàng, bạn có thể theo dõi mua hàng và mua lại. Với ứng dụng học tập, bạn có thể theo dõi việc hoàn thành bài học. Hệ thống có thể dễ ghi nhận một lần mở ứng dụng, nhưng riêng thao tác đó chưa cho biết người dùng đã học được gì."
+      "title": "Người ghé đông hơn, cửa hàng đã bán tốt hơn chưa?",
+      "text": "Users là số người website nhận diện được trong kỳ; Buyers là những người có ít nhất một đơn đã thanh toán. Còn traffic nói về hoạt động truy cập. Khi sếp nói traffic tăng, Dừa vẫn phải hỏi đang nhìn Users, Sessions hay một số khác.\n\nTrong bảng này, Buyer Conversion Rate = Buyers/Users. Có thể đọc là: cứ 100 người ghé website thì có khoảng bao nhiêu người mua? Tỷ lệ giúp so hai kỳ đông ít khác nhau; số Buyers cho biết thực tế cửa hàng có bao nhiêu người mua."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Trước hết, tính tỷ lệ người mua ở từng kỳ. Kỳ trước: 200 / 10.000 × 100% = 2%. Kỳ sau: 200 / 15.000 × 100% ≈ 1,33%. Số người dùng tăng 50%, nhưng tỷ lệ mua giảm khoảng 0,67 điểm phần trăm.\n\nKết quả này chưa cho biết website bị lỗi. Có thể nhóm người đến thêm chỉ muốn đọc thông tin hoặc chưa có nhu cầu mua. Bạn cần xem riêng từng nguồn truy cập và từng loại thiết bị, rồi kiểm tra khách dừng ở bước nào trong quá trình mua.\n\nNếu người đến thêm không phù hợp với sản phẩm, chỉ sửa trang thanh toán có thể chưa giúp có thêm khách mua."
+      "title": "Đọc lại báo cáo cùng Dừa",
+      "text": "Bước 1: Dừa nhìn hai dòng số lượng trước. Users tăng thêm 5.000, nhưng Buyers giảm 50. Nếu chỉ đọc dòng đầu, nhóm sẽ bỏ qua phần đáng lo ở dòng thứ hai.\n\nBước 2: tính tỷ lệ mua của từng kỳ. Kỳ A: 500/10.000 = 5%. Kỳ B: 450/15.000 = 3%. Nghĩa là trước đây khoảng 5 trên 100 người ghé đã mua, kỳ sau chỉ còn 3.\n\nBước 3: tính mức thay đổi để nói cho rõ. Users tăng 5.000/10.000 = 50%; Buyers giảm 50/500 = 10%. Từ 5% xuống 3% là giảm 2 percentage points. Đây khác với phần trăm giảm tương đối, (3% - 5%)/5% = -40%.\n\nBước 4: Dừa ghi ba khả năng cần tìm hiểu: nguồn khách đổi, luồng mua có vấn đề hoặc cách ghi số đã đổi. Để phân biệt, cần bảng Users và Buyers theo nguồn, thiết bị, cùng số người đi qua từng bước mua. Bảng tổng hiện tại chưa trả lời được phần đó."
     },
-    "pitfall": "Một con số tăng chưa đủ để gọi là tăng trưởng tốt. Hãy xem người dùng có làm điều mang lại ích lợi cho họ và doanh nghiệp không, rồi xem cần bao nhiêu chi phí để có kết quả đó.",
+    "pitfall": "Thêm traffic có thể là tín hiệu tốt, nhưng chưa đủ để quyết định tăng chi. Trong bảng này, người mua đang giảm; cần giải thích được phần đó.",
     "table": {
       "columns": [
         "Chỉ tiêu",
@@ -858,72 +860,74 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Người dùng duy nhất",
+          "Users",
           "10000",
           "15000"
         ],
         [
-          "Người mua",
-          "200",
-          "200"
+          "Buyers",
+          "500",
+          "450"
         ],
         [
-          "Tỷ lệ mua",
-          "2%",
-          "1,33%"
+          "Buyer Conversion Rate",
+          "5%",
+          "3%"
         ]
       ],
-      "caption": "Cùng cửa sổ chuyển đổi và cùng định nghĩa người dùng"
+      "caption": "Website kỳ A/B: cùng cách đếm người và thời hạn mua. Dùng lại ở bài 22."
     },
-    "conclusion": "Website có thêm 5.000 người dùng nhưng không có thêm người mua. Bước tiếp theo là tìm hiểu người đến thêm từ đâu và họ làm gì trên website. Nhờ vậy, nhóm có cơ sở chọn giữa cải thiện cách thu hút khách và cải thiện quá trình mua hàng."
+    "conclusion": "“Người ghé tăng 50%, nhưng người mua giảm 10%. Em muốn xem thêm nguồn khách và các bước mua trước khi đề xuất chi thêm.” Báo cáo hiện tại cho Dừa lý do để đặt câu hỏi, chưa cho câu trả lời về nguyên nhân.",
+    "tableGuide": "Mỗi cột là một kỳ báo cáo dài bằng nhau. Users là số người website nhận diện được; Buyers là số người có ít nhất một đơn đã thanh toán. Một người mua nhiều đơn vẫn chỉ tính một Buyer. Hãy đọc hai dòng này trước khi nhìn dòng phần trăm."
   },
   "growth-02": {
     "explanation": {
-      "title": "Bắt đầu từ việc cần giải quyết, rồi mới phân công",
-      "text": "Tên vị trí không giống nhau ở mọi doanh nghiệp. Có nơi Data Analyst làm cả phân tích tăng trưởng. Có nơi Growth Analyst cũng phải làm sạch dữ liệu và xây báo cáo. Vì vậy, hãy đọc công việc cụ thể thay vì chỉ nhìn tên chức danh. Người phân tích thường cần hỏi nhiều bộ phận. Nhóm sản phẩm giải thích cách người dùng sử dụng ứng dụng. Nhóm kỹ thuật kiểm tra hệ thống có ghi đủ thao tác không. Marketing giải thích người dùng đến từ đâu, còn tài chính giúp xác nhận chi phí.\n\nChẳng hạn, nếu marketing gọi người mới truy cập là “khách mới”, còn bán hàng chỉ gọi người mua lần đầu là “khách mới”, hai bên cần thống nhất cách gọi trước khi so báo cáo."
+      "title": "Chia việc thế nào để cuối tuần ghép được báo cáo?",
+      "text": "“Em phân tích website nhé” chưa đủ để bắt đầu. Dừa cần biết sếp đang muốn quyết định chuyện gì và trước buổi họp phải có những gì. Ở đây là kiểm tra người mua giảm, rồi chọn chỗ đáng xem trước khi tăng ngân sách.\n\nDeliverable là thứ được bàn giao sau công việc. Có thể là bảng đối chiếu Buyers với đơn thanh toán, bảng các bước mua hoặc ghi chú nêu phát hiện và việc cần kiểm tra. Người nhận phải đọc được và dùng tiếp được, không chỉ biết rằng nhóm đã “phân tích xong”."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Giả sử ít người mới hoàn thành bài đầu. Bảng minh họa chia công việc thành bốn phần: thống nhất cách tính hoàn thành bài, kiểm tra dữ liệu, tìm bước nhiều người dừng lại và đề xuất thay đổi.\n\nMột người có thể làm nhiều phần. Tuy vậy, mỗi phần vẫn cần có kết quả rõ ràng để kiểm tra. Biểu đồ đẹp không giúp ích nhiều nếu nhóm chưa thống nhất thế nào là hoàn thành bài.\n\nKhi đọc bản mô tả công việc, thường viết tắt là JD, hãy xem công ty cần người làm báo cáo, tìm cơ hội cải thiện sản phẩm hay tổ chức thử nghiệm. Những ví dụ trong bài giúp bạn hiểu phạm vi công việc; chúng không phải quy định chung về tuyển dụng."
+      "title": "Từ yêu cầu tới bảng bàn giao",
+      "text": "Bước 1: hai người chốt cách đếm. Một khách có ba orders đã thanh toán thì bảng Buyers tính một người, bảng orders tính ba đơn. Nếu không thống nhất từ đây, hai báo cáo có thể đúng riêng mà vẫn không ghép được.\n\nBước 2: đồng nghiệp đối chiếu purchase được website ghi nhận với orders hợp lệ trong cùng kỳ. Nếu lệch, bảng bàn giao ghi số lệch ở đâu và đã kiểm tra đến đâu; Dừa không lấy ngay số đang nghi ngờ để phân tích tiếp.\n\nBước 3: Dừa lập bảng xem sản phẩm → thêm giỏ → mua, rồi chia theo điện thoại và máy tính. Kết quả giúp chọn nơi nên thử lại luồng mua, chưa tự giải thích vì sao khách dừng.\n\nBước 4: nhóm ghi đề xuất dựa trên điều vừa tìm được. Chẳng hạn làm rõ phí giao hàng mới là một ý tưởng, chưa phải nguyên nhân đã được chứng minh. Khi đưa ý tưởng này, Dừa cần nói đang dựa vào quan sát nào và sẽ đánh giá bằng cách nào."
     },
-    "pitfall": "Phân tích tăng trưởng không chỉ là phân tích quảng cáo. Lý do người dùng chưa mua hoặc không quay lại cũng có thể nằm trong sản phẩm và dịch vụ sau mua.",
+    "pitfall": "Người đề xuất sửa website vẫn phải hiểu cách đếm và những chỗ dữ liệu chưa chắc chắn. Không thể bỏ phần này chỉ vì có đồng nghiệp phụ trách đối chiếu.",
     "table": {
       "columns": [
-        "Công việc",
-        "Đầu ra cần kiểm tra"
+        "Cần làm gì?",
+        "Làm xong cần có gì?"
       ],
       "rows": [
         [
-          "Thống nhất sự kiện",
-          "Bản định nghĩa kích hoạt"
+          "Thống nhất cách đếm",
+          "Một quy tắc viết rõ: đếm người có order đã thanh toán; mỗi người tính một lần trong kỳ."
         ],
         [
-          "Đối soát dữ liệu",
-          "Số đăng ký và kích hoạt khớp nguồn"
+          "Đối chiếu số đã ghi",
+          "Bảng so website với orders hợp lệ, cùng người và cùng thời gian; chỉ rõ phần chênh cần giải thích."
         ],
         [
-          "Tìm điểm nghẽn",
-          "Phễu tách nhóm có bằng chứng"
+          "Xem khách đi tới đâu",
+          "Bảng số người xem sản phẩm, thêm giỏ và mua; chia thêm theo nguồn hoặc thiết bị khi cần."
         ],
         [
-          "Đề xuất thay đổi",
-          "Giả thuyết và kế hoạch đo"
+          "Đề xuất việc kiểm tra hoặc thay đổi",
+          "Một đề xuất gắn với điều đã quan sát, thông tin còn thiếu và cách kiểm tra kết quả sau đó."
         ]
       ],
-      "caption": "Một dự án cải thiện kích hoạt với nhiều phần việc liên quan"
+      "caption": "Công việc và thứ bàn giao cho dự án website ở bài 1."
     },
-    "conclusion": "Trong cùng một dự án, kiểm tra dữ liệu và tìm cách tăng trưởng luôn cần phối hợp với nhau. Dù chức danh là gì, người phụ trách cũng cần làm rõ câu hỏi, kiểm tra dữ liệu và giải thích được đề xuất của mình."
+    "conclusion": "“Cuối tuần anh sẽ có bảng đối chiếu số người mua, bảng các bước mua và đề xuất chỗ cần xem kỹ. Em với bạn cùng chốt cách đếm trước, rồi mới chia việc.”",
+    "tableGuide": "Mỗi dòng là một phần việc trong cùng dự án ở bài 1. Cột trái nói người phân tích làm gì; cột phải nêu thứ cụ thể phải bàn giao để người khác dùng tiếp. Đọc một dòng như một lời giao việc, không như bảng phân cấp chức danh."
   },
   "growth-03": {
     "explanation": {
-      "title": "Chọn một hành vi cho thấy người dùng đã bắt đầu nhận được lợi ích",
-      "text": "Kích hoạt, hay activation, là mốc cho thấy người dùng bắt đầu nhận được ích lợi từ sản phẩm. Với ứng dụng học tập, mốc này có thể là học xong bài đầu. Với công cụ làm việc nhóm, chỉ tạo tài khoản có thể chưa đủ; người dùng còn cần mời đồng nghiệp để cùng sử dụng. Sau khi chọn mốc, hãy nói rõ cách ghi nhận. “Học xong bài” nghĩa là xem hết video, làm xong bài kiểm tra hay chỉ bấm nút hoàn thành? Các cách đo này có thể cho ra tỷ lệ khác nhau.\n\nNếu cần đổi cách đo, hãy lưu lại ngày thay đổi và lý do. Nếu không, bạn có thể nhầm rằng trải nghiệm tốt hơn, trong khi thực ra nhóm chỉ đổi điều kiện đếm."
+      "title": "Tạo tài khoản và mua lần đầu khác nhau ở đâu?",
+      "text": "Mỗi hành động được ghi lại, như bắt đầu checkout hay thanh toán, được gọi là một event. Muốn đếm Activation, nhóm phải nói rõ event nào, thuộc người nào và xảy ra trong bao lâu sau đăng ký.\n\nThanh toán đơn đầu giúp theo dõi người mới đã đi tới lúc mua. Nó chưa cho biết hàng có giao đúng, khách có hài lòng hay không. Dừa còn xem giao hàng, hoàn trả, phản hồi và mua lại để kiểm tra mốc này có hữu ích không."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Trong bảng có 1.000 người đăng ký. Trong số đó, 800 người mở bài và 400 người hoàn tất bài đầu. Nếu lấy mở bài làm mốc kích hoạt, tỷ lệ là 800 / 1.000 = 80%. Nếu lấy hoàn tất bài, tỷ lệ là 400 / 1.000 = 40%.\n\nCả hai phép tính đều đúng, nhưng chúng nói về hai mức tham gia khác nhau. Mở bài cho biết người dùng đã bắt đầu xem; hoàn tất bài cho biết họ đã đi xa hơn.\n\nBạn có thể kiểm tra người học xong bài đầu có thường quay lại hơn không, rồi kết hợp với phản hồi của họ. Tuy nhiên, việc hai hành vi đi cùng nhau chưa chứng minh rằng ép người dùng bấm hoàn thành sẽ khiến họ quay lại."
+      "title": "Đếm từ đăng ký tới đơn đầu",
+      "text": "Bước 1: xem nhóm đã bắt đầu checkout: 800/1.000 = 80%. Họ đã tới bước thanh toán, nhưng chưa chắc đã trả tiền.\n\nBước 2: xem nhóm đã đạt mốc Activation: 600/1.000 = 60%. Mẫu số vẫn là 1.000 vì đang hỏi trong tất cả người đăng ký có bao nhiêu người mua lần đầu. 600/800 = 75% trả lời một câu khác: bao nhiêu người đã bắt đầu checkout đi tới thanh toán.\n\nBước 3: chia 400 người chưa Activation thành hai nhóm. Có 200 người chưa từng vào checkout (1.000 − 800): kiểm tra họ đã xem sản phẩm, tìm kiếm hay thêm vào giỏ chưa. Có 200 người đã vào checkout nhưng chưa trả tiền (800 − 600): kiểm tra bước rời đi, thông báo lỗi, phí giao hàng và phương thức thanh toán. Các dấu hiệu này giúp chọn chỗ điều tra, chưa chứng minh nguyên nhân.\n\nBước 4: nhóm ghi lại quy tắc: tài khoản mới, đơn đầu đã thanh toán trong 7 ngày sau đăng ký, loại tài khoản test. Cohort A được giữ theo dõi tiếp ở bài 23, với cùng quy tắc này."
     },
-    "pitfall": "Đừng đổi cách tính kích hoạt chỉ để dễ đạt mục tiêu. Khi thay đổi vì nhu cầu thực tế, cần ghi chú rõ và tính lại số liệu cũ nếu có thể.",
+    "pitfall": "Đổi mốc từ thanh toán sang bắt đầu checkout sẽ làm Activation Rate cao hơn ngay trên cùng dữ liệu. Đó là đổi câu hỏi, không phải khách đã mua tốt hơn.",
     "table": {
       "columns": [
         "Hành vi trong 7 ngày",
@@ -932,35 +936,36 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Đăng ký",
+          "Sign-up",
           "1000",
           "100%"
         ],
         [
-          "Mở bài đầu",
+          "Bắt đầu checkout",
           "800",
           "80%"
         ],
         [
-          "Hoàn tất bài đầu",
-          "400",
-          "40%"
+          "Thanh toán đơn đầu tiên / Activation",
+          "600",
+          "60%"
         ]
       ],
-      "caption": "Ví dụ lựa chọn hành vi kích hoạt cho sản phẩm học tập"
+      "caption": "Onboarding cohort A: thanh toán đơn đầu tiên trong 7 ngày. Dùng lại ở bài 23."
     },
-    "conclusion": "Có 80% người mới mở bài nhưng chỉ 40% hoàn tất bài đầu. Nếu mục tiêu là giúp người dùng thực sự học được một bài, nhóm cần theo dõi việc hoàn tất và quay lại học, thay vì chỉ xem số tài khoản hoặc lượt mở bài."
+    "conclusion": "“Trong 1.000 tài khoản của cohort A, có 600 người thanh toán đơn đầu trong 7 ngày, tức Activation Rate là 60%. Em sẽ kiểm tra hành vi trước checkout của 200 người và bước thanh toán của 200 người còn lại. Với 600 người đã mua, em theo dõi giao hàng, hoàn trả và mua lại.”",
+    "tableGuide": "Đây là cùng nhóm 1.000 tài khoản đăng ký trong một đợt, gọi là cohort A. 800 trong số đó bắt đầu checkout; 600 thanh toán đơn đầu tiên trong 7 ngày sau đăng ký. Các dòng sau đều thuộc nhóm 1.000 ban đầu, không phải ba nhóm người độc lập."
   },
   "growth-04": {
     "explanation": {
-      "title": "Đọc số khách cùng với doanh thu bình quân mỗi khách",
-      "text": "Trong cùng một kỳ, bạn có thể tính tổng doanh thu bằng số khách mua nhân với doanh thu bình quân của nhóm khách đó. Nếu bạn chia doanh thu cho tất cả người hoạt động, kể cả người không mua, hãy gọi rõ là doanh thu bình quân trên người hoạt động. Hai cách tính không thể dùng thay nhau khi so sánh. Khi cả số khách và doanh thu mỗi khách đều thay đổi, hãy nhân các mức thay đổi với nhau. Số khách tăng 20% nghĩa là bằng 1,2 lần trước. Doanh thu mỗi khách giảm 20% nghĩa là còn 0,8 lần. Tổng doanh thu mới bằng 1,2 × 0,8 = 0,96 lần trước, tức giảm 4%.\n\nKhông thể cộng +20% với −20% rồi kết luận doanh thu giữ nguyên."
+      "title": "Thêm người mua nhưng tổng tiền vẫn giảm",
+      "text": "Revenue Per Buyer là doanh thu bình quân mỗi người mua. Revenue = Buyers × Revenue Per Buyer. Vì vậy, tăng người mua vẫn có thể đi cùng giảm Revenue nếu số tiền bình quân giảm đủ nhiều.\n\nĐó là cách tách tổng tiền để đọc báo cáo, chưa phải lời giải thích về hành vi từng khách. Có thể nhiều khách mới mua món nhỏ kéo bình quân xuống, trong khi khách cũ vẫn chi như trước. Muốn biết, Dừa cần tách các nhóm ra xem."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Kỳ trước: 1.000 × 100.000 = 100 triệu đồng. Kỳ sau: 1.200 × 80.000 = 96 triệu đồng. Tuy có thêm khách, doanh nghiệp vẫn thu ít hơn 4 triệu đồng.\n\nBước tiếp theo là xem khách mới và khách cũ mua khác nhau thế nào, mỗi người mua bao nhiêu lần và họ chọn loại sản phẩm nào. Có thể khách mới chỉ mua thử một đơn nhỏ.\n\nNếu kỳ vọng họ sẽ mua lại, hãy theo dõi riêng nhóm khách mới qua thời gian. Không cộng khoản doanh thu chưa xảy ra đó vào kết quả hiện tại."
+      "title": "Tính lại hai kỳ",
+      "text": "Bước 1: tính kỳ trước. 1.000 người mua × 100.000 đồng = 100 triệu đồng Revenue.\n\nBước 2: tính kỳ sau. 1.200 × 80.000 = 96 triệu đồng. Có thêm 200 người mua, nhưng tổng tiền thấp hơn 4 triệu.\n\nBước 3: Revenue Growth Rate = (96 - 100)/100 = -4%. Người mua tăng 20%, tiền bình quân giảm 20% không triệt tiêu nhau: 1,2 × 0,8 = 0,96.\n\nBước 4: Dừa xin Buyers và Revenue theo nhóm sản phẩm, khách mới và khách cũ. Nếu chỉ bình quân giảm, chưa nên nói “khách cũ đang chi ít hơn”. Cần nhìn từng nhóm mới phân biệt được đổi loại khách hay đổi mức chi."
     },
-    "pitfall": "Doanh thu bình quân giảm chưa chắc có nghĩa từng khách cũ đều chi ít hơn. Có thêm nhiều khách mới mua đơn nhỏ cũng có thể kéo mức bình quân xuống.",
+    "pitfall": "Bình quân giảm không có nghĩa mọi khách cũ đều mua ít tiền đi. Nhiều khách mới mua đơn nhỏ cũng có thể kéo số bình quân xuống.",
     "table": {
       "columns": [
         "Chỉ tiêu",
@@ -969,40 +974,41 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Khách tạo doanh thu",
+          "Buyers",
           "1000",
           "1200"
         ],
         [
-          "Doanh thu/khách (đồng)",
+          "Revenue Per Buyer (đồng)",
           "100000",
           "80000"
         ],
         [
-          "Doanh thu (triệu)",
+          "Revenue (triệu)",
           "100",
           "96"
         ],
         [
-          "Tăng trưởng tổng",
+          "Revenue Growth Rate",
           "Mốc gốc",
           "−4%"
         ]
       ],
-      "caption": "Cùng tập định nghĩa khách và cùng độ dài kỳ"
+      "caption": "Hai kỳ dài bằng nhau, cùng cách ghi nhận Buyers và Revenue."
     },
-    "conclusion": "Thêm 20% khách chưa bù được việc doanh thu mỗi khách giảm 20%, nên tổng doanh thu giảm 4%. Bạn cần xem cách mua của từng nhóm khách trước khi đánh giá tăng trưởng có tốt không."
+    "conclusion": "“Người mua tăng 20%, nhưng Revenue giảm từ 100 xuống 96 triệu. Bình quân mỗi người chi ít hơn. Em sẽ xem theo nhóm sản phẩm và khách mới, khách cũ để biết phần giảm nằm ở đâu.”",
+    "tableGuide": "Bảng này hỏi về Revenue, không phải số tài khoản của bài 3. Buyers là người tạo doanh thu trong kỳ; Revenue Per Buyer là số tiền bình quân mỗi người đó mang lại. Nhân hai dòng đầu sẽ ra Revenue ở dòng thứ ba."
   },
   "growth-05": {
     "explanation": {
-      "title": "Viết rõ cách tính để người khác có thể làm lại",
-      "text": "Giả sử KPI là “tỷ lệ người mới hoàn tất bài đầu trong 7 ngày”. Bạn cần trả lời: người mới được xác định thế nào, khi nào bắt đầu đếm thời gian và thế nào là hoàn tất bài? Khoảng thời gian được theo dõi còn được gọi là cửa sổ đo. Nếu chọn đúng 7 × 24 giờ, người đăng ký tối thứ hai sẽ có thời hạn đến tối thứ hai tuần sau. Cách này khác với việc gộp mọi người đăng ký trong một tuần lịch. Nhóm cũng cần dùng chung một múi giờ.\n\nHãy ghi cách loại tài khoản nhân viên, tài khoản tự động hoặc tài khoản trùng. Nếu chỉ nhận diện được tài khoản mà chưa xác định được một người dùng nhiều tài khoản, hãy nói rõ giới hạn đó trong báo cáo."
+      "title": "Ai đã có đủ 7 ngày để tính KPI?",
+      "text": "Observation window là khoảng thời gian dành cho mỗi người thực hiện hành vi. Đã chọn 7 ngày sau đăng ký thì người đăng ký hôm qua vẫn còn hạn, khác với người đã qua đủ 7 ngày.\n\nNumerator là phần đạt điều kiện; denominator là nhóm được dùng để tính tỷ lệ. Ở đây, numerator là người mua lần đầu đúng hạn trong nhóm đã đủ thời gian. Denominator là toàn bộ tài khoản trong chính nhóm đó. Không lấy tử số của nhóm này chia mẫu số của nhóm khác."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Có 100 tài khoản đăng ký, nhưng mới có 80 tài khoản đăng ký đủ 7 ngày. Trong nhóm 80 tài khoản này, 32 tài khoản đã hoàn tất bài đầu đúng hạn. Tỷ lệ cần báo là 32 / 80 = 40%.\n\n20 tài khoản còn lại vẫn đang trong thời gian chờ. Lấy 32 / 100 = 32% sẽ vô tình coi họ là những người không hoàn thành, dù hạn 7 ngày chưa kết thúc. Hãy báo riêng số tài khoản đang chờ.\n\nNếu cần xem kết quả sớm hơn, bạn có thể dùng thêm “tỷ lệ hoàn tất trong 24 giờ”. Cần đặt tên riêng, vì đó không phải KPI 7 ngày."
+      "title": "Tách nhóm đã đủ thời gian",
+      "text": "Bước 1: tách tài khoản theo ngày đăng ký. Trong 100 tài khoản, 80 đã đủ 7 ngày; 20 còn thời gian theo dõi. KPI đã chốt chỉ dùng nhóm 80.\n\nBước 2: trong 80 người đó, 32 đã thanh toán đơn đầu đúng hạn. Activation Rate = 32/80 = 40%.\n\nBước 3: thử phép chia 32/100 = 32%. Cách này đưa 20 người chưa hết hạn vào phần chưa đạt, dù họ vẫn có thể mua đúng hạn sau ngày báo cáo. Nó không phải KPI 7 ngày đã chốt.\n\nBước 4: báo cả hai phần: “40% trên 80 tài khoản đủ thời gian; 20 tài khoản đang chờ”. Nếu cần xem sớm sau 24 giờ, có thể thêm metric riêng với tên rõ ràng, rồi so các đợt bằng cùng cách tính."
     },
-    "pitfall": "Không đổi từ thời hạn 7 ngày sang 14 ngày rồi so hai kết quả như cùng một chỉ số. Có thêm thời gian hoàn thành có thể làm tỷ lệ tăng dù sản phẩm không thay đổi.",
+    "pitfall": "Nếu đợt trước cho 7 ngày mà đợt sau cho 14 ngày, tỷ lệ có thể tăng chỉ vì khách có thêm thời gian. Không so hai số như cùng một KPI.",
     "table": {
       "columns": [
         "Nhóm",
@@ -1016,7 +1022,7 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "Mẫu số KPI hoàn chỉnh"
         ],
         [
-          "Kích hoạt trong nhóm đủ kỳ",
+          "Activation trong nhóm đủ kỳ",
           "32",
           "Tử số"
         ],
@@ -1033,18 +1039,19 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "caption": "Tách cohort đã đủ thời gian và người còn đang chờ"
     },
-    "conclusion": "Kết quả là 40% trên 80 tài khoản đã có đủ 7 ngày theo dõi. 20 tài khoản chưa đủ thời gian được báo riêng. Ghi rõ cách tính giúp người đọc hiểu tỷ lệ thấp do trải nghiệm chưa tốt hay do chưa chờ đủ lâu."
+    "conclusion": "“Activation Rate là 40% trên 80 tài khoản đã đủ 7 ngày. Còn 20 tài khoản chưa đủ thời gian, em sẽ cập nhật khi hết hạn theo dõi.”",
+    "tableGuide": "80 tài khoản đã có đủ 7 ngày theo dõi, trong đó 32 người mua lần đầu đúng hạn. Còn 20 tài khoản chưa đủ thời gian. Nhóm 32 nằm trong nhóm 80, không cộng thêm vào tổng."
   },
   "growth-06": {
     "explanation": {
-      "title": "Cùng một chiến dịch, vì sao có nhiều kết quả về chi phí?",
-      "text": "Chi phí mỗi đơn cho biết bình quân đã chi bao nhiêu để có một đơn hàng được ghi nhận cho chiến dịch. CAC cho biết bình quân đã chi bao nhiêu để có một khách mới. Một khách có thể đặt nhiều đơn, nên số đơn và số khách mới là hai mẫu số khác nhau. Khi tính CAC, cần nói rõ đã gồm những khoản chi nào. Dùng tổng người mua, trong đó có cả khách cũ, để chia sẽ không còn là chi phí thu hút khách mới.\n\nROAS so doanh thu được ghi nhận cho quảng cáo với tiền quảng cáo. Chỉ số này chưa trừ giá vốn và các chi phí khác. Nếu muốn ước tính giá trị mà một khách mang lại trong cả thời gian sử dụng, bạn còn cần theo dõi họ lâu hơn và ghi rõ những giả định về tương lai."
+      "title": "Chi phí cho một khách hay cho một order?",
+      "text": "Một khách có thể đặt nhiều orders. Trong campaign này, 100 khách mới tạo ra 140 orders, nên chia cùng một khoản tiền cho hai số sẽ ra hai kết quả khác nhau.\n\nPhạm vi chi phí cũng cần ghi bên cạnh tên metric. CAC chỉ gồm tiền quảng cáo sẽ khác CAC tính cả làm nội dung. Hai phép tính không nhất thiết có ai sai; vấn đề là người đọc có biết đang dùng cách nào không."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Chiến dịch chi 20 triệu đồng quảng cáo, mang lại 100 khách mới và được ghi nhận 140 đơn. Chi phí mỗi đơn là 20 triệu / 140 ≈ 142.857 đồng. CAC theo tiền quảng cáo là 20 triệu / 100 = 200.000 đồng.\n\nNếu còn 5 triệu đồng làm nội dung để thu hút khách trong chiến dịch, tổng chi phí đang xét là 25 triệu. Khi đó CAC là 25 triệu / 100 = 250.000 đồng.\n\nGiả sử doanh thu được ghi nhận cho quảng cáo là 60 triệu, ROAS = 60 / 20 = 3. Có thể hiểu là mỗi đồng quảng cáo đi cùng 3 đồng doanh thu theo cách ghi nhận đang dùng. Chưa thể nói doanh nghiệp lãi gấp ba, vì chưa trừ các khoản chi còn lại."
+      "title": "Đặt từng phép chia cạnh câu hỏi",
+      "text": "Bước 1: nếu hỏi mỗi order tốn bao nhiêu tiền quảng cáo, cost per order = 20 triệu/140 ≈ 142.857 đồng.\n\nBước 2: nếu hỏi chi phí cho một khách mua lần đầu, CAC theo ad spend = 20 triệu/100 = 200.000 đồng. Tính thêm 5 triệu nội dung thì CAC = 25 triệu/100 = 250.000 đồng.\n\nBước 3: ROAS = 60 triệu/20 triệu = 3. Mỗi đồng quảng cáo được ghi nhận cùng 3 đồng Revenue theo quy tắc của báo cáo. Chưa trừ giá vốn và chi phí khác, nên không đọc là lãi gấp ba.\n\nBước 4: Dừa gửi các con số kèm công thức và khoản chi đã tính. Khi bàn tăng ngân sách, nhóm còn phải xem giá vốn, hoàn trả và khách mua lại; CAC hay ROAS riêng lẻ chưa trả lời hết chuyện lời lỗ."
     },
-    "pitfall": "Một người thấy quảng cáo có thể đã định mua từ trước. Việc hệ thống ghi đơn hàng cho quảng cáo chưa chứng minh quảng cáo tạo thêm toàn bộ những đơn đó.",
+    "pitfall": "Hệ thống ghi order cho quảng cáo chưa có nghĩa quảng cáo tạo thêm toàn bộ số orders ấy. Một phần khách có thể đã định mua từ trước.",
     "table": {
       "columns": [
         "Đại lượng",
@@ -1064,33 +1071,34 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "100"
         ],
         [
-          "Đơn gán nguồn",
+          "Đơn attribution",
           "140"
         ],
         [
-          "Doanh thu gán nguồn",
+          "Doanh thu attribution",
           "60 triệu"
         ]
       ],
       "caption": "Ví dụ tính nhiều chỉ số từ cùng một bảng"
     },
-    "conclusion": "Chi phí mỗi đơn khoảng 142.857 đồng, CAC theo quảng cáo là 200.000 đồng, còn CAC tính thêm nội dung là 250.000 đồng. Các kết quả khác nhau vì số dùng để chia hoặc khoản chi được tính khác nhau. ROAS bằng 3 vẫn chưa cho biết doanh nghiệp lãi bao nhiêu."
+    "conclusion": "“Tính cả nội dung, CAC là 250.000 đồng. Nếu chỉ tính quảng cáo trên số orders, cost per order khoảng 142.857 đồng. ROAS bằng 3, nhưng chưa trừ giá vốn nên chưa nói campaign có lãi.”",
+    "tableGuide": "Một campaign có 100 khách lần đầu trả tiền nhưng tạo 140 orders. Ad spend là tiền quảng cáo; nội dung thu hút tốn thêm 5 triệu. Revenue 60 triệu là phần được ghi cho campaign theo quy tắc hiện tại, chưa phải profit."
   },
   "growth-07": {
     "explanation": {
-      "title": "Xem khách đã làm gì, rồi tìm hiểu vì sao họ làm vậy",
-      "text": "Khi vẽ hành trình khách hàng, hãy ghi ở mỗi bước: khách muốn làm gì, họ gặp trở ngại nào và mình có dữ liệu gì để kiểm tra. Chẳng hạn, hệ thống biết khách đã mở trang giá, nhưng chưa biết họ dừng lại vì giá cao hay vì chỉ đang tìm thông tin. Phản hồi và phỏng vấn có thể giúp làm rõ. Một khách có thể xem sản phẩm trên điện thoại, hỏi bạn bè rồi mua bằng máy tính. Có những bước doanh nghiệp không ghi nhận được. Vì vậy, hành trình thực tế thường phức tạp hơn một sơ đồ các bước liên tiếp.\n\nPhễu, hay funnel, là cách chọn một đoạn của hành trình để đo xem bao nhiêu người đi tiếp. Nó hữu ích cho việc đếm, nhưng không thay thế toàn bộ câu chuyện của khách."
+      "title": "Ghi order cho email có nghĩa email tạo ra order không?",
+      "text": "Attribution là quy tắc gán kết quả cho nguồn hoặc lần tiếp xúc. Với last-touch attribution, hệ thống ghi order cho touchpoint cuối đủ điều kiện trước lúc mua. Cần xem quy tắc cụ thể của báo cáo vì mỗi hệ thống có thể chọn điều kiện và khoảng thời gian khác nhau.\n\nQuy tắc này giúp cộng báo cáo nhất quán, nhưng chưa đo được tác động riêng của từng lần tiếp xúc. Khách xem video trên điện thoại chưa đăng nhập rồi mua trên laptop cũng có thể không được nối thành cùng một người. Bảng chỉ kể phần hành trình hệ thống thấy được."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Trong ví dụ, khách xem video trên điện thoại, đọc đánh giá bằng laptop rồi mua sau khi bấm vào email. Nếu báo cáo ghi đơn cho nơi khách bấm cuối cùng trước khi mua, doanh thu sẽ được tính cho email. Cách ghi nhận này gọi là gán nguồn theo điểm chạm cuối.\n\nĐiều đó chưa chứng minh chỉ email khiến khách mua. Video hoặc đánh giá trước đó có thể đã giúp họ cân nhắc. Trước khi cắt ngân sách video, nhóm cần tìm hiểu kênh này có giúp khách biết đến và quan tâm sản phẩm không.\n\nNếu chưa nối được dữ liệu giữa các thiết bị, hãy ghi rõ phần hành trình còn thiếu. Thiếu dữ liệu không có nghĩa là những bước đó không xảy ra."
+      "title": "Theo lại hành trình của khách",
+      "text": "Bước 1: kể lại những gì đã biết về khách này: xem video, đọc review, bấm email rồi mua. Đây là hành trình của một người, chưa đại diện cho tất cả khách.\n\nBước 2: áp dụng last-touch attribution đang dùng. Email là lần tương tác cuối đủ điều kiện nên nhận order trong báo cáo.\n\nBước 3: đặt lại câu hỏi về video. Nếu không thấy video từ trước, khách có mở email không? Bảng này chưa trả lời được, nên Dừa chưa thể nói video không đóng góp.\n\nBước 4: trước khi đề nghị cắt tiền, Dừa kiểm tra quy tắc gán nguồn, cách nối người giữa các lần ghé và phản hồi của người mua. Nếu muốn biết một channel tạo thêm bao nhiêu đơn, cần thiết kế cách đánh giá có đối chứng phù hợp, chứ không chỉ đổi attribution rule."
     },
-    "pitfall": "Một lần bấm chưa đủ cho biết khách đang nghĩ gì. Người đọc trang giá có thể muốn mua, so sánh cho đồng nghiệp hoặc chỉ tham khảo.",
+    "pitfall": "Khách đọc trang sản phẩm có thể đang định mua, so giá hoặc chỉ tham khảo. Event ghi hành động, không ghi chắc điều khách nghĩ.",
     "table": {
       "columns": [
-        "Điểm chạm",
+        "Touchpoint",
         "Nhu cầu có thể có",
-        "Bằng chứng"
+        "Dữ liệu cần kiểm tra"
       ],
       "rows": [
         [
@@ -1116,18 +1124,19 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "caption": "Một hành trình có thể đi qua nhiều thiết bị"
     },
-    "conclusion": "Email được ghi nhận đơn hàng theo quy tắc điểm chạm cuối. Tuy nhiên, khách đã xem video và đánh giá từ trước. Hãy hiểu cả hành trình và những phần chưa đo được trước khi kết luận một kênh không có ích."
+    "conclusion": "“Theo last-touch attribution, order được ghi cho email. Em chưa đề nghị cắt video từ số này. Mình cần xem thêm khách biết tới cửa hàng bằng cách nào và dữ liệu đang bỏ sót đoạn nào.”",
+    "tableGuide": "Mỗi dòng là một touchpoint, tức một lần người dùng tiếp xúc với website bán đồ gia dụng. Cột nhu cầu là điều có thể xảy ra, không phải điều dữ liệu đã chứng minh. Cột cuối chỉ ra thông tin cần xem để kiểm tra cách người đó tương tác."
   },
   "growth-08": {
     "explanation": {
-      "title": "Nói rõ ai được tính ở từng bước của phễu",
-      "text": "Trước khi lập phễu, hãy ghi rõ bạn đang đếm người hay phiên truy cập. Tiếp theo là thứ tự các bước và thời hạn hoàn thành. Ví dụ, khách xem sản phẩm hôm thứ hai rồi thêm giỏ hôm thứ ba có được tính không? Nếu họ xem sản phẩm A nhưng thêm sản phẩm B, bạn muốn tính theo người hay bắt buộc cùng một sản phẩm? Với phễu theo người trong 7 ngày, hãy lấy một nhóm đã xem sản phẩm làm điểm bắt đầu. Chỉ tính bước sau nếu cùng người đó thực hiện sau bước trước và trong thời hạn đã chọn.\n\nKhông lấy tổng lượt xem ở một báo cáo, tổng lần thêm giỏ ở báo cáo khác rồi ghép lại. Những con số ấy có thể không thuộc cùng nhóm người."
+      "title": "Vì sao cùng một bảng lại có tỷ lệ 50% và 10%?",
+      "text": "Trong ví dụ, 100 người mua nằm trong nhóm 200 người thêm giỏ; 200 người ấy nằm trong nhóm 1.000 người xem. Các hành động xảy ra đúng thứ tự trong 7 ngày và mỗi người chỉ tính một lần ở mỗi bước.\n\nĐiều kiện này không tự đúng với mọi luồng mua. Nếu có nút mua nhanh bỏ qua giỏ, khách dùng nút đó không thuộc chuỗi bắt buộc đi qua giỏ. Dừa cần theo dõi riêng hoặc định nghĩa lại funnel để không loại mất một luồng mua hợp lệ."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Bắt đầu với 1.000 người xem. Có 200 người trong nhóm này thêm giỏ: 200 / 1.000 = 20%. Trong 200 người thêm giỏ, có 100 người mua: 100 / 200 = 50%. Từ đầu đến cuối, tỷ lệ mua là 100 / 1.000 = 10%.\n\nBạn có thể kiểm tra lại bằng 20% × 50% = 10%. Phép nhân khớp vì nhóm mua nằm trong nhóm thêm giỏ, và nhóm thêm giỏ nằm trong nhóm đã xem.\n\nNếu một người thêm giỏ năm lần, vẫn chỉ đếm họ một lần. Số lần thêm giỏ có thể được theo dõi riêng. Đồng thời, nhớ ghi phễu này đo trong 7 ngày để không so nhầm với phễu 30 ngày."
+      "title": "Tính từ từng điểm bắt đầu",
+      "text": "Bước 1: từ xem tới thêm giỏ, tính 200/1.000 = 20%. Cứ 100 người xem thì khoảng 20 người thêm giỏ.\n\nBước 2: từ giỏ tới mua, tính 100/200 = 50%. Đây là một nửa người đã thêm giỏ, không phải một nửa tất cả người xem.\n\nBước 3: từ đầu tới cuối, tính 100/1.000 = 10%. Có thể kiểm tra bằng 20% × 50% = 10% vì ba nhóm thuộc đúng chuỗi đang xét.\n\nBước 4: Dừa ghi rõ nhóm bắt đầu, thứ tự event, cách nhận diện người và thời hạn 7 ngày cạnh kết quả. Như vậy người xem sau có thể tính lại, thay vì chỉ thấy một dòng “Conversion Rate: 10%”."
     },
-    "pitfall": "Khách mua mà không có bước thêm giỏ chưa chắc là dữ liệu sai. Họ có thể dùng nút mua nhanh, hoặc hệ thống đã bỏ sót thao tác thêm giỏ. Cần kiểm tra trước khi loại khách đó khỏi dữ liệu.",
+    "pitfall": "Khách dùng nút mua nhanh có thể không qua giỏ. Kiểm tra luồng thực tế và tracking trước khi kết luận dữ liệu sai hoặc bỏ người đó khỏi báo cáo.",
     "table": {
       "columns": [
         "Bước trong 7 ngày",
@@ -1141,77 +1150,79 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "Mốc bắt đầu"
         ],
         [
-          "Thêm giỏ",
+          "Add to cart",
           "200",
           "20%"
         ],
         [
-          "Mua thành công",
+          "Purchase",
           "100",
           "50%"
         ]
       ],
-      "caption": "Phễu có thứ tự, các bước sau thuộc tập bước trước"
+      "caption": "Người mua nằm trong nhóm thêm giỏ; người thêm giỏ nằm trong nhóm xem."
     },
-    "conclusion": "Trong 1.000 người xem, 200 người thêm giỏ và 100 người mua. Tỷ lệ toàn phễu là 10%. Kết quả chỉ đọc đúng khi các bước thuộc cùng nhóm người, theo đúng thứ tự và cùng thời hạn."
+    "conclusion": "“Trong nhóm này, 20% người xem thêm giỏ. Một nửa số người thêm giỏ mua hàng. Tính từ đầu tới cuối, Overall Conversion Rate là 10% trong 7 ngày.”",
+    "tableGuide": "Bắt đầu từ 1.000 người đã xem sản phẩm. Trong chính nhóm này, 200 người thêm giỏ; trong 200 người đó, 100 người mua. Mỗi người chỉ tính một lần ở mỗi bước, các event diễn ra đúng thứ tự trong 7 ngày."
   },
   "growth-09": {
     "explanation": {
-      "title": "Dùng năm câu hỏi để nhìn đủ các phần của tăng trưởng",
-      "text": "AARRR giúp nhóm kiểm tra mình đã quan tâm đến điều gì và còn bỏ sót điều gì. Có thể bạn đang chi nhiều để có người mới, nhưng chưa biết họ có học được bài đầu hoặc quay lại tuần sau không. Không phải sản phẩm nào cũng đi đúng thứ tự năm chữ này. Với dịch vụ cần trả tiền trước, khách có thể tạo doanh thu rồi mới trải nghiệm. Hãy dùng khung để đặt câu hỏi, đừng ép hành vi thực tế vào một thứ tự cố định.\n\nMỗi phần cần một hành vi cụ thể. Thay vì chỉ đếm số lời mời đã gửi, bạn có thể xem bao nhiêu người được mời đã học xong bài đầu. Cách này giúp phân biệt việc gửi thật nhiều lời mời với việc mang lại người dùng phù hợp."
+      "title": "Dashboard chưa theo dõi điều gì sau lần mua đầu?",
+      "text": "Với cửa hàng này, Activation tạm lấy mốc thanh toán đơn đầu. Retention nhìn đơn mua tiếp. Hai phần có liên quan nhưng cần dữ liệu khác nhau: biết đơn đầu chưa có nghĩa biết khách sẽ quay lại.\n\nAARRR không bắt mọi người phải đi qua năm bước theo một thứ tự. Một khách có thể được bạn giới thiệu trước khi biết website, hoặc mua nhiều lần mà không giới thiệu ai. Các dòng trong bảng là những việc cần đo, không phải một funnel để nhân tất cả tỷ lệ với nhau."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Bảng đưa ra một chỉ số cho mỗi phần của AARRR trong ứng dụng học tập. Chú ý nhóm dùng để chia ở từng chỉ số có thể khác nhau. Vì vậy, không nhân tất cả tỷ lệ để ra kết quả cuối nếu chúng không phải các bước liên tiếp của cùng một nhóm người.\n\nNếu có nhiều người mới nhưng ít người quay lại, nhóm có thể ưu tiên tìm hiểu trải nghiệm học trước khi tăng chi quảng cáo. Trước đó, cần kiểm tra đã theo dõi đủ lâu chưa và “quay lại” có nghĩa là học bài hay chỉ mở ứng dụng.\n\nAARRR giúp bạn thấy câu hỏi còn thiếu. Muốn chọn việc ưu tiên, vẫn cần nhìn vào mục tiêu và dữ liệu của sản phẩm."
+      "title": "Rà dashboard theo AARRR",
+      "text": "Bước 1: gắn từng phần với hành vi có thể ghi nhận. Acquisition: lần đầu tới website. Activation: đơn đầu thanh toán trong 7 ngày. Retention: đơn mua tiếp. Referral: người được mời mua lần đầu. Revenue: doanh thu từ giao dịch hợp lệ.\n\nBước 2: xem Referral kỹ hơn. Một khách bấm chia sẻ năm lần chưa có nghĩa đã mang về năm khách mới. Cần nối lời mời với người nhận và kết quả đang muốn đo.\n\nBước 3: nhìn lại dashboard chỉ có New Users và orders. Nhóm chưa theo được mua lần đầu rồi mua lại ở cùng khách, nên chưa biết phần sau Acquisition đang ra sao.\n\nBước 4: Dừa chọn bổ sung thông tin theo câu hỏi hiện tại. Không cần làm đủ năm báo cáo chỉ để đủ bộ; cần biết báo cáo thêm sẽ giúp quyết định việc gì."
     },
-    "pitfall": "AARRR không có nghĩa mỗi doanh nghiệp bắt buộc phải dùng đúng năm KPI giống nhau. Hãy chọn hành vi và cách tính phù hợp với sản phẩm của mình.",
+    "pitfall": "Không cần chọn đúng năm KPI chỉ để đủ AARRR. Mỗi metric thêm vào nên giúp trả lời một câu hỏi đang cần quyết định.",
     "table": {
       "columns": [
-        "Phần",
-        "Hành vi",
-        "Một cách đo"
+        "AARRR stage",
+        "Event ví dụ",
+        "Metric cần đo"
       ],
       "rows": [
         [
           "Acquisition",
-          "Đăng ký lần đầu",
-          "Số đăng ký mới"
+          "Lần đầu đến website",
+          "New Users theo source"
         ],
         [
           "Activation",
-          "Hoàn tất bài đầu",
-          "Tỷ lệ trong 7 ngày"
+          "Thanh toán đơn đầu tiên",
+          "Activation Rate 7 ngày"
         ],
         [
           "Retention",
-          "Học tuần kế tiếp",
-          "Tỷ lệ cohort quay lại"
+          "Mua lại trong 30 ngày kế tiếp",
+          "Monthly Retention"
         ],
         [
           "Referral",
-          "Bạn được mời kích hoạt",
-          "Số người được mời kích hoạt"
+          "Bạn được mời activation",
+          "Activated referred users"
         ],
         [
           "Revenue",
-          "Mua gói học",
-          "Khách trả tiền, doanh thu thuần"
+          "Mua sản phẩm",
+          "Paying users, net revenue"
         ]
       ],
-      "caption": "Ứng dụng AARRR cho sản phẩm học tập, không phải chuẩn chung"
+      "caption": "AARRR của cửa hàng; mỗi metric có nhóm người và cách tính riêng."
     },
-    "conclusion": "Với ứng dụng học, hãy nhìn cả việc đến, học bài đầu, học tiếp, giới thiệu và trả tiền. Mỗi phần trả lời một câu hỏi khác nhau. Biết phần nào chưa được đo sẽ giúp nhóm chọn việc cần tìm hiểu tiếp."
+    "conclusion": "“Dashboard đang cho biết khách đến và mua bao nhiêu, nhưng chưa cho thấy họ có quay lại. Em sẽ bổ sung theo dõi mua lần đầu, mua lại và khách được giới thiệu, rồi chọn phần cần phân tích theo mục tiêu hiện tại.”",
+    "tableGuide": "Mỗi dòng là một nhóm câu hỏi trong AARRR, không phải số người của một funnel. Cột event nêu hành vi cụ thể; cột metric cho biết cần đo gì để theo dõi hành vi đó."
   },
   "growth-10": {
     "explanation": {
-      "title": "Nhìn cả số người đến và việc họ làm sau đó",
-      "text": "Người đến từ tìm kiếm, quảng cáo hoặc lời giới thiệu có thể có nhu cầu khác nhau. Hãy theo dõi trong cùng một khoảng thời gian để xem họ có sử dụng sản phẩm hoặc mua hàng không. Với nhóm rất nhỏ, tỷ lệ có thể thay đổi mạnh chỉ vì thêm hoặc bớt một vài người. Trước khi so chi phí với kết quả, cần biết báo cáo đang ghi khách cho kênh nào. Có nơi ghi cho kênh khách tiếp xúc đầu tiên; có nơi ghi cho kênh cuối cùng trước lúc mua. Nhóm cũng cần thống nhất cách xử lý lượt truy cập trực tiếp và lượt chưa xác định được nguồn.\n\nMột khách có thể đi qua nhiều kênh. Nếu kênh nào cũng nhận trọn một khách về mình, tổng khách của các kênh sẽ lớn hơn số khách thực tế."
+      "title": "Ít người tới hơn nhưng nhiều người mua hơn",
+      "text": "Buyer Conversion Rate giúp so hai nguồn đông ít khác nhau. Nhưng phải giữ cả số lượng cạnh tỷ lệ: 1 người mua trên 10 người và 100 người mua trên 1.000 người đều là 10%, nhưng kết quả từ nhóm ít người dễ thay đổi hơn khi có thêm vài khách.\n\nTrong bảng A và B, mục tiêu trước mắt là có người mua. Muốn bàn nguồn nào tiết kiệm hoặc có lời, còn phải ghép chi phí, giá trị đơn và mua lại. Tỷ lệ mua cao chưa trả lời được những phần đó."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Kênh A có tỷ lệ mua 20 / 1.000 = 2%. Kênh B có tỷ lệ mua 30 / 300 = 10%. Dù ít người đến hơn, B vẫn có nhiều người mua hơn trong ví dụ.\n\nTuy nhiên, chưa thể quyết định chuyển toàn bộ ngân sách sang B. Có thể B tốn nhiều tiền hơn hoặc chỉ tiếp cận được một nhóm khách nhỏ. Hãy xem thêm chi phí và khả năng tìm thêm khách.\n\nBạn cũng có thể theo dõi riêng người mới từ từng nguồn sau 7 ngày, 30 ngày. Cần chờ đủ thời gian và giữ cùng cách tính. Khi báo cáo, luôn đặt số người cạnh tỷ lệ: 1 người mua trên 10 người không ổn định như một tỷ lệ tương tự từ nhóm lớn."
+      "title": "Đặt hai nguồn cạnh nhau",
+      "text": "Bước 1: nếu chỉ nhìn New Users, A đứng trước với 1.000 người so với B là 300. Đây mới là số người đến.\n\nBước 2: tính tỷ lệ đi tới mua. A: 20/1.000 = 2%; B: 30/300 = 10%. B ít người đến hơn nhưng có nhiều người mua hơn, cả về số lượng và tỷ lệ.\n\nBước 3: Dừa ghi đúng điều bảng cho thấy: trong 7 ngày theo dõi, B có nhiều Buyers hơn. Chưa gọi B rẻ hơn hoặc có lời vì chưa có chi phí.\n\nBước 4: xin tiền chi theo từng nguồn, quy tắc gán nguồn và cách xử lý một khách có nhiều lần ghé. Các con số phải ghép đúng cùng nhóm người. Bài 12 sẽ thêm chi phí cho chính A và B này."
     },
-    "pitfall": "Tổng người dùng có cả người cũ quay lại. Không thể dùng tổng đó thay cho số người mới khi đánh giá kênh thu hút khách mới.",
+    "pitfall": "Buyers của nguồn khách mới phải nằm trong đúng nhóm New Users đã chọn. Không lấy tất cả khách mua ở nguồn ấy làm tử số nếu có cả khách cũ.",
     "table": {
       "columns": [
         "Nguồn",
@@ -1233,20 +1244,21 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "10%"
         ]
       ],
-      "caption": "Cùng cửa sổ 7 ngày sau lần đầu, chưa có dữ liệu chi phí"
+      "caption": "Theo dõi mua trong 7 ngày từ lần ghé đầu; chưa có chi phí."
     },
-    "conclusion": "B có 30 người mua từ 300 người mới, còn A có 20 người mua từ 1.000 người mới. B đang tốt hơn về tỷ lệ mua. Để phân bổ ngân sách, nhóm còn phải xem chi phí, tiền còn lại sau chi phí và khả năng mở rộng của từng kênh."
+    "conclusion": "“B có 30 Buyers trên 300 New Users, còn A có 20 trên 1.000. B đáng tìm hiểu thêm. Chưa có chi phí nên em chưa đề nghị chuyển hết ngân sách sang B.”",
+    "tableGuide": "Mỗi dòng là một source, tức nguồn người dùng tới website. New Users là người mới của source theo quy tắc đang dùng; Buyers là người trong nhóm đó mua trong 7 ngày. Chưa có chi phí ở bảng này."
   },
   "growth-11": {
     "explanation": {
-      "title": "Hiểu hệ thống đang đếm người, phiên hay lượt xem",
-      "text": "Users thường được hiểu là số người dùng, nhưng công cụ chỉ đếm được các danh tính mà nó nhận diện. Khi chưa đăng nhập, công cụ có thể dựa vào thiết bị hoặc cookie, tức thông tin được lưu trên trình duyệt. Khi đăng nhập, hệ thống có thể dùng tài khoản để nối các lượt truy cập lại. Nếu chưa nối được dữ liệu, một người dùng hai thiết bị có thể bị đếm thành hai. Ngược lại, nhiều người dùng chung máy cũng có thể bị gộp thành một. Vì vậy, số Users chưa chắc bằng chính xác số người thật.\n\nSession là một phiên, tức nhóm hoạt động liên tiếp trong một khoảng thời gian theo quy tắc của công cụ. Page view là một lượt xem trang. Một người có thể tạo nhiều phiên, mỗi phiên lại có nhiều lượt xem."
+      "title": "Một người có thể tạo bao nhiêu lượt ghé?",
+      "text": "Chẳng hạn Dừa vào website buổi sáng và buổi tối, mỗi lần xem ba trang. Nếu hệ thống nhận diện đúng, Dừa có thể được tính là một User, hai Sessions và sáu Page views. Không có ai bị thiếu ở đây.\n\nNew Users là phần người được nhận diện là mới trong tổng Users. Một người dùng nhiều thiết bị có thể bị nhận thành nhiều người nếu chưa nối được danh tính; cùng một người xóa cookie cũng có thể ảnh hưởng cách đếm. Vì vậy, khi so nguồn hoặc so kỳ, cần dùng cùng cách nhận diện."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Bảng có 100 Users, 150 Sessions và 450 Page views. Bình quân mỗi người tạo 150 / 100 = 1,5 phiên. Mỗi phiên có 450 / 150 = 3 lượt xem.\n\n60 New Users đã nằm trong tổng 100 Users. Không cộng thêm 60 vào tổng.\n\nCũng không nên tự cho rằng số người quay lại luôn bằng tổng người trừ người mới. Tùy cách báo cáo, một người ghé lần đầu vào đầu kỳ rồi quay lại cuối kỳ có thể xuất hiện trong cả nhóm mới lẫn nhóm quay lại. Hãy đọc định nghĩa của công cụ trước khi cộng hoặc trừ các nhóm."
+      "title": "Đọc từng đơn vị trong báo cáo",
+      "text": "Bước 1: đặt tên đơn vị cho từng số: 100 Users, 150 Sessions, 450 Page views. Không cộng ba dòng để tính tổng khách.\n\nBước 2: Sessions/User = 150/100 = 1,5. Bình quân một User có 1,5 phiên; có người chỉ ghé một lần, có người ghé nhiều lần.\n\nBước 3: Page views/Session = 450/150 = 3. Một phiên xem trung bình ba trang, không có nghĩa mỗi người chỉ xem ba trang.\n\nBước 4: kiểm tra 60 New Users đã nằm trong tổng 100 Users. Không lấy 100 + 60. Khi ghép bảng nguồn với bảng chi phí, Dừa giữ đúng đơn vị của câu hỏi muốn trả lời."
     },
-    "pitfall": "Nếu số người mới tăng đột ngột, hãy kiểm tra cách ghi nhận dữ liệu có thay đổi không. Xóa cookie hoặc đổi thiết bị có thể khiến người cũ được ghi nhận như người mới.",
+    "pitfall": "New Users tăng bất thường có thể do thay đổi cookie hoặc cách nhận diện. Cần kiểm tra việc ghi nhận trước khi coi toàn bộ mức tăng là khách mới thật.",
     "table": {
       "columns": [
         "Đại lượng",
@@ -1277,18 +1289,19 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "caption": "Các đơn vị đếm không thể cộng với nhau"
     },
-    "conclusion": "100 người dùng, 150 phiên và 450 lượt xem là ba cách mô tả hoạt động khác nhau. Trong tổng 100 người đã có 60 người mới. Khi đọc báo cáo, luôn kiểm tra công cụ đang nhận diện người dùng như thế nào."
+    "conclusion": "“100 Users tạo ra 150 Sessions và 450 Page views. Đây là ba đơn vị khác nhau. Trong 100 Users đã có 60 New Users, nên không cộng thêm 60 vào tổng.”",
+    "tableGuide": "Đây là một nhóm hoạt động được nhìn bằng nhiều đơn vị: 100 Users, 150 Sessions và 450 Page views. 60 New Users đã nằm trong 100 Users. Không cộng các dòng để tìm một tổng mới."
   },
   "growth-12": {
     "explanation": {
-      "title": "So hai kênh bằng cùng một cách tính",
-      "text": "Nếu kênh A chỉ đếm khách mua lần đầu, kênh B cũng phải đếm khách mua lần đầu. Dùng tổng khách mua, gồm cả khách cũ, cho B sẽ khiến việc so sánh không còn công bằng. Cũng cần nối chi phí với đúng nhóm khách. Một người thấy quảng cáo tháng này có thể đến tháng sau mới mua. Chỉ lấy chi phí tháng này chia cho mọi khách mua trong tháng có thể không phản ánh đúng chiến dịch. Hãy chọn khoảng thời gian theo dõi đủ cho khách đi đến bước mua.\n\nSau CAC, bạn còn cần xem khách có trả hàng, mua lại và để lại bao nhiêu tiền sau chi phí. Kênh rẻ lúc đầu chưa chắc tốt hơn nếu khách thường hoàn trả. Kênh đắt hơn vẫn có thể phù hợp nếu khách mang lại giá trị lớn hơn về sau."
+      "title": "Nếu tăng chi, CAC có giữ nguyên không?",
+      "text": "CAC trong bảng là mức bình quân ở quy mô hiện tại. Khi tăng ngân sách, nhóm có thể phải tiếp cận những người khó thuyết phục hơn hoặc gặp giới hạn phục vụ. Vì vậy, CAC của khoản chi tăng thêm có thể cao hơn mức cũ.\n\nDừa cần một lần thử có giới hạn chi, thời điểm xem lại và cách theo dõi khách sau mua. Không có một tỷ lệ tăng ngân sách cố định nào đúng cho mọi nguồn hoặc mọi cửa hàng."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "CAC theo chi phí kênh của A là 10 triệu / 20 = 500.000 đồng. Với B, kết quả là 6 triệu / 30 = 200.000 đồng. Theo phạm vi này, B đang có chi phí thấp hơn. Tỷ lệ mua của B là 10%, gấp 5 lần mức 2% của A.\n\nNhưng kết quả đó chưa có nghĩa chuyển cùng một người từ A sang B sẽ khiến họ dễ mua hơn gấp 5 lần. Hai kênh có thể đang thu hút hai nhóm người khác nhau.\n\nTrước khi tăng chi cho B, hãy kiểm tra có còn tìm được nhiều khách phù hợp không, khách có bị tính trùng giữa các kênh không và đơn hàng được ghi cho nguồn theo quy tắc nào. Nên tăng ngân sách từng bước, rồi đo chi phí để có thêm khách ở phần ngân sách tăng thêm."
+      "title": "Tính CAC rồi chọn cách thử",
+      "text": "Bước 1: tính A. 10 triệu/20 khách mua lần đầu = 500.000 đồng mỗi khách.\n\nBước 2: tính B. 6 triệu/30 = 200.000 đồng. Cùng cách tính, B đang có CAC thấp hơn A trong đợt đã quan sát.\n\nBước 3: trước khi chi thêm, marketing và finance chốt mức tiền tối đa, ngày xem lại và ngưỡng chi phí chấp nhận được. Dừa giữ cách đếm khách mới, đồng thời theo dõi mua lại và hoàn trả.\n\nBước 4: khi xem kết quả, đọc riêng chi phí và khách từ khoản tăng thêm. Nếu tiền tăng nhiều mà khách mới tăng ít, CAC bình quân cũ có thể che phần mới đang đắt lên."
     },
-    "pitfall": "Chi phí bình quân hiện tại không phải mức giá được bảo đảm cho khách tiếp theo. Khi đã tiếp cận hết nhóm dễ mua, việc tìm thêm khách có thể tốn hơn.",
+    "pitfall": "CAC thấp ở đợt vừa chạy không phải lời hứa cho đợt tiếp theo. Khi nhóm dễ mua đã được tiếp cận, phần tiền chi thêm có thể mang về ít khách hơn.",
     "table": {
       "columns": [
         "Nguồn",
@@ -1313,20 +1326,21 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "200000"
         ]
       ],
-      "caption": "CAC theo chi kênh, chưa bao gồm mọi chi phí thu hút"
+      "caption": "CAC chỉ gồm khoản chi theo nguồn đã ghi trong bảng."
     },
-    "conclusion": "B đang có CAC theo chi phí kênh là 200.000 đồng, thấp hơn A là 500.000 đồng. Đây là lý do để tìm hiểu và thử tăng ngân sách B từng bước, chưa phải lý do chuyển toàn bộ ngân sách. Cần theo dõi cả mua lại và giá trị sau chi phí."
+    "conclusion": "“CAC hiện tại của B là 200.000 đồng, A là 500.000 đồng. Em đề xuất thử tăng B trong mức chi được duyệt, ghi ngày xem lại và theo dõi cả khách mua lần đầu lẫn mua lại.”",
+    "tableGuide": "Hai nguồn A và B ở bài 10 vẫn có 20 và 30 khách mua lần đầu. Bảng chỉ thêm chi phí theo nguồn. CAC dưới đây tính theo khoản chi đó, chưa gồm tất cả chi phí thu hút khách."
   },
   "growth-13": {
     "explanation": {
-      "title": "Trước khi tính tỷ lệ, xác định bạn đang đếm gì",
-      "text": "Giả sử một người vào website ba lần và chỉ mua ở lần cuối. Nếu đếm theo người, bạn có một người mua. Nếu đếm theo phiên truy cập, chỉ một trong ba phiên có mua hàng. Hai tỷ lệ trả lời hai câu hỏi khác nhau nên không thể so như cùng một chỉ số. Nhóm đem chia cũng cần rõ ràng. Trong cùng dữ liệu, 80 người mua trên 1.000 người xem là 8%. Nếu xét từ bước bắt đầu thanh toán, 80 người mua trên 400 người bắt đầu thanh toán là 20%.\n\nHai kết quả không mâu thuẫn. Một tỷ lệ nói về toàn bộ người xem; tỷ lệ còn lại chỉ nói về nhóm đã đi đến bước thanh toán."
+      "title": "Một người đặt ba đơn thì tính thế nào?",
+      "text": "Giả sử một khách đặt ba đơn. Khách ấy đóng góp một Buyer nhưng ba orders. Nếu dùng số orders làm tử số rồi gọi kết quả là phần trăm người mua, Dừa sẽ tính lặp người đó.\n\nKhi đối chiếu, cần ghép mã người với orders và lọc cùng loại giao dịch hợp lệ. Một file có nhiều dòng chi tiết cho một order cũng phải được xử lý trước khi đếm orders."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Trong bảng, 80 người mua tạo ra 120 đơn. Tỷ lệ người mua là 80 / 1.000 × 100% = 8%. Còn 120 / 1.000 = 0,12 đơn mỗi người xem. Đây là số đơn bình quân, không phải tỷ lệ người mua 12%.\n\nĐể tính đúng, cần có mã người dùng hoặc mã khách để nhận ra nhiều đơn của cùng một người. Trong bảng tính, bạn có thể ghi mỗi người đã mua hay chưa rồi đếm số người khác nhau.\n\nNếu dữ liệu chỉ có tổng số đơn, chưa có mã khách, hãy nói rõ chưa tính được tỷ lệ người mua. Đừng lấy số đơn thay vào chỉ vì đó là con số đang có sẵn."
+      "title": "Tính lại dòng trên dashboard",
+      "text": "Bước 1: nhóm theo account_id để đếm người mua duy nhất. Bảng có 80 người mua trong 1.000 Users.\n\nBước 2: Buyer Conversion Rate = 80/1.000 = 8%. Đây là phần người đã mua trong 7 ngày đang xét.\n\nBước 3: Orders/User = 120/1.000 = 0,12. Đơn vị là orders trên mỗi User, không phải 12% người đã mua. Một số người có nhiều orders nên số đơn cao hơn số người mua.\n\nBước 4: Dừa đổi nhãn dashboard cho rõ, rồi kiểm tra mã người, mã order và trạng thái thanh toán. Số 8% chỉ có ý nghĩa khi tử số và mẫu số thuộc đúng cùng nhóm và thời hạn."
     },
-    "pitfall": "Tỷ lệ người hoàn thành một hành động không thể vượt 100%. Nếu phép tính vượt mức này, hãy kiểm tra xem bạn có đang đếm nhiều lần hành động của cùng một người không.",
+    "pitfall": "Buyer Conversion Rate không thể vượt 100%. Nếu thấy vượt, kiểm tra có đang đếm orders hoặc đếm lặp một người ở tử số không.",
     "table": {
       "columns": [
         "Đại lượng trong 7 ngày",
@@ -1334,36 +1348,37 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Người xem duy nhất",
+          "Viewers",
           "1000"
         ],
         [
-          "Người bắt đầu thanh toán",
+          "Users begin checkout",
           "400"
         ],
         [
-          "Người mua duy nhất",
+          "Buyers",
           "80"
         ],
         [
-          "Số đơn hợp lệ",
+          "Valid Orders",
           "120"
         ]
       ],
       "caption": "Một người có thể có nhiều đơn"
     },
-    "conclusion": "Kết quả là 8% người xem đã mua. Con số 0,12 đơn trên mỗi người cho biết một điều khác. Ghi rõ đang đếm người, phiên hay đơn hàng giúp bạn chọn đúng phép tính và giải thích đúng kết quả."
+    "conclusion": "“Buyer Conversion Rate là 8%. Còn Orders/User là 0,12, tức bình quân 0,12 order mỗi User. Em sẽ để hai tên riêng trên dashboard để tránh đọc nhầm.”",
+    "tableGuide": "Trong 1.000 người xem, 80 người mua tạo 120 orders. Có 400 người bắt đầu checkout, nhưng câu hỏi tỷ lệ người xem đã mua vẫn phải bắt đầu từ 1.000, không phải 400."
   },
   "growth-14": {
     "explanation": {
-      "title": "Đọc từng bước để chọn nơi cần kiểm tra",
-      "text": "Tỷ lệ giữa hai bước giúp bạn biết người dùng thường dừng ở đâu. Tỷ lệ toàn phễu cho biết kết quả của cả quá trình. Để đọc được như vậy, những người ở bước sau phải thuộc nhóm đã đi qua bước trước. Ví dụ, không thể dùng người xem từ một kênh nhưng lại lấy người mua từ tất cả các kênh để dựng cùng một phễu. Khi đó các số không còn mô tả cùng một quá trình.\n\nSau khi nhìn tổng, hãy thử tách theo một đặc điểm dễ kiểm tra, chẳng hạn thiết bị. So nhóm dùng điện thoại với chính nhóm đó ở kỳ trước. Đừng chia ngay thành quá nhiều nhóm nhỏ: vài người mua thêm hoặc bớt cũng có thể khiến tỷ lệ dao động mạnh."
+      "title": "Tìm đoạn khách dừng trước khi đoán lý do",
+      "text": "Một người không thêm giỏ có thể chỉ đang tham khảo, thấy hết hàng hoặc gặp nút không hoạt động. Cũng có thể họ đã thêm nhưng tracking không ghi được. Những trường hợp này cho con số giống nhau mà cần cách xử lý khác nhau.\n\nDừa kiểm tra dữ liệu trước rồi mới xem trải nghiệm mua: thử một lượt mua, theo dõi event và đối chiếu purchase với đơn thanh toán. Sau đó chia theo nguồn hoặc thiết bị để biết vấn đề có tập trung ở một nhóm không."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Từ 1.000 người xem, 200 người thêm giỏ nên tỷ lệ bước đầu là 20%. Từ 200 người thêm giỏ, 120 người bắt đầu thanh toán nên tỷ lệ là 60%. Cuối cùng, 90 / 120 = 75% hoàn tất mua. Toàn phễu là 90 / 1.000 = 9%, cũng bằng 0,2 × 0,6 × 0,75.\n\nSố người không đi tiếp lần lượt là 800, 80 và 30. Những số này cho biết nơi cần tìm hiểu, chưa cho biết nguyên nhân.\n\nỞ bước xem → thêm giỏ, hãy kiểm tra sản phẩm còn hàng không, nút có hoạt động không và người truy cập có nhu cầu mua không. Nếu kỹ thuật vừa đổi cách ghi thao tác thêm giỏ, biểu đồ có thể giảm do thiếu dữ liệu. Nên thử một hành trình mua và đối chiếu với đơn thực tế."
+      "title": "Đọc từng đoạn trong funnel",
+      "text": "Bước 1: tính các đoạn đi tiếp: 200/1.000 = 20%, 120/200 = 60%, 90/120 = 75%. Overall Conversion Rate là 90/1.000 = 9%.\n\nBước 2: đếm người không đi tiếp: 800 trước giỏ, 80 trước checkout, 30 trước purchase. Đây là các đoạn dừng của cùng nhóm; không ghép với bảng 80 Buyers ở bài 13.\n\nBước 3: Dừa cùng kỹ sư thử luồng mua và xem từng event có ghi đúng không. Purchase được đối chiếu với orders đã thanh toán; các luồng mua nhanh cũng cần được nhận diện.\n\nBước 4: nếu dữ liệu hợp lý, xem counts và rates theo thiết bị, nguồn khách. Chẳng hạn chỉ điện thoại giảm thì ưu tiên thử trên điện thoại, vẫn cần quan sát cụ thể trước khi kết luận có lỗi."
     },
-    "pitfall": "Tỷ lệ thấp không tự chứng minh giao diện có lỗi. Giá, tình trạng còn hàng, nhu cầu của khách hoặc cách ghi nhận dữ liệu đều có thể ảnh hưởng.",
+    "pitfall": "Tỷ lệ đi tiếp thấp có thể liên quan giá, hết hàng, nhu cầu hoặc tracking. Chỉ khi kiểm tra thực tế mới biết có lỗi giao diện cần sửa hay không.",
     "table": {
       "columns": [
         "Bước",
@@ -1379,13 +1394,13 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "800"
         ],
         [
-          "Thêm giỏ",
+          "Add to cart",
           "200",
           "20%",
           "80"
         ],
         [
-          "Bắt đầu thanh toán",
+          "Begin checkout",
           "120",
           "60%",
           "30"
@@ -1397,20 +1412,21 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "Không áp dụng"
         ]
       ],
-      "caption": "Cửa sổ và đơn vị đếm giống nhau cho mọi bước"
+      "caption": "Mọi bước dùng cùng cách đếm người và thời hạn 7 ngày."
     },
-    "conclusion": "Phễu có tỷ lệ đi tiếp 20%, 60%, 75% và tỷ lệ mua từ đầu đến cuối là 9%. Dùng các con số để khoanh vùng, sau đó kiểm tra dữ liệu và tình huống thực tế trước khi quyết định sửa gì."
+    "conclusion": "“Trong nhóm này, tỷ lệ đi tiếp lần lượt là 20%, 60% và 75%. Em sẽ đối chiếu purchase với đơn thanh toán, rồi tách theo thiết bị và nguồn khách để chọn nơi cần kiểm tra.”",
+    "tableGuide": "Bốn dòng là bốn bước của cùng cohort audit: 1.000 người xem, 200 thêm giỏ, 120 bắt đầu checkout và 90 mua. Các nhóm đi đúng thứ tự, cùng window. Đây không phải bảng 80 Buyers của bài 13."
   },
   "growth-15": {
     "explanation": {
-      "title": "Ước tính số người mua có thể tăng ở mỗi bước",
-      "text": "Sửa một bước ở đầu phễu chưa chắc tạo thêm nhiều người mua nhất. Người được đưa thêm vào bước đầu còn phải đi qua các bước phía sau. Sửa bước cuối thì tác động gần với việc hoàn tất mua hơn. Bạn có thể thử một phép tính để so hai cơ hội. Tạm giả sử tỷ lệ ở các bước còn lại không thay đổi và những người được thêm vào có hành vi giống nhóm hiện tại.\n\nĐây chỉ là kịch bản để cân nhắc, không phải lời hứa về kết quả. Nếu người được thu hút thêm ít có nhu cầu mua hơn, số người mua thực tế có thể thấp hơn phép tính."
+      "title": "So hai việc sửa bằng kết quả có thể mang lại",
+      "text": "Expected impact là mức tác động ước tính theo giả định. Khách thêm vào giỏ vẫn còn phải qua checkout và thanh toán, nên không thể coi tất cả số thêm giỏ mới là Buyers mới.\n\nDừa dùng rates hiện tại để tính thử hai phương án. Khi thực hiện, nhóm người đi tiếp và các rates khác có thể thay đổi. Các số dưới đây giúp so cơ hội để thảo luận, chưa phải dự báo chắc chắn."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Giả sử nâng tỷ lệ xem → thêm giỏ từ 20% lên 21%. Trong 1.000 người xem, số người thêm giỏ tăng từ 200 lên 210, tức thêm 10 người. Nếu 60% đi tiếp và 75% trong số đó mua, số người mua tăng ước tính là 10 × 0,6 × 0,75 = 4,5.\n\nCon số 4,5 là mức bình quân theo kịch bản, không phải có “nửa người” trong thực tế. Có thể hiểu là khoảng 4 đến 5 người mua thêm theo những giả định này.\n\nNếu cải thiện bước cuối từ 75% lên 80%, trên 120 người bắt đầu thanh toán, số người mua tăng 120 × (80% − 75%) = 6. Trước khi chọn, hãy so công sức, chi phí và rủi ro của hai cách."
+      "title": "Tính thử hai phương án",
+      "text": "Bước 1: giả sử add-to-cart rate tăng từ 20% lên 21%. Trên 1.000 người xem, sẽ có thêm 10 người vào giỏ.\n\nBước 2: giữ hai rates sau ở 60% và 75%. Số Buyers thêm kỳ vọng = 10 × 60% × 75% = 4,5. Đó là mức bình quân theo giả định, không phải nửa người trong một đơn hàng thật.\n\nBước 3: thử phương án khác: nâng bước cuối từ 75% lên 80% trên 120 người checkout. Số thêm kỳ vọng = 120 × 5% = 6 Buyers.\n\nBước 4: Dừa đem hai số 4,5 và 6 hỏi nhóm kỹ thuật: việc nào mất bao lâu, có rủi ro gì và vì sao tin mức tăng đó đạt được? Chưa đủ thông tin để chọn chỉ vì 6 lớn hơn 4,5."
     },
-    "pitfall": "Không phải mọi người dừng lại đều có thể được thuyết phục mua. Một phần đơn giản là chưa có nhu cầu hoặc sản phẩm không phù hợp với họ.",
+    "pitfall": "Người dừng lại chưa chắc muốn mua nếu giao diện tốt hơn. Một phần có thể chưa có nhu cầu hoặc món hàng không phù hợp; đừng coi tất cả là Buyers có thể lấy lại.",
     "table": {
       "columns": [
         "Kịch bản giả định",
@@ -1431,47 +1447,49 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "caption": "Các tỷ lệ khác giữ nguyên; không phải cam kết tăng trưởng"
     },
-    "conclusion": "Theo kịch bản, cải thiện bước đầu cho thêm khoảng 4,5 người mua, còn cải thiện bước cuối cho thêm 6 người. Chỗ mất nhiều người nhất chưa chắc là việc nên làm trước. Nhóm cần xem cả mức có thể cải thiện và chi phí để làm được."
+    "conclusion": "“Theo giả định đang dùng, hai cách có thể thêm bình quân 4,5 và 6 người mua. Em cần nhóm kỹ thuật ước lượng công sức và rủi ro trước khi chọn. Đây là số để so phương án, chưa phải kết quả đã đạt.”",
+    "tableGuide": "Đây là hai scenario giả định trên đúng funnel bài 14. Mỗi dòng chỉ đổi một rate và giả sử các rate khác giữ nguyên. Cột kết quả là mức kỳ vọng để so cơ hội, không phải số người đã mua thật."
   },
   "growth-16": {
     "explanation": {
-      "title": "Nói rõ thế nào là quay lại và quay lại vào lúc nào",
-      "text": "Trước khi tính giữ chân, chọn mốc bắt đầu và hành vi quay lại. Với ứng dụng học, bạn có thể bắt đầu từ lúc hoàn tất bài đầu, rồi xem người dùng có học trong tuần tiếp theo không. Với ứng dụng đặt xe, nhịp sử dụng có thể khác. Không có một mốc ngày hay tuần phù hợp cho mọi sản phẩm. Cũng cần phân biệt hai cách hỏi: “có học trong tuần 1 không?” và “có học từ tuần 1 trở đi không?”. Người nghỉ tuần 1 nhưng học ở tuần 2 sẽ được tính ở cách thứ hai, nhưng không được tính vào tuần 1 của cách thứ nhất.\n\nHãy ghi rõ quy tắc để tránh hai báo cáo cùng gọi là retention mà thực ra đo khác nhau."
+      "title": "Khách có mua lần nữa sau đơn đầu không?",
+      "text": "Nhóm gốc R1 gồm 100 người đã mua lần đầu. Month 1 là 30 ngày ngay sau đơn ấy; Month 2 là ngày 31 đến 60, tính riêng theo thời điểm mua của từng người. Mỗi cột đều chia cho 100 người ban đầu.\n\nMột khách có thể không cần mua trong Month 1 rồi mới mua trong Month 2. Vì vậy các cột không phải funnel bắt buộc đi liên tiếp. Cách đếm “quay lại trong từng khoảng” này cũng khác rolling Retention, vốn hỏi có quay lại từ một mốc trở đi hay không."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Trong nhóm 100 người, có 40 người học ở tuần 1 và 30 người học ở tuần 2. Tỷ lệ tương ứng là 40 / 100 = 40% và 30 / 100 = 30%.\n\nKhông nhất thiết cả 30 người ở tuần 2 đều thuộc 40 người ở tuần 1. Một người có thể nghỉ một tuần rồi quay lại. Vì vậy, đừng đọc bảng như một phễu bắt buộc chỉ giảm dần.\n\nVí dụ đang giả sử cả 100 người đều đã được theo dõi đủ hai tuần. Nếu chỉ 70 người đã tới mốc đó, chưa nên lấy toàn bộ 100 làm nhóm để chốt kết quả tuần 2. Hãy đánh dấu nhóm chưa đủ thời gian hoặc dùng nhóm đủ thời gian theo một quy tắc nhất quán."
+      "title": "Theo cùng nhóm 100 khách",
+      "text": "Bước 1: trong Month 1, 40 trên 100 khách mua lại ít nhất một lần. Monthly Retention là 40%. Một người mua nhiều lần vẫn chỉ tính một người ở cột này.\n\nBước 2: trong Month 2, 30 trên cùng 100 khách mua lại, nên là 30%. Không lấy 30/40 vì đang hỏi trên nhóm gốc, không phải chỉ hỏi người đã mua ở tháng đầu.\n\nBước 3: để biết khách nào mua đều cả hai tháng, cần danh sách mã người để nối hai cột. Chỉ từ bảng tổng chưa thể nói 30 người Month 2 đều thuộc 40 người Month 1.\n\nBước 4: trước khi chốt một cột, kiểm tra mỗi khách đã đủ thời gian theo dõi. Ai chưa hết khoảng đo thì để riêng ở phần chờ, không ghi như đã không mua lại."
     },
-    "pitfall": "Nếu muốn biết người dùng có tiếp tục học, chỉ đếm lần mở ứng dụng có thể chưa đủ. Hãy chọn hành vi liên quan trực tiếp đến việc học.",
+    "pitfall": "Nếu câu hỏi là mua lại, mở email hay mở website chưa thay được đơn mua tiếp. Vẫn có thể theo dõi các hành động đó, nhưng cần đặt tên riêng.",
     "table": {
       "columns": [
-        "Nhóm bắt đầu",
-        "Tuần 0",
-        "Học tuần 1",
-        "Học tuần 2"
+        "Cohort",
+        "Month 0",
+        "Month 1 Retention",
+        "Month 2 Retention"
       ],
       "rows": [
         [
-          "100 người kích hoạt",
+          "Retention cohort R1: 100 người đã activation",
           "100%",
           "40 / 100 = 40%",
           "30 / 100 = 30%"
         ]
       ],
-      "caption": "Tuần là cửa sổ sau kích hoạt; ví dụ mọi người đã đủ thời gian"
+      "caption": "Tháng ở đây là khoảng 30 ngày sau activation; ví dụ mọi người đã đủ thời gian"
     },
-    "conclusion": "Tỷ lệ giữ chân của nhóm 100 người là 40% ở tuần 1 và 30% ở tuần 2. Hai tuần có thể gồm những người quay lại khác nhau. Kết quả chỉ rõ nghĩa khi bạn nói rõ hành vi, mốc bắt đầu và khoảng thời gian theo dõi."
+    "conclusion": "“Trong 100 khách này, 40% mua lại ở Month 1 và 30% ở Month 2. Hai nhóm người có thể khác nhau. Em đang đo Monthly Retention theo mua lại, không theo mở email.”",
+    "tableGuide": "Retention cohort R1 có 100 người đã thanh toán đơn đầu tiên. Trong ví dụ, Month 1 là 30 ngày đầu sau mốc đó; Month 2 là ngày 31 đến 60. Tất cả đã có đủ thời gian theo dõi. Mỗi khoảng 30 ngày chỉ hỏi họ có mua lại ít nhất một lần hay không."
   },
   "growth-17": {
     "explanation": {
-      "title": "Tách số khách mất đi khỏi số doanh thu mất đi",
-      "text": "Khi tính khách rời bỏ, trước hết cố định nhóm khách đang có ở đầu kỳ. Chỉ đếm những người thuộc nhóm đó đã rời trong kỳ. Khách vừa đăng ký rồi hủy ngay trong cùng kỳ cần được theo dõi theo quy tắc riêng, không cộng vào số khách cũ rời đi. Cần nói rõ thời điểm nào được coi là rời bỏ: lúc gửi yêu cầu hủy hay lúc thuê bao thực sự hết hiệu lực. Với tài khoản tạm dừng hoặc quay lại, nhóm cũng phải thống nhất cách tính.\n\nNgoài số khách, bạn có thể theo dõi phần doanh thu mất đi. Mất một khách chi nhiều tiền có thể làm doanh thu giảm mạnh dù số khách mất ít. Hãy tách tiền mất do hủy, tiền giảm do hạ gói và tiền tăng do nâng gói, thay vì gộp chúng vào một tỷ lệ không rõ tên."
+      "title": "Khách mới có đang che phần khách cũ không mua lại?",
+      "text": "Mốc 90 ngày chỉ là quy ước của ví dụ. Cửa hàng cần dựa vào nhịp mua thực tế để chọn mốc phù hợp; không thể dùng cùng một thời hạn cho mọi loại hàng. Khách bị đánh dấu vẫn có thể quay lại về sau.\n\nĐầu kỳ có 200 khách active, nghĩa là có đơn trong 90 ngày gần nhất. Dừa theo riêng nhóm này tới cuối kỳ để biết bao nhiêu người vượt mốc không mua. Khách mới phát sinh trong kỳ không thuộc mẫu số của câu hỏi đó."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Tỷ lệ khách rời bỏ trong bảng là 20 / 200 = 10%. Số khách cuối kỳ là 200 − 20 + 50 = 230. Không dùng 230 để chia, vì đó là tổng đã có thêm khách mới. Nếu dùng tổng cuối kỳ, việc thu hút thêm khách sẽ làm tỷ lệ mất khách cũ trông thấp hơn.\n\nChỉ có thể dùng “1 − tỷ lệ giữ chân” thay cho tỷ lệ rời bỏ khi cả hai xét đúng cùng nhóm, cùng thời gian và mỗi khách hoặc ở lại hoặc rời đi, không có trạng thái khác.\n\nVí dụ, không học trong tuần này chưa có nghĩa khách đã hủy thuê bao. Họ có thể vẫn trả phí và quay lại học tuần sau. Vì vậy, giữ chân theo hành vi học và rời bỏ thuê bao không phải hai cách tính thay nhau được."
+      "title": "Tách khách đầu kỳ khỏi khách mới",
+      "text": "Bước 1: trong 200 khách đầu kỳ, 20 người chuyển sang không hoạt động. Customer Churn Rate = 20/200 = 10% theo quy ước 90 ngày.\n\nBước 2: thêm 50 khách mua lần đầu và không có khách cũ quay lại trong kỳ. Active cuối kỳ = 200 - 20 + 50 = 230. Tổng tăng 30 vẫn đi cùng 20 khách cũ ngừng hoạt động.\n\nBước 3: nếu chia 20/230, Dừa đã đưa cả khách mới vào mẫu số. Như vậy báo cáo không còn hỏi giữ được bao nhiêu người trong nhóm đã có từ đầu.\n\nBước 4: xin ngày mua gần nhất, nhóm sản phẩm đã mua và thời điểm vượt mốc của 20 khách. Có thể họ chưa cần mua, có thể trải nghiệm trước không tốt; cần xem phản hồi và lịch sử mua trước khi chọn cách liên hệ lại."
     },
-    "pitfall": "Tổng khách tăng vẫn có thể đi cùng việc mất nhiều khách cũ. Chỉ nhìn tổng cuối tháng sẽ dễ bỏ qua vấn đề này.",
+    "pitfall": "Khách quá 90 ngày chưa mua có thể quay lại sau này. Nhãn không hoạt động dùng để theo dõi và chọn việc liên hệ, không phải kết luận mất khách vĩnh viễn.",
     "table": {
       "columns": [
         "Biến động khách",
@@ -1479,11 +1497,11 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Khách đầu kỳ",
+          "Khách active đầu kỳ",
           "200"
         ],
         [
-          "Khách đầu kỳ rời",
+          "Khách đầu kỳ quá 90 ngày không mua",
           "20"
         ],
         [
@@ -1491,7 +1509,7 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "50"
         ],
         [
-          "Khách cuối kỳ",
+          "Khách active cuối kỳ",
           "230"
         ],
         [
@@ -1499,55 +1517,57 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "10%"
         ]
       ],
-      "caption": "Không có tái kích hoạt hoặc biến động khác ngoài bảng"
+      "caption": "Active: có đơn trong 90 ngày gần nhất. Không có reactivation trong kỳ."
     },
-    "conclusion": "Nhóm mất 20 trong 200 khách đầu kỳ, nên tỷ lệ rời bỏ là 10%. Thêm 50 khách mới giúp tổng tăng lên 230, nhưng không làm thay đổi mức mất khách của nhóm đầu kỳ."
+    "conclusion": "“Có 20 trong 200 khách đầu kỳ chuyển sang không hoạt động, tức Customer Churn Rate là 10% theo mốc 90 ngày của cửa hàng. Tổng active tăng lên 230 nhờ khách mới; nhóm cũ vẫn cần được xem riêng.”",
+    "tableGuide": "Đầu kỳ có 200 khách active, tức có đơn thanh toán trong 90 ngày gần nhất. Cuối kỳ, 20 người trong nhóm gốc đã quá 90 ngày không mua; có 50 khách mua lần đầu. Không có khách cũ quay lại trong kỳ. Số active cuối kỳ là 200 - 20 + 50 = 230."
   },
   "growth-18": {
     "explanation": {
-      "title": "So các nhóm sau cùng một khoảng thời gian sử dụng",
-      "text": "Bạn cần mã người dùng, ngày bắt đầu và ngày họ quay lại thực hiện hành vi. Sau đó, xếp mỗi người vào nhóm theo cùng một quy tắc, ví dụ tuần hoàn tất bài đầu. Với mỗi lần quay lại, tính đã qua bao nhiêu tuần từ mốc bắt đầu của chính người đó. Đây là điều bài gọi là “tuổi sử dụng”. Đừng đang đếm tuần kể từ kích hoạt lại chuyển sang tuần lịch giữa chừng.\n\nTrong mỗi ô, đếm số người khác nhau đã quay lại rồi chia cho số người ban đầu của nhóm. Một người học nhiều lần trong cùng tuần vẫn chỉ được tính một. Luôn ghi cả quy mô nhóm: tỷ lệ 50% từ 2 người sẽ dễ dao động hơn tỷ lệ 50% từ 200 người."
+      "title": "So hai nhóm khi mỗi nhóm đã có cùng thời gian",
+      "text": "R1 có thể bắt đầu sớm hơn R2 một tháng. Nếu so tổng mua lại đến hôm nay, R1 đã có nhiều thời gian hơn, nên kết quả không cùng điều kiện. Cần so ở cùng tuổi của mỗi cohort.\n\nPending nghĩa là chưa hết thời gian để đo. Số 0 nghĩa là đã đo đủ nhưng không có ai quay lại. Giữ hai trạng thái này riêng giúp người đọc biết bảng đang thiếu kết quả hay thực sự có kết quả bằng 0."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "A có 40 / 100 = 40% quay lại trong tuần 1. B có 100 / 200 = 50%. B cao hơn A 10 điểm phần trăm. Nếu tính mức tăng tương đối so với A, kết quả là 50 / 40 − 1 = 25%, không phải 10%.\n\nB chưa được theo dõi hết tuần 2 nên chưa có kết quả cho cột đó. Nếu gộp tuần 1 của cả hai nhóm, có 40 + 100 = 140 người quay lại trong tổng 100 + 200 = 300 người. Tỷ lệ chung là 140 / 300 ≈ 46,67%, không phải lấy trung bình 40% và 50% thành 45%.\n\nB tốt hơn ở tuần 1 chưa chứng minh sản phẩm đã tốt hơn. B có thể đến từ nguồn khác hoặc đăng ký đúng mùa có nhu cầu cao hơn. Hãy kiểm tra nguồn khách và những thay đổi sản phẩm trước khi kết luận nguyên nhân."
+      "title": "Đọc bảng R1 và R2",
+      "text": "Bước 1: so Month 1. R1 có 40/100 = 40%; R2 có 100/200 = 50%. Chênh lệch là 10 percentage points.\n\nBước 2: nếu muốn nói mức tăng tương đối, tính (50% - 40%)/40% = 25%. Cần nêu rõ đang dùng cách nào, không gọi chung là “tăng 10%”.\n\nBước 3: gộp bằng số người: (40 + 100)/(100 + 200) = 140/300 ≈ 46,67%. Không lấy trung bình (40% + 50%)/2 = 45% vì hai nhóm lớn nhỏ khác nhau.\n\nBước 4: Month 2 của R2 còn pending. R2 có Month 1 cao hơn chưa chứng minh thay đổi onboarding gây ra mức tăng; Dừa còn xem nguồn khách, thời điểm và khác biệt giữa hai đợt."
     },
-    "pitfall": "Ô chưa đủ thời gian không được điền 0%. Khi gộp nhiều nhóm, cộng số người quay lại rồi chia tổng số người đủ thời gian; đừng lấy trung bình các tỷ lệ khi nhóm lớn nhỏ khác nhau.",
+    "pitfall": "Đừng điền 0 vào cột còn chờ. Khi gộp cohort, cộng số người mua lại rồi chia tổng người của nhóm đủ thời gian, thay vì lấy trung bình các phần trăm.",
     "table": {
       "columns": [
         "Cohort",
-        "Quy mô",
-        "Tuần 1: số / tỷ lệ",
-        "Tuần 2: số / tỷ lệ"
+        "Eligible Users",
+        "Month 1: count / rate",
+        "Month 2: count / rate"
       ],
       "rows": [
         [
-          "A",
+          "R1",
           "100",
           "40 / 40%",
           "30 / 30%"
         ],
         [
-          "B",
+          "R2",
           "200",
           "100 / 50%",
           "Chưa đủ thời gian"
         ]
       ],
-      "caption": "So cohort theo cùng tuổi sử dụng; không dùng tuần lịch"
+      "caption": "So cùng số ngày kể từ đơn đầu, không so theo tháng lịch."
     },
-    "conclusion": "Tuần 1 của B là 50%, cao hơn A 10 điểm phần trăm. Tuần 2 của B còn phải chờ. So đúng cùng thời gian sử dụng và tính đúng tỷ lệ gộp sẽ giúp bạn tránh kết luận sai về nhóm nào đang quay lại tốt hơn."
+    "conclusion": "“Month 1 của R2 là 50%, cao hơn R1 10 percentage points. Gộp hai nhóm là 46,67%. Month 2 của R2 còn pending; em chưa dùng bảng này để khẳng định thay đổi mới đã cải thiện Retention.”",
+    "tableGuide": "R1 và R2 là hai activation cohorts, khác cohort A/B của bài 3 và 23. R1 có 100 người, R2 có 200. Cùng cột Month 1 nghĩa là cùng tuổi sử dụng; R2 chưa đi hết Month 2 nên ô đó chưa có kết quả."
   },
   "growth-19": {
     "explanation": {
-      "title": "Tách điều bạn nghi ngờ khỏi cách bạn muốn thử",
-      "text": "“Người dùng bỏ đăng ký vì có quá nhiều ô phải nhập” là giả thuyết về vấn đề. “Bỏ ô công ty sẽ giúp nhiều người đăng ký xong hơn” là giả thuyết về giải pháp. Hai điều này liên quan nhưng không phải một. Có thể khó khăn là thật nhưng cách sửa chưa phù hợp. Cũng có thể thay đổi mang lại kết quả tốt hơn, trong khi bạn vẫn chưa hiểu đầy đủ vì sao.\n\nTrước khi đề xuất, hãy xem người dùng dừng ở ô nào, gặp thông báo lỗi gì và có phản hồi về thông tin nhạy cảm không. Sau đó chọn một thay đổi rõ ràng để thử. Nếu sửa nhiều thứ cùng lúc, bạn sẽ khó biết thay đổi nào giúp ích."
+      "title": "Từ lỗi điện thoại tới một ý tưởng có thể kiểm tra",
+      "text": "Số 120 chỉ cho biết có người đã gặp lỗi. Một số có thể sửa rồi đăng ký thành công, nên chưa thể coi cả 120 là khách bỏ đi vì trường điện thoại. Trước hết phải thử lỗi và xem người dùng xử lý thế nào.\n\nPrimary metric là số chính để đánh giá mục tiêu, ở đây có thể là Sign-up Conversion Rate. Guardrail metrics theo dõi điều không muốn xấu đi, như tài khoản không hợp lệ hoặc đơn đầu giảm. Chỉ thêm đăng ký chưa đủ nếu nhóm đăng ký mới không dùng được."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Bảng cho thấy 1.000 người xem biểu mẫu, 600 người bắt đầu nhập và 300 người hoàn tất. Có 120 người gặp lỗi ở ô điện thoại. Nhóm gặp lỗi có thể vẫn sửa lại và đăng ký thành công, nên đây không phải bốn bước nối tiếp nhau của một phễu.\n\nCon số 120 gợi ý cần kiểm tra cách nhập điện thoại. Nó chưa chứng minh tất cả người dùng đều muốn bỏ ô này. Có thể hướng dẫn định dạng chưa rõ hoặc hệ thống từ chối một kiểu số hợp lệ.\n\nNhóm có thể thử sửa hướng dẫn và thông báo lỗi. Sau đó theo dõi cả tỷ lệ hoàn tất, tài khoản hợp lệ và việc bắt đầu sử dụng. Nếu đăng ký tăng nhưng nhiều tài khoản rác, giải pháp có thể chưa đạt mục tiêu."
+      "title": "Kiểm tra lỗi trước khi chọn cách sửa",
+      "text": "Bước 1: đọc đúng nhóm gặp lỗi. 120 người từng nhận lỗi không phải một bước bắt buộc nằm giữa bắt đầu nhập và hoàn tất form. Có người trong 120 vẫn nằm trong 300 người hoàn tất.\n\nBước 2: Dừa thử các cách nhập số, xem thông báo lỗi và khả năng sửa. Nếu số hợp lệ bị từ chối, nhóm sửa lỗi đó; không cần giữ lỗi lại cho một nhóm khách chỉ để chạy test.\n\nBước 3: với ý tưởng chưa rõ tác dụng, chẳng hạn thêm ví dụ định dạng, nhóm ghi Hypothesis và lý do. Nếu thông tin điện thoại vẫn cần để liên hệ, chưa nên bỏ trường chỉ để form ngắn hơn.\n\nBước 4: chọn Sign-up Conversion Rate làm kết quả chính, theo dõi thêm tài khoản hợp lệ và mua lần đầu. Ghi cách so và thời hạn trước khi thử để không chỉ chọn metric tăng sau khi có kết quả."
     },
-    "pitfall": "“Đổi nút để tăng chuyển đổi” mới là mong muốn. Một giả thuyết cần nói rõ người dùng đang vướng ở đâu và vì sao thay đổi đó có thể giúp họ.",
+    "pitfall": "“Đổi nút để tăng đăng ký” mới nêu điều muốn đạt. Hypothesis cần nói khách đang vướng gì và vì sao thay đổi có thể giải quyết vướng mắc đó.",
     "table": {
       "columns": [
         "Quan sát trong cohort",
@@ -1573,24 +1593,25 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "caption": "Các nhóm không phải bốn bước lồng nhau; nhóm lỗi có thể vẫn hoàn tất"
     },
-    "conclusion": "120 người gặp lỗi điện thoại là dấu hiệu để tìm hiểu thêm. Một thay đổi nhỏ về hướng dẫn có thể phù hợp hơn việc bỏ ngay thông tin cần cho nghiệp vụ. Hãy đo cả số người đăng ký xong và chất lượng tài khoản sau đó."
+    "conclusion": "“Em sẽ kiểm tra các số bị từ chối và thông báo lỗi. Nếu thử cách hướng dẫn mới, nhóm đo cả Sign-up Conversion Rate, tài khoản hợp lệ và mua lần đầu. Tăng đăng ký mà thêm nhiều tài khoản sai thì chưa đạt mục tiêu.”",
+    "tableGuide": "1.000 người xem form, 600 bắt đầu nhập và 300 hoàn tất. Có 120 người gặp lỗi điện thoại; một số trong đó có thể sửa rồi vẫn nằm trong nhóm 300 hoàn tất. Vì vậy không xếp cả bốn dòng thành một funnel lồng nhau."
   },
   "growth-20": {
     "explanation": {
-      "title": "Thống nhất cách thử và cách kết luận trước khi bắt đầu",
-      "text": "Chia ngẫu nhiên giúp hai nhóm có cơ hội nhận những người dùng tương tự nhau. Hãy chọn đơn vị chia phù hợp, thường là người hoặc tài khoản. Một người cần ở cùng một nhóm: nếu lần vào trước thấy A, lần sau thấy B, bạn sẽ khó biết kết quả thuộc phiên bản nào. Với sản phẩm có người dùng tương tác với nhau, cũng cần xem hành vi của nhóm này có ảnh hưởng nhóm kia không. Trước khi thử, thống nhất sẽ đo điều gì, mức thay đổi nào đáng quan tâm, cần bao nhiêu người và chạy bao lâu. Số người cần thiết phụ thuộc tỷ lệ hiện tại, mức cải thiện muốn phát hiện và cách phân tích. Không mặc định 1.000 người là đủ chỉ vì ví dụ dùng con số đó.\n\nTrong khi chạy, kiểm tra số người vào mỗi nhóm có đúng kế hoạch không. Hai nhóm cũng cần được ghi nhận hành vi theo cùng một cách."
+      "title": "12% cao hơn 10%, sao vẫn chưa chọn B?",
+      "text": "Observed uplift là chênh lệch nhìn thấy trong lần đo. Nếu lấy một nhóm khách khác, kết quả có thể dao động. Confidence Interval thể hiện mức không chắc chắn của ước tính theo phương pháp và giả định đang dùng.\n\nTrong ví dụ này, khoảng của chênh lệch B trừ A đi từ âm tới dương và chứa 0. Dữ liệu chưa đủ để khẳng định B tốt hơn theo cách đánh giá đó. Điều này cũng không chứng minh hai phiên bản giống hệt nhau."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "A đạt 100 / 1.000 = 10%, B đạt 120 / 1.000 = 12%. Chênh lệch là 12% − 10% = 2 điểm phần trăm. So với mức 10% của A, mức tăng tương đối là 2 / 10 = 20%.\n\nĐể hiểu mức chênh lệch có thể dao động đến đâu, ví dụ dùng một cách tính thống kê đơn giản. Giả sử hai nhóm độc lập và có thể dùng xấp xỉ chuẩn. Sai số chuẩn, tức mức dao động ước tính của chênh lệch, bằng căn(0,1 × 0,9 / 1.000 + 0,12 × 0,88 / 1.000) ≈ 1,40 điểm phần trăm.\n\nTừ đó, khoảng tin cậy xấp xỉ 95% được tính bằng 2 ± 1,96 × 1,40, ra khoảng −0,74 đến +4,74 điểm phần trăm. Khoảng này vẫn chứa 0, tức kết quả còn phù hợp với trường hợp không có chênh lệch giữa hai phiên bản. Vì vậy chưa đủ cơ sở để chốt B tốt hơn theo cách đánh giá này.\n\nNếu bạn mới học, điều cần nắm trước là: số quan sát tốt hơn chưa chắc chứng minh phiên bản tốt hơn. Phép tính trên minh họa việc xem mức độ chưa chắc chắn; khi thử nghiệm thật, cần dùng cách phân tích đã chọn từ đầu."
+      "title": "Đọc kết quả Experiment X",
+      "text": "Bước 1: tính từ số người được chia nhóm. A: 100/1.000 = 10%; B: 120/1.000 = 12%. Không chỉ giữ người đã bấm hay đã mua để tính lại.\n\nBước 2: observed uplift tuyệt đối = 12% - 10% = 2 percentage points. Uplift tương đối = (12% - 10%)/10% = 20%. Cả hai mô tả cùng chênh lệch nhưng có đơn vị khác nhau.\n\nBước 3: với phép xấp xỉ minh họa, 95% Confidence Interval của chênh lệch khoảng -0,74 đến +4,74 percentage points. Vì còn chứa 0, Dừa chưa chọn B chỉ từ tỷ lệ đang cao hơn. Phần thu gọn bên dưới có cách tính nếu bạn muốn xem kỹ.\n\nBước 4: kiểm tra chia nhóm, tracking và mốc kết thúc đã chốt. Không tự dừng hay kéo dài chỉ để tìm kết quả đẹp. Số 1.000 người mỗi nhóm là dữ liệu của bài, không phải cỡ mẫu chuẩn cho mọi test."
     },
-    "pitfall": "Đừng xem số mỗi ngày rồi dừng ngay ngày B có vẻ thắng. Với cách kiểm định đã định trước một thời điểm kết thúc, hành động đó có thể làm kết luận kém đáng tin. Hãy dùng quy tắc kết thúc đã thống nhất, hoặc một phương pháp được thiết kế riêng cho việc xem và dừng nhiều lần.",
+    "pitfall": "Nếu phương pháp đã chốt một lần kết thúc test, không xem mỗi ngày rồi dừng đúng ngày B có vẻ thắng. Muốn xem và dừng nhiều lần cần phương pháp phù hợp với cách làm đó.",
     "table": {
       "columns": [
-        "Nhóm",
-        "Người được phân bổ",
-        "Người mua",
-        "Tỷ lệ"
+        "Variant",
+        "Assigned Users",
+        "Buyers",
+        "Conversion Rate"
       ],
       "rows": [
         [
@@ -1609,23 +1630,28 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "B trừ A",
           "Không áp dụng",
           "Không áp dụng",
-          "+2 điểm phần trăm"
+          "+2 percentage points"
         ]
       ],
       "caption": "Ví dụ hai nhóm độc lập; không phải khuyến nghị cỡ mẫu"
     },
-    "conclusion": "B có tỷ lệ quan sát cao hơn A, nhưng khoảng ước tính của chênh lệch vẫn đi từ âm đến dương. Nhóm chưa nên tuyên bố B tốt hơn. Cần đọc kết quả theo kế hoạch thử nghiệm và quy tắc kết thúc đã chọn."
+    "conclusion": "“B cao hơn 2 percentage points trong dữ liệu quan sát. Nhưng 95% Confidence Interval còn chứa 0, nên chưa đủ cơ sở chọn B theo cách đánh giá này. Em sẽ kiểm tra chất lượng test và đọc kết quả theo kế hoạch đã chốt.”",
+    "tableGuide": "A và B là hai phiên bản của Experiment X. Mỗi nhóm có 1.000 người được chia ngẫu nhiên từ đầu; Buyers là người mua trong thời gian theo dõi. Giữ cả người không bấm và không mua trong mẫu số.",
+    "deepDive": {
+      "title": "Đọc thêm: cách tính Confidence Interval trong ví dụ",
+      "text": "Ví dụ dùng normal approximation cho chênh lệch hai tỷ lệ của hai nhóm độc lập. Với pA = 0,10; pB = 0,12; nA = nB = 1.000, standard error = căn(0,10 × 0,90 / 1.000 + 0,12 × 0,88 / 1.000) ≈ 0,01399, tức khoảng 1,40 percentage points.\n\n95% Confidence Interval xấp xỉ = (pB - pA) ± 1,96 × standard error, tương đương 2 ± 1,96 × 1,40 percentage points, ra khoảng -0,74 đến +4,74. Interval chứa 0 nên chưa đủ cơ sở chọn B theo phép đánh giá này.\n\nConfidence Interval không nói rằng có 95% xác suất một effect cố định nằm trong interval đã tính. Cách diễn giải dựa trên tính chất của phương pháp qua nhiều lần lấy mẫu. Khi làm experiment thật, cần chọn phương pháp và stopping rule từ trước, kiểm tra giả định và các vấn đề của test; không chỉ sao chép công thức này."
+    }
   },
   "growth-21": {
     "explanation": {
-      "title": "Từ kết quả thử nghiệm đến quyết định có triển khai hay không",
-      "text": "Có hai câu hỏi cần tách riêng: dữ liệu đã đủ rõ để tin có thay đổi chưa, và thay đổi đó có đáng làm không? Một mức tăng rất nhỏ có thể không bù chi phí duy trì. Ngược lại, kết quả chưa rõ đôi khi đáng thử tiếp nếu lợi ích có thể lớn và rủi ro nhỏ. Khi phân tích A/B, giữ nhóm theo cách đã chia ngẫu nhiên ban đầu. Nếu chỉ chọn những người đã bấm tính năng mới trong B rồi so với toàn bộ A, bạn đang chọn một nhóm vốn có hành vi khác; phép so không còn công bằng như lúc chia nhóm.\n\nBạn có thể xem thêm theo thiết bị hoặc nguồn khách để tìm ý tưởng. Nhưng nếu chỉ sau khi xem nhiều cách chia mới thấy một nhóm “thắng”, cần kiểm tra lại ở lần thử sau. Sau triển khai, cũng nên theo dõi lâu hơn để xem kết quả có duy trì không."
+      "title": "Tỷ lệ mua tăng nhưng bình quân thu về ít hơn",
+      "text": "Điều kiện một order mỗi Buyer rất quan trọng. Nếu có người mua nhiều đơn, phải tính thêm Orders Per Buyer hoặc lấy tổng Revenue chia trực tiếp số người được phân vào nhóm. Không áp công thức rút gọn cho mọi bảng.\n\nƯu đãi có thể giúp thêm người mua nhưng khiến mỗi đơn nhỏ hơn. Dừa cần nhìn số tiền trên cả nhóm, rồi xem giá vốn, chi phí ưu đãi và hoàn trả. Cũng như tỷ lệ mua, kết quả tiền từ một test còn có độ không chắc chắn cần đánh giá."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Bảng cho biết A có tỷ lệ mua 10%, giá trị đơn bình quân 200.000 đồng. B có tỷ lệ mua 11%, giá trị đơn bình quân 170.000 đồng. Giá trị đơn bình quân còn gọi là AOV. Phép tính minh họa giả sử mỗi người mua có một đơn; nếu có nhiều đơn, cần tính thêm số đơn bình quân mỗi người mua. Khi đó, doanh thu bình quân mỗi người được chia vào A là 10% × 200.000 = 20.000 đồng; ở B là 11% × 170.000 = 18.700 đồng.\n\nNhư vậy, dù tỷ lệ mua cao hơn, B lại có doanh thu bình quân mỗi người thấp hơn 6,5%. Nếu chỉ nhìn tỷ lệ mua, nhóm sẽ bỏ qua điều này.\n\nTrước khi quyết định, còn cần giá vốn, chi phí ưu đãi và mức độ chưa chắc chắn của kết quả doanh thu hoặc tiền còn lại sau chi phí. Nếu mục tiêu là số tiền còn lại, không dùng riêng doanh thu để tuyên bố thành công. Nhóm có thể chọn chưa mở rộng, kiểm tra đơn hàng và xác nhận lại kết quả."
+      "title": "Tính số tiền trên cả nhóm",
+      "text": "Bước 1: đọc A trên 100 người giả định. Khoảng 10 người mua, mỗi người một order 200.000 đồng. Tiền bình quân trên cả 100 người = 10% × 200.000 = 20.000 đồng.\n\nBước 2: dùng cùng cách tính cho B: 11% × 170.000 = 18.700 đồng mỗi người được phân nhóm. Thêm người mua nhưng tổng tiền chia cho cả nhóm thấp hơn.\n\nBước 3: mức thay đổi Revenue Per User = (18.700 - 20.000)/20.000 = -6,5%. Đây là kết quả quan sát của Experiment Y, không ghép với Experiment X có rates 10% và 12%.\n\nBước 4: Dừa kiểm tra orders, chi phí ưu đãi, hoàn trả và mức dao động của kết quả theo kế hoạch test. Chưa đủ dữ liệu chi phí để nói phần tiền còn lại tăng hay giảm, cũng chưa chọn áp dụng rộng chỉ vì Conversion Rate tăng."
     },
-    "pitfall": "Chia dữ liệu thành rất nhiều nhóm rồi chỉ chọn nhóm đẹp nhất dễ dẫn đến kết luận do tình cờ. Hãy nói rõ phân tích nào đã lên kế hoạch và phân tích nào mới là gợi ý để tìm hiểu tiếp.",
+    "pitfall": "Chia test ra thật nhiều nhóm rồi chỉ lấy nhóm có số đẹp dễ chọn trúng dao động tình cờ. Nói rõ phần nào đã định phân tích từ trước, phần nào mới là gợi ý để tìm hiểu tiếp.",
     "table": {
       "columns": [
         "Chỉ số giả lập",
@@ -1634,7 +1660,7 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Tỷ lệ mua",
+          "Buyer Conversion Rate",
           "10%",
           "11%"
         ],
@@ -1644,25 +1670,26 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "170000"
         ],
         [
-          "Doanh thu/người phân bổ (đồng)",
+          "Revenue Per Assigned User (đồng)",
           "20000",
           "18700"
         ]
       ],
       "caption": "Ví dụ riêng về đánh đổi giữa tỷ lệ mua và giá trị đơn"
     },
-    "conclusion": "B có nhiều người mua hơn theo tỷ lệ, nhưng doanh thu bình quân mỗi người giảm từ 20.000 xuống 18.700 đồng. Nhóm cần đánh giá đúng mục tiêu, tính đủ chi phí và xem kết quả rõ đến đâu trước khi triển khai rộng."
+    "conclusion": "“B có Conversion Rate cao hơn nhưng Revenue Per User quan sát thấp hơn 6,5%. Em chưa đề nghị áp dụng rộng chỉ từ tỷ lệ mua. Nhóm cần xem chi phí, hoàn trả và độ không chắc chắn của kết quả tiền.”",
+    "tableGuide": "Đây là Experiment Y về ưu đãi, không phải Experiment X ở bài 20. Bảng giả sử mỗi Buyer tạo đúng một order trong window, vì vậy mới dùng Conversion Rate × AOV để tính Revenue Per Assigned User."
   },
   "growth-22": {
     "explanation": {
-      "title": "Kiểm tra dữ liệu, đọc thay đổi rồi mới tìm nguyên nhân",
-      "text": "Có thể chia báo cáo thành ba phần dễ theo dõi. Trước tiên, kiểm tra hai kỳ có cùng số ngày và cách đếm không, hệ thống ghi hành vi có thay đổi không. Tiếp theo, mô tả số người và tỷ lệ ở từng bước. Sau đó mới tìm cách giải thích bằng nguồn khách, thiết bị, tình trạng hàng hoặc lỗi thanh toán. Trong bảng, người xem tăng 50%, người thêm giỏ tăng 5%, còn người mua giảm 10%. Tuy số người thêm giỏ vẫn tăng, tỷ lệ thêm giỏ lại giảm từ 20% xuống 14%, vì tổng người xem tăng nhanh hơn.\n\nTỷ lệ thêm giỏ → mua cũng giảm từ 25% xuống khoảng 21,43%. Vì thế tỷ lệ mua toàn phễu từ 5% còn 3%: giảm 2 điểm phần trăm, tương đương giảm 40% so với tỷ lệ cũ."
+      "title": "Quay lại báo cáo đầu khóa, giờ kiểm tra từ đâu?",
+      "text": "Có thêm số người vào giỏ, Dừa tách được hai đoạn: xem → thêm giỏ và giỏ → mua. Nếu cả hai cùng giảm, chưa thể quy toàn bộ cho một nút thanh toán hoặc một quảng cáo. Cần xem nơi nào thay đổi và dữ liệu có được ghi như cũ không.\n\nDùng rate cũ với số người mới tạo ra một scenario để so. Phần chênh giúp đặt câu hỏi “vì sao không đạt mức này?”, không phải số khách đã xác nhận bị mất do một lỗi."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Thử giữ tỷ lệ mua cũ 5% trên 15.000 người xem của kỳ mới: 15.000 × 5% = 750 người mua. Thực tế có 450, thấp hơn kịch bản 300 người. Đây là phép so giả định, không có nghĩa một lỗi đã làm mất đúng 300 khách. Người mới có thể có nhu cầu khác trước.\n\nCó thể đi từng bước để hiểu phép tính. Giữ tỷ lệ thêm giỏ mới 14% nhưng dùng tỷ lệ giỏ → mua cũ 25%: 15.000 × 14% × 25% = 525 người mua. Từ mốc 750 xuống 525 là chênh 225 người. Khi dùng thêm tỷ lệ giỏ → mua mới, kết quả còn 450, chênh tiếp 75 người.\n\nCác phần 225 và 75 phụ thuộc thứ tự thay tỷ lệ trong phép tính. Chúng giúp đặt câu hỏi cần kiểm tra, không chứng minh từng bước đã gây mất đúng từng ấy khách."
+      "title": "Tách báo cáo thành việc cần kiểm tra",
+      "text": "Bước 1: nhắc lại tổng. Kỳ A: 500/10.000 = 5%; kỳ B: 450/15.000 = 3%. Người ghé tăng nhưng tỷ lệ mua giảm.\n\nBước 2: tách đoạn đầu: 2.000/10.000 = 20%, kỳ sau 2.100/15.000 = 14%. Đoạn từ giỏ tới mua cũng giảm: 500/2.000 = 25%, kỳ sau 450/2.100 ≈ 21,43%.\n\nBước 3: tính thử nếu B giữ rate chung 5% của A: 15.000 × 5% = 750 Buyers, cao hơn thực tế 300. Giữ rate vào giỏ mới 14% và rate mua cũ 25% thì được 525. Các phần chênh 225 và 75 phụ thuộc thứ tự thay rate, chưa chỉ ra mỗi bước gây mất bao nhiêu khách.\n\nBước 4: Dừa nhờ kỹ sư đối chiếu event và thử luồng mua, xin marketing bảng Users/Buyers theo nguồn rồi chia thêm theo thiết bị. Tìm nhóm thay đổi rõ nhất sẽ giúp chọn nơi quan sát thực tế, thay vì sửa cả website theo bảng tổng."
     },
-    "pitfall": "Tổng người xem tăng không có nghĩa mọi nguồn đều tăng hoặc tốt hơn. Có thể một nguồn mới tăng mạnh trong khi những nguồn cũ đang giảm.",
+    "pitfall": "Tổng traffic tăng không có nghĩa nguồn nào cũng tốt hơn. Một nguồn mới có thể tăng mạnh trong khi nguồn cũ giảm; bảng tổng sẽ che chuyện đó.",
     "table": {
       "columns": [
         "Chỉ tiêu",
@@ -1671,102 +1698,104 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Người xem",
+          "Viewers",
           "10000",
           "15000"
         ],
         [
-          "Thêm giỏ",
+          "Add to cart",
           "2000",
           "2100"
         ],
         [
-          "Người mua",
+          "Buyers",
           "500",
           "450"
         ],
         [
-          "Xem → giỏ",
+          "View → Add to cart",
           "20%",
           "14%"
         ],
         [
-          "Giỏ → mua",
+          "Add to cart → Purchase",
           "25%",
           "21,43%"
         ],
         [
-          "Toàn phễu",
+          "Overall Conversion Rate",
           "5%",
           "3%"
         ]
       ],
-      "caption": "Phễu website theo người, cùng cửa sổ và thứ tự"
+      "caption": "Funnel website theo người, cùng window và thứ tự"
     },
-    "conclusion": "Người xem tăng nhưng cả hai tỷ lệ đi tiếp đều giảm, khiến người mua ít hơn. Nhóm nên kiểm tra việc ghi dữ liệu, rồi tách theo nguồn và thiết bị. Phép so với tỷ lệ cũ giúp thấy khoảng chênh cần tìm hiểu, chưa cho biết chắc nguyên nhân."
+    "conclusion": "“Tỷ lệ từ xem tới thêm giỏ và từ giỏ tới mua đều giảm. Em sẽ xác nhận tracking, tách nguồn khách và thiết bị rồi thử luồng mua ở nhóm có thay đổi lớn. Chưa đủ dữ liệu để kết luận checkout hay quảng cáo gây ra toàn bộ mức giảm.”",
+    "tableGuide": "Đây là đúng hai kỳ A/B ở bài 1, nay có thêm số người thêm giỏ. Các dòng counts thuộc cùng website report và cùng window; những dòng phần trăm được tính từ counts, không phải một nguồn dữ liệu khác."
   },
   "growth-23": {
     "explanation": {
-      "title": "Theo dõi người mới từ đăng ký đến học tiếp",
-      "text": "Ở đây, “kích hoạt” nghĩa là hoàn tất bài đầu trong 7 ngày kể từ đăng ký. Sau đó, nhóm đo việc quay lại trong tuần tiếp theo tính từ lúc kích hoạt. Hai bước có hai mốc bắt đầu khác nhau. Một người hoàn tất bài đầu muộn cũng có thời hạn quay lại muộn hơn. Vì vậy, phải chờ đủ thời gian cho cả hai bước mới so kết quả giữa A và B. Nếu chưa đủ thời gian, hãy báo riêng, đừng coi họ là người không quay lại.\n\nSau khi tính tổng, có thể xem riêng từng nguồn khách và phiên bản ứng dụng. Điều này giúp tìm hiểu người mới có nhu cầu khác trước hay họ đang gặp khó khăn khi học bài đầu."
+      "title": "Đăng ký nhiều hơn, vì sao người mua lại ít đi?",
+      "text": "Cohort A và B đều đã đủ thời gian theo dõi. A là nhóm từng dùng ở bài 3. Khi thêm 500 đăng ký mà số người mua lần đầu không tăng, Dừa cần tìm hiểu người mới thêm vào có khác trước không và họ dừng ở đâu.\n\nHai cohort không được chia ngẫu nhiên như A/B test. Nguồn khách, thời điểm và trải nghiệm có thể khác nhau. So bảng giúp tìm câu hỏi cần kiểm tra, chưa chứng minh một thay đổi cụ thể gây ra toàn bộ chênh lệch."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Tỷ lệ kích hoạt ở A là 600 / 1.000 = 60%; ở B là 600 / 1.500 = 40%. B có thêm 50% đăng ký nhưng vẫn chỉ có 600 người kích hoạt.\n\nĐể đo giữ chân sau kích hoạt, dùng 600 làm số đem chia ở cả hai nhóm. A có 240 / 600 = 40% quay lại; B có 180 / 600 = 30%. Số người quay lại của B giảm (180 − 240) / 240 = −25% so với A.\n\nNếu hỏi bao nhiêu người đi hết chuỗi trên tổng đăng ký, A là 240 / 1.000 = 24%, B là 180 / 1.500 = 12%. Cách tính này khác với giữ chân sau kích hoạt, nên cần đặt tên riêng.\n\nNhư vậy, B có hai điểm cần tìm hiểu: ít người hoàn tất hơn theo tỷ lệ, và trong nhóm hoàn tất cũng có ít người quay lại hơn theo tỷ lệ. Bảng tổng chưa cho biết nguyên nhân."
+      "title": "Theo từ đăng ký tới mua lại",
+      "text": "Bước 1: tính Activation. A: 600/1.000 = 60%; B: 600/1.500 = 40%. B có thêm 500 đăng ký, nhưng số người mua lần đầu vẫn là 600.\n\nBước 2: tính Retention trong nhóm đã mua lần đầu. A: 240/600 = 40%; B: 180/600 = 30%. Mẫu số lúc này là 600, không phải tổng đăng ký.\n\nBước 3: đọc từ đầu tới cuối. A: 240/1.000 = 24%; B: 180/1.500 = 12%. Repeat buyers giảm từ 240 còn 180, tức giảm 25%, trong khi đăng ký tăng 50%.\n\nBước 4: tách các tỷ lệ trên theo nguồn và thiết bị. Với nơi giảm rõ, xem riêng khách chưa thanh toán đơn đầu và khách đã mua nhưng không quay lại; nối với feedback, lỗi và lịch sử mua để chọn việc cần làm."
     },
-    "pitfall": "180 / 1.500 = 12% không phải tỷ lệ giữ chân của nhóm đã kích hoạt. Muốn biết trong nhóm đã kích hoạt có bao nhiêu người quay lại, phải tính 180 / 600 = 30%.",
+    "pitfall": "180/1.500 = 12% là tỷ lệ cả chuỗi trên đăng ký. Retention trong nhóm đã mua lần đầu phải dùng 180/600 = 30%; hai số trả lời hai câu khác nhau.",
     "table": {
       "columns": [
-        "Bước",
+        "Event / metric",
         "Cohort A",
         "Cohort B"
       ],
       "rows": [
         [
-          "Đăng ký",
+          "Sign-ups",
           "1000",
           "1500"
         ],
         [
-          "Kích hoạt",
+          "Activated users",
           "600",
           "600"
         ],
         [
-          "Quay lại sau kích hoạt",
+          "Repeat buyers",
           "240",
           "180"
         ],
         [
-          "Tỷ lệ kích hoạt",
+          "Activation Rate",
           "60%",
           "40%"
         ],
         [
-          "Retention trên kích hoạt",
+          "Retention sau activation",
           "40%",
           "30%"
         ],
         [
-          "Đi hết chuỗi / đăng ký",
+          "Returned / Sign-ups",
           "24%",
           "12%"
         ]
       ],
-      "caption": "Mọi người đã đủ thời gian theo dõi cả hai cửa sổ"
+      "caption": "Mọi người đã đủ thời gian theo dõi cả hai window"
     },
-    "conclusion": "B có nhiều đăng ký hơn nhưng không có thêm người kích hoạt, còn số người quay lại giảm. Trước khi tăng quảng cáo, nhóm cần tìm hiểu cả nguồn người mới và trải nghiệm học. Mỗi câu hỏi phải dùng đúng nhóm người để tính tỷ lệ."
+    "conclusion": "“B có thêm đăng ký nhưng vẫn chỉ 600 người mua lần đầu, bằng A; người mua lại giảm từ 240 còn 180. Em sẽ tách theo nguồn khách và thiết bị để tìm nơi thay đổi, rồi xem phản hồi và luồng mua ở nhóm đó.”",
+    "tableGuide": "A là cohort onboarding từng dùng ở bài 3: 1.000 sign-ups, 600 activated users. B có 1.500 sign-ups và cũng 600 activated users. Hai nhóm đã đủ thời gian cho cả Activation và Retention; repeat buyers chỉ nằm trong nhóm đã Activation. Retention trong bảng là có ít nhất một đơn tiếp theo trong 30 ngày sau đơn đầu, không tính chính đơn đầu."
   },
   "growth-24": {
     "explanation": {
-      "title": "Tách doanh thu thành những phần dễ hiểu",
-      "text": "Bạn có thể viết doanh thu = số khách mua × số đơn bình quân mỗi khách × giá trị thuần bình quân mỗi đơn. Cách tách này giúp xem doanh thu tăng do có thêm khách, khách mua nhiều lần hơn hay mỗi đơn có giá trị cao hơn. Chỉ dùng khách thực sự mua để tính số đơn mỗi khách. Kỳ A có 1.200 / 1.000 = 1,2 đơn mỗi khách. Kỳ B có 1.500 / 1.200 = 1,25 đơn mỗi khách. Số khách tăng 20%, số đơn mỗi khách tăng khoảng 4,17%, nhưng giá trị mỗi đơn, còn gọi là AOV, giảm 12%.\n\nMuốn nối ba thay đổi này với doanh thu, hãy nhân: 1,2 × (1,25 / 1,2) × 0,88 = 1,1. Nghĩa là doanh thu bằng 1,1 lần trước, tức tăng 10%. Cộng ba tỷ lệ phần trăm sẽ không ra đúng kết quả."
+      "title": "Doanh thu tăng, phần tiền còn lại thì sao?",
+      "text": "Phạm vi phải rõ ngay từ đầu: số tiền Revenue, giá vốn và marketing cần thuộc cùng kỳ và được ghi nhận nhất quán. Nếu bỏ hoặc thêm một khoản chi giữa hai kỳ, phần chênh không còn so trực tiếp được.\n\nBáo cáo cuối cùng cần giúp sếp quyết định chuyện ngân sách. Dừa nêu điều đã thấy, phần chưa biết và ai sẽ cung cấp dữ liệu gì để xử lý phần đó. Câu “cần thêm dữ liệu” chỉ hữu ích khi người nhận biết phải làm gì tiếp."
     },
     "worked": {
-      "title": "Phân tích ví dụ",
-      "text": "Tính doanh thu từ số đơn: A có 1.200 × 250.000 = 300 triệu đồng. B có 1.500 × 220.000 = 330 triệu đồng.\n\nTrừ giá vốn, A còn 300 − 180 = 120 triệu; B còn 330 − 198 = 132 triệu. Trừ tiếp marketing, A còn 120 − 40 = 80 triệu; B còn 132 − 70 = 62 triệu.\n\nBài gọi phần tiền còn lại sau đúng hai khoản này là đóng góp. Doanh thu tăng 30 triệu nhưng giá vốn tăng 18 triệu và marketing tăng 30 triệu, tổng chi phí tăng 48 triệu. Vì vậy, đóng góp giảm 18 triệu. Chưa trừ vận hành và các chi phí khác nên đây chưa phải lợi nhuận ròng.\n\nMuốn đánh giá tiền marketing có đang giúp tìm khách mua lại tốt không, cần thêm dữ liệu khách mới, nguồn khách, ưu đãi và hoàn trả. Bảng chỉ có tổng khách mua, chưa tách khách mới nên chưa đủ để tính CAC."
+      "title": "Ghép doanh thu với chi phí",
+      "text": "Bước 1: kiểm tra Revenue từ orders và AOV. A: 1.200 × 250.000 = 300 triệu. B: 1.500 × 220.000 = 330 triệu, tăng 30 triệu, tương đương 10%.\n\nBước 2: trừ đúng hai khoản chi. A: 300 - 180 - 40 = 80 triệu. B: 330 - 198 - 70 = 62 triệu. Hai khoản chi tăng tổng 48 triệu trong khi Revenue thêm 30 triệu, nên Contribution giảm 18 triệu.\n\nBước 3: Buyers chưa tách khách mua lần đầu. Dừa không lấy marketing chia tổng Buyers rồi gọi là CAC. Phần còn lại cũng chưa gọi là net profit vì còn các chi phí chưa tính.\n\nBước 4: marketing và finance tách chi phí cùng khách mua lần đầu theo nguồn; nhóm sản phẩm theo dõi mua lại và hoàn trả. Dừa ghép kết quả để so khoản tiền bỏ thêm với giá trị khách mang lại, rồi đề xuất mức thử và ngày xem lại ngân sách."
     },
-    "pitfall": "Chưa thể nói marketing lãng phí chỉ từ tổng của hai kỳ. Khoản chi có thể mang về khách mua lại về sau, nhưng cần theo dõi nhóm khách đó để kiểm tra, không mặc định lợi ích tương lai sẽ có.",
+    "pitfall": "Chi marketing tăng chưa đủ chứng minh lãng phí. Khách mới có thể mua lại về sau, nhưng phải theo dõi để kiểm tra; không cộng phần tiền chưa thu vào kết quả hiện tại.",
     "table": {
       "columns": [
         "Chỉ tiêu",
@@ -1775,17 +1804,17 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
       ],
       "rows": [
         [
-          "Khách mua",
+          "Buyers",
           "1000",
           "1200"
         ],
         [
-          "Số đơn",
+          "Orders",
           "1200",
           "1500"
         ],
         [
-          "Đơn/khách",
+          "Orders Per Buyer",
           "1,2",
           "1,25"
         ],
@@ -1795,12 +1824,12 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "220000"
         ],
         [
-          "Doanh thu (triệu)",
+          "Revenue (triệu)",
           "300",
           "330"
         ],
         [
-          "Giá vốn (triệu)",
+          "Cost of revenue (triệu)",
           "180",
           "198"
         ],
@@ -1810,13 +1839,14 @@ export const thinkingLessonDetails: Record<string, ThinkingLessonDetail> = {
           "70"
         ],
         [
-          "Đóng góp (triệu)",
+          "Contribution (triệu)",
           "80",
           "62"
         ]
       ],
-      "caption": "Đóng góp = doanh thu thuần − giá vốn − marketing trong phạm vi"
+      "caption": "Contribution = doanh thu thuần − cost of revenue − marketing trong phạm vi"
     },
-    "conclusion": "Thêm 30 triệu doanh thu chưa bù được 48 triệu chi phí tăng thêm, nên đóng góp giảm 18 triệu. Nhóm cần xem khách và chi phí theo từng nguồn, rồi theo dõi mua lại trước khi chọn tăng hay giảm ngân sách."
+    "conclusion": "“Revenue tăng 10%, nhưng Contribution sau giá vốn và marketing giảm từ 80 còn 62 triệu. Em đề nghị tách chi phí và khách mua lần đầu theo nguồn, theo dõi mua lại và hoàn trả, rồi xem một phương án tăng chi có giới hạn. Đây chưa phải net profit vì còn các chi phí khác.”",
+    "tableGuide": "Buyers đếm người mua; Orders đếm giao dịch. AOV là tiền bình quân mỗi order, nên Orders × AOV ra Revenue. Hai khoản chi bên dưới là giá vốn và marketing; trừ chúng chưa ra net profit."
   }
 }

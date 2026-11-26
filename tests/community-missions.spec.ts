@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test'
-for(const width of [1440,390])test(`Threads archive keeps history without accepting new submissions at ${width}px`,async({page})=>{
+for(const width of [1440,390])test(`Threads history keeps prior pending submissions at ${width}px`,async({page})=>{
  let posts=0
  await page.setViewportSize({width,height:900})
  await page.route('**/api/**',route=>{
@@ -10,11 +10,9 @@ for(const width of [1440,390])test(`Threads archive keeps history without accept
   return route.fulfill({json:{entries:[],items:[],contacts:[],enrollments:[],badges:[],notifications:[]}})
  })
  await page.goto('/community/missions')
- await expect(page.getByText('Sự kiện Threads đã kết thúc.',{exact:true})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Đã gửi · Chờ duyệt',exact:true})).toBeVisible()
+ await expect(page.getByText('Đã gửi · Chờ duyệt',{exact:true})).toBeVisible()
  await expect(page.getByRole('link',{name:/Xem bài đã gửi/})).toHaveAttribute('href','https://www.threads.com/@learner/post/abc')
  await expect(page.getByLabel('Link bài đăng Threads')).toHaveCount(0)
- await expect(page.getByRole('link',{name:/Sự kiện feedback mới/})).toHaveAttribute('href','/community/feedback')
  expect(posts).toBe(0)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })
@@ -30,7 +28,7 @@ test('admin reviews Threads submissions with required feedback',async({page})=>{
  return r.fulfill({json})
  })
  await page.goto('/admin?tab=community-missions')
- await page.getByRole('button',{name:'Threads · Đã kết thúc',exact:true}).click()
+ await page.getByRole('button',{name:'Threads · 100 suất mới',exact:true}).click()
  await expect(page.getByRole('link',{name:'https://www.threads.com/@learner/post/abc',exact:true})).toBeVisible()
  await expect(page.getByRole('button',{name:'Yêu cầu bổ sung'})).toBeDisabled()
  await page.getByLabel('Góp ý cho learner@example.test').fill('Bổ sung công khai quà tặng')

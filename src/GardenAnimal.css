@@ -40,3 +40,13 @@
 .garden-roamer>.garden-pet-ready{left:0}.garden-swimmer>.garden-pet-ready{top:-8px;font-size:9px;padding:2px 5px}.garden-pet-ready svg{flex-shrink:0}
 .garden-bulk-pet-sale{margin:14px 0;padding:12px;border:1px solid #c9d9c2;border-radius:9px;background:#f6f9ee}.garden-bulk-pet-sale button{font:inherit;font-size:13px;min-height:40px;border:1px solid #90ae82;border-radius:7px;padding:8px 10px;background:#fff;color:#355b35;cursor:pointer;margin:4px}.garden-bulk-pet-sale button:disabled{opacity:.5;cursor:default}.garden-bulk-pet-sale p{font-size:13px;line-height:1.8}.garden-bulk-pet-sale button:focus-visible{outline:3px solid #7fa96c;outline-offset:2px}
 .garden-animal-catalog .garden-pet-nursery .garden-bulk-pet-sale button{display:inline-flex;max-width:none;font-size:13px;white-space:normal}
+
+/* Compact action for selling mature pets. */
+section.garden-pet-nursery .garden-bulk-pet-sale{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 18px;padding:0;border:0;border-radius:0;background:transparent}
+section.garden-pet-nursery .garden-bulk-pet-sale>button:first-child{display:inline-flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-height:42px;margin:0;padding:10px 16px;border:1px solid #356d43;border-bottom:3px solid #295535;border-radius:12px;background:#397b4c;color:#fff;font-size:13px;font-weight:650;line-height:1.5;box-shadow:inset 0 1px #ffffff24;transition:background .15s,border-color .15s}
+section.garden-pet-nursery .garden-bulk-pet-sale>button:first-child:not(:disabled):hover{background:#306c41;border-color:#295535}
+section.garden-pet-nursery .garden-bulk-pet-sale>button:first-child:focus-visible{outline:3px solid #bda25b;outline-offset:3px}
+section.garden-pet-nursery .garden-bulk-pet-sale>button:first-child:disabled{background:#eeeee4;border-color:#d1d4c1;color:#858975;box-shadow:none;opacity:1}
+.garden-bulk-pet-sale>[role="group"]{flex-basis:100%;padding:12px 14px;border:1px solid #d8ddc5;border-radius:12px;background:#f6f7ec}
+.garden-bulk-pet-sale>[role="group"] p{margin:0 0 8px}
+@media(max-width:480px){section.garden-pet-nursery .garden-bulk-pet-sale>button:first-child{font-size:12px;padding:9px 12px}}

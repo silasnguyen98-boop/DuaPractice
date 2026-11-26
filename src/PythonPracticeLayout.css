@@ -6,3 +6,9 @@
 html[data-theme=dark] .python-outline-button{background:#263b2a;color:#e1ecd8;border-color:#789476}
 @media(max-width:850px){.python-practice-shell .python-outline-button{display:none}}
 @media(max-width:620px){.unified-classroom[data-course] .python-practice-shell .workspace{padding:14px 12px;gap:16px}.python-practice-shell .lesson-panel{padding:16px}}
+
+/* Keep the editor beside the reference chart while reading a long lesson. */
+@container python-workspace (min-width:960px){
+ .unified-classroom[data-course] .python-practice-shell .workspace > .lab-panel{position:sticky;top:96px;max-height:calc(100svh - 116px);overflow-y:auto;scrollbar-width:thin}
+}
+.python-practice-shell .practice-expected > .chart-reference{margin:0;border:0;border-radius:0;padding:0;box-shadow:none}

@@ -1,0 +1,3696 @@
+{
+  "slug": "excel-functions",
+  "title": "Phân tích dữ liệu trong Excel (Cơ bản)",
+  "description": "Thực hành trên dữ liệu kinh doanh, chạy code, kiểm tra kết quả và lưu tiến độ.",
+  "workbook": {
+    "sheets": [
+      {
+        "name": "Sales",
+        "rows": [
+          [
+            "OrderID",
+            "Date",
+            "Region",
+            "Product",
+            "Qty",
+            "Price",
+            "Revenue",
+            "Status",
+            "Customer",
+            "Channel"
+          ],
+          [
+            "S01",
+            "2026-01-05",
+            "North",
+            "P01",
+            2,
+            100,
+            200,
+            "Paid",
+            "C01",
+            "Web"
+          ],
+          [
+            "S02",
+            "2026-01-12",
+            "North",
+            "P02",
+            1,
+            300,
+            300,
+            "Paid",
+            "C02",
+            "Store"
+          ],
+          [
+            "S03",
+            "2026-02-02",
+            "South",
+            "P01",
+            3,
+            100,
+            300,
+            "Pending",
+            "C01",
+            "Web"
+          ],
+          [
+            "S04",
+            "2026-02-10",
+            "South",
+            "P03",
+            2,
+            200,
+            400,
+            "Paid",
+            "C03",
+            "Store"
+          ],
+          [
+            "S05",
+            "2026-03-01",
+            "North",
+            "P01",
+            5,
+            100,
+            500,
+            "Paid",
+            "C04",
+            "Web"
+          ],
+          [
+            "S06",
+            "2026-03-08",
+            "South",
+            "P02",
+            2,
+            300,
+            600,
+            "Cancelled",
+            "C02",
+            "Web"
+          ],
+          [
+            "S07",
+            "2026-03-11",
+            "Central",
+            "P03",
+            1,
+            200,
+            200,
+            "Paid",
+            "C05",
+            "Store"
+          ],
+          [
+            "S08",
+            "2026-03-20",
+            "Central",
+            "P01",
+            4,
+            100,
+            400,
+            "Paid",
+            "C06",
+            "Web"
+          ]
+        ]
+      },
+      {
+        "name": "Products",
+        "rows": [
+          [
+            "Product",
+            "Name",
+            "Category",
+            "Cost"
+          ],
+          [
+            "P01",
+            "Notebook",
+            "Office",
+            60
+          ],
+          [
+            "P02",
+            "Keyboard",
+            "Tech",
+            180
+          ],
+          [
+            "P03",
+            "Bottle",
+            "Lifestyle",
+            120
+          ]
+        ]
+      },
+      {
+        "name": "Raw",
+        "rows": [
+          [
+            "Customer",
+            "Amount",
+            "Code",
+            "Email",
+            "Date"
+          ],
+          [
+            "  Lan   Anh  ",
+            "1,200",
+            "VN-P01-2026",
+            "lan\t@example.com",
+            "2026-03-01"
+          ],
+          [
+            " MINH ",
+            "850",
+            "VN-P02-2026",
+            "minh@example.com",
+            "2026-03-02"
+          ],
+          [
+            "  Lan   Anh  ",
+            "1,200",
+            "VN-P01-2026",
+            "lan\t@example.com",
+            "2026-03-01"
+          ],
+          [
+            "Hoa",
+            null,
+            "VN-P03-2026",
+            "hoa@example.com",
+            "2026-03-03"
+          ]
+        ]
+      },
+      {
+        "name": "Targets",
+        "rows": [
+          [
+            "Region",
+            "Target"
+          ],
+          [
+            "North",
+            1200
+          ],
+          [
+            "South",
+            1400
+          ],
+          [
+            "Central",
+            800
+          ]
+        ]
+      }
+    ],
+    "names": {
+      "VAT": 0.1,
+      "RevenueTarget": 3000
+    }
+  },
+  "modules": [
+    {
+      "id": "excel-functions-m1",
+      "title": "Nền tảng Excel cho phân tích dữ liệu",
+      "description": "Bảng dữ liệu, kiểu dữ liệu và tham chiếu",
+      "lessons": [
+        {
+          "id": "excel-functions-m1-l1",
+          "title": "Dữ liệu dạng bảng và kiểu dữ liệu",
+          "explanation": "Hãy tưởng tượng Sales là sổ ghi đơn hàng: mỗi hàng là một đơn, mỗi cột là một thông tin. OrderID nghĩa là mã đơn; Qty là số lượng; Price là giá một sản phẩm; Revenue là doanh thu. Hàng 1 ghi tên các cột, từ hàng 2 mới là dữ liệu.\n\nĐịa chỉ E2 nghĩa là cột E, hàng 2. Sales!E2 chỉ rõ ô đó nằm trên sheet Sales. COUNTA dùng để đếm các ô có nội dung. ISNUMBER trả TRUE nếu ô đang chứa một số, FALSE nếu không. TRUE/FALSE là đúng/sai, không phải tên khách hàng.",
+          "exercises": [
+            {
+              "id": "excel-functions-1-1-1",
+              "title": "Đếm số đơn hàng",
+              "prompt": "Cuối ca, nhân viên vận hành cần đối chiếu số đơn đã xuất từ hệ thống. Hãy đếm số mã đơn có dữ liệu trong sheet Sales, không tính dòng tiêu đề. Kết quả cần trả về là một số đếm.",
+              "solution": "=COUNTA(Sales!A2:A9)",
+              "starter": "=",
+              "hint": "Mở sheet Sales rồi nhìn xuống cột A. Bạn sẽ thấy S01, S02… đến S08. Mỗi mã ứng với một đơn hàng. Việc cần làm ở bài này là nhờ Excel đếm giúp những ô có mã.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 8,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Mở sheet Sales. Cột A có tên OrderID, nghĩa là mã đơn hàng.",
+                  "A1 là tiêu đề. A2:A9 là 8 ô có các mã S01 đến S08."
+                ],
+                "steps": [
+                  "Bắt đầu bằng dấu = để báo đây là công thức.",
+                  "Chọn hàm COUNTA vì cần đếm các ô có mã, không cần cộng tiền.",
+                  "Đưa vùng Sales!A2:A9 vào trong cặp ngoặc của hàm. Dấu : nghĩa là lấy cả vùng từ ô đầu tới ô cuối.",
+                  "Bấm Chạy thử, so số đếm với 8 hàng dữ liệu. Sau đó bấm Kiểm tra bài."
+                ],
+                "selfCheck": [
+                  "Kết quả phải là một số đếm, không phải danh sách mã đơn.",
+                  "Nếu bạn được 9, hãy kiểm tra có đếm luôn ô tiêu đề A1 không."
+                ],
+                "mistakes": [
+                  "COUNT chỉ đếm số; mã S01 là chữ nên không dùng COUNT trong bài này.",
+                  "Đừng đưa tên vùng vào nháy kép: \"Sales!A2:A9\" chỉ là một chuỗi chữ."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Đếm mã đơn tại Sales!A2:A9, không đếm tiêu đề."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Mở sheet Sales rồi nhìn xuống cột A. Bạn sẽ thấy S01, S02… đến S08. Mỗi mã ứng với một đơn hàng. Việc cần làm ở bài này là nhờ Excel đếm giúp những ô có mã."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Vùng cần đếm viết là Sales!A2:A9: Sales là tên sheet, dấu ! ngăn tên sheet với địa chỉ ô, còn A2:A9 lấy từ hàng 2 đến hết hàng 9. Hàng 1 là chữ OrderID, tức tên cột, nên để ngoài vùng đếm."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "=COUNTA(vùng cần đếm)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Thay phần “vùng cần đếm” bằng địa chỉ ở trên. Ô soạn thảo đã có dấu = thì bạn chỉ viết tiếp phía sau, không thêm dấu = thứ hai. Chạy thử xong, đếm lại các mã trong bảng để đối chiếu."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Nếu ra 9, rất có thể bạn đã đưa cả hàng tiêu đề vào. Nếu dùng COUNT mà ra 0, đó là vì COUNT đếm số, trong khi S01 là một mã dạng chữ."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-1-1-2",
+              "title": "Kiểm tra kiểu dữ liệu",
+              "prompt": "Trước khi tính tiền, bạn cần kiểm tra số lượng của đơn S01 trong sheet Sales có đang được lưu dưới dạng số hay bị nhập thành chữ. Trả về TRUE nếu là số, FALSE nếu không phải số.",
+              "solution": "=ISNUMBER(Sales!E2)",
+              "starter": "=",
+              "hint": "Ở Sales!E2 đang có số 2: khách mua hai sản phẩm. Câu hỏi của ISNUMBER là “giá trị trong ô này có phải là số không?”. Đặt địa chỉ ô vào ngoặc của hàm rồi chạy thử.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!E2 là cột Qty (số lượng) của đơn đầu tiên; giá trị là 2."
+                ],
+                "steps": [
+                  "Tìm cột E trên Sales và đọc ô ở hàng 2.",
+                  "Chọn ISNUMBER để hỏi ô đó có đang chứa kiểu số không.",
+                  "Đặt tham chiếu Sales!E2 trong ngoặc của hàm.",
+                  "Chạy thử và đọc TRUE là đúng, FALSE là sai."
+                ],
+                "selfCheck": [
+                  "Ô E2 chứa số 2 nên kết quả cần là TRUE."
+                ],
+                "mistakes": [
+                  "Không đặt Sales!E2 trong nháy kép.",
+                  "Hãy trả giá trị logic TRUE, không tự gõ chữ \"TRUE\" làm đáp án."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Kiểm tra Sales!E2 có phải kiểu số."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Ở Sales!E2 đang có số 2: khách mua hai sản phẩm. Câu hỏi của ISNUMBER là “giá trị trong ô này có phải là số không?”. Đặt địa chỉ ô vào ngoặc của hàm rồi chạy thử."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "=ISNUMBER(2)\n=ISNUMBER(\"2\")",
+                    "caption": "Hai giá trị nhìn khá giống nhau, nhưng khác kiểu dữ liệu."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dòng đầu trả TRUE; dòng sau trả FALSE vì dấu nháy biến 2 thành chữ. Với bài đang làm, hãy tham chiếu ô E2 thay vì tự nhập số 2. Kết quả TRUE chỉ nói về kiểu dữ liệu của ô, chưa cho biết số lượng đó có đúng với giao dịch thực tế hay không."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Đọc được bảng dữ liệu và phân biệt số với chữ.",
+            "example": {
+              "formula": "=COUNTA(\"An\",\"Bình\")",
+              "explanation": "Hai chuỗi chữ đều có nội dung nên kết quả là 2. Dấu phẩy phân chia hai tham số.",
+              "expected": 2
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m1-l2",
+          "title": "Tham chiếu tương đối và tuyệt đối",
+          "explanation": "Bạn có thể tính bằng cách lấy số trong các ô, thay vì nhập lại con số. Ví dụ =Sales!E2*Sales!F2 nghĩa là lấy số lượng ở E2 nhân với đơn giá ở F2; dấu * là phép nhân.\n\nE2 là tham chiếu tương đối: khi sao chép công thức sang hàng kế tiếp trong Excel, E2 thường đổi thành E3. $F$2 là tham chiếu tuyệt đối: cả cột F và hàng 2 được giữ cố định khi sao chép. Trong lab, bạn gõ và chạy từng công thức; lab chưa có thao tác kéo công thức xuống các hàng. Bài cố định ô giá là ví dụ để hiểu dấu $, không phải cách tính doanh thu thật cho mọi sản phẩm.",
+          "exercises": [
+            {
+              "id": "excel-functions-1-2-1",
+              "title": "Doanh thu dòng đầu",
+              "prompt": "Kế toán muốn kiểm tra lại doanh thu của đơn S01 trước khi chốt báo cáo. Hãy tính thành tiền từ số lượng và đơn giá của chính đơn này trong Sales, để kết quả tự cập nhật khi dữ liệu nguồn thay đổi.",
+              "solution": "=Sales!E2*Sales!F2",
+              "starter": "=",
+              "hint": "Đơn S01 bán 2 sản phẩm, mỗi sản phẩm giá 100. Bạn tính nhẩm được 2 × 100 = 200. Bây giờ thay hai con số đó bằng địa chỉ ô để khi dữ liệu thay đổi, công thức vẫn lấy đúng giá trị mới.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 200,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!E2 = 2 là Qty; Sales!F2 = 100 là Price của đơn S01."
+                ],
+                "steps": [
+                  "Viết phép tính bằng lời: doanh thu = số lượng × đơn giá.",
+                  "Bắt đầu bằng = rồi viết địa chỉ ô số lượng.",
+                  "Gõ dấu * và địa chỉ ô đơn giá; dùng Sales! trước mỗi địa chỉ.",
+                  "Chạy thử và đối chiếu 2 × 100."
+                ],
+                "selfCheck": [
+                  "Kết quả là 200, trùng doanh thu ở Sales!G2."
+                ],
+                "mistakes": [
+                  "Excel dùng dấu * để nhân, không dùng chữ x.",
+                  "Cần nhân hai ô, không cộng hai ô."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Nhân Qty và Price của đơn S01 bằng tham chiếu ô."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đơn S01 bán 2 sản phẩm, mỗi sản phẩm giá 100. Bạn tính nhẩm được 2 × 100 = 200. Bây giờ thay hai con số đó bằng địa chỉ ô để khi dữ liệu thay đổi, công thức vẫn lấy đúng giá trị mới."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Thông tin",
+                      "Ô trên Sales",
+                      "Giá trị"
+                    ],
+                    "rows": [
+                      [
+                        "Số lượng Qty",
+                        "E2",
+                        "2"
+                      ],
+                      [
+                        "Đơn giá Price",
+                        "F2",
+                        "100"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong công thức, dùng * cho phép nhân. Viết Sales! trước cả hai địa chỉ để chỉ rõ lấy dữ liệu từ sheet nào. Sau khi chạy, bạn có thể nhìn G2: doanh thu ghi sẵn ở đó cũng là 200."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-1-2-2",
+              "title": "Giữ cố định ô giá",
+              "prompt": "Đội bán hàng đang thử chương trình đồng giá: lấy đơn giá của S01 làm giá khuyến mại chung. Hãy tính số tiền giả định cho số lượng của S02 theo giá này. Tham chiếu giá khuyến mại cần giữ cố định khi sao chép công thức; đây là tính thử, không thay doanh thu gốc của S02.",
+              "solution": "=Sales!E3*Sales!$F$2",
+              "starter": "=",
+              "hint": "Bài này cố ý dùng giá ở F2 cho số lượng ở E3 để bạn làm quen với việc cố định một ô. Đây là ví dụ về cách viết tham chiếu; giá ở F2 không phải đơn giá thật của S02.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 100,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!E3 = 1 là Qty của S02.",
+                  "Sales!F2 = 100 là ô giá cần cố định riêng trong ví dụ này; không dùng giá F3."
+                ],
+                "steps": [
+                  "Lấy số lượng ở E3, vẫn để địa chỉ này là tương đối.",
+                  "Ở ô giá F2, đặt dấu $ trước cả chữ F và số 2 để thành $F$2.",
+                  "Nhân hai tham chiếu bằng dấu *.",
+                  "Chạy thử; đây là bài hiểu tham chiếu, không phải doanh thu thật của S02."
+                ],
+                "selfCheck": [
+                  "1 × 100 = 100. Trong Excel thật, $F$2 không đổi khi sao chép công thức."
+                ],
+                "mistakes": [
+                  "$F2 chỉ cố định cột; F$2 chỉ cố định hàng. Bài này cần cố định cả hai.",
+                  "Không thay ô giá được yêu cầu bằng F3."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Nhân số lượng S02 với giá cố định F2 trên Sales bằng $F$2."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bài này cố ý dùng giá ở F2 cho số lượng ở E3 để bạn làm quen với việc cố định một ô. Đây là ví dụ về cách viết tham chiếu; giá ở F2 không phải đơn giá thật của S02."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "F2     → có thể đổi cả cột và hàng khi sao chép\n$F2    → giữ cột F\nF$2    → giữ hàng 2\n$F$2   → giữ cả cột F và hàng 2"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Giữ E3 như bình thường, còn ô giá viết thành $F$2. Đặt phép nhân ở giữa hai tham chiếu. Kết quả là 1 × 100 = 100."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Trong Excel trên máy, dấu $ có tác dụng khi sao chép công thức. Lab hiện chạy từng công thức, chưa có thao tác kéo xuống nhiều hàng; bạn tập nhận diện cách viết ở đây trước."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Đọc địa chỉ ô và hiểu khi nào cần dấu $.",
+            "example": {
+              "formula": "=2*100",
+              "explanation": "Số lượng 2 nhân đơn giá 100 cho doanh thu 200. Sau đó bạn sẽ thay các số bằng địa chỉ ô.",
+              "expected": 200
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m1-l3",
+          "title": "Excel Table và Named Ranges",
+          "explanation": "Excel Table là bảng có tên và có tên cột. Trong dữ liệu mẫu, Sales[Revenue] nghĩa là toàn bộ cột doanh thu của bảng Sales, bỏ hàng tiêu đề. Cách viết này dễ đọc hơn một vùng ô dài. SUM là hàm cộng các số trong cột đó.\n\nNamed range là tên do người làm file đặt cho một ô, vùng hoặc giá trị. Ở đây VAT đã được đặt là 0.1, tức 10%; RevenueTarget là 3000. Khi cộng thuế 10% vào một số tiền, lấy số tiền nhân với (1+VAT). Dấu ngoặc giúp tính 1+VAT trước.",
+          "exercises": [
+            {
+              "id": "excel-functions-1-3-1",
+              "title": "Tổng cột trong Table",
+              "prompt": "Quản lý cần biết tổng giá trị của tất cả đơn đang có trong bảng Sales để đối chiếu dữ liệu xuất. Hãy cộng doanh thu của toàn bộ đơn, bao gồm cả đơn đang chờ và đã hủy. Con số này là tổng giá trị ghi nhận trong file, không phải tiền đã thu.",
+              "solution": "=SUM(Sales[Revenue])",
+              "starter": "=",
+              "hint": "Bạn vừa cộng tiền bằng địa chỉ ô. Khi bảng có nhiều cột, cách viết theo tên sẽ dễ đọc hơn: Sales[Revenue] là cột Revenue của bảng Sales. Nó lấy các dòng dữ liệu và tự bỏ hàng tên cột.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2900,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales[Revenue] là cột doanh thu, gồm 8 giá trị từ 200 đến 400 theo bảng."
+                ],
+                "steps": [
+                  "Chọn hàm SUM vì cần cộng số tiền.",
+                  "Trong ngoặc, đưa tên bảng Sales rồi tên cột Revenue trong dấu [ ].",
+                  "Có thể gõ Sales[Rev và chọn gợi ý Sales[Revenue].",
+                  "Chạy thử, đối chiếu tổng của cả 8 đơn, bao gồm mọi trạng thái."
+                ],
+                "selfCheck": [
+                  "Tổng doanh thu ghi trên tất cả các đơn là 2900."
+                ],
+                "mistakes": [
+                  "Bài chưa yêu cầu lọc Paid.",
+                  "Không viết tên cột dưới dạng chuỗi \"Revenue\"."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính tổng Sales[Revenue]."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn vừa cộng tiền bằng địa chỉ ô. Khi bảng có nhiều cột, cách viết theo tên sẽ dễ đọc hơn: Sales[Revenue] là cột Revenue của bảng Sales. Nó lấy các dòng dữ liệu và tự bỏ hàng tên cột."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "=SUM(10,20)        → cộng hai số\n=SUM(Sales[Revenue]) → cộng một cột"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Gõ thử Sales[Rev trong ngoặc SUM, rồi chọn Sales[Revenue] từ danh sách gợi ý. Ở bài này cần cộng cả tám đơn, kể cả đơn đang chờ và đã hủy, vì đề chưa giới hạn trạng thái. Bạn sẽ xử lý riêng tiền đã thu ở phần sau."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-1-3-2",
+              "title": "Doanh thu cộng VAT",
+              "prompt": "Bạn đang lập bảng tính thử giá trị đơn hàng sau thuế. Giả sử Revenue trong Sales là giá trị trước thuế, hãy tính tổng của toàn bộ đơn sau khi cộng thuế suất VAT đã khai báo trong workbook. Đây là tổng mô phỏng cho mọi trạng thái đơn, không phải báo cáo tiền đã thu.",
+              "solution": "=SUM(Sales[Revenue])*(1+VAT)",
+              "starter": "=",
+              "hint": "Bạn đã có tổng doanh thu 2900. Nếu cộng thêm thuế 10%, mỗi 100 đồng trước thuế sẽ thành 110 đồng sau thuế. Vì vậy, hệ số cần nhân là 1.1.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 3190.0000000000005,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "VAT là tên đã đặt cho 0.1, tức 10%.",
+                  "Tổng Sales[Revenue] là số tiền trước thuế trong ví dụ."
+                ],
+                "steps": [
+                  "Dùng SUM để lấy tổng cột Revenue như bài trước.",
+                  "Viết (1+VAT) để giữ 100% tiền gốc và thêm 10% thuế.",
+                  "Nhân tổng doanh thu với cả biểu thức trong ngoặc.",
+                  "Chạy thử; nếu thấy phần thập phân rất nhỏ do máy tính lưu số, hãy hiểu số tiền toán học là 3190."
+                ],
+                "selfCheck": [
+                  "2900 × 1.1 = 3190."
+                ],
+                "mistakes": [
+                  "Nhân riêng VAT chỉ ra tiền thuế, chưa gồm tiền gốc.",
+                  "Phải có ngoặc quanh 1+VAT."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính tổng doanh thu sau VAT bằng named range VAT."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn đã có tổng doanh thu 2900. Nếu cộng thêm thuế 10%, mỗi 100 đồng trước thuế sẽ thành 110 đồng sau thuế. Vì vậy, hệ số cần nhân là 1.1."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Workbook đã đặt tên VAT cho giá trị 0.1. Ta có thể viết hệ số bằng tên đó:"
+                  },
+                  {
+                    "kind": "code",
+                    "text": "1 + VAT"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt phần này trong ngoặc rồi nhân với tổng doanh thu. Bạn thử nghĩ ngược lại để kiểm tra: kết quả phải lớn hơn 2900 đúng 10%. Nếu chỉ nhân với VAT, số nhận được là tiền thuế, chưa gồm khoản ban đầu."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Máy tính đôi khi hiện thêm một đuôi thập phân rất nhỏ. Với phép tính này, giá trị toán học là 3190."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Dùng tên cột và tên đã đặt thay cho việc nhớ địa chỉ ô.",
+            "example": {
+              "formula": "=SUM(100,200)*(1+0.1)",
+              "explanation": "Cộng 100 và 200 thành 300, sau đó nhân 1.1 để được 330, tính cả thuế 10%.",
+              "expected": 330
+            }
+          }
+        }
+      ],
+      "englishTitle": "Excel Fundamentals for Data Analysis",
+      "beginnerLevel": "Bắt đầu từ đây"
+    },
+    {
+      "id": "excel-functions-m2",
+      "title": "Làm sạch dữ liệu bằng hàm Excel",
+      "description": "Làm sạch dữ liệu và chuẩn hóa chuỗi",
+      "lessons": [
+        {
+          "id": "excel-functions-m2-l1",
+          "title": "Khoảng trắng và ký tự ẩn",
+          "explanation": "Tên khách do người dùng nhập có thể có dấu cách ở đầu, cuối hoặc quá nhiều dấu cách giữa các từ. TRIM bỏ dấu cách thừa thông thường để tên dễ so sánh.\n\nCLEAN dùng cho các ký tự điều khiển khó nhìn thấy, ví dụ phím Tab chèn vào email. Hai hàm làm việc khác nhau: TRIM xử lý dấu cách thông thường, CLEAN xử lý ký tự ẩn. Chúng không tự sửa lỗi chính tả hoặc xác nhận email là địa chỉ có thật.",
+          "exercises": [
+            {
+              "id": "excel-functions-2-1-1",
+              "title": "Chuẩn hóa tên khách",
+              "prompt": "Danh sách khách nhập từ biểu mẫu có khoảng trắng thừa, khiến tên hiển thị thiếu nhất quán. Hãy chuẩn hóa tên khách ở dòng dữ liệu đầu tiên của sheet Raw: bỏ khoảng trắng ở hai đầu và chỉ giữ một khoảng trắng giữa các từ.",
+              "solution": "=TRIM(Raw!A2)",
+              "starter": "=",
+              "hint": "Tên ở Raw!A2 được nhập thành “  Lan   Anh  ”. Nếu đem so với “Lan Anh”, các dấu cách thừa có thể khiến bạn tưởng đây là hai tên khác nhau.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Lan Anh",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!A2 chứa tên \"  Lan   Anh  \" với dấu cách thừa."
+                ],
+                "steps": [
+                  "Mở Raw và xem tên ở cột A, hàng 2.",
+                  "Chọn TRIM để bỏ dấu cách thừa.",
+                  "Đặt Raw!A2 vào trong ngoặc, không gõ lại tên khách.",
+                  "Chạy thử và so cách viết tên trước/sau."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"Lan Anh\"; chỉ còn một dấu cách giữa hai từ."
+                ],
+                "mistakes": [
+                  "Không xóa hết dấu cách vì tên vẫn cần khoảng cách giữa các từ."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Làm sạch tên tại Raw!A2 bằng TRIM."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tên ở Raw!A2 được nhập thành “  Lan   Anh  ”. Nếu đem so với “Lan Anh”, các dấu cách thừa có thể khiến bạn tưởng đây là hai tên khác nhau."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Trước: \"  Lan   Anh  \"\nSau:   \"Lan Anh\""
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "TRIM xử lý đúng kiểu lỗi này: bỏ khoảng trắng ở hai đầu và giữ một dấu cách giữa các từ. Cho hàm nhận ô A2 trên Raw rồi xem tên sau xử lý."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đừng xóa toàn bộ dấu cách. LanAnh sẽ là một chuỗi khác, không còn cách viết tên mà mình muốn giữ."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-2-1-2",
+              "title": "Xóa tab trong email",
+              "prompt": "Email đầu tiên trong sheet Raw bị lẫn ký tự tab sau khi sao chép từ hệ thống cũ. Hãy loại bỏ ký tự điều khiển đó để có chuỗi email sạch, phục vụ bước kiểm tra thông tin liên hệ.",
+              "solution": "=CLEAN(Raw!D2)",
+              "starter": "=",
+              "hint": "Email trong Raw!D2 có một ký tự Tab chen giữa “lan” và “@example.com”. Ký tự này khó nhìn thấy nên dữ liệu có thể trông vẫn đúng trên màn hình.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "lan@example.com",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!D2 chứa email lan rồi một ký tự Tab trước @example.com."
+                ],
+                "steps": [
+                  "Mở Raw và tìm cột Email.",
+                  "Chọn CLEAN vì cần xóa ký tự điều khiển Tab.",
+                  "Cho CLEAN nhận tham chiếu Raw!D2.",
+                  "Chạy thử và kiểm tra phần trước/sau dấu @ liền nhau."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"lan@example.com\"."
+                ],
+                "mistakes": [
+                  "TRIM không thay thế được CLEAN cho ký tự Tab này."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Bỏ ký tự tab tại Raw!D2."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Email trong Raw!D2 có một ký tự Tab chen giữa “lan” và “@example.com”. Ký tự này khó nhìn thấy nên dữ liệu có thể trông vẫn đúng trên màn hình."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dùng CLEAN với ô D2. Hàm bỏ các ký tự điều khiển như Tab; kết quả cần đọc liền thành lan@example.com."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "TRIM của bài trước xử lý dấu cách thông thường. Với ký tự Tab này, hãy dùng CLEAN. Hai hàm đều làm sạch chữ nhưng giải quyết hai lỗi khác nhau."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Nhận ra khoảng trắng thừa và ký tự ẩn trong dữ liệu chữ.",
+            "example": {
+              "formula": "=TRIM(\"  An   Bình  \")",
+              "explanation": "Kết quả là \"An Bình\": không còn dấu cách ở hai đầu và chỉ còn một dấu cách giữa hai từ.",
+              "expected": "An Bình"
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m2-l2",
+          "title": "Tách và thay thế mã sản phẩm",
+          "explanation": "Mã VN-P01-2026 là một chuỗi chữ có cấu trúc: VN là tiền tố, P01 là mã sản phẩm, 2026 là năm. Excel đánh số ký tự từ 1, và dấu - cũng chiếm một vị trí. Trong mã này, P ở vị trí 4.\n\nMID(chuỗi, vị_trí_bắt_đầu, số_ký_tự) lấy phần ở giữa. LEFT và RIGHT lấy từ đầu hoặc cuối. SUBSTITUTE thay một đoạn chữ bằng đoạn khác. Dùng & để nối các đoạn; chữ hoặc dấu phân cách tự nhập phải đặt trong nháy kép.",
+          "exercises": [
+            {
+              "id": "excel-functions-2-2-1",
+              "title": "Tách mã sản phẩm",
+              "prompt": "Mã tham chiếu đầu tiên trong sheet Raw ghép tiền tố, mã sản phẩm và năm, ngăn cách bằng dấu gạch ngang. Để đối chiếu danh mục hàng hóa, hãy trích riêng phần mã sản phẩm ở giữa và trả về một chuỗi.",
+              "solution": "=MID(Raw!C2,4,3)",
+              "starter": "=",
+              "hint": "Muốn lấy P01 ra khỏi VN-P01-2026, trước hết hãy đếm vị trí ký tự. Dấu gạch ngang cũng được tính:",
+              "sheet": "Sales",
+              "expected": {
+                "value": "P01",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!C2 chứa mã VN-P01-2026. V,N,-,P lần lượt là các vị trí 1,2,3,4."
+                ],
+                "steps": [
+                  "Chọn MID để lấy phần ở giữa mã.",
+                  "Tham số đầu là Raw!C2.",
+                  "Tham số thứ hai là vị trí bắt đầu của chữ P: 4.",
+                  "Tham số thứ ba là độ dài mã P01: 3 ký tự."
+                ],
+                "selfCheck": [
+                  "Kết quả là chuỗi \"P01\", không có dấu - ở đầu hoặc cuối."
+                ],
+                "mistakes": [
+                  "Vị trí trong hàm MID bắt đầu từ 1, không từ 0.",
+                  "Dấu - cũng là một ký tự khi đếm vị trí."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy P01 từ Raw!C2 bằng MID."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Muốn lấy P01 ra khỏi VN-P01-2026, trước hết hãy đếm vị trí ký tự. Dấu gạch ngang cũng được tính:"
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Ký tự",
+                      "V",
+                      "N",
+                      "-",
+                      "P",
+                      "0",
+                      "1"
+                    ],
+                    "rows": [
+                      [
+                        "Vị trí",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Chữ P bắt đầu ở vị trí 4. Mã sản phẩm có ba ký tự, nên phần cần lấy bắt đầu từ 4 và dài 3."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "MID(chuỗi gốc, bắt đầu từ đâu, lấy bao nhiêu ký tự)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tham số đầu dùng Raw!C2. Nếu kết quả có thêm dấu -, hãy kiểm tra lại điểm bắt đầu hoặc số ký tự đã lấy."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-2-2-2",
+              "title": "Thay dấu phân cách",
+              "prompt": "Hệ thống nhận dữ liệu yêu cầu mã tham chiếu dùng dấu gạch chéo thay cho dấu gạch ngang. Hãy chuyển tất cả dấu phân cách trong mã đầu tiên của sheet Raw sang /, giữ nguyên các phần còn lại.",
+              "solution": "=SUBSTITUTE(Raw!C2,\"-\",\"/\")",
+              "starter": "=",
+              "hint": "Đổi VN-P01-2026 thành VN/P01/2026 là thay một dấu phân cách, không cần tách rồi ghép từng phần của mã.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "VN/P01/2026",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!C2 = VN-P01-2026. Cần đổi cả hai dấu - thành /."
+                ],
+                "steps": [
+                  "Chọn SUBSTITUTE.",
+                  "Đưa Raw!C2 làm chuỗi nguồn.",
+                  "Dùng \"-\" làm đoạn cũ và \"/\" làm đoạn mới.",
+                  "Không truyền số lần xuất hiện để thay tất cả các dấu -."
+                ],
+                "selfCheck": [
+                  "Kết quả phải là \"VN/P01/2026\"."
+                ],
+                "mistakes": [
+                  "Dấu - và / dùng như chữ cần ở trong nháy kép."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Đổi dấu - trong Raw!C2 thành /."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đổi VN-P01-2026 thành VN/P01/2026 là thay một dấu phân cách, không cần tách rồi ghép từng phần của mã."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "SUBSTITUTE(chuỗi gốc, chữ cần tìm, chữ thay vào)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Cho Raw!C2 làm chuỗi gốc, \"-\" là phần cần tìm và \"/\" là phần thay thế. Bỏ tham số số lần xuất hiện để hàm thay cả hai dấu gạch ngang."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dấu phân cách ở đây được xử lý như chữ, nên cả \"-\" và \"/\" đều cần nháy kép."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-2-2-3",
+              "title": "Tách tiền tố và năm",
+              "prompt": "Nhân viên lưu trữ cần một nhãn hồ sơ chỉ gồm tiền tố và năm của mã tham chiếu đầu tiên trong Raw. Hãy ghép hai phần đó theo dạng tiền_tố/năm, bỏ phần mã sản phẩm ở giữa.",
+              "solution": "=LEFT(Raw!C2,2)&\"/\"&RIGHT(Raw!C2,4)",
+              "starter": "=",
+              "hint": "Lần này mình chỉ giữ phần đầu và phần cuối của mã. Nhìn VN-P01-2026, bạn có thể tách bài thành ba mảnh:",
+              "sheet": "Sales",
+              "expected": {
+                "value": "VN/2026",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!C2 = VN-P01-2026; hai ký tự đầu là VN, bốn ký tự cuối là 2026."
+                ],
+                "steps": [
+                  "Dùng LEFT với độ dài 2 để lấy tiền tố.",
+                  "Dùng RIGHT với độ dài 4 để lấy năm.",
+                  "Nối kết quả LEFT, chuỗi \"/\" và kết quả RIGHT bằng hai dấu &.",
+                  "Chạy thử, bảo đảm không có dấu cách thừa."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"VN/2026\"."
+                ],
+                "mistakes": [
+                  "Dùng & để nối chữ, không dùng +."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Ghép 2 ký tự đầu và 4 ký tự cuối Raw!C2, ngăn bằng dấu /."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Lần này mình chỉ giữ phần đầu và phần cuối của mã. Nhìn VN-P01-2026, bạn có thể tách bài thành ba mảnh:"
+                  },
+                  {
+                    "kind": "code",
+                    "text": "LEFT(Raw!C2,2)   → VN\n\"/\"              → dấu ngăn cách\nRIGHT(Raw!C2,4)  → 2026"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Nối ba mảnh theo đúng thứ tự bằng dấu &. Đọc công thức bạn viết như một câu: lấy hai ký tự bên trái, nối dấu /, rồi nối bốn ký tự bên phải. Phép cộng + dùng để cộng số, còn & mới là phép nối chữ trong bài này."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tách từng phần của mã và ghép lại thành chuỗi mới.",
+            "example": {
+              "formula": "=MID(\"AB-789\",4,3)",
+              "explanation": "A là vị trí 1, B là 2, dấu - là 3. Lấy 3 ký tự từ vị trí 4 được chuỗi \"789\".",
+              "expected": "789"
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m2-l3",
+          "title": "Chuyển số và định dạng",
+          "explanation": "Nhìn giống số chưa chắc đã là số. Raw!B2 đang chứa chuỗi \"1,200\"; trong dữ liệu mẫu, dấu phẩy này phân tách hàng nghìn theo cách viết tiếng Anh. VALUE chuyển chuỗi đó thành số 1200 để tính toán.\n\nTEXT làm việc ngược lại: nhận một số và trả về chữ đã định dạng. Mẫu \"0.00\" yêu cầu hiện hai chữ số thập phân, nên 200 thành \"200.00\". LEN đếm ký tự của chuỗi; khoảng trắng cũng được tính là một ký tự. Khi ghép hàm, hãy làm phần ở bên trong trước.",
+          "exercises": [
+            {
+              "id": "excel-functions-2-3-1",
+              "title": "Chuyển số tiền",
+              "prompt": "Số tiền đầu tiên trong sheet Raw đang được lưu dưới dạng văn bản nên chưa thể tổng hợp đúng. Hãy chuyển giá trị đó thành số để dùng trong các phép tính tiếp theo.",
+              "solution": "=VALUE(Raw!B2)",
+              "starter": "=",
+              "hint": "Raw!B2 đang chứa chữ \"1,200\". Trong dữ liệu mẫu, dấu phẩy tách hàng nghìn: giá trị cần hiểu là một nghìn hai trăm, không phải 1.2.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 1200,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!B2 là chuỗi \"1,200\" theo cách viết tách hàng nghìn."
+                ],
+                "steps": [
+                  "Mở Raw và đọc ô Amount ở hàng 2.",
+                  "Đặt tham chiếu đó vào hàm VALUE.",
+                  "Chạy thử; hàm phải trả về một số để có thể cộng/trừ."
+                ],
+                "selfCheck": [
+                  "Kết quả là số 1200, không phải 1.2 hay chuỗi \"1200\"."
+                ],
+                "mistakes": [
+                  "Dấu phẩy ở dữ liệu mẫu không phải dấu thập phân."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Chuyển Raw!B2 thành số."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Raw!B2 đang chứa chữ \"1,200\". Trong dữ liệu mẫu, dấu phẩy tách hàng nghìn: giá trị cần hiểu là một nghìn hai trăm, không phải 1.2."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đưa ô này vào VALUE để chuyển sang số. Sau khi chạy ra 1200, bạn có thể thử cộng thêm 1 vào công thức: nếu đã chuyển đúng, kết quả sẽ là 1201."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Thử cộng thêm chỉ để kiểm tra. Khi nộp bài, giữ lại yêu cầu ban đầu là chuyển số tiền trong B2 thành số."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-2-3-2",
+              "title": "Chuẩn hóa báo cáo",
+              "prompt": "Bạn cần chèn doanh thu của đơn S01 vào mẫu thông báo có định dạng tiền thống nhất. Hãy trả về chuỗi doanh thu có đúng hai chữ số sau dấu thập phân, dùng dấu chấm và không có dấu phân cách hàng nghìn. Kết quả là văn bản để hiển thị.",
+              "solution": "=TEXT(Sales!G2,\"0.00\")",
+              "starter": "=",
+              "hint": "Báo cáo cần hiện 200.00 thay vì chỉ 200. Giá trị tiền không đổi; mình đang đổi cách viết để các dòng trong báo cáo có cùng hai chữ số thập phân.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "200.00",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!G2 là doanh thu 200 của S01."
+                ],
+                "steps": [
+                  "Chọn TEXT để định dạng cách trình bày số.",
+                  "Tham số đầu là ô doanh thu Sales!G2.",
+                  "Tham số sau là chuỗi định dạng \"0.00\", có hai số 0 sau dấu chấm.",
+                  "Chạy thử và kiểm tra đủ hai chữ số thập phân."
+                ],
+                "selfCheck": [
+                  "Kết quả là chuỗi \"200.00\"."
+                ],
+                "mistakes": [
+                  "Chỉ ROUND không bảo đảm hiển thị hai chữ số 0.",
+                  "TEXT trả chữ, không phải một số đã đổi giá trị."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Định dạng doanh thu S01 thành chuỗi 200.00."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Báo cáo cần hiện 200.00 thay vì chỉ 200. Giá trị tiền không đổi; mình đang đổi cách viết để các dòng trong báo cáo có cùng hai chữ số thập phân."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Mẫu định dạng",
+                      "200 được viết thành"
+                    ],
+                    "rows": [
+                      [
+                        "\"0\"",
+                        "200"
+                      ],
+                      [
+                        "\"0.0\"",
+                        "200.0"
+                      ],
+                      [
+                        "\"0.00\"",
+                        "200.00"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dùng TEXT với số ở Sales!G2 và chọn mẫu phù hợp trong bảng. Mẫu định dạng là chữ, nên đặt trong nháy kép."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "TEXT trả về chuỗi. Nếu còn cần tính toán tiếp, hãy giữ số gốc và chỉ định dạng ở bước trình bày cuối."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-2-3-3",
+              "title": "Độ dài tên sau làm sạch",
+              "prompt": "Trước khi chuyển tên khách sang phần mềm khác, bạn muốn kiểm tra độ dài tên sau chuẩn hóa. Với tên đầu tiên trong Raw, hãy bỏ khoảng trắng thừa rồi đếm số ký tự còn lại, tính cả khoảng trắng giữa các từ.",
+              "solution": "=LEN(TRIM(Raw!A2))",
+              "starter": "=",
+              "hint": "Nếu đếm ký tự ngay trên Raw!A2, bạn sẽ đếm cả những dấu cách nhập thừa. Vì vậy cần làm sạch trước, đếm sau.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 7,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Raw!A2 có dấu cách thừa; sau TRIM, tên là Lan Anh."
+                ],
+                "steps": [
+                  "Làm sạch tên bằng TRIM trước.",
+                  "Đặt toàn bộ hàm TRIM vào trong hàm LEN để đếm ký tự sau làm sạch.",
+                  "Đếm tay: Lan có 3 ký tự, một dấu cách, Anh có 3 ký tự."
+                ],
+                "selfCheck": [
+                  "Kết quả là 7."
+                ],
+                "mistakes": [
+                  "LEN của tên gốc sẽ đếm cả dấu cách thừa."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Đếm số ký tự tên Raw!A2 sau TRIM."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Nếu đếm ký tự ngay trên Raw!A2, bạn sẽ đếm cả những dấu cách nhập thừa. Vì vậy cần làm sạch trước, đếm sau."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Raw!A2  →  TRIM  →  \"Lan Anh\"  →  LEN"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Viết LEN ở ngoài và TRIM ở trong. Đọc từ trong ra ngoài sẽ dễ hiểu hơn: TRIM tạo tên đã sạch, LEN nhận tên đó để đếm. Lan có 3 ký tự, một dấu cách ở giữa, Anh có 3 ký tự nữa; tổng là 7."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Phân biệt số dùng để tính với chữ dùng để trình bày.",
+            "example": {
+              "formula": "=VALUE(\"1,200\")+50",
+              "explanation": "VALUE tạo số 1200, cộng 50 được 1250. Đừng đọc dấu phẩy trong chuỗi này thành dấu thập phân.",
+              "expected": 1250
+            }
+          }
+        }
+      ],
+      "englishTitle": "Data Cleaning with Excel Functions",
+      "beginnerLevel": "Làm quen"
+    },
+    {
+      "id": "excel-functions-m3",
+      "title": "Hàm điều kiện và phân loại dữ liệu",
+      "description": "Phân loại và đánh giá dữ liệu",
+      "lessons": [
+        {
+          "id": "excel-functions-m3-l1",
+          "title": "IF và IFS",
+          "explanation": "IF giống câu nói \"nếu... thì... còn không thì...\". IF(điều_kiện, kết_quả_khi_đúng, kết_quả_khi_sai) kiểm tra điều kiện trước. Các dấu >, <, >=, <= lần lượt là lớn hơn, nhỏ hơn, lớn hơn hoặc bằng, nhỏ hơn hoặc bằng.\n\nIFS dành cho nhiều mức phân loại. Excel xét các điều kiện từ trái sang phải và lấy mức đúng đầu tiên. Vì một đơn 500 vừa >=400 vừa >=300, phải đặt mức 400 trước mức 300. TRUE ở cặp cuối có thể dùng làm trường hợp còn lại. Nhãn Large/Medium/Small là chữ nên cần nháy kép.",
+          "exercises": [
+            {
+              "id": "excel-functions-3-1-1",
+              "title": "Phân loại đơn lớn",
+              "prompt": "Đội bán hàng gắn nhãn đơn để chọn cách chăm sóc khách. Với đơn S04, trả về Large nếu doanh thu từ 400 trở lên; các trường hợp còn lại trả về Small.",
+              "solution": "=IF(Sales!G5>=400,\"Large\",\"Small\")",
+              "starter": "=",
+              "hint": "S04 có doanh thu 400. Quy tắc của bài là từ 400 trở lên được gọi Large, thấp hơn thì Small. Cụm “từ 400 trở lên” cần dấu >=, vì đơn đúng 400 vẫn phải được tính.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Large",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!G5 = 400 là doanh thu của S04. Large nghĩa là lớn, Small nghĩa là nhỏ."
+                ],
+                "steps": [
+                  "Viết điều kiện doanh thu lớn hơn hoặc bằng 400 bằng dấu >=.",
+                  "Đặt điều kiện này làm tham số đầu của IF.",
+                  "Nhánh đúng trả \"Large\"; nhánh sai trả \"Small\".",
+                  "Chạy thử: 400 có được tính vào ngưỡng >=400 không?"
+                ],
+                "selfCheck": [
+                  "Kết quả là \"Large\" vì điều kiện có cả trường hợp bằng 400."
+                ],
+                "mistakes": [
+                  "Dùng > thay vì >= sẽ xử lý sai đơn đúng ngưỡng."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Nếu G5 >= 400 trả Large, ngược lại Small."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "S04 có doanh thu 400. Quy tắc của bài là từ 400 trở lên được gọi Large, thấp hơn thì Small. Cụm “từ 400 trở lên” cần dấu >=, vì đơn đúng 400 vẫn phải được tính."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "IF(điều kiện, trả gì khi đúng, trả gì khi sai)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt phép so sánh Sales!G5>=400 ở đầu. Hai kết quả tiếp theo là chữ \"Large\" và \"Small\". Chạy xong, tự hỏi đơn ở đúng ngưỡng sẽ rơi vào nhánh nào; đó là chỗ dễ sai nhất của bài này."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-3-1-2",
+              "title": "Phân hạng doanh thu",
+              "prompt": "Báo cáo chia đơn thành ba mức: Large nếu doanh thu từ 400 trở lên, Medium nếu từ 300 đến dưới 400, Small nếu dưới 300. Hãy xác định nhãn cho đơn S02.",
+              "solution": "=IFS(Sales!G3>=400,\"Large\",Sales!G3>=300,\"Medium\",TRUE,\"Small\")",
+              "starter": "=",
+              "hint": "Hãy xét một đơn 500 trước khi viết IFS. Nó vừa lớn hơn hoặc bằng 400, vừa lớn hơn hoặc bằng 300. IFS dừng ở điều kiện đúng đầu tiên, nên thứ tự mình đặt quyết định nhãn cuối cùng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Medium",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!G3 = 300. Các mức: >=400 Large; >=300 Medium; còn lại Small."
+                ],
+                "steps": [
+                  "Viết cặp điều kiện và nhãn cho mức 400 trước.",
+                  "Viết cặp điều kiện và nhãn cho mức 300 sau.",
+                  "Thêm cặp TRUE, \"Small\" làm trường hợp còn lại.",
+                  "Đặt các cặp theo thứ tự trong IFS và chạy thử."
+                ],
+                "selfCheck": [
+                  "300 không đạt mức 400 nhưng đạt mức 300, nên kết quả là \"Medium\"."
+                ],
+                "mistakes": [
+                  "Nếu xét >=300 trước, đơn 500 sẽ bị gọi Medium."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Phân hạng G3 theo Large / Medium / Small với ngưỡng 400 và 300."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Hãy xét một đơn 500 trước khi viết IFS. Nó vừa lớn hơn hoặc bằng 400, vừa lớn hơn hoặc bằng 300. IFS dừng ở điều kiện đúng đầu tiên, nên thứ tự mình đặt quyết định nhãn cuối cùng."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Thứ tự xét",
+                      "Điều kiện",
+                      "Nhãn"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Doanh thu >= 400",
+                        "Large"
+                      ],
+                      [
+                        "2",
+                        "Doanh thu >= 300",
+                        "Medium"
+                      ],
+                      [
+                        "3",
+                        "Các trường hợp còn lại",
+                        "Small"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Viết các cặp điều kiện–nhãn theo thứ tự này. Ở cặp cuối, TRUE giúp bắt những trường hợp chưa trúng hai mức trên. Với G3 bằng 300, nhãn hợp lý là Medium."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Nếu đặt mức 300 trước mức 400, đơn 500 cũng bị gọi Medium. Công thức vẫn chạy nhưng ý nghĩa phân loại đã sai."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Viết câu hỏi đúng/sai rồi chọn kết quả theo câu trả lời.",
+            "example": {
+              "formula": "=IF(50>=40,\"Đạt\",\"Chưa đạt\")",
+              "explanation": "50 lớn hơn hoặc bằng 40 nên kết quả là chữ \"Đạt\".",
+              "expected": "Đạt"
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m3-l2",
+          "title": "AND, OR và NOT",
+          "explanation": "Mỗi phép so sánh cho TRUE (đúng) hoặc FALSE (sai). AND đúng khi tất cả câu hỏi đều đúng; OR đúng khi ít nhất một câu hỏi đúng; NOT đảo đúng thành sai và ngược lại.\n\nVí dụ, đơn ưu tiên phải vừa đã thu tiền vừa đủ lớn: cần AND. Nếu muốn tìm đơn đang chờ hoặc đã hủy, chỉ cần một trong hai trạng thái: cần OR. Trong bảng, Paid là đã thu tiền, Pending là đang chờ, Cancelled là đã hủy.",
+          "exercises": [
+            {
+              "id": "excel-functions-3-2-1",
+              "title": "Đơn ưu tiên",
+              "prompt": "Trưởng ca chỉ ưu tiên xử lý đơn đã thanh toán và có doanh thu từ 400 trở lên. Hãy kiểm tra đơn S05 có đồng thời đáp ứng hai điều kiện này không. Trả về TRUE hoặc FALSE.",
+              "solution": "=AND(Sales!H6=\"Paid\",Sales!G6>=400)",
+              "starter": "=",
+              "hint": "Một đơn ưu tiên phải đồng thời đã thu tiền và có doanh thu ít nhất 400. Bạn hãy kiểm tra S05 ở hàng 6 bằng hai câu hỏi riêng:",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "S05 ở hàng 6: Sales!H6 = Paid và Sales!G6 = 500."
+                ],
+                "steps": [
+                  "So sánh ô trạng thái với chữ \"Paid\".",
+                  "So sánh ô doanh thu với ngưỡng >=400.",
+                  "Đưa hai phép so sánh vào AND vì cả hai phải đúng."
+                ],
+                "selfCheck": [
+                  "Kết quả là TRUE."
+                ],
+                "mistakes": [
+                  "OR sẽ chỉ cần một trong hai điều kiện, khác yêu cầu \"vừa... vừa...\"."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Kiểm tra S05 vừa Paid vừa Revenue >= 400."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Một đơn ưu tiên phải đồng thời đã thu tiền và có doanh thu ít nhất 400. Bạn hãy kiểm tra S05 ở hàng 6 bằng hai câu hỏi riêng:"
+                  },
+                  {
+                    "kind": "steps",
+                    "items": [
+                      "Sales!H6 có bằng \"Paid\" không?",
+                      "Sales!G6 có lớn hơn hoặc bằng 400 không?"
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Cả hai câu hỏi đều đúng với S05. Đưa chúng vào AND để thể hiện đúng ý “vừa… vừa…”. Kết quả TRUE nói rằng đơn này thỏa quy tắc ưu tiên, không phải một số tiền mới."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-3-2-2",
+              "title": "Chưa hoàn tất",
+              "prompt": "Nhân viên công nợ cần rà soát các đơn chưa mang trạng thái Paid. Hãy kiểm tra đơn S03 có thuộc diện cần rà soát không, trả về TRUE nếu trạng thái khác Paid.",
+              "solution": "=NOT(Sales!H4=\"Paid\")",
+              "starter": "=",
+              "hint": "Trạng thái của S03 là Pending, tức đang chờ. Khi so Sales!H4=\"Paid\", kết quả là FALSE. Bọc phép so sánh này trong NOT sẽ đổi FALSE thành TRUE.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "S03 ở hàng 4; trạng thái Sales!H4 là Pending."
+                ],
+                "steps": [
+                  "Trước hết hỏi H4 có bằng \"Paid\" không.",
+                  "Đưa phép so sánh đó vào NOT để đảo kết quả.",
+                  "Chạy thử và giải thích Pending không phải Paid."
+                ],
+                "selfCheck": [
+                  "Kết quả là TRUE: câu nói \"S03 không phải Paid\" là đúng."
+                ],
+                "mistakes": [
+                  "Đừng nhầm TRUE với việc đơn đã được thanh toán; TRUE ở đây ứng với câu hỏi \"không phải Paid\"."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Kiểm tra S03 không phải Paid."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trạng thái của S03 là Pending, tức đang chờ. Khi so Sales!H4=\"Paid\", kết quả là FALSE. Bọc phép so sánh này trong NOT sẽ đổi FALSE thành TRUE."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "H4 có phải Paid?       FALSE\nH4 không phải Paid?    TRUE"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Điểm quan trọng là đọc đúng câu hỏi. TRUE ở bài này nghĩa là “S03 không phải Paid” đúng; nó không có nghĩa đơn đã thanh toán."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-3-2-3",
+              "title": "Đơn chưa thu hoặc đã hủy",
+              "prompt": "Bộ phận vận hành có danh sách kiểm tra riêng cho đơn đang chờ thanh toán (Pending) hoặc đã hủy (Cancelled). Hãy xác định đơn S06 có thuộc một trong hai nhóm này không, trả về TRUE hoặc FALSE.",
+              "solution": "=OR(Sales!H7=\"Pending\",Sales!H7=\"Cancelled\")",
+              "starter": "=",
+              "hint": "Một đơn cần theo dõi nếu còn Pending hoặc đã Cancelled. Chỉ cần thuộc một trong hai trạng thái là đủ; đây là trường hợp dùng OR.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "S06 ở hàng 7, Sales!H7 = Cancelled."
+                ],
+                "steps": [
+                  "Viết hai câu hỏi: H7 bằng \"Pending\" và H7 bằng \"Cancelled\".",
+                  "Ghép bằng OR vì chỉ cần đúng một trạng thái.",
+                  "Chạy thử với trạng thái Cancelled."
+                ],
+                "selfCheck": [
+                  "Kết quả là TRUE."
+                ],
+                "mistakes": [
+                  "Một ô không thể vừa Pending vừa Cancelled, nên AND không đúng yêu cầu."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Kiểm tra S06 có trạng thái Pending hoặc Cancelled."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Một đơn cần theo dõi nếu còn Pending hoặc đã Cancelled. Chỉ cần thuộc một trong hai trạng thái là đủ; đây là trường hợp dùng OR."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Trạng thái",
+                      "Là Pending?",
+                      "Là Cancelled?",
+                      "OR"
+                    ],
+                    "rows": [
+                      [
+                        "Pending",
+                        "TRUE",
+                        "FALSE",
+                        "TRUE"
+                      ],
+                      [
+                        "Cancelled",
+                        "FALSE",
+                        "TRUE",
+                        "TRUE"
+                      ],
+                      [
+                        "Paid",
+                        "FALSE",
+                        "FALSE",
+                        "FALSE"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "S06 nằm ở hàng 7 và đang Cancelled. Viết hai phép so sánh trên cùng ô H7, rồi ghép bằng OR. Nếu dùng AND, bạn đang đòi một ô vừa Pending vừa Cancelled cùng lúc."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Ghép nhiều điều kiện bằng và, hoặc, không.",
+            "example": {
+              "formula": "=AND(10>5,3<1)",
+              "explanation": "Điều kiện thứ nhất đúng, thứ hai sai. AND yêu cầu cả hai đúng nên kết quả là FALSE.",
+              "expected": false
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m3-l3",
+          "title": "SWITCH và IFERROR",
+          "explanation": "SWITCH dùng khi một ô có các giá trị rời rạc cần đổi tên. Ví dụ Web đổi thành Online, Store đổi thành Offline. Các tham số đi theo cặp: giá trị cần khớp rồi đến kết quả. Tham số cuối có thể là nhãn mặc định nếu không khớp cặp nào.\n\nIFERROR(biểu_thức, kết_quả_khi_lỗi) trả kết quả dự phòng nếu biểu thức gặp lỗi như chia cho 0. Chỉ dùng khi bạn hiểu lỗi đó và đã quyết định cách xử lý; không tự đổi mọi lỗi dữ liệu thành 0 rồi xem đó là doanh thu thật.",
+          "exercises": [
+            {
+              "id": "excel-functions-3-3-1",
+              "title": "Gắn nhãn kênh",
+              "prompt": "Báo cáo quản lý dùng tên nhóm kênh khác với dữ liệu xuất. Với đơn S01, đổi Web thành Online, Store thành Offline; nếu gặp kênh khác thì trả về Other.",
+              "solution": "=SWITCH(Sales!J2,\"Web\",\"Online\",\"Store\",\"Offline\",\"Other\")",
+              "starter": "=",
+              "hint": "Cột Channel đang lưu Web và Store. Báo cáo lại muốn dùng nhãn Online và Offline. Đây là đổi tên theo một danh sách đã biết, phù hợp với SWITCH.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Online",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!J2 = Web. Web → Online; Store → Offline; mã khác → Other."
+                ],
+                "steps": [
+                  "Cho SWITCH nhận ô J2 làm giá trị cần xét.",
+                  "Thêm cặp \"Web\", \"Online\".",
+                  "Thêm cặp \"Store\", \"Offline\".",
+                  "Thêm \"Other\" ở cuối làm nhãn mặc định rồi chạy thử."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"Online\"."
+                ],
+                "mistakes": [
+                  "Đừng đảo thứ tự mã và nhãn trong từng cặp."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Ánh xạ Web thành Online, Store thành Offline cho Sales!J2; mặc định Other."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Cột Channel đang lưu Web và Store. Báo cáo lại muốn dùng nhãn Online và Offline. Đây là đổi tên theo một danh sách đã biết, phù hợp với SWITCH."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Web    → Online\nStore  → Offline\nMã khác → Other"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tham số đầu là Sales!J2. Phía sau đi theo từng cặp: mã đang có rồi đến nhãn muốn trả. Đặt \"Other\" ở cuối làm nhãn dự phòng. Bạn có thể đọc từng cặp để kiểm tra xem có vô tình đảo mã và nhãn không."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-3-3-2",
+              "title": "Chia an toàn",
+              "prompt": "Bạn kiểm tra cách hiển thị chỉ số chi phí trên mỗi đơn trước khi đưa vào mẫu báo cáo. Trong ca thử, chi phí là 10 nhưng số đơn bằng 0. Theo quy ước của mẫu này, trả về 0 nếu phép chia gây lỗi. Số 0 là giá trị thay thế khi chưa tính được chỉ số, không có nghĩa chi phí thực tế bằng 0.",
+              "solution": "=IFERROR(10/0,0)",
+              "starter": "=",
+              "hint": "Bạn thử chạy =10/0 trước. Lab sẽ báo #DIV/0! vì không thể chia một số cho 0. Bài này yêu cầu khi gặp lỗi đó thì trả số 0.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Biểu thức 10/0 cố ý tạo lỗi #DIV/0!."
+                ],
+                "steps": [
+                  "Thử hiểu phép chia: không thể chia một số cho 0.",
+                  "Đưa 10/0 làm tham số đầu của IFERROR.",
+                  "Dùng số 0 làm giá trị khi lỗi theo đúng quy ước của bài."
+                ],
+                "selfCheck": [
+                  "Kết quả là số 0, không còn hiện lỗi chia cho 0."
+                ],
+                "mistakes": [
+                  "Không đặt 10/0 trong nháy kép, vì khi đó chỉ là chữ và không tạo lỗi."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính 10/0, nếu lỗi trả 0."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn thử chạy =10/0 trước. Lab sẽ báo #DIV/0! vì không thể chia một số cho 0. Bài này yêu cầu khi gặp lỗi đó thì trả số 0."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "IFERROR(phép tính cần thử, kết quả thay thế khi lỗi)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt 10/0 ở tham số đầu, số 0 ở tham số sau. Đừng đặt 10/0 trong nháy kép: nếu biến nó thành chữ thì Excel không thực hiện phép chia."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Khi làm dữ liệu thật, số 0 và dữ liệu bị lỗi không phải lúc nào cũng mang cùng ý nghĩa. Chỉ đổi lỗi thành 0 khi đã có quy ước rõ như trong bài này."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Đổi mã thành nhãn dễ đọc và xử lý một lỗi đã biết.",
+            "example": {
+              "formula": "=IFERROR(5/0,\"Cần kiểm tra\")",
+              "explanation": "5/0 bị lỗi chia cho 0 nên kết quả là chữ \"Cần kiểm tra\".",
+              "expected": "Cần kiểm tra"
+            }
+          }
+        }
+      ],
+      "englishTitle": "Logical & Conditional Functions",
+      "beginnerLevel": "Làm quen"
+    },
+    {
+      "id": "excel-functions-m4",
+      "title": "Tra cứu và kết hợp dữ liệu",
+      "description": "Kết nối dữ liệu giữa các bảng",
+      "lessons": [
+        {
+          "id": "excel-functions-m4-l1",
+          "title": "XLOOKUP",
+          "explanation": "Sales ghi giao dịch bằng mã Product như P01; Products lưu tên dễ đọc, nhóm hàng và giá vốn của từng mã. XLOOKUP giúp tìm mã ở một cột, rồi lấy giá trị cùng hàng ở cột khác.\n\nCú pháp trong lớp là XLOOKUP(giá_trị_cần_tìm, cột_chứa_mã, cột_trả_kết_quả, kết_quả_khi_không_thấy). Hai cột phải có cùng số dòng và các dòng phải tương ứng nhau. Lớp dùng tra cứu khớp chính xác. \"Unknown\" là nhãn do mình chọn khi mã không có trong danh mục.",
+          "exercises": [
+            {
+              "id": "excel-functions-4-1-1",
+              "title": "Tra tên sản phẩm",
+              "prompt": "File bán hàng chỉ lưu mã sản phẩm nên quản lý khó đọc báo cáo. Hãy dùng danh mục Products để tìm tên sản phẩm của đơn S01 trong Sales. Trả về tên tương ứng với mã trên đơn; nếu mã chưa có trong danh mục thì trả về Unknown. Tên cần cập nhật khi mã trên đơn thay đổi.",
+              "solution": "=XLOOKUP(Sales!D2,Products!A2:A4,Products!B2:B4,\"Unknown\")",
+              "starter": "=",
+              "hint": "Đơn S01 chỉ lưu mã P01, còn tên sản phẩm nằm trong Products. Bạn cần nối hai thông tin đó qua mã sản phẩm.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Notebook",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!D2 = P01. Products!A2:A4 là mã, B2:B4 là tên sản phẩm."
+                ],
+                "steps": [
+                  "Xác định thứ cần tìm là mã ở Sales!D2.",
+                  "Xác định cột chứa mã chuẩn: Products!A2:A4.",
+                  "Xác định cột cần lấy tên: Products!B2:B4.",
+                  "Đặt ba phần vào XLOOKUP; thêm \"Unknown\" khi không thấy mã."
+                ],
+                "selfCheck": [
+                  "P01 ứng với tên \"Notebook\"."
+                ],
+                "mistakes": [
+                  "Cột mã và cột tên phải có cùng 3 hàng."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tra tên của Product tại Sales!D2 từ Products!A2:A4 và B2:B4."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đơn S01 chỉ lưu mã P01, còn tên sản phẩm nằm trong Products. Bạn cần nối hai thông tin đó qua mã sản phẩm."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Vai trò trong XLOOKUP",
+                      "Dữ liệu của bài"
+                    ],
+                    "rows": [
+                      [
+                        "Mã cần tìm",
+                        "Sales!D2"
+                      ],
+                      [
+                        "Nơi dò mã",
+                        "Products!A2:A4"
+                      ],
+                      [
+                        "Nơi lấy tên",
+                        "Products!B2:B4"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Điền ba phần theo thứ tự trong bảng. Tham số cuối dùng \"Unknown\" nếu mã không có trong danh mục. P01 nằm cùng hàng với Notebook, nên tên trả về phải là Notebook."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Cột dò và cột tên đều cần ba hàng. Nếu chọn lệch vùng, “cùng hàng” sẽ không còn chỉ đúng một sản phẩm."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-4-1-2",
+              "title": "Khóa không tồn tại",
+              "prompt": "Một đơn nhập từ hệ thống cũ mang mã sản phẩm P99. Hãy tìm tên trong danh mục Products; nếu mã chưa được khai báo, hiển thị Unknown để nhân viên biết cần bổ sung danh mục.",
+              "solution": "=XLOOKUP(\"P99\",Products!A2:A4,Products!B2:B4,\"Unknown\")",
+              "starter": "=",
+              "hint": "P99 không xuất hiện trong Products. Đây là bài kiểm tra cách công thức phản hồi khi dữ liệu thiếu, nên việc không tìm thấy là chủ ý của đề.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Unknown",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "P99 không có trong danh mục Products, chỉ có P01/P02/P03."
+                ],
+                "steps": [
+                  "Dùng \"P99\" làm giá trị cần tìm; đây là chữ nhập trực tiếp.",
+                  "Giữ vùng mã và vùng tên giống bài trước.",
+                  "Đưa \"Unknown\" vào tham số thứ tư của XLOOKUP.",
+                  "Chạy thử để kiểm tra nhánh không tìm thấy."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"Unknown\", không phải lỗi #N/A."
+                ],
+                "mistakes": [
+                  "Bỏ tham số thứ tư sẽ tạo lỗi khi không có mã."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tra P99, trả Unknown nếu không tìm thấy."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "P99 không xuất hiện trong Products. Đây là bài kiểm tra cách công thức phản hồi khi dữ liệu thiếu, nên việc không tìm thấy là chủ ý của đề."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Giữ vùng dò mã và vùng lấy tên như bài trước, nhưng đổi giá trị cần tìm thành \"P99\". Đặt \"Unknown\" ở tham số thứ tư. Khi chạy, bạn sẽ nhận nhãn này thay vì lỗi #N/A."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Unknown chỉ là cách báo “chưa có trong danh mục”. Không nên hiểu nó là tên một sản phẩm mới."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tra một mã ở bảng này để lấy thông tin ở bảng khác.",
+            "example": {
+              "formula": "=XLOOKUP(\"P03\",Products!A2:A4,Products!B2:B4,\"Không thấy\")",
+              "explanation": "Tìm P03 trong cột mã của Products, rồi lấy tên ở cùng hàng: \"Bottle\".",
+              "expected": "Bottle"
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m4-l2",
+          "title": "VLOOKUP khớp chính xác",
+          "explanation": "VLOOKUP tìm mã ở cột đầu tiên của vùng bạn đưa vào. Sau khi thấy hàng có mã đó, hàm lấy dữ liệu ở cột số bạn chỉ định. Số cột được đếm từ mép trái của vùng, bắt đầu bằng 1.\n\nVới Products!A2:D4, Product là cột 1, Name là 2, Category là 3, Cost là 4. Tham số cuối FALSE yêu cầu mã phải khớp chính xác. Đừng bỏ FALSE trong các bài tra mã của lớp; tra gần đúng có thể trả nhầm sản phẩm.",
+          "exercises": [
+            {
+              "id": "excel-functions-4-2-1",
+              "title": "Tra giá vốn",
+              "prompt": "Trước khi tính lợi nhuận cho sản phẩm P02, kế toán cần lấy giá vốn hiện có trong danh mục Products. Hãy trả về Cost đúng theo mã P02, không lấy giá của mã gần giống.",
+              "solution": "=VLOOKUP(\"P02\",Products!A2:D4,4,FALSE)",
+              "starter": "=",
+              "hint": "VLOOKUP đếm cột từ mép trái của vùng bạn chọn. Với Products!A2:D4, hãy đặt lại số thứ tự như sau:",
+              "sheet": "Sales",
+              "expected": {
+                "value": 180,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Products!A2:D4 gồm 4 cột: Product, Name, Category, Cost. P02 có Cost = 180."
+                ],
+                "steps": [
+                  "Dùng \"P02\" làm mã cần tìm.",
+                  "Chọn toàn bộ vùng A2:D4, trong đó cột đầu là Product.",
+                  "Cost nằm ở vị trí thứ 4 trong vùng, nên dùng số 4.",
+                  "Thêm FALSE để tra đúng mã."
+                ],
+                "selfCheck": [
+                  "Kết quả là 180, không phải giá bán 300."
+                ],
+                "mistakes": [
+                  "Cost là giá vốn, khác Price trong Sales.",
+                  "Số cột là vị trí trong vùng, không phải chữ D."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tra Cost của P02 ở cột 4 của Products!A2:D4."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "VLOOKUP đếm cột từ mép trái của vùng bạn chọn. Với Products!A2:D4, hãy đặt lại số thứ tự như sau:"
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Cột trong vùng",
+                      "Tên cột"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "Product"
+                      ],
+                      [
+                        "2",
+                        "Name"
+                      ],
+                      [
+                        "3",
+                        "Category"
+                      ],
+                      [
+                        "4",
+                        "Cost"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tra mã \"P02\", chọn cả vùng A2:D4 rồi yêu cầu cột 4. Tham số FALSE ở cuối buộc mã phải khớp chính xác."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Số 180 nhận được là giá vốn Cost. Giá bán Price của P02 ở bảng Sales là 300; hai cột này phục vụ hai câu hỏi khác nhau."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-4-2-2",
+              "title": "Phân loại sản phẩm",
+              "prompt": "Để tổng hợp bán hàng theo nhóm sản phẩm, hãy tìm Category của sản phẩm trong đơn S04 dựa trên danh mục Products. Kết quả cần là tên nhóm ứng với mã sản phẩm của đơn.",
+              "solution": "=VLOOKUP(Sales!D5,Products!A2:D4,3,FALSE)",
+              "starter": "=",
+              "hint": "S04 là đơn ở hàng 5 của Sales, vì hàng 1 dành cho tiêu đề. Mã cần đem đi tra là Sales!D5, hiện đang là P03.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Lifestyle",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!D5 = P03. Category của sản phẩm được lưu ở cột 3 của Products!A2:D4."
+                ],
+                "steps": [
+                  "Dùng tham chiếu D5 làm mã cần tìm.",
+                  "Chọn vùng danh mục A2:D4 trên Products.",
+                  "Yêu cầu cột thứ 3 và chế độ FALSE."
+                ],
+                "selfCheck": [
+                  "Kết quả là \"Lifestyle\"."
+                ],
+                "mistakes": [
+                  "Đơn S04 nằm ở hàng 5 vì hàng 1 là tiêu đề."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tra Category của Sales!D5 bằng VLOOKUP."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "S04 là đơn ở hàng 5 của Sales, vì hàng 1 dành cho tiêu đề. Mã cần đem đi tra là Sales!D5, hiện đang là P03."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong vùng Products!A2:D4, Category đứng thứ ba. Dùng số thứ tự đó trong VLOOKUP, giữ FALSE để tra đúng mã. Bạn sẽ lấy được Lifestyle."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Nếu nhầm D4 thay cho D5, công thức vẫn chạy và có thể cho một nhóm hàng hợp lệ — nhưng đó là nhóm của đơn khác. Luôn tìm đúng dòng trước khi tra cứu."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tra đúng mã bằng VLOOKUP và hiểu số thứ tự cột.",
+            "example": {
+              "formula": "=VLOOKUP(\"P01\",Products!A2:D4,2,FALSE)",
+              "explanation": "Tìm đúng P01 ở cột đầu, rồi lấy cột thứ 2 của vùng: \"Notebook\".",
+              "expected": "Notebook"
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m4-l3",
+          "title": "INDEX, MATCH và XMATCH",
+          "explanation": "MATCH và XMATCH trả vị trí trong vùng tìm kiếm, không trả tên sản phẩm và cũng không trả số hàng thật trên sheet. Nếu P02 là phần tử thứ hai trong Products!A2:A4, kết quả vị trí là 2 dù nó nằm ở hàng 3 của sheet.\n\nINDEX nhận một vùng và vị trí để lấy giá trị. Bạn có thể cho MATCH tìm vị trí trước, rồi đặt kết quả đó vào INDEX. Trong lớp, dùng 0 để yêu cầu khớp chính xác. Khi công thức có nhiều hàm, hãy đọc từ trong ra ngoài.",
+          "exercises": [
+            {
+              "id": "excel-functions-4-3-1",
+              "title": "Tra danh mục bằng INDEX MATCH",
+              "prompt": "Nhân viên kho cần biết sản phẩm P01 thuộc nhóm nào để kiểm tra cách phân loại hàng. Hãy tìm mã P01 trong danh mục Products và trả về Category tương ứng.",
+              "solution": "=INDEX(Products!C2:C4,MATCH(\"P01\",Products!A2:A4,0))",
+              "starter": "=",
+              "hint": "Có thể làm bài này thành hai phép tính nhỏ rồi mới ghép lại. Trước tiên dùng MATCH tìm P01 trong cột mã; nó nằm ở vị trí 1. Sau đó, lấy phần tử ở vị trí 1 của cột Category bằng INDEX.",
+              "sheet": "Sales",
+              "expected": {
+                "value": "Office",
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Products!A2:A4 là mã sản phẩm, C2:C4 là Category."
+                ],
+                "steps": [
+                  "Viết MATCH để tìm vị trí của \"P01\" trong vùng mã, dùng tham số 0.",
+                  "Kiểm tra vị trí đó bằng 1.",
+                  "Dùng INDEX trên vùng Category và đưa hàm MATCH vào chỗ số hàng.",
+                  "Đọc công thức từ trong ra ngoài."
+                ],
+                "selfCheck": [
+                  "P01 thuộc Category \"Office\"."
+                ],
+                "mistakes": [
+                  "INDEX dùng vùng Category; MATCH dùng vùng mã."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy Category của P01 bằng INDEX và MATCH."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Có thể làm bài này thành hai phép tính nhỏ rồi mới ghép lại. Trước tiên dùng MATCH tìm P01 trong cột mã; nó nằm ở vị trí 1. Sau đó, lấy phần tử ở vị trí 1 của cột Category bằng INDEX."
+                  },
+                  {
+                    "kind": "steps",
+                    "items": [
+                      "Thử MATCH với \"P01\", Products!A2:A4 và chế độ 0. Bạn cần nhận được số 1.",
+                      "Thử INDEX trên Products!C2:C4 với hàng số 1. Kết quả là Office.",
+                      "Thay số 1 trong INDEX bằng cả phép MATCH vừa viết."
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Khi đổi mã cần tìm, MATCH sẽ tính lại vị trí để INDEX lấy đúng nhóm hàng. Đây là lý do mình ghép hai hàm thay vì ghi cứng vị trí 1."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-4-3-2",
+              "title": "Tìm vị trí mã",
+              "prompt": "Bạn đang kiểm tra thứ tự các sản phẩm trong danh mục trước khi dùng vị trí để lấy dữ liệu liên quan. Hãy cho biết P03 đứng thứ mấy trong danh sách mã của Products, tính từ 1 và không tính tiêu đề. Trả về vị trí trong danh sách, không phải số hàng của sheet.",
+              "solution": "=XMATCH(\"P03\",Products!A2:A4,0)",
+              "starter": "=",
+              "hint": "Trong vùng A2:A4, P03 là phần tử thứ ba. Nhưng nhìn trên sheet, nó nằm ở hàng 4. Hai con số này trả lời hai câu hỏi khác nhau.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 3,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Vùng Products!A2:A4 có thứ tự P01, P02, P03."
+                ],
+                "steps": [
+                  "Chọn XMATCH.",
+                  "Đưa mã \"P03\" và vùng mã A2:A4 vào hàm.",
+                  "Dùng chế độ 0 để yêu cầu khớp chính xác.",
+                  "Đọc kết quả là vị trí trong vùng tìm kiếm."
+                ],
+                "selfCheck": [
+                  "Kết quả là 3, dù P03 nằm ở hàng 4 trên sheet."
+                ],
+                "mistakes": [
+                  "Không trả số hàng 4 của sheet."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tìm vị trí P03 trong Products!A2:A4 bằng XMATCH."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong vùng A2:A4, P03 là phần tử thứ ba. Nhưng nhìn trên sheet, nó nằm ở hàng 4. Hai con số này trả lời hai câu hỏi khác nhau."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "A2: P01  → vị trí 1 trong vùng\nA3: P02  → vị trí 2 trong vùng\nA4: P03  → vị trí 3 trong vùng"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "XMATCH trả vị trí trong vùng, nên kết quả cần là 3. Cho hàm nhận \"P03\", vùng Products!A2:A4 và chế độ khớp chính xác 0."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tách thao tác tìm vị trí và thao tác lấy giá trị.",
+            "example": {
+              "formula": "=INDEX(Products!B2:B4,2)",
+              "explanation": "Lấy phần tử thứ 2 trong vùng tên sản phẩm, được \"Keyboard\".",
+              "expected": "Keyboard"
+            }
+          }
+        }
+      ],
+      "englishTitle": "Lookup & Reference Functions",
+      "beginnerLevel": "Ứng dụng"
+    },
+    {
+      "id": "excel-functions-m5",
+      "title": "Tổng hợp dữ liệu và thống kê cơ bản",
+      "description": "Tổng hợp đa điều kiện và thống kê",
+      "lessons": [
+        {
+          "id": "excel-functions-m5-l1",
+          "title": "SUMIFS, COUNTIFS và AVERAGEIFS",
+          "explanation": "Không phải mọi đơn đều đã thu tiền: Paid là đã thu, Pending là đang chờ, Cancelled là đã hủy. Nếu câu hỏi là doanh thu đã thu, phải lọc Paid trước khi cộng.\n\nSUMIFS(vùng_cộng, vùng_điều_kiện_1, điều_kiện_1, ...) nhận vùng doanh thu trước. COUNTIFS không cần vùng cộng; chỉ nhận các cặp vùng và điều kiện. Các điều kiện trong cùng một hàm được ghép theo nghĩa \"và\". Mọi vùng cần cùng số hàng để từng dòng khớp đúng nhau.",
+          "exercises": [
+            {
+              "id": "excel-functions-5-1-1",
+              "title": "Doanh thu đã thu miền Bắc",
+              "prompt": "Quản lý miền Bắc cần đối chiếu giá trị các đơn đã thanh toán. Hãy cộng doanh thu những đơn có khu vực North và trạng thái Paid trong Sales; bỏ các trạng thái khác.",
+              "solution": "=SUMIFS(Sales[Revenue],Sales[Region],\"North\",Sales[Status],\"Paid\")",
+              "starter": "=",
+              "hint": "Trước khi viết SUMIFS, hãy lọc bằng mắt các đơn vừa thuộc North vừa có trạng thái Paid. Bạn sẽ giữ lại ba dòng này:",
+              "sheet": "Sales",
+              "expected": {
+                "value": 1000,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales[Revenue] là tiền cần cộng. Sales[Region] là khu vực; Sales[Status] là trạng thái."
+                ],
+                "steps": [
+                  "Viết SUMIFS với vùng cộng Revenue ở đầu.",
+                  "Thêm cặp vùng Region và điều kiện \"North\".",
+                  "Thêm cặp vùng Status và điều kiện \"Paid\".",
+                  "Chạy thử rồi kiểm tra các đơn S01, S02, S05."
+                ],
+                "selfCheck": [
+                  "Ba đơn phù hợp có doanh thu 200, 300, 500; tổng là 1000."
+                ],
+                "mistakes": [
+                  "Không chỉ lọc North rồi quên điều kiện Paid.",
+                  "Điều kiện chữ cần nháy kép."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tổng Revenue khi Region=North và Status=Paid."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trước khi viết SUMIFS, hãy lọc bằng mắt các đơn vừa thuộc North vừa có trạng thái Paid. Bạn sẽ giữ lại ba dòng này:"
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Mã đơn",
+                      "Doanh thu"
+                    ],
+                    "rows": [
+                      [
+                        "S01",
+                        "200"
+                      ],
+                      [
+                        "S02",
+                        "300"
+                      ],
+                      [
+                        "S05",
+                        "500"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "SUMIFS bắt đầu bằng cột cần cộng là Revenue. Sau đó ghép hai cặp điều kiện: Region với \"North\", Status với \"Paid\". Các cặp cùng phải đúng trên một dòng thì doanh thu dòng đó mới được cộng."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bảng nhỏ phía trên giúp bạn đối soát tổng 1000. Nếu kết quả khác, kiểm tra lại các cặp vùng–điều kiện trước khi sửa dấu ngoặc."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-5-1-2",
+              "title": "Đếm đơn đã thu",
+              "prompt": "Kế toán cần số đơn đã thanh toán để đối chiếu với danh sách thu tiền. Hãy đếm các đơn có trạng thái Paid trong Sales, trả về một số đếm.",
+              "solution": "=COUNTIFS(Sales[Status],\"Paid\")",
+              "starter": "=",
+              "hint": "Ở bài trước bạn cộng tiền. Lần này chỉ cần biết có bao nhiêu đơn đã thu, nên dùng COUNTIFS trên cột Status với điều kiện \"Paid\".",
+              "sheet": "Sales",
+              "expected": {
+                "value": 6,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales[Status] có 8 dòng; Paid là đã thu tiền."
+                ],
+                "steps": [
+                  "Chọn COUNTIFS vì câu hỏi là bao nhiêu đơn.",
+                  "Đưa vùng Status vào trước, rồi điều kiện \"Paid\".",
+                  "Chạy thử và đếm các mã S01, S02, S04, S05, S07, S08."
+                ],
+                "selfCheck": [
+                  "Kết quả là 6 đơn."
+                ],
+                "mistakes": [
+                  "SUMIFS cộng tiền, không thay thế được việc đếm số đơn."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Đếm đơn có Status=Paid."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Ở bài trước bạn cộng tiền. Lần này chỉ cần biết có bao nhiêu đơn đã thu, nên dùng COUNTIFS trên cột Status với điều kiện \"Paid\"."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đếm tay để đối chiếu: S01, S02, S04, S05, S07 và S08. Có 6 đơn. COUNTIFS không cần thêm cột Revenue vì hàm đang đếm dòng thỏa điều kiện, không tính số tiền của dòng đó."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Chỉ cộng hoặc đếm các dòng thỏa điều kiện đã nêu.",
+            "example": {
+              "formula": "=COUNTIFS(Sales[Region],\"Central\")",
+              "explanation": "Đếm các dòng có Region là Central, không cộng số tiền. Có 2 đơn thuộc khu vực này.",
+              "expected": 2
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m5-l2",
+          "title": "AVERAGEIFS, MAXIFS và MINIFS",
+          "explanation": "AVERAGEIFS chỉ lấy các số ở những dòng thỏa điều kiện, cộng lại rồi chia cho số dòng có số hợp lệ. MAXIFS lấy số lớn nhất; MINIFS lấy số nhỏ nhất trong nhóm đó.\n\nCác hàm này trả một giá trị, không trả cả thông tin đơn hàng. Khi bài hỏi doanh thu Paid, không đưa Pending/Cancelled vào. Khi bài hỏi miền Trung (Central), chỉ so sánh các đơn của Central.",
+          "exercises": [
+            {
+              "id": "excel-functions-5-2-1",
+              "title": "Giá trị đơn trung bình đã thu",
+              "prompt": "Đội bán hàng muốn biết giá trị trung bình của một đơn đã thanh toán. Hãy tính doanh thu trung bình chỉ trên các đơn Paid trong Sales, không đưa đơn đang chờ hay đã hủy vào mẫu tính.",
+              "solution": "=AVERAGEIFS(Sales[Revenue],Sales[Status],\"Paid\")",
+              "starter": "=",
+              "hint": "Giá trị đơn trung bình đã thu có thể tính tay bằng tổng tiền đã thu chia số đơn đã thu. Từ các bài trước, bạn đã biết hai con số này là 2000 và 6.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 333.3333333333333,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Chỉ các dòng Status=Paid được lấy Revenue để tính trung bình."
+                ],
+                "steps": [
+                  "Chọn AVERAGEIFS.",
+                  "Vùng tính trung bình là Revenue.",
+                  "Thêm cặp vùng Status và chữ \"Paid\".",
+                  "Chạy thử; đối chiếu tổng Paid 2000 chia cho 6 đơn."
+                ],
+                "selfCheck": [
+                  "Kết quả xấp xỉ 333.3333333. Có thể hiện nhiều chữ số thập phân."
+                ],
+                "mistakes": [
+                  "Không lấy tổng chia cho 8 vì có 2 đơn không phải Paid."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính trung bình Revenue của đơn Paid."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Giá trị đơn trung bình đã thu có thể tính tay bằng tổng tiền đã thu chia số đơn đã thu. Từ các bài trước, bạn đã biết hai con số này là 2000 và 6."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Giá trị trung bình = 2000 / 6 ≈ 333.33"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Với AVERAGEIFS, đưa Revenue làm cột tính trung bình rồi thêm điều kiện Status bằng \"Paid\". Hàm sẽ tự lấy đúng sáu đơn để tính."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Kết quả có nhiều chữ số thập phân là bình thường. Không cần làm tròn nếu đề chưa yêu cầu. Nếu bạn chia cho 8, hai đơn chưa thu cũng bị tính vào mẫu số."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-5-2-2",
+              "title": "Đơn nhỏ nhất miền Trung",
+              "prompt": "Quản lý miền Trung cần xem giá trị đơn thấp nhất trong dữ liệu để rà soát cơ cấu đơn hàng. Hãy trả về doanh thu nhỏ nhất của các đơn thuộc Central, xét mọi trạng thái.",
+              "solution": "=MINIFS(Sales[Revenue],Sales[Region],\"Central\")",
+              "starter": "=",
+              "hint": "Nhìn các dòng Central trong Sales: S07 có doanh thu 200, S08 có doanh thu 400. Vậy số nhỏ nhất trong nhóm này là 200.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 200,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Central là miền Trung. Hai doanh thu của Central là 200 và 400."
+                ],
+                "steps": [
+                  "Chọn MINIFS vì cần giá trị nhỏ nhất trong một nhóm.",
+                  "Vùng lấy giá trị là Revenue.",
+                  "Điều kiện là Region bằng \"Central\".",
+                  "So kết quả với hai số thuộc Central."
+                ],
+                "selfCheck": [
+                  "Kết quả là 200."
+                ],
+                "mistakes": [
+                  "Đừng dùng MIN toàn bảng nếu đề hỏi riêng Central."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tìm Revenue nhỏ nhất của Region=Central."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Nhìn các dòng Central trong Sales: S07 có doanh thu 200, S08 có doanh thu 400. Vậy số nhỏ nhất trong nhóm này là 200."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dùng MINIFS để Excel làm lại việc so sánh đó: cột lấy giá trị là Revenue, cột kiểm tra nhóm là Region, điều kiện là \"Central\"."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "MIN trên cả bảng cũng có thể ra 200 với dữ liệu này. Tuy nhiên, MINIFS mới giữ được đúng câu hỏi nếu doanh thu của vùng khác thay đổi sau này."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tính trung bình hoặc tìm lớn nhất/nhỏ nhất trong đúng nhóm.",
+            "example": {
+              "formula": "=MAXIFS(Sales[Revenue],Sales[Region],\"North\")",
+              "explanation": "Trong các đơn North, doanh thu lớn nhất là 500. Kết quả chỉ là số tiền, không phải mã đơn.",
+              "expected": 500
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m5-l3",
+          "title": "MEDIAN, STDEV.S và RANK.EQ",
+          "explanation": "MEDIAN là trung vị: xếp các số từ bé đến lớn và lấy số ở giữa. Nếu có số lượng chẵn, lấy trung bình hai số ở giữa. Trung vị khác với trung bình cộng.\n\nSTDEV.S mô tả các giá trị trong một mẫu chênh lệch nhau nhiều hay ít: độ lệch chuẩn lớn nghĩa là dữ liệu phân tán hơn. Hàm tự tính bằng mẫu số n-1; ở bước đầu bạn chưa cần tự nhớ phép biến đổi thống kê. RANK.EQ trả thứ hạng: order=0 xếp giảm dần, số lớn nhất đứng hạng 1; các số bằng nhau có cùng hạng.",
+          "exercises": [
+            {
+              "id": "excel-functions-5-3-1",
+              "title": "Trung vị doanh thu",
+              "prompt": "Một vài đơn lớn có thể làm số trung bình khó đại diện cho dữ liệu. Hãy tính trung vị doanh thu của toàn bộ đơn trong Sales, xét mọi trạng thái, để có thêm một chỉ số mô tả giá trị đơn.",
+              "solution": "=MEDIAN(Sales[Revenue])",
+              "starter": "=",
+              "hint": "Trung vị là giá trị ở giữa sau khi sắp xếp. Cột Revenue có tám số, viết theo thứ tự tăng dần sẽ thành:",
+              "sheet": "Sales",
+              "expected": {
+                "value": 350,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales[Revenue] chứa 8 số; cần dùng tất cả các trạng thái."
+                ],
+                "steps": [
+                  "Chọn MEDIAN cho toàn cột Revenue.",
+                  "Để hiểu kết quả, xếp tay: 200,200,300,300,400,400,500,600.",
+                  "Có 8 số nên lấy trung bình số thứ 4 và thứ 5."
+                ],
+                "selfCheck": [
+                  "(300+400)/2 = 350."
+                ],
+                "mistakes": [
+                  "Trung vị không phải trung bình của cả 8 số."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính MEDIAN của Sales[Revenue]."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trung vị là giá trị ở giữa sau khi sắp xếp. Cột Revenue có tám số, viết theo thứ tự tăng dần sẽ thành:"
+                  },
+                  {
+                    "kind": "code",
+                    "text": "200, 200, 300, 300 | 400, 400, 500, 600"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Có hai số ở giữa: 300 và 400. Lấy trung bình của chúng được 350. Hàm MEDIAN làm phép tính này cho bạn; chỉ cần đưa cột Revenue vào."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn có thể so thêm với AVERAGE để thấy trung vị và trung bình cộng không phải lúc nào cũng bằng nhau."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-5-3-2",
+              "title": "Xếp hạng doanh thu",
+              "prompt": "Nhân viên bán hàng muốn biết đơn S05 đứng thứ mấy về giá trị trong file. Hãy xếp hạng doanh thu đơn này từ cao xuống thấp trong toàn bộ Sales, xét mọi trạng thái. Các đơn bằng doanh thu nhận cùng hạng; hạng tiếp theo bỏ qua số vị trí bị trùng.",
+              "solution": "=RANK.EQ(Sales!G6,Sales[Revenue],0)",
+              "starter": "=",
+              "hint": "S05 có doanh thu 500. Khi xếp từ lớn xuống nhỏ, chỉ có một giá trị đứng trước nó là 600, nên đơn này ở hạng 2.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!G6 = 500 là Revenue của S05. Vùng xếp hạng là Sales[Revenue]."
+                ],
+                "steps": [
+                  "Đưa ô doanh thu S05 làm số cần xếp hạng.",
+                  "Đưa cả cột Revenue làm vùng so sánh.",
+                  "Dùng order=0 để giá trị lớn nhất đứng đầu.",
+                  "Chạy thử; chỉ có 600 lớn hơn 500."
+                ],
+                "selfCheck": [
+                  "S05 đứng hạng 2."
+                ],
+                "mistakes": [
+                  "Không dùng order=1 vì đó là xếp tăng dần."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Xếp hạng doanh thu S05 trong Sales[Revenue], giảm dần."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "S05 có doanh thu 500. Khi xếp từ lớn xuống nhỏ, chỉ có một giá trị đứng trước nó là 600, nên đơn này ở hạng 2."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "RANK.EQ(số cần xếp hạng, vùng để so sánh, thứ tự)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đưa Sales!G6 vào chỗ số cần xếp, dùng cả cột Revenue làm vùng so sánh và chọn thứ tự 0 để xếp giảm dần. Hạng là một số thứ tự; không phải mã đơn hay số tiền."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Các doanh thu bằng nhau nhận cùng hạng. Vì vậy, một bảng xếp hạng có thể không có đủ mọi số liên tiếp."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-5-3-3",
+              "title": "Độ lệch chuẩn mẫu",
+              "prompt": "Nhóm phân tích coi các đơn trong Sales là một mẫu quan sát để xem giá trị đơn biến động ra sao. Hãy tính độ lệch chuẩn mẫu của doanh thu, dùng toàn bộ đơn ở mọi trạng thái. Trả về một số, cùng đơn vị với Revenue.",
+              "solution": "=STDEV.S(Sales[Revenue])",
+              "starter": "=",
+              "hint": "Hai nhóm doanh thu có thể cùng mức trung bình nhưng dao động rất khác nhau. Một nhóm gần như đơn nào cũng 300; nhóm khác có đơn 10 và đơn 1000. Độ lệch chuẩn giúp mô tả sự chênh lệch đó.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 140.78859531733588,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Dùng cả 8 giá trị Revenue làm mẫu để mô tả độ phân tán."
+                ],
+                "steps": [
+                  "Chọn STDEV.S, chú ý dấu chấm trong tên hàm.",
+                  "Đưa Sales[Revenue] làm mảng số.",
+                  "Chạy thử và đọc kết quả như mức dao động doanh thu quanh trung bình.",
+                  "Chưa cần tự tính công thức thống kê; tập trung chọn đúng tập dữ liệu."
+                ],
+                "selfCheck": [
+                  "Kết quả khoảng 140.7886; đây là số tiền cùng đơn vị với Revenue, không phải phần trăm."
+                ],
+                "mistakes": [
+                  "Không tự chia thêm n-1 vì hàm đã tính bên trong."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính STDEV.S của toàn bộ Sales[Revenue]."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Hai nhóm doanh thu có thể cùng mức trung bình nhưng dao động rất khác nhau. Một nhóm gần như đơn nào cũng 300; nhóm khác có đơn 10 và đơn 1000. Độ lệch chuẩn giúp mô tả sự chênh lệch đó."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong bài này bạn dùng STDEV.S cho cả cột Revenue. Chữ S cho biết hàm đang tính độ lệch chuẩn mẫu. Bạn chưa cần tự triển khai công thức thống kê; hãy tập chọn đúng cột và đọc ý nghĩa kết quả."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Số nhận được khoảng 140.7886, cùng đơn vị với doanh thu. Nó không có nghĩa doanh thu tăng 140.8%, và cũng không phải doanh thu của một đơn cụ thể."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Hàm đã xử lý mẫu số n-1. Không chia thêm một lần nữa ở bên ngoài."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Đọc ba cách mô tả doanh thu: trung vị, độ phân tán và thứ hạng.",
+            "example": {
+              "formula": "=MEDIAN(10,20,100)",
+              "explanation": "Sau khi xếp, 20 nằm giữa nên trung vị là 20, không phải trung bình của cả ba số.",
+              "expected": 20
+            }
+          }
+        }
+      ],
+      "englishTitle": "Aggregation & Statistical Functions",
+      "beginnerLevel": "Ứng dụng"
+    },
+    {
+      "id": "excel-functions-m6",
+      "title": "Hàm mảng động: trả về nhiều kết quả",
+      "description": "Tạo bảng phân tích tự mở rộng",
+      "lessons": [
+        {
+          "id": "excel-functions-m6-l1",
+          "title": "FILTER và UNIQUE",
+          "explanation": "Từ phần này, một công thức có thể tạo ra cả một danh sách; đó là mảng động. Lab sẽ hiện danh sách thành bảng ở vùng kết quả. Trong Excel thật, kết quả cần các ô trống xung quanh để mở rộng.\n\nFILTER(mảng_dữ_liệu, điều_kiện) giữ lại các hàng có điều kiện đúng. Mảng điều kiện phải có một kết quả cho từng hàng dữ liệu. UNIQUE bỏ các dòng trùng và giữ thứ tự xuất hiện đầu tiên. Không tự sắp xếp kết quả nếu đề không yêu cầu.",
+          "exercises": [
+            {
+              "id": "excel-functions-6-1-1",
+              "title": "Lọc doanh thu Paid",
+              "prompt": "Kế toán cần một cột doanh thu riêng để rà soát các đơn đã thanh toán. Hãy trích doanh thu của các đơn Paid trong Sales thành một cột, giữ thứ tự xuất hiện trong dữ liệu gốc và không kèm tiêu đề.",
+              "solution": "=FILTER(Sales[Revenue],Sales[Status]=\"Paid\")",
+              "starter": "=",
+              "hint": "Đặt cạnh nhau hai cột Status và Revenue: mỗi trạng thái quyết định có giữ doanh thu trên chính dòng đó hay không.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    200
+                  ],
+                  [
+                    300
+                  ],
+                  [
+                    400
+                  ],
+                  [
+                    500
+                  ],
+                  [
+                    200
+                  ],
+                  [
+                    400
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cột trả về là Revenue. Cột điều kiện là Status. Hai cột cùng có 8 hàng."
+                ],
+                "steps": [
+                  "Bắt đầu bằng FILTER với mảng dữ liệu Sales[Revenue].",
+                  "Ở tham số điều kiện, so sánh cả cột Status với \"Paid\".",
+                  "Chạy thử; lab sẽ hiện nhiều dòng kết quả.",
+                  "Giữ nguyên thứ tự gốc, không thêm SORT."
+                ],
+                "selfCheck": [
+                  "Có 6 dòng: 200,300,400,500,200,400."
+                ],
+                "mistakes": [
+                  "Không lọc riêng một ô trạng thái vì cần kiểm tra từng dòng."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Trả cột Revenue của các đơn Paid theo thứ tự gốc."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt cạnh nhau hai cột Status và Revenue: mỗi trạng thái quyết định có giữ doanh thu trên chính dòng đó hay không."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Status",
+                      "Giữ dòng?"
+                    ],
+                    "rows": [
+                      [
+                        "Paid",
+                        "Có"
+                      ],
+                      [
+                        "Pending",
+                        "Không"
+                      ],
+                      [
+                        "Cancelled",
+                        "Không"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "FILTER nhận cột Revenue làm mảng cần trả. Ở phần điều kiện, so sánh cả cột Status với \"Paid\" để tạo một kết quả đúng/sai cho từng dòng."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Lần này output là sáu dòng thay vì một số tổng. Giữ nguyên thứ tự nguồn; bạn chưa cần sắp xếp hay cộng các dòng lại."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-6-1-2",
+              "title": "Danh sách khu vực",
+              "prompt": "Bạn cần tạo danh sách khu vực cho bộ lọc báo cáo. Hãy lấy mỗi khu vực trong Sales đúng một lần, giữ thứ tự xuất hiện đầu tiên và trả về một cột không có tiêu đề.",
+              "solution": "=UNIQUE(Sales[Region])",
+              "starter": "=",
+              "hint": "North xuất hiện ở nhiều đơn nhưng danh sách khu vực chỉ cần nhắc tên này một lần. UNIQUE loại những lần xuất hiện lặp lại của cả cột Region.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    "North"
+                  ],
+                  [
+                    "South"
+                  ],
+                  [
+                    "Central"
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cột Region có nhiều đơn cùng khu vực."
+                ],
+                "steps": [
+                  "Chọn UNIQUE cho Sales[Region].",
+                  "Chạy thử và xem các khu vực chỉ còn xuất hiện một lần.",
+                  "Giữ thứ tự xuất hiện đầu tiên của dữ liệu nguồn."
+                ],
+                "selfCheck": [
+                  "Kết quả lần lượt North, South, Central."
+                ],
+                "mistakes": [
+                  "Không tự sắp A–Z vì đề yêu cầu thứ tự xuất hiện."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy danh sách Region duy nhất theo thứ tự xuất hiện."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "North xuất hiện ở nhiều đơn nhưng danh sách khu vực chỉ cần nhắc tên này một lần. UNIQUE loại những lần xuất hiện lặp lại của cả cột Region."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Hàm giữ lần gặp đầu tiên, nên danh sách sẽ là North, South, Central. Nếu bạn đã quen sắp A–Z, hãy tạm để nguyên: đề đang yêu cầu thứ tự xuất hiện trong bảng, không phải thứ tự chữ cái."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Hiểu một công thức có thể trả nhiều dòng kết quả.",
+            "example": {
+              "formula": "=UNIQUE(Sales[Channel])",
+              "explanation": "Danh sách kênh là Web rồi Store theo thứ tự lần đầu xuất hiện trong dữ liệu.",
+              "expected": [
+                [
+                  "Web"
+                ],
+                [
+                  "Store"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m6-l2",
+          "title": "SORT và SORTBY",
+          "explanation": "SORT sắp xếp ngay trên cột nằm trong mảng trả về. Tham số sort_index là vị trí cột trong mảng đó; 1 là cột đầu. sort_order=1 là tăng dần, -1 là giảm dần.\n\nSORTBY cho phép cột cần trả về và cột dùng để xếp thứ tự khác nhau. Ví dụ chỉ muốn hiện mã đơn, nhưng dùng doanh thu để quyết định mã nào đứng trước. Hai cột phải cùng số dòng. Trong bài, nếu doanh thu bằng nhau thì giữ thứ tự gốc.",
+          "exercises": [
+            {
+              "id": "excel-functions-6-2-1",
+              "title": "Sắp doanh thu giảm dần",
+              "prompt": "Để xem nhanh phân bố giá trị đơn, hãy tạo một cột doanh thu của toàn bộ Sales theo thứ tự từ lớn đến nhỏ, xét mọi trạng thái. Giữ lại cả các giá trị trùng nhau và không kèm tiêu đề.",
+              "solution": "=SORT(Sales[Revenue],1,-1)",
+              "starter": "=",
+              "hint": "Với SORT, có hai tham số dễ nhầm: số 1 đầu tiên chỉ cột nào trong mảng cần dùng để sắp; số -1 tiếp theo chỉ chiều sắp xếp.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    600
+                  ],
+                  [
+                    500
+                  ],
+                  [
+                    400
+                  ],
+                  [
+                    400
+                  ],
+                  [
+                    300
+                  ],
+                  [
+                    300
+                  ],
+                  [
+                    200
+                  ],
+                  [
+                    200
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales[Revenue] là mảng một cột."
+                ],
+                "steps": [
+                  "Chọn SORT với mảng Revenue.",
+                  "Vì mảng chỉ có một cột, sort_index là 1.",
+                  "Dùng -1 để xếp từ lớn xuống nhỏ."
+                ],
+                "selfCheck": [
+                  "Danh sách bắt đầu 600,500 rồi đến các số nhỏ hơn; vẫn có đủ 8 dòng."
+                ],
+                "mistakes": [
+                  "UNIQUE sẽ làm mất các doanh thu trùng, không đúng yêu cầu."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Sắp Sales[Revenue] từ lớn đến nhỏ."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Với SORT, có hai tham số dễ nhầm: số 1 đầu tiên chỉ cột nào trong mảng cần dùng để sắp; số -1 tiếp theo chỉ chiều sắp xếp."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "SORT(mảng Revenue, cột 1, giảm dần)"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Revenue đang là mảng một cột, nên chọn cột 1. Dùng -1 để 600 lên đầu, tiếp đến là 500. Các doanh thu trùng vẫn cần giữ đủ: sắp xếp không phải loại trùng."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-6-2-2",
+              "title": "Sắp mã theo doanh thu",
+              "prompt": "Quản lý muốn có danh sách mã đơn để mở xem lần lượt từ đơn có giá trị cao nhất. Hãy trả về một cột OrderID sắp theo doanh thu giảm dần của toàn bộ Sales; khi doanh thu bằng nhau, giữ thứ tự gốc. Không kèm tiêu đề.",
+              "solution": "=SORTBY(Sales[OrderID],Sales[Revenue],-1)",
+              "starter": "=",
+              "hint": "Bạn muốn thấy mã đơn, nhưng muốn đơn có doanh thu cao đứng trước. Nếu chỉ sắp cột mã theo chữ, Excel không biết thứ tự đó phải dựa vào doanh thu.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    "S06"
+                  ],
+                  [
+                    "S05"
+                  ],
+                  [
+                    "S04"
+                  ],
+                  [
+                    "S08"
+                  ],
+                  [
+                    "S02"
+                  ],
+                  [
+                    "S03"
+                  ],
+                  [
+                    "S01"
+                  ],
+                  [
+                    "S07"
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cần trả OrderID, nhưng dùng Revenue làm khóa xếp thứ tự."
+                ],
+                "steps": [
+                  "Cho SORTBY nhận Sales[OrderID] làm mảng cần trả.",
+                  "Dùng Sales[Revenue] làm mảng quyết định thứ tự.",
+                  "Dùng -1 để doanh thu lớn đứng trước.",
+                  "Chạy thử và đối chiếu mã S06 tương ứng 600 đứng đầu."
+                ],
+                "selfCheck": [
+                  "Các mã đầu là S06, S05; các mã có doanh thu bằng nhau giữ thứ tự gốc."
+                ],
+                "mistakes": [
+                  "SORT cột mã theo chữ không xếp theo doanh thu."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Trả OrderID sắp theo Revenue giảm dần, giữ thứ tự gốc khi bằng nhau."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn muốn thấy mã đơn, nhưng muốn đơn có doanh thu cao đứng trước. Nếu chỉ sắp cột mã theo chữ, Excel không biết thứ tự đó phải dựa vào doanh thu."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Phần trong SORTBY",
+                      "Dùng cột nào?"
+                    ],
+                    "rows": [
+                      [
+                        "Mảng trả về",
+                        "Sales[OrderID]"
+                      ],
+                      [
+                        "Khóa sắp xếp",
+                        "Sales[Revenue]"
+                      ],
+                      [
+                        "Chiều sắp xếp",
+                        "-1, giảm dần"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Mỗi mã và doanh thu của nó phải ở cùng vị trí trong hai mảng. Sau khi chạy, S06 tương ứng 600 đứng đầu, S05 tương ứng 500 đứng sau. Với các doanh thu bằng nhau, giữ thứ tự gốc của các đơn."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Sắp xếp giá trị hoặc sắp mã đơn theo một cột khóa.",
+            "example": {
+              "formula": "=SORT(Sales[Revenue],1,1)",
+              "explanation": "Sắp cột doanh thu tăng dần; hai số 200 sẽ xuất hiện trước các số lớn hơn.",
+              "expected": [
+                [
+                  200
+                ],
+                [
+                  200
+                ],
+                [
+                  300
+                ],
+                [
+                  300
+                ],
+                [
+                  400
+                ],
+                [
+                  400
+                ],
+                [
+                  500
+                ],
+                [
+                  600
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m6-l3",
+          "title": "SEQUENCE, CHOOSECOLS và VSTACK",
+          "explanation": "SEQUENCE(số_hàng, số_cột, số_bắt_đầu, bước_nhảy) tạo dãy số. Nếu chỉ nhập số_hàng, hàm tạo một cột bắt đầu từ 1, tăng mỗi lần 1. CHOOSECOLS(mảng, số_cột_1, ...) chỉ lấy những cột được chọn, đếm từ 1 trong mảng ban đầu.\n\nVSTACK ghép các mảng từ trên xuống dưới. Để báo cáo dễ đọc, hãy dùng các bảng có cùng số cột và cùng ý nghĩa cột. Bài chọn cột ở đây dùng CHOOSECOLS; bạn sẽ thực hành VSTACK ở dự án cuối.",
+          "exercises": [
+            {
+              "id": "excel-functions-6-3-1",
+              "title": "Tạo số thứ tự",
+              "prompt": "Bản xuất hiện tại có 8 đơn hàng. Bạn cần một cột số thứ tự để đặt cạnh danh sách khi in báo cáo. Hãy tạo cột gồm các số nguyên liên tiếp từ 1 đến 8, không kèm tiêu đề.",
+              "solution": "=SEQUENCE(8)",
+              "starter": "=",
+              "hint": "Để tạo số thứ tự 1 đến 8, SEQUENCE chỉ cần biết bạn muốn bao nhiêu hàng. Nếu không đưa thêm tham số, hàm mặc định tạo một cột, bắt đầu từ 1 và tăng mỗi lần 1.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    1
+                  ],
+                  [
+                    2
+                  ],
+                  [
+                    3
+                  ],
+                  [
+                    4
+                  ],
+                  [
+                    5
+                  ],
+                  [
+                    6
+                  ],
+                  [
+                    7
+                  ],
+                  [
+                    8
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cần một cột có 8 hàng, số bắt đầu 1 và tăng mỗi lần 1."
+                ],
+                "steps": [
+                  "Chọn SEQUENCE.",
+                  "Chỉ cần nhập số hàng là 8 vì các tham số còn lại có mặc định phù hợp.",
+                  "Chạy thử và đếm đủ 8 dòng."
+                ],
+                "selfCheck": [
+                  "Danh sách là 1,2,3,4,5,6,7,8."
+                ],
+                "mistakes": [
+                  "Không gõ tất cả các số thành một chuỗi."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tạo cột số từ 1 đến 8."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Để tạo số thứ tự 1 đến 8, SEQUENCE chỉ cần biết bạn muốn bao nhiêu hàng. Nếu không đưa thêm tham số, hàm mặc định tạo một cột, bắt đầu từ 1 và tăng mỗi lần 1."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "=SEQUENCE(3)\n\n1\n2\n3",
+                    "caption": "Thử ba hàng trước để thấy cách kết quả mở rộng."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Quay lại bài, đổi số hàng thành 8 rồi chạy. Đừng gõ “1,2,3…” thành một chuỗi vì khi đó bạn chưa tạo được một cột số."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-6-3-2",
+              "title": "Chọn cột để báo cáo",
+              "prompt": "Kế toán chỉ cần mã đơn và doanh thu để đối chiếu, chưa cần các thông tin khác. Hãy tạo bảng hai cột theo thứ tự OrderID, Revenue từ toàn bộ Sales, giữ thứ tự dòng ban đầu và không kèm tiêu đề.",
+              "solution": "=CHOOSECOLS(Sales!A2:J9,1,7)",
+              "starter": "=",
+              "hint": "Sales có nhiều cột, nhưng bảng bàn giao ở đây chỉ cần mã đơn và doanh thu. CHOOSECOLS cho phép chọn các cột từ một vùng lớn mà vẫn giữ nguyên các hàng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    "S01",
+                    200
+                  ],
+                  [
+                    "S02",
+                    300
+                  ],
+                  [
+                    "S03",
+                    300
+                  ],
+                  [
+                    "S04",
+                    400
+                  ],
+                  [
+                    "S05",
+                    500
+                  ],
+                  [
+                    "S06",
+                    600
+                  ],
+                  [
+                    "S07",
+                    200
+                  ],
+                  [
+                    "S08",
+                    400
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Vùng Sales!A2:J9 có 10 cột. OrderID là cột 1; Revenue là cột 7."
+                ],
+                "steps": [
+                  "Chọn CHOOSECOLS với toàn vùng A2:J9.",
+                  "Yêu cầu lấy cột 1 rồi cột 7 theo thứ tự đó.",
+                  "Chạy thử và xem bảng kết quả có 8 hàng, 2 cột."
+                ],
+                "selfCheck": [
+                  "Dòng đầu là S01 và 200; không có hàng tiêu đề trong vùng nguồn này."
+                ],
+                "mistakes": [
+                  "Số 7 là vị trí trong vùng A:J, không phải số hàng."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Từ Sales!A2:J9 chỉ lấy cột OrderID và Revenue."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Sales có nhiều cột, nhưng bảng bàn giao ở đây chỉ cần mã đơn và doanh thu. CHOOSECOLS cho phép chọn các cột từ một vùng lớn mà vẫn giữ nguyên các hàng."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong vùng A2:J9, đếm từ trái sang: OrderID là cột 1, Revenue là cột 7. Đưa toàn vùng vào hàm, rồi yêu cầu lần lượt hai vị trí đó."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Số cột được tính trong vùng đã chọn. Nếu đổi điểm bắt đầu của vùng sang cột B, số 7 sẽ không còn chỉ Revenue nữa."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Tạo dãy số, chọn cột và ghép các bảng cùng cấu trúc.",
+            "example": {
+              "formula": "=SEQUENCE(3,1,10,5)",
+              "explanation": "Tạo một cột 3 hàng: 10, 15, 20. Mỗi hàng sau tăng thêm 5.",
+              "expected": [
+                [
+                  10
+                ],
+                [
+                  15
+                ],
+                [
+                  20
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "englishTitle": "Dynamic Array Functions",
+      "beginnerLevel": "Học sau phần 1–5"
+    },
+    {
+      "id": "excel-functions-m7",
+      "title": "Kết hợp hàm để phân tích nâng cao",
+      "description": "Công thức phân tích và chỉ số kinh doanh",
+      "lessons": [
+        {
+          "id": "excel-functions-m7-l1",
+          "title": "LET và SUMPRODUCT",
+          "explanation": "Đây là phần nâng cao; nếu còn khó đọc vùng và điều kiện, hãy luyện lại phần 1–5 trước. LET đặt tên cho một giá trị chỉ trong công thức hiện tại, giúp bạn không phải viết lại một phép tính dài. LET(tên, giá_trị, phép_tính_dùng_tên) không tạo named range cho cả workbook.\n\nSUMPRODUCT nhân các phần tử cùng vị trí của các mảng rồi cộng các tích. Ví dụ lấy từng số lượng nhân đúng đơn giá của dòng đó, sau đó cộng doanh thu mọi dòng. Các mảng phải cùng kích thước.",
+          "exercises": [
+            {
+              "id": "excel-functions-7-1-1",
+              "title": "Đặt tên tổng doanh thu",
+              "prompt": "Mẫu tính thử sau thuế sẽ được bổ sung thêm phép tính nên bạn muốn công thức dễ đọc. Giả sử Revenue là giá trị trước thuế, hãy đặt tên tạm rev cho tổng doanh thu toàn bộ Sales rồi dùng tên đó tính tổng sau VAT theo thuế suất trong workbook. Xét mọi trạng thái đơn; đây là tổng mô phỏng.",
+              "solution": "=LET(rev,SUM(Sales[Revenue]),rev*(1+VAT))",
+              "starter": "=",
+              "hint": "Công thức cộng thuế ở phần 1 đã có một phép tính trung gian là tổng doanh thu. LET cho phép đặt tên cho phần đó để công thức sau dễ đọc hơn.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 3190.0000000000005,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cần tổng Revenue, thuế VAT và một tên trung gian do bạn đặt là rev."
+                ],
+                "steps": [
+                  "Trong LET, đặt tên đầu tiên là rev, không dùng nháy kép.",
+                  "Giá trị gán cho rev là SUM của cột Revenue.",
+                  "Phép tính cuối dùng rev nhân (1+VAT).",
+                  "Chạy thử và đối chiếu bài cộng thuế ở phần 1."
+                ],
+                "selfCheck": [
+                  "Kết quả toán học vẫn là 3190. Tên rev chỉ có hiệu lực trong công thức này."
+                ],
+                "mistakes": [
+                  "Dấu ngoặc phải bao trọn 1+VAT."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Dùng LET đặt rev là tổng Revenue rồi nhân 1+VAT."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Công thức cộng thuế ở phần 1 đã có một phép tính trung gian là tổng doanh thu. LET cho phép đặt tên cho phần đó để công thức sau dễ đọc hơn."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "LET(\n  rev, tổng doanh thu,\n  rev * (1+VAT)\n)",
+                    "caption": "Ba phần: tên, giá trị gán cho tên, phép tính cuối."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Thay “tổng doanh thu” bằng SUM của cột Revenue. Tên rev được viết trực tiếp, không đặt trong nháy kép. Nó chỉ tồn tại trong công thức LET này, khác với VAT đã được đặt tên trong workbook."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Kết quả vẫn là số tiền sau thuế như bài trước. Điều thay đổi ở đây là cách tổ chức công thức, không phải phép tính thuế."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-7-1-2",
+              "title": "Tính doanh thu từ số lượng",
+              "prompt": "Bạn cần kiểm tra tổng giá trị tính từ dữ liệu gốc có khớp cột Revenue không. Hãy nhân số lượng với đơn giá của từng đơn rồi cộng các thành tiền, dùng toàn bộ Sales ở mọi trạng thái. Không lấy tổng trực tiếp từ Revenue.",
+              "solution": "=SUMPRODUCT(Sales[Qty],Sales[Price])",
+              "starter": "=",
+              "hint": "Tổng số lượng nhân tổng đơn giá không phải tổng doanh thu. Bạn cần nhân đúng số lượng và giá của từng đơn trước, rồi mới cộng các tích.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2900,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Qty là số lượng từng đơn; Price là đơn giá trên cùng dòng."
+                ],
+                "steps": [
+                  "Chọn SUMPRODUCT.",
+                  "Đưa mảng Qty làm tham số đầu, Price làm tham số tiếp theo.",
+                  "Hàm nhân từng cặp cùng dòng rồi cộng các tích.",
+                  "So tổng này với SUM của Revenue."
+                ],
+                "selfCheck": [
+                  "Tổng là 2900, bằng tổng Revenue của bảng mẫu."
+                ],
+                "mistakes": [
+                  "SUM(Qty)*SUM(Price) nhân hai tổng nên cho kết quả khác."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính tổng Qty nhân Price bằng SUMPRODUCT."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tổng số lượng nhân tổng đơn giá không phải tổng doanh thu. Bạn cần nhân đúng số lượng và giá của từng đơn trước, rồi mới cộng các tích."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "S01: 2 × 100 = 200\nS02: 1 × 300 = 300\n…\nCuối cùng cộng doanh thu từng đơn."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "SUMPRODUCT làm đúng chuỗi thao tác này khi nhận hai mảng Qty và Price. Hai mảng phải cùng số hàng và cùng thứ tự đơn. Tổng thu được cần khớp với tổng Revenue đã ghi sẵn trong bảng."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Đặt tên bước tính trung gian và cộng các tích theo từng hàng.",
+            "example": {
+              "formula": "=LET(total,100+200,total*2)",
+              "explanation": "Đặt total bằng 300 trong công thức này; total*2 cho kết quả 600.",
+              "expected": 600
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m7-l2",
+          "title": "Ngày tháng trong phân tích",
+          "explanation": "Date trong dữ liệu mẫu là chữ theo dạng năm-tháng-ngày, ví dụ 2026-02-02. DATEVALUE chuyển chuỗi ngày thành số ngày để tính toán. MONTH lấy tháng; YEAR lấy năm; DAY lấy ngày trong tháng.\n\nDATE(năm, tháng, ngày) tạo một ngày từ ba số. EOMONTH(ngày_bắt_đầu, số_tháng_dịch) trả ngày cuối tháng; số_tháng_dịch=0 nghĩa là giữ tháng hiện tại. Nếu chỉ muốn biết tháng đó có bao nhiêu ngày, lấy DAY của ngày cuối tháng.",
+          "exercises": [
+            {
+              "id": "excel-functions-7-2-1",
+              "title": "Lấy tháng đơn hàng",
+              "prompt": "Để chuẩn bị phân nhóm đơn theo tháng, hãy lấy tháng đặt hàng của đơn S03 từ ngày ghi trong Sales. Trả về số tháng từ 1 đến 12, không phải tên tháng hay cả ngày.",
+              "solution": "=MONTH(DATEVALUE(Sales!B4))",
+              "starter": "=",
+              "hint": "Ngày ở B4 đang được lưu dưới dạng chữ “2026-02-02”. Bạn nhìn ra tháng hai, nhưng trong công thức nên chuyển giá trị này thành ngày trước khi lấy tháng.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Sales!B4 chứa chuỗi ngày 2026-02-02."
+                ],
+                "steps": [
+                  "Dùng DATEVALUE để chuyển giá trị chữ ở B4 thành ngày dùng để tính.",
+                  "Đặt hàm đó vào trong MONTH.",
+                  "Chạy thử và đọc tháng là số từ 1 đến 12."
+                ],
+                "selfCheck": [
+                  "Kết quả là 2, nghĩa là tháng hai."
+                ],
+                "mistakes": [
+                  "Không lấy MID rồi trả chuỗi \"02\" nếu đề đang yêu cầu một số tháng."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy tháng của Sales!B4."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Ngày ở B4 đang được lưu dưới dạng chữ “2026-02-02”. Bạn nhìn ra tháng hai, nhưng trong công thức nên chuyển giá trị này thành ngày trước khi lấy tháng."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Sales!B4 → DATEVALUE → MONTH"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt DATEVALUE ở bên trong MONTH. DATEVALUE chuyển chuỗi sang giá trị ngày; MONTH lấy phần tháng từ giá trị đó. Kết quả cần là số 2, không phải chuỗi “02”."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-7-2-2",
+              "title": "Ngày cuối tháng",
+              "prompt": "Kế toán đang thiết lập kỳ báo cáo tháng 2 năm 2026 và cần biết kỳ này kết thúc vào ngày thứ mấy của tháng. Hãy xác định ngày cuối tháng rồi trả về riêng số ngày trong tháng, không phải cả ngày tháng năm.",
+              "solution": "=DAY(EOMONTH(DATE(2026,2,1),0))",
+              "starter": "=",
+              "hint": "Không cần nhớ tháng hai của từng năm có bao nhiêu ngày. Bạn có thể tạo một ngày trong tháng, tìm ngày cuối tháng đó, rồi lấy phần số ngày.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 28,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Cần biết tháng 2 năm 2026 có bao nhiêu ngày."
+                ],
+                "steps": [
+                  "Dùng DATE tạo ngày đầu tháng: năm 2026, tháng 2, ngày 1.",
+                  "Cho EOMONTH nhận ngày đó và số tháng dịch 0 để lấy cuối chính tháng hai.",
+                  "Đặt cả EOMONTH vào DAY để lấy số ngày trong tháng."
+                ],
+                "selfCheck": [
+                  "Kết quả là 28 vì 2026 không phải năm nhuận."
+                ],
+                "mistakes": [
+                  "EOMONTH tự trả ngày cuối tháng; DAY mới lấy phần số ngày."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy ngày trong tháng của ngày cuối tháng 2 năm 2026."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Không cần nhớ tháng hai của từng năm có bao nhiêu ngày. Bạn có thể tạo một ngày trong tháng, tìm ngày cuối tháng đó, rồi lấy phần số ngày."
+                  },
+                  {
+                    "kind": "steps",
+                    "items": [
+                      "DATE(2026,2,1) tạo ngày đầu tháng hai năm 2026.",
+                      "EOMONTH với số tháng dịch bằng 0 đưa ngày đó tới cuối chính tháng hai.",
+                      "DAY lấy phần ngày trong tháng của kết quả vừa tìm."
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Ghép theo thứ tự từ trong ra ngoài. 2026 không phải năm nhuận nên kết quả là 28. Sau khi làm đúng, bạn thử đổi năm thành 2024 để xem kết quả thay đổi ra sao; khi nộp bài nhớ dùng lại năm 2026."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Chuyển chữ thành ngày rồi lấy thông tin cần phân tích.",
+            "example": {
+              "formula": "=MONTH(DATE(2026,3,15))",
+              "explanation": "DATE tạo ngày 15/03/2026; MONTH lấy tháng nên kết quả là 3.",
+              "expected": 3
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m7-l3",
+          "title": "Tăng trưởng, chuyển đổi và KPI",
+          "explanation": "KPI là chỉ số dùng để theo dõi một mục tiêu. Trước khi viết công thức, hãy nói bằng lời bạn muốn lấy cái gì chia cho cái gì. Tỷ lệ đạt mục tiêu doanh thu = doanh thu / mục tiêu; tỷ trọng đơn Paid = số đơn Paid / tổng số đơn.\n\nMột tỷ lệ 0.75 tương đương 75%; đừng nhân thêm 100 khi đề yêu cầu tỷ lệ từ 0 đến 1. ROUND(số, số_chữ_số) giúp làm tròn kết quả để bàn giao. Các mẫu số trong hai bài đều khác 0. Nếu gặp mẫu số 0 ở dữ liệu khác, cần quyết định cách xử lý trước khi dùng IFERROR.",
+          "exercises": [
+            {
+              "id": "excel-functions-7-3-1",
+              "title": "Tỷ lệ hoàn thành mục tiêu",
+              "prompt": "Trong bảng theo dõi giá trị đơn được tạo, mục tiêu tổng là RevenueTarget đã khai báo trong workbook. Hãy lấy tổng Revenue của toàn bộ Sales ở mọi trạng thái chia cho mục tiêu và làm tròn đến 4 chữ số thập phân. Trả về tỷ lệ dạng số, chưa nhân 100; chỉ số này không đo tiền đã thu.",
+              "solution": "=ROUND(SUM(Sales[Revenue])/RevenueTarget,4)",
+              "starter": "=",
+              "hint": "Doanh thu đạt bao nhiêu so với kế hoạch? Câu hỏi này cần một phép chia: số đã làm được chia số muốn đạt.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0.9667,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "RevenueTarget là mục tiêu 3000; tổng Revenue là 2900."
+                ],
+                "steps": [
+                  "Tính tổng doanh thu bằng SUM.",
+                  "Chia tổng đó cho RevenueTarget.",
+                  "Bọc phép chia trong ROUND với num_digits là 4.",
+                  "Giữ kết quả ở dạng tỷ lệ số, không dùng TEXT."
+                ],
+                "selfCheck": [
+                  "Kết quả là 0.9667, tương đương khoảng 96.67%."
+                ],
+                "mistakes": [
+                  "Đừng nhân 100 nếu đề yêu cầu tỷ lệ số."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy tổng Revenue chia named range RevenueTarget, làm tròn 4 chữ số."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Doanh thu đạt bao nhiêu so với kế hoạch? Câu hỏi này cần một phép chia: số đã làm được chia số muốn đạt."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Thành phần",
+                      "Giá trị trong bài"
+                    ],
+                    "rows": [
+                      [
+                        "Doanh thu thực tế",
+                        "Tổng Revenue = 2900"
+                      ],
+                      [
+                        "Mục tiêu",
+                        "RevenueTarget = 3000"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Tính phép chia trước rồi dùng ROUND để giữ bốn chữ số thập phân. Số 0.9667 tương đương khoảng 96.67% kế hoạch."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "Bài yêu cầu tỷ lệ số nên không nhân thêm 100 và không đổi thành chuỗi phần trăm bằng TEXT."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-7-3-2",
+              "title": "Tỷ trọng đơn đã thu",
+              "prompt": "Bộ phận thu tiền muốn biết tỷ trọng đơn đã thanh toán trong toàn bộ đơn xuất từ hệ thống. Hãy lấy số đơn Paid chia cho tổng số mã đơn trong Sales, bao gồm cả Pending và Cancelled ở mẫu số. Trả về tỷ lệ dạng số, chưa nhân 100.",
+              "solution": "=COUNTIFS(Sales[Status],\"Paid\")/COUNTA(Sales[OrderID])",
+              "starter": "=",
+              "hint": "Trong tám đơn, có sáu đơn Paid. Khi nói “tỷ trọng đơn đã thu”, mình đang hỏi sáu đơn chiếm bao nhiêu phần của cả tám đơn.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0.75,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Tử số là số đơn Paid; mẫu số là toàn bộ mã đơn OrderID."
+                ],
+                "steps": [
+                  "Đếm Paid bằng COUNTIFS trên Status.",
+                  "Đếm tổng đơn bằng COUNTA trên OrderID.",
+                  "Lấy số đếm bước 1 chia bước 2."
+                ],
+                "selfCheck": [
+                  "6/8 = 0.75, tương đương 75%."
+                ],
+                "mistakes": [
+                  "Tỷ trọng số đơn khác với tỷ trọng doanh thu."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy số đơn Paid chia tổng số OrderID."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Trong tám đơn, có sáu đơn Paid. Khi nói “tỷ trọng đơn đã thu”, mình đang hỏi sáu đơn chiếm bao nhiêu phần của cả tám đơn."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "số đơn Paid / tổng số đơn\n       6    /     8      = 0.75"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "COUNTIFS giúp tính tử số từ Status, COUNTA giúp tính mẫu số từ OrderID. Sau khi ghép phép chia, đọc 0.75 thành 75% số đơn. Nếu dùng Revenue ở đây, bạn sẽ trả lời về tỷ trọng tiền, không còn là tỷ trọng đơn nữa."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Viết rõ tử số, mẫu số và hiểu kết quả tỷ lệ.",
+            "example": {
+              "formula": "=ROUND(3/4,4)",
+              "explanation": "3 chia 4 bằng 0.75, tương đương 75%. Làm tròn 4 chữ số vẫn là số 0.75.",
+              "expected": 0.75
+            }
+          }
+        }
+      ],
+      "englishTitle": "Advanced Excel Functions for Analytics",
+      "beginnerLevel": "Nâng cao"
+    },
+    {
+      "id": "excel-functions-m8",
+      "title": "Dự án cuối khóa: phân tích bán hàng",
+      "description": "Từ dữ liệu nguồn đến báo cáo kinh doanh",
+      "lessons": [
+        {
+          "id": "excel-functions-m8-l1",
+          "title": "Kiểm tra chất lượng dữ liệu",
+          "explanation": "Ở dự án cuối, hãy đi từng bước như một người phân tích dữ liệu: kiểm tra dữ liệu, tính chỉ số, rồi bàn giao bảng kết quả. Một khách có thể mua nhiều lần nên đếm số đơn khác với đếm số khách.\n\nUNIQUE giúp lấy danh sách khách không lặp; ROWS đếm số hàng trong danh sách đó. Với sản phẩm, có thể dùng XMATCH tìm mã trong danh mục chuẩn. IFERROR xử lý trường hợp không tìm thấy thành FALSE theo quy ước của bài.",
+          "exercises": [
+            {
+              "id": "excel-functions-8-1-1",
+              "title": "Số khách duy nhất",
+              "prompt": "Quản lý cần biết bao nhiêu khách hàng khác nhau có xuất hiện trong file bán hàng. Hãy đếm các mã Customer duy nhất của toàn bộ Sales, xét mọi trạng thái đơn; một khách có nhiều đơn chỉ tính một lần.",
+              "solution": "=ROWS(UNIQUE(Sales[Customer]))",
+              "starter": "=",
+              "hint": "C01 mua hai lần, C02 cũng vậy. Nếu đếm thẳng cột Customer, bạn sẽ đếm số lượt mua chứ chưa đếm được bao nhiêu khách khác nhau.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 6,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Customer là mã khách; một khách có thể xuất hiện ở nhiều đơn."
+                ],
+                "steps": [
+                  "Dùng UNIQUE để lấy danh sách mã khách không trùng.",
+                  "Cho ROWS nhận toàn bộ kết quả UNIQUE để đếm số hàng.",
+                  "Chạy thử và so với 8 đơn của bảng."
+                ],
+                "selfCheck": [
+                  "Có 6 khách khác nhau; C01 và C02 mua nhiều hơn một lần."
+                ],
+                "mistakes": [
+                  "COUNTA trực tiếp cột Customer sẽ đếm lượt mua, không phải khách duy nhất."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Đếm số Customer duy nhất trong Sales bằng ROWS và UNIQUE."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "C01 mua hai lần, C02 cũng vậy. Nếu đếm thẳng cột Customer, bạn sẽ đếm số lượt mua chứ chưa đếm được bao nhiêu khách khác nhau."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "UNIQUE tạo danh sách mã khách, mỗi mã chỉ giữ một lần. Sau đó dùng ROWS đếm số hàng của danh sách mới. Viết UNIQUE trước để xem danh sách thực sự có những ai, rồi mới bọc ROWS bên ngoài."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dữ liệu mẫu có 6 khách khác nhau và 8 đơn hàng. Hai số này cùng đúng, nhưng không thay thế được cho nhau trong báo cáo."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-8-1-2",
+              "title": "Mã sản phẩm hợp lệ",
+              "prompt": "Trước khi tiếp nhận đơn mới cho sản phẩm P01, nhân viên cần kiểm tra mã này đã có trong Products chưa. Trả về TRUE nếu có mã khớp hoàn toàn, FALSE nếu không tìm thấy.",
+              "solution": "=IFERROR(XMATCH(\"P01\",Products[Product],0)>0,FALSE)",
+              "starter": "=",
+              "hint": "Một mã xuất hiện trong đơn hàng cần được đối chiếu với danh mục chuẩn. Với P01, XMATCH sẽ tìm ra một vị trí hợp lệ; nếu không tìm thấy mã thì hàm báo lỗi.",
+              "sheet": "Sales",
+              "expected": {
+                "value": true,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Products[Product] là danh mục mã chuẩn; cần kiểm tra P01."
+                ],
+                "steps": [
+                  "Dùng XMATCH tìm \"P01\" trong cột Product với chế độ 0.",
+                  "So vị trí trả về với 0: vị trí hợp lệ luôn lớn hơn 0.",
+                  "Bọc phép so sánh bằng IFERROR và trả FALSE nếu mã không có."
+                ],
+                "selfCheck": [
+                  "P01 tồn tại nên kết quả là TRUE."
+                ],
+                "mistakes": [
+                  "Đừng trả chính vị trí 1 nếu đề yêu cầu đúng/sai."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Kiểm tra P01 tồn tại trong danh mục; lỗi tra cứu trả FALSE."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Một mã xuất hiện trong đơn hàng cần được đối chiếu với danh mục chuẩn. Với P01, XMATCH sẽ tìm ra một vị trí hợp lệ; nếu không tìm thấy mã thì hàm báo lỗi."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "Tìm thấy mã     → vị trí > 0 → TRUE\nKhông thấy mã  → lỗi         → FALSE"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dùng phép so sánh >0 để đổi vị trí thành đúng/sai. Bọc IFERROR ở ngoài để xử lý nhánh không tìm thấy. Chế độ khớp của XMATCH là 0 vì mình kiểm tra đúng mã, không tìm một mã gần giống."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Kiểm tra số khách và mã sản phẩm trước khi lập báo cáo.",
+            "example": {
+              "formula": "=ROWS(UNIQUE(Sales[Region]))",
+              "explanation": "Có ba khu vực khác nhau: North, South, Central. Số khu vực là 3, không phải số đơn hàng.",
+              "expected": 3
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m8-l2",
+          "title": "Báo cáo doanh thu theo khu vực",
+          "explanation": "Mục tiêu trong Targets áp dụng theo Region, nên phải tra đúng khu vực trước khi chia. Đề này chỉ tính tiền đã thu: tử số là tổng doanh thu các đơn vừa North vừa Paid, không phải tất cả các trạng thái của North.\n\nChia nhỏ bài thành ba bước: SUMIFS tính tiền đã thu, XLOOKUP lấy mục tiêu, rồi lấy bước 1 chia bước 2. Khi từng bước đã đúng mới ghép công thức và dùng ROUND. MAXIFS giúp trả lời câu hỏi đơn Paid nào có doanh thu lớn nhất, nhưng hàm chỉ trả số tiền.",
+          "exercises": [
+            {
+              "id": "excel-functions-8-2-1",
+              "title": "Mức đạt mục tiêu North",
+              "prompt": "Quản lý miền Bắc cần xem mức hoàn thành mục tiêu doanh thu đã thanh toán. Hãy cộng Revenue của các đơn North có trạng thái Paid, chia cho Target của chính khu vực North trong Targets và làm tròn đến 4 chữ số thập phân. Trả về tỷ lệ dạng số, chưa nhân 100.",
+              "solution": "=ROUND(SUMIFS(Sales[Revenue],Sales[Region],\"North\",Sales[Status],\"Paid\")/XLOOKUP(\"North\",Targets[Region],Targets[Target]),4)",
+              "starter": "=",
+              "hint": "Đừng ghép cả công thức dài ngay từ đầu. Bài này có hai con số phải xác nhận riêng: tiền đã thu của North và mục tiêu riêng của North.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 0.8333,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "North có các đơn Paid S01/S02/S05. Targets ghi mục tiêu North là 1200."
+                ],
+                "steps": [
+                  "Chạy riêng SUMIFS để kiểm tra tổng Paid của North là 1000.",
+                  "Chạy riêng XLOOKUP để lấy mục tiêu 1200 từ Targets.",
+                  "Khi hai bước đúng, lấy phép SUMIFS chia cho phép XLOOKUP.",
+                  "Bọc toàn bộ tỷ lệ trong ROUND với 4 chữ số."
+                ],
+                "selfCheck": [
+                  "1000/1200 làm tròn là 0.8333, tương đương khoảng 83.33%."
+                ],
+                "mistakes": [
+                  "Không chia cho mục tiêu toàn lớp RevenueTarget = 3000."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Lấy Revenue Paid của North chia Target tương ứng, làm tròn 4 số."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đừng ghép cả công thức dài ngay từ đầu. Bài này có hai con số phải xác nhận riêng: tiền đã thu của North và mục tiêu riêng của North."
+                  },
+                  {
+                    "kind": "steps",
+                    "items": [
+                      "Dùng SUMIFS để giữ các dòng vừa North vừa Paid. Tổng cần là 1000.",
+                      "Dùng XLOOKUP để tra North trong Targets. Mục tiêu cần là 1200.",
+                      "Lấy phép tính thứ nhất chia phép tính thứ hai, sau đó làm tròn bốn chữ số bằng ROUND."
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Kết quả 0.8333 nghĩa là North đạt khoảng 83.33% mục tiêu. Nếu từng phần đã đúng mà kết quả ghép lại sai, hãy kiểm tra vị trí dấu chia và các cặp ngoặc."
+                  },
+                  {
+                    "kind": "note",
+                    "text": "RevenueTarget=3000 là mục tiêu tổng dùng ở bài khác. Ở đây mẫu số phải lấy từ Targets theo đúng khu vực."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-8-2-2",
+              "title": "Doanh thu Paid lớn nhất",
+              "prompt": "Để chọn giao dịch đã thanh toán có giá trị cao nhất cho buổi rà soát, kế toán cần biết mức doanh thu lớn nhất trong các đơn Paid. Hãy trả về giá trị doanh thu đó, không phải mã đơn.",
+              "solution": "=MAXIFS(Sales[Revenue],Sales[Status],\"Paid\")",
+              "starter": "=",
+              "hint": "Đơn có doanh thu cao nhất toàn bảng là S06 với 600, nhưng nó đã Cancelled. Câu hỏi đang giới hạn ở các đơn Paid nên bạn cần loại đơn này trước khi so lớn nhất.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 500,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Chỉ so doanh thu ở các dòng Status=Paid."
+                ],
+                "steps": [
+                  "Chọn MAXIFS với vùng Revenue ở đầu.",
+                  "Thêm cặp vùng Status và điều kiện \"Paid\".",
+                  "Chạy thử rồi đối chiếu các đơn đã thu tiền."
+                ],
+                "selfCheck": [
+                  "Kết quả là 500; giá trị 600 thuộc đơn Cancelled nên bị loại."
+                ],
+                "mistakes": [
+                  "MAX toàn bộ Revenue sẽ lấy 600, sai phạm vi Paid."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tìm đơn Paid có Revenue lớn nhất."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đơn có doanh thu cao nhất toàn bảng là S06 với 600, nhưng nó đã Cancelled. Câu hỏi đang giới hạn ở các đơn Paid nên bạn cần loại đơn này trước khi so lớn nhất."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Dùng MAXIFS trên Revenue với điều kiện Status=\"Paid\". Giá trị lớn nhất còn lại là 500 của S05."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Nếu công thức cho 600, hãy xem bạn đã đưa điều kiện trạng thái vào chưa. Hàm MAXIFS chỉ trả số tiền; muốn lấy thêm mã đơn sẽ cần một bước tra cứu khác."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Kết hợp phép lọc, tra mục tiêu và tính tỷ lệ trên cùng phạm vi.",
+            "example": {
+              "formula": "=XLOOKUP(\"South\",Targets[Region],Targets[Target])",
+              "explanation": "Tra mục tiêu của South, được 1400. Đây là mẫu số nếu bạn phân tích riêng khu vực South.",
+              "expected": 1400
+            }
+          }
+        },
+        {
+          "id": "excel-functions-m8-l3",
+          "title": "Bảng bàn giao và kiểm chứng",
+          "explanation": "Bảng bàn giao cần nhất quán: cùng tên cột, cùng thứ tự cột và nói rõ gồm những dòng nào. VSTACK giúp ghép các danh sách có cùng cấu trúc theo chiều dọc. \"Other\" là một nhãn bổ sung, không phải khu vực đang có trong Targets.\n\nTrong phép nhân, Excel đổi TRUE thành 1, FALSE thành 0. Vì thế Revenue*(Status=\"Paid\") giữ doanh thu của đơn Paid và đưa các trạng thái khác về 0. SUMPRODUCT cộng các giá trị đó; hãy so với tổng Paid đã làm ở phần 5 để kiểm tra.",
+          "exercises": [
+            {
+              "id": "excel-functions-8-3-1",
+              "title": "Ghép danh mục khu vực",
+              "prompt": "Bạn chuẩn bị danh sách khu vực cho mẫu báo cáo dùng chung. Hãy lấy các khu vực trong Targets theo thứ tự hiện có rồi thêm Other ở cuối để dành cho trường hợp chưa phân vùng. Trả về một cột không có tiêu đề.",
+              "solution": "=VSTACK(Targets!A2:A4,\"Other\")",
+              "starter": "=",
+              "hint": "Danh sách khu vực hiện có ba dòng. Báo cáo muốn bổ sung thêm nhãn Other ở dưới cùng, để dành cho những trường hợp chưa phân vào ba khu vực đó.",
+              "sheet": "Sales",
+              "expected": {
+                "value": [
+                  [
+                    "North"
+                  ],
+                  [
+                    "South"
+                  ],
+                  [
+                    "Central"
+                  ],
+                  [
+                    "Other"
+                  ]
+                ],
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Targets!A2:A4 là North, South, Central, mỗi giá trị một hàng."
+                ],
+                "steps": [
+                  "Cho VSTACK nhận danh sách A2:A4 trên Targets.",
+                  "Thêm chuỗi \"Other\" làm mảng/dòng cuối.",
+                  "Chạy thử và kiểm tra chỉ có một cột."
+                ],
+                "selfCheck": [
+                  "Bảng có 4 hàng, giữ 3 khu vực cũ và thêm Other ở cuối."
+                ],
+                "mistakes": [
+                  "Không viết Other như địa chỉ ô hoặc tên đã đặt; đây là chữ nên cần nháy kép."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Ghép ba vùng của Targets!A2:A4 với một dòng Other."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Danh sách khu vực hiện có ba dòng. Báo cáo muốn bổ sung thêm nhãn Other ở dưới cùng, để dành cho những trường hợp chưa phân vào ba khu vực đó."
+                  },
+                  {
+                    "kind": "code",
+                    "text": "North\nSouth\nCentral\n────────\nOther"
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Cho VSTACK nhận vùng Targets!A2:A4 trước, rồi đến chuỗi \"Other\". Hai phần đều có một cột nên ghép thẳng xuống dưới được. Other là chữ mình bổ sung, vì vậy phải đặt trong nháy kép."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "excel-functions-8-3-2",
+              "title": "Doanh thu có trọng số điều kiện",
+              "prompt": "Trước khi bàn giao báo cáo thu tiền, bạn cần tính lại tổng giá trị đơn Paid để đối chiếu. Hãy xét từng dòng trong Sales: chỉ cộng Revenue khi trạng thái là Paid, các dòng khác đóng góp 0. Trả về một tổng doanh thu.",
+              "solution": "=SUMPRODUCT(Sales[Revenue]*(Sales[Status]=\"Paid\"))",
+              "starter": "=",
+              "hint": "Bạn đã tính tổng Paid bằng SUMIFS. Bài này làm lại cùng câu hỏi bằng phép nhân mảng để thấy một cách xử lý điều kiện khác.",
+              "sheet": "Sales",
+              "expected": {
+                "value": 2000,
+                "artifact": null
+              },
+              "beginnerGuide": {
+                "data": [
+                  "Revenue là số tiền; điều kiện Status=\"Paid\" tạo 8 giá trị đúng/sai."
+                ],
+                "steps": [
+                  "So sánh toàn cột Status với \"Paid\".",
+                  "Nhân mảng Revenue với mảng đúng/sai đó trong ngoặc.",
+                  "Cho SUMPRODUCT nhận mảng sau phép nhân để cộng số tiền còn lại.",
+                  "Đối chiếu tổng với bài SUMIFS Paid ở phần 5."
+                ],
+                "selfCheck": [
+                  "Kết quả là 2000, khớp tổng tiền đã thu."
+                ],
+                "mistakes": [
+                  "Cần ngoặc quanh phép so sánh để nhân đúng thứ tự."
+                ],
+                "article": [
+                  {
+                    "kind": "note",
+                    "text": "Gợi ý thao tác: Tính tổng Revenue chỉ cho Paid bằng SUMPRODUCT và điều kiện mảng."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Bạn đã tính tổng Paid bằng SUMIFS. Bài này làm lại cùng câu hỏi bằng phép nhân mảng để thấy một cách xử lý điều kiện khác."
+                  },
+                  {
+                    "kind": "table",
+                    "headers": [
+                      "Doanh thu",
+                      "Là Paid?",
+                      "Sau phép nhân"
+                    ],
+                    "rows": [
+                      [
+                        "200",
+                        "TRUE → 1",
+                        "200"
+                      ],
+                      [
+                        "300 của đơn Pending",
+                        "FALSE → 0",
+                        "0"
+                      ]
+                    ]
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Nhân Revenue với kết quả so sánh Status=\"Paid\". Dòng đúng giữ nguyên doanh thu, dòng sai thành 0. SUMPRODUCT cộng các giá trị còn lại."
+                  },
+                  {
+                    "kind": "paragraph",
+                    "text": "Đặt phép so sánh trong ngoặc để nó được tính thành mảng đúng/sai trước khi nhân. Tổng cuối cần khớp 2000 như cách SUMIFS; hai cách viết phải trả lời cùng một câu hỏi trên cùng dữ liệu."
+                  }
+                ]
+              }
+            }
+          ],
+          "beginnerGuide": {
+            "goal": "Bàn giao một bảng đúng cấu trúc và một tổng có thể đối soát.",
+            "example": {
+              "formula": "=SUMPRODUCT(Sales[Revenue]*(Sales[Region]=\"Central\"))",
+              "explanation": "Chỉ giữ doanh thu của Central rồi cộng lại: 200+400=600. Khi làm bài, bạn đổi điều kiện khu vực thành điều kiện trạng thái theo yêu cầu.",
+              "expected": 600
+            }
+          }
+        }
+      ],
+      "englishTitle": "Final Project - Business Data Analysis",
+      "beginnerLevel": "Vận dụng tổng hợp"
+    }
+  ],
+  "beginnerIntro": {
+    "audience": "Nếu chưa biết Excel, bạn cứ bắt đầu từ phần 1. Bạn sẽ tập đọc bảng và viết công thức ngay trong trình duyệt. Phần 6–8 học sau khi đã quen các phần trước; không cần làm hết trong những buổi đầu.",
+    "howTo": [
+      "Ở mỗi bài, đọc yêu cầu rồi xem bảng dữ liệu. Các tab Sales, Raw, Products và Targets là những sheet khác nhau trong cùng file mẫu.",
+      "Cột có chữ A, B, C…; hàng có số 1, 2, 3… Ví dụ A2 là cột A, hàng 2. Hàng 1 thường dành cho tên cột.",
+      "Viết công thức ở khung bên phải. Nếu khung đã có dấu =, bạn chỉ viết tiếp sau dấu đó. Gõ tên hàm để chọn từ danh sách gợi ý.",
+      "Bấm Chạy thử để xem công thức đang trả gì. Khi kết quả hợp lý, bấm Kiểm tra bài. Bạn có thể sửa và chạy lại nhiều lần.",
+      "Tab Hướng dẫn giải thích riêng bài đang làm. Xem lời giải dành cho lúc bạn muốn đối chiếu toàn bộ công thức sau khi đã thử."
+    ],
+    "glossary": [
+      {
+        "term": "Sales / Raw / Products / Targets",
+        "meaning": "Bốn sheet: đơn bán hàng / dữ liệu cần làm sạch / danh mục sản phẩm / mục tiêu doanh thu."
+      },
+      {
+        "term": "Sales!A2",
+        "meaning": "Ô A2 trên sheet Sales. Dấu ! ngăn tên sheet với địa chỉ ô."
+      },
+      {
+        "term": "Sales!A2:A9",
+        "meaning": "Tám ô liên tiếp trong cột A trên sheet Sales, từ hàng 2 đến hàng 9."
+      },
+      {
+        "term": "Sales[Revenue]",
+        "meaning": "Cột Revenue (doanh thu) của bảng Sales, chỉ gồm các dòng dữ liệu, không gồm tiêu đề."
+      },
+      {
+        "term": "Hàm và tham số",
+        "meaning": "Hàm là công cụ có tên như SUM. Tham số là thông tin đưa vào hàm; SUM(10,20) nhận hai số 10 và 20."
+      },
+      {
+        "term": "Dấu phẩy, dấu nháy và số thập phân",
+        "meaning": "Trong lớp, mẫu công thức dùng dấu phẩy để tách tham số, dấu chấm cho số thập phân (0.1) và dấu nháy kép thẳng cho chữ (\"Paid\"). Bộ chạy cũng nhận dấu chấm phẩy để tách tham số. Không dùng dấu nháy cong."
+      }
+    ],
+    "roadmap": [
+      "Phần 1: biết đọc ô, vùng dữ liệu và viết công thức đầu tiên.",
+      "Phần 2–3: làm sạch dữ liệu và viết điều kiện đúng/sai.",
+      "Phần 4–5: tra thông tin giữa bảng và tính chỉ số theo nhóm.",
+      "Phần 6–8: làm quen mảng động, ghép nhiều hàm và làm dự án. Có thể quay lại học sau."
+    ]
+  }
+}

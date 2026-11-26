@@ -1,9 +1,17 @@
+import {isLoginOnlyCourse} from '../shared/login-course-access.mjs'
+import {createCommunityStatisticsRevision} from './course-community-revision.mjs'
+import {applyExcelCourseOpening} from './excel-course-opening.mjs'
+import {createDailyRankings} from './daily-rankings.mjs'
+import {migrateDuaCurrency} from './dua-currency-migration.mjs'
+import {createDailyMissions} from './daily-missions.mjs'
+import {createTeamBattles} from './team-battles.mjs'
 import {mergeThinkingCourses} from './merge-thinking-courses.mjs'
 import {createMonthlyAttendance} from './monthly-attendance.mjs'
 import {createLearningActivity} from './learning-activity.mjs'
 import {createStreakGoals} from './streak-goals.mjs'
 import {createPromoCodes} from './promo-codes.mjs'
 import {createShop} from './shop.mjs'
+import {blindBoxCatalog} from './blind-box.mjs'
 import {createRankingRewards} from './ranking-rewards.mjs'
 import {createWorldEvents} from './world-events.mjs'
 import {createCommunityMissions} from './community-missions.mjs'
@@ -46,6 +54,7 @@ export const token = () => randomBytes(32).toString('base64url')
 export function createStore(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true, mode: 0o700 })
   const db = new DatabaseSync(path)
+  let communityCache=null
   db.function('member_id',{deterministic:true},publicMemberId)
   db.function('learning_level',{deterministic:true},levelFromXP)
   db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
@@ -204,6 +213,9 @@ export function createStore(path) {
   db.exec("CREATE INDEX IF NOT EXISTS users_plus_expiry ON users(plus_expires_at) WHERE role='plus'")
   if(!userColumns.some(c=>c.name==='display_name')) db.exec('ALTER TABLE users ADD COLUMN display_name TEXT')
   if(!userColumns.some(c=>c.name==='disabled')) db.exec('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0 CHECK(disabled IN (0,1))')
+  if (!userColumns.some(column => column.name === 'is_mod')) {
+    db.exec('ALTER TABLE users ADD COLUMN is_mod INTEGER NOT NULL DEFAULT 0 CHECK(is_mod IN (0,1))')
+  }
   const progressColumns = db.prepare('PRAGMA table_info(learning_progress)').all()
   if (!progressColumns.some(column => column.name === 'completed_at')) {
     db.exec('BEGIN IMMEDIATE')
@@ -230,6 +242,7 @@ export function createStore(path) {
     for(const course of ['theory/domain-knowledge','theory/financial-analytics','theory/banking-analytics','theory/ecommerce-analytics','theory/operations-analytics','theory/product-analytics'])if(requiresProAccount(course))db.prepare("UPDATE course_policies SET mode='approval',pricing='members',price_vnd=NULL WHERE course=?").run(course)
     db.exec('COMMIT')
   } catch (error) { db.exec('ROLLBACK'); throw error }
+  applyExcelCourseOpening(db)
   db.exec(`CREATE TABLE IF NOT EXISTS community_posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     content TEXT NOT NULL, created_at INTEGER NOT NULL
@@ -279,12 +292,18 @@ export function createStore(path) {
   const garden = createGarden(db,rankingCatalog)
   const rankingRewards = createRankingRewards(db,rankingLessons)
   const shop = createShop(db,rankingRewards)
+  shop.backfillSchoolFrames()
   const proClaims = createProClaims(db,notifyProGranted)
   const gifts = createGiftCampaigns(db,notifyProGranted)
   const communityMissions = createCommunityMissions(db)
   const promoCodes=createPromoCodes(db)
+  const communityRevision=createCommunityStatisticsRevision(db)
   mergeThinkingCourses(db)
-  return {
+  const monthlyAttendance=createMonthlyAttendance(db)
+  migrateDuaCurrency(db)
+  const store = {
+    dailyMissions:createDailyMissions(db,rankingCatalog),
+    teamBattles:createTeamBattles(db,rankingCatalog),
     worldEvents: createWorldEvents(db),
     communityMissions,
     promoCodes,
@@ -406,8 +425,8 @@ export function createStore(path) {
       const changed=db.prepare("UPDATE users SET role=CASE WHEN plus_expires_at>? THEN 'plus' ELSE 'guest' END,updated_at=? WHERE role='student' AND pro_expires_at IS NOT NULL AND pro_expires_at<=?").run(now,now,now).changes
       this.promoCodes.restoreMemberships(now)
       db.prepare(`UPDATE course_enrollments SET status='approved',reviewed_at=?,reviewed_by=NULL
-        WHERE status='pending' AND course LIKE 'elearning/%' AND user_id IN (
-          SELECT id FROM users WHERE disabled=0 AND (role='admin' OR (role='student' AND (pro_expires_at IS NULL OR pro_expires_at>?)))
+        WHERE status='pending' AND course LIKE 'elearning/%' AND EXISTS (
+          SELECT 1 FROM users u WHERE u.id=course_enrollments.user_id AND u.disabled=0 AND (u.role='admin' OR (u.role='student' AND (u.pro_expires_at IS NULL OR u.pro_expires_at>?)))
         )`).run(now,now)
       return changed
     },
@@ -443,6 +462,7 @@ export function createStore(path) {
         if (isNewUser) db.prepare('INSERT INTO welcome_emails(user_id,created_at) VALUES (?,?)').run(user.id,now)
         if (previousToken) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hash(previousToken))
         db.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?)').run(hash(sessionToken), user.id, now, now + duration)
+        shop.grantSchoolFrame(user.id,now)
         db.exec('COMMIT')
         return { user, sessionToken }
       } catch (error) { db.exec('ROLLBACK'); throw error }
@@ -495,21 +515,62 @@ export function createStore(path) {
         run=previous && Date.parse(day)-Date.parse(previous)===86400000 ? run+1 : 1
         longest=Math.max(longest,run); previous=day
       }
+      shop.grantSchoolFrame(userId,now)
       this.awardBadges(userId,{total:days.length,longest})
       garden.sync(userId,now)
       return {today, current:run, longest, total:days.length, days}
     },
-    monthlyAttendance:createMonthlyAttendance(db),
+    monthlyAttendance,
     shop,
     rankingRewards,
     learningActivity,
+    cafeLeaderboard(currentUserId) {
+      const study = `
+        SELECT a.user_id, COUNT(*) AS points,
+          SUM(a.rowid IN (SELECT MIN(rowid) FROM cafe_teacher_answers WHERE reward > 0 GROUP BY round_id)) AS tiebreak
+        FROM cafe_teacher_answers a
+        WHERE a.reward > 0
+        GROUP BY a.user_id
+      `
+      const rps = `
+        SELECT user_id, SUM(won) AS points, SUM(drawn) AS tiebreak
+        FROM (
+          SELECT inviter_id AS user_id, COALESCE(winner_id = inviter_id, 0) AS won, winner_id IS NULL AS drawn
+          FROM pet_duels WHERE kind = 'rps' AND status = 'finished'
+          UNION ALL
+          SELECT target_id, COALESCE(winner_id = target_id, 0), winner_id IS NULL
+          FROM pet_duels WHERE kind = 'rps' AND status = 'finished'
+        )
+        GROUP BY user_id
+      `
+      const board = scores => {
+        const rows = db.prepare(`
+          WITH scores AS (${scores}), ranked AS (
+            SELECT u.id, COALESCE(NULLIF(u.display_name, ''), u.name) AS name, u.image, s.points, s.tiebreak,
+              RANK() OVER (ORDER BY s.points DESC, s.tiebreak DESC) AS rank,
+              ROW_NUMBER() OVER (ORDER BY s.points DESC, s.tiebreak DESC, u.name, u.id) AS position
+            FROM scores s JOIN users u ON u.id = s.user_id
+            WHERE u.disabled = 0 AND u.role <> 'admin'
+          )
+          SELECT * FROM ranked WHERE position <= 10 OR id = ? ORDER BY position
+        `).all(currentUserId)
+        const present = row => ({
+          memberId: publicMemberId(row.id), name: row.name, rank: row.rank, points: row.points,
+          tiebreak: row.tiebreak, image: row.image?.startsWith('https://') ? row.image : null,
+          avatarFrame: shop.frame(row.id), isCurrentUser: row.id === currentUserId,
+        })
+        const current = rows.find(row => row.id === currentUserId)
+        return {entries: rows.filter(row => row.position <= 10).map(present), currentUser: current ? present(current) : null}
+      }
+      return {study: board(study), rps: board(rps)}
+    },
     streakGoals:createStreakGoals(db,publicMemberId,shop.frame),
     session(sessionToken, now = Date.now()) {
       this.expireProMemberships(now)
       if (!sessionToken) return null
-      const account = db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame,(SELECT background FROM shop_backgrounds WHERE user_id=users.id) AS profileBackground FROM sessions
+      const account = db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.is_mod AS isMod, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame,(SELECT background FROM shop_backgrounds WHERE user_id=users.id) AS profileBackground FROM sessions
         JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ? AND users.disabled=0`).get(hash(sessionToken), now) ?? null
-      return account?{...account,avatarFrame:shop.frame(account.id,now)}:null
+      return account?{...account,isMod:Boolean(account.isMod),avatarFrame:shop.frame(account.id,now)}:null
     },
     libraryCourses() {
       const rows = new Map(db.prepare('SELECT id,title,description,level,tag,visible,sort_order AS sortOrder,group_id,graphic,updated_at AS updatedAt FROM theory_courses').all().map(row=>[row.id,row]))
@@ -568,6 +629,7 @@ export function createStore(path) {
     hasCourseAccess(user, course) {
       this.expireProMemberships()
       if(user)user={...user,role:db.prepare('SELECT role FROM users WHERE id=? AND disabled=0').get(user.id)?.role}
+      if(isLoginOnlyCourse(course))return Boolean(user?.role)
       if (isAdminOnlyCourse(course)) return user?.role==='admin'
       if(user?.role&&this.promoCodes.hasCourseAccess(user.id,course))return true
       if (requiresProAccount(course) && !hasCourseTier(user?.role, course)) return false
@@ -661,15 +723,15 @@ export function createStore(path) {
       } catch (error) {db.exec('ROLLBACK'); throw error}
     },
     publicCourseCommunity() {
-      const counts = new Map(this.enrollmentCounts().map(row => [row.course, row.approved]))
       const courses = this.coursePolicies()
-      const popular = new Set([...courses].sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, 3).filter(course => (counts.get(course.id) ?? 0) >= 50).map(course => course.id))
+      // Cache public statistics only; policies remain fresh and access checks never read this cache.
+      const revision=communityRevision()
+      const now=Date.now()
+      if(!communityCache||communityCache.revision!==revision||now>=communityCache.expiresAt){
+      const counts = new Map(this.enrollmentCounts().map(row => [row.course, row.approved]))
       const avatars = new Map()
-      const rows = db.prepare(`${effectiveEnrollments} SELECT course, image FROM (
-        SELECT e.course, u.image, ROW_NUMBER() OVER (PARTITION BY e.course ORDER BY e.enrolled_at DESC, u.id) AS position
-        FROM effective_enrollments e JOIN users u ON u.id = e.user_id
-        WHERE e.status = 'approved' AND u.image LIKE 'https://%'
-      ) WHERE position <= 3`).all()
+      const avatarQuery=db.prepare(`${effectiveEnrollments} SELECT e.course,u.image FROM effective_enrollments e JOIN users u ON u.id=e.user_id WHERE e.course=? AND e.status='approved' AND u.image LIKE 'https://%' ORDER BY e.enrolled_at DESC,u.id LIMIT 3`)
+      const rows=courses.flatMap(course=>avatarQuery.all(course.id))
       for (const row of rows) {
         try {
           const url = new URL(row.image)
@@ -679,7 +741,12 @@ export function createStore(path) {
           avatars.set(row.course, images)
         } catch { /* Ignore old malformed profile photos. */ }
       }
-      return courses.map(course => ({...applyClassOffer(course), participantCount: counts.get(course.id) ?? 0, isPopular: popular.has(course.id), participantAvatars: avatars.get(course.id) ?? []}))
+      const nextGiftExpiry=db.prepare('SELECT MIN(expires_at) AS at FROM promo_course_grants WHERE expires_at>?').get(now).at
+      communityCache={revision,expiresAt:Math.min(now+5000,nextGiftExpiry??Infinity),counts,avatars}
+      }
+      const {counts,avatars}=communityCache
+      const popular = new Set([...courses].sort((a, b) => (counts.get(b.id) ?? 0) - (counts.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, 3).filter(course => (counts.get(course.id) ?? 0) >= 50).map(course => course.id))
+      return courses.map(course => ({...applyClassOffer(course), participantCount: counts.get(course.id) ?? 0, isPopular: popular.has(course.id), participantAvatars: [...(avatars.get(course.id) ?? [])]}))
     },
     enrollmentCounts() {
       return db.prepare(`${effectiveEnrollments} SELECT course, COUNT(*) AS count, SUM(status = 'pending') AS pending, SUM(status = 'approved') AS approved, SUM(status = 'rejected') AS rejected FROM effective_enrollments GROUP BY course`).all()
@@ -720,7 +787,47 @@ export function createStore(path) {
         completed_at=COALESCE(learning_progress.completed_at, excluded.completed_at)`).run(userId, value.course, value.lesson, value.code ?? null, value.completed ? 1 : 0, Date.now(), value.completed ? Date.now() : null)
       if (value.completed) {this.awardBadges(userId);garden.sync(userId);if(!wasCompleted&&rankingCatalog[value.course]?.includes(value.lesson))learningActivity.completed(userId,value.course)}
     },
-    practiceLeaderboard(currentUserId, course) {
+    petLeaderboard(currentUserId, investment = false, allRows = false) {
+      const secretSpecies = JSON.stringify(blindBoxCatalog.filter(pet => pet.secret).map(pet => pet.id))
+      const totals = investment
+        ? `SELECT o.user_id, COUNT(DISTINCT o.species) AS petCount, 0 AS secretCount,
+             SUM(l.principal) AS principal
+           FROM owned o JOIN pet_bank_lots l ON l.user_id = o.user_id AND l.card_id = o.id
+           WHERE l.principal > 0 GROUP BY o.user_id`
+        : `SELECT user_id, COUNT(*) AS petCount,
+             SUM(species IN (SELECT value FROM json_each(?))) AS secretCount, 0 AS principal
+           FROM owned GROUP BY user_id`
+      const order = investment ? 't.principal DESC' : 't.petCount DESC, t.secretCount DESC'
+      const params = investment ? [] : [secretSpecies]
+      const rows = db.prepare(`WITH owned AS (
+        SELECT user_id, id, species FROM blind_box_pulls
+        UNION ALL SELECT user_id, id, species FROM starter_pets
+        UNION ALL SELECT user_id, id, species FROM pet_bank_legacy_pets
+        UNION ALL
+        SELECT c.user_id, NULL, json_extract(c.state, '$.species')
+        FROM learning_companions c
+        WHERE json_extract(c.state, '$.species')
+          AND COALESCE(json_extract(c.state, '$.cardId'), '') = ''
+          AND NOT EXISTS (SELECT 1 FROM pet_bank_legacy_pets l WHERE l.user_id = c.user_id)
+      ), totals AS (${totals}), ranked AS (
+        SELECT u.id, COALESCE(NULLIF(u.display_name, ''), u.name) AS name, u.image, t.petCount, t.secretCount, t.principal,
+          RANK() OVER (ORDER BY ${order}) AS rank,
+          ROW_NUMBER() OVER (ORDER BY ${order}, u.name, u.id) AS position,
+          COUNT(*) OVER () AS total
+        FROM totals t JOIN users u ON u.id = t.user_id
+        WHERE u.disabled = 0 AND u.role <> 'admin'
+      )
+      SELECT * FROM ranked WHERE ? OR position <= 10 OR id = ? ORDER BY position`).all(...params, Number(allRows), currentUserId)
+      const present = row => ({
+        memberId: publicMemberId(row.id), name: row.name, rank: row.rank,
+        image: row.image?.startsWith('https://') ? row.image : null, avatarFrame: shop.frame(row.id),
+        petCount: row.petCount, secretCount: row.secretCount, isCurrentUser: row.id === currentUserId,
+        ...(investment ? {principal: row.principal} : {}),
+      })
+      const current = rows.find(row => row.id === currentUserId)
+      return {entries: rows.filter(row => allRows || row.position <= 10).map(present), currentUser: current ? present(current) : null, total: rows[0]?.total ?? 0}
+    },
+    practiceLeaderboard(currentUserId, course, allRows = false) {
       const lessons = rankingCatalog[course] ?? []
       const rows = db.prepare(`WITH scores AS (
         SELECT u.id,u.name,u.image,SUM(p.completed=1) AS completed
@@ -730,24 +837,24 @@ export function createStore(path) {
       ), ranked AS (
         SELECT *,completed*${experienceRules.practice} AS points,RANK() OVER (ORDER BY completed DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY completed DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
-      ) SELECT * FROM ranked WHERE position<=10 OR id=? ORDER BY position`).all(course,JSON.stringify(lessons),currentUserId)
+      ) SELECT * FROM ranked WHERE (? OR position<=10 OR id=?) ORDER BY position`).all(course,JSON.stringify(lessons),Number(allRows),currentUserId)
       const present = row => ({memberId:publicMemberId(row.id),avatarFrame:shop.frame(row.id),rank:row.rank,name:row.name,image:row.image?.startsWith('https://') ? row.image : null,completed:row.completed,points:row.points,isCurrentUser:row.id===currentUserId})
-      return {entries:rows.filter(row=>row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:experienceRules.practice}
+      return {entries:rows.filter(row=>allRows||row.position<=10).map(present),currentUser:rows.some(row=>row.id===currentUserId)?present(rows.find(row=>row.id===currentUserId)):null,total:rows[0]?.total ?? 0,totalLessons:lessons.length,pointsPerLesson:experienceRules.practice}
     },
     memberProfile(id) {
       const user=db.prepare('SELECT id,name,image FROM users WHERE member_id(id)=? AND disabled=0').get(id)
       if(!user)return null
       const lessons=db.prepare('SELECT course,lesson FROM learning_progress WHERE user_id=? AND completed=1').all(user.id).filter(p=>rankingCatalog[p.course]?.includes(p.lesson))
       const xp=lessons.reduce((sum,p)=>sum+(p.course.startsWith('practice/')?experienceRules.practice:experienceRules.knowledge),0)
-      const earned=db.prepare('SELECT COALESCE(SUM(CASE WHEN amount>0 THEN amount ELSE 0 END),0) AS n FROM garden_coin_events WHERE user_id=?').get(user.id).n
+      const earned=db.prepare(`SELECT COALESCE(SUM(CASE WHEN amount>0 AND event NOT LIKE 'pet-bank:return:%' THEN amount ELSE 0 END),0) AS n FROM garden_coin_events WHERE user_id=?`).get(user.id).n
       return {member:{...(shop.background(user.id)?{profileBackground:shop.background(user.id)}:{}),id:publicMemberId(user.id),name:user.name,image:user.image?.startsWith('https://')?user.image:null,...(shop.frame(user.id)?{avatarFrame:shop.frame(user.id)}:{}),xp,level:levelFromXP(xp),completed:lessons.length,earned},garden:garden.visit(user.id)}
     },
     wealthLeaderboard(currentUserId, period = 'all', now = Date.now()) {
       const { start, end } = rankingPeriod(period, now)
       const rows=db.prepare(`WITH scores AS (
-        SELECT u.id,u.name,u.image,COALESCE(SUM(CASE WHEN e.amount>0 THEN e.amount ELSE 0 END),0) AS points
+        SELECT u.id,u.name,u.image,COALESCE(SUM(CASE WHEN e.amount>0 AND e.event NOT LIKE 'pet-bank:return:%' THEN e.amount ELSE 0 END),0) AS points
         FROM users u LEFT JOIN garden_coin_events e ON e.user_id=u.id AND e.created_at>=? AND e.created_at<? WHERE u.disabled=0 AND u.role<>'admin' GROUP BY u.id
-        HAVING (? != 'previous-week' OR SUM(CASE WHEN e.amount>0 THEN 1 ELSE 0 END)>0)
+        HAVING (? != 'previous-week' OR SUM(CASE WHEN e.amount>0 AND e.event NOT LIKE 'pet-bank:return:%' THEN 1 ELSE 0 END)>0)
       ), ranked AS (
         SELECT *,RANK() OVER (ORDER BY points DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY points DESC,name,id) AS position,COUNT(*) OVER () AS total FROM scores
@@ -785,8 +892,22 @@ export function createStore(path) {
       const filter = '%' + search.replace(/[\\%_]/g, value => '\\' + value) + '%'
       const where = "WHERE name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\'"
       const total = db.prepare('SELECT COUNT(*) AS total FROM users ' + where).get(filter, filter).total
-      const users = db.prepare('SELECT id, name, email, role, disabled, last_login_at, pro_granted_at AS proGrantedAt, pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths FROM users ' + where + ' ORDER BY created_at DESC, id LIMIT 50 OFFSET ?').all(filter, filter, (page - 1) * 50)
-      return { users, total, page, pageSize: 50 }
+      const users = db.prepare('SELECT id, name, email, role, is_mod AS isMod, disabled, last_login_at, pro_granted_at AS proGrantedAt, pro_expires_at AS proExpiresAt,pro_duration_months AS proDurationMonths FROM users ' + where + ' ORDER BY created_at DESC, id LIMIT 50 OFFSET ?').all(filter, filter, (page - 1) * 50)
+      return { users: users.map(user => ({ ...user, isMod: Boolean(user.isMod) })), total, page, pageSize: 50 }
+    },
+    setUserModerator(id, isMod, actorId) {
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        const result = db.prepare('UPDATE users SET is_mod = ? WHERE id = ? AND role <> ? AND is_mod <> ?')
+          .run(Number(isMod), id, 'admin', Number(isMod))
+        const target = db.prepare('SELECT role FROM users WHERE id = ?').get(id)
+        if (result.changes) this.recordAdminEvent(actorId, 'user.moderator', id, { isMod })
+        db.exec('COMMIT')
+        return !target ? { error: 'NOT_FOUND' } : target.role === 'admin' ? { error: 'ADMIN' } : { isMod }
+      } catch (error) {
+        db.exec('ROLLBACK')
+        throw error
+      }
     },
     updateUserRole(id, role, durationMonths = 12, now = Date.now()) {
       if(!['guest','plus','student','admin'].includes(role))return {error:'INVALID_ROLE'}
@@ -825,4 +946,6 @@ export function createStore(path) {
     logout(sessionToken) { if (sessionToken) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hash(sessionToken)) },
     close() { db.close() },
   }
+  store.dailyRankings=createDailyRankings(db,store,publicMemberId,rankingCatalog)
+  return store
 }

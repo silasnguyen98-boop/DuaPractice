@@ -81,7 +81,7 @@ test('existing SQL lesson links remain available without completing new sublesso
   await page.route('**/api/learning/progress',r=>r.fulfill({json:{progress:[{course:'theory/sql',lesson:'select',completed:true,updatedAt:100}]}}))
   await page.goto('/theory/sql?lesson=select-as')
   await expect(page.locator('h1')).toHaveText('AS: đặt tên cột trong kết quả')
-  await expect(page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true})).toBeEnabled()
+  await expect(page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true})).toBeEnabled()
   const topicsPath='/src/knowledgeTopics.ts'
   const ids=await page.evaluate(async(path)=>{const {knowledgeTopics}=await import(/* @vite-ignore */ path);return knowledgeTopics.filter((t:{language:string})=>t.language==='sql').map((t:{id:string})=>t.id)},topicsPath)
   for(const id of ['sql-intro','select','sql-filter','sql-pattern','sql-null','sorting','sql-cleaning','sql-dates','sql-case','aggregation','sql-kpi','join','sql-union','cte','sql-exists']) expect(ids).toContain(id)

@@ -1,0 +1,91 @@
+/* Pair text with its surface; these lesson callouts keep explicit light colors by default. */
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] {
+ :is(.sheets-learning-goal,.sheets-starter,.sheets-optional,.sheets-check-result,.sheets-toc,.sheets-formula,.gs-demo,.ai-doc-note,.excel-course-material,.excel-learning-goals,.excel-answer,.excel-demo,.excel-demo-result,.excel-action-steps li,.ml-objectives,.ml-visual,.stat-math-card,.math-practice,.math-case,.math-answer,.math-solution,.math-feedback,.math-case-solution,.marketing-terms,.marketing-self-check,.marketing-flow li) {
+  background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border);
+ }
+ :is(.sheets-learning-goal,.sheets-starter,.sheets-optional,.sheets-check-result,.sheets-toc,.sheets-formula,.gs-demo,.excel-course-material,.excel-learning-goals,.excel-answer,.excel-demo,.ml-objectives,.ml-visual,.stat-math-card,.math-practice,.math-case,.math-answer,.math-solution,.math-feedback,.math-case-solution,.marketing-terms,.marketing-self-check) :is(p,li,strong,b,span,small,label,legend,dt,dd,summary,figcaption,output) {
+  color:var(--theme-text);
+ }
+ :is(.sheets-learning-goal>span,.excel-course-material span,.excel-demo-label,.excel-demo-caption,.excel-demo-result small,.gs-demo-label,.gs-step-caption>span,.ml-visual figcaption>span,.ml-glossary,.math-lesson-meta,.math-case-hint) {color:var(--theme-muted)}
+ :is(.sheets-starter,.sheets-optional,.sheets-data-details,.excel-answer,.excel-lesson-outline,.ml-glossary,.math-program) summary {color:var(--theme-green)}
+ :is(.sheets-toc a,.sheets-sources a,.excel-course-material>a,.excel-lesson-outline a,.marketing-download) {color:var(--theme-green)}
+ :is(.sheets-formula pre,.sheets-formula code,.excel-formula,.excel-formula code,.math-concept .math-concept-formula,.stat-math-expression) {background:var(--theme-bg);color:var(--theme-text);border-color:var(--theme-border)}
+ :is(.sheets-formula button,.sheets-downloads button,.gs-controls button,.gs-steps button,.excel-demo input,.excel-demo select,.excel-course-material>a,.math-answer input,.math-case form>input,.math-pagination button) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ .gs-steps button[aria-current] {background:#354e2e;color:#e2facb;border-color:#a5c58d}
+ .gs-steps button>span {background:var(--theme-bg);color:var(--theme-text)}
+ :is(.ml-flow button,.ml-compare>div,.ml-metrics>div,.ml-matrix>div:not(:first-child),.ml-timeline>div,.ml-split>div,.math-case-choice:has(input:checked)) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ :is(.ml-compare,.ml-metrics,.ml-matrix,.ml-timeline,.ml-split) :is(strong,p,span,small,dt,dd) {color:var(--theme-text)}
+ .ml-visual .ml-warning {background:#46391f;color:#ffe0a8}
+ :is(.ai-case-table,.ai-case-table table,.ai-case-table caption,.ai-case-table th,.ai-case-table td,.math-comparison-table,.math-comparison-table th,.math-comparison-table td,.interview-table-scroll,.interview-table-scroll table,.interview-table-scroll th,.interview-table-scroll td) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ :is(.ai-case-table,.math-comparison-table,.interview-table-scroll) thead th {background:var(--theme-raised)}
+ :is(.ai-case-table,.math-comparison-table,.interview-table-scroll) tbody tr:nth-child(even)>* {background:#223228}
+ .interview-section pre {background:var(--theme-bg);color:var(--theme-text);border-color:var(--theme-border)}
+ .interview-example {border-color:var(--theme-border)}
+ .interview-example :is(h3,blockquote) {color:var(--theme-text)}
+ .interview-practice summary {color:var(--theme-green)}
+ /* The spreadsheet mock-up and embedded screenshots intentionally retain their light canvas. */
+ .gs-window {color:#2d4633;color-scheme:light}
+ .gs-window :is(strong,p,th,td,label,small,span,code,i) {color:#2d4633}
+ .excel-source-figure figcaption {color:#42543b}
+ .excel-source-figure .excel-figure-open>span {color:#2f6843}
+ :is(.stat-visual,.ai-doc-takeaway,.ai-article-picture,.ai-picture-node,.ai-picture-detail,.ai-picture-token-strip,.ai-picture-document,.ai-picture-prompt,.ai-picture-calendar,.ai-picture-dashboard,.ai-picture-privacy>div,.ml-flow>li>div) {background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border);box-shadow:none}
+ :is(.stat-visual,.ai-article-picture,.ml-flow) :is(p,strong,span,small,label,summary,figcaption) {color:var(--theme-text)}
+ :is(.stat-control select,.ai-picture-controls button,.ai-picture-dashboard-head button,.ai-picture-token-strip code,.ai-doc-prompt summary) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ .ai-picture-node.is-active {background:#354e2e;border-color:#a5c58d}
+ .ai-picture-node.is-active .ai-picture-icon {background:#19765c;color:#fff}
+ .ai-picture-branching .ai-picture-node:last-child:not(.is-active) {background:var(--theme-surface);border-color:var(--theme-border)}
+ :is(.ai-picture-icon,.ai-picture-document-tag,.ai-picture-connector) {background:var(--theme-surface);color:var(--theme-green)}
+ :is(.ml-table-scroll table,.ml-table-scroll th,.ml-table-scroll td) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ .ml-table-scroll thead th {background:var(--theme-raised)}
+ .gs-window caption {color:#2d4633}
+ .applied-math-main :is(h1,h2,h3,h4,p,li,strong,label,legend,summary) {color:var(--theme-text)}
+ .ai-mobile-lesson-picker {background:var(--theme-surface);color:var(--theme-muted);border-color:var(--theme-border)}
+ .ai-mobile-lesson-picker label {color:var(--theme-muted)}
+ .class-mobile-menu-toggle {background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+ :is(.math-scale-formula,.math-scale-expression,.math-fraction) {color:var(--theme-text)}
+ .math-practice-tag {background:var(--theme-surface);color:var(--theme-green)}
+ :is(.math-intro-illustration,.math-lesson-illustration) figcaption {color:var(--theme-muted)}
+ .thinking-character-turn blockquote {color:var(--theme-text)}
+ /* Diagram labels and their nested cards must change together. */
+ .thinking-figure {--thinking-ink:var(--theme-text);--thinking-accent:var(--theme-green);--thinking-soft:var(--theme-surface)}
+ .thinking-figure :is(h3,p,strong,b,span,small,figcaption) {color:var(--theme-text)}
+ :is(.thinking-grain>div,.thinking-nested>div,.thinking-nested>div>div,.thinking-nested>div>div>div,.thinking-pair>div,.thinking-form-example>div,.thinking-hypotheses>strong,.thinking-chart-controls button) {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+ :is(.thinking-bar-track,.thinking-funnel-track) {background:#405346}
+ .thinking-cohort :is(th,caption) {color:var(--theme-text)}
+ .thinking-cohort td {background:#354e3d;color:var(--theme-text)}
+ .thinking-cohort .thinking-heat-low {background:#293b30}
+ .thinking-cohort .thinking-heat-mid {background:#3f5d48}
+ .thinking-cohort .thinking-heat-high {background:#4b7056}
+ .thinking-cohort .thinking-pending {background:repeating-linear-gradient(135deg,#293b30,#293b30 4px,#354e3d 4px,#354e3d 6px);color:var(--theme-muted)}
+ :is(.ml-chart,.stat-chart) {background:var(--theme-surface);border-color:var(--theme-border)}
+ :is(.ml-chart,.stat-chart) text {fill:var(--theme-text)}
+ .ml-chart .ml-white,.stat-chart .stat-inverse {fill:#fff}
+ .ml-axis {stroke:var(--theme-border)}
+}
+
+/* Keep ML diagrams readable wherever the lesson is mounted. */
+html[data-theme=dark][data-dark-content=true] .ml-shell .ml-visual {
+ background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border);
+}
+html[data-theme=dark][data-dark-content=true] .ml-shell .ml-visual :is(figcaption,p,strong,span,small) {
+ color:var(--theme-text);
+}
+html[data-theme=dark][data-dark-content=true] .ml-shell .ml-visual :is(.ml-flow>li>div,.ml-flow button,.ml-choice,.ml-choice-row button) {
+ background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border);
+}
+html[data-theme=dark][data-dark-content=true] .ml-shell .ml-visual :is(.ml-flow button,.ml-choice,.ml-choice-row button)[aria-pressed=true] {
+ background:#354e2e;color:#e2facb;border-color:#a5c58d;
+}
+html[data-theme=dark][data-dark-content=true] .ml-shell .ml-flow>li>svg {
+ background:var(--theme-raised);color:var(--theme-green);
+}
+
+/* Tree nodes and labels use the same theme so their contrast survives theme changes. */
+.ml-chart .ml-tree-node { fill: #eef1eb; stroke: #c6d5bc; }
+.ml-chart .ml-tree-node.is-root { fill: #e5edd7; }
+.ml-chart .ml-tree-node.is-active { fill: #d3e5ba; stroke: #769767; }
+.ml-chart .ml-tree-node.is-priority { fill: #3c6539; stroke: #3c6539; }
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .ml-chart .ml-tree-node { fill: #28362d; stroke: #56715b; }
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .ml-chart .ml-tree-node.is-root { fill: #334638; }
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .ml-chart .ml-tree-node.is-active { fill: #3d5742; stroke: #8caf83; }
+html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .ml-chart .ml-tree-node.is-priority { fill: #3c6539; stroke: #8caf83; }

@@ -626,7 +626,7 @@
     "tables": [
       "Products"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
@@ -643,7 +643,7 @@
     "tables": [
       "Orders"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
@@ -660,7 +660,7 @@
     "tables": [
       "Customers"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT CustomerID, City\nFROM Customers\nORDER BY CustomerID DESC;"
   },
   {
@@ -677,7 +677,7 @@
     "tables": [
       "Orders"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
@@ -694,7 +694,7 @@
     "tables": [
       "Products"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
@@ -704,14 +704,14 @@
     "title": "Hai sản phẩm rẻ nhất",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
     "instruction": "Lấy tối đa 2 ProductID, ProductName, Price; Price tăng rồi ProductID tăng.",
-    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nTOP đi cùng ORDER BY mới xác định được rẻ nhất.",
-    "answer": "SELECT TOP 2 ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price,\n        ProductID;",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nLIMIT đi cùng ORDER BY mới xác định được rẻ nhất.",
+    "answer": "SELECT ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price,\n        ProductID\nLIMIT 2;",
     "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
@@ -721,14 +721,14 @@
     "title": "Ba đơn Paid lớn nhất",
     "concept": "Sắp tăng, giảm và nhiều cột. Luôn chỉ rõ khóa phụ khi giới hạn số dòng hoặc cần thứ tự xác định.",
     "instruction": "Lấy tối đa 3 OrderID, Revenue của đơn Paid; Revenue giảm rồi OrderID tăng.",
-    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nWHERE lọc trước ORDER BY và TOP.",
-    "answer": "SELECT TOP 3 OrderID,\n        Revenue \nFROM Orders \nWHERE Status='Paid' \nORDER BY Revenue DESC,\n        OrderID;",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nWHERE lọc trước ORDER BY và LIMIT.",
+    "answer": "SELECT OrderID,\n        Revenue \nFROM Orders \nWHERE Status='Paid' \nORDER BY Revenue DESC,\n        OrderID\nLIMIT 3;",
     "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
@@ -738,14 +738,14 @@
     "title": "Năm sản phẩm đắt nhất",
     "concept": "Kết hợp sắp xếp và giới hạn số dòng.",
     "instruction": "Tìm tối đa 5 sản phẩm có giá cao nhất trong Products. Trả về ProductID, ProductName, Price. Xếp Price từ cao xuống thấp; nếu bằng giá thì ProductID nhỏ hơn đứng trước.",
-    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nDùng ORDER BY Price DESC, ProductID ASC để sắp xếp. Sau đó giới hạn 5 dòng bằng TOP 5 hoặc LIMIT 5; vị trí của TOP và LIMIT khác nhau.",
-    "answer": "SELECT TOP 5 ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price DESC,\n        ProductID ASC;",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nDùng ORDER BY Price DESC, ProductID ASC để sắp xếp. Sau đó giới hạn 5 dòng bằng LIMIT 5 ở cuối truy vấn.",
+    "answer": "SELECT ProductID,\n        ProductName,\n        Price \nFROM Products \nORDER BY Price DESC,\n        ProductID ASC\nLIMIT 5;",
     "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": true,
     "tables": [
       "Products"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT ProductID, Category\nFROM Products\nORDER BY ProductID DESC;"
   },
   {
@@ -755,14 +755,14 @@
     "title": "Ba đơn hàng mới nhất",
     "concept": "Dùng cột phụ để sắp xếp rõ ràng khi hai dòng cùng ngày.",
     "instruction": "Tìm tối đa 3 đơn hàng mới nhất trong Orders. Trả về OrderID, OrderDate, Revenue. Ngày mới hơn đứng trước; nếu cùng ngày thì OrderID lớn hơn đứng trước.",
-    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nSắp xếp OrderDate giảm dần, sau đó OrderID giảm dần. Giới hạn 3 dòng bằng TOP hoặc LIMIT.",
-    "answer": "SELECT TOP (3) OrderID,\n        OrderDate,\n        Revenue \nFROM Orders \nORDER BY OrderDate DESC,\n        OrderID DESC;",
+    "hint": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\nSắp xếp OrderDate giảm dần, sau đó OrderID giảm dần. Giới hạn 3 dòng bằng LIMIT 3 ở cuối truy vấn.",
+    "answer": "SELECT OrderID,\n        OrderDate,\n        Revenue \nFROM Orders \nORDER BY OrderDate DESC,\n        OrderID DESC\nLIMIT 3;",
     "starter": "-- ORDER BY đứng sau FROM/WHERE; ASC tăng, DESC giảm.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT OrderID\nFROM Orders;",
     "ordered": true,
     "tables": [
       "Orders"
     ],
-    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. TOP đặt sau SELECT để giới hạn số dòng; cũng có thể viết LIMIT ở cuối.",
+    "explanation": "ORDER BY sắp xếp kết quả: ASC tăng dần, DESC giảm dần. Viết tiêu chí ưu tiên trước. Khi bằng nhau, dùng tiêu chí sau. Bài thực hành này chạy SQLite: đặt LIMIT ở cuối, sau ORDER BY.",
     "example": "SELECT OrderID, Status\nFROM Orders\nORDER BY OrderID DESC;"
   },
   {
@@ -1996,7 +1996,7 @@
     "title": "Sản phẩm giá cao nhất",
     "concept": "Subquery trong WHERE, SELECT và FROM. EXISTS kiểm tra sự tồn tại; NOT EXISTS tránh bẫy NULL của NOT IN.",
     "instruction": "Lấy ProductID, ProductName, Price của mọi sản phẩm có Price bằng MAX Price; giữ tất cả đồng hạng.",
-    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nMAX khác TOP 1 khi có đồng hạng.",
+    "hint": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\nMAX khác LIMIT 1 khi có đồng hạng.",
     "answer": "SELECT ProductID,\n       ProductName,\n       Price \nFROM Products \nWHERE Price=(SELECT MAX(Price) \nFROM Products);",
     "starter": "-- Viết câu SELECT nhỏ trước; đặt nó trong ngoặc ở câu SELECT chính.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT ProductID\nFROM Products;",
     "ordered": false,
@@ -2032,7 +2032,7 @@
     "concept": "Kết hợp lọc, tổng hợp, JOIN, CASE và subquery trong các tình huống kinh doanh cơ bản.",
     "instruction": "Chỉ khách có ít nhất một đơn Paid khớp; trả tối đa 3 CustomerID, CustomerName, Revenue=tổng doanh thu Revenue. Xếp Revenue giảm, CustomerID tăng.",
     "hint": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\nJOIN, lọc, nhóm rồi giới hạn top.",
-    "answer": "SELECT TOP 3 c.CustomerID,\n       c.CustomerName,\n       SUM(o.Revenue) AS Revenue \nFROM Customers c \nJOIN Orders o ON o.CustomerID=c.CustomerID \nWHERE o.Status='Paid' \nGROUP BY c.CustomerID,\n       c.CustomerName \nORDER BY Revenue DESC,\n       c.CustomerID;",
+    "answer": "SELECT c.CustomerID,\n       c.CustomerName,\n       SUM(o.Revenue) AS Revenue \nFROM Customers c \nJOIN Orders o ON o.CustomerID=c.CustomerID \nWHERE o.Status='Paid' \nGROUP BY c.CustomerID,\n       c.CustomerName \nORDER BY Revenue DESC,\n       c.CustomerID\nLIMIT 3;",
     "starter": "-- Làm từng bước, kiểm tra bảng và cột trước khi thêm JOIN hay GROUP BY.\n-- Đây mới là bước đọc bảng. Hãy thay các cột và thêm các phần theo đề.\nSELECT CustomerID\nFROM Customers;",
     "ordered": true,
     "tables": [

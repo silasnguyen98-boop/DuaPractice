@@ -76,3 +76,5 @@
 @media(min-width:1101px){
  .practice-workspace-shell:not(.python-practice-shell) .workspace:has(>.lab-panel .practice-code-editor.is-compact){grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}
 }
+
+.practice-expected .python-expected-value{margin:0;padding:12px 14px;border-radius:6px;background:var(--theme-raised,#f3f7f4);color:inherit;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}

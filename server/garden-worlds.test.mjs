@@ -10,8 +10,8 @@ test('new gardens require full meadow, charge once and preserve each garden acro
   let state=store.garden(user.id),now=Date.now()
   const api=createGarden(store.db,{})
   const persist=()=>store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
-  const act=body=>state=api.action(user.id,{...body,version:state.version},now)
-  state.coins=20000;persist()
+  const act=body=>state=api.action(user.id,{...body,catalogVersion:2,version:state.version},now)
+  state.coins=500000000;persist()
   assert.throws(()=>act({type:'buy-garden',garden:'valley'}),/Mở đủ/)
   assert.throws(()=>act({type:'switch-garden',garden:'valley'}),/chưa sở hữu/)
   assert.throws(()=>act({type:'buy-seed',flower:'rubyRose'}),/chưa được mở khóa/)
@@ -20,15 +20,15 @@ test('new gardens require full meadow, charge once and preserve each garden acro
   assert.throws(()=>act({type:'buy-garden',garden:'valley'}),/Mở đủ/)
   state.plots=Array.from({length:40},()=>null);state.coins=100;persist()
   assert.throws(()=>act({type:'buy-garden',garden:'valley'}),/Chưa đủ/)
-  state.coins=20000;persist()
+  state.coins=500000000;persist()
   act({type:'plant',flower:'daisy',plot:0})
   act({type:'buy-animal',animal:'cow'})
   act({type:'buy-decoration',decoration:'fence'})
   const meadowPet=state.pets[0].id,coins=state.coins,oldVersion=state.version
   act({type:'buy-garden',garden:'valley'})
-  assert.equal(state.activeGarden,'valley');assert.equal(state.coins,coins-5000)
+  assert.equal(state.activeGarden,'valley');assert.equal(state.coins,coins-gardenCatalog.gardens.find(g=>g.id==='valley').price)
   assert.equal(state.plots.length,3);assert.deepEqual(state.pets,[]);assert.deepEqual(state.decorations,[])
-  assert.throws(()=>api.action(user.id,{type:'expand',version:oldVersion},now),/đã thay đổi/)
+  assert.throws(()=>api.action(user.id,{type:'expand',catalogVersion:2,version:oldVersion},now),/đã thay đổi/)
   assert.throws(()=>act({type:'buy-garden',garden:'valley'}),/đã sở hữu/)
   assert.throws(()=>act({type:'buy-seed',flower:'daisy'}),/chưa được mở khóa/)
   assert.throws(()=>act({type:'plant',flower:'daisy',plot:0}),/chưa được mở khóa/)
@@ -56,9 +56,9 @@ test('valley boutique keeps its own plants and leads, lotus and koi, with separa
  try{
   const user=store.signIn({sub:'valley-diversity',email:'valley-diversity@test.local',email_verified:true},60000).user
   let state=store.garden(user.id),now=Date.now()
-  state.coins=100000;state.plots=Array.from({length:40},()=>null)
+  state.coins=500000000;state.plots=Array.from({length:40},()=>null)
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
-  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,version:state.version},now)
+  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,catalogVersion:2,version:state.version},now)
   act({type:'buy-garden',garden:'valley'})
   const supported=item=>item.gardens?.includes('valley')||item.garden==='valley'
   assert.equal(gardenCatalog.flowers.filter(supported).length,8)
@@ -88,9 +88,9 @@ test('five valley leads and five trees keep premium prices, timed growth and wor
  try{
   const user=store.signIn({sub:'valley-leads',email:'leads@example.test',email_verified:true},60000).user
   let state=store.garden(user.id),now=Date.now()
-  state.coins=200000;state.plots=Array.from({length:40},()=>null)
+  state.coins=500000000;state.plots=Array.from({length:40},()=>null)
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
-  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,version:state.version},now)
+  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,catalogVersion:2,version:state.version},now)
   const leads=['fox','owl','bear','elephant','swan'],trees=['cherryBlossom','magnolia','wisteria','jacaranda','osmanthus']
   for(const animal of leads)assert.throws(()=>act({type:'buy-animal',animal}),/không hợp lệ/)
   for(const flower of trees)assert.throws(()=>act({type:'buy-seed',flower}),/chưa được mở khóa/)
@@ -128,9 +128,9 @@ test('retired shared valley species cannot be bought but owned plants and pets s
  try{
   const user=store.signIn({sub:'legacy-valley',email:'legacy@example.test',email_verified:true},60000).user
   let now=Date.now(),state=store.garden(user.id)
-  state.coins=50000;state.plots=Array.from({length:40},()=>null)
+  state.coins=500000000;state.plots=Array.from({length:40},()=>null)
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
-  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,version:state.version},now)
+  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,catalogVersion:2,version:state.version},now)
   act({type:'buy-garden',garden:'valley'})
   // Model inventory purchased while these species were available in the valley.
   state.pets=[{id:'old-rabbit',species:'rabbit',bornAt:now}]
@@ -150,17 +150,17 @@ test('retired shared valley species cannot be bought but owned plants and pets s
  }finally{store.close()}
 })
 
-test('C-level and heaven unlock in sequence, have six exclusive species each and preserve timed inventories',()=>{
+test('Pine hill and cloud garden unlock in sequence, have six exclusive species each and preserve timed inventories',()=>{
  const store=createStore(':memory:')
  try{
   const user=store.signIn({sub:'prestige-worlds',email:'prestige@example.test',email_verified:true},60000).user
   let state=store.garden(user.id),now=Date.now()
-  state.coins=2000000;state.plots=Array.from({length:40},()=>null)
+  state.coins=500000000;state.plots=Array.from({length:40},()=>null)
   const persist=()=>store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
   persist()
-  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,version:state.version},now)
+  const api=createGarden(store.db,{}),act=body=>state=api.action(user.id,{...body,catalogVersion:2,version:state.version},now)
   assert.throws(()=>act({type:'buy-garden',garden:'executive'}),/Thung lũng hoa/)
-  assert.throws(()=>act({type:'buy-garden',garden:'heaven'}),/C-level/)
+  assert.throws(()=>act({type:'buy-garden',garden:'heaven'}),/Đồi thông/)
   act({type:'buy-garden',garden:'valley'})
   assert.throws(()=>act({type:'buy-garden',garden:'executive'}),/Thung lũng hoa/)
   state.plots=Array.from({length:40},()=>null);persist()

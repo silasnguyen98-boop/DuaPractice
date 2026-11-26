@@ -1,0 +1,68 @@
+.sql-engine-picker {
+  width: fit-content;
+  min-width: 6.75rem;
+  min-height: 30px;
+  padding: .25rem .55rem;
+  border: 1px solid var(--theme-border, #d4e0d9);
+  border-radius: 7px;
+  background: var(--theme-surface, #f1f6f2);
+  color: var(--theme-text, #2b4e40);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.sql-engine-picker:disabled {
+  opacity: .65;
+  cursor: default;
+}
+@supports (appearance: base-select) {
+  .sql-engine-picker,
+  .sql-engine-picker::picker(select) {
+    appearance: base-select;
+  }
+  .sql-engine-picker::picker(select) {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: none;
+    margin-top: .2rem;
+    border: 1px solid var(--theme-border, #d4e0d9);
+    border-radius: 7px;
+    background: var(--theme-surface, #f1f6f2);
+    color: var(--theme-text, #2b4e40);
+  }
+  .sql-engine-picker option {
+    padding: .4rem .55rem;
+  }
+  .sql-engine-picker option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+.sql-theory-micro-practice {
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--theme-border, #d6e3db);
+  border-radius: 10px;
+  background: var(--theme-surface, #f5f8f5);
+}
+.sql-theory-micro-practice :is(h3,p,details) { margin: 0; }
+.sql-theory-micro-practice h3 { font-size: 1rem; }
+.sql-theory-micro-practice .sql-load-exercise {
+  min-height: 38px;
+  padding: .4rem .8rem;
+  border: 1px solid #6e9d86;
+  border-radius: 7px;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-text, #235747);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.sql-theory-micro-practice .sql-load-exercise:hover { border-color:#206a54; }
+.sql-theory-micro-practice .sql-load-exercise:disabled { opacity: .65; cursor: default; }
+.theory-playground > .sql-engine-picker {
+  display: block;
+  margin: .5rem 0 .5rem auto;
+}

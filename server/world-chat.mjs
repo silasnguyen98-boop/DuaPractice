@@ -25,6 +25,7 @@ export function createWorldChat(db){
  const broadcast=(type,data)=>{for(const {response} of clients.values())send(response,type,data)}
  const presence=()=>broadcast('presence',{online:online()})
  return {
+  notifyPrivate(userIds){const recipients=new Set(userIds);for(const client of clients.values())if(recipients.has(client.user.id))send(client.response,'private-changed',{})},
   async handle({request,response,url,user,origin,json,readJson,sessionUser}){
    if(!user)return json(response,401,{error:'Đăng nhập để tham gia chat thế giới.'})
    const imageRequest=/^\/api\/world-chat\/images\/([A-Za-z0-9_-]{1,128})$/.exec(url.pathname)

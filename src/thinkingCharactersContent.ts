@@ -128,146 +128,146 @@ export const thinkingCharacterStories: Record<string, {scene:ThinkingCharacterSc
   },
   "growth-01": {
     "scene": "question",
-    "question": "Người truy cập tăng 50% mà người mua đứng yên. Dừa, người mới vào đang ngắm cảnh hết à?",
-    "answer": "Lượng người vào tăng chưa có nghĩa số người muốn mua cũng tăng ạ. Em sẽ tách theo nguồn khách đến và xem họ dừng ở bước nào trước khi mua. Nhờ vậy mình biết vấn đề nằm ở cách thu hút khách hay quá trình mua hàng.",
-    "description": "Hai đồng nghiệp đặt câu hỏi trước một bản báo cáo"
+    "question": "Lượt truy cập tăng thế này, tăng tiền quảng cáo được rồi nhỉ?",
+    "answer": "Em thấy người mua đang giảm anh ạ. Để em xem khách đến từ đâu và dừng ở bước nào đã.",
+    "description": "Dừa và sếp Dưa trao đổi về Growth Analytics: traffic tăng có phải đang tăng trưởng?"
   },
   "growth-02": {
     "scene": "team",
-    "question": "Bài toán này giao Data Analyst hay Growth Analyst, em? Anh sắp họp để phân công một cuộc họp khác.",
-    "answer": "Anh cần xác định rõ câu hỏi và kết quả cần nhận trước ạ. Ví dụ tìm bước khiến người mới bỏ đăng ký thì cần người kiểm tra dữ liệu hành vi, tìm chỗ nhiều người dừng lại và đề xuất cách xử lý. Tên vị trí có thể khác nhau giữa các công ty.",
-    "description": "Hai đồng nghiệp trao đổi bằng chứng quanh bàn làm việc"
+    "question": "Em với bạn Data Analyst cùng làm, thế ai làm phần nào?",
+    "answer": "Bạn ấy đối chiếu số người mua với đơn thanh toán. Em xem khách dừng ở đâu. Nhưng hai đứa phải dùng chung cách đếm, nếu không ghép báo cáo sẽ lệch.",
+    "description": "Dừa và sếp Dưa trao đổi về Growth Analyst và Data Analyst: làm gì, bàn giao gì?"
   },
   "growth-03": {
     "scene": "desk",
-    "question": "Đăng ký xong là kích hoạt rồi chứ? Anh thấy số này lên đẹp lắm.",
-    "answer": "Đăng ký chỉ cho biết họ đã tạo tài khoản ạ. Với ứng dụng học tập, mình chọn hoàn tất bài đầu làm dấu hiệu họ đã bắt đầu nhận được giá trị. Vì vậy số đăng ký tăng chưa đủ để nói người dùng đã sử dụng hiệu quả.",
-    "description": "Người phân tích kiểm tra bảng dữ liệu trên máy tính"
+    "question": "Đăng ký xong thì tính là khách mới được chưa?",
+    "answer": "Nếu anh muốn biết có bao nhiêu người mua lần đầu, mình phải đợi tới đơn đã thanh toán. Tạo tài khoản chưa tới bước đó.",
+    "description": "Dừa và sếp Dưa trao đổi về Activation: đăng ký rồi đã nhận được giá trị chưa?"
   },
   "growth-04": {
     "scene": "compare",
-    "question": "Khách tăng 20% mà doanh thu giảm? Dừa, em kiểm tra lại xem bảng có giận anh không.",
-    "answer": "Doanh thu giảm 4% ạ. Số khách tăng 20% nhưng doanh thu bình quân mỗi khách giảm 20%. Ví dụ 1.000 khách mua bình quân 100.000 đồng tạo 100 triệu; 1.200 khách mua bình quân 80.000 đồng chỉ tạo 96 triệu.",
-    "description": "Người phân tích cân nhắc hai bảng kết quả"
+    "question": "Khách tăng 20% mà doanh thu giảm, có nhầm số không em?",
+    "answer": "Chưa chắc nhầm anh ạ. Có thêm khách, nhưng bình quân mỗi người mua ít tiền hơn. Mình nhân hai phần này lại sẽ thấy.",
+    "description": "Dừa và sếp Dưa trao đổi về Growth Rate: thêm khách có chắc thêm revenue?"
   },
   "growth-05": {
     "scene": "cohort",
-    "question": "Có 100 đăng ký mà em chỉ chia cho 80. Hai mươi người còn lại bị em giấu KPI à?",
-    "answer": "20 người còn lại chưa đủ 7 ngày kể từ lúc đăng ký ạ. Mình chưa biết họ có hoàn tất trong hạn không, nên báo riêng. Chỉ 80 người đã đủ thời gian mới được dùng để tính tỷ lệ hoàn tất trong 7 ngày.",
-    "description": "Người phân tích theo dõi nhóm người dùng qua từng tuần"
+    "question": "File có 100 tài khoản, sao em chỉ lấy 80 để tính?",
+    "answer": "Vì mình đã hẹn theo dõi mỗi người đủ 7 ngày. Hai mươi người còn thời gian, em để riêng chứ chưa chốt là họ không mua.",
+    "description": "Dừa và sếp Dưa trao đổi về Metric và KPI: chốt cách tính trước khi giao mục tiêu"
   },
   "growth-06": {
     "scene": "desk",
-    "question": "Chi phí mỗi đơn với CAC, anh dùng chung một ô cho gọn được không?",
-    "answer": "Hai chỉ số cần hai ô riêng ạ. Chi phí mỗi đơn dùng số đơn làm mẫu số; CAC là chi phí thu hút bình quân một khách mới. Một khách có thể đặt nhiều đơn, nên hai phép chia không giống nhau.",
-    "description": "Người phân tích kiểm tra bảng dữ liệu trên máy tính"
+    "question": "Cùng một campaign, sao mỗi người báo một giá?",
+    "answer": "Một bên tính tiền quảng cáo cho mỗi order, một bên tính cả nội dung cho mỗi khách mới. Em ghi rõ từng phép chia để mình dùng đúng số.",
+    "description": "Dừa và sếp Dưa trao đổi về CAC, cost per order và ROAS: mỗi số trả lời một câu hỏi"
   },
   "growth-07": {
     "scene": "team",
-    "question": "Khách chốt từ email. Anh chuyển công lao hết cho email nhé?",
-    "answer": "Email là nơi khách bấm vào trước khi mua, nhưng trước đó họ còn xem video và đọc đánh giá ạ. Quy tắc báo cáo có thể ghi nhận đơn cho email; điều đó chưa chứng minh chỉ email tạo ra đơn hoặc các kênh khác không có tác dụng.",
-    "description": "Hai đồng nghiệp trao đổi bằng chứng quanh bàn làm việc"
+    "question": "Đơn này tính cho email rồi, vậy video có giúp gì đâu?",
+    "answer": "Khách biết đến mình qua video trước anh ạ. Email là lần bấm cuối, chứ chưa chắc là lý do duy nhất khiến chị ấy mua.",
+    "description": "Dừa và sếp Dưa trao đổi về Customer Journey và Attribution: đừng chỉ nhìn lần click cuối"
   },
   "growth-08": {
     "scene": "funnel",
-    "question": "Một khách bấm thêm giỏ năm lần. Anh tính năm để đội sản phẩm vui nhé?",
-    "answer": "Nếu đo số người thêm giỏ thì chỉ tính một người ạ. Khách bấm năm lần vẫn là cùng một khách. Số lần bấm có thể được theo dõi riêng, nhưng không dùng nó thay cho số người trong phễu.",
-    "description": "Người phân tích theo dõi các bước trong hành trình người dùng"
+    "question": "100 người mua thì tỷ lệ là 50% hay 10%?",
+    "answer": "Nếu bắt đầu từ người đã thêm giỏ thì là 50%. Nếu hỏi từ tất cả người xem sản phẩm thì là 10%. Mình phải nói rõ đang hỏi từ bước nào.",
+    "description": "Dừa và sếp Dưa trao đổi về Funnel: đếm cùng một nhóm qua các bước"
   },
   "growth-09": {
     "scene": "present",
-    "question": "Lượt đến tăng rồi. Em còn hỏi chuyện quay lại làm gì, cho anh vui trọn cuộc họp được không?",
-    "answer": "Lượt đến tăng chỉ cho biết có nhiều người vào hơn ạ. Mình cần xem họ có quay lại sử dụng sản phẩm không. Nếu nhiều người chỉ đến một lần rồi bỏ, tăng lượt đến chưa đủ để duy trì tăng trưởng.",
-    "description": "Người phân tích giải thích biểu đồ cho đồng nghiệp"
+    "question": "Dashboard có người mới và doanh thu rồi, còn thiếu gì nữa?",
+    "answer": "Mình chưa biết khách mua lần đầu xong có quay lại không, cũng chưa biết người được giới thiệu có tới mua không. Em muốn theo dõi thêm hai phần đó.",
+    "description": "Dừa và sếp Dưa trao đổi về AARRR: nhìn đủ vòng đời thay vì chỉ nhìn acquisition"
   },
   "growth-10": {
     "scene": "compare",
-    "question": "A kéo về nhiều người hơn. Anh ưu tiên A nhé, nhìn đông đúc cũng yên tâm.",
-    "answer": "Em chưa chọn kênh chỉ theo số người đến ạ. A có 1.000 người mới nhưng chỉ 20 người mua; B có 300 người mới mà 30 người mua. Mình cần xem thêm chi phí và phần tiền còn lại từ mỗi kênh để chọn ngân sách.",
-    "description": "Người phân tích cân nhắc hai bảng kết quả"
+    "question": "A mang khách tới đông hơn ba lần, sao em vẫn chú ý B?",
+    "answer": "Vì B có 30 người mua, còn A có 20. Em tính thêm Conversion Rate để so, rồi xin chi phí của từng nguồn.",
+    "description": "Dừa và sếp Dưa trao đổi về Acquisition: đông New Users chưa chắc đúng người"
   },
   "growth-11": {
     "scene": "question",
-    "question": "100 users, 150 sessions, 450 page views. Anh cộng lại báo quy mô cho khí thế nhé?",
-    "answer": "Không cộng ba số này để ra số người được ạ. 100 là số người dùng, 150 là số phiên truy cập, 450 là số lượt xem trang. Một người có thể tạo nhiều phiên, và mỗi phiên có thể xem nhiều trang.",
-    "description": "Hai đồng nghiệp đặt câu hỏi trước một bản báo cáo"
+    "question": "450 Page views mà chỉ có 100 Users, những người còn lại đâu?",
+    "answer": "Page views đếm lượt xem trang anh ạ. Một người xem nhiều trang vẫn chỉ là một User. Mình không lấy số lượt xem trừ số người được.",
+    "description": "Dừa và sếp Dưa trao đổi về Users, Sessions, Page views: đừng ghép nhầm đơn vị"
   },
   "growth-12": {
     "scene": "compare",
-    "question": "CAC của B thấp hơn hẳn. Em chuyển hết ngân sách sang B cho anh nhé?",
-    "answer": "Em đề xuất tăng ngân sách từng bước ạ. Chi phí thu hút một khách mới của B đang thấp hơn, nhưng có thể tăng khi mình chi nhiều hơn. Mình còn cần xem khách từ B có mua lại và tạo đủ giá trị sau chi phí không.",
-    "description": "Người phân tích cân nhắc hai bảng kết quả"
+    "question": "CAC của B thấp hơn nhiều, chuyển hết sang B nhé?",
+    "answer": "Em muốn thử tăng từng đợt nhỏ trước. Nếu chi thêm mà khách không tăng tương ứng thì CAC sẽ khác, mình cần xem phần tiền tăng thêm hoạt động ra sao.",
+    "description": "Dừa và sếp Dưa trao đổi về Acquisition efficiency: CAC thấp có scale được không?"
   },
   "growth-13": {
     "scene": "desk",
-    "question": "120 đơn từ 1.000 người xem. Anh ghi tỷ lệ người mua 12%, đẹp nhỉ?",
-    "answer": "Nếu đo tỷ lệ người mua thì kết quả là 8% ạ: có 80 người mua khác nhau trên 1.000 người xem. Họ tạo tổng cộng 120 đơn vì có người mua nhiều lần. Mình dùng 80 người, không dùng 120 đơn để tính tỷ lệ này.",
-    "description": "Người phân tích kiểm tra bảng dữ liệu trên máy tính"
+    "question": "120 orders trên 1.000 Users thì 12% người đã mua chứ?",
+    "answer": "Có người mua hơn một đơn anh ạ. File này có 80 người mua, nên Buyer Conversion Rate là 8%. Số orders em báo riêng.",
+    "description": "Dừa và sếp Dưa trao đổi về Conversion Rate: đếm người mua hay đếm orders?"
   },
   "growth-14": {
     "scene": "funnel",
-    "question": "Toàn phễu có 9%. Em chỉ anh bước nào cần gọi đội vào xử lý trước.",
-    "answer": "Em sẽ xem bao nhiêu người dừng ở bước xem hàng, thêm giỏ và thanh toán ạ. Đồng thời phải kiểm tra hệ thống có ghi đủ các hành vi đó không. Nếu dữ liệu bị thiếu, biểu đồ có thể cho thấy khách rời đi dù họ vẫn tiếp tục mua.",
-    "description": "Người phân tích theo dõi các bước trong hành trình người dùng"
+    "question": "Có số người mua rồi, cần thêm các bước giữa để làm gì?",
+    "answer": "Để biết nên xem chỗ nào trước. Nhưng em vẫn phải thử luồng mua và đối chiếu dữ liệu, không thấy tỷ lệ thấp là kết luận nút đó bị lỗi.",
+    "description": "Dừa và sếp Dưa trao đổi về Funnel analysis: khoanh vùng trước khi tìm nguyên nhân"
   },
   "growth-15": {
     "scene": "funnel",
-    "question": "Bước đầu mất 800 người. Em ưu tiên sửa ngay chỗ đấy cho anh.",
-    "answer": "Em sẽ so thêm khả năng cải thiện và số người mua có thể tăng ở từng bước ạ. Người thêm vào bước đầu vẫn phải qua các bước sau mới mua. Vì vậy chỗ mất nhiều người nhất chưa chắc là chỗ sửa dễ nhất hoặc tạo nhiều đơn thêm nhất.",
-    "description": "Người phân tích theo dõi các bước trong hành trình người dùng"
+    "question": "Chỗ mất nhiều người nhất thì đáng sửa trước nhất nhỉ?",
+    "answer": "Chưa chắc anh ạ. Thêm người vào giỏ vẫn còn vài bước mới tới mua. Em tính thử cả chuỗi rồi so với công sức sửa.",
+    "description": "Dừa và sếp Dưa trao đổi về Drop-off và prioritization: sửa chỗ nào trước?"
   },
   "growth-16": {
     "scene": "cohort",
-    "question": "Khách nghỉ học tuần 1 rồi học lại tuần 2. Em còn tính giữ chân à?",
-    "answer": "Có ạ, nếu mình đang tính người quay lại trong tuần 2. Người đó không được tính ở tuần 1 nhưng được tính ở tuần 2 vì có học trong tuần ấy. Mình phải ghi rõ đang đo quay lại ở tuần nào.",
-    "description": "Người phân tích theo dõi nhóm người dùng qua từng tuần"
+    "question": "Khách mở email thì tính là đã quay lại được không?",
+    "answer": "Nếu mình đang muốn biết mua lại thì chưa anh ạ. Em đếm đơn mua tiếp, còn mở email để xem riêng hiệu quả email.",
+    "description": "Dừa và sếp Dưa trao đổi về Retention: người đã activation có quay lại mua không?"
   },
   "growth-17": {
     "scene": "cohort",
-    "question": "Cuối kỳ tổng khách vẫn tăng. Em đừng dọa anh bằng churn nữa được không?",
-    "answer": "Tổng khách tăng vẫn có thể đi cùng việc mất khách cũ ạ. Ví dụ đầu kỳ có 200 khách, mất 20 rồi thêm 50 khách mới thì cuối kỳ có 230. Tổng tăng, nhưng nhóm khách đầu kỳ vẫn mất 10%.",
-    "description": "Người phân tích theo dõi nhóm người dùng qua từng tuần"
+    "question": "Tổng khách vẫn tăng, mình cần lo Churn nữa không?",
+    "answer": "Vẫn cần anh ạ. Năm mươi khách mới làm tổng tăng, nhưng mình vẫn có 20 khách cũ quá 90 ngày chưa mua lại. Em muốn xem riêng nhóm đó.",
+    "description": "Dừa và sếp Dưa trao đổi về Churn: khách mới có che mất khách cũ rời đi?"
   },
   "growth-18": {
     "scene": "cohort",
-    "question": "Ô tuần 2 của B trống thế kia. Em điền 0% cho bảng đỡ dang dở nhé?",
-    "answer": "Chưa nên điền 0% ạ. Nhóm B chưa được theo dõi đủ thời gian đến hết tuần 2, nên mình chưa biết kết quả. Ghi 0% sẽ khiến người đọc hiểu rằng đã đo xong và không ai quay lại.",
-    "description": "Người phân tích theo dõi nhóm người dùng qua từng tuần"
+    "question": "Ô Month 2 chưa có số thì điền 0 được không?",
+    "answer": "Chưa được anh ạ. Nhóm R2 còn thời gian để mua. Điền 0 sẽ làm người đọc tưởng mình đã theo dõi xong mà không ai quay lại.",
+    "description": "Dừa và sếp Dưa trao đổi về Cohort Analysis: so ở cùng tuổi sử dụng"
   },
   "growth-19": {
     "scene": "detective",
-    "question": "Khách lỗi số điện thoại nhiều quá. Em bỏ luôn trường đó cho anh, nhanh gọn.",
-    "answer": "Em sẽ kiểm tra vì sao khách gặp lỗi trước ạ. Có thể họ nhập số đúng nhưng hệ thống chỉ chấp nhận một kiểu định dạng hoặc hướng dẫn chưa rõ. Khi đó sửa cách kiểm tra và thông báo lỗi có thể phù hợp hơn việc bỏ hẳn trường điện thoại.",
-    "description": "Người phân tích dùng kính lúp kiểm tra báo cáo"
+    "question": "120 người gặp lỗi, bỏ trường điện thoại luôn nhé?",
+    "answer": "Để em thử lỗi trước đã. Nếu chỉ cần ghi rõ cách nhập thì mình chưa phải bỏ thông tin dùng để liên hệ khách.",
+    "description": "Dừa và sếp Dưa trao đổi về Hypothesis: từ quan sát đến một thay đổi có thể kiểm chứng"
   },
   "growth-20": {
     "scene": "experiment",
-    "question": "B 12%, A 10%. Anh chuẩn bị mail thông báo B thắng, em xem giúp tiêu đề nhé?",
-    "answer": "Chỉ nhìn 12% và 10% thì chưa đủ kết luận B tốt hơn ạ. Chênh lệch này vẫn có thể xuất hiện do biến động ngẫu nhiên giữa hai nhóm. Em cần kiểm tra cách chia nhóm và đánh giá mức độ chắc chắn của kết quả trước khi báo B thắng.",
-    "description": "Hai nhóm người dùng đi vào hai phiên bản A và B"
+    "question": "B hơn A rồi, mình kết thúc test được chưa?",
+    "answer": "B đang cao hơn trong dữ liệu này. Em cần xem Confidence Interval, cách chia nhóm và mốc kết thúc mình đã chốt trước khi chọn anh ạ.",
+    "description": "Dừa và sếp Dưa trao đổi về A/B test: số quan sát cao hơn đã đủ chọn winner?"
   },
   "growth-21": {
     "scene": "compare",
-    "question": "Tỷ lệ mua tăng rồi. Em xác nhận thành công để anh báo đội nhé?",
-    "answer": "Chưa thể xác nhận chỉ bằng tỷ lệ mua tăng ạ. Giá trị trung bình mỗi đơn giảm, nên doanh thu bình quân trên mỗi người được phân nhóm giảm từ 20.000 xuống 18.700 đồng. Mình cần đánh giá theo mục tiêu doanh thu hoặc phần tiền còn lại sau chi phí.",
-    "description": "Người phân tích cân nhắc hai bảng kết quả"
+    "question": "Thêm người mua rồi, ưu đãi này thành công chứ?",
+    "answer": "Em tính ra tiền bình quân trên mỗi người ở B lại thấp hơn. Mình cần xem cả doanh thu, chi phí ưu đãi và mức dao động của kết quả trước khi dùng rộng.",
+    "description": "Dừa và sếp Dưa trao đổi về Experiment readout: Conversion Rate tăng mà giá trị giảm"
   },
   "growth-22": {
     "scene": "funnel",
-    "question": "Website đông hơn mà đơn ít hơn. Dừa, em tìm giúp anh đoạn nào đang làm khách đổi ý.",
-    "answer": "Cả tỷ lệ thêm giỏ sau khi xem hàng và tỷ lệ mua sau khi thêm giỏ đều giảm ạ. Em sẽ tách theo nguồn khách đến và loại thiết bị, rồi kiểm tra việc ghi nhận hành vi. Như vậy mới biết nhóm nào và bước nào cần điều tra tiếp.",
-    "description": "Người phân tích theo dõi các bước trong hành trình người dùng"
+    "question": "Với bảng mới này, em kiểm tra việc gì trước?",
+    "answer": "Em đối chiếu cách ghi nhận hai kỳ, rồi xem từng nguồn khách và thiết bị. Bảng tổng cho thấy cả hai bước đều giảm, nhưng chưa chỉ ra lý do.",
+    "description": "Dừa và sếp Dưa trao đổi về Case Study: giải thích báo cáo website ở đầu khóa"
   },
   "growth-23": {
     "scene": "cohort",
-    "question": "B đăng ký đông hơn A. Anh ghi chiến dịch mang về người dùng tốt hơn nhé?",
-    "answer": "Chưa đủ để gọi người dùng B có chất lượng tốt hơn ạ. B có nhiều đăng ký hơn nhưng số người hoàn tất bài đầu không tăng, còn số người quay lại học giảm. Mình cần xem cả việc bắt đầu sử dụng và tiếp tục sử dụng, không chỉ số tài khoản mới.",
-    "description": "Người phân tích theo dõi nhóm người dùng qua từng tuần"
+    "question": "Thêm 500 đăng ký rồi, sao em chưa muốn tăng Acquisition?",
+    "answer": "Vì số người mua lần đầu không tăng, còn người mua lại đang giảm. Em muốn biết khách mới tới từ đâu và họ gặp gì khi mua trước đã.",
+    "description": "Dừa và sếp Dưa trao đổi về Case Study: sign-ups tăng nhưng repeat buyers giảm"
   },
   "growth-24": {
     "scene": "decision",
-    "question": "Doanh thu thêm 30 triệu mà đóng góp hụt 18 triệu. Dừa, tiền đang đi du lịch đâu vậy?",
-    "answer": "Giá vốn tăng 18 triệu và marketing tăng 30 triệu, tổng cộng thêm 48 triệu chi phí ạ. Doanh thu chỉ tăng 30 triệu nên phần tiền còn lại sau hai khoản này giảm 18 triệu. Em sẽ xem từng nguồn khách để biết khoản chi nào đang hiệu quả.",
-    "description": "Hai đồng nghiệp thống nhất lựa chọn dựa trên báo cáo"
+    "question": "Doanh thu tăng rồi, lần này tăng ngân sách được chứ?",
+    "answer": "Doanh thu tăng 30 triệu, nhưng giá vốn và marketing cộng lại tăng 48 triệu. Em muốn xem khoản chi thêm mang về nhóm khách nào trước khi đề xuất tăng tiếp.",
+    "description": "Dừa và sếp Dưa trao đổi về Case Study: Revenue tăng có để lại nhiều giá trị hơn?"
   }
 }

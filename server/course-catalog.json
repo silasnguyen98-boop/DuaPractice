@@ -1,5 +1,20 @@
 [
   {
+    "id": "practice/excel-functions",
+    "title": "Phân tích dữ liệu trong Excel (Cơ bản)",
+    "kind": "Thực hành",
+    "path": "/practice/excel-functions",
+    "mode": "open",
+    "pricing": "free"
+  },
+  {
+    "id": "practice/python-excel",
+    "title": "Python ứng dụng trong Excel",
+    "kind": "Thực hành",
+    "path": "/practice/python-excel",
+    "mode": "approval"
+  },
+  {
     "id": "theory/data-storytelling",
     "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
     "kind": "Lý thuyết",

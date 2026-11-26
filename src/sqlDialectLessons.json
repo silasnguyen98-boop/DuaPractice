@@ -1,0 +1,103 @@
+{
+  "sql-intro": {
+    "table": {
+      "name": "orders",
+      "columns": [
+        "id",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          1,
+          300,
+          "đã thanh toán"
+        ],
+        [
+          2,
+          200,
+          "đã thanh toán"
+        ],
+        [
+          3,
+          100,
+          "chờ thanh toán"
+        ]
+      ]
+    },
+    "examples": {
+      "sqlite": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = 'đã thanh toán';",
+      "sqlserver": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = N'đã thanh toán';",
+      "mysql": "SELECT SUM(amount) AS paid_revenue\nFROM orders\nWHERE status = 'đã thanh toán';"
+    }
+  },
+  "select": {
+    "table": {
+      "name": "orders",
+      "columns": [
+        "id",
+        "amount",
+        "status"
+      ],
+      "rows": [
+        [
+          1,
+          300,
+          "đã thanh toán"
+        ],
+        [
+          2,
+          250,
+          "đã thanh toán"
+        ],
+        [
+          3,
+          200,
+          "đã thanh toán"
+        ],
+        [
+          4,
+          800,
+          "chờ thanh toán"
+        ]
+      ]
+    },
+    "examples": {
+      "sqlite": "SELECT id, amount\nFROM orders;",
+      "sqlserver": "SELECT id, amount\nFROM orders;",
+      "mysql": "SELECT id, amount\nFROM orders;"
+    }
+  },
+  "sorting-limit": {
+    "table": {
+      "name": "orders",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "rows": [
+        [
+          3,
+          50
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          4,
+          30
+        ]
+      ]
+    },
+    "examples": {
+      "sqlite": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;",
+      "sqlserver": "SELECT TOP (3) id, amount\nFROM orders\nORDER BY amount DESC, id ASC;",
+      "mysql": "SELECT id, amount\nFROM orders\nORDER BY amount DESC, id ASC\nLIMIT 3;"
+    }
+  }
+}

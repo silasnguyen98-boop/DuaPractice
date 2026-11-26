@@ -57,5 +57,5 @@ for(const width of [1440,390])test(`admin edits a lesson and learners see it at 
  await expect(page.locator('article')).toContainText('Nội dung mới đã được lưu từ trang quản trị.')
  await expect(page.locator('article')).toContainText('Dòng bổ sung.')
  await expect(page.locator('article')).toContainText('Phần giải thích được biên tập trong cùng một ô.')
- await expect(page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/})).toBeEnabled()
+ await expect(page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/})).toBeEnabled()
 })

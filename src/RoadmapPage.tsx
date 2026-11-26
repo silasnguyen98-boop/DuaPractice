@@ -1,3 +1,5 @@
+import CommunityGroupLink from './CommunityGroupLink'
+import CourseLearningPaths from './CourseLearningPaths'
 import {useLearningProgress} from './LearningProgress'
 import {useCourseEnrollment} from './courseEnrollmentState'
 import {useId,useRef,useState} from 'react'
@@ -14,7 +16,7 @@ const storageKey='duadata-roadmap-progress-v1'
 function readProgress(userId:string):string[]{
  try{const value:unknown=JSON.parse(localStorage.getItem(`${storageKey}:${userId}`)??'[]');return Array.isArray(value)?value.filter((id):id is string=>typeof id==='string'&&roadmapStages.some(stage=>stage.id===id)):[]}catch{return []}
 }
-export default function RoadmapPage({language,onLanguage,onSection}:{language:LearningRoute['language'];onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}){
+function DataAnalystRoadmap({language,onLanguage,onSection}:{language:LearningRoute['language'];onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}){
  const {user}=useAuth()
  const {entries}=useLearningProgress()
  const enrollment=useCourseEnrollment()
@@ -50,6 +52,7 @@ export default function RoadmapPage({language,onLanguage,onSection}:{language:Le
  const topicPractice=selected.topic?.practice?resolveRoadmapResource(selected.topic.practice,catalog):undefined
  return <div className="app-shell general-shell roadmap-shell"><AppNavigation section="roadmap" language={language} onLanguage={onLanguage} onSection={onSection} trail="Lộ trình Data Analyst"/>
   <main className="roadmap-main">
+   <div className="roadmap-heading-topline"><a className="rm-back" href="/roadmap"><ArrowLeft size={14}/>Tất cả lộ trình</a><CommunityGroupLink/></div>
    <header className="rm-header"><div><p className="rm-eyebrow"><Compass size={15}/> DUA EDU · LỘ TRÌNH HỌC DATA</p><h1>Từng bước trở thành<br/><span>Data Analyst.</span></h1><p>Bắt đầu từ nền tảng, học công cụ rồi làm dự án đầu tiên. Đi theo 8 chặng ở giữa bản đồ; bấm vào một chặng để xem mục tiêu, lớp nên học và bài thực hành tương ứng.</p><div className="rm-library-links"><a href="/theory">Thư viện Tự học <ArrowRight size={14}/></a><a href="/practice">Thư viện Thực hành <ArrowRight size={14}/></a></div><a className="rm-start" href="#rm-map">Bắt đầu lộ trình <ArrowDown size={16}/></a></div><aside className="rm-progress"><span className="rm-progress-icon"><Flag size={22}/></span><strong>Hành trình của bạn</strong><p><b>{String(count).padStart(2,'0')}</b> / {String(roadmapStages.length).padStart(2,'0')} chặng hoàn thành</p><progress max={roadmapStages.length} value={count} aria-label={`${count} trên ${roadmapStages.length} chặng hoàn thành`}/><small>Tiến độ bài học được đồng bộ theo tài khoản. Bạn tự đánh dấu khi đã đạt mục tiêu của một chặng; dấu này được lưu trên thiết bị đang dùng.</small>{saveError&&<span role="status">Chưa lưu được dấu hoàn thành trên thiết bị này.</span>}</aside></header>
    {enrollment.loading&&<p className="rm-catalog-notice" role="status">Đang đối chiếu danh mục Tự học và Thực hành…</p>}
    {enrollment.error&&<div className="rm-catalog-notice" role="alert"><p>Chưa tải được danh mục lớp học. Các liên kết sẽ xuất hiện sau khi tải lại thành công.</p><button onClick={enrollment.reload}>Tải lại danh mục</button></div>}
@@ -74,4 +77,9 @@ export default function RoadmapPage({language,onLanguage,onSection}:{language:Le
    {selected.topic?<><button className="rm-back" onClick={()=>open(selected.stage)}><ArrowLeft size={14}/>Quay lại chặng</button>{topicStudy||topicPractice?<div className="rm-pair-columns rm-topic-pair"><section aria-label="Tự học theo kỹ năng"><h3>Tự học</h3>{topicStudy&&resourceLink(topicStudy.ref)}</section><ArrowRight className="rm-pair-arrow" size={18}/><section aria-label="Thực hành theo kỹ năng"><h3>Thực hành</h3>{topicPractice?resourceLink(topicPractice.ref):roadmapResources(stage.learning,'practice',catalog).slice(0,2).map(r=>resourceLink(r.ref))}</section></div>:<><p className="rm-topic-guidance">Phần này chưa có bài riêng trong thư viện. Dùng hướng dẫn ở trên để rà soát bài đang làm; các lớp liên quan của chặng nằm bên dưới.</p>{stage.learning.map(pairPanel)}</>}</>:<><div className="rm-dialog-goal"><strong>Mục tiêu của chặng</strong><p>{stage.outcome}</p></div><section className="rm-course-list" aria-label="Tự học và thực hành trong chặng"><h3>Học phần này → luyện phần tương ứng</h3>{stage.learning.map(pairPanel)}</section><div className="rm-dialog-practice"><strong>Sản phẩm cần thử làm</strong><p>{stage.exercise}</p></div><section className="rm-skill-groups" aria-label="Kỹ năng trong chặng">{stage.groups.map(group=><div key={group.title}><h3>{group.title}</h3>{group.topics.map(topic=><button key={topic.title} onClick={()=>open(selected.stage,topic)}>{topic.title}<ArrowRight size={13}/></button>)}</div>)}</section><button className={`rm-complete ${completed.includes(stage.id)?'is-complete':''}`} aria-pressed={completed.includes(stage.id)} onClick={()=>toggle(stage.id)}><Check size={16}/>{completed.includes(stage.id)?'Đã hoàn thành chặng · Bấm để bỏ đánh dấu':'Đánh dấu hoàn thành chặng'}</button></>}
   </dialog>
  </div>
+}
+
+export default function RoadmapPage(props:{language:LearningRoute['language'];onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}){
+ const track=new URLSearchParams(window.location.search).get('track')
+ return track==='data-analyst'?<DataAnalystRoadmap {...props}/>:<CourseLearningPaths {...props} track={track}/>
 }

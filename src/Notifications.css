@@ -105,3 +105,6 @@ html[data-theme=dark] .navigation-refresh .notification-feed{scrollbar-color:#8b
 html[data-theme=dark] .navigation-refresh .ranking-gift-dialog{background:#1b2720;color:#f1f5ed;border-color:#617566}
 html[data-theme=dark] .navigation-refresh .ranking-gift-dialog :is(h2,p,strong){color:#f1f5ed}
 html[data-theme=dark] .navigation-refresh .notification-panel .notification-expand{background:transparent;color:#c4e9a7}
+
+.notification-item.is-school-frame { border-inline-start: 3px solid #c39238; }
+.notification-item-icon.is-school-frame { background: #fff0cc; color: #8a5920; }

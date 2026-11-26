@@ -7,12 +7,17 @@ import {createStore} from './store.mjs'
 import {createAuthServer} from './auth.mjs'
 
 const note = {title:'Lịch học mới',body:'Bài học mới đã sẵn sàng.\nChúc bạn học tốt!',link:'https://duaedu.net/resources'}
+function signIn(store,claims){
+ const now=Date.parse('2026-11-18T00:00:00+07:00')
+ return store.signIn(claims,Math.max(60_000,Date.now()-now+60_000),undefined,now)
+}
+
 test('published notifications, per-user read cursors and publication clock persist across restart', () => {
   const dir=mkdtempSync(join(tmpdir(),'dua-notifications-')),file=join(dir,'auth.sqlite')
   let store=createStore(file)
   try {
-    const first=store.signIn({sub:'one',email:'one@notifications.test',email_verified:true},60000)
-    const second=store.signIn({sub:'two',email:'two@notifications.test',email_verified:true},60000)
+    const first=signIn(store,{sub:'one',email:'one@notifications.test',email_verified:true})
+    const second=signIn(store,{sub:'two',email:'two@notifications.test',email_verified:true})
     const id=store.saveNotification(note)
     assert.equal(store.listNotifications().total,0)
     assert.equal(store.listNotifications({admin:true}).total,1)
@@ -46,8 +51,8 @@ test('published notifications, per-user read cursors and publication clock persi
 
 test('only admins publish global notifications; drafts stay private and read state belongs to each account',async()=>{
   const store=createStore(':memory:')
-  const admin=store.signIn({sub:'admin',email:'admin@notifications.test',email_verified:true},60000)
-  const learner=store.signIn({sub:'learner',email:'learner@notifications.test',email_verified:true},60000)
+  const admin=signIn(store,{sub:'admin',email:'admin@notifications.test',email_verified:true})
+  const learner=signIn(store,{sub:'learner',email:'learner@notifications.test',email_verified:true})
   store.setRole(admin.user.email,'admin')
   const origin='http://localhost:5173',server=createAuthServer({store,origin,provider:{},advancedRunner:null})
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
@@ -98,7 +103,7 @@ test('notification audiences filter items, totals, unread counts and pagination 
   const store=createStore(':memory:')
   const users={}
   for(const [key,role] of Object.entries({free:'guest',pro:'student',admin:'admin'})){
-    users[key]=store.signIn({sub:key,email:`${key}@audience.test`,email_verified:true},60000)
+    users[key]=signIn(store,{sub:key,email:`${key}@audience.test`,email_verified:true})
     if(role!=='guest')store.setRole(users[key].user.email,role)
   }
   const origin='http://localhost:5173',server=createAuthServer({store,origin,provider:{},advancedRunner:null})
@@ -130,8 +135,8 @@ test('notification audiences filter items, totals, unread counts and pagination 
 
 test('read measurement counts distinct authorized accounts and is private to admin',async()=>{
  const store=createStore(':memory:')
- const one=store.signIn({sub:'viewer1',email:'viewer1@test.local',email_verified:true},60000)
- const two=store.signIn({sub:'viewer2',email:'viewer2@test.local',email_verified:true},60000)
+ const one=signIn(store,{sub:'viewer1',email:'viewer1@test.local',email_verified:true})
+ const two=signIn(store,{sub:'viewer2',email:'viewer2@test.local',email_verified:true})
  const id=store.saveNotification({...note,audience:'free'})
  const origin='http://localhost:5173',server=createAuthServer({store,origin,provider:{},advancedRunner:null})
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
@@ -181,8 +186,8 @@ test('custom CTA labels validate, persist across restart and keep legacy default
 test('viewing one notification marks only that item read without advancing the all-read cursor',()=>{
  const store=createStore(':memory:')
  try{
-  const a=store.signIn({sub:'auto-a',email:'auto-a@example.test',email_verified:true},60000).user
-  const b=store.signIn({sub:'auto-b',email:'auto-b@example.test',email_verified:true},60000).user
+  const a=signIn(store,{sub:'auto-a',email:'auto-a@example.test',email_verified:true}).user
+  const b=signIn(store,{sub:'auto-b',email:'auto-b@example.test',email_verified:true}).user
   const old=store.saveNotification(note);store.publishNotification(old)
   const latest=store.saveNotification(note);store.publishNotification(latest)
   assert.equal(store.viewNotification(latest,a.id),true)

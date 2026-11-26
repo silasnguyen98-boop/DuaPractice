@@ -1,8 +1,9 @@
 import {useEffect,useId,useRef,useState} from 'react'
 import {Star,MessageSquareText} from 'lucide-react'
 import './LessonFeedback.css'
+import feedbackChoices from './lessonFeedbackChoices.json'
 const clarity=['','Rất khó hiểu','Khó hiểu','Tạm hiểu','Dễ hiểu','Rất dễ hiểu']
-const choices=['Diễn đạt khó hiểu','Thiếu ví dụ','Đề bài chưa rõ','Lỗi kỹ thuật']
+const {reasons,steps}=feedbackChoices
 export default function LessonFeedback({course,lesson,userId,onContinue}:{course:string;lesson:string;userId:string;onContinue?:()=>void}){
  const [stars,setStars]=useState(0),[comment,setComment]=useState(''),[tags,setTags]=useState<string[]>([])
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[saved,setSaved]=useState(false),[error,setError]=useState(''),[retry,setRetry]=useState(0)
@@ -36,8 +37,16 @@ export default function LessonFeedback({course,lesson,userId,onContinue}:{course
    <p className="lesson-feedback-note">Đánh giá tùy chọn, không ảnh hưởng tiến độ học.</p>
    {loading?<p role="status">Đang tải đánh giá…</p>:<>
     <fieldset disabled={busy} className="lesson-feedback-stars"><legend className="sr-only">Mức độ dễ hiểu của bài học</legend>{[1,2,3,4,5].map(value=><label key={value} title={`${value}/5 sao`}><input type="radio" name={`stars-${heading}`} value={value} aria-label={`${value} sao`} checked={stars===value} onChange={()=>{setStars(value);if(value>3)setTags([])}}/><Star size={28} aria-hidden="true" fill={value<=stars?'currentColor':'none'}/></label>)}<span aria-live="polite">{stars?`${stars}/5 · ${clarity[stars]}`:'1 = Rất khó hiểu · 5 = Rất dễ hiểu'}</span></fieldset>
-    {stars>0&&stars<=3&&<fieldset className="lesson-feedback-tags" disabled={busy}><legend>Điều gì cần cải thiện? (Không bắt buộc)</legend>{choices.map(tag=><label key={tag}><input type="checkbox" checked={tags.includes(tag)} onChange={()=>setTags(current=>current.includes(tag)?current.filter(t=>t!==tag):[...current,tag])}/>{tag}</label>)}</fieldset>}
+    {stars>0&&stars<=3&&<fieldset className="lesson-feedback-tags" disabled={busy}><legend>Điều gì cần cải thiện? (Không bắt buộc)</legend>{reasons.map(tag=><label key={tag}><input type="checkbox" checked={tags.includes(tag)} onChange={()=>setTags(current=>current.includes(tag)?current.filter(t=>t!==tag):[...current,tag])}/>{tag}</label>)}</fieldset>}
 
+    {stars>0&&stars<=3&&<fieldset className="lesson-feedback-tags" disabled={busy}>
+      <legend>Bạn vướng ở bước nào? (Không bắt buộc)</legend>
+      {steps.map(step=><label key={step}>
+        <input type="radio" name={`feedback-step-${heading}`} checked={tags.includes(step)} onChange={()=>setTags(current=>[...current.filter(tag=>!steps.includes(tag)),step])}/>
+        {step.replace('Bước vướng: ','')}
+      </label>)}
+      {tags.some(tag=>steps.includes(tag))&&<button type="button" onClick={()=>setTags(current=>current.filter(tag=>!steps.includes(tag)))}>Bỏ chọn bước</button>}
+    </fieldset>}
    </>}
    </div><div className="lesson-feedback-writing">
    {!loading&&<div className="lesson-feedback-comment"><label className="lesson-feedback-label" htmlFor={note}><MessageSquareText size={16} aria-hidden="true"/>Góp ý thêm <small>Không bắt buộc</small></label><div className="feedback-composer"><textarea id={note} aria-describedby={`${note}-count`} value={comment} maxLength={2000} rows={3} disabled={busy} onChange={event=>setComment(event.target.value)} placeholder="Chia sẻ điều bạn muốn bài học làm rõ hơn…"/><div className="feedback-composer-footer"><span>Mỗi góp ý đều giúp bài học tốt hơn.</span><span id={`${note}-count`}>{comment.length.toLocaleString('vi-VN')}/2.000</span></div></div></div>}

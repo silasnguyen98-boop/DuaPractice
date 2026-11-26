@@ -3,3 +3,5 @@
 @keyframes garden-harvest-reward{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-60px) scale(.95)}}
 @keyframes garden-harvest-spark{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--harvest-x),var(--harvest-y)) rotate(120deg) scale(0)}}
 @media(prefers-reduced-motion:reduce){.garden-harvest-ghost,.garden-harvest-effect>i{animation:none;display:none}.garden-harvest-coins{animation:none;transform:translateX(-50%)}}
+
+.garden-sale-effect{position:fixed;inset:auto;width:1px;height:1px;z-index:10000;pointer-events:none}.garden-sale-effect>.garden-harvest-coins{font-family:inherit}.garden-sale-effect>i{top:0}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createStore} from './store.mjs'
 import {createAuthServer} from './auth.mjs'
 import {createFeedbackRewards} from './feedback-rewards.mjs'
-import {missionEndsAt} from './community-missions.mjs'
+import {missionEndsAt,missionNewRoundAt} from './community-missions.mjs'
 const day=86400000
 const login=(s,id)=>s.signIn({sub:id,email:id+'@example.test',name:id,email_verified:true},86400000)
 test('feedback grants 14 then 16 days exactly once, protects tiers and leaves Threads history separate',()=>{
@@ -18,6 +18,7 @@ test('feedback grants 14 then 16 days exactly once, protects tiers and leaves Th
   assert.throws(()=>rewards.grant(a.user.id,u.user.email,'base',false,'',now),/INVALID_REQUEST/)
   assert.throws(()=>rewards.grant(a.user.id,u.user.email,'bonus',true,'useful',now),/BASE_REQUIRED/)
   const first=rewards.grant(a.user.id,' FEEDBACK@EXAMPLE.TEST ','base',true,'Đã đối chiếu form',now)
+  assert.deepEqual(s.communityMissions.view(u.user.id,now).feedback,{baseClaimed:true,bonusClaimed:false})
   assert.equal(first.expiresAt,now+14*day);assert.equal(first.role,'plus');assert.equal(first.bonusAt,null)
   const notices=s.db.prepare('SELECT COUNT(*) AS n FROM notifications').get().n
   assert.equal(rewards.grant(a.user.id,u.user.email,'base',true,'',now+1).alreadyGranted,true)
@@ -25,6 +26,7 @@ test('feedback grants 14 then 16 days exactly once, protects tiers and leaves Th
   assert.equal(s.db.prepare('SELECT COUNT(*) AS n FROM notifications').get().n,notices)
   assert.throws(()=>rewards.grant(a.user.id,u.user.email,'bonus',true,'',now),/NOTE_REQUIRED/)
   const bonus=rewards.grant(a.user.id,u.user.email,'bonus',true,'Mô tả rõ lỗi trên mobile và đề xuất cách sửa',now)
+  assert.deepEqual(s.communityMissions.view(u.user.id,now).feedback,{baseClaimed:true,bonusClaimed:true})
   assert.equal(bonus.expiresAt,now+30*day);assert.equal(bonus.bonusAt,now)
   assert.equal(rewards.grant(a.user.id,u.user.email,'bonus',true,'',now+2).expiresAt,bonus.expiresAt)
   assert.equal(s.db.prepare("SELECT COUNT(*) AS n FROM admin_events WHERE action LIKE 'feedback-reward.%'").get().n,2)
@@ -61,14 +63,13 @@ test('feedback reward API is admin-only, checks origin and explicit form verific
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));s.close()}
 })
 
-test('world booth closes the legacy Threads event and opens feedback without inventing a deadline',()=>{
+test('world booth closes feedback and reopens Threads with 100 new slots',()=>{
  const s=createStore(':memory:')
  try{
-  const now=missionEndsAt+1,events=s.worldEvents.list(false,now).events
-  assert.equal(events.some(e=>e.id==='threads-sharing-2026'),false)
-  const feedback=events.find(e=>e.id==='feedback-experience-2026')
-  assert.equal(feedback.href,'/community/feedback');assert.equal(feedback.endsAt,0)
-  const threads=s.worldEvents.list(true,now).events.find(e=>e.id==='threads-sharing-2026')
-  assert.equal(threads.endsAt,missionEndsAt)
+  const events=s.worldEvents.list(false,missionNewRoundAt+1).events
+  assert.equal(events.some(e=>e.id==='feedback-experience-2026'),false)
+  const threads=events.find(e=>e.id==='threads-sharing-2026')
+  assert.equal(threads.href,'/missions?tab=events&mission=threads');assert.equal(threads.endsAt,0)
+  assert.equal(s.communityMissions.view(null,missionNewRoundAt+1).quantity,100)
  }finally{s.close()}
 })

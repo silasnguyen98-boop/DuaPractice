@@ -1,7 +1,8 @@
+import AnswerReveal from './AnswerReveal'
 import useEditableLessons from './useEditableLessons'
 import {useLearningProgress,initialLesson,TheoryProgress} from './LearningProgress'
 import {useState} from 'react'
-import {ArrowLeft,ArrowRight,BookOpen,Download} from 'lucide-react'
+import {ArrowLeft,ArrowRight,Download} from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import SheetsWalkthrough from './SheetsWalkthrough'
 import KnowledgeTopicNav from './KnowledgeTopicNav'
@@ -48,7 +49,7 @@ export default function SheetsLab({onLanguage,onSection}:{onLanguage:(language:L
  <Starter first={index===1}/>
  {lesson.sections.map((section,i)=>section.optional?<details className="sheets-optional" key={section.title}><summary>Đọc thêm · Không bắt buộc: {section.title.replace('Đọc thêm: ','')}</summary><LessonSection section={section}/></details>:<section className="ai-doc-section" id={`sheets-section-${i}`} key={section.title}><h2>{section.title}</h2><LessonSection section={section}/></section>)}
  <section className="ai-doc-section" id="sheets-walkthrough"><h2>Xem từng bước trên bảng tính minh họa</h2><SheetsWalkthrough key={activeId} index={index}/><p>Đây là hình minh họa tương tác, không phải file Google Sheets của bạn. Bấm Chọn vùng → Thực hiện → Đối chiếu, rồi làm lại trong file đã chuẩn bị.</p></section>
- <section className="ai-doc-section" id="sheets-exercise"><h2>Đến lượt bạn thử</h2><p>{lesson.exercise}</p><details className="sheets-data-details"><summary><BookOpen size={16}/>Xem gợi ý và kết quả</summary><p>{lesson.answer}</p></details><aside className="ai-doc-note"><strong>Chỉ cần nhớ</strong><ul>{lesson.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
+ <section className="ai-doc-section" id="sheets-exercise"><h2>Đến lượt bạn thử</h2><p>{lesson.exercise}</p><AnswerReveal<{answer:string}> course="theory/google-sheets" lesson={lesson.id} label="Xem gợi ý và kết quả">{content=><p>{content.answer}</p>}</AnswerReveal><aside className="ai-doc-note"><strong>Chỉ cần nhớ</strong><ul>{lesson.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
  <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(lessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{lessons[index-1]?.title??'Bắt đầu khóa học'}</span></button><button disabled={index===lessons.length-1} onClick={()=>select(lessons[index+1].id)}><span><small>Bài tiếp</small>{lessons[index+1]?.title??'Hoàn thành khóa cơ bản'}</span><ArrowRight size={16}/></button></nav>
  <TheoryProgress course="theory/google-sheets" lesson={activeId} onComplete={()=>{if(lessons[index+1])select(lessons[index+1].id)}}/>
  </article></div></main></div>

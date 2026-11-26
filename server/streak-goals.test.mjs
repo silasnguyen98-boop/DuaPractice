@@ -50,6 +50,12 @@ test('rank uses actual streak independently of goal choice, preserves ties and e
   assert.equal(s.streakGoals.leaderboard(a.id,now).currentUser.rank,1)
   assert.equal(s.streakGoals.currentStreak(a.id,time(1)),10)
   assert.equal(s.streakGoals.currentStreak(a.id,time(2)),0)
+  const overview=s.dailyRankings.board("streak",a.id,time(2)).streakOverview
+  assert.equal(overview.best,10)
+  assert.equal(overview.streak,0)
+  assert.equal(overview.days.length,14)
+  assert.equal(overview.days.filter(day=>day.completed).length,10)
+  assert.deepEqual(overview.days.at(-1),{date:overview.today,completed:false})
   assert.equal(s.streakGoals.leaderboard(a.id,time(2)).currentUser,null)
   s.db.prepare('UPDATE users SET disabled=1 WHERE id=?').run(b.id)
   assert.equal(s.streakGoals.leaderboard(a.id,now).total,2)
@@ -101,5 +107,48 @@ test('Top chuyen can returns ten rows and preserves the viewer outside the top t
   assert.equal(board.currentUser.streak,1)
   assert.equal(board.entries.some(e=>e.isCurrentUser),false)
   assert.deepEqual(board.entries.map(e=>e.streak),[12,11,10,9,8,7,6,5,4,3])
+ }finally{s.close()}
+})
+
+test('weekly chests pay each streak milestone and open a reward-only Zodiac pull in one claim',()=>{
+ const s=createStore(':memory:')
+ try{
+  const {user}=sign(s,'chest-owner'),other=sign(s,'other-chest-user').user
+  const status=()=>s.streakGoals.chestStatus(user.id,now)
+  const claim=milestone=>s.streakGoals.chestAction(user,{action:'claim',startDay:status().startDay,milestone},now)
+  for(let n=-5;n<=0;n++)attend(s,user.id,n)
+  assert.equal(status().ready,false)
+  assert.throws(()=>claim(7),/chưa sẵn sàng/)
+  for(let n=-13;n<-5;n++)attend(s,user.id,n)
+  assert.throws(()=>claim(14),/chưa sẵn sàng/)
+  const first=claim(7).reward
+  assert.ok(first.coins>=1000000&&first.coins<=5000000)
+  assert.deepEqual(claim(7).reward,first)
+  assert.equal(status().min,6000000)
+  assert.equal(status().max,10000000)
+  const second=claim(14).reward
+  assert.ok(second.coins>=6000000&&second.coins<=10000000)
+  assert.equal(status().milestone,21)
+  assert.equal(status().boxes.length,0)
+  assert.match(first.species,/^zodiac-/)
+  assert.match(second.species,/^zodiac-/)
+  assert.ok(!s.shop.snapshot(user).products.some(item=>item.id==='zodiac-reward'))
+  const open={action:'open',id:first.id}
+  assert.throws(()=>s.streakGoals.chestAction(other,open,now),/Không tìm thấy/)
+  const outcome=s.streakGoals.chestAction(user,open,now).reward
+  assert.match(outcome.species,/^zodiac-/)
+  assert.deepEqual(s.streakGoals.chestAction(user,open,now).reward,outcome)
+  assert.equal(s.shop.snapshot(user).collection.filter(card=>card.id===first.id).length,1)
+  const payout=s.db.prepare("SELECT COUNT(*) AS count,SUM(amount) AS total FROM garden_coin_events WHERE user_id=? AND event LIKE 'arena:streak-chest:%'").get(user.id)
+  assert.equal(payout.count,2)
+  assert.equal(payout.total,first.coins+second.coins)
+  assert.equal(s.streakGoals.chestStatus(user.id,time(3)).milestone,7)
+  assert.equal(s.streakGoals.chestStatus(user.id,time(3)).boxes.length,0)
+  s.db.prepare('INSERT INTO streak_chests(id,user_id,start_day,milestone,coins,created_at) VALUES(?,?,?,?,?,?)')
+   .run('unopened-legacy-box',user.id,'2026-01-01',7,1000000,now)
+  assert.equal(status().boxes.length,1)
+  const legacy=s.streakGoals.chestAction(user,{action:'open',id:'unopened-legacy-box'},now)
+  assert.match(legacy.reward.species,/^zodiac-/)
+  assert.equal(legacy.boxes.length,0)
  }finally{s.close()}
 })

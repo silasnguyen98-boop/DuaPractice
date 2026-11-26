@@ -23,100 +23,100 @@ const dataDriven=[
 ]
 const growth=[
   [
-    "Giải thích Growth Analytics giúp doanh nghiệp trả lời câu hỏi gì.",
-    "Nhận ra vì sao thêm người truy cập chưa chắc có thêm người mua."
+    "Phân biệt traffic tăng với kết quả tăng trưởng cần đạt.",
+    "Viết được câu hỏi cần kiểm tra từ báo cáo Users và người mua."
   ],
   [
-    "Phân biệt những câu hỏi thường gặp của Data Analyst và Growth Analyst.",
-    "Nêu được các bộ phận cần phối hợp khi phân tích tăng trưởng."
+    "Nhận ra phần công việc giao nhau của Data Analyst và Growth Analyst.",
+    "Mô tả được công việc và deliverable để cùng phân tích một sản phẩm."
   ],
   [
-    "Chọn hành vi phù hợp để biết người dùng đã bắt đầu sử dụng sản phẩm.",
-    "Giải thích vì sao đăng ký, mở bài và hoàn thành bài là ba mốc khác nhau."
+    "Phân biệt sign-up, mở bài và activation event.",
+    "Viết Activation Rate với event, nhóm người và thời hạn rõ ràng."
   ],
   [
-    "Tính được mức tăng hoặc giảm giữa hai kỳ.",
-    "Giải thích vì sao thêm khách nhưng tổng doanh thu vẫn có thể giảm."
+    "Tính Growth Rate từ hai kỳ so sánh được.",
+    "Giải thích được cách số người mua và revenue/người mua cùng tác động tới revenue."
   ],
   [
-    "Phân biệt một chỉ số thường theo dõi với KPI được chọn cho mục tiêu.",
-    "Tính KPI 7 ngày bằng đúng nhóm đã được theo dõi đủ thời gian."
+    "Phân biệt metric với KPI.",
+    "Chọn đúng numerator, denominator và observation window khi báo Activation Rate."
   ],
   [
-    "Phân biệt chi phí mỗi đơn với chi phí thu hút một khách mới.",
-    "Tính CAC và ROAS, đồng thời nói rõ những khoản chi chưa được tính."
+    "Tính và phân biệt CAC, cost per order, ROAS.",
+    "Nêu giới hạn của attributed revenue và phạm vi chi phí."
   ],
   [
-    "Mô tả các bước một khách có thể trải qua trước và sau khi mua.",
-    "Giải thích vì sao kênh cuối cùng chưa chắc là kênh duy nhất giúp tạo đơn."
+    "Đọc Customer Journey theo touchpoint.",
+    "Phân biệt attribution với bằng chứng về tác động của một channel."
   ],
   [
-    "Đọc được số người đi qua từng bước của phễu.",
-    "Tính và phân biệt tỷ lệ giữa hai bước với tỷ lệ từ đầu đến cuối."
+    "Tính Step Conversion Rate và Overall Conversion Rate.",
+    "Kiểm tra funnel có cùng tập người, thứ tự và window hay không."
   ],
   [
-    "Giải thích năm nhóm câu hỏi trong AARRR bằng tiếng Việt.",
-    "Chọn một hành vi cụ thể để theo dõi ở mỗi phần."
+    "Dùng AARRR để rà câu hỏi còn thiếu trong sản phẩm.",
+    "Chọn metric cụ thể thay vì chỉ điền tên framework."
   ],
   [
-    "So số người mới với số người thực sự sử dụng hoặc mua sản phẩm.",
-    "Nêu được vì sao cần biết thêm chi phí trước khi tăng ngân sách."
+    "Đọc Acquisition cùng số lượng và hành vi có giá trị.",
+    "Nêu dữ liệu còn thiếu trước khi quyết định tăng chi cho một source."
   ],
   [
     "Phân biệt Users, Sessions, Page views và New Users.",
-    "Giải thích vì sao không được cộng những con số này thành tổng người dùng."
+    "Kiểm tra identity definition trước khi cộng hoặc so dữ liệu."
   ],
   [
-    "So CAC của hai nguồn bằng cùng loại khách và cùng phạm vi chi phí.",
-    "Giải thích vì sao kênh đang rẻ chưa chắc tiếp tục rẻ khi tăng ngân sách."
+    "So CAC theo cùng phạm vi cost và khách mới.",
+    "Đề xuất một bước scale có điều kiện review thay vì chuyển toàn bộ ngân sách."
   ],
   [
-    "Tính tỷ lệ chuyển đổi bằng số người hoàn thành hành động.",
-    "Phân biệt tỷ lệ người mua với số đơn bình quân trên mỗi người."
+    "Chọn numerator và denominator đúng cho Conversion Rate.",
+    "Phân biệt buyer Conversion Rate với Orders/User."
   ],
   [
-    "Tính được tỷ lệ đi tiếp và số người dừng ở từng bước.",
-    "Nêu những việc cần kiểm tra trước khi coi tỷ lệ thấp là lỗi trải nghiệm."
+    "Đọc counts và Conversion Rates trong funnel.",
+    "Tách quan sát về drop-off khỏi kết luận về nguyên nhân."
   ],
   [
-    "Tính được tỷ lệ người không đi tiếp giữa hai bước.",
-    "So hai cơ hội cải thiện bằng số người mua ước tính và công sức cần bỏ ra."
+    "Tính expected impact theo funnel và giả định rõ ràng.",
+    "So cơ hội theo impact, effort và rủi ro thay vì chỉ nhìn drop-off."
   ],
   [
-    "Tính tỷ lệ quay lại của một nhóm người trong tuần được chọn.",
-    "Phân biệt quay lại đúng tuần với quay lại từ một mốc trở đi."
+    "Viết Retention definition bằng cohort, event và time bucket.",
+    "Phân biệt Weekly Retention với việc phải đi qua các bước funnel."
   ],
   [
-    "Tính tỷ lệ rời bỏ bằng đúng nhóm khách có từ đầu kỳ.",
-    "Phân biệt việc mất khách, mất doanh thu và người dùng tạm thời không hoạt động."
+    "Tính Customer Churn Rate bằng opening cohort.",
+    "Phân biệt inactivity, Subscription Churn và Revenue Churn."
   ],
   [
-    "Đọc bảng theo từng nhóm bắt đầu và từng tuần sau đó.",
-    "Tính tỷ lệ gộp đúng và nhận ra ô chưa đủ thời gian theo dõi."
+    "Đọc Cohort table theo cùng cohort age.",
+    "Tính rate gộp đúng và giữ bucket chưa đủ thời gian ở trạng thái pending."
   ],
   [
-    "Viết giả thuyết có nhóm người, khó khăn, thay đổi và kết quả cần đo.",
-    "Nêu được dấu hiệu khiến bạn cần xem lại giả thuyết ban đầu."
+    "Viết Hypothesis từ một quan sát cụ thể.",
+    "Chọn primary metric và guardrails, không biến nhóm lỗi thành funnel step."
   ],
   [
-    "Giải thích vì sao cần chia ngẫu nhiên và giữ người dùng ở cùng nhóm.",
-    "Phân biệt tỷ lệ quan sát cao hơn với bằng chứng đủ để kết luận phiên bản tốt hơn."
+    "Phân biệt observed uplift với kết luận về effect.",
+    "Đọc Confidence Interval cùng experiment plan và stopping rule."
   ],
   [
-    "Đọc kết quả thử nghiệm cùng với doanh thu, chi phí và mục tiêu.",
-    "Giải thích vì sao kết quả tăng sau một thay đổi chưa đủ chứng minh thay đổi đó tạo ra mức tăng."
+    "Đọc trade-off giữa Conversion Rate, AOV và Revenue Per User.",
+    "Đưa ra quyết định experiment theo mục tiêu và uncertainty."
   ],
   [
-    "Tính được thay đổi về số người và tỷ lệ ở từng bước của website.",
-    "Chọn dữ liệu cần kiểm tra thêm trước khi đề xuất sửa một bước."
+    "Kết hợp source, funnel và data quality trong một readout.",
+    "Dùng scenario để đặt câu hỏi mà không gán nó thành effect đã chứng minh."
   ],
   [
-    "Tính riêng tỷ lệ hoàn tất bài đầu và tỷ lệ quay lại sau đó.",
-    "Nhận ra vì sao thêm đăng ký chưa đủ để kết luận người dùng mới tốt hơn."
+    "Tách Activation Rate, Retention Rate và tỷ lệ đi hết chuỗi.",
+    "Chọn phân tích tiếp từ cohort comparison mà không kết luận nhân quả."
   ],
   [
-    "Tách doanh thu thành số khách, số lần mua và giá trị mỗi đơn.",
-    "Giải thích doanh thu tăng nhưng tiền còn lại sau chi phí vẫn có thể giảm."
+    "Tách Revenue thành buyers, Orders Per Buyer và AOV.",
+    "Viết đề xuất tăng trưởng có cost scope, giới hạn và bước kiểm tra tiếp theo."
   ]
 ]
 

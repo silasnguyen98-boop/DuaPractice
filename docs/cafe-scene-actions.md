@@ -1,0 +1,5 @@
+# In-world peer actions — 2026-11-09
+
+Demo only. Clicking a cafe guest opens four compact floating actions near their pet instead of a centered profile card: friend, message, treat and challenge. Existing friendship state, consent and block rules remain unchanged. Profile uses a nonmodal dialog without backdrop; selected functionality transitions to its existing UI. The action arc follows the rendered pet bounding rectangle via animation frames and updates position only when it changes. No network requests are made by position tracking. Menu clamps horizontally, flips below near the top edge, and hides when the pet is outside the camera. Clicking outside or Escape dismisses it. Pointer events on controls do not move the local pet. Normal dialogs clear anchor styles before opening.
+
+Verified with synthetic browser sessions: nonmodal profile, following movement, chat modal transition, mobile edge clamping, off-camera hiding, Escape and no JS errors. Desktop/mobile screenshots inspected. Vite build passed; TypeScript checked separately. No production changes.

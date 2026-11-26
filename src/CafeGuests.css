@@ -1,0 +1,30 @@
+.cafe-guests {
+  pointer-events: none;
+}
+
+.cafe-guest-character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  transition: transform 0s cubic-bezier(.23, .5, .7, 1);
+}
+
+.cafe-guest-character.is-strolling .pet-body {
+  animation: room-waddle var(--guest-step-time, 380ms) ease-in-out infinite;
+}
+
+.cafe-guest-character.is-strolling .pet-foot-left {
+  animation: pet-step var(--guest-step-time, 380ms) ease-in-out infinite;
+}
+
+.cafe-guest-character.is-strolling .pet-foot-right {
+  animation: pet-step var(--guest-step-time, 380ms) ease-in-out calc(var(--guest-step-time, 380ms) * -.5) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-guest-character { transition: none; }
+  .cafe-guest-character.is-strolling :is(.pet-body, .pet-foot-left, .pet-foot-right) {
+    animation: none;
+  }
+}

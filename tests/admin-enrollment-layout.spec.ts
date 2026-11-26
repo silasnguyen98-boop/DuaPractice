@@ -25,7 +25,7 @@ for (const width of [1440, 390]) test(`enrollment workspace supports course sear
     return r.fulfill({json:{ok:true}})
   })
   await page.setViewportSize({width, height:1000})
-  await page.goto('/admin?tab=enrollments')
+  await page.goto('/admin?tab=enrollments&view=access')
   await expect(page.locator('.enrollment-learner-table tbody tr')).toHaveCount(3)
   await expect(page.getByRole('link',{name:'0912345678',exact:true})).toHaveAttribute('href','tel:0912345678')
   await page.screenshot({path:`/tmp/admin-enrollment-redesign-${width}.png`, fullPage:true})

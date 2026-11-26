@@ -60,3 +60,30 @@ html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] :i
 html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .knowledge-table .data-table-title code{color:var(--theme-text)}
 html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .python-lesson-paging :is(span,button>span){color:var(--theme-muted)}
 html[data-theme=dark][data-dark-content=true] .unified-classroom[data-course] .join-visual-demo .demo-explanation{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+
+/* Keep the lesson and its runnable example within one readable column. */
+.knowledge-article.sql-basic-article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 850px;
+  margin-inline: auto;
+}
+.sql-basic-article .knowledge-text-sections { max-width: none; }
+.sql-basic-article .knowledge-text-sections code.sql-inline-code {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sql-basic-article .sql-basic-editor-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: .25rem 0 .5rem;
+  color: var(--theme-green, #236951);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.sql-basic-article #knowledge-example { scroll-margin-top: 150px; }

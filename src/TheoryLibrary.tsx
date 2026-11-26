@@ -1,9 +1,13 @@
+import CourseLearningPaths from './CourseLearningPaths'
+import CommunityGroupLink from './CommunityGroupLink'
+import LearningActivityToast from './LearningActivityToast'
+import './CourseCards.css'
 import CourseNewBadge from './CourseNewBadge'
 import {sqlCaseGraphics} from './courseCoverGraphics'
 import {hasCourseTier,memberCourseLabel} from './courseAccess'
 import elearningCatalog from './elearningCatalog.json'
 import ElearningCourseCards from './ElearningCourseCards'
-import {isAdminOnlyCourse,isUpcomingDomainCourse,isProOnlyCourse} from './courseAccess'
+import {isAdminOnlyCourse,isUpcomingDomainCourse,isProOnlyCourse,isLoginOnlyCourse} from './courseAccess'
 import CertificationCourses from './CertificationCourses'
 import {matchingCertificates} from './certificationCoursesModel'
 import {courseCardDescription} from './courseCardCopy'
@@ -16,7 +20,7 @@ import libraryCards from './libraryCards.json'
 const practiceCatalog=libraryCards.practice as CatalogCard[]
 const theoryCatalog=libraryCards.theory as CatalogCard[]
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronRight, Search, Flame, Database, Code2, Sheet, BrainCircuit, Bot, ChartNoAxesCombined, BookOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Search, Flame, Database, Code2, Sheet, BrainCircuit, Bot, ChartNoAxesCombined, BookOpen } from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import { useAuth } from './authState'
 import { useLearningProgress } from './LearningProgress'
@@ -56,15 +60,46 @@ const coverIcons = {sql:Database,python:Code2,sheets:Sheet,ml:BrainCircuit,ai:Bo
 function describeCourse(card:CatalogCard) {
  return courseCardDescription(card.description)
 }
-const practiceGroups = [{ id: 'mindset', title: 'Thực hành Python & SQL', description: 'Từ nền tảng lập trình đến phân tích dữ liệu và bài toán kinh doanh' }] as const
+const practiceGroups = [
+  { id: 'mindset', title: 'Nền tảng', description: 'Làm quen với Python, SQL và Excel qua các bài tập cơ bản.' },
+  { id: 'advanced', title: 'Nâng cao', description: 'Rèn tư duy, phân tích, trực quan hóa dữ liệu và tối ưu truy vấn.' },
+  { id: 'cases', title: 'Thực chiến', description: 'Giải các bài toán nghiệp vụ trên bộ dữ liệu theo ngành.' },
+] as const
+
+function practiceGroup(card: CatalogCard) {
+  if (['python-basic', 'sql-basic', 'excel-functions'].includes(card.id)) return 'mindset'
+  if (['python-thinking', 'python-data-analyst', 'python-visualization', 'python-excel', 'sql-advanced'].includes(card.id)) return 'advanced'
+  return 'cases'
+}
 function readFilters(practice = false, initialGroup?: CatalogGroup) {
   const groups = practice ? practiceGroups : theoryGroups
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('subject')==='data-mindset'?'data-driven':params.get('subject')
-  const subject = subjects.some(item => item.id === requested && (!practice || item.id === 'all' || item.id === 'sql' || item.id === 'python')) ? requested as CatalogSubject | 'all' : 'all'
+  const subject = subjects.some(item => item.id === requested && (!practice || item.id === 'all' || item.id === 'sql' || item.id === 'python' || item.id === 'excel')) ? requested as CatalogSubject | 'all' : 'all'
   const group = groups.some(item => item.id === (params.get('group') ?? initialGroup)) ? (params.get('group') ?? initialGroup) as CatalogGroup : null
-  return { subject, group, search: params.get('q') ?? '' }
+  const selected = params.get('view')
+  const view = selected === 'learning' ? 'learning' as const
+    : practice && selected === 'sql-projects' ? 'sql-projects' as const
+    : !practice && selected === 'roadmap' ? 'roadmap' as const
+    : 'explore' as const
+  return { subject, group, view, search: params.get('q') ?? '' }
 }
+const libraryViews=[['explore','Khám phá'],['roadmap','Theo Lộ trình'],['learning','Đang học']] as const
+const practiceViews=[['explore','Khám phá'],['sql-projects','Thực chiến SQL'],['learning','Đang học']] as const
+const sqlProjectGroups: {title:string; courses:readonly string[]}[] = [
+  {title:'Banking - Ngân hàng',courses:['sql-credit','sql-retail-banking','sql-banking-debt-collection','sql-banking-fraud','sql-digital-banking']},
+  {title:'Marketing - Tiếp thị',courses:['sql-marketing']},
+  {title:'E-commerce - Thương mại điện tử',courses:[]},
+  {title:'Finance - Tài chính',courses:[]},
+  {title:'Retail - Bán lẻ',courses:[]},
+  {title:'Product Analytics - Phân tích sản phẩm',courses:['sql-product']},
+  {title:'Human Resources - Nhân sự',courses:[]},
+  {title:'Logistics & Supply Chain - Logistics và chuỗi cung ứng',courses:[]},
+  {title:'Fintech - Công nghệ tài chính',courses:[]},
+  {title:'Accounting - Kế toán',courses:[]},
+]
+
+
 export default function TheoryLibrary({ language, onLanguage, onSection, practice = false, initialGroup }: { initialGroup?: CatalogGroup; practice?: boolean; language: LearningRoute['language']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
   const { user } = useAuth()
   const groups = practice ? practiceGroups : theoryGroups.filter(group=>group.id!=='data-literacy' || user?.role==='admin')
@@ -90,6 +125,7 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
   }, [practice, initialGroup])
   function change(next: typeof filters, replace = false) {
     const params = new URLSearchParams()
+    if (next.view !== 'explore') params.set('view', next.view)
     if (next.subject !== 'all') params.set('subject', next.subject)
     if (next.group) params.set('group', next.group)
     if (next.search.trim()) params.set('q', next.search)
@@ -100,8 +136,14 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
     }
     setFilters(next)
   }
-  const visible = catalog.filter(card => card.group !== 'practice' && (filters.subject === 'all' || card.subject === filters.subject) && (!filters.group || card.group === filters.group) && (!filters.search.trim() || `${card.title} ${describeCourse(card)} ${card.tag}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi'))))
-  const hasElearningMatches = !practice && !filters.group && elearningCatalog.some(course => (filters.subject === 'all' || course.subject === filters.subject) && `${course.title} ${course.description}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi')))
+  const projectGroups = filters.view === 'sql-projects' ? sqlProjectGroups.map(({title,courses})=>({
+    title, projects: catalog.filter(card=>card.subject==='sql'&&courses.includes(card.id)),
+  })).sort((a,b)=>b.projects.length-a.projects.length) : []
+  const sqlProjectCount = projectGroups.reduce((total,group)=>total+group.projects.length,0)
+  const learning = filters.view === 'learning'
+  const enrolledCourses = new Set(enrollments.filter(entry=>entry.status==='approved').map(entry=>entry.course))
+  const visible = catalog.filter(card => (!learning || enrolledCourses.has(card.course)) && card.group !== 'practice' && (filters.subject === 'all' || card.subject === filters.subject) && (!filters.group || (practice ? practiceGroup(card) : card.group) === filters.group) && (!filters.search.trim() || `${card.title} ${describeCourse(card)} ${card.tag}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi'))))
+  const hasElearningMatches = !practice && !learning && !filters.group && elearningCatalog.some(course => (filters.subject === 'all' || course.subject === filters.subject) && `${course.title} ${course.description}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi')))
   visible.sort((a, b) => Number(enrollmentCourses.find(item => item.id === a.course)?.mode === 'approval') - Number(enrollmentCourses.find(item => item.id === b.course)?.mode === 'approval'))
   function renderCourseCard(card: CatalogCard) {
     const isCase = !practice && card.group === 'cases'
@@ -120,20 +162,60 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
     const CoverIcon = coverIcons[card.cover as keyof typeof coverIcons] ?? BookOpen
     const started = progress.length > 0
     const actionLabel = completed===card.lessons.length?'Ôn lại bài học':started?'Tiếp tục học':'Bắt đầu học'
-    const enrolled = (enrollments.some(item=>item.course===card.course&&item.giftAccess) || !isProOnlyCourse(card.course) || hasCourseTier(user?.role, card.course)) && (isAdminOnlyCourse(card.course) && user?.role==='admin' || !isCase && enrollments.some(item => item.course === card.course && item.status === 'approved'))
+    const enrolled = Boolean(user&&isLoginOnlyCourse(card.course)) || (enrollments.some(item=>item.course===card.course&&item.giftAccess) || !isProOnlyCourse(card.course) || hasCourseTier(user?.role, card.course)) && (isAdminOnlyCourse(card.course) && user?.role==='admin' || !isCase && enrollments.some(item => item.course === card.course && item.status === 'approved'))
     return <div className={`theory-course-item${enrolled ? ' is-enrolled' : ''}`} key={card.id}><CardTag type={unavailable ? 'button' : undefined} onClick={unavailable ? () => { setCaseTitle(card.title); caseDialog.current?.showModal() } : undefined} className={`theory-course-card ${progress.length ? 'has-progress' : ''}`} href={unavailable ? undefined : href} aria-label={`${card.title} · ${updating?'Đang cập nhật':`${card.lessons.length} bài học`}`}>
+      <div className="theory-course-labels">{!unavailable&&<CourseNewBadge course={card.course}/>}{!isCase&&policy?.isPopular&&<span className="course-popular-badge" title="Top 3 lớp có nhiều người học nhất toàn nền tảng, tối thiểu 50 người được duyệt"><Flame size={12} aria-hidden="true"/>Phổ biến</span>}{updating&&<span className="theory-course-status">Đang cập nhật</span>}{!updating&&!isCase&&(isAdminOnlyCourse(card.course)?<span className="theory-course-access">Chỉ admin</span>:<CoursePrice course={card.course}/>)}</div>
       <div className={`theory-course-cover course-cover-${card.cover}`} aria-hidden="true">{graphic?<CourseCoverGraphic kind={graphic}/>:<><CoverIcon size={32} strokeWidth={1.5}/><span>{card.id === 'visualization' ? 'Biểu đồ' : card.id === 'python-cases' ? 'Case' : cover.label}</span></>}</div>
-      <div className="theory-course-copy">{!unavailable&&<CourseNewBadge course={card.course}/>}
-      {!isCase && policy?.isPopular && <span className="course-popular-badge" title="Top 3 lớp có nhiều người học nhất toàn nền tảng, tối thiểu 50 người được duyệt"><Flame size={12} aria-hidden="true"/>Phổ biến</span>}{updating&&<span className="theory-course-status">Đang cập nhật</span>}<div className="theory-course-heading"><h3>{card.title}</h3>{!updating&&!isCase && (isAdminOnlyCourse(card.course)?<span className="theory-course-access">Chỉ admin</span>:<CoursePrice course={card.course}/>)}</div><p className="theory-course-description">{describeCourse(card)}</p><div className="theory-course-meta"><span>{`${card.lessons.length} bài học`}</span>{card.level !== 'Cơ bản đến ứng dụng' && <span>{card.level}</span>}{isCase ? <span>Đang cập nhật</span> : locked && <span className="course-pro-row"><span className="course-pro-badge">{memberCourseLabel(card.course)}</span></span>}</div>{user && !unavailable && completed>0 && <div className="theory-card-progress"><progress max={card.lessons.length} value={completed} aria-label={`${card.title}: ${completed}/${card.lessons.length} bài hoàn thành`}/><span>{completed}/{card.lessons.length} hoàn thành</span></div>}</div><ChevronRight size={15} className="theory-card-arrow" aria-hidden="true"/>
+      <div className="theory-course-copy"><div className="theory-course-heading"><h3 title={card.title}>{card.title}</h3></div><p className="theory-course-description" title={describeCourse(card)}>{describeCourse(card)}</p><div className="theory-course-meta"><span>{`${card.lessons.length} bài học`}</span>{card.level !== 'Cơ bản đến ứng dụng' && <span>{card.level}</span>}{isCase ? <span>Đang cập nhật</span> : locked && <span className="course-pro-row"><span className="course-pro-badge">{memberCourseLabel(card.course)}</span></span>}</div>{user && !unavailable && completed>0 && <div className="theory-card-progress"><progress max={card.lessons.length} value={completed} aria-label={`${card.title}: ${completed}/${card.lessons.length} bài hoàn thành`}/><span>{completed}/{card.lessons.length} hoàn thành</span></div>}</div><ChevronRight size={15} className="theory-card-arrow" aria-hidden="true"/>
     </CardTag>{!unavailable && <div className="theory-course-footer"><CourseParticipants policy={policy}/> {enrolled?<a className="theory-course-study-link" href={href} aria-label={`${actionLabel}: ${card.title}`}>{actionLabel}<ArrowRight size={15} aria-hidden="true"/></a>:<CourseEnrollmentButton course={card.course} title={card.title}/>}</div>}</div>
   }
-  return <div className="app-shell general-shell theory-library-shell"><AppNavigation language={language} section={practice ? 'practice-library' : 'library'} onLanguage={onLanguage} onSection={onSection} trail="Thư viện học tập"/><main className="theory-library-main">{!practice && catalogError && <p role="alert">{catalogError} <button onClick={reloadCatalog}>Thử lại</button></p>}
-    <div className="theory-library-controls"><nav className="theory-library-filters" aria-label="Lọc môn học">{subjects.filter(subject => !practice || subject.id === 'all' || subject.id === 'sql' || subject.id === 'python').map(subject => <button key={subject.id} className={filters.subject === subject.id ? 'filter-active' : ''} aria-pressed={filters.subject === subject.id} onClick={() => change({ ...filters, subject: subject.id, group: null })}>{subject.label}</button>)}</nav><label className="theory-library-search"><Search size={16} aria-hidden="true"/><input aria-label="Tìm lớp học" type="search" placeholder="Tìm lớp học" value={filters.search} onChange={event => change({ ...filters, search: event.target.value }, true)}/></label></div>
-    <header className="theory-library-heading"><div><p className="eyebrow">{practice ? 'THƯ VIỆN THỰC HÀNH · DUA EDU' : 'THƯ VIỆN HỌC TẬP · DUA EDU'}</p><h1>{practice ? 'Chọn bài thực hành Data' : 'Khám phá lộ trình học Data'}</h1><p>{practice ? 'Luyện Python cơ bản và SQL cơ bản, kiểm tra kết quả và tiếp tục bài đang làm.' : 'Chọn môn để đọc bài, luyện tập và tiếp tục phần đang học.'}</p></div>{!practice && <aside className="theory-recommended"><div className="theory-recommended-title"><div><strong>Lộ trình đề xuất cho người mới</strong><p>Bắt đầu với tư duy dữ liệu, sau đó học công cụ và luyện bài.</p></div></div><div className="theory-recommended-steps">{groups.filter(group => group.id !== 'interview' && group.id !== 'advanced' && group.id !== 'certification' && group.id !== 'domain' && group.id !== 'data-literacy').map((group,index) => <div className="theory-recommended-step" key={group.id}><button onClick={() => { change({ subject: 'all', group: group.id, search: '' }); window.requestAnimationFrame(() => document.getElementById(`library-${group.id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' })) }}><span className="theory-step-number">{index + 1}</span><strong>{group.title}</strong><small>{['Hiểu đúng nền tảng', 'Thành thạo công cụ', 'Áp dụng thực tế'][index]}</small></button>{index < 2 && <ChevronRight size={15} aria-hidden="true"/>}</div>)}</div></aside>}</header>
+  return <div className="app-shell general-shell theory-library-shell"><LearningActivityToast/><AppNavigation language={language} section={practice ? 'practice-library' : 'library'} onLanguage={onLanguage} onSection={onSection} trail="Thư viện học tập"/><main className="theory-library-main">
+    <nav className="theory-library-view-switch" aria-label={practice?'Chế độ thực hành':'Chế độ tự học'}>
+     {(practice?practiceViews:libraryViews).map(([view,label])=><button key={view} type="button" aria-pressed={filters.view===view}
+      onClick={()=>change({view,subject:'all',group:null,search:''})}>{label}</button>)}
+    </nav>
+    {filters.view==='roadmap'?<CourseLearningPaths embedded language={language} onLanguage={onLanguage} onSection={onSection}/>:filters.view==='sql-projects'?<section className="practice-sql-projects" aria-labelledby={caseHeadingId+'-sql'}>
+      {catalogError?<p role="alert">{catalogError} <button onClick={reloadCatalog}>Thử lại</button></p>
+        :catalogLoading?<p role="status">Đang tải dự án SQL…</p>
+        :<>
+          <header className="practice-sql-hero">
+            <div className="practice-sql-hero-copy">
+              <h1 id={caseHeadingId+'-sql'}>97 dự án thực chiến SQL</h1>
+              <p>Luyện truy vấn SQL trên các bộ dữ liệu nghiệp vụ. Các dự án mới sẽ được bổ sung theo từng lĩnh vực.</p>
+              <a className="practice-sql-hero-action" href="#practice-sql-project-list">Xem danh sách dự án <ArrowRight size={16} aria-hidden="true"/></a>
+            </div>
+            <div className="practice-sql-hero-art" aria-hidden="true"><CourseCoverGraphic kind="sql"/></div>
+            <dl className="practice-sql-overview">
+              <div><dt>Dự án đã có</dt><dd>{sqlProjectCount}</dd></div>
+              <div><dt>Lĩnh vực</dt><dd>{projectGroups.length}</dd></div>
+              <div><dt>Lĩnh vực đã có dự án</dt><dd>{projectGroups.filter(group=>group.projects.length).length}</dd></div>
+            </dl>
+          </header>
+          <div id="practice-sql-project-list" className="practice-sql-project-list">
+            <h2>Danh sách dự án theo lĩnh vực</h2>
+            {projectGroups.map(({title,projects},index)=><details key={title}>
+              <summary>
+                <span className="practice-sql-project-number" aria-hidden="true">{index+1}</span>
+                <strong>{title}</strong>
+                <span className="practice-sql-project-count">{projects.length? `${projects.length} dự án` : 'Đang cập nhật'}</span>
+                <ChevronDown size={17} aria-hidden="true"/>
+              </summary>
+              <div className="practice-sql-project-content">
+                {projects.length?<div className="theory-course-grid">{projects.map(renderCourseCard)}</div>
+                  :<p>Đang cập nhật dự án SQL cho lĩnh vực này.</p>}
+              </div>
+            </details>)}
+          </div>
+        </>}
+    </section>:<>
+    {(!practice || learning) && catalogError && <p role="alert">{catalogError} <button onClick={reloadCatalog}>Thử lại</button></p>}
+    <div className="theory-library-controls"><nav className="theory-library-filters" aria-label="Lọc môn học">{subjects.filter(subject => !practice || subject.id === 'all' || subject.id === 'sql' || subject.id === 'python' || subject.id === 'excel').map(subject => <button key={subject.id} className={filters.subject === subject.id ? 'filter-active' : ''} aria-pressed={filters.subject === subject.id} onClick={() => change({ ...filters, subject: subject.id, group: null })}>{subject.label}</button>)}</nav><div className="theory-library-tools"><label className="theory-library-search"><Search size={16} aria-hidden="true"/><input aria-label="Tìm lớp học" type="search" placeholder="Tìm lớp học" value={filters.search} onChange={event => change({ ...filters, search: event.target.value }, true)}/></label><CommunityGroupLink/></div></div>
+    <header className="theory-library-heading"><div><p className="eyebrow">{practice ? 'THƯ VIỆN THỰC HÀNH · DUA EDU' : 'THƯ VIỆN HỌC TẬP · DUA EDU'}</p><h1>{learning ? 'Lớp bạn đang học' : practice ? 'Chọn bài thực hành Data' : 'Khám phá lộ trình học Data'}</h1><p>{learning ? (practice ? 'Xem và tiếp tục các lớp thực hành bạn đã ghi danh.' : 'Xem và tiếp tục các lớp tự học bạn đã ghi danh.') : practice ? 'Luyện Python, SQL và Excel từ bài tập nền tảng đến tình huống nghiệp vụ.' : 'Chọn môn để đọc bài, luyện tập và tiếp tục phần đang học.'}</p></div>{!practice && !learning && <aside className="theory-recommended"><div className="theory-recommended-title"><div><strong>Lộ trình đề xuất cho người mới</strong><p>Bắt đầu với tư duy dữ liệu, sau đó học công cụ và luyện bài.</p></div></div><div className="theory-recommended-steps">{groups.filter(group => group.id !== 'interview' && group.id !== 'advanced' && group.id !== 'certification' && group.id !== 'domain' && group.id !== 'data-literacy').map((group,index) => <div className="theory-recommended-step" key={group.id}><button onClick={() => { change({ ...filters, subject: 'all', group: group.id, search: '' }); window.requestAnimationFrame(() => document.getElementById(`library-${group.id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' })) }}><span className="theory-step-number">{index + 1}</span><strong>{group.title}</strong><small>{['Hiểu đúng nền tảng', 'Thành thạo công cụ', 'Áp dụng thực tế'][index]}</small></button>{index < 2 && <ChevronRight size={15} aria-hidden="true"/>}</div>)}</div></aside>}</header>
     {filters.group && <button className="theory-library-back" onClick={() => change({ ...filters, group: null })}><ArrowLeft size={15}/>Tất cả nhóm học</button>}
-    <div className="theory-library-sections">{groups.map(group => { if (group.id === 'certification') return !practice && (!filters.group || filters.group === 'certification') ? <CertificationCourses key={group.id} subject={filters.subject} search={filters.search} focused={filters.group === 'certification'} onExpand={() => change({...filters,group:'certification'})}/> : null; const cards = visible.filter(card => card.group === group.id); if (!cards.length) return null; const level = groupLevels[group.id] ?? 'Tất cả'; const levelCards = cards.filter(card => level === 'Tất cả' || card.level === level); return <section id={`library-${group.id}`} className={`theory-library-section library-${group.id}`} key={group.id}>{!practice && <header><div><h2>{group.title}</h2><p>{group.description}</p></div>{!filters.group && <button aria-label={`Xem tất cả: ${group.title}`} onClick={() => change({ ...filters, group: group.id })}>Xem tất cả<ArrowRight size={14}/></button>}</header>}{!practice && <nav className="theory-level-filters" aria-label={`Mức độ: ${group.title}`}>{['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao'].map(value => <button key={value} aria-pressed={level === value} onClick={() => setGroupLevels(current => ({ ...current, [group.id]: value }))}>{value}</button>)}</nav>}<div className="theory-course-grid">{(practice ? cards : levelCards).map(renderCourseCard)}</div>{!practice && !levelCards.length && <p className="theory-level-empty" role="status">Chưa có lớp học ở mức {level.toLocaleLowerCase('vi')}.</p>}</section> })}</div>
-    {!visible.length && !hasElearningMatches && !(!practice && (!filters.group || filters.group === 'certification') && matchingCertificates(filters.subject,filters.search).length) && <div className="theory-library-empty"><Search size={28}/><h2>Chưa tìm thấy lớp học phù hợp</h2><p>Thử từ khóa khác hoặc xem tất cả môn học.</p><button onClick={() => change({ subject: 'all', group: null, search: '' })}>Xem tất cả lớp học</button></div>}
-    {!practice && !filters.group && <ElearningCourseCards variant="library" subject={filters.subject} search={filters.search}/>}
+    <div className="theory-library-sections">{groups.map(group => { if (group.id === 'certification') return !practice && !learning && (!filters.group || filters.group === 'certification') ? <CertificationCourses key={group.id} subject={filters.subject} search={filters.search} focused={filters.group === 'certification'} onExpand={() => change({...filters,group:'certification'})}/> : null; const cards = visible.filter(card => (practice ? practiceGroup(card) : card.group) === group.id); if (!cards.length) return null; const level = groupLevels[group.id] ?? 'Tất cả'; const levelCards = cards.filter(card => level === 'Tất cả' || card.level === level); return <section id={`library-${group.id}`} className={`theory-library-section library-${group.id}`} key={group.id}><header><div><h2>{group.title}</h2><p>{group.description}</p></div>{!filters.group && <button aria-label={`Xem tất cả: ${group.title}`} onClick={() => change({ ...filters, group: group.id })}>Xem tất cả<ArrowRight size={14}/></button>}</header>{!practice && <nav className="theory-level-filters" aria-label={`Mức độ: ${group.title}`}>{['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao'].map(value => <button key={value} aria-pressed={level === value} onClick={() => setGroupLevels(current => ({ ...current, [group.id]: value }))}>{value}</button>)}</nav>}<div className="theory-course-grid">{(practice ? cards : levelCards).map(renderCourseCard)}</div>{!practice && !levelCards.length && <p className="theory-level-empty" role="status">Chưa có lớp học ở mức {level.toLocaleLowerCase('vi')}.</p>}</section> })}</div>
+    {(!learning || !catalogLoading && !catalogError) && !visible.length && !hasElearningMatches && !(!practice && !learning && (!filters.group || filters.group === 'certification') && matchingCertificates(filters.subject,filters.search).length) && <div className="theory-library-empty"><Search size={28}/><h2>{learning&&!filters.search&&filters.subject==='all'?(practice?'Bạn chưa ghi danh lớp thực hành nào':'Bạn chưa ghi danh lớp tự học nào'):'Chưa tìm thấy lớp học phù hợp'}</h2><p>{learning?'Khám phá thư viện để bắt đầu một lớp mới.':'Thử từ khóa khác hoặc xem tất cả môn học.'}</p><button onClick={() => change({ subject: 'all', group: null, search: '', view: 'explore' })}>Xem tất cả lớp học</button></div>}
+    {!practice && !learning && !filters.group && <ElearningCourseCards variant="library" subject={filters.subject} search={filters.search}/>}
     <footer className="theory-library-footer"><span>Xem tiến độ học trong menu tài khoản.</span><a href="/roadmap">Xem lộ trình đầy đủ<ArrowRight size={14}/></a></footer>
+    </>}
   </main><dialog ref={caseDialog} className="domain-dialog theory-case-dialog" aria-labelledby={caseHeadingId} onClick={event => { if (event.target === event.currentTarget) caseDialog.current?.close() }}><button className="domain-dialog-close" aria-label="Đóng thông báo" onClick={() => caseDialog.current?.close()}>×</button><h2 id={caseHeadingId}>Chương trình học đang cập nhật</h2><p>{caseTitle}</p><button className="theory-case-dismiss" onClick={() => caseDialog.current?.close()}>Đã hiểu</button></dialog></div>
 }

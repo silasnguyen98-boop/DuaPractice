@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 const entries = Array.from({ length: 12 }, (_, index) => ({ level:1+Math.floor((120-index*10)/100), rank: index + 1, name: `Học viên ${index + 1}`, points: 120 - index * 10, completed: 12 - index, sqlCompleted: 12 - index, pythonCompleted: 0, isCurrentUser: false }))
 const current = { level:1, rank: 25, name: 'Bình', points: 10, completed: 1, sqlCompleted: 1, pythonCompleted: 0, isCurrentUser: true }
 async function auth(page: Page, signedIn = true) {
+  await page.route('**/api/team-battles/engagement',route=>route.fulfill({json:{battle:null,prompt:null,serverTime:Date.now()}}))
   await page.route('**/api/auth/session', route => route.fulfill({ json: { configured: true, user: signedIn ? { id: 'viewer', name: 'Bình', email: 'binh@example.test', role: 'student' } : null } }))
   await page.route('**/api/learning/courses', r => r.fulfill({json:{courses:[]}}))
   await page.route('**/api/learning/enrollments', r => r.fulfill({json:{enrollments:[]}}))
@@ -95,7 +96,7 @@ test('the board presents Level first and XP within the same level',async({page})
  await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
  await expect(page.getByRole('tabpanel',{name:'Top chăm học',exact:true})).toBeHidden()
  await expect(page.getByRole('tabpanel',{name:'Top Tài Phiệt',exact:true})).toBeVisible()
- await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toContainText('1.200')
+ await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toContainText('120')
  await page.keyboard.press('ArrowLeft')
  await expect(page.getByRole('tab',{name:'Top chăm học',exact:true})).toBeFocused()
  await expect(page.getByRole('region',{name:'Top 10 Tài Phiệt'})).toBeHidden()
@@ -118,19 +119,18 @@ test('top three use Google avatars and fall back when an image fails', async ({ 
 })
 
 
-test('XP ranking refreshes after learning progress or returning to the page',async({page})=>{
+test('daily XP ranking stays unchanged after progress or focus until the next six-hour refresh',async({page})=>{
  await auth(page)
- let points=18
- await page.route('**/api/learning/leaderboard?*',route=>route.fulfill({json:{entries:[{...current,rank:1,points}],currentUser:{...current,rank:1,points},total:1}}))
+ let points=18,requests=0
+ await page.route('**/api/learning/leaderboard?*',route=>{requests++;return route.fulfill({json:{entries:[{...current,rank:1,points}],currentUser:{...current,rank:1,points},total:1}})})
  await page.goto('/leaderboard')
  const score=page.locator('.leaderboard-position tbody td:last-child')
  await expect(score).toHaveText('18')
- points=36
+ const before=requests;points=36
  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('datalab-progress-saved')))
- await expect(score).toHaveText('36')
- points=54
+ await expect(score).toHaveText('18');expect(requests).toBe(before)
  await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
- await expect(score).toHaveText('54')
+ await expect(score).toHaveText('18');expect(requests).toBe(before)
 })
 
 for(const width of [1440,1010,390])test(`period controls fill three columns and podium scores do not overlap at ${width}px`,async({page})=>{
@@ -176,9 +176,9 @@ for(const width of [1440,390,320])test(`wealth podium and personal rank stay vis
  await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
  const panel=page.getByRole('tabpanel',{name:'Top Tài Phiệt',exact:true})
  await expect(panel.getByRole('region',{name:'Top 3 Tài Phiệt'})).toBeVisible()
- await expect(panel.locator('.podium-1')).toContainText('1.200.000')
+ await expect(panel.locator('.podium-1')).toContainText('120.000')
  await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('#25')
- await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('5.800 DUA')
+ await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('580 DUA')
  await expect(panel.getByRole('link',{name:'Ghé khu vườn'})).toHaveAttribute('href','/garden')
  for(const card of await panel.locator('.leaderboard-podium-card').all()){
   const box=(await card.boundingBox())!
@@ -201,31 +201,24 @@ test('wealth failure and malformed data show a retry message and recover',async(
  await expect(page.getByRole('alert')).toContainText('Chưa tải được BXH Tài Phiệt')
  mode='success'
  await page.getByRole('button',{name:'Tải lại Tài Phiệt'}).click()
- await expect(page.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('500 DUA')
+ await expect(page.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('50 DUA')
  await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
 
-test('wealth ranking switches between this week, previous week and lifetime earnings',async({page})=>{
+test('wealth ranking uses one daily asset board without period switches',async({page})=>{
  await auth(page)
  await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries:[],currentUser:null,total:0}}))
  await page.route('**/api/learning/wealth-leaderboard*',r=>{
-  const period=new URL(r.request().url()).searchParams.get('period')
-  const points=period==='week'?40:period==='previous-week'?50:1250
-  return r.fulfill({json:{entries:[{...current,rank:1,points}],currentUser:{...current,rank:1,points},total:1}})
+  expect(new URL(r.request().url()).searchParams.get('period')).toBe('all')
+  return r.fulfill({json:{entries:[{...current,rank:1,points:12500}],currentUser:{...current,rank:1,points:12500},total:1}})
  })
  await page.goto('/leaderboard')
  await page.getByRole('tab',{name:'Top Tài Phiệt',exact:true}).click()
  const panel=page.getByRole('tabpanel',{name:'Top Tài Phiệt',exact:true})
- const position=panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})
- await expect(panel.getByRole('button',{name:'Tuần này',exact:true})).toHaveAttribute('aria-pressed','true')
- await expect(position).toContainText('40 DUA')
- await panel.getByRole('button',{name:'Tuần trước',exact:true}).click()
- await expect(position).toContainText('50 DUA')
- await panel.getByRole('button',{name:'Tổng',exact:true}).click()
- await expect(position).toContainText('1.250 DUA')
- await panel.getByRole('button',{name:'Tuần này',exact:true}).click()
- await expect(position).toContainText('40 DUA')
+ await expect(panel.getByRole('region',{name:'Vị trí Tài Phiệt của bạn'})).toContainText('1.250 DUA')
+ await expect(panel.getByRole('group',{name:'Kỳ xếp hạng Tài Phiệt'})).toHaveCount(0)
+ await expect(panel).toContainText('tiền trong ví + tiền gốc pet đang giữ')
 })
 
 test('goal ranking has its own tab and stays out of Level and wealth panels',async({page})=>{

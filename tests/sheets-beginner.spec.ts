@@ -49,7 +49,7 @@ for(const width of [1440,390])test(`new learner follows one formula at a time at
  await extra.locator('summary').click();await expect(extra.locator('code')).toContainText('XLOOKUP')
  await extra.locator('summary').click()
  await page.screenshot({path:`/tmp/google-sheet-beginner-${width}.png`,fullPage:false})
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect.poll(()=>progress.get('sheets-05')?.completed).toBe(true)
  await expect(page.getByRole('heading',{level:1})).toHaveText(sheetsLessons[5].title)

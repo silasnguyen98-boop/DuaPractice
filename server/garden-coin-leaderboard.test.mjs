@@ -14,23 +14,27 @@ test('harvest and study rewards add wallet DUA, while purchases preserve coin ac
  try{
   const user=signIn(store,'grower'),other=signIn(store,'learner'),engine=createGarden(store.db,catalog)
   let now=Date.parse('2026-10-21T12:00:00+07:00')
-  const act=body=>engine.action(user.id,{...body,version:engine.sync(user.id,now).version},now)
+  const act=body=>engine.action(user.id,{...body,catalogVersion:2,version:engine.sync(user.id,now).version},now)
   act({type:'plant',plot:0,flower:'daisy'})
   for(let i=0;i<4;i++)act({type:'water',plot:0})
   const version=engine.sync(user.id,now).version
-  const harvest={type:'harvest',plot:0,version}
-  assert.equal(engine.action(user.id,harvest,now).coins,18)
+  const harvest={type:'harvest',plot:0,catalogVersion:2,version}
+  assert.equal(engine.action(user.id,harvest,now).coins,902)
   assert.throws(()=>engine.action(user.id,harvest,now),/thay đổi/)
-  assert.equal(act({type:'buy-seed',flower:'daisy'}).coins,10)
-  assert.equal(earned(store,user.id),18)
-  assert.equal(earned(store,user.id),18)
-  for(let i=0;i<3;i++){
+  assert.equal(act({type:'buy-seed',flower:'daisy'}).coins,402)
+  assert.equal(earned(store,user.id),902)
+  assert.equal(earned(store,user.id),902)
+  for(let i=0;i<6;i++){
+   if(!engine.sync(user.id,now).seeds.daisy)act({type:'buy-seed',flower:'daisy'})
    act({type:'plant',plot:0,flower:'daisy'});now+=300000
    act({type:'harvest',plot:0})
   }
-  assert.equal(act({type:'buy-decoration',decoration:'butterfly'}).coins,39)
-  assert.equal(act({type:'expand'}).coins,9)
-  assert.equal(earned(store,user.id),72)
+  const funded=engine.sync(user.id,now);funded.coins+=30000
+  store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(funded),user.id)
+  store.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(user.id,'test-budget',30000,now)
+  assert.equal(act({type:'buy-decoration',decoration:'butterfly'}).coins,4314+30000-8000)
+  assert.equal(act({type:'expand'}).coins,4314+30000-8000-2500)
+  assert.equal(earned(store,user.id),6314+30000)
   assert.equal(store.leaderboard(other.id).currentUser.rank,1)
   // A genuine study milestone is awarded by the existing reward engine once.
   store.db.prepare('INSERT INTO garden_study_days VALUES(?,?,?)').run(other.id,'2026-10-21',1800)
@@ -53,16 +57,16 @@ test('legacy wallet balance is preserved in the coin ledger once, independently 
  let store=createStore(path)
  try{
   const user=signIn(store,'legacy'),state=store.garden(user.id)
-  state.coins=37
+  state.coins=537
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),user.id)
   store.db.exec('DROP TABLE garden_coin_events')
   store.close();store=createStore(path)
-  assert.equal(earned(store,user.id),37)
+  assert.equal(earned(store,user.id),537)
   assert.equal(store.leaderboard(user.id).currentUser.points,0)
-  store.gardenAction(user.id,{type:'buy-seed',flower:'daisy',version:store.garden(user.id).version})
+  store.gardenAction(user.id,{type:'buy-seed',flower:'daisy',catalogVersion:2,version:store.garden(user.id).version})
   store.close();store=createStore(path)
-  assert.equal(store.garden(user.id).coins,29)
-  assert.equal(earned(store,user.id),37)
+  assert.equal(store.garden(user.id).coins,37)
+  assert.equal(earned(store,user.id),537)
   assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM garden_coin_events WHERE event='opening'").get().n,1)
  }finally{store.close();rmSync(dir,{recursive:true,force:true})}
 })

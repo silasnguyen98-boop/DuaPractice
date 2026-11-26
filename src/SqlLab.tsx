@@ -1,3 +1,5 @@
+import PracticeTestDetails from './PracticeTestDetails'
+import AnswerReveal from './AnswerReveal'
 import PracticeReadingTabs from './PracticeReadingTabs'
 import {getBankingCourse} from './sqlBankingCourses'
 import './PracticeProblem.css'
@@ -24,7 +26,9 @@ import {sqlTableHelp,sqlColumnHelp,explainBasicSqlError} from './sqlBeginnerHelp
 import './SqlBeginnerGuide.css'
 import { useLearningProgress, initialLesson } from './LearningProgress'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, CirclePlay, ChevronDown, Database, LoaderCircle, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, CirclePlay, ChevronDown, Database, LoaderCircle, RotateCcw } from 'lucide-react'
+import SqlEnginePicker,{sqlEngineNames,type SqlEngine} from './SqlEnginePicker'
+import {practiceSupportsDialects,practiceDialectAnswer} from './sqlPracticeDialect'
 import PythonEditor from './PythonEditor'
 import type { LearningRoute } from './routeModel'
 import { useAuth } from './authState'
@@ -54,8 +58,9 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
   const sqlLessons = banking?banking.lessons:credit?sqlCreditLessons:retailBanking?sqlRetailBankingLessons:product?sqlProductLessons:marketing?sqlMarketingLessons:advanced ? sqlAdvancedLessons : basicLessons
   const sqlTracks = banking?banking.tracks:credit?sqlCreditTracks:retailBanking?sqlRetailBankingTracks:product?sqlProductTracks:marketing?sqlMarketingTracks:advanced ? sqlAdvancedTracks : basicTracks
   const title = banking?banking.title:credit?sqlCreditTitle:retailBanking?sqlRetailBankingTitle:product?sqlProductTitle:marketing?sqlMarketingTitle:advanced ? 'Thực chiến SQL nâng cao' : sqlBasicPracticeTitle
-  const engine = advanced ? 'SQL Server' : 'SQLite'
   const [activeId, setActiveId] = useState(() => initialLesson(course, sqlLessons, entries))
+  const [dialectChoices,setDialectChoices]=useState<Partial<Record<string,SqlEngine>>>({})
+  const [dialectDrafts,setDialectDrafts]=useState<Record<string,string>>({})
   const [solutions, setSolutions] = useState<Record<string, string>>(() => Object.fromEntries(entries.filter(entry => entry.course === course && typeof entry.code === 'string').map(entry => [entry.lesson, entry.code as string])))
   const [completed, setCompleted] = useState<string[]>(() => entries.filter(entry => entry.course === course && entry.completed).map(entry => entry.lesson))
   const [result, setResult] = useState<SqlResult | null>(null)
@@ -64,7 +69,6 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<'run' | 'check' | null>(null)
   const [showHint, setShowHint] = useState(false)
-  const [showAnswer, setShowAnswer] = useState(false)
   const lesson = sqlLessons.find((item) => item.id === activeId) ?? sqlLessons[0]
   const track = sqlTracks.find((item) => item.id === lesson.track) ?? sqlTracks[0]
   const dataset = getSqlDataset(lesson)
@@ -73,7 +77,13 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
   const schema = getSqlSchema(lesson)
   const tableDictionary=(banking?banking.schema:credit?creditSchema:retailBanking?retailBankingSchema:product?productSchema:marketing?marketingSchema:null)?.tables
   const dataConventions=dataset.units.split(/(?<=[.!?])\s+(?=[\p{L}_])/u).filter(Boolean)
-  const code = solutions[activeId] ?? lesson.starter
+  const canChooseEngine=!advanced&&practiceSupportsDialects(lesson.id)
+  const selectedEngine:SqlEngine=advanced?'sqlserver':canChooseEngine?dialectChoices[activeId]??'sqlite':'sqlite'
+  const remoteDialect=canChooseEngine&&selectedEngine!=='sqlite'
+  const engine=sqlEngineNames[selectedEngine]
+  const draftKey=activeId+':'+selectedEngine
+  const starter=remoteDialect?lesson.starter.split('\n').filter(line=>!line.trim().startsWith('--')).join('\n'):lesson.starter
+  const code=remoteDialect?dialectDrafts[draftKey]??starter:solutions[activeId]??starter
   const latestSql=useRef({activeId,code})
   useEffect(()=>{latestSql.current={activeId,code}},[activeId,code])
   const done = sqlLessons.filter((item) => completed.includes(item.id)).length
@@ -86,9 +96,21 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
   function clearResult() { setPlans([]); setResult(null); setTests(null); setError('') }
   function changeLesson(id: string) {
     if (busy) return
-    setActiveId(id); clearResult(); setShowHint(false); setShowAnswer(false)
+    setActiveId(id); clearResult(); setShowHint(false)
   }
-  function updateCode(value: string) { saveProgress({ course, lesson: activeId, code: value, completed: completed.includes(activeId) }); setSolutions((current) => ({ ...current, [activeId]: value })); clearResult() }
+  function chooseEngine(next:SqlEngine) {
+    if(!canChooseEngine||busy||executionPending.current)return
+    setDialectChoices(current=>({...current,[activeId]:next}))
+    clearResult()
+  }
+  function updateCode(value: string) {
+    if(remoteDialect)setDialectDrafts(current=>({...current,[draftKey]:value}))
+    else {
+      saveProgress({ course, lesson: activeId, code: value, completed: completed.includes(activeId) })
+      setSolutions(current=>({...current,[activeId]:value}))
+    }
+    clearResult()
+  }
   async function run(check: boolean) {
     if (busy || executionPending.current) return
     executionPending.current = true
@@ -96,9 +118,16 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
     setBusy(check ? 'check' : 'run'); clearResult()
     try {
       const {executeSql}=await import('./sqlRuntime')
-      const response = await executeSql(code, lesson, check)
+      const response=remoteDialect?await (async()=>{
+        const r=await fetch('/api/practice/sql-dialect/execute',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine:selectedEngine,lessonId:lesson.id,code,check}),
+        })
+        const response=await r.json()
+        if(!r.ok)throw new Error(response.error??'Không chạy được truy vấn.')
+        return response as Awaited<ReturnType<typeof executeSql>>
+      })():await executeSql(code,lesson,check)
       setResult(response.result); setTests(response.tests); setPlans(response.plans ?? [])
-      if (check && response.tests?.length && response.tests.every((test) => test.passed)) { setCompleted((current) => current.includes(lesson.id) ? current : [...current, lesson.id]); saveProgress({ course, lesson: lesson.id, code, completed: true }) }
+      if (check && response.tests?.length && response.tests.every((test) => test.passed)) { setCompleted((current) => current.includes(lesson.id) ? current : [...current, lesson.id]); saveProgress({ course, lesson: lesson.id, ...(!remoteDialect&&{code}), completed: true }) }
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)) } finally { executionPending.current = false; setBusy(null) }
   }
   function LessonButton({ item }: { item: SqlLesson }) {
@@ -134,19 +163,19 @@ export default function SqlLab({ onLanguage, onSection, bankingCourse,advanced: 
 
 
         </section>
-        <section className="practice-reading-panel" id="sql-reading-guide-panel" role="tabpanel" aria-labelledby="sql-reading-guide-tab" hidden={!showHint}><div className="hint-content">{!advanced&&<SqlBeginnerHints lesson={lesson}/>}{!caseStudy&&<details className="sql-dialect-note"><summary>{advanced?'Cú pháp dùng trong khóa':'Cách đọc một câu lệnh SQL'}</summary>{advanced?<p>{marketing?'Viết truy vấn T-SQL trên SQL Server với bộ dữ liệu Marketing mô phỏng. Tự xác định bảng và khóa nối. Mỗi lần chạy khôi phục dữ liệu; Kiểm tra bài đối chiếu kết quả trên ba bộ dữ liệu, còn gợi ý và lời giải chỉ mở khi bạn chọn.':'Chạy T-SQL native trên SQL Server Express. Hỗ trợ APPLY, PIVOT, ROLLUP/CUBE, biến, procedure, function và transaction. GO tách batch trong cùng phiên. Mỗi lượt chạy có database riêng; tối đa 1000 dòng mỗi batch, 6 giây mỗi batch và 45 giây tổng thời gian thực thi. Dùng SELECT cuối để trả bảng kết quả. Bộ chấm còn kiểm tra đối tượng và trạng thái được nêu trong đề.'}</p>:<><p>Ví dụ, để xem tên khách hàng trong bảng Customers:</p><pre className="sql-reading-example"><code>SELECT CustomerName FROM Customers;</code></pre><p><code>SELECT CustomerName</code>: chọn cột tên khách hàng.<br/><code>FROM Customers</code>: lấy dữ liệu từ bảng khách hàng.</p><p>Mỗi bài sẽ hướng dẫn thêm phần cần dùng. Bạn chưa cần nhớ hết các câu lệnh ngay từ đầu.</p></>}</details>}{advanced&&<><h3>Kiến thức dùng trong bài</h3><p>{lesson.concept}</p></>}<h3>Gợi ý cho bài này</h3><p>{lesson.hint}</p></div></section>
+        <section className="practice-reading-panel" id="sql-reading-guide-panel" role="tabpanel" aria-labelledby="sql-reading-guide-tab" hidden={!showHint}><div className="hint-content">{!advanced&&(remoteDialect?<p className="sql-dialect-note">{selectedEngine==='sqlserver'?'SQL Server: đặt TOP (n) ngay sau SELECT, rồi dùng ORDER BY để chọn đúng các dòng đầu.':'MySQL: dùng ORDER BY để xếp dòng, rồi đặt LIMIT n ở cuối truy vấn.'}</p>:<SqlBeginnerHints lesson={lesson}/>)}{advanced&&!caseStudy&&<details className="sql-dialect-note"><summary>Cú pháp dùng trong khóa</summary><p>{marketing?'Viết truy vấn T-SQL trên SQL Server với bộ dữ liệu Marketing mô phỏng. Tự xác định bảng và khóa nối. Mỗi lần chạy khôi phục dữ liệu; Kiểm tra bài đối chiếu kết quả trên ba bộ dữ liệu, còn gợi ý và lời giải chỉ mở khi bạn chọn.':'Chạy T-SQL native trên SQL Server Express. Hỗ trợ APPLY, PIVOT, ROLLUP/CUBE, biến, procedure, function và transaction. GO tách batch trong cùng phiên. Mỗi lượt chạy có database riêng; tối đa 1000 dòng mỗi batch, 6 giây mỗi batch và 45 giây tổng thời gian thực thi. Dùng SELECT cuối để trả bảng kết quả. Bộ chấm còn kiểm tra đối tượng và trạng thái được nêu trong đề.'}</p></details>}{advanced&&<><h3>Kiến thức dùng trong bài</h3><p>{lesson.concept}</p></>}{advanced&&<><h3>Gợi ý cho bài này</h3><p>{lesson.hint}</p></>}</div></section>
           <div className="lesson-nav"><button disabled={busy !== null || activeId === sqlLessons[0].id} onClick={() => changeLesson(sqlLessons[sqlLessons.indexOf(lesson) - 1].id)}><ArrowLeft size={15} />Bài trước</button><button disabled={busy !== null || activeId === sqlLessons.at(-1)!.id} onClick={() => changeLesson(sqlLessons[sqlLessons.indexOf(lesson) + 1].id)}>Bài tiếp<ArrowRight size={15} /></button></div>
         </section>
-        <section className="lab-panel" id="sql-practice-editor" aria-label="Trình soạn thảo SQL">{!advanced && <div className="sql-editor-start"><strong>Viết SQL của bạn</strong><p>“Chạy truy vấn” để xem dữ liệu trả về. “Kiểm tra bài” để biết bài làm đã đúng yêu cầu chưa.</p></div>}<div className="editor-toolbar"><div className="file-tab"><span className="python-file-icon">SQL</span><span>query.sql</span></div><div className="editor-actions">{caseStudy&&<button className="sql-format-button" disabled={busy!==null||formatting} onClick={async()=>{setFormatError('');setFormatting(true);try{const {format}=await import('sql-formatter');if(latestSql.current.activeId!==activeId||latestSql.current.code!==code)return;updateCode(format(code,{language:'transactsql',tabWidth:4}));}catch{setFormatError('Chưa định dạng được SQL. Hãy kiểm tra dấu ngoặc, chuỗi và cú pháp rồi thử lại.')}finally{setFormatting(false)}}}>{formatting?'Đang định dạng…':'Định dạng SQL'}</button>}<button className="icon-button" title="Khôi phục SQL mẫu" aria-label="Khôi phục SQL mẫu" disabled={busy !== null} onClick={() => updateCode(lesson.starter)}><RotateCcw size={15} /></button><span className="language-tag">{engine}</span></div></div><PythonEditor key={activeId} resizable language="sql" sqlDialect={lesson.engine === 'sqlserver' ? 'sqlserver' : 'sqlite'} schema={schema} value={code} onChange={updateCode} onRun={() => void run(false)} />{caseStudy&&formatError&&<p className="sql-format-error" role="status">{formatError}</p>}<div className="editor-tips">Ctrl + Space: gợi ý bảng, cột và từ khóa · Ctrl/Cmd + Enter: chạy</div><div className="editor-footer"><span className="runtime-status"><span className="runtime-ready" />Dữ liệu được khôi phục mỗi lần chạy</span><span>{engine}</span></div>
-          <div className="run-actions"><button className="run-button" disabled={busy !== null} onClick={() => void run(false)}><CirclePlay size={16} />{busy === 'run' ? 'Đang chạy...' : 'Chạy truy vấn'}</button><button className="check-button" disabled={busy !== null} onClick={() => void run(true)}>{busy === 'check' ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{busy === 'check' ? 'Đang chấm...' : 'Kiểm tra bài'}</button><button className="check-button" aria-expanded={showAnswer} aria-controls="sql-answer" onClick={async () => { if (await requireAccess('view-answer')) setShowAnswer(!showAnswer) }}><BookOpen size={16} />{showAnswer ? 'Ẩn đáp án' : 'Xem đáp án'}</button></div>
+        <section className="lab-panel" id="sql-practice-editor" aria-label="Trình soạn thảo SQL">{!advanced && <div className="sql-editor-start"><strong>Viết SQL của bạn</strong><p>“Chạy truy vấn” để xem dữ liệu trả về. “Kiểm tra bài” để biết bài làm đã đúng yêu cầu chưa.</p></div>}<div className="editor-toolbar"><div className="file-tab"><span className="python-file-icon">SQL</span><span>query.sql</span></div><div className="editor-actions">{caseStudy&&<button className="sql-format-button" disabled={busy!==null||formatting} onClick={async()=>{setFormatError('');setFormatting(true);try{const {format}=await import('sql-formatter');if(latestSql.current.activeId!==activeId||latestSql.current.code!==code)return;updateCode(format(code,{language:'transactsql',tabWidth:4}));}catch{setFormatError('Chưa định dạng được SQL. Hãy kiểm tra dấu ngoặc, chuỗi và cú pháp rồi thử lại.')}finally{setFormatting(false)}}}>{formatting?'Đang định dạng…':'Định dạng SQL'}</button>}<button className="icon-button" title="Khôi phục SQL mẫu" aria-label="Khôi phục SQL mẫu" disabled={busy !== null} onClick={() => updateCode(starter)}><RotateCcw size={15} /></button>{canChooseEngine ? <SqlEnginePicker engine={selectedEngine} onChange={chooseEngine} disabled={busy!==null}/> : <span className="language-tag">{engine}</span>}</div></div><PythonEditor key={draftKey} resizable language="sql" sqlDialect={selectedEngine} schema={schema} value={code} onChange={updateCode} onRun={() => void run(false)} />{caseStudy&&formatError&&<p className="sql-format-error" role="status">{formatError}</p>}<div className="editor-tips">Ctrl + Space: gợi ý bảng, cột và từ khóa · Ctrl/Cmd + Enter: chạy</div><div className="editor-footer"><span className="runtime-status"><span className="runtime-ready" />Dữ liệu được khôi phục mỗi lần chạy</span><span>{engine}</span></div>
+          <div className="run-actions"><button className="run-button" disabled={busy !== null} onClick={() => void run(false)}><CirclePlay size={16} />{busy === 'run' ? 'Đang chạy...' : 'Chạy truy vấn'}</button><button className="check-button" disabled={busy !== null} onClick={() => void run(true)}>{busy === 'check' ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{busy === 'check' ? 'Đang chấm...' : 'Kiểm tra bài'}</button>
 
-          {showAnswer && <section className="answer-panel" id="sql-answer" aria-label="Đáp án SQL"><div className="answer-heading"><BookOpen size={15} /><strong>Đáp án · {lesson.title}</strong></div><PythonEditor key={`answer-${activeId}`} language="sql" sqlDialect={lesson.engine === 'sqlserver' ? 'sqlserver' : 'sqlite'} schema={schema} value={lesson.answer} readOnly /></section>}
-          <section className="output-panel"><div className="output-header"><div className="output-title"><Database size={15} /><span>Kết quả truy vấn</span>{result && <span>{result.values.length} dòng</span>}</div><span className="output-ready">{busy ? 'Đang xử lý...' : 'RESULT'}</span></div>{error ? <pre className="output-content output-error" role="alert">{advanced && /syntax/i.test(error) && code.includes(String.fromCharCode(96)) ? 'SQL Server không dùng dấu backtick (`) để bao tên cột. Hãy đổi sang dấu ngoặc vuông, ví dụ e.[EmployeeID], rồi chạy lại. Chi tiết: '+error : advanced?error:explainBasicSqlError(error)}</pre> : result ? <div className="dataset-block sql-result"><ResultTable result={result} /></div> : <p className="output-content output-placeholder">Chạy truy vấn để xem bảng kết quả.</p>}</section>
+          <AnswerReveal<SqlLesson> course={course} lesson={activeId}>{answer=><section className="answer-panel" id="sql-answer" aria-label="Đáp án SQL"><div className="answer-heading"><BookOpen size={15}/><strong>Đáp án · {lesson.title}</strong></div><PythonEditor key={`answer-${draftKey}`} language="sql" sqlDialect={selectedEngine} schema={schema} value={remoteDialect?practiceDialectAnswer(answer.answer,selectedEngine):answer.answer} readOnly/></section>}</AnswerReveal></div>
+          <section className="output-panel"><div className="output-header"><div className="output-title"><Database size={15} /><span>Kết quả truy vấn</span>{result && <span>{result.values.length} dòng</span>}</div><span className="output-ready">{busy ? 'Đang xử lý...' : 'RESULT'}</span></div>{error ? <pre className="output-content output-error" role="alert">{advanced && /syntax/i.test(error) && code.includes(String.fromCharCode(96)) ? 'SQL Server không dùng dấu backtick (`) để bao tên cột. Hãy đổi sang dấu ngoặc vuông, ví dụ e.[EmployeeID], rồi chạy lại. Chi tiết: '+error : advanced||remoteDialect?error:explainBasicSqlError(error)}</pre> : result ? <div className="dataset-block sql-result"><ResultTable result={result} /></div> : <p className="output-content output-placeholder">Chạy truy vấn để xem bảng kết quả.</p>}</section>
           {plans.map((plan,index) => <SqlExecutionPlan key={index} xml={plan} />)}
-          {tests && <section className="output-panel">{!allPassed && <p className="sql-check-explanation">Bài chưa khớp yêu cầu. Đối chiếu bảng kết quả của bạn với “Kết quả mong muốn”, rồi sửa và kiểm tra lại.{tests.find(test=>!test.passed)?.error && <strong>{tests.find(test=>!test.passed)?.error}</strong>}</p>}<div className="output-header"><div className="output-title">Kết quả kiểm tra<span className={`test-score ${allPassed ? 'score-pass' : 'score-fail'}`}>{tests.filter((test) => test.passed).length}/{tests.length}</span></div></div><p className="sql-check-explanation">Bài làm được chạy trên nhiều bộ dữ liệu để kiểm tra các trường hợp khác nhau. Mỗi mục bên dưới đối chiếu kết quả hoặc một yêu cầu trong đề bài.</p><div className="test-list">{allPassed && <PracticeCompletion key={lesson.id} nextLesson={nextLesson} disabled={busy!==null} onNext={()=>{if(nextLesson)changeLesson(nextLesson.id)}}/>}{tests.map((test, index) => <div className="test-row" key={test.label} title={test.error}><span className={`test-status ${test.passed ? 'passed' : 'failed'}`}>{test.passed ? <Check size={12} /> : <X size={12} />}</span><span>Kiểm tra {index + 1}</span><span className="test-label">{test.label}{!test.passed && test.error && <small style={{display:'block'}}>{test.error}</small>}</span><strong className={test.passed ? 'test-pass-text' : 'test-fail-text'}>{test.passed ? 'Đúng' : 'Chưa đúng'}</strong></div>)}</div></section>}
+          {tests&&<section className={`output-panel practice-check-panel ${allPassed?'is-passed':'needs-review'}`} aria-label="Kết quả kiểm tra"><div className="output-header"><div className="output-title"><span>Kết quả kiểm tra</span><span className={`test-score ${allPassed?'score-pass':'score-fail'}`} aria-label={`${tests.filter(test=>test.passed).length} trên ${tests.length} kiểm tra đạt`}>{tests.filter(test=>test.passed).length}/{tests.length}</span></div></div>{allPassed?<PracticeCompletion key={lesson.id} nextLesson={nextLesson} disabled={busy!==null} onNext={()=>{if(nextLesson)changeLesson(nextLesson.id)}}/>:<p className="sql-check-explanation">Bài chưa khớp yêu cầu. Đối chiếu bảng kết quả của bạn với “Kết quả mong muốn”, rồi sửa và kiểm tra lại.{tests.find(test=>!test.passed)?.error&&<strong>{tests.find(test=>!test.passed)?.error}</strong>}</p>}<PracticeTestDetails key={lesson.id} tests={tests}/></section>}
           <div className="lab-footnote">{syncStatus}{syncStatus.startsWith('Chưa') && <button onClick={retrySync}>Thử đồng bộ lại</button>}</div>
         </section>
-      </div><footer className="statusbar"><span><span className="status-dot" />DataLab · Python & SQL</span><span>{advanced ? 'SQL Server · dữ liệu tạm riêng từng lượt chạy' : 'SQLite trên trình duyệt'}</span></footer>
+      </div><footer className="statusbar"><span><span className="status-dot" />DataLab · Python & SQL</span><span>{advanced ? 'SQL Server · dữ liệu tạm riêng từng lượt chạy' : remoteDialect ? `${engine} · dữ liệu mẫu` : 'SQLite trên trình duyệt'}</span></footer>
     </main>
   </div>
 }

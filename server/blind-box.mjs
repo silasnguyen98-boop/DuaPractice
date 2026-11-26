@@ -1,0 +1,98 @@
+import {isDuaCharacter} from '../shared/data-outfits.mjs'
+import {readFileSync} from 'node:fs'
+import {randomInt,randomUUID} from 'node:crypto'
+export const blindBoxCatalog=JSON.parse(readFileSync(new URL('../src/blindBoxCatalog.json',import.meta.url),'utf8'))
+export const duaStarterCatalog=JSON.parse(readFileSync(new URL('../src/duaStarterCatalog.json',import.meta.url),'utf8'))
+export const blindBoxSeries=JSON.parse(readFileSync(new URL('../src/blindBoxSeries.json',import.meta.url),'utf8'))
+export const cafeCompanionSlot = species => isDuaCharacter(species) ? 'cafeCharacter' : 'cafePet'
+
+export function withCafeCompanions(previous, selected) {
+ const line = {cafeCharacter:previous?.cafeCharacter,cafePet:previous?.cafePet}
+ if(previous?.species) line[cafeCompanionSlot(previous.species)] = {species:previous.species,name:previous.name,cardId:previous.cardId}
+ line[cafeCompanionSlot(selected.species)] = {species:selected.species,name:selected.name,cardId:selected.cardId}
+ return {...selected,...line,outfits:previous?.outfits}
+}
+
+export function pickBlindBox(roll=randomInt(100),series='friends'){
+ if(!Number.isInteger(roll)||roll<0||roll>=100)throw Error('Invalid blind box roll')
+ let upper=0
+ const cards=blindBoxCatalog.filter(card=>(card.series??'friends')===series);if(cards.reduce((n,c)=>n+c.chance,0)!==100)throw Error('Invalid blind box series');return cards.find(card=>roll<(upper+=card.chance)).id
+}
+export function createBlindBox(db,{charge,companion,snapshot,fail}){
+ db.exec(`CREATE TABLE IF NOT EXISTS blind_box_pulls(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,species TEXT NOT NULL,price INTEGER NOT NULL,created_at INTEGER NOT NULL,UNIQUE(user_id,request_id))`)
+ db.exec(`CREATE TABLE IF NOT EXISTS starter_pets(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,id TEXT NOT NULL UNIQUE,created_at INTEGER NOT NULL)`)
+ if(!db.prepare('PRAGMA table_info(starter_pets)').all().some(c=>c.name==='species'))db.exec("ALTER TABLE starter_pets ADD COLUMN species TEXT NOT NULL DEFAULT 'sprout'")
+ if(!db.prepare('PRAGMA table_info(blind_box_pulls)').all().some(c=>c.name==='product_id'))db.exec("ALTER TABLE blind_box_pulls ADD COLUMN product_id TEXT NOT NULL DEFAULT 'mystery-egg'")
+ db.exec(`CREATE TABLE IF NOT EXISTS blind_box_batches(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,product_id TEXT NOT NULL,pulls TEXT NOT NULL,PRIMARY KEY(user_id,request_id))`)
+ if(!db.prepare('PRAGMA table_info(blind_box_pulls)').all().some(c=>c.name==='after_bank_merge'))db.exec('ALTER TABLE blind_box_pulls ADD COLUMN after_bank_merge INTEGER NOT NULL DEFAULT 0')
+ const starter=userId=>{const r=db.prepare('SELECT id,species,created_at AS createdAt FROM starter_pets WHERE user_id=?').get(userId);return r?[{...r,price:0,starter:true}]:[]}
+ const collection=userId=>db.prepare('SELECT id,species,price,created_at AS createdAt,after_bank_merge AS afterBankMerge FROM blind_box_pulls WHERE user_id=? ORDER BY created_at DESC,rowid DESC').all(userId).concat(starter(userId))
+ const equip=(userId,card)=>{
+  const previous=companion(userId)
+  const state=withCafeCompanions(previous,{name:card.species==='sprout'?'Mầm Nhỏ':isDuaCharacter(card.species)?'Dứa':blindBoxCatalog.find(c=>c.id===card.species).name,species:card.species,careDays:3,lastCareDay:null,hidden:previous?.hidden??false,resting:false,createdAt:card.createdAt,cardId:card.id})
+  db.prepare('INSERT INTO learning_companions(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(userId,JSON.stringify(state))
+ }
+ return {collection,equip,
+  claimStarter(user,body,now=Date.now()){
+   db.exec('BEGIN IMMEDIATE')
+   try{
+    const account=db.prepare('SELECT disabled FROM users WHERE id=?').get(user.id)
+    if(!account||account.disabled)fail(403,'Tài khoản không khả dụng.')
+    let card=starter(user.id)[0]
+    const autoFor=body?.feature
+    if(autoFor){
+     if(!['cafe','bank','outfit','garden'].includes(autoFor))fail(400,'Tính năng nhận bé không hợp lệ.')
+     const active=companion(user.id),owned=collection(user.id)
+     const eligible=autoFor==='outfit'?item=>isDuaCharacter(item.species):item=>!!item.species
+     const existing=owned.find(eligible)
+     if(eligible(active??{})||existing||card){
+      if((autoFor==='cafe'||autoFor==='garden')&&!active?.species)equip(user.id,existing??card)
+      db.exec('COMMIT');return snapshot(user)
+     }
+    }
+    if(!autoFor&&body?.species&&!duaStarterCatalog.starters.some(pet=>pet.id===body.species))fail(400,'Chọn một bộ trang phục khởi đầu.')
+    if(!autoFor&&!card&&body?.species&&collection(user.id).some(item=>isDuaCharacter(item.species))){
+     db.exec('COMMIT');return snapshot(user)
+    }
+    const newChoice=!autoFor&&!card&&Boolean(body?.species)
+    if(!card){
+     const species=autoFor?'data-starter-lime':body?.species??'sprout'
+     if(species!=='sprout'&&!duaStarterCatalog.starters.some(pet=>pet.id===species))fail(400,'Chọn một trong hai bé Dứa khởi đầu.')
+     card={id:randomUUID(),species,createdAt:now}
+     db.prepare('INSERT INTO starter_pets(user_id,id,created_at,species) VALUES(?,?,?,?)').run(user.id,card.id,now,species)
+    }
+    if(newChoice||!companion(user.id)?.species)equip(user.id,card)
+    db.exec('COMMIT');return snapshot(user)
+   }catch(e){db.exec('ROLLBACK');throw e}
+  },
+  buy(user,body,product,now){
+   const quantity=body.quantity??1
+   if(!Number.isInteger(quantity)||![1,10].includes(quantity))fail(400,'Mỗi lần chỉ được xé 1 hoặc 10 túi.')
+   if(typeof body.requestId!=='string'||!/^[A-Za-z0-9_-]{16,80}$/.test(body.requestId))fail(400,'Yêu cầu mở túi không hợp lệ. Vui lòng tải lại tiệm.')
+   db.exec('BEGIN IMMEDIATE')
+   try{
+    const account=db.prepare('SELECT disabled FROM users WHERE id=?').get(user.id)
+    if(!account||account.disabled)fail(403,'Tài khoản không khả dụng.')
+    const batch=db.prepare('SELECT product_id AS productId,pulls FROM blind_box_batches WHERE user_id=? AND request_id=?').get(user.id,body.requestId)
+    if(batch){const pulls=JSON.parse(batch.pulls);if(batch.productId!==product.id)fail(409,'Mã xé túi đã dùng cho bộ khác.');if(pulls.length!==quantity)fail(409,'Mã xé túi đã dùng cho số lượng khác.');db.exec('COMMIT');return {...snapshot(user),pull:pulls[0],pulls,alreadyPurchased:true}}
+    const previous=db.prepare('SELECT id,species,price,product_id AS productId,created_at AS createdAt FROM blind_box_pulls WHERE user_id=? AND request_id=?').get(user.id,body.requestId)
+    if(previous){if(quantity!==1)fail(409,'Mã xé túi đã dùng cho số lượng khác.');if(previous.productId!==product.id)fail(409,'Mã xé túi đã dùng cho bộ khác.');db.exec('COMMIT');return {...snapshot(user),pull:previous,alreadyPurchased:true}}
+    if(!product.enabled||!Number.isSafeInteger(product.price)||product.price<1)fail(400,'Túi mù chưa mở bán.')
+    if(body.expectedPrice!==product.price)fail(409,'Giá sản phẩm vừa thay đổi. Tải lại cửa hàng trước khi đổi.')
+    const series=Object.keys(blindBoxSeries).find(key=>blindBoxSeries[key].productId===product.id)
+    if(!series)fail(400,'Không tìm thấy bộ sưu tập của túi mù.')
+    const pulls=[];let garden
+    for(let i=0;i<quantity;i++){
+     const card={id:randomUUID(),species:pickBlindBox(undefined,series),price:product.price,createdAt:now}
+     garden=charge(user,product,card.id,now)
+     db.prepare('INSERT INTO blind_box_pulls(id,user_id,request_id,species,price,created_at,product_id,after_bank_merge) VALUES(?,?,?,?,?,?,?,1)').run(card.id,user.id,i===0?body.requestId:`${body.requestId}:${i}`,card.species,card.price,now,product.id)
+     if(series!=='data'&&!companion(user.id)?.species)equip(user.id,card)
+     pulls.push(card)
+    }
+    db.prepare('INSERT INTO blind_box_batches VALUES(?,?,?,?)').run(user.id,body.requestId,product.id,JSON.stringify(pulls))
+    db.exec('COMMIT');return {...snapshot(user),garden,pull:pulls[0],pulls,alreadyPurchased:false}
+   }catch(error){db.exec('ROLLBACK');throw error}
+  },
+  select(user,id){const card=collection(user.id).find(c=>c.id===id);if(!card)fail(404,'Bạn chưa sở hữu thẻ này.');if(duaStarterCatalog.outfits.some(item=>item.set===card.species))fail(400,'Mặc bộ này trong Trang phục.');equip(user.id,card);return snapshot(user)}
+ }
+}

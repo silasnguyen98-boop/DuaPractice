@@ -1,3 +1,17 @@
+import {dailyUserMetrics, matchesDailyUserMetricsToken} from './daily-user-metrics.mjs'
+import {createMysqlDialectRunner,dialectLessons,runDialectPractice,validateDialectRequest} from './sql-dialect-runner.mjs'
+import {createSiteAnnouncement} from './site-announcement.mjs'
+import {createLearningPaths} from './learning-paths.mjs'
+import {excelLabs,excelLabCourse,excelLabExercises} from './excel-labs.mjs'
+import {createPetSocial} from './pet-social.mjs'
+import {nextRankingUpdate} from '../shared/ranking-schedule.mjs'
+import {createPetRoom} from './pet-room.mjs'
+import {formatDua} from '../src/duaCurrency.mjs'
+import {handleDailyMissions} from './daily-missions.mjs'
+import {createAnswerAccess,answerPrice} from './answer-access.mjs'
+import {redactSolutions,solutionEdit} from './answer-content-policy.mjs'
+import {handleTeamBattles} from './team-battles.mjs'
+import {createAdminRegistrations} from './admin-registrations.mjs'
 import {createLessonStudy} from './lesson-study.mjs'
 import {createLessonFeedback} from './lesson-feedback.mjs'
 import {createFeedbackRewards} from './feedback-rewards.mjs'
@@ -65,16 +79,23 @@ async function readJson(request, limit = 2048) {
   return JSON.parse(body || '{}')
 }
 export function createAuthServer({ origin, store, provider, configured = true, sessionDuration = 30 * 86400000, log = console, advancedRunner = createAdvancedRunner(), arena = createArena(store.db) }) {
+  const petRoom=createPetRoom(store.db)
   const worldChat=createWorldChat(store.db)
+  const petSocial=createPetSocial(store.db,{resolvePeer:petRoom.resolvePeer,notify:ids=>{try{worldChat.notifyPrivate(ids)}finally{petRoom.notifySocial(ids)}}})
   const inbox=createInbox(store.db)
   const feedbackRewards=createFeedbackRewards(store.db)
+  const learningPaths=createLearningPaths(store)
   const handleArena = createArenaHandler(arena)
   const lessonContent = createLessonContent(store.db)
+  const answerAccess=createAnswerAccess(store.db,{apply:(course,lessons)=>lessonContent.apply(course,lessons),hasAccess:(user,course)=>user.role==='admin'||(!isAdminOnlyCourse(course)&&store.hasCourseAccess(user,course)&&(!requiresProAccount(course)||hasCourseTier(user.role,course)||store.promoCodes.hasCourseAccess(user.id,course)))})
   const lessonFeedback = createLessonFeedback(store.db)
+  const adminRegistrations = createAdminRegistrations(store)
   const lessonStudy = createLessonStudy(store.db)
   const appUrl = new URL(origin)
   if (appUrl.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(appUrl.hostname)) throw new Error('APP_ORIGIN must use HTTPS')
   origin = appUrl.origin
+  const mysqlDialect=createMysqlDialectRunner()
+  const siteAnnouncement=createSiteAnnouncement(store.db)
   const pushNotifications=createPushNotifications({db:store.db,origin,log})
   const secure = appUrl.protocol === 'https:'
   const sessionName = secure ? '__Host-datalab_session' : 'datalab_session'
@@ -92,11 +113,61 @@ export function createAuthServer({ origin, store, provider, configured = true, s
     const url = new URL(request.url, origin)
     const jar = cookies(request)
     try {
+      if (request.method === 'GET' && url.pathname === '/api/reports/daily-user-metrics') {
+        const token = process.env.DAILY_USER_METRICS_TOKEN
+        if (!token) return json(response, 404, { error: 'Report unavailable.' })
+        if (!matchesDailyUserMetricsToken(request.headers.authorization, token)) {
+          return json(response, 401, { error: 'Invalid report token.' })
+        }
+        return json(response, 200, { rows: dailyUserMetrics(store.db) })
+      }
+      if (request.method === 'GET' && url.pathname === '/api/dashboard/daily-user-metrics') {
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response, 401, { error: 'Vui lòng đăng nhập để xem báo cáo.' })
+        if (user.role !== 'admin' && !user.isMod) {
+          return json(response, 403, { error: 'Chỉ Admin và Mod được xem báo cáo.' })
+        }
+        return json(response, 200, { rows: dailyUserMetrics(store.db) })
+      }
+      if (url.pathname === '/api/site-announcement' || url.pathname === '/api/admin/site-announcement') {
+        const admin = url.pathname.startsWith('/api/admin/')
+        return await siteAnnouncement({request,response,admin,user:admin ? store.session(jar[sessionName]) : null,origin,json,readJson})
+      }
+      const excelLabMatch=/^\/api\/learning\/excel-labs\/([a-z-]+)$/.exec(url.pathname)
+      if(excelLabMatch){
+        const user=store.session(jar[sessionName])
+        if(!user)return json(response,401,{error:'Vui lòng đăng nhập.'})
+        if(excelLabMatch[1]==='python-excel'&&user.role!=='admin')return json(response,403,{error:'Lớp này chỉ dành cho quản trị viên.'})
+        if(request.method!=='GET')return json(response,405,{error:'Phương thức không hợp lệ.'})
+        const course=excelLabs.get(excelLabMatch[1])
+        return course?json(response,200,{course}):json(response,404,{error:'Không tìm thấy lớp học.'})
+      }
+      if(['/api/learning/answers','/api/learning/answer-check'].includes(url.pathname)){
+        const user=store.session(jar[sessionName])
+        if(!user)return json(response,401,{error:'Vui lòng đăng nhập để mở lời giải.'})
+        try{
+          if(request.method==='GET'&&url.pathname==='/api/learning/answers'){
+            const result=answerAccess.view(user.id,url.searchParams.get('course'),url.searchParams.get('lesson'))
+            if(url.searchParams.get('status')==='1'){const {content,...status}=result;return json(response,200,status)}
+            return json(response,200,result)
+          }
+          if(request.method!=='POST')return json(response,405,{error:'Phương thức không hợp lệ.'})
+          if(request.headers.origin!==origin||!['same-origin','none',undefined].includes(request.headers['sec-fetch-site']))return json(response,403,{error:'Yêu cầu không hợp lệ.'})
+          let body;try{body=await readJson(request,4000)}catch{return json(response,400,{error:'Dữ liệu không hợp lệ.'})}
+          if(url.pathname==='/api/learning/answer-check')return json(response,200,answerAccess.check(user.id,body??{}))
+          return json(response,200,answerAccess.purchase(user.id,body?.course,body?.lesson,body?.confirmed,Date.now(),body?.expectedPrice??null))
+        }catch(e){if(e.status)return json(response,e.status,{error:e.message});throw e}
+      }
+      if(url.pathname==='/api/learning/daily-missions'||url.pathname.startsWith('/api/learning/daily-missions/'))return await handleDailyMissions({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson})
+      if(url.pathname==='/api/team-battles'||url.pathname.startsWith('/api/team-battles/')||(url.pathname==='/api/admin/team-battles'||url.pathname.startsWith('/api/admin/team-battles/')))return await handleTeamBattles({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson})
       if(url.pathname==='/api/push'||url.pathname.startsWith('/api/push/'))return await pushNotifications.handle({request,response,url,user:store.session(jar[sessionName]),sessionToken:jar[sessionName],json,readJson})
       if(url.pathname==='/api/learning/lesson-study')return await lessonStudy.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson,hasAccess:course=>{const current=store.session(jar[sessionName]);return current&&(current.role==='admin'||(!isAdminOnlyCourse(course)&&store.hasCourseAccess(current,course)&&(!requiresProAccount(course)||hasCourseTier(current.role,course)||store.promoCodes.hasCourseAccess(current.id,course))))}})
+      if(url.pathname==='/api/admin/registrations')return await adminRegistrations.handle({request,response,url,user:store.session(jar[sessionName]),sessionUser:()=>store.session(jar[sessionName]),origin,json,readJson})
       if(['/api/learning/lesson-feedback','/api/admin/lesson-feedback'].includes(url.pathname))return await lessonFeedback.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson})
       if(url.pathname==='/api/admin/feedback-rewards')return await feedbackRewards.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson})
       if(url.pathname==='/api/inbox'||url.pathname.startsWith('/api/inbox/'))return await inbox.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson})
+      if(url.pathname==='/api/pet-social'||url.pathname.startsWith('/api/pet-social/'))return await petSocial.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson})
+      if(url.pathname==='/api/pet-room'||url.pathname.startsWith('/api/pet-room/'))return await petRoom.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson,sessionUser:()=>store.session(jar[sessionName])})
       if(url.pathname.startsWith('/api/world-chat/'))return await worldChat.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson,sessionUser:()=>store.session(jar[sessionName])})
       if(url.pathname==='/api/learning/activity'){
         if(request.method!=='GET')return json(response,405,{error:'Phương thức không hợp lệ.'})
@@ -114,7 +185,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
           if(admin&&!course)return json(response,200,{courses:lessonContent.courses()})
           if(!lessonContent.has(course))return json(response,404,{error:'Không tìm thấy lớp học.'})
           if(!admin&&user.role!=='admin'&&((isAdminOnlyCourse(course))||!store.hasCourseAccess(user,course)||(requiresProAccount(course)&&!hasCourseTier(user.role,course)&&!store.promoCodes.hasCourseAccess(user.id,course))))return json(response,403,{error:'Bạn chưa có quyền học lớp này.'})
-          return json(response,200,admin?lessonContent.read(course):{edits:lessonContent.changes(course)})
+          return json(response,200,admin?lessonContent.read(course):{edits:lessonContent.changes(course).map(edit=>({...edit,changes:edit.changes.filter(change=>!solutionEdit(change.path))}))})
         }
         if(admin&&request.method==='PUT'){
           if(request.headers.origin!==origin||(request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site'])))return json(response,403,{error:'Nguồn yêu cầu không hợp lệ.'})
@@ -127,8 +198,9 @@ export function createAuthServer({ origin, store, provider, configured = true, s
       }
 
       if((url.pathname.startsWith('/api/promo-codes/')||url.pathname.startsWith('/api/admin/promo-codes'))&&await handlePromoCodes({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson}))return
-      if(url.pathname==='/api/shop'||url.pathname.startsWith('/api/shop/'))return await handleShop({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson})
+      if(url.pathname==='/api/shop'||url.pathname.startsWith('/api/shop/'))return await handleShop({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson,refreshCompanion:petRoom.refreshCompanion})
       if(url.pathname === '/api/arena' || url.pathname.startsWith('/api/arena/')) return await handleArena({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson,sessionUser:()=>store.session(jar[sessionName])})
+      if(url.pathname==='/api/learning/paths'||url.pathname==='/api/admin/learning-paths'||url.pathname.startsWith('/api/admin/learning-paths/'))return await learningPaths.handle({request,response,url,user:store.session(jar[sessionName]),origin,json,readJson})
       if((url.pathname==='/api/world/events'||url.pathname.startsWith('/api/admin/world-events'))&&await handleWorldEvents({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson}))return
       if((url.pathname==='/api/community-missions'||url.pathname.startsWith('/api/admin/community-missions'))&&await handleCommunityMissions({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson}))return
       if(url.pathname.startsWith('/api/gift-campaigns/')||url.pathname.startsWith('/api/admin/gift-')) {
@@ -244,12 +316,12 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (request.headers.origin !== origin || (request.headers['sec-fetch-site'] && !['same-origin','none'].includes(request.headers['sec-fetch-site']))) return json(response,403,{error:'Yêu cầu không hợp lệ.'})
         return json(response,200,{readThrough:store.readNotifications(user.id)})
       }
-      const notificationView = /^\/api\/notifications\/([a-zA-Z0-9-]{1,100})\/view$/.exec(url.pathname)
+      const notificationView = /^\/api\/notifications\/((?:teacher-day-2026(?::|%3[aA]))?[a-zA-Z0-9-]{1,100})\/view$/.exec(url.pathname)
       if (request.method === 'POST' && notificationView) {
         const user = store.session(jar[sessionName])
         if (!user) return json(response,401,{error:'Vui lòng đăng nhập.'})
         if (request.headers.origin !== origin || (request.headers['sec-fetch-site'] && !['same-origin','none'].includes(request.headers['sec-fetch-site']))) return json(response,403,{error:'Yêu cầu không hợp lệ.'})
-        if (!store.viewNotification(notificationView[1],user.id)) return json(response,404,{error:'Không tìm thấy thông báo.'})
+        if (!store.viewNotification(decodeURIComponent(notificationView[1]),user.id)) return json(response,404,{error:'Không tìm thấy thông báo.'})
         return json(response,200,{ok:true})
       }
       const notificationRoute = /^\/api\/admin\/notifications\/([a-zA-Z0-9-]{1,100})(\/publish)?$/.exec(url.pathname)
@@ -327,11 +399,12 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         const name=url.pathname.split('/').at(-1),course=`theory/${name}`
         if(user.role!=='admin'&&(isAdminOnlyCourse(course)||!store.hasCourseAccess(user,course)))return json(response,403,{error:'Bạn chưa có quyền học lớp này.'})
         const content=JSON.parse(readFileSync(new URL(`./${name}.json`,import.meta.url),'utf8'))
-        return json(response,200,{...content,lessons:lessonContent.apply(`theory/${name}`,content.lessons)})
+        const lessons=lessonContent.apply(`theory/${name}`,content.lessons)
+        return json(response,200,{...content,lessons:user.role==='admin'?lessons:redactSolutions(lessons)})
       }
       if (request.method === 'GET' && url.pathname === '/api/learning/courses') {
         const admin=store.session(jar[sessionName])?.role==='admin'
-        return json(response, 200, { courses: store.publicCourseCommunity().filter(c=>admin || !isAdminOnlyCourse(c.id)), theoryCards: store.theoryCourses().filter(c=>admin || !isAdminOnlyCourse(c.course) || isUpcomingDomainCourse(c.course)).map(c=>!admin && isUpcomingDomainCourse(c.course)?{...c,status:'updating'}:c), practiceCards: store.practiceCourses() })
+        return json(response, 200, { courses: store.publicCourseCommunity().filter(c=>admin || !isAdminOnlyCourse(c.id)), theoryCards: store.theoryCourses().filter(c=>admin || !isAdminOnlyCourse(c.course) || isUpcomingDomainCourse(c.course)).map(c=>!admin && isUpcomingDomainCourse(c.course)?{...c,status:'updating'}:c), practiceCards: store.practiceCourses().filter(c=>admin || !isAdminOnlyCourse(c.course)) })
       }
       if(request.method==='PATCH' && url.pathname==='/api/auth/profile'){
         const user=store.session(jar[sessionName])
@@ -359,20 +432,45 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         response.statusCode = !user ? 401 : (url.searchParams.get('action') === 'admin' ? user.role !== 'admin' : ['practice', 'certificate-guide'].includes(url.searchParams.get('action')) && !allowedRoles.has(user.role) && !store.hasAnyCourseAccess(user.id)) ? 403 : 204
         return response.end()
       }
-      if(['/api/learning/streak-goal','/api/learning/streak-leaderboard'].includes(url.pathname)&&await handleStreakGoals({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson}))return
+      if(['/api/learning/streak-goal','/api/learning/streak-leaderboard','/api/learning/streak-chest'].includes(url.pathname)&&await handleStreakGoals({request,response,url,user:store.session(jar[sessionName]),store,origin,json,readJson}))return
+      if (request.method === 'GET' && url.pathname === '/api/learning/ranking-positions') {
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response,401,{error:'Đăng nhập để xem thứ hạng.'})
+        const period = url.searchParams.get('period') || 'week'
+        if (!['week','previous-week','month','all'].includes(period)) return json(response,400,{error:'Kỳ xếp hạng không hợp lệ.'})
+        const now = Date.now()
+        const rank = key => store.dailyRankings.board(key,user.id,now).currentUser?.rank ?? null
+        const battle = store.teamBattles.dailyStandings(user.id,null,now).battle
+        const team = battle?.teams.find(team=>team.key===battle.me?.team)
+        return json(response,200,{
+          level:rank(`study:all:${period}`),wealth:rank('wealth:assets'),
+          goals:rank('streak'),pets:rank('pets:collection'),
+          warrior:team?.contributors?.find(member=>member.isMe)?.rank??null
+        })
+      }
       if (request.method === 'GET' && url.pathname === '/api/learning/practice-leaderboard') {
         const user = store.session(jar[sessionName])
         if (!user) return json(response,401,{error:'Đăng nhập để xem bảng xếp hạng.'})
         const course = url.searchParams.get('course')
         if (!store.coursePolicies().some(item=>item.id===course && item.id.startsWith('practice/'))) return json(response,400,{error:'Lớp thực hành không hợp lệ.'})
-        return json(response,200,store.practiceLeaderboard(user.id,course))
+        return json(response,200,store.dailyRankings.board(`practice:${course}`,user.id))
+      }
+      if (request.method === 'GET' && url.pathname === '/api/learning/cafe-leaderboard') {
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response, 401, {error:'Đăng nhập để xem bảng xếp hạng.'})
+        return json(response, 200, store.cafeLeaderboard(user.id))
+      }
+      if (request.method === 'GET' && ['/api/learning/pet-leaderboard', '/api/learning/pet-investment-leaderboard'].includes(url.pathname)) {
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response, 401, {error:'Đăng nhập để xem bảng xếp hạng.'})
+        return json(response, 200, store.dailyRankings.board(url.pathname === '/api/learning/pet-investment-leaderboard' ? 'pets:investment' : 'pets:collection', user.id))
       }
       if (request.method === 'GET' && url.pathname === '/api/learning/wealth-leaderboard') {
         const user=store.session(jar[sessionName])
         if(!user)return json(response,401,{error:'Đăng nhập để xem bảng xếp hạng.'})
         const period=url.searchParams.get('period')||'all'
         if(!['all','week','previous-week'].includes(period))return json(response,400,{error:'Kỳ xếp hạng không hợp lệ.'})
-        return json(response,200,store.wealthLeaderboard(user.id,period))
+        return json(response,200,store.dailyRankings.board('wealth:assets',user.id))
       }
       if (request.method === 'GET' && url.pathname === '/api/learning/leaderboard') {
         const user = store.session(jar[sessionName])
@@ -381,7 +479,23 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (!['all', 'sql', 'python'].includes(subject)) return json(response, 400, { error: 'Môn học không hợp lệ.' })
         const period = url.searchParams.get('period') || 'all'
         if (!['all', 'week', 'previous-week', 'previous-month', 'month', 'year'].includes(period)) return json(response, 400, { error: 'Kỳ xếp hạng không hợp lệ.' })
-        return json(response, 200, store.leaderboard(user.id, subject, period))
+        return json(response, 200, store.dailyRankings.board(`study:${subject}:${period}`,user.id))
+      }
+      if (request.method === 'POST' && ['/api/learning/sql-dialect/execute','/api/practice/sql-dialect/execute'].includes(url.pathname)) {
+        const user=store.session(jar[sessionName])
+        if(!user)return json(response,401,{error:'Đăng nhập để chạy SQL.'})
+        if(request.headers.origin!==origin||(request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site'])))return json(response,403,{error:'Yêu cầu không hợp lệ.'})
+        const practice=url.pathname.startsWith('/api/practice/')
+        if(!store.hasCourseAccess(user,practice?'practice/sql':'theory/sql'))return json(response,403,{error:'Bạn cần ghi danh lớp SQL Cơ bản.'})
+        let body
+        try{body=await readJson(request,16000)}catch{return json(response,400,{error:'Dữ liệu chạy SQL không hợp lệ.'})}
+        try{
+          const code=validateDialectRequest(body,practice)
+          if(body.engine==='mysql'&&!mysqlDialect||body.engine==='sqlserver'&&!advancedRunner?.runDialectExample)return json(response,503,{error:'Hệ SQL này đang tạm nghỉ.'})
+          if(practice)return json(response,200,await runDialectPractice(body,code,{mysql:mysqlDialect,sqlserver:advancedRunner}))
+          const result=body.engine==='mysql'?await mysqlDialect(body.lessonId,code):await advancedRunner.runDialectExample(dialectLessons[body.lessonId].table,code)
+          return json(response,200,{result:result.result})
+        }catch(error){return json(response,error.status??400,{error:String(error.message??'Không chạy được SQL.').slice(0,600)})}
       }
       if (request.method === 'POST' && /^\/api\/practice\/(sql-advanced|sql-marketing|sql-product|sql-retail-banking|sql-credit|sql-banking-fraud|sql-banking-debt-collection|sql-digital-banking)\/execute$/.test(url.pathname)) {
         const user = store.session(jar[sessionName])
@@ -432,6 +546,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (isAdminOnlyCourse(body.course) && user.role!=='admin') return json(response,403,{error:isUpcomingDomainCourse(body.course)?'Khóa học đang cập nhật, chưa mở ghi danh.':'Lớp này chỉ dành cho quản trị viên.'})
         if (!(isAdminOnlyCourse(body.course) && user.role==='admin') && !store.hasCourseAccess(user, body.course)) return json(response, 403, { error: 'Vui lòng ghi danh và chờ duyệt nếu lớp yêu cầu.', course: body.course })
         if (body.course.startsWith('elearning/') && !elearningById.get(body.course)?.modules.some(module => module.lessons.some(lesson => lesson.id === body.lesson))) return json(response, 400, {error:'Bài học không hợp lệ.'})
+        if(excelLabCourse(body.course) && !excelLabExercises(body.course).some(e=>e.id===body.lesson))return json(response,400,{error:'Bài thực hành không hợp lệ.'})
         store.saveProgress(user.id, body)
         return json(response, 200, { ok: true })
       }
@@ -563,6 +678,22 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         store.recordAdminEvent(current.id,'user.status',statusRoute[1],{disabled:body.disabled})
         return json(response,200,result)
       }
+      const moderatorRoute = /^\/api\/admin\/users\/([^/]+)\/moderator$/.exec(url.pathname)
+      if (request.method === 'PATCH' && moderatorRoute) {
+        if (request.headers.origin !== origin || (request.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(request.headers['sec-fetch-site']))) {
+          return json(response, 403, { error: 'Yêu cầu không hợp lệ.' })
+        }
+        let body
+        try { body = await readJson(request) } catch { return json(response, 400, { error: 'Dữ liệu không hợp lệ.' }) }
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response, 401, { error: 'Vui lòng đăng nhập.' })
+        if (user.role !== 'admin') return json(response, 403, { error: 'Chỉ Admin được cấp quyền Mod.' })
+        if (typeof body?.isMod !== 'boolean') return json(response, 400, { error: 'Quyền Mod không hợp lệ.' })
+        const result = store.setUserModerator(moderatorRoute[1], body.isMod, user.id)
+        if (result.error === 'NOT_FOUND') return json(response, 404, { error: 'Không tìm thấy người dùng.' })
+        if (result.error === 'ADMIN') return json(response, 409, { error: 'Admin đã có quyền xem dashboard.' })
+        return json(response, 200, result)
+      }
       const roleRoute = /^\/api\/admin\/users\/([^/]+)\/role$/.exec(url.pathname)
       if ((request.method === 'GET' && url.pathname === '/api/admin/users') || (request.method === 'PATCH' && roleRoute)) {
         const user = store.session(jar[sessionName])
@@ -641,6 +772,11 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (!protectedActions.has(body.action)) return json(response, 400, { error: 'Thao tác không hợp lệ.' })
         const user = store.session(jar[sessionName])
         if (!user) return json(response, 401, { error: 'Vui lòng đăng nhập để tiếp tục.' })
+        if(isAdminOnlyCourse(body.course)&&user.role!=='admin')return json(response,403,{error:'Lớp này chỉ dành cho quản trị viên.'})
+        if(body.action==='view-answer'&&body.lesson!==undefined){
+          try{const result=answerAccess.view(user.id,body.course,body.lesson);return json(response,result.allowed?200:403,result)}catch(e){if(e.status)return json(response,e.status,{error:e.message});throw e}
+        }
+        if(body.action==='view-answer'&&!['plus','student','admin'].includes(user.role))return json(response,403,{allowed:false,price:answerPrice,error:`Mở lời giải bằng Plus hoặc ${formatDua(answerPrice)} DUA cho một bài.`})
         if (body.action === 'hackerrank-guide' && !store.hasCourseAccess(user,body.course === 'certification/hackerrank-sql-advanced' ? body.course : 'certification/hackerrank-sql')) return json(response, 403, { error: 'Vui lòng ghi danh và chờ admin duyệt lớp HackerRank.', hackerRankAccess: false })
         if (body.course !== undefined) {
           if (!enrollmentCourses.has(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
@@ -656,7 +792,19 @@ export function createAuthServer({ origin, store, provider, configured = true, s
       return json(response, 503, { error: 'Đăng nhập tạm thời gián đoạn. Vui lòng thử lại.' })
     }
   })
-  const settleRankingRewards=()=>{try{store.rankingRewards.settle()}catch{log.error('Weekly ranking rewards temporarily unavailable')}}
+  let dailyRankingTimer
+  const refreshDailyRankings=()=>{
+    let retry=false
+    try{store.dailyRankings.refresh();store.teamBattles.refreshDailyRankings();arena.refreshDailyRankings()}catch{retry=true;log.error('Daily ranking capture temporarily unavailable')}
+    const now=Date.now(),next=nextRankingUpdate(now)
+    dailyRankingTimer=setTimeout(refreshDailyRankings,retry?60000:Math.max(1,next-now));dailyRankingTimer.unref()
+  }
+  refreshDailyRankings()
+  server.on('close',()=>clearTimeout(dailyRankingTimer))
+  const settleRankingRewards=()=>{
+    try{store.rankingRewards.settle()}catch{log.error('Weekly ranking rewards temporarily unavailable')}
+    try{store.teamBattles.settle()}catch{log.error('Team battle rewards temporarily unavailable')}
+  }
   settleRankingRewards()
   const rankingRewardsTimer=setInterval(settleRankingRewards,60000);rankingRewardsTimer.unref()
   const pushTimer=setInterval(()=>{void pushNotifications.run()},15000);pushTimer.unref()
@@ -667,6 +815,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
   server.requestTimeout = 15000
   server.headersTimeout = 10000
   server.on('close',()=>worldChat.close())
+  server.on('close',()=>petRoom.close())
   return server
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

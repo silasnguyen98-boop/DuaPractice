@@ -1,0 +1,104 @@
+.garden-travel-dock {
+  --dock-paper: #fffae9;
+  --dock-rim: #cebf91;
+  position: absolute;
+  z-index: 46;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 5px 7px 7px;
+  border: 1px solid var(--dock-rim);
+  border-bottom-width: 3px;
+  border-radius: 24px;
+  background: var(--dock-paper);
+  box-shadow: 0 5px 14px #41492930;
+  color: #3f5f3a;
+  isolation: isolate;
+}
+.garden-explore-shell .garden-travel-dock { --dock-paper: #fffcef; --dock-rim: #c1cd9f; }
+.garden-travel-dock .garden-travel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 80px;
+  min-height: 59px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.garden-travel-dock .garden-travel-item:is(:hover,.is-current,.is-tea) { background: #eaf0d6; border-color: #c9d5ab; }
+.garden-travel-dock .garden-travel-item:active { transform: translateY(1px); }
+.garden-travel-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 30px;
+  border: 1px solid #c6d3a7;
+  border-radius: 10px;
+  background: #e9efd5;
+  color: #486640;
+}
+.garden-travel-item:is(.is-missions,.is-ranking) .garden-travel-icon {
+  border-color: #e0c387;
+  background: #f8e8bc;
+  color: #825c2d;
+}
+.garden-travel-icon > svg { width: 19px; height: 19px; stroke-width: 1.9; }
+.garden-travel-icon > b {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  min-width: 14px;
+  padding: 2px;
+  border: 1px solid var(--dock-paper);
+  border-radius: 20px;
+  background: #a45e37;
+  color: #fff;
+  font-size: 8px;
+  line-height: 1.2;
+}
+.garden-travel-more{position:relative}.garden-travel-more>summary{list-style:none}.garden-travel-more>summary::-webkit-details-marker{display:none}
+.garden-travel-more[open]>summary{background:#eef3e3}
+.garden-travel-extra{position:absolute;right:-6px;bottom:calc(100% + 16px);width:230px;max-height:calc(100dvh - 210px);overflow:auto;box-sizing:border-box;padding:10px;border:1px solid #d3dfc4;border-radius:19px;background:#fffdf4;box-shadow:0 8px 30px #304b2b24}
+.garden-travel-extra>span{display:block;padding:5px 8px 10px;font-size:8px;font-weight:700;letter-spacing:1.2px;color:#a0ac90}
+.garden-travel-extra>button,.garden-travel-extra-link{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:11px 8px;border:0;border-radius:10px;background:none;color:#6e855b;font:inherit;font-size:11px;text-decoration:none;text-align:left;cursor:pointer}
+.garden-travel-extra>button>span,.garden-travel-extra-link>span{flex:1}.garden-travel-extra>button:hover,.garden-travel-extra-link:hover{background:#f0f4e7}
+.garden-travel-dock button:disabled,.garden-travel-dock a[aria-disabled=true]{opacity:.5;cursor:default}
+.garden-travel-dock :is(a,button,summary):focus-visible{outline:2px solid #89a96f;outline-offset:2px}
+@media(max-width:1100px){body:has(.garden-explore-shell) .world-chat{bottom:100px;right:10px}body:has(.garden-explore-shell) .world-chat-panel{height:min(440px,calc(100dvh - 220px))}}
+@media(max-width:600px){.garden-travel-dock{bottom:calc(8px + env(safe-area-inset-bottom));width:calc(100% - 16px);max-width:none;padding:5px;gap:1px;border-radius:20px}.garden-travel-dock>.garden-travel-item,.garden-travel-more{flex:1;min-width:0}.garden-travel-dock .garden-travel-item{min-width:0;width:100%;min-height:54px;padding:7px 3px;font-size:9px;border-radius:14px;gap:4px}.garden-travel-dock .garden-travel-item.is-tea{padding-inline:3px;font-size:8.5px}.garden-travel-extra{right:0;width:220px;bottom:calc(100% + 15px)}.garden-explore-shell .garden-explore-controls{bottom:calc(88px + env(safe-area-inset-bottom))}.garden-explore-controls small{display:none}body:has(.garden-explore-shell) .world-chat{bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.garden-travel-dock .garden-travel-item{transition:none}}
+.pet-room-shell.has-travel-dock .garden-travel-dock{z-index:220}
+.pet-room-shell.has-travel-dock .cafe-chat-dock{bottom:100px}
+.pet-room-shell.has-travel-dock .cafe-camera-tools,.pet-room-shell.has-travel-dock .pet-room-controls{bottom:265px}
+@media(max-width:600px){.pet-room-shell.has-travel-dock .cafe-chat-dock{bottom:calc(85px + env(safe-area-inset-bottom))}.pet-room-shell.has-travel-dock .garden-travel-dock{max-width:480px}.pet-room-shell.has-travel-dock .cafe-camera-tools,.pet-room-shell.has-travel-dock .pet-room-controls{bottom:250px}}
+
+.garden-overlay-panel.cafe-missions-popup { width: min(980px, calc(100vw - 26px)); }
+.cafe-missions-popup .missions-hub-main { padding: 0; background: transparent; }
+@media (max-width: 600px) {
+  .cafe-missions-popup > .garden-overlay-content { padding: 12px; }
+  .garden-travel-icon { width: 27px; height: 26px; border-radius: 8px; }
+  .garden-travel-icon > svg { width: 17px; height: 17px; }
+}

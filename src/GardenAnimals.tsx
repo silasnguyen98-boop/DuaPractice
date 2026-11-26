@@ -51,7 +51,7 @@ export default function GardenAnimals({readOnly=false,garden,yard,paused,clock,o
    const navigators=new Map<string,ReturnType<typeof createFarmNavigation>>()
    layer.querySelectorAll<HTMLElement>('.garden-roamer').forEach((node,index)=>{
     const species=node.dataset.species??'chicken',pet=node.dataset.petId??String(index),profile=gardenAnimalProfiles[species]??gardenAnimalProfiles.chicken
-    let nav=navigators.get(species);if(!nav){nav=createFarmNavigation({width:b.width,height:b.height,animalWidth:profile.width,animalHeight:profile.height,obstacles:rects});navigators.set(species,nav)}
+    let nav=navigators.get(species);if(!nav){nav=createFarmNavigation({width:b.width,height:b.height,animalWidth:profile.width,animalHeight:profile.height,obstacles:rects,groundTop:b.height*.32});navigators.set(species,nav)}
     const route=nav.routes(pet,index),scaleNode=node.querySelector<HTMLElement>('.garden-pet-size')!,growth=Math.abs(new DOMMatrixReadOnly(getComputedStyle(scaleNode).transform).a)||1
     const plan=gardenAnimalMotion({species,seed:pet,width:profile.width*growth,...route}),options={duration:plan.duration,iterations:Infinity,easing:'linear'},tracks:Animation[]=[]
     const animate=(element:Element|null,keyframes:Keyframe[],id:string)=>{if(element){const animation=element.animate(keyframes,options);animation.id=`garden-${id}`;tracks.push(animation)}}

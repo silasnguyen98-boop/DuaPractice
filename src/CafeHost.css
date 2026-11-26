@@ -1,0 +1,13 @@
+/* A permanent shopkeeper, independent of player presence and private chat. */
+.cafe-host{position:absolute;transform:translate(-50%,-100%);z-index:34;width:86px;text-align:center}
+.cafe-host-character{position:relative;display:flex;align-items:center;flex-direction:column;width:86px;padding:0;border:0;background:transparent;color:#526b46;cursor:pointer;touch-action:manipulation}
+.cafe-host-character:focus-visible{outline:2px solid #8da378;outline-offset:5px;border-radius:20px}
+.cafe-host-name{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;font-size:11px;font-weight:650;line-height:1.6;text-shadow:0 1px 3px #fffbed,0 0 5px #fffbed}
+.cafe-host-name small{font-size:9px;font-weight:500;color:#897458}
+.cafe-host-art{display:block;width:86px;height:86px;overflow:visible;filter:drop-shadow(0 3px 2px #6d58351a)}
+.cafe-host-art > .pet-art{display:block;width:100%;height:100%}
+.cafe-host-greeting{position:absolute;bottom:calc(100% + 30px);left:50%;transform:translateX(-50%);box-sizing:border-box;width:230px;padding:14px 17px 13px;border:1px solid #dfcba6;border-radius:18px 18px 18px 5px;background:#fffaf0f5;box-shadow:0 6px 18px #6d58351a;color:#76634d;pointer-events:none}
+.cafe-host-greeting::after{content:'';position:absolute;bottom:-5px;left:calc(50% - 4px);width:8px;height:8px;background:#fffaf0;border-bottom:1px solid #dfcba6;border-right:1px solid #dfcba6;transform:rotate(45deg)}
+.cafe-host-greeting>span:first-child{font-size:7px;letter-spacing:1.2px;color:#86946c;font-weight:650}
+.cafe-host-greeting p{font-size:12px;line-height:1.7;margin:7px 0 0;color:#76634d}
+.cafe-host-greeting-heart{position:absolute;right:12px;top:9px;color:#bd916d;font-size:13px}

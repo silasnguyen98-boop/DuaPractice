@@ -1,3 +1,4 @@
+import {formatDua} from '../src/duaCurrency.mjs'
 import {randomUUID} from 'node:crypto'
 import {rankingPeriod} from './ranking-period.mjs'
 import {experienceRules} from './experience.mjs'
@@ -26,7 +27,7 @@ export function createRankingRewards(db,rankingLessons,now=Date.now()){
   AND p.course||':'||p.lesson IN (SELECT value FROM json_each(?)) GROUP BY u.id
   HAVING points>0 ORDER BY learning_level(points) DESC,points DESC,u.name,u.id LIMIT 1`)
  const wealthWinner=db.prepare(`SELECT u.id,u.name,SUM(e.amount) AS points FROM users u JOIN garden_coin_events e ON e.user_id=u.id
-  WHERE u.disabled=0 AND u.role<>'admin' AND e.amount>0 AND e.created_at>=? AND e.created_at<? GROUP BY u.id
+  WHERE u.disabled=0 AND u.role<>'admin' AND e.amount>0 AND e.event NOT LIKE 'pet-bank:return:%' AND e.created_at>=? AND e.created_at<? GROUP BY u.id
   HAVING points>0 ORDER BY points DESC,u.name,u.id LIMIT 1`)
  const present=row=>row?{id:row.id,board:row.board,productId:row.product_id,claimedAt:row.claimed_at,expiresAt:row.expires_at,periodStart:row.period_start,periodEnd:row.period_end,points:row.points}:null
  return {
@@ -48,7 +49,7 @@ export function createRankingRewards(db,rankingLessons,now=Date.now()){
       const publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
       const format=value=>new Date(value).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})
       db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
-       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(notificationId,`Quà Top 1 ${board==='level'?'Top chăm học':'Top Tài Phiệt'}`,`Chúc mừng bạn dẫn đầu tuần ${format(start)} – ${format(end-1)} với ${winner.points.toLocaleString('vi-VN')} ${board==='level'?'XP':'DUA'}! Nhấn Nhận quà để mở khung “${product.name}”. Khung dùng được 30 ngày từ khi nhận và sẽ nằm trong Đồ của tôi.`,'/shop','Nhận quà',winner.id,publishedAt,now,now)
+       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(notificationId,`Quà Top 1 ${board==='level'?'Top chăm học':'Top Tài Phiệt'}`,`Chúc mừng bạn dẫn đầu tuần ${format(start)} – ${format(end-1)} với ${board==='wealth'?formatDua(winner.points):winner.points.toLocaleString('vi-VN')} ${board==='level'?'XP':'DUA'}! Nhấn Nhận quà để mở khung “${product.name}”. Khung dùng được 30 ngày từ khi nhận và sẽ nằm trong Đồ của tôi.`,'/shop','Nhận quà',winner.id,publishedAt,now,now)
      }
     }
     db.prepare('UPDATE ranking_reward_clock SET next_start=? WHERE id=1').run(start)

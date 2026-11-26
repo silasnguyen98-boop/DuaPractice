@@ -1,0 +1,54 @@
+/* Shared text scale for the site UI. Display numbers, mascots and code keep their own sizing. */
+:root{
+ --text-meta:11px;
+ --text-small:12px;
+ --text-ui:14px;
+ --text-body:15px;
+ --text-card:17px;
+ --text-section:22px;
+ --text-page:32px;
+ --text-hero:clamp(32px,3.4vw,44px);
+}
+@media(max-width:600px){:root{--text-card:16px;--text-section:20px;--text-page:26px;--text-hero:32px}}
+
+.app-shell.general-shell main :is(.missions-hub-title,.leaderboard-title,.events-header,.resources-heading,.library-heading,.theory-library-heading,.elearning-heading,.upgrade-heading) h1,
+.app-shell.general-shell main>header>h1{font-size:var(--text-page);line-height:1.25;letter-spacing:-.5px}
+.app-shell.general-shell .missions-hub-title h1{font-size:var(--text-page);line-height:1.25}
+.app-shell.general-shell .home-hero h1{font-size:var(--text-hero);line-height:1.18;letter-spacing:-.8px}
+.app-shell.general-shell main :is(.home-section-heading,.home-resources,.events-section-heading,.daily-shop-header,.daily-shop-guest,.shop-section-heading,.garden-section-heading) h2,
+.app-shell.general-shell main :is(.team-board-heading,.leaderboard-period-toolbar) h2{font-size:var(--text-section);line-height:1.35}
+.app-shell.general-shell main :is(.home-card,.home-starter-body,.home-community-links,.event-quest,.daily-quest,.resource-card,.library-card,.practice-card,.theory-course-card,.shop-card) :is(h2,h3){font-size:var(--text-card);line-height:1.45}
+.app-shell.general-shell main :is(.home-intro,.home-section-heading p,.events-header p,.resources-heading p,.daily-shop-header p,.daily-shop-guest p,.daily-quest p,.event-quest p,.resource-description,.home-card p,.home-starter-body p,.home-community-links p,.home-resources p){font-size:var(--text-body);line-height:1.7}
+.app-shell.general-shell main :is(.eyebrow,.home-eyebrow,.events-eyebrow,.daily-shop-kicker,.event-quest-label,.resource-category){font-size:var(--text-meta);line-height:1.5;letter-spacing:.65px}
+.app-shell.general-shell main :is(.daily-shop-clock small,.daily-quest-progress span,.event-quest-label>span,.team-score-footnote,.team-contributor-tier,.learning-list-controls span,.learning-course-meter>span){font-size:var(--text-small);line-height:1.5}
+.app-shell.general-shell main :is(.missions-hub-tabs button,.missions-shop-link,.leaderboard-scope-tabs button,.leaderboard-tabs button,.leaderboard-period-tabs button,.leaderboard-rules-button,.daily-quest button,.daily-quest a,.daily-bundle button,.event-quest-action,.home-primary,.home-secondary,.home-card-link,.resource-links a,.learning-course-action){font-size:var(--text-ui);line-height:1.45}
+.app-shell.general-shell .learning-compact .learning-course-card h2{font-size:var(--text-card);line-height:1.45}
+.app-shell.general-shell .learning-compact :is(summary,.eyebrow){font-size:var(--text-small);line-height:1.5}
+.app-shell.general-shell .team-contributors :is(th,td){font-size:var(--text-ui);line-height:1.5}
+.app-shell.general-shell .team-contributors h3{font-size:var(--text-card);line-height:1.45}
+.app-shell.general-shell .profile-tabs button{font-size:var(--text-ui);line-height:1.4}
+.app-shell.general-shell .profile-sync{font-size:var(--text-small);line-height:1.5}
+.app-shell.general-shell .home-returning{font-size:var(--text-ui);line-height:1.6}
+.navigation-refresh :is(.navigation-primary .section-switch a,.navigation-explore-trigger){font-size:var(--text-ui);line-height:1.45}
+.auth-account .auth-account-menu>a,.auth-account .auth-account-menu>button{font-size:var(--text-ui);line-height:1.5}
+.auth-account .auth-account-menu-identity>span{font-size:var(--text-small);line-height:1.5}
+.site-footer :is(p,a){font-size:var(--text-small);line-height:1.7}
+@media(max-width:600px){
+ .app-shell.general-shell .missions-hub-tabs{gap:18px}
+ .app-shell.general-shell .missions-hub-tabs button{font-size:13px}
+ .app-shell.general-shell .missions-shop-link{font-size:12px}
+ .app-shell.general-shell .profile-tabs button{font-size:12px}
+ .app-shell.general-shell .team-contributors :is(th,td){font-size:12px}
+ .app-shell.general-shell .learning-course-row{gap:10px 12px}
+}
+.app-shell.general-shell .theory-library-section>header h2{font-size:var(--text-section);line-height:1.35}
+.app-shell.general-shell main :is(.theory-library-heading p,.theory-library-section>header p,.theory-course-description){font-size:var(--text-body);line-height:1.7}
+.app-shell.general-shell main :is(.theory-course-meta,.theory-card-progress){font-size:var(--text-small);line-height:1.5}
+.app-shell.general-shell main :is(.theory-library-filters button,.theory-level-filters button,.theory-library-search input,.theory-library-back){font-size:var(--text-ui);line-height:1.45}
+.app-shell :is(.knowledge-article,.ai-doc-article)>p,
+.app-shell :is(.knowledge-article,.ai-doc-article)>:is(ul,ol)>li{font-size:16px;line-height:1.8}
+.app-shell.general-shell .home-featured-copy h2,
+.app-shell.general-shell .shop-shelf-title h2{font-size:var(--text-section);line-height:1.35}
+.app-shell.general-shell main :is(.home-featured-copy p,.shop-card-body p,.shop-hero-tagline){font-size:var(--text-body);line-height:1.7}
+.app-shell.general-shell .shop-card-body h2{font-size:var(--text-card);line-height:1.45}
+.app-shell.general-shell .shop-hero h1{font-size:var(--text-hero);line-height:1.2}

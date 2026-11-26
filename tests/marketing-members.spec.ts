@@ -18,6 +18,7 @@ for(const role of ['plus','student','admin','guest'])test(`Marketing Analytics m
    return route.fulfill({json:{enrollments:enrolled?[{course,status:'approved',enrolledAt:1}]:[]}})
   }
   if(path==='/api/admin/domain-knowledge'){contentReads++;expect(role).not.toBe('guest');expect(role==='admin'||enrolled).toBe(true);return route.fulfill({json:content})}
+  if(path==='/api/learning/answers'){const url=new URL(route.request().url());expect(role).not.toBe('guest');return route.fulfill({json:{allowed:true,purchased:false,price:50000,content:content.lessons.find(l=>l.id===url.searchParams.get('lesson'))}})}
   if(path==='/api/learning/progress')return route.fulfill({json:{progress:[]}})
   return route.fulfill({json:{items:[],total:0,unreadCount:0,badges:[],edits:[],garden:{coins:0},rewards:[]}})
  })

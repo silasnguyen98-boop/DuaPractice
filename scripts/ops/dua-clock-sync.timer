@@ -1,0 +1,11 @@
+[Unit]
+Description=Check clock fallback every five minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=5s
+Unit=dua-clock-sync.service
+
+[Install]
+WantedBy=timers.target

@@ -8,13 +8,13 @@ test('flowers grow offline by server time, care accelerates them and old plants 
  const {store,id,engine}=setup()
  try{
   const g=engine.sync(id,now)
-  let next=engine.action(id,{type:'plant',plot:0,flower:'daisy',version:g.version},now)
+  let next=engine.action(id,{type:'plant',plot:0,flower:'daisy',catalogVersion:2,version:g.version},now)
   next=engine.sync(id,now+75000);assert.equal(next.plots[0].growth,1)
-  next=engine.action(id,{type:'fertilize',plot:0,version:next.version},now+75000)
+  next=engine.action(id,{type:'fertilize',plot:0,catalogVersion:2,version:next.version},now+75000)
   assert.equal(next.plots[0].growth,3);assert.equal(next.plots[0].readyAt,now+150000)
-  assert.throws(()=>engine.action(id,{type:'harvest',plot:0,version:next.version},now+149000),/chưa nở/)
-  next=engine.action(id,{type:'harvest',plot:0,version:next.version},now+150000)
-  assert.equal(next.coins,18);assert.equal(next.xp,0)
+  assert.throws(()=>engine.action(id,{type:'harvest',plot:0,catalogVersion:2,version:next.version},now+149000),/chưa nở/)
+  next=engine.action(id,{type:'harvest',plot:0,catalogVersion:2,version:next.version},now+150000)
+  assert.equal(next.coins,902);assert.equal(next.xp,0)
   next.plots[1]={flower:'rose',growth:3}
   store.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(next),id)
   next=engine.sync(id,now+200000)
@@ -71,12 +71,12 @@ test('study days split at Vietnam midnight and all time thresholds reward exactl
   assert.equal(result.garden.study.seconds,5)
   const session=result.session
   for(let n=2;n<=242;n++)result=engine.study(id,{course:'theory/test',active:true,session},start+n*15000)
-  assert.equal(result.garden.coins,15)
+  assert.equal(result.garden.coins,100005)
   assert.equal(result.garden.seeds.sunflower,1)
   assert.equal(result.garden.seeds.rose,1)
   const rewards=store.db.prepare("SELECT event FROM garden_rewards WHERE user_id=? AND event LIKE 'study:%'").all(id)
   assert.equal(rewards.length,5)
-  assert.equal(engine.sync(id,start+243*15000).coins,15)
+  assert.equal(engine.sync(id,start+243*15000).coins,100005)
  }finally{store.close()}
 })
 
@@ -113,6 +113,6 @@ test('streak milestones and level-up gifts persist once, with exclusive decorati
   const before={water:g.water,rose:g.seeds.rose,sunflower:g.seeds.sunflower}
   g=engine.sync(id,now)
   assert.deepEqual({water:g.water,rose:g.seeds.rose,sunflower:g.seeds.sunflower},before)
-  assert.throws(()=>engine.action(id,{type:'buy-decoration',decoration:'starlight',version:g.version},now),/không hợp lệ/)
+  assert.throws(()=>engine.action(id,{type:'buy-decoration',decoration:'starlight',catalogVersion:2,version:g.version},now),/không hợp lệ/)
  }finally{store.close()}
 })

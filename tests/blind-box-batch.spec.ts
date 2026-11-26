@@ -1,0 +1,37 @@
+import {test,expect} from '@playwright/test'
+for(const width of [390,1440])test(`blind boxes support one or ten at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900})
+ await page.emulateMedia({reducedMotion:'reduce'})
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+ const products=['mystery-egg','data-squad-box'].map(id=>({id,kind:'pet',name:id,enabled:true,price:2000000}))
+ let collection:{id:string;species:string;createdAt:number}[]=[],coins=100000000,requests=0
+ await page.route('**/api/**',r=>r.fulfill({json:{}}))
+ for(const [url,json] of Object.entries({'**/api/learning/courses':{courses:[]},'**/api/learning/enrollments':{enrollments:[]},'**/api/learning/progress':{progress:[]},'**/api/notifications?**':{items:[],unreadCount:0}}))await page.route(url,r=>r.fulfill({json}))
+ await page.route('**/api/auth/session',r=>r.fulfill({json:{user:{id:'batch-user',name:'Bạn học',email:'batch@example.test',role:'student'},configured:true}}))
+ await page.route('**/api/shop',r=>r.fulfill({json:{products,coins,collection,orders:[],companion:null}}))
+ await page.route('**/api/shop/pet-bank',r=>r.fulfill({json:{pets:[],accounts:[],operations:[],coins,serverNow:Date.now(),totals:{principal:0,interest:0}}}))
+ await page.route('**/api/shop/buy',r=>{
+  const body=r.request().postDataJSON();requests++
+  expect([1,10]).toContain(body.quantity);expect(body.expectedPrice).toBe(2000000);expect(body.requestId).toMatch(/^[a-z0-9_-]{16,80}$/i)
+  const pulls=Array.from({length:body.quantity},(_,i)=>({id:`${requests}-${i}`,species:body.productId==='data-squad-box'?'data-python':'cat',createdAt:Date.now()}))
+  coins-=body.quantity*2000000;collection=[...pulls,...collection]
+  return r.fulfill({json:{products,coins,collection,orders:[],companion:null,pull:pulls[0],pulls,alreadyPurchased:false}})
+ })
+ await page.goto('/shop?tab=pet')
+ await page.getByRole('button',{name:'Xé 10 túi',exact:true}).click()
+ await page.getByRole('button',{name:'Xé 10 túi mù · 2.000.000 DUA',exact:true}).click()
+ const dialog=page.getByRole('dialog',{name:'Đón 10 người bạn nhỏ?'})
+ await expect(dialog).toContainText('Số dư sau khi đổi: 8.000.000 DUA')
+ await dialog.getByRole('button',{name:'Xé 10 túi mù ngay',exact:true}).click()
+ await expect(page.locator('.bb-batch-results .bb-card')).toHaveCount(10)
+ expect(requests).toBe(1)
+ expect(await page.locator('.bb-batch-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+ await page.screenshot({path:`/tmp/dua-batch-production-candidate-${width}.png`})
+ await page.getByRole('button',{name:'Cất vào bộ sưu tập',exact:true}).click()
+ await page.getByRole('button',{name:'Biệt Đội Data',exact:true}).click()
+ await page.getByRole('button',{name:'Xé 1 túi',exact:true}).click()
+ await page.getByRole('button',{name:'Xé túi mù · 200.000 DUA',exact:true}).click()
+ await page.getByRole('button',{name:'Xé túi mù ngay',exact:true}).click()
+ await expect(page.locator('.bb-pet-reveal')).toBeVisible()
+ expect(requests).toBe(2);expect(errors).toEqual([])
+})

@@ -1,4 +1,4 @@
-﻿Nhóm,Người được phân bổ,Người mua,Tỷ lệ
+﻿Variant,Assigned Users,Buyers,Conversion Rate
 A,1000,100,10%
 B,1000,120,12%
-B trừ A,Không áp dụng,Không áp dụng,+2 điểm phần trăm
+B trừ A,Không áp dụng,Không áp dụng,+2 percentage points

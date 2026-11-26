@@ -13,11 +13,11 @@
         let preference = null;
         try { preference = localStorage.getItem('dua-color-theme'); } catch {}
         const dark = preference === 'dark' || (preference !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         const darkContent = /^\/(theory|practice)(\/|$)/.test(window.location.pathname);
         document.documentElement.dataset.darkContent = String(darkContent);
+        document.documentElement.dataset.theme = dark && darkContent ? 'dark' : 'light';
         document.documentElement.style.colorScheme = dark && darkContent ? 'dark' : 'light';
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#141b18' : '#f7f8f5');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark && darkContent ? '#141b18' : '#f7f8f5');
       })();
     </script>
     <link rel="stylesheet" href="/src/LoadingScreen.css" />

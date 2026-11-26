@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <title>Dừa ác quỷ</title>
+ <style>
+  @media (prefers-reduced-motion: no-preference) {
+   .character { animation: sway 3.2s ease-in-out infinite; transform-origin: 80px 141px; }
+   @keyframes sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: translateY(-2px) rotate(1.5deg); } }
+  }
+ </style>
+ <ellipse cx="80" cy="146" rx="35" ry="5" fill="#66543c" opacity=".15"/>
+ <g class="character">
+ <path d="M106 129q30 12 32-14" stroke="#733333" stroke-width="6"/>
+ <path d="m138 112-6 3 7-13 8 13-6-2Z" fill="#c56551" stroke="#713d37" stroke-width="1.4"/>
+ <path d="M51 103Q27 99 15 86q-1 15 9 32l7-5 8 10 12-7m58-13q24-4 36-17 1 15-9 32l-7-5-8 10-12-7" fill="#763d51" stroke="#4b273a" stroke-width="2"/>
+ <g fill="#bd644e" stroke="#763c35" stroke-width="2">
+  <path d="M45 52q-18-12-12-35 5 13 22 18l5 9Z"/>
+  <path d="M115 52q18-12 12-35-5 13-22 18l-5 9Z"/>
+ </g>
+ <path d="M38 27q3 9 11 13m73-13q-3 9-11 13" stroke="#e99776" stroke-width="1.8"/>
+ <g fill="#a47350" stroke="#735035"><ellipse cx="62" cy="141" rx="13" ry="6"/><ellipse cx="98" cy="141" rx="13" ry="6"/></g><path d="M52 98q28-11 56 0l14 39-23 3-19 5-18-5-24-3Z" fill="#743c4e" stroke="#4b273a" stroke-width="2"/>
+ <path d="m55 103 25 15 25-15M80 120v21M44 134l13-4m59 4-13-4" stroke="#c28a8f" stroke-width="1.6"/>
+ <path d="M75 118q0-4 5-4t5 4v4h-2v2h-6v-2h-2Z" fill="#e1ddde"/>
+ <path d="M78 119h.2m3.8 0h.2" stroke="#743c4e" stroke-width="1.4"/><path d="M78 35c25-2 46 17 47 41 2 23-17 39-40 40-24 1-45-10-47-32-3-24 13-46 40-49Z" fill="#bd8a5f" stroke="#775136" stroke-width="1.8"/>
+ <path d="M53 58q-9 15-5 31m65-29q9 12 6 26m-65 8 6 10m48-8-5 9" stroke="#936341" stroke-width="2" opacity=".8"/>
+ <path d="m54 69 3-6m53 7-3-5m-38 42 8 2" stroke="#e2b785" stroke-width="1.6"/>
+ <g fill="#704932" stroke="#d5a476" stroke-width="1.2">
+  <ellipse cx="80" cy="52" rx="4.3" ry="3.5"/>
+  <ellipse cx="73" cy="59" rx="3.5" ry="2.9"/>
+  <ellipse cx="87" cy="59" rx="3.5" ry="2.9"/>
+ </g><g fill="#ea9b87" opacity=".65"><ellipse cx="49" cy="86" rx="9" ry="5.5"/><ellipse cx="111" cy="86" rx="9" ry="5.5"/></g>
+ <g fill="#483021"><ellipse cx="64" cy="76" rx="5" ry="6"/><ellipse cx="96" cy="76" rx="5" ry="6"/></g>
+ <g fill="#fffdf5"><circle cx="65.5" cy="74" r="1.8"/><circle cx="97.5" cy="74" r="1.8"/></g>
+ <path d="M75 92q2 4 5 0 3 4 5 0" stroke="#483021" stroke-width="2"/>
+ <path d="m66 94 3 5 4-3m21-2-3 5-4-3" fill="#fff1d9"/>
+ <g fill="#c59368" stroke="#775136">
+  <ellipse cx="58" cy="121" rx="7" ry="8"/>
+  <ellipse cx="106" cy="120" rx="8" ry="7" transform="rotate(-18 106 120)"/>
+  <path d="M107 117q4 0 5 2m-6 1q3 0 5 2" fill="none"/>
+ </g>
+ </g>
+</svg>

@@ -13,10 +13,7 @@ for(const width of [1440,390])test(`Growth story stays connected through 24 less
  for(const [index,lesson] of growthLessons.entries()){
   await expect(page.locator('.ai-doc-lead')).toHaveText(lesson.intro)
   await expect(page.locator('.thinking-character-dialogue blockquote')).toHaveText(lesson.question)
-  await expect(page.locator('.growth-practice>p')).toHaveText(lesson.exercise)
-  await expect(page.locator('.growth-practice details')).not.toHaveAttribute('open','')
-  await page.getByText('Xem cách lập luận gợi ý',{exact:true}).click()
-  await expect(page.locator('.growth-practice details>p')).toHaveText(lesson.answer)
+  await expect(page.locator('.growth-practice')).toHaveCount(0)
   await expect(page.locator('.growth-lesson-bridge')).toHaveText(lesson.bridge)
   await expect(page.locator('.thinking-data-table tbody tr').first()).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
@@ -26,5 +23,5 @@ for(const width of [1440,390])test(`Growth story stays connected through 24 less
  await page.evaluate(()=>localStorage.setItem('dua-color-theme','dark'))
  await page.reload()
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
- await expect(page.locator('.growth-practice')).toBeVisible()
+ await expect(page.locator('.growth-practice')).toHaveCount(0)
 })

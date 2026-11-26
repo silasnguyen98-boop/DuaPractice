@@ -1,5 +1,31 @@
 [
   {
+    "id": "excel-functions",
+    "title": "Phân tích dữ liệu trong Excel (Cơ bản)",
+    "description": "8 phần · 24 bài học · công thức chạy trực tiếp trên dữ liệu kinh doanh.",
+    "level": "Cơ bản",
+    "tag": "Excel · Cơ bản",
+    "course": "practice/excel-functions",
+    "group": "mindset",
+    "subject": "excel",
+    "cover": "sheets",
+    "sortOrder": 0,
+    "visible": true
+  },
+  {
+    "id": "python-excel",
+    "title": "Python ứng dụng trong Excel",
+    "description": "8 phần · 24 bài học · pandas, openpyxl, xl() và tự động hóa báo cáo Excel.",
+    "level": "8 phần",
+    "tag": "Python × Excel · Chỉ admin",
+    "course": "practice/python-excel",
+    "group": "mindset",
+    "subject": "python",
+    "cover": "python",
+    "sortOrder": 1,
+    "visible": true
+  },
+  {
     "id": "sql-banking-fraud",
     "title": "Thực chiến SQL trên bộ dữ liệu ngân hàng - Banking Fraud Analytics",
     "description": "Luyện SQL qua việc rà soát đăng nhập, giao dịch, cảnh báo và hồ sơ điều tra gian lận. 40 bài, từ đọc dữ liệu đến lập báo cáo theo kênh và danh sách cần xem xét.",
@@ -9,7 +35,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 0,
+    "sortOrder": 2,
     "visible": true
   },
   {
@@ -22,7 +48,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 1,
+    "sortOrder": 3,
     "visible": true
   },
   {
@@ -35,7 +61,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 2,
+    "sortOrder": 4,
     "visible": true
   },
   {
@@ -48,7 +74,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 3,
+    "sortOrder": 5,
     "visible": true
   },
   {
@@ -61,7 +87,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 4,
+    "sortOrder": 6,
     "visible": true
   },
   {
@@ -74,7 +100,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 5,
+    "sortOrder": 7,
     "visible": true
   },
   {
@@ -87,7 +113,7 @@
     "group": "mindset",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 6,
+    "sortOrder": 8,
     "visible": true
   },
   {
@@ -100,7 +126,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 7,
+    "sortOrder": 9,
     "visible": true
   },
   {
@@ -113,7 +139,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 8,
+    "sortOrder": 10,
     "visible": true
   },
   {
@@ -126,7 +152,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 9,
+    "sortOrder": 11,
     "visible": true
   },
   {
@@ -139,7 +165,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 10,
+    "sortOrder": 12,
     "visible": true
   },
   {
@@ -152,7 +178,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 11,
+    "sortOrder": 13,
     "visible": true
   },
   {
@@ -165,7 +191,7 @@
     "group": "mindset",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 12,
+    "sortOrder": 14,
     "visible": true
   }
 ]

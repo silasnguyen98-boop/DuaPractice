@@ -1,3 +1,4 @@
+import AuthGate from './AuthGate'
 import { hasCourseTier } from './courseAccess'
 import {useAuth} from './authState'
 import CoursePrice from './CoursePrice'
@@ -7,7 +8,7 @@ import AppNavigation from './AppNavigation'
 import CourseEnrollmentButton from './CourseEnrollmentButton'
 import LoadingScreen from './LoadingScreen'
 import { useCourseEnrollment } from './courseEnrollmentState'
-import { courseForPath, isUpcomingDomainCourse, isProOnlyCourse, isAdminOnlyCourse } from './courseAccess'
+import { courseForPath, isUpcomingDomainCourse, isProOnlyCourse, isAdminOnlyCourse, isLoginOnlyCourse } from './courseAccess'
 import { routePath } from './routeModel'
 import type useLearningRoute from './useLearningRoute'
 export default function CourseAccessGate({route,children}:{route:ReturnType<typeof useLearningRoute>;children:ReactNode}) {
@@ -15,6 +16,11 @@ export default function CourseAccessGate({route,children}:{route:ReturnType<type
   const {courses,enrollments,loading,error,reload}=useCourseEnrollment()
   const baseCourse=courseForPath(routePath(route))
   const course=baseCourse ? {...baseCourse,...courses.find(item=>item.id===baseCourse.id)} : undefined
+  if(isLoginOnlyCourse(baseCourse?.id)){
+    if(authLoading)return <LoadingScreen message="Đang kiểm tra đăng nhập…"/>
+    if(user)return children
+    return <div className="app-shell general-shell"><AppNavigation hideEnrollment language={route.language} section={route.section} onLanguage={route.setLanguage} onSection={route.setSection} trail="Đăng nhập"/><main className="course-access-preview"><AuthGate action="basic-practice">{children}</AuthGate></main></div>
+  }
   if (isAdminOnlyCourse(baseCourse?.id??'')) {
     if (authLoading) return <LoadingScreen message="Đang kiểm tra quyền truy cập…"/>
     if (user?.role==='admin') return children

@@ -1,0 +1,726 @@
+{
+  "flowers": {
+    "daisy": [
+      {
+        "price": 500,
+        "yield": 505,
+        "durationSeconds": 300
+      },
+      {
+        "price": 8,
+        "yield": 18,
+        "durationSeconds": 300
+      }
+    ],
+    "sunflower": [
+      {
+        "price": 1000,
+        "yield": 1015,
+        "durationSeconds": 600
+      },
+      {
+        "price": 14,
+        "yield": 28,
+        "durationSeconds": 600
+      }
+    ],
+    "rose": [
+      {
+        "price": 2000,
+        "yield": 2040,
+        "durationSeconds": 1200
+      },
+      {
+        "price": 22,
+        "yield": 42,
+        "durationSeconds": 1200
+      }
+    ],
+    "orchid": [
+      {
+        "price": 4000,
+        "yield": 4100,
+        "durationSeconds": 2700
+      },
+      {
+        "price": 30,
+        "yield": 65,
+        "durationSeconds": 2700
+      }
+    ],
+    "tulip": [
+      {
+        "price": 6000,
+        "yield": 6150,
+        "durationSeconds": 3600
+      },
+      {
+        "price": 45,
+        "yield": 90,
+        "durationSeconds": 3600
+      }
+    ],
+    "lavender": [
+      {
+        "price": 10000,
+        "yield": 10300,
+        "durationSeconds": 7200
+      },
+      {
+        "price": 70,
+        "yield": 140,
+        "durationSeconds": 7200
+      }
+    ],
+    "hydrangea": [
+      {
+        "price": 18000,
+        "yield": 18700,
+        "durationSeconds": 14400
+      },
+      {
+        "price": 100,
+        "yield": 220,
+        "durationSeconds": 14400
+      }
+    ],
+    "peony": [
+      {
+        "price": 30000,
+        "yield": 31400,
+        "durationSeconds": 28800
+      },
+      {
+        "price": 160,
+        "yield": 360,
+        "durationSeconds": 28800
+      }
+    ],
+    "lotus": [
+      {
+        "price": 50000,
+        "yield": 52200,
+        "durationSeconds": 43200
+      },
+      {
+        "price": 240,
+        "yield": 550,
+        "durationSeconds": 43200
+      }
+    ],
+    "watermelon": [
+      {
+        "price": 25000,
+        "yield": 26000,
+        "durationSeconds": 21600
+      },
+      {
+        "price": 120,
+        "yield": 260,
+        "durationSeconds": 21600
+      }
+    ],
+    "pineapple": [
+      {
+        "price": 80000,
+        "yield": 84500,
+        "durationSeconds": 86400
+      },
+      {
+        "price": 360,
+        "yield": 800,
+        "durationSeconds": 86400
+      }
+    ],
+    "coconut": [
+      {
+        "price": 40000,
+        "yield": 42000,
+        "durationSeconds": 36000
+      },
+      {
+        "price": 200,
+        "yield": 450,
+        "durationSeconds": 36000
+      }
+    ],
+    "rubyRose": [
+      {
+        "price": 100000,
+        "yield": 103000,
+        "durationSeconds": 28800
+      },
+      {
+        "price": 240,
+        "yield": 440,
+        "durationSeconds": 28800
+      }
+    ],
+    "royalGrape": [
+      {
+        "price": 150000,
+        "yield": 156000,
+        "durationSeconds": 57600
+      },
+      {
+        "price": 400,
+        "yield": 740,
+        "durationSeconds": 57600
+      }
+    ],
+    "cherryBlossom": [
+      {
+        "price": 250000,
+        "yield": 260000,
+        "durationSeconds": 86400
+      },
+      {
+        "price": 600,
+        "yield": 1050,
+        "durationSeconds": 86400
+      }
+    ],
+    "magnolia": [
+      {
+        "price": 400000,
+        "yield": 416500,
+        "durationSeconds": 129600
+      },
+      {
+        "price": 850,
+        "yield": 1480,
+        "durationSeconds": 129600
+      }
+    ],
+    "wisteria": [
+      {
+        "price": 600000,
+        "yield": 624000,
+        "durationSeconds": 172800
+      },
+      {
+        "price": 1100,
+        "yield": 1900,
+        "durationSeconds": 172800
+      }
+    ],
+    "jacaranda": [
+      {
+        "price": 850000,
+        "yield": 882500,
+        "durationSeconds": 216000
+      },
+      {
+        "price": 1450,
+        "yield": 2500,
+        "durationSeconds": 216000
+      }
+    ],
+    "osmanthus": [
+      {
+        "price": 1200000,
+        "yield": 1242000,
+        "durationSeconds": 259200
+      },
+      {
+        "price": 1800,
+        "yield": 3100,
+        "durationSeconds": 259200
+      }
+    ],
+    "royalOrchid": [
+      {
+        "price": 1500000,
+        "yield": 1580000,
+        "durationSeconds": 345600
+      },
+      {
+        "price": 4500,
+        "yield": 7600,
+        "durationSeconds": 345600
+      }
+    ],
+    "camellia": [
+      {
+        "price": 2000000,
+        "yield": 2099000,
+        "durationSeconds": 388800
+      },
+      {
+        "price": 5500,
+        "yield": 9300,
+        "durationSeconds": 388800
+      }
+    ],
+    "podocarpus": [
+      {
+        "price": 2500000,
+        "yield": 2620000,
+        "durationSeconds": 432000
+      },
+      {
+        "price": 6500,
+        "yield": 11000,
+        "durationSeconds": 432000
+      }
+    ],
+    "cypress": [
+      {
+        "price": 3000000,
+        "yield": 3156000,
+        "durationSeconds": 518400
+      },
+      {
+        "price": 7500,
+        "yield": 12700,
+        "durationSeconds": 518400
+      }
+    ],
+    "azalea": [
+      {
+        "price": 3500000,
+        "yield": 3682000,
+        "durationSeconds": 561600
+      },
+      {
+        "price": 8500,
+        "yield": 14400,
+        "durationSeconds": 561600
+      }
+    ],
+    "royalPeony": [
+      {
+        "price": 4000000,
+        "yield": 4225000,
+        "durationSeconds": 648000
+      },
+      {
+        "price": 10000,
+        "yield": 17000,
+        "durationSeconds": 648000
+      }
+    ],
+    "cloudLotus": [
+      {
+        "price": 5000000,
+        "yield": 5360000,
+        "durationSeconds": 777600
+      },
+      {
+        "price": 18000,
+        "yield": 30000,
+        "durationSeconds": 777600
+      }
+    ],
+    "crystalOrchid": [
+      {
+        "price": 6000000,
+        "yield": 6420000,
+        "durationSeconds": 864000
+      },
+      {
+        "price": 21000,
+        "yield": 35000,
+        "durationSeconds": 864000
+      }
+    ],
+    "goldenBamboo": [
+      {
+        "price": 7000000,
+        "yield": 7484000,
+        "durationSeconds": 950400
+      },
+      {
+        "price": 24000,
+        "yield": 40000,
+        "durationSeconds": 950400
+      }
+    ],
+    "celestialPeach": [
+      {
+        "price": 8000000,
+        "yield": 8552000,
+        "durationSeconds": 1036800
+      },
+      {
+        "price": 28000,
+        "yield": 47000,
+        "durationSeconds": 1036800
+      }
+    ],
+    "jadePine": [
+      {
+        "price": 9000000,
+        "yield": 9624000,
+        "durationSeconds": 1123200
+      },
+      {
+        "price": 32000,
+        "yield": 54000,
+        "durationSeconds": 1123200
+      }
+    ],
+    "starlightRose": [
+      {
+        "price": 10000000,
+        "yield": 10700000,
+        "durationSeconds": 1209600
+      },
+      {
+        "price": 36000,
+        "yield": 61000,
+        "durationSeconds": 1209600
+      }
+    ]
+  },
+  "animals": {
+    "chicken": [
+      {
+        "price": 5000,
+        "yield": 5100,
+        "durationSeconds": 1800
+      },
+      {
+        "price": 45,
+        "yield": 70,
+        "durationSeconds": 1800
+      }
+    ],
+    "rabbit": [
+      {
+        "price": 8000,
+        "yield": 8200,
+        "durationSeconds": 2700
+      },
+      {
+        "price": 60,
+        "yield": 95,
+        "durationSeconds": 2700
+      }
+    ],
+    "duck": [
+      {
+        "price": 10000,
+        "yield": 10300,
+        "durationSeconds": 3600
+      },
+      {
+        "price": 70,
+        "yield": 110,
+        "durationSeconds": 3600
+      }
+    ],
+    "cow": [
+      {
+        "price": 25000,
+        "yield": 26000,
+        "durationSeconds": 7200
+      },
+      {
+        "price": 180,
+        "yield": 280,
+        "durationSeconds": 7200
+      }
+    ],
+    "goldfish": [
+      {
+        "price": 7000,
+        "yield": 7150,
+        "durationSeconds": 2400
+      },
+      {
+        "price": 55,
+        "yield": 85,
+        "durationSeconds": 2400
+      }
+    ],
+    "koi": [
+      {
+        "price": 22000,
+        "yield": 22800,
+        "durationSeconds": 5400
+      },
+      {
+        "price": 120,
+        "yield": 185,
+        "durationSeconds": 5400
+      }
+    ],
+    "pig": [
+      {
+        "price": 14000,
+        "yield": 14500,
+        "durationSeconds": 4200
+      },
+      {
+        "price": 95,
+        "yield": 145,
+        "durationSeconds": 4200
+      }
+    ],
+    "sheep": [
+      {
+        "price": 18000,
+        "yield": 18600,
+        "durationSeconds": 4800
+      },
+      {
+        "price": 110,
+        "yield": 170,
+        "durationSeconds": 4800
+      }
+    ],
+    "cat": [
+      {
+        "price": 12000,
+        "yield": 12350,
+        "durationSeconds": 3600
+      },
+      {
+        "price": 85,
+        "yield": 130,
+        "durationSeconds": 3600
+      }
+    ],
+    "snake": [
+      {
+        "price": 13000,
+        "yield": 13400,
+        "durationSeconds": 4200
+      },
+      {
+        "price": 90,
+        "yield": 140,
+        "durationSeconds": 4200
+      }
+    ],
+    "peacock": [
+      {
+        "price": 150000,
+        "yield": 157500,
+        "durationSeconds": 43200
+      },
+      {
+        "price": 800,
+        "yield": 1250,
+        "durationSeconds": 43200
+      }
+    ],
+    "deer": [
+      {
+        "price": 250000,
+        "yield": 266000,
+        "durationSeconds": 86400
+      },
+      {
+        "price": 1200,
+        "yield": 1900,
+        "durationSeconds": 86400
+      }
+    ],
+    "fox": [
+      {
+        "price": 400000,
+        "yield": 425000,
+        "durationSeconds": 129600
+      },
+      {
+        "price": 1800,
+        "yield": 2800,
+        "durationSeconds": 129600
+      }
+    ],
+    "owl": [
+      {
+        "price": 600000,
+        "yield": 636000,
+        "durationSeconds": 172800
+      },
+      {
+        "price": 2400,
+        "yield": 3700,
+        "durationSeconds": 172800
+      }
+    ],
+    "bear": [
+      {
+        "price": 800000,
+        "yield": 850000,
+        "durationSeconds": 216000
+      },
+      {
+        "price": 3000,
+        "yield": 4600,
+        "durationSeconds": 216000
+      }
+    ],
+    "elephant": [
+      {
+        "price": 1500000,
+        "yield": 1590000,
+        "durationSeconds": 345600
+      },
+      {
+        "price": 4800,
+        "yield": 7300,
+        "durationSeconds": 345600
+      }
+    ],
+    "swan": [
+      {
+        "price": 1000000,
+        "yield": 1063000,
+        "durationSeconds": 259200
+      },
+      {
+        "price": 3600,
+        "yield": 5500,
+        "durationSeconds": 259200
+      }
+    ],
+    "lionCEO": [
+      {
+        "price": 2000000,
+        "yield": 2150000,
+        "durationSeconds": 432000
+      },
+      {
+        "price": 12000,
+        "yield": 18000,
+        "durationSeconds": 432000
+      }
+    ],
+    "eagleCOO": [
+      {
+        "price": 2500000,
+        "yield": 2700000,
+        "durationSeconds": 518400
+      },
+      {
+        "price": 15000,
+        "yield": 22500,
+        "durationSeconds": 518400
+      }
+    ],
+    "wolfCTO": [
+      {
+        "price": 3000000,
+        "yield": 3245000,
+        "durationSeconds": 604800
+      },
+      {
+        "price": 18000,
+        "yield": 27000,
+        "durationSeconds": 604800
+      }
+    ],
+    "craneCFO": [
+      {
+        "price": 3500000,
+        "yield": 3800000,
+        "durationSeconds": 691200
+      },
+      {
+        "price": 21000,
+        "yield": 31500,
+        "durationSeconds": 691200
+      }
+    ],
+    "pandaCPO": [
+      {
+        "price": 4000000,
+        "yield": 4360000,
+        "durationSeconds": 777600
+      },
+      {
+        "price": 24000,
+        "yield": 36000,
+        "durationSeconds": 777600
+      }
+    ],
+    "tortoiseCHRO": [
+      {
+        "price": 5000000,
+        "yield": 5450000,
+        "durationSeconds": 864000
+      },
+      {
+        "price": 28000,
+        "yield": 42000,
+        "durationSeconds": 864000
+      }
+    ],
+    "heavenDragon": [
+      {
+        "price": 12000000,
+        "yield": 13050000,
+        "durationSeconds": 1296000
+      },
+      {
+        "price": 65000,
+        "yield": 97500,
+        "durationSeconds": 1296000
+      }
+    ],
+    "heavenTiger": [
+      {
+        "price": 10000000,
+        "yield": 10624000,
+        "durationSeconds": 1036800
+      },
+      {
+        "price": 48000,
+        "yield": 72000,
+        "durationSeconds": 1036800
+      }
+    ],
+    "heavenHorse": [
+      {
+        "price": 9000000,
+        "yield": 9660000,
+        "durationSeconds": 1123200
+      },
+      {
+        "price": 55000,
+        "yield": 82500,
+        "durationSeconds": 1123200
+      }
+    ],
+    "heavenGoat": [
+      {
+        "price": 8000000,
+        "yield": 8605000,
+        "durationSeconds": 950400
+      },
+      {
+        "price": 42000,
+        "yield": 63000,
+        "durationSeconds": 950400
+      }
+    ],
+    "heavenCat": [
+      {
+        "price": 7000000,
+        "yield": 7577500,
+        "durationSeconds": 907200
+      },
+      {
+        "price": 36000,
+        "yield": 54000,
+        "durationSeconds": 907200
+      }
+    ],
+    "heavenRooster": [
+      {
+        "price": 6000000,
+        "yield": 6533000,
+        "durationSeconds": 885600
+      },
+      {
+        "price": 32000,
+        "yield": 48000,
+        "durationSeconds": 885600
+      }
+    ]
+  }
+}

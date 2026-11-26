@@ -1,3 +1,5 @@
+import PracticeTestDetails from './PracticeTestDetails'
+import AnswerReveal from './AnswerReveal'
 import PracticeReadingTabs from './PracticeReadingTabs'
 import {CourseOutlineContext} from './courseOutlineState'
 import './PythonPracticeLayout.css'
@@ -10,7 +12,7 @@ import CourseSidebarSummary from './CourseSidebarSummary'
 import type {Lesson} from './lessons'
 import {useLearningProgress,initialLesson} from './LearningProgress'
 import {useContext,useEffect,useRef,useState} from 'react'
-import {ArrowLeft,ArrowRight,BookOpen,Check,CirclePlay,ChartNoAxesCombined,Command,LoaderCircle,RotateCcw,Sparkles,Terminal,X} from 'lucide-react'
+import {ArrowLeft,ArrowRight,BookOpen,Check,CirclePlay,ChartNoAxesCombined,Command,LoaderCircle,RotateCcw,Sparkles,Terminal} from 'lucide-react'
 import './App.css'
 import './PracticeWorkspace.css'
 import PythonEditor from './PythonEditor'
@@ -95,7 +97,6 @@ function LearningApp({ route,data }: { route: ReturnType<typeof useLearningRoute
   const [busy, setBusy] = useState<'run' | 'check' | null>(null)
   const [runtimeReady, setRuntimeReady] = useState(false)
   const [showHint, setShowHint] = useState(false)
-  const [showAnswer, setShowAnswer] = useState(false)
 
   const lesson = lessons.find((item) => item.id === activeId) ?? lessons[0]
   const outputColumns=lesson.columns.map((name,index)=>({name,index})).filter(({name})=>/kết quả|đầu ra|output|expected/i.test(name))
@@ -130,7 +131,6 @@ function LearningApp({ route,data }: { route: ReturnType<typeof useLearningRoute
     setOutputError(false)
     setTestResults(null)
     setShowHint(false)
-    setShowAnswer(false)
   }
 
   function updateCode(value: string) {
@@ -303,9 +303,9 @@ __lab_json.dumps(__lab_images)
 
 
             <section className="practice-expected" aria-label="Kết quả mong muốn"><h2>2. Kết quả mong muốn</h2>
-              {outputColumns.length>0?<><div className="dataset-scroll"><table><thead><tr>{outputColumns.map(({name,index})=><th key={index} scope="col">{name}</th>)}</tr></thead><tbody>{lesson.rows.map((row,index)=><tr key={index}>{outputColumns.map(({index:column})=><td key={column}>{row[column]}</td>)}</tr>)}</tbody></table></div>{inputColumns.length>0&&<p>Mỗi dòng kết quả ứng với dòng dữ liệu cùng thứ tự ở phần Dữ liệu.</p>}</>:!lesson.expectedChart&&<p>Trả kết quả theo đúng biến, kiểu dữ liệu và định dạng được nêu trong yêu cầu. Chạy thử để xem output và Kiểm tra bài để đối chiếu.</p>}
-            </section>
+              {basicPython&&outputColumns.length===1?<pre className="python-expected-value"><code>{lesson.rows.map(row=>row[outputColumns[0].index]).join("\n")}</code></pre>:outputColumns.length>0?<><div className="dataset-scroll"><table><thead><tr>{outputColumns.map(({name,index})=><th key={index} scope="col">{name}</th>)}</tr></thead><tbody>{lesson.rows.map((row,index)=><tr key={index}>{outputColumns.map(({index:column})=><td key={column}>{row[column]}</td>)}</tr>)}</tbody></table></div>{inputColumns.length>0&&<p>Mỗi dòng kết quả ứng với dòng dữ liệu cùng thứ tự ở phần Dữ liệu.</p>}</>:!lesson.expectedChart&&<p>Trả kết quả theo đúng biến, kiểu dữ liệu và định dạng được nêu trong yêu cầu. Chạy thử để xem output và Kiểm tra bài để đối chiếu.</p>}
             {lesson.expectedChart && <figure className="chart-reference"><figcaption><strong>Biểu đồ tham chiếu</strong><span>Kết quả từ lời giải mẫu</span></figcaption><a href={lesson.expectedChart} target="_blank" rel="noreferrer" aria-label="Mở biểu đồ tham chiếu lớn"><img src={lesson.expectedChart} alt={`Biểu đồ tham chiếu: ${lesson.title}`} /></a><p>Đối chiếu dữ liệu và thành phần trong đề; màu hoặc vị trí chữ có thể khác khi không được yêu cầu cụ thể.</p></figure>}
+            </section>
 
             <div className="dataset-block">
               <div className="dataset-heading"><strong>3. Dữ liệu</strong><span>{lesson.rows.length} dòng · dữ liệu mô phỏng</span></div>
@@ -330,15 +330,15 @@ __lab_json.dumps(__lab_images)
 
             <div className="editor-footer"><span className="runtime-status"><span className={runtimeReady ? 'runtime-ready' : ''} />{runtimeReady ? 'Python đã sẵn sàng' : 'Python chạy trên trình duyệt'}</span><span className="shortcut"><Command size={11} /> Enter để chạy</span></div>
 
-            <div className="run-actions"><button className="run-button" onClick={() => void executeCode(false)} disabled={busy !== null}><CirclePlay size={16} />{busy === 'run' ? 'Đang chạy...' : 'Chạy thử'}<span className="run-shortcut">Ctrl ↵</span></button><button className="check-button" onClick={() => void executeCode(true)} disabled={busy !== null}>{busy === 'check' ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{busy === 'check' ? 'Đang chấm...' : 'Kiểm tra bài'}</button><button className="check-button" onClick={async () => { if (await requireAccess('view-answer')) setShowAnswer(current => !current) }} aria-expanded={showAnswer} aria-controls="lesson-answer"><BookOpen size={16} />{showAnswer ? 'Ẩn đáp án' : 'Xem đáp án'}</button></div>
+            <div className="run-actions"><button className="run-button" onClick={() => void executeCode(false)} disabled={busy !== null}><CirclePlay size={16} />{busy === 'run' ? 'Đang chạy...' : 'Chạy thử'}<span className="run-shortcut">Ctrl ↵</span></button><button className="check-button" onClick={() => void executeCode(true)} disabled={busy !== null}>{busy === 'check' ? <LoaderCircle size={16} className="spin" /> : <Check size={16} />}{busy === 'check' ? 'Đang chấm...' : 'Kiểm tra bài'}</button>
 
 
-            {showAnswer && <section className="answer-panel" id="lesson-answer" aria-label={`Đáp án: ${lesson.prompt}`}><div className="answer-heading"><BookOpen size={15} /><strong>Đáp án · {lesson.prompt}</strong></div><PythonEditor key={`answer-${activeId}`} value={lesson.answer} readOnly />{lesson.complexity && <p className="answer-complexity">{lesson.complexity}</p>}</section>}
+            <AnswerReveal<Lesson> course={course} lesson={activeId}>{answer=><section className="answer-panel" id="lesson-answer" aria-label={`Đáp án: ${lesson.prompt}`}><div className="answer-heading"><BookOpen size={15}/><strong>Đáp án · {lesson.prompt}</strong></div><PythonEditor key={`answer-${activeId}`} value={answer.answer} readOnly/>{answer.complexity&&<p className="answer-complexity">{answer.complexity}</p>}</section>}</AnswerReveal></div>
 
             {(visualization || plots.length > 0) && <section className="plot-panel" aria-label="Biểu đồ kết quả"><h3>{visualization ? 'Biểu đồ của bạn' : 'Biểu đồ'}</h3>{plots.length ? plots.map((plot, index) => <figure key={index}><img src={`data:image/png;base64,${plot}`} alt={`Biểu đồ ${index + 1} từ bài ${lesson.title}`} /><a href={`data:image/png;base64,${plot}`} download={`chart-${lesson.id}-${index + 1}.png`}>Tải biểu đồ PNG</a></figure>) : <p className="chart-placeholder">Viết code rồi bấm Chạy thử để hiển thị biểu đồ tại đây.</p>}</section>}
-            <div className="output-panel">
+            <div className={`output-panel${testResults?` practice-check-panel ${allPassed?'is-passed':'needs-review'}`:''}`}>
               <div className="output-header"><div className="output-title"><Terminal size={15} /><span>{testResults ? 'Kết quả kiểm tra' : 'Kết quả chạy'}</span>{testResults && <span className={`test-score ${allPassed ? 'score-pass' : 'score-fail'}`}>{testResults.filter((result) => result.passed).length}/{testResults.length}</span>}</div><span className="output-ready">{busy ? <><LoaderCircle size={12} className="spin" /> {runtimeMessage}</> : 'OUTPUT'}</span></div>
-              {testResults ? <div className="test-list">{allPassed && <PracticeCompletion key={lesson.id} nextLesson={nextLesson} disabled={busy!==null} onNext={()=>{if(nextLesson)changeLesson(nextLesson.id)}}/>}{testResults.map((result, index) => <div className="test-row" key={`${result.label}-${index}`} title={result.error}><span className={`test-status ${result.passed ? 'passed' : 'failed'}`}>{result.passed ? <Check size={12} /> : <X size={12} />}</span><span>Test {index + 1}</span><span className="test-label">{result.label}</span><strong className={result.passed ? 'test-pass-text' : 'test-fail-text'}>{result.passed ? 'Đúng' : 'Chưa đúng'}</strong></div>)}</div> : basicPython&&outputError?<PythonBeginnerError message={output}/>:<pre className={`output-content ${outputError ? 'output-error' : ''}`}>{output || <span className="output-placeholder">{busy ? runtimeMessage : 'Kết quả sẽ xuất hiện ở đây sau khi chạy code.'}</span>}</pre>}
+              {testResults ? <>{allPassed&&<PracticeCompletion key={lesson.id} nextLesson={nextLesson} disabled={busy!==null} onNext={()=>{if(nextLesson)changeLesson(nextLesson.id)}}/>}<PracticeTestDetails key={lesson.id} tests={testResults}/></> : basicPython&&outputError?<PythonBeginnerError message={output}/>:<pre className={`output-content ${outputError ? 'output-error' : ''}`}>{output || <span className="output-placeholder">{busy ? runtimeMessage : 'Kết quả sẽ xuất hiện ở đây sau khi chạy code.'}</span>}</pre>}
             </div>
             {basicPython&&testResults?.some(r=>!r.passed)&&!outputError&&<div className="python-basic-check-help" role="alert"><strong>Bài chưa khớp yêu cầu</strong>{explainBasicPythonError(testResults.find(r=>!r.passed)?.error??'Đối chiếu kết quả, kiểu dữ liệu và các biến đầu vào rồi thử lại.')}</div>}
             {testResults?.some((result) => result.error) && <details className="test-errors"><summary>Chi tiết lỗi kiểm thử</summary>{testResults.filter((result) => result.error).map((result) => <pre key={result.label}>{result.label}: {result.error}</pre>)}</details>}

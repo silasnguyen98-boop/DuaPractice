@@ -1,0 +1,2564 @@
+[
+  {
+    "id": "little-light",
+    "theme": "light",
+    "title": "Một đốm sáng nhỏ",
+    "body": "Gần hết ngày, bạn nhìn danh sách còn nguyên mấy việc và nghĩ mình chẳng làm được gì. Rồi bạn nhớ tin nhắn của đứa bạn sau khi bạn chịu ngồi nghe nó kể chuyện: “May có mày.” Có những việc không nằm trong danh sách, nhưng đã làm ngày của một người khác dễ chịu hơn.",
+    "prompt": "Nhớ lại một việc hôm nay từng khiến ai đó, kể cả bạn, thấy nhẹ hơn."
+  },
+  {
+    "id": "own-pace",
+    "theme": "moon",
+    "title": "Nhịp của riêng bạn",
+    "body": "Trong nhóm học, ai đó đã khoe làm xong bài cuối, còn bạn vẫn mắc ở ví dụ đầu. Đến lúc tự giải thích được vì sao đáp án cũ sai, bạn mới nhận ra mình đã tiến thêm một đoạn mà bảng tiến độ không ghi lại. Có những bước chỉ mình bạn biết đã khó đến mức nào.",
+    "prompt": "Nhớ một điều bạn hiểu rõ hơn bây giờ so với lúc mới bắt đầu."
+  },
+  {
+    "id": "open-door",
+    "theme": "star",
+    "title": "Cánh cửa hé mở",
+    "body": "Bạn mở lại khóa học đã lưu từ tháng trước, định xem qua rồi đóng. Mười phút sau, bạn đã biết mình muốn tìm hiểu gì ở bài kế tiếp. Đôi lúc điều bạn cần trước khi quyết định có đi tiếp là được thử một đoạn ngắn.",
+    "prompt": "Mở thứ bạn vẫn muốn thử và cho mình mười phút làm quen."
+  },
+  {
+    "id": "soft-landing",
+    "theme": "moon",
+    "title": "Một chỗ để nghỉ",
+    "body": "Bạn đọc lại cùng một dòng đến lần thứ ba mà chữ vẫn trôi tuột. Sáng hôm sau, câu ấy bỗng dễ hiểu. Bài vẫn ở đó, chỉ là bạn đã có lại phần sức mà tối qua mình cố vay của ngày mai.",
+    "prompt": "Nếu có một việc đang làm trong lúc quá mệt, hãy ghi chỗ dừng rồi để mai quay lại."
+  },
+  {
+    "id": "small-brave",
+    "theme": "sun",
+    "title": "Can đảm vừa đủ",
+    "body": "Can đảm có thể chỉ là dám hỏi điều chưa hiểu, dù bạn còn ngại. Bạn không cần hết sợ mới được thử.",
+    "prompt": "Hỏi một điều bạn đang muốn hiểu rõ hơn."
+  },
+  {
+    "id": "unwritten-page",
+    "theme": "star",
+    "title": "Trang giấy còn trắng",
+    "body": "Một ngày chưa như ý không quyết định bạn sẽ làm được gì về sau. Ngày mai vẫn còn trang mới để thử một cách khác.",
+    "prompt": "Viết xuống một điều bạn muốn thử khác đi vào ngày mai."
+  },
+  {
+    "id": "kind-voice",
+    "theme": "moon",
+    "title": "Nói với mình dịu hơn",
+    "body": "Thấy bạn mình gửi nhầm tệp, bạn bảo “Gửi lại là được mà.” Đến lượt mình mắc đúng lỗi đó, bạn nhớ đi nhớ lại cả buổi, như thể một cú bấm nhầm nói lên mình là người thế nào. Câu bạn dành cho bạn mình cũng đủ công bằng để dành cho chính bạn.",
+    "prompt": "Chọn một lỗi nhỏ và thử nói với mình câu bạn sẽ nói với một người bạn."
+  },
+  {
+    "id": "unexpected-joy",
+    "theme": "sun",
+    "title": "Niềm vui đi ngang",
+    "body": "Một bài hát hay, ly nước mát hay tin nhắn hỏi thăm đều có thể làm ngày dễ chịu hơn. Niềm vui nhỏ cũng đáng để mình dừng lại tận hưởng.",
+    "prompt": "Tìm một điều dễ chịu đang ở ngay cạnh bạn."
+  },
+  {
+    "id": "steady-roots",
+    "theme": "light",
+    "title": "Rễ đang lớn",
+    "body": "Có lần bạn mở lời giải trước cả khi đọc hết đề. Hôm nay, bạn vẫn cần xem lời giải, nhưng đã biết chính xác mình bí ở đâu. Đáp án cuối cùng có thể chưa đổi, còn cách bạn đặt câu hỏi đã khác rồi.",
+    "prompt": "Tìm một việc bạn vẫn thấy khó và gọi tên phần đã bớt khó."
+  },
+  {
+    "id": "ask-for-company",
+    "theme": "star",
+    "title": "Đi cùng một người",
+    "body": "Nếu một việc đang khó, bạn có thể nhờ người khác cùng nghĩ. Có người đi cạnh không làm bạn kém giỏi; chỉ khiến đoạn đường bớt nặng.",
+    "prompt": "Nhắn cho một người bạn muốn học hoặc trò chuyện cùng."
+  },
+  {
+    "id": "enough-for-today",
+    "theme": "moon",
+    "title": "Đủ cho hôm nay",
+    "body": "Bạn đã định làm thêm một bài trước khi gập máy. Khi nhìn đồng hồ, bạn nhận ra nếu cố thêm, sáng mai lại phải thức dậy trong vội vàng. Khép ngày ở đây cũng là một cách chăm cho người sẽ ngồi vào bàn ngày mai.",
+    "prompt": "Ghi phần sẽ làm tiếp rồi chọn một giờ dừng cho tối nay."
+  },
+  {
+    "id": "new-angle",
+    "theme": "sun",
+    "title": "Đổi một góc nhìn",
+    "body": "Nếu thử mãi một cách vẫn chưa hiểu, bạn có thể đổi ví dụ hoặc hỏi người khác. Đôi khi chỉ cần nhìn từ phía khác là thấy lối đi.",
+    "prompt": "Thử giải thích điều đang học bằng một ví dụ đời thường."
+  },
+  {
+    "id": "quiet-pride",
+    "theme": "light",
+    "title": "Một chút tự hào",
+    "body": "Một việc bạn đã cố gắng làm vẫn đáng tự hào, dù không ai nhìn thấy. Bạn cũng có thể tự ghi nhận công sức của mình.",
+    "prompt": "Kể tên một việc bạn đã kiên trì làm đến cùng."
+  },
+  {
+    "id": "room-to-grow",
+    "theme": "star",
+    "title": "Còn chỗ để lớn",
+    "body": "Chưa biết làm không có nghĩa là bạn không hợp. Có thể bạn chỉ đang ở đoạn đầu, nơi mọi người đều cần thời gian để học.",
+    "prompt": "Đổi câu “mình không biết” thành một câu hỏi cụ thể."
+  },
+  {
+    "id": "return-to-here",
+    "theme": "moon",
+    "title": "Trở về lúc này",
+    "body": "Nếu đang lo quá nhiều về ngày mai, thử quay về việc nhỏ trước mắt. Bạn chưa cần giải quyết cả tương lai trong hôm nay.",
+    "prompt": "Uống một ngụm nước và chọn bước tiếp theo gần nhất."
+  },
+  {
+    "id": "imperfect-start",
+    "theme": "sun",
+    "title": "Bắt đầu hơi vụng",
+    "body": "Bản đầu tiên chưa đẹp cũng không sao. Khi đã có một bản nháp, bạn sẽ có chỗ để sửa, thay vì phải bắt đầu từ trang trắng mãi.",
+    "prompt": "Tạo một bản nháp mà chưa cần làm đẹp."
+  },
+  {
+    "id": "gentle-boundary",
+    "theme": "moon",
+    "title": "Giữ một khoảng riêng",
+    "body": "Cả nhóm đang chốt lịch cuối tuần. Bạn suýt nhắn “mình rảnh” vì lịch trống, dù đã mong cả tuần có một buổi sáng dậy muộn. Sau khi giữ buổi đó cho mình, bạn mới thấy thời gian nghỉ cũng là một cuộc hẹn đáng giữ.",
+    "prompt": "Chọn một khoảng trống bạn muốn giữ cho mình trước khi nhận thêm lời hẹn."
+  },
+  {
+    "id": "share-a-spark",
+    "theme": "light",
+    "title": "Chia một tia sáng",
+    "body": "Hồi mới học, bạn từng mất cả tối vì một lỗi mà người ngồi cạnh chỉ mất một phút để chỉ ra. Hôm nay bạn gặp ai đó đang mắc đúng chỗ ấy. Bạn còn nhớ cảm giác bối rối nên biết chỉ từ đâu, và bằng giọng nào.",
+    "prompt": "Nếu có ai đang loay hoay với việc bạn từng làm, hãy hỏi xem họ có muốn nghe cách bạn đã gỡ không."
+  },
+  {
+    "id": "curious-heart",
+    "theme": "star",
+    "title": "Giữ một câu tò mò",
+    "body": "Bạn không cần tìm ra mọi đáp án ngay hôm nay. Giữ lại một câu hỏi thú vị cũng là để dành chút háo hức cho lần học tiếp.",
+    "prompt": "Lưu lại một câu hỏi khiến bạn tò mò."
+  },
+  {
+    "id": "notice-the-way",
+    "theme": "sun",
+    "title": "Nhìn lại đoạn đường",
+    "body": "Nếu chỉ nhìn việc chưa xong, bạn có thể quên mình đã tiến bộ. Thử nhìn lại điều từng khó mà giờ bạn làm dễ hơn.",
+    "prompt": "So sánh một bài làm cũ với cách bạn sẽ làm nó hôm nay."
+  },
+  {
+    "id": "second-attempt",
+    "theme": "light",
+    "title": "Lần thử tiếp theo",
+    "body": "Một lần chưa thành có thể cho bạn biết cần sửa ở đâu. Mang theo điều vừa hiểu và thử lại bằng một bước nhỏ hơn.",
+    "prompt": "Chọn một lỗi cụ thể để sửa trong lần tiếp theo."
+  },
+  {
+    "id": "leave-a-note",
+    "theme": "star",
+    "title": "Gửi mình của ngày mai",
+    "body": "Trước khi dừng, ghi lại mình đang làm đến đâu. Một dòng hôm nay sẽ giúp bạn của ngày mai đỡ mất công tìm lại nhịp.",
+    "prompt": "Ghi lại bạn đang làm đến đâu và bước kế tiếp là gì."
+  },
+  {
+    "id": "ordinary-magic",
+    "theme": "sun",
+    "title": "Phép màu bình thường",
+    "body": "Hôm chuyển nhà, giữa mấy thùng đồ chưa mở, bạn lôi được chiếc cốc quen ra và pha một ly nước ấm. Căn phòng vẫn lạ, nhưng trong vài phút bạn biết phải đặt tay ở đâu, làm gì tiếp. Đôi khi một món quen cho mình chỗ để bắt đầu lại.",
+    "prompt": "Dành vài phút cho một việc quen tay khi mọi thứ quanh bạn đang thay đổi."
+  },
+  {
+    "id": "you-can-choose",
+    "theme": "light",
+    "title": "Một lựa chọn thuộc về bạn",
+    "body": "Bạn không cần thích hoặc chọn giống mọi người. Điều hợp với mình đôi khi chỉ là thứ khiến bạn thấy thoải mái hơn khi sống mỗi ngày.",
+    "prompt": "Viết xuống một điều bạn muốn dành thời gian cho tuần này."
+  },
+  {
+    "id": "learn-01",
+    "theme": "light",
+    "title": "Một trang hôm nay",
+    "body": "Một trang đọc kỹ có thể ở lại với bạn lâu hơn cả chương đọc vội.",
+    "prompt": "Đọc kỹ một trang và gạch dưới ý bạn muốn nhớ."
+  },
+  {
+    "id": "learn-02",
+    "theme": "light",
+    "title": "Câu hỏi nhỏ",
+    "body": "Hỏi lại một điều cơ bản là cách bạn chăm chút cho nền móng của mình.",
+    "prompt": "Hỏi lại một khái niệm bạn vẫn còn thấy mơ hồ."
+  },
+  {
+    "id": "learn-03",
+    "theme": "light",
+    "title": "Chưa hiểu hết",
+    "body": "Bạn có thể mang theo một câu hỏi chưa giải được và vẫn tiếp tục học.",
+    "prompt": "Ghi câu hỏi chưa giải được vào một chỗ dễ tìm."
+  },
+  {
+    "id": "learn-04",
+    "theme": "light",
+    "title": "Lần thứ hai",
+    "body": "Đọc lại không phải đi lùi; đôi khi lần thứ hai mới thấy điều đáng quý.",
+    "prompt": "Đọc lại một đoạn bạn từng lướt qua."
+  },
+  {
+    "id": "learn-05",
+    "theme": "light",
+    "title": "Ví dụ của bạn",
+    "body": "Khi tự tìm được một ví dụ gần gũi, kiến thức đã bắt đầu thành của bạn.",
+    "prompt": "Nghĩ một ví dụ trong đời sống cho điều vừa học."
+  },
+  {
+    "id": "learn-06",
+    "theme": "light",
+    "title": "Ghi chú bên lề",
+    "body": "Một dòng ghi chú vụng về cũng có thể giữ lại khoảnh khắc bạn vừa hiểu.",
+    "prompt": "Viết một dòng bằng lời của bạn vào lề trang."
+  },
+  {
+    "id": "learn-07",
+    "theme": "light",
+    "title": "Học từ người mới",
+    "body": "Một người mới học có thể hỏi điều bạn đã quen đến mức không còn để ý. Nghe câu hỏi của họ cũng là một cách hiểu bài sâu hơn.",
+    "prompt": "Hỏi một người mới học xem họ đang thắc mắc gì."
+  },
+  {
+    "id": "learn-08",
+    "theme": "light",
+    "title": "Bớt một thuật ngữ",
+    "body": "Nếu giải thích bằng lời đơn giản vẫn khó, có thể bạn cần hiểu rõ thêm một chút. Đó là chỗ để học tiếp, không phải lý do tự chê.",
+    "prompt": "Giải thích một thuật ngữ mà không dùng từ chuyên môn."
+  },
+  {
+    "id": "learn-09",
+    "theme": "light",
+    "title": "Khoảng trống cần thiết",
+    "body": "Bạn chưa cần ghi kín cả trang vở. Chừa một khoảng để bổ sung khi hiểu thêm cũng là cách học có chỗ thở.",
+    "prompt": "Chừa vài dòng trống để bổ sung sau buổi học."
+  },
+  {
+    "id": "learn-10",
+    "theme": "light",
+    "title": "Không cần nhớ ngay",
+    "body": "Hôm qua bạn đã hiểu công thức, vậy mà hôm nay gặp lại vẫn phải mở vở. Trước khi nhìn, bạn thử tự viết và nhận ra mình nhớ được phần đầu. Từ đó bạn biết cần ôn đúng đoạn nào, thay vì đọc lại cả bài.",
+    "prompt": "Thử viết phần bạn còn nhớ trước khi mở ghi chú."
+  },
+  {
+    "id": "learn-11",
+    "theme": "light",
+    "title": "Một kỹ năng nhỏ",
+    "body": "Một thao tác hôm nay còn chậm có thể sẽ quen sau vài lần tập. Bạn đang dạy đôi tay mình từng chút một.",
+    "prompt": "Tập lại một thao tác bạn muốn làm thành thạo."
+  },
+  {
+    "id": "learn-12",
+    "theme": "light",
+    "title": "Bài học ngoài sách",
+    "body": "Con số trên báo cáo trông thấp đến khó tin. Hỏi người nhập liệu, bạn mới biết đơn bán ở quầy được ghi vào một sổ khác. Bảng tính đã trả lời đúng câu hỏi bạn đặt, còn người ở quầy giúp bạn biết nên hỏi câu nào.",
+    "prompt": "Lần tới khi thấy một con số lạ, thử hỏi nó được ghi lại như thế nào."
+  },
+  {
+    "id": "learn-13",
+    "theme": "light",
+    "title": "Thử trước khi xem",
+    "body": "Dành cho mình một lần thử trước đáp án; bạn sẽ hiểu câu trả lời hơn.",
+    "prompt": "Thử tự làm một câu trước khi mở đáp án."
+  },
+  {
+    "id": "learn-14",
+    "theme": "light",
+    "title": "Hiểu một điều",
+    "body": "Nếu hôm nay chỉ hiểu rõ thêm một điều, buổi học vẫn có ích. Bạn không cần gom thật nhiều mới gọi là tiến bộ.",
+    "prompt": "Ghi lại một điều hôm nay bạn đã hiểu rõ hơn."
+  },
+  {
+    "id": "learn-15",
+    "theme": "light",
+    "title": "Dấu hỏi còn mở",
+    "body": "Chưa có đáp án không khiến một câu hỏi hay mất đi giá trị.",
+    "prompt": "Giữ lại một câu hỏi hay để tìm hiểu sau."
+  },
+  {
+    "id": "learn-16",
+    "theme": "light",
+    "title": "Học cách bỏ bớt",
+    "body": "Bỏ một cách ghi chép không còn hợp cũng là đang học về chính mình.",
+    "prompt": "Bỏ thử một bước ghi chép đang khiến bạn mất thời gian."
+  },
+  {
+    "id": "learn-17",
+    "theme": "light",
+    "title": "Tự kiểm tra nhẹ",
+    "body": "Khép tài liệu và thử kể lại điều vừa học, bạn sẽ biết chỗ nào còn chưa rõ. Quên một phần chỉ là dấu chỉ để quay lại ôn.",
+    "prompt": "Khép tài liệu và kể lại ba ý bạn nhớ."
+  },
+  {
+    "id": "learn-18",
+    "theme": "light",
+    "title": "Một người hướng dẫn",
+    "body": "Bạn không phải tự tìm mọi lối đi; hỏi đường cũng là một kỹ năng.",
+    "prompt": "Nhờ một người gợi ý chỗ nên bắt đầu."
+  },
+  {
+    "id": "learn-19",
+    "theme": "light",
+    "title": "Mang điều học vào đời sống",
+    "body": "Hãy thử dùng điều vừa học vào một việc thật nhỏ trong đời sống.",
+    "prompt": "Dùng một điều vừa học vào một việc thật nhỏ."
+  },
+  {
+    "id": "rest-01",
+    "theme": "moon",
+    "title": "Chiếc ghế trống",
+    "body": "Tan làm, bạn ngồi xuống ghế cạnh cửa và để nguyên túi trên vai. Phải đến khi đặt túi xuống sàn, bạn mới nhận ra mình vẫn đang đợi một lời nhờ vả nữa. Có thể bỏ ra vài phút chỉ để cơ thể biết hôm nay đã qua phần bận nhất.",
+    "prompt": "Khi về đến nơi, thử ngồi một lát trước khi chuyển sang việc kế tiếp."
+  },
+  {
+    "id": "rest-02",
+    "theme": "moon",
+    "title": "Buổi tối chậm",
+    "body": "Buổi tối không cần đầy những việc hữu ích mới là một buổi tối tốt. Có lúc ăn, tắm và nghỉ ngơi đã là đủ.",
+    "prompt": "Chọn một khoảng tối nay để làm điều mình thích."
+  },
+  {
+    "id": "rest-03",
+    "theme": "moon",
+    "title": "Rời màn hình",
+    "body": "Đôi mắt cũng đã đi cùng bạn cả ngày; cho chúng nhìn một khoảng xa.",
+    "prompt": "Rời màn hình và nhìn ra xa một lát."
+  },
+  {
+    "id": "rest-04",
+    "theme": "moon",
+    "title": "Bữa ăn trọn vẹn",
+    "body": "Một bữa ăn không kèm công việc là một cách trở về với cơ thể.",
+    "prompt": "Dành một bữa ăn không vừa ăn vừa làm."
+  },
+  {
+    "id": "rest-05",
+    "theme": "moon",
+    "title": "Đặt túi xuống",
+    "body": "Tạm để một việc xuống không có nghĩa bạn bỏ mặc nó. Bạn chỉ đang nghỉ tay để lúc quay lại còn sức cầm tiếp.",
+    "prompt": "Ghi việc đang lo ra giấy rồi nghỉ một chút."
+  },
+  {
+    "id": "rest-06",
+    "theme": "moon",
+    "title": "Cửa sổ mở",
+    "body": "Một chút gió và ánh sáng có thể làm khoảng nghỉ trở nên thật hơn.",
+    "prompt": "Mở cửa sổ hoặc bước ra nơi có không khí thoáng."
+  },
+  {
+    "id": "rest-07",
+    "theme": "moon",
+    "title": "Sau tiếng chuông",
+    "body": "Hết giờ làm, những tin nhắn không gấp có thể chờ đến mai. Bạn cũng cần một phần ngày không thuộc về công việc.",
+    "prompt": "Đánh dấu việc có thể trả lời vào ngày mai."
+  },
+  {
+    "id": "rest-08",
+    "theme": "moon",
+    "title": "Không cần giải thích",
+    "body": "Bạn mất mười phút soạn một tin nhắn giải thích vì sao tối nay cần ở nhà. Đọc lại, bạn thấy câu cần thiết nhất nằm ở cuối: “Tối nay mình xin nghỉ, hôm khác gặp nhé.” Người kia vẫn có thể sắp xếp dựa trên đúng câu đó.",
+    "prompt": "Nếu cần từ chối một lời hẹn, thử viết riêng câu người kia cần biết."
+  },
+  {
+    "id": "rest-09",
+    "theme": "moon",
+    "title": "Một buổi không hẹn",
+    "body": "Một khoảng trống trong lịch có thể là thời gian bạn đang cần. Không phải cứ còn giờ là phải nhận thêm một cuộc hẹn.",
+    "prompt": "Giữ lại một khoảng trống trong lịch cuối tuần."
+  },
+  {
+    "id": "rest-10",
+    "theme": "moon",
+    "title": "Nước ấm",
+    "body": "Một ly nước ấm không giải quyết mọi việc, nhưng có thể làm lúc này dịu lại.",
+    "prompt": "Pha một ly nước ấm và uống chậm vài ngụm."
+  },
+  {
+    "id": "rest-11",
+    "theme": "moon",
+    "title": "Nghỉ trước khi cạn",
+    "body": "Bạn không cần đợi đến kiệt sức mới cho phép mình dừng.",
+    "prompt": "Nghỉ ngắn trước khi nhận thêm việc tiếp theo."
+  },
+  {
+    "id": "rest-12",
+    "theme": "moon",
+    "title": "Chăn mềm",
+    "body": "Một chiếc chăn ấm hay chỗ ngồi dễ chịu không giải quyết hết mọi chuyện. Nhưng bạn vẫn có thể chăm mình bằng điều nhỏ đang có.",
+    "prompt": "Chỉnh lại chăn hoặc chỗ ngồi cho dễ chịu hơn."
+  },
+  {
+    "id": "rest-13",
+    "theme": "moon",
+    "title": "Buông vai xuống",
+    "body": "Có thể đôi vai đã gồng lâu hơn bạn nhận ra; thử thả lỏng một chút.",
+    "prompt": "Thả lỏng vai và đổi tư thế ngồi."
+  },
+  {
+    "id": "rest-14",
+    "theme": "moon",
+    "title": "Buổi sáng thong thả",
+    "body": "Nếu sáng nào cũng vội, thử để dành vài phút chưa xem tin nhắn. Cho mình thức dậy trước khi bắt đầu chạy theo cả ngày.",
+    "prompt": "Để dành vài phút buổi sáng không xem tin nhắn."
+  },
+  {
+    "id": "rest-15",
+    "theme": "moon",
+    "title": "Đổi nhịp chân",
+    "body": "Đi chậm một đoạn không làm chuyến đi mất ý nghĩa. Nó có thể giúp bạn nhận ra cơ thể đang mệt hay cần gì.",
+    "prompt": "Đi chậm một đoạn trên đường bạn thường qua."
+  },
+  {
+    "id": "rest-16",
+    "theme": "moon",
+    "title": "Yên mà không trống",
+    "body": "Điện thoại hết pin lúc bạn đợi xe. Ban đầu bạn cứ thò tay vào túi theo thói quen, rồi để ý hai người bên cạnh đang chỉ nhau cách gấp ô ướt. Quãng chờ vẫn dài như mọi hôm, nhưng lần này có chuyện để nhớ.",
+    "prompt": "Trong một lần chờ hôm nay, thử nhìn quanh trước khi mở điện thoại."
+  },
+  {
+    "id": "rest-17",
+    "theme": "moon",
+    "title": "Ngày ít năng lượng",
+    "body": "Hãy chọn việc theo sức hôm nay, thay vì bắt sức hôm nay theo mọi việc.",
+    "prompt": "Chọn một việc nhẹ hơn nếu hôm nay ít sức."
+  },
+  {
+    "id": "rest-18",
+    "theme": "moon",
+    "title": "Cất việc trước giờ ngủ",
+    "body": "Đến giờ nghỉ, bạn có thể cất danh sách công việc đi. Chuyện chưa xong không cần nằm trên gối cùng bạn cả đêm.",
+    "prompt": "Cất danh sách công việc trước giờ đi ngủ."
+  },
+  {
+    "id": "rest-19",
+    "theme": "moon",
+    "title": "Một nhịp hồi sức",
+    "body": "Bạn không phải làm thật nhiều mới được quyền nghỉ. Nghỉ đều là một phần của cách làm việc lâu dài.",
+    "prompt": "Đặt một giờ nghỉ vào lịch ngày mai."
+  },
+  {
+    "id": "friend-01",
+    "theme": "sun",
+    "title": "Tin nhắn chưa gửi",
+    "body": "Một lời hỏi thăm ngắn cũng có thể mở lại cánh cửa đã lâu không ghé.",
+    "prompt": "Gửi một lời hỏi thăm tới người lâu rồi chưa nói chuyện."
+  },
+  {
+    "id": "friend-02",
+    "theme": "sun",
+    "title": "Cùng một chiếc bàn",
+    "body": "Bạn không cần có chuyện đặc biệt mới được ngồi cùng người mình quý.",
+    "prompt": "Mời một người bạn ngồi cùng, không cần chuẩn bị chuyện gì."
+  },
+  {
+    "id": "friend-03",
+    "theme": "sun",
+    "title": "Nhớ một sở thích",
+    "body": "Nhớ một món người khác thích hay điều họ từng kể là một cách quan tâm. Chi tiết nhỏ có thể khiến họ thấy mình được để ý.",
+    "prompt": "Nhắc đến một sở thích nhỏ mà bạn nhớ của họ."
+  },
+  {
+    "id": "friend-04",
+    "theme": "sun",
+    "title": "Khoảng cách vừa đủ",
+    "body": "Tình bạn có thể bền ngay cả khi mỗi người cần những khoảng riêng.",
+    "prompt": "Để người bạn quý có thời gian riêng mà không thúc giục."
+  },
+  {
+    "id": "friend-05",
+    "theme": "sun",
+    "title": "Bạn mới trên đường đời",
+    "body": "Hai người từng ngồi cạnh nhau suốt buổi học mà chẳng nói gì ngoài “cho mình mượn bút”. Tuần sau, một người hỏi người kia có muốn ăn trưa cùng không. Có những tình bạn lớn lên từ một câu hỏi mà người hỏi vốn nghĩ chẳng có gì đặc biệt.",
+    "prompt": "Nếu muốn làm quen với ai, thử rủ họ làm một việc cả hai đã định làm."
+  },
+  {
+    "id": "friend-06",
+    "theme": "sun",
+    "title": "Lời mời giản dị",
+    "body": "Một lời mời uống nước đôi khi đủ cho một buổi chiều bớt cô đơn.",
+    "prompt": "Rủ ai đó đi uống nước khi cả hai cùng rảnh."
+  },
+  {
+    "id": "friend-07",
+    "theme": "sun",
+    "title": "Không phải diễn",
+    "body": "Ở cạnh người phù hợp, bạn có thể có một ngày ít nói và vẫn được đón nhận.",
+    "prompt": "Cho mình được ít nói trong một cuộc gặp thân quen."
+  },
+  {
+    "id": "friend-08",
+    "theme": "sun",
+    "title": "Nghe hết câu",
+    "body": "Nghe bạn kể “Dạo này mình muốn nghỉ việc”, bạn đã nghĩ sẵn vài lời khuyên. Rồi bạn ấy nói tiếp: “Mình chỉ ước có ai ở đó chỉ cho mình phải bắt đầu từ đâu.” Đợi thêm nửa câu đã giúp bạn nghe được điều người kia đang cần.",
+    "prompt": "Khi muốn góp ý, thử chờ người kia kể xong rồi hỏi họ muốn được nghe hay được góp ý."
+  },
+  {
+    "id": "friend-09",
+    "theme": "sun",
+    "title": "Hỏi thay vì đoán",
+    "body": "Một câu hỏi dịu dàng có thể tránh được cả quãng đường hiểu lầm.",
+    "prompt": "Hỏi lại điều chưa rõ thay vì tự đoán."
+  },
+  {
+    "id": "friend-10",
+    "theme": "sun",
+    "title": "Bên nhau lặng lẽ",
+    "body": "Cùng làm việc riêng trong một căn phòng cũng là một kiểu đồng hành.",
+    "prompt": "Hẹn một buổi cùng học hoặc cùng làm việc riêng."
+  },
+  {
+    "id": "friend-11",
+    "theme": "sun",
+    "title": "Chúc mừng thật lòng",
+    "body": "Bạn có thể vui vì người mình quý làm được điều tốt. Thành quả của họ không lấy mất phần đường dành cho bạn.",
+    "prompt": "Chúc mừng một thành quả của người bạn quý."
+  },
+  {
+    "id": "friend-12",
+    "theme": "sun",
+    "title": "Nhờ một bàn tay",
+    "body": "Nhờ giúp đỡ không phải lúc nào cũng là làm phiền. Người quý bạn có thể cũng muốn có cơ hội ở bên khi bạn cần.",
+    "prompt": "Nhờ ai đó giúp một việc bạn đang khó xoay xở."
+  },
+  {
+    "id": "friend-13",
+    "theme": "sun",
+    "title": "Lời cảm ơn rõ ràng",
+    "body": "Bạn nhắn cho người từng hướng dẫn mình: “Hồi đó anh gửi em ví dụ đầu tiên, nhờ vậy em biết bắt đầu từ đâu.” Người ấy bảo chẳng còn nhớ đã gửi lúc nào. Một việc họ làm trong vài phút đã thành bước ngoặt mà bạn nhớ mấy năm.",
+    "prompt": "Nếu có ai bạn muốn cảm ơn, kể cho họ nghe một việc cụ thể bạn còn nhớ."
+  },
+  {
+    "id": "friend-14",
+    "theme": "sun",
+    "title": "Cuộc hẹn cũ",
+    "body": "Một ký ức vui có thể là lý do đẹp để hẹn nhau thêm lần nữa.",
+    "prompt": "Nhắc lại một kỷ niệm vui để mở lời hẹn gặp."
+  },
+  {
+    "id": "friend-15",
+    "theme": "sun",
+    "title": "Không cần giống nhau",
+    "body": "Bạn bè có thể hiểu và trân trọng nhau mà vẫn chọn những lối sống khác.",
+    "prompt": "Hỏi về một sở thích khác mình của người bạn quen."
+  },
+  {
+    "id": "friend-16",
+    "theme": "sun",
+    "title": "Lắng nghe niềm vui",
+    "body": "Không chỉ nỗi buồn, những niềm vui nhỏ cũng xứng đáng có người nghe.",
+    "prompt": "Kể một niềm vui nhỏ với người muốn nghe."
+  },
+  {
+    "id": "friend-17",
+    "theme": "sun",
+    "title": "Cho nhau thời gian",
+    "body": "Một tin nhắn trả lời chậm chưa nói hết tấm lòng của một người.",
+    "prompt": "Cho một tin nhắn chưa được trả lời thêm chút thời gian."
+  },
+  {
+    "id": "friend-18",
+    "theme": "sun",
+    "title": "Đi ngang ghé lại",
+    "body": "Một lần ghé hỏi thăm ngắn cũng có thể khiến người khác thấy được nhớ tới. Bạn không cần chờ có chuyện lớn mới liên lạc.",
+    "prompt": "Ghé hỏi thăm một người bạn tiện gặp hôm nay."
+  },
+  {
+    "id": "friend-19",
+    "theme": "sun",
+    "title": "Giữ một lời hẹn",
+    "body": "Điều khiến người ta an tâm đôi khi chỉ là lời hẹn được bạn nhớ.",
+    "prompt": "Kiểm tra xem có lời hẹn nào mình cần nhớ."
+  },
+  {
+    "id": "courage-01",
+    "theme": "star",
+    "title": "Giọng nói của bạn",
+    "body": "Ý kiến của bạn không cần thật hoàn hảo mới xứng đáng được nói ra.",
+    "prompt": "Nói một ý kiến ngắn trong cuộc trò chuyện gần nhất."
+  },
+  {
+    "id": "courage-02",
+    "theme": "star",
+    "title": "Bước vào phòng",
+    "body": "Bạn được phép bước vào một nơi mới với cả sự hồi hộp đi cùng.",
+    "prompt": "Thử bước vào một nơi mới mà bạn muốn tìm hiểu."
+  },
+  {
+    "id": "courage-03",
+    "theme": "star",
+    "title": "Câu đầu tiên",
+    "body": "Cuộc trò chuyện có thể bắt đầu bằng một câu rất bình thường.",
+    "prompt": "Mở lời bằng một câu chào đơn giản."
+  },
+  {
+    "id": "courage-04",
+    "theme": "star",
+    "title": "Làm điều chưa quen",
+    "body": "Sự lóng ngóng ban đầu không phải dấu hiệu bạn nên dừng lại.",
+    "prompt": "Dành vài phút thử việc mình chưa quen."
+  },
+  {
+    "id": "courage-05",
+    "theme": "star",
+    "title": "Xin thêm thời gian",
+    "body": "Dám xin thời gian suy nghĩ là biết tôn trọng câu trả lời của mình.",
+    "prompt": "Xin thêm thời gian trước câu hỏi bạn cần nghĩ kỹ."
+  },
+  {
+    "id": "courage-06",
+    "theme": "star",
+    "title": "Một lựa chọn thật",
+    "body": "Điều được nhiều người khen chưa chắc hợp với bạn. Chọn điều mình thật sự muốn đôi khi cũng cần một chút can đảm.",
+    "prompt": "Chọn một điều hợp với mình, dù nó không nổi bật."
+  },
+  {
+    "id": "courage-07",
+    "theme": "star",
+    "title": "Đứng về phía mình",
+    "body": "Bạn có thể bảo vệ nhu cầu của mình bằng một giọng bình tĩnh.",
+    "prompt": "Nói rõ một nhu cầu của bạn bằng lời bình tĩnh."
+  },
+  {
+    "id": "courage-08",
+    "theme": "star",
+    "title": "Thừa nhận chưa biết",
+    "body": "Nói mình chưa biết mở ra cơ hội học, chứ không đóng lại giá trị của bạn.",
+    "prompt": "Thừa nhận một điều mình chưa biết và hỏi thêm."
+  },
+  {
+    "id": "courage-09",
+    "theme": "star",
+    "title": "Cuộc gọi ngắn",
+    "body": "Việc khiến bạn ngại có thể nhỏ lại sau câu chào đầu tiên.",
+    "prompt": "Bắt đầu cuộc gọi đang trì hoãn bằng một lời chào."
+  },
+  {
+    "id": "courage-10",
+    "theme": "star",
+    "title": "Để tay run",
+    "body": "Trước lúc thuyết trình, tay bạn run đến nỗi bấm nhầm nút chuyển trang. Bạn quay lại trang đầu, nói câu đã tập, rồi thấy một người ngẩng lên lắng nghe. Tay vẫn run, nhưng sau câu ấy bạn đã có chỗ để nói tiếp.",
+    "prompt": "Trước một việc khiến bạn hồi hộp, thử tập đúng câu mở đầu."
+  },
+  {
+    "id": "courage-11",
+    "theme": "star",
+    "title": "Bản đăng đầu tiên",
+    "body": "Một điều chia sẻ chân thành không cần làm hài lòng mọi người.",
+    "prompt": "Chia sẻ một điều bạn thật sự quan tâm."
+  },
+  {
+    "id": "courage-12",
+    "theme": "star",
+    "title": "Đến một mình",
+    "body": "Đi một mình đến nơi bạn thích cũng là tự dành cho mình một lời mời.",
+    "prompt": "Tự hẹn mình đến một nơi bạn muốn ghé."
+  },
+  {
+    "id": "courage-13",
+    "theme": "star",
+    "title": "Nói điều cần nói",
+    "body": "Một lời nói thật có thể nhẹ nhàng mà vẫn rõ ràng.",
+    "prompt": "Viết nháp điều cần nói trước khi nói ra."
+  },
+  {
+    "id": "courage-14",
+    "theme": "star",
+    "title": "Thử một vai mới",
+    "body": "Bạn có thể thử một vai trò mới, dù mọi người đã quen thấy bạn làm điều khác. Hình ảnh cũ không cần là chiếc áo mặc mãi.",
+    "prompt": "Thử nhận một phần việc khác với vai trò quen."
+  },
+  {
+    "id": "courage-15",
+    "theme": "star",
+    "title": "Chủ động một chút",
+    "body": "Ở nơi mới, bạn có thể chủ động chọn chỗ và mở lời. Cảm giác quen thuộc đôi khi bắt đầu từ một hành động rất nhỏ.",
+    "prompt": "Chọn một chỗ ngồi thay vì chờ ai quyết định hộ."
+  },
+  {
+    "id": "courage-16",
+    "theme": "star",
+    "title": "Rời điều không hợp",
+    "body": "Nếu một hướng đi không còn hợp, bạn có thể xem lại lựa chọn. Dừng để đổi đường khác với việc không chịu cố gắng.",
+    "prompt": "Nghĩ xem có việc nào mình không còn muốn theo đuổi."
+  },
+  {
+    "id": "courage-17",
+    "theme": "star",
+    "title": "Lời từ chối tử tế",
+    "body": "Bạn có thể nói không với một lời mời mà vẫn quý người đã mời.",
+    "prompt": "Từ chối một lời mời không phù hợp với lịch của bạn."
+  },
+  {
+    "id": "courage-18",
+    "theme": "star",
+    "title": "Một lần ứng tuyển",
+    "body": "Bạn mở tin tuyển dụng lần thứ tư và vẫn dừng ở một yêu cầu mình còn thiếu. Rồi bạn nhớ dự án gần nhất có phần việc khá giống, dù tên công cụ khác. Viết xuống việc mình đã thực sự làm giúp bạn có căn cứ để tự quyết định có nộp hay không.",
+    "prompt": "Chọn một yêu cầu trong tin tuyển dụng và ghi lại một việc bạn từng làm có liên quan."
+  },
+  {
+    "id": "courage-19",
+    "theme": "star",
+    "title": "Can đảm có bạn",
+    "body": "Nếu chưa dám đi một mình, hãy tìm người có thể bước cạnh bạn.",
+    "prompt": "Rủ người bạn tin cùng làm một việc còn ngại."
+  },
+  {
+    "id": "patience-01",
+    "theme": "light",
+    "title": "Chờ hạt nảy",
+    "body": "Có những việc cần thời gian mới thấy kết quả. Chưa thấy mầm lên không có nghĩa hạt bạn chăm đã chẳng thay đổi gì.",
+    "prompt": "Nhắc lại một việc bạn đã chăm làm nhưng chưa thấy kết quả."
+  },
+  {
+    "id": "patience-02",
+    "theme": "light",
+    "title": "Một hàng gạch",
+    "body": "Việc lớn thường được làm xong bằng nhiều phần nhỏ, chẳng phần nào quá nổi bật. Hàng gạch hôm nay vẫn góp vào bức tường ngày mai.",
+    "prompt": "Hoàn thành một phần nhỏ thay vì nhìn cả khối việc."
+  },
+  {
+    "id": "patience-03",
+    "theme": "light",
+    "title": "Ngày chưa đổi khác",
+    "body": "Tháng đầu tập đàn, bạn ghi âm vài ô nhịp rồi cất đi vì thấy mình đánh vấp. Một hôm tập lại đúng đoạn ấy, bạn mở bản cũ và nghe ra khoảng ngập ngừng giờ đã biến mất. Nếu chỉ so hôm nay với hôm qua, có lẽ bạn sẽ bỏ qua thay đổi đó.",
+    "prompt": "Thử so một việc bạn đang tập với lần đầu mình làm nó."
+  },
+  {
+    "id": "patience-04",
+    "theme": "light",
+    "title": "Chưa đến mùa",
+    "body": "Bạn chưa có kết quả cùng lúc với người khác cũng không sao. Có những việc chỉ đến khi mình đã có đủ thời gian và trải nghiệm.",
+    "prompt": "Cho một kỹ năng mới thêm thời gian luyện tập."
+  },
+  {
+    "id": "patience-05",
+    "theme": "light",
+    "title": "Đi đều chân",
+    "body": "Một nhịp làm việc vừa sức thường dễ giữ lâu hơn những ngày cố đến kiệt sức. Bạn đang đi đường dài, không cần ngày nào cũng chạy.",
+    "prompt": "Chọn nhịp làm việc bạn có thể giữ trong cả tuần."
+  },
+  {
+    "id": "patience-06",
+    "theme": "light",
+    "title": "Đừng kéo chồi non",
+    "body": "Bạn hỏi đứa em mới tập xe đạp đã dám bỏ tay vịn chưa. Nó nói chưa, rồi khoe hôm nay tự chống chân khi xe nghiêng. Bước nó vừa học được mới là điều khiến nó có thể tập tiếp mà không sợ ngã đau.",
+    "prompt": "Nếu đang tập một việc khó, thử xem mình đã biết cách xử lý khi làm sai chưa."
+  },
+  {
+    "id": "patience-07",
+    "theme": "light",
+    "title": "Thời gian ngấm",
+    "body": "Nếu một ý tưởng còn rối, bạn có thể để nó nghỉ rồi quay lại. Đôi khi đầu óc cần thời gian nối các điều vừa biết.",
+    "prompt": "Cất một ý tưởng rồi hẹn lúc khác xem lại."
+  },
+  {
+    "id": "patience-08",
+    "theme": "light",
+    "title": "Cứ làm thêm một bước",
+    "body": "Bạn không cần kiểm tra mình tiến bộ bao nhiêu sau mỗi lần tập. Cứ làm thêm một bước rồi thỉnh thoảng nhìn lại cũng được.",
+    "prompt": "Làm tiếp một bước mà chưa kiểm tra thành tích."
+  },
+  {
+    "id": "patience-09",
+    "theme": "light",
+    "title": "Mỗi lần quay lại",
+    "body": "Bỏ dở vài hôm không có nghĩa thói quen đã mất hẳn. Lần quay lại hôm nay cũng là một phần của sự kiên trì.",
+    "prompt": "Quay lại một thói quen đã bỏ dở bằng phiên bản nhỏ."
+  },
+  {
+    "id": "patience-10",
+    "theme": "light",
+    "title": "Vết bút nối dài",
+    "body": "Một dòng mỗi ngày có thể thành cả trang sau một thời gian. Phần nhỏ bạn làm đều không hề vô nghĩa.",
+    "prompt": "Viết thêm một dòng cho việc bạn đang làm lâu dài."
+  },
+  {
+    "id": "patience-11",
+    "theme": "light",
+    "title": "Chậm mà chắc",
+    "body": "Làm kỹ một phần hôm nay có thể tiết kiệm nhiều lần sửa về sau.",
+    "prompt": "Kiểm tra kỹ một phần trước khi chuyển sang phần mới."
+  },
+  {
+    "id": "patience-12",
+    "theme": "light",
+    "title": "Nhìn theo tháng",
+    "body": "Có những tiến bộ khó thấy nếu chỉ so với hôm qua. Thử nhìn lại tháng trước, có thể bạn sẽ nhận ra mình đã khác.",
+    "prompt": "So một việc hôm nay với chính bạn tháng trước."
+  },
+  {
+    "id": "patience-13",
+    "theme": "light",
+    "title": "Giữ đều điều mình quý",
+    "body": "Bạn không cần lúc nào cũng đầy hứng khởi để tiếp tục. Một ít thời gian được giữ đều cũng có thể nuôi việc mình quý.",
+    "prompt": "Dành mười phút cho điều bạn muốn gắn bó lâu dài."
+  },
+  {
+    "id": "patience-14",
+    "theme": "light",
+    "title": "Không vội kết luận",
+    "body": "Một lần chưa làm được chưa đủ để kết luận mình không có khả năng. Bạn có thể cần thêm một cách thử hoặc một người hướng dẫn.",
+    "prompt": "Ghi điều cần thử thêm trước khi kết luận mình không làm được."
+  },
+  {
+    "id": "patience-15",
+    "theme": "light",
+    "title": "Đường quanh đồi",
+    "body": "Bạn bỏ dở giáo trình sau ba chương vì đọc đến đâu quên đến đó. Lúc cần làm một bảng tính cho nhóm, bạn tra lại đúng một phần và cuối cùng hiểu vì sao nó có ích. Đổi đường vào một việc đôi khi giúp bạn gặp đúng phần trước đây mình chưa hiểu.",
+    "prompt": "Đem một điều đang học thử vào một việc bạn thật sự cần làm."
+  },
+  {
+    "id": "patience-16",
+    "theme": "light",
+    "title": "Hẹn lại với việc khó",
+    "body": "Tạm gác một câu hỏi rồi quay lại không giống với bỏ quên nó.",
+    "prompt": "Đặt lịch quay lại câu hỏi đang mắc."
+  },
+  {
+    "id": "patience-17",
+    "theme": "light",
+    "title": "Chưa cần bứt phá",
+    "body": "Có giai đoạn mục tiêu chỉ là giữ việc học hoặc sinh hoạt đều đặn. Chưa có bước đột phá không có nghĩa bạn đang đứng yên.",
+    "prompt": "Giữ một mục tiêu vừa sức cho tuần này."
+  },
+  {
+    "id": "patience-18",
+    "theme": "light",
+    "title": "Dành chỗ cho chậm",
+    "body": "Lịch có một chút thời gian dự phòng sẽ bớt căng khi việc bất ngờ xảy ra. Bạn không cần xếp kín mới là dùng thời gian tốt.",
+    "prompt": "Chừa thêm thời gian giữa hai việc trong lịch."
+  },
+  {
+    "id": "patience-19",
+    "theme": "light",
+    "title": "Đi đến cuối trang",
+    "body": "Đọc chậm vẫn là đang đọc tiếp. Bạn có thể quan tâm mình hiểu gì hơn là đã đi qua bao nhiêu trang.",
+    "prompt": "Đọc tiếp một trang mà không canh tốc độ."
+  },
+  {
+    "id": "kindness-01",
+    "theme": "sun",
+    "title": "Nhường một nhịp",
+    "body": "Một chút kiên nhẫn của bạn có thể làm ngày của người khác dễ chịu hơn.",
+    "prompt": "Chờ thêm một nhịp khi ai đó đang lúng túng."
+  },
+  {
+    "id": "kindness-02",
+    "theme": "sun",
+    "title": "Câu nói vừa đủ",
+    "body": "Đôi khi điều tử tế nhất là không thêm một lời phán xét.",
+    "prompt": "Bỏ đi một lời nhận xét không thật sự cần thiết."
+  },
+  {
+    "id": "kindness-03",
+    "theme": "sun",
+    "title": "Để lại chỗ sạch",
+    "body": "Cuối buổi, bạn định đóng tệp ngay thì thấy một tên cột chỉ mình hiểu. Bạn ghi lại cách tính bên cạnh. Tuần sau cả nhóm dùng được tệp, còn bạn cũng khỏi mất công nhớ lại mình đã nghĩ gì khi đặt tên cột đó.",
+    "prompt": "Để lại một ghi chú ở chỗ người dùng sau có thể mắc, kể cả khi người đó là bạn."
+  },
+  {
+    "id": "kindness-04",
+    "theme": "sun",
+    "title": "Nhặt điều bị quên",
+    "body": "Để ý một món đồ ai bỏ quên cũng là để ý đến một người.",
+    "prompt": "Báo giúp khi bạn thấy ai đó để quên đồ."
+  },
+  {
+    "id": "kindness-05",
+    "theme": "sun",
+    "title": "Hỏi có cần không",
+    "body": "Trước khi giúp, thử hỏi người kia đang cần gì. Sự quan tâm sẽ dễ đón nhận hơn khi đúng điều họ muốn.",
+    "prompt": "Hỏi người kia có muốn được giúp trước khi làm hộ."
+  },
+  {
+    "id": "kindness-06",
+    "theme": "sun",
+    "title": "Giọng nói ấm",
+    "body": "Cùng một điều cần nói, giọng dịu hơn có thể mở thêm một cánh cửa.",
+    "prompt": "Thử nói một điều khó bằng giọng nhẹ hơn."
+  },
+  {
+    "id": "kindness-07",
+    "theme": "sun",
+    "title": "Tử tế với lỗi nhỏ",
+    "body": "Ai cũng có lúc vụng về; bạn có thể để một lỗi nhỏ được nhỏ thôi.",
+    "prompt": "Bỏ qua một sơ suất nhỏ nếu nó không gây hại."
+  },
+  {
+    "id": "kindness-08",
+    "theme": "sun",
+    "title": "Không cần khán giả",
+    "body": "Trong bếp chung, bạn thấy chiếc cốc úp còn đọng nước nên dựng lại trước khi đi. Chẳng ai biết bạn đã làm gì, còn người tới sau cầm được một chiếc cốc khô. Có những việc có ích chỉ vì chúng làm một khoảnh khắc của ai đó dễ hơn.",
+    "prompt": "Nếu thấy một việc nhỏ sẽ giúp người dùng sau, thử làm ngay khi bạn có sức."
+  },
+  {
+    "id": "kindness-09",
+    "theme": "sun",
+    "title": "Giữ lời riêng",
+    "body": "Một câu chuyện được gửi gắm xứng đáng được bạn giữ cẩn thận.",
+    "prompt": "Giữ kín một chuyện riêng được người khác tin tưởng kể."
+  },
+  {
+    "id": "kindness-10",
+    "theme": "sun",
+    "title": "Chừa lối đi",
+    "body": "Dành cho người khác một chút không gian là cách quan tâm rất cụ thể.",
+    "prompt": "Nhường một khoảng trống cho người cần đi qua."
+  },
+  {
+    "id": "kindness-11",
+    "theme": "sun",
+    "title": "Gửi lời ghi nhận",
+    "body": "Một lời khen nói rõ người kia đã làm tốt điều gì sẽ có sức nặng hơn lời khen chung. Bạn có thể giúp họ nhìn thấy công sức của mình.",
+    "prompt": "Khen một việc cụ thể mà ai đó đã làm tốt."
+  },
+  {
+    "id": "kindness-12",
+    "theme": "sun",
+    "title": "Đừng quên mình",
+    "body": "Lòng tốt dành cho mọi người cũng có thể bao gồm chính bạn.",
+    "prompt": "Dành cho mình một điều tử tế bạn hay làm cho người khác."
+  },
+  {
+    "id": "kindness-13",
+    "theme": "sun",
+    "title": "Sự giúp đỡ nhỏ",
+    "body": "Bạn không cần giải quyết mọi thứ để một bàn tay đưa ra có ích.",
+    "prompt": "Giúp một phần nhỏ trong khả năng của bạn."
+  },
+  {
+    "id": "kindness-14",
+    "theme": "sun",
+    "title": "Đợi người phía sau",
+    "body": "Chậm một bước để người khác theo kịp có thể làm chuyến đi vui hơn.",
+    "prompt": "Đi chậm lại nếu người đi cùng đang theo chưa kịp."
+  },
+  {
+    "id": "kindness-15",
+    "theme": "sun",
+    "title": "Nhìn người làm việc",
+    "body": "Một lời cảm ơn người đang phục vụ giúp công sức của họ được nhìn thấy.",
+    "prompt": "Cảm ơn người đã hỗ trợ hoặc phục vụ bạn hôm nay."
+  },
+  {
+    "id": "kindness-16",
+    "theme": "sun",
+    "title": "Không vội sửa người",
+    "body": "Có lúc người ta chỉ cần được hiểu trước khi sẵn sàng thay đổi.",
+    "prompt": "Hỏi người kia đang thấy thế nào trước khi khuyên."
+  },
+  {
+    "id": "kindness-17",
+    "theme": "sun",
+    "title": "Đón người mới",
+    "body": "Chỉ một chỗ ngồi hay giải thích một quy định nhỏ có thể giúp người mới bớt ngại. Cảm giác được chào đón thường bắt đầu đơn giản như vậy.",
+    "prompt": "Chỉ giúp một điều cho người mới đến."
+  },
+  {
+    "id": "kindness-18",
+    "theme": "sun",
+    "title": "Góp phần yên ổn",
+    "body": "Không làm mọi chuyện căng thêm cũng có thể là một đóng góp đáng quý.",
+    "prompt": "Hạ giọng trong một cuộc trao đổi đang căng."
+  },
+  {
+    "id": "kindness-19",
+    "theme": "sun",
+    "title": "Một lời lành",
+    "body": "Bạn có thể chọn một câu nói mà người nghe không phải mang nặng về nhà.",
+    "prompt": "Chọn một câu nói không khiến người nghe xấu hổ."
+  },
+  {
+    "id": "create-01",
+    "theme": "star",
+    "title": "Bản phác chì",
+    "body": "Bạn vẽ nhẹ bằng bút chì cho đến khi biết chiếc cửa nên đặt ở đâu. Nếu tô đậm ngay từ đầu, hẳn bạn đã mất công giữ một đường nét không còn hợp. Bản nháp có ích vì bạn còn có thể thay ý mà không phải bỏ cả trang.",
+    "prompt": "Thử phác phần bạn còn phân vân bằng cách dễ sửa nhất."
+  },
+  {
+    "id": "create-02",
+    "theme": "star",
+    "title": "Đổi chất liệu",
+    "body": "Thử một công cụ khác đôi khi làm ý tưởng cũ có tiếng nói mới.",
+    "prompt": "Thử viết hoặc vẽ bằng một công cụ khác."
+  },
+  {
+    "id": "create-03",
+    "theme": "star",
+    "title": "Trang nháp tự do",
+    "body": "Hãy cho trang nháp được lộn xộn; nó đang giúp bạn suy nghĩ.",
+    "prompt": "Dành một trang chỉ để thử ý, không cần giữ lại."
+  },
+  {
+    "id": "create-04",
+    "theme": "star",
+    "title": "Màu ít dùng",
+    "body": "Nếu đang bí ý tưởng, thử một màu hoặc cách phối mình ít dùng. Một thay đổi nhỏ có thể khiến bạn muốn làm tiếp.",
+    "prompt": "Dùng một màu bạn ít chọn trong bản nháp."
+  },
+  {
+    "id": "create-05",
+    "theme": "star",
+    "title": "Ý tưởng đi bộ",
+    "body": "Một quãng đi không mục tiêu đôi khi tạo chỗ cho ý nghĩ bất ngờ.",
+    "prompt": "Đi một đoạn ngắn rồi ghi lại ý vừa xuất hiện."
+  },
+  {
+    "id": "create-06",
+    "theme": "star",
+    "title": "Giữ mẩu giấy",
+    "body": "Một ý nhỏ chưa dùng đến vẫn có thể tìm được nhà vào ngày khác.",
+    "prompt": "Cất một ý chưa dùng vào nơi dễ tìm."
+  },
+  {
+    "id": "create-07",
+    "theme": "star",
+    "title": "Làm cho mình xem",
+    "body": "Bạn có thể làm một thứ chỉ vì mình thích, dù không đăng lên hay bán cho ai. Niềm vui khi tạo ra nó đã là một lý do.",
+    "prompt": "Làm một thứ nhỏ chỉ để mình thấy vui."
+  },
+  {
+    "id": "create-08",
+    "theme": "star",
+    "title": "Một giới hạn đẹp",
+    "body": "Có ít vật liệu hơn đôi khi giúp bạn nghĩ ra cách mới. Giới hạn nhỏ có thể là gợi ý, chưa chắc là vật cản.",
+    "prompt": "Tạo một bản thử với ít vật liệu hơn thường ngày."
+  },
+  {
+    "id": "create-09",
+    "theme": "star",
+    "title": "Bắt đầu ở giữa",
+    "body": "Câu mở đầu khiến bạn nhìn trang trắng suốt nửa tiếng. Bạn gõ thử đoạn mình muốn kể nhất, đoạn hai người gặp nhau ở bến xe. Đến lúc ấy bạn mới biết người đọc cần được dẫn đến bến xe bằng câu nào.",
+    "prompt": "Bỏ trống đoạn mở và viết phần bạn hình dung rõ nhất trước."
+  },
+  {
+    "id": "create-10",
+    "theme": "star",
+    "title": "Kết hợp lạ",
+    "body": "Thử đặt hai ý tưởng khác nhau cạnh nhau. Chỗ chúng gặp nhau có thể là điều bạn chưa từng nghĩ tới.",
+    "prompt": "Đặt hai ý khác nhau cạnh nhau và tìm một điểm nối."
+  },
+  {
+    "id": "create-11",
+    "theme": "star",
+    "title": "Sửa một chi tiết",
+    "body": "Đôi khi chỉ cần đổi một chi tiết để toàn bộ tác phẩm dễ thở hơn.",
+    "prompt": "Đổi một chi tiết trong bản bạn đang làm."
+  },
+  {
+    "id": "create-12",
+    "theme": "star",
+    "title": "Để ý âm thanh",
+    "body": "Tiếng nước, tiếng bước chân cũng có thể là chất liệu của một ý tưởng.",
+    "prompt": "Ghi lại một âm thanh khiến bạn chú ý."
+  },
+  {
+    "id": "create-13",
+    "theme": "star",
+    "title": "Kể bằng hình",
+    "body": "Nếu chưa tìm được lời, thử kể điều ấy bằng một hình đơn giản.",
+    "prompt": "Vẽ một hình để kể điều bạn chưa biết nói sao."
+  },
+  {
+    "id": "create-14",
+    "theme": "star",
+    "title": "Giữ nét riêng",
+    "body": "Một nét chưa đều có thể khiến món đồ trông đúng là do bạn làm. Bạn có thể sửa điều cần sửa mà vẫn giữ chút riêng ấy.",
+    "prompt": "Giữ lại một nét chưa đều mà bạn thấy có duyên."
+  },
+  {
+    "id": "create-15",
+    "theme": "star",
+    "title": "Làm phiên bản nhỏ",
+    "body": "Một bản thu nhỏ giúp ý tưởng bước ra khỏi đầu mà chưa quá nặng nề.",
+    "prompt": "Làm một bản thu nhỏ của ý tưởng đang có."
+  },
+  {
+    "id": "create-16",
+    "theme": "star",
+    "title": "Từ điều bình thường",
+    "body": "Một chiếc cốc quen cũng có câu chuyện nếu bạn nhìn đủ kỹ.",
+    "prompt": "Chọn một đồ vật quen và nhìn nó từ góc khác."
+  },
+  {
+    "id": "create-17",
+    "theme": "star",
+    "title": "Đừng vội xóa",
+    "body": "Một nét tưởng sai có thể là ngã rẽ đáng thử trước khi bỏ đi.",
+    "prompt": "Thử phát triển nét vẽ định xóa thêm một chút."
+  },
+  {
+    "id": "create-18",
+    "theme": "star",
+    "title": "Hoàn thành giản dị",
+    "body": "Một bản đã xong cho bạn biết mình muốn sửa gì ở lần sau. Đừng để mong muốn thật hoàn hảo giữ mọi thứ mãi trong đầu.",
+    "prompt": "Chọn một bản đủ dùng để hoàn thành hôm nay."
+  },
+  {
+    "id": "create-19",
+    "theme": "star",
+    "title": "Kho ý tưởng sống",
+    "body": "Hãy cất lại điều khiến bạn chú ý, rồi thỉnh thoảng ghé thăm chúng.",
+    "prompt": "Mở lại nơi bạn cất những ý tưởng cũ."
+  },
+  {
+    "id": "boundary-01",
+    "theme": "moon",
+    "title": "Giờ của riêng mình",
+    "body": "Một khoảng thời gian không nhận thêm việc cũng xứng đáng được giữ trong lịch.",
+    "prompt": "Giữ một khoảng trong lịch không nhận thêm việc."
+  },
+  {
+    "id": "boundary-02",
+    "theme": "moon",
+    "title": "Tắt tiếng một lúc",
+    "body": "Bạn có thể không luôn sẵn sàng phản hồi mà vẫn là người có trách nhiệm.",
+    "prompt": "Tắt thông báo trong lúc bạn cần nghỉ hoặc tập trung."
+  },
+  {
+    "id": "boundary-03",
+    "theme": "moon",
+    "title": "Lời hứa vừa sức",
+    "body": "Hứa ít hơn và làm được có thể dịu hơn với cả bạn lẫn người chờ.",
+    "prompt": "Xem lại một lời hứa và điều chỉnh nếu quá sức."
+  },
+  {
+    "id": "boundary-04",
+    "theme": "moon",
+    "title": "Trước khi đồng ý",
+    "body": "Lúc được nhờ làm hộ, bạn đã sắp gõ “được” như mọi lần. Rồi bạn nhìn lịch và thấy nếu nhận, người phải chờ sẽ là người bạn đã hẹn từ tuần trước. Dừng lại kiểm tra một chút giúp bạn giữ lời với cả hai người.",
+    "prompt": "Khi có lời nhờ mới, thử xem nó sẽ lấy thời gian của việc nào trước khi trả lời."
+  },
+  {
+    "id": "boundary-05",
+    "theme": "moon",
+    "title": "Giữ cửa nhẹ nhàng",
+    "body": "Một người bạn hay gọi đúng lúc bạn chuẩn bị ngủ. Sau vài lần nghe máy mà chỉ mong cúp sớm, bạn nói mình có thể gọi lại lúc ăn trưa ngày mai. Cuộc trò chuyện hôm sau dễ chịu hơn vì cả hai đều có thời gian cho nó.",
+    "prompt": "Nếu muốn nói chuyện nhưng giờ chưa tiện, thử hẹn một thời điểm bạn thật sự rảnh."
+  },
+  {
+    "id": "boundary-06",
+    "theme": "moon",
+    "title": "Điều không nhận thêm",
+    "body": "Biết việc nào mình chưa thể ôm là cách bảo vệ việc đã nhận.",
+    "prompt": "Chọn một việc mới bạn sẽ chưa nhận lúc này."
+  },
+  {
+    "id": "boundary-07",
+    "theme": "moon",
+    "title": "Khoảng riêng không lỗi",
+    "body": "Muốn ở một mình đôi lúc không có nghĩa bạn hết quý mọi người.",
+    "prompt": "Dành một khoảng ở riêng mà không tự trách."
+  },
+  {
+    "id": "boundary-08",
+    "theme": "moon",
+    "title": "Một câu ngắn gọn",
+    "body": "Bạn có thể từ chối lịch sự mà không phải kể hết mọi lý do riêng. Một câu rõ ràng và tôn trọng thường đã đủ.",
+    "prompt": "Tập một câu từ chối ngắn, lịch sự."
+  },
+  {
+    "id": "boundary-09",
+    "theme": "moon",
+    "title": "Không mang hộ hết",
+    "body": "Bạn có thể quan tâm đến nỗi lo của ai đó mà không gánh thay toàn bộ.",
+    "prompt": "Nghe người khác kể mà chưa nhận trách nhiệm giải quyết hết."
+  },
+  {
+    "id": "boundary-10",
+    "theme": "moon",
+    "title": "Chọn kênh phù hợp",
+    "body": "Một chuyện cần tập trung xứng đáng có cuộc hẹn, thay vì chen vào mọi lúc.",
+    "prompt": "Hẹn thời gian riêng cho một chuyện cần bàn kỹ."
+  },
+  {
+    "id": "boundary-11",
+    "theme": "moon",
+    "title": "Giới hạn màn hình",
+    "body": "Bạn được quyền rời một dòng tin khiến lòng mình quá ồn.",
+    "prompt": "Rời một trang tin đang làm bạn thấy quá tải."
+  },
+  {
+    "id": "boundary-12",
+    "theme": "moon",
+    "title": "Nhận diện quá tải",
+    "body": "Khó chịu đôi khi là lời nhắc rằng lịch của bạn cần thêm khoảng thở.",
+    "prompt": "Bỏ bớt một việc khi nhận ra mình đang quá tải."
+  },
+  {
+    "id": "boundary-13",
+    "theme": "moon",
+    "title": "Không nhận lời vội",
+    "body": "Một câu để mình xem lại có thể là khoảng đệm rất hữu ích.",
+    "prompt": "Dùng câu “Để mình xem lại rồi trả lời nhé”."
+  },
+  {
+    "id": "boundary-14",
+    "theme": "moon",
+    "title": "Rõ từ đầu",
+    "body": "Nói trước điều bạn có thể làm giúp sự giúp đỡ bền hơn.",
+    "prompt": "Nói trước bạn có thể giúp đến đâu."
+  },
+  {
+    "id": "boundary-15",
+    "theme": "moon",
+    "title": "Được đổi ý",
+    "body": "Khi biết thêm về nhu cầu của mình, bạn có thể xem lại một thỏa thuận.",
+    "prompt": "Trao đổi lại một thỏa thuận không còn phù hợp."
+  },
+  {
+    "id": "boundary-16",
+    "theme": "moon",
+    "title": "Giữ hẹn với mình",
+    "body": "Giờ nghỉ bạn đã chọn cũng là một cuộc hẹn đáng giữ. Đừng chỉ bảo vệ thời gian khi có người khác đang chờ.",
+    "prompt": "Giữ đúng giờ nghỉ đã hẹn với mình."
+  },
+  {
+    "id": "boundary-17",
+    "theme": "moon",
+    "title": "Bớt xin phép",
+    "body": "Những lựa chọn đời thường hợp với bạn không phải lúc nào cũng cần được duyệt.",
+    "prompt": "Tự quyết một lựa chọn nhỏ hợp với nhu cầu của bạn."
+  },
+  {
+    "id": "boundary-18",
+    "theme": "moon",
+    "title": "Giữ điều quý",
+    "body": "Khi bớt để ý những điều không quan trọng, bạn sẽ còn thời gian cho người và việc mình quý. Sự chú ý của bạn cũng có giới hạn.",
+    "prompt": "Dành thời gian cho một điều bạn thật sự quý."
+  },
+  {
+    "id": "boundary-19",
+    "theme": "moon",
+    "title": "Sẵn lòng có giới hạn",
+    "body": "Bạn có thể hào phóng mà vẫn biết đâu là phần mình cần giữ.",
+    "prompt": "Xác định phần thời gian bạn muốn giữ lại cho mình."
+  },
+  {
+    "id": "gratitude-01",
+    "theme": "light",
+    "title": "Điều đang hoạt động",
+    "body": "Hôm nay có thể còn nhiều việc chưa ổn, nhưng thử nhìn xem điều gì vẫn đang giúp bạn. Một chỗ ngồi yên hay người chịu nghe cũng đáng quý.",
+    "prompt": "Kể tên một điều hôm nay vẫn đang giúp bạn."
+  },
+  {
+    "id": "gratitude-02",
+    "theme": "light",
+    "title": "Chiếc đèn quen",
+    "body": "Chiếc đèn, cái cốc hay đôi giày quen đang giúp bạn mỗi ngày. Nhìn kỹ một chút, bạn có thể thấy sự tiện lành trong những đồ vật bình thường.",
+    "prompt": "Chú ý một đồ vật làm cuộc sống của mình tiện hơn."
+  },
+  {
+    "id": "gratitude-03",
+    "theme": "light",
+    "title": "Người đứng sau",
+    "body": "Bạn thường mở lớp lên rồi ngồi học ngay. Có hôm đến sớm, bạn thấy một người chỉnh mic, kéo ghế và gửi lại đường dẫn cho bạn đến muộn. Từ đó, mỗi lần lớp bắt đầu suôn sẻ, bạn biết mình đã đi qua bao nhiêu việc được ai đó làm sẵn.",
+    "prompt": "Nghĩ đến một việc diễn ra trơn tru hôm nay và người đã chuẩn bị cho nó."
+  },
+  {
+    "id": "gratitude-04",
+    "theme": "light",
+    "title": "Bữa cơm có mặt",
+    "body": "Một bữa ăn sẵn trước mặt là điều nhỏ nhưng không hề vô nghĩa.",
+    "prompt": "Dành một lúc thưởng thức bữa ăn trước mặt."
+  },
+  {
+    "id": "gratitude-05",
+    "theme": "light",
+    "title": "Cơ thể đồng hành",
+    "body": "Cảm ơn đôi chân đã đưa bạn qua những đoạn đường rất bình thường hôm nay.",
+    "prompt": "Để đôi chân nghỉ sau một ngày đi lại."
+  },
+  {
+    "id": "gratitude-06",
+    "theme": "light",
+    "title": "Một lần được giúp",
+    "body": "Nhớ lại một người từng giúp mình có thể khiến bạn thấy bớt đơn độc. Nếu muốn, bạn vẫn có thể gửi một lời cảm ơn sau này.",
+    "prompt": "Gửi lời cảm ơn một người từng giúp mình."
+  },
+  {
+    "id": "gratitude-07",
+    "theme": "light",
+    "title": "Nụ cười tình cờ",
+    "body": "Một nụ cười đi ngang cũng có thể để lại chút dễ chịu trong ngày.",
+    "prompt": "Nhớ lại một khoảnh khắc ai đó làm bạn mỉm cười."
+  },
+  {
+    "id": "gratitude-08",
+    "theme": "light",
+    "title": "Có nơi trở về",
+    "body": "Một góc quen khiến bạn thấy an tâm cũng là một điều đang nâng đỡ mình. Có những chỗ dựa rất nhỏ nên mình dễ quên gọi tên.",
+    "prompt": "Chăm lại góc quen khiến bạn thấy yên tâm."
+  },
+  {
+    "id": "gratitude-09",
+    "theme": "light",
+    "title": "Những điều không mất",
+    "body": "Sau một thay đổi, không phải mọi điều tốt đều mất đi. Thử nhận ra điều gì vẫn còn và bạn vẫn muốn giữ.",
+    "prompt": "Ghi một điều tốt vẫn còn sau một thay đổi."
+  },
+  {
+    "id": "gratitude-10",
+    "theme": "light",
+    "title": "Cảm ơn hiện tại",
+    "body": "Bạn không cần đợi một ngày hoàn hảo mới được quý một khoảnh khắc.",
+    "prompt": "Chọn một khoảnh khắc đáng quý trong ngày chưa hoàn hảo."
+  },
+  {
+    "id": "gratitude-11",
+    "theme": "light",
+    "title": "Bàn tay làm được",
+    "body": "Một việc tay bạn đã học được đang giúp cuộc sống dễ hơn từng chút.",
+    "prompt": "Nhìn lại một thao tác đôi tay mình đã làm được."
+  },
+  {
+    "id": "gratitude-12",
+    "theme": "light",
+    "title": "Một lời nhắc đúng lúc",
+    "body": "Có người đã nhớ điều bạn quên; đó cũng là một dạng quan tâm.",
+    "prompt": "Cảm ơn người đã nhắc giúp một việc bạn suýt quên."
+  },
+  {
+    "id": "gratitude-13",
+    "theme": "light",
+    "title": "Đồ cũ còn tốt",
+    "body": "Thứ đã đồng hành lâu đôi khi mang theo nhiều sự tiện lành hơn vẻ ngoài.",
+    "prompt": "Dùng lại một món đồ cũ vẫn đang phục vụ tốt."
+  },
+  {
+    "id": "gratitude-14",
+    "theme": "light",
+    "title": "Câu chuyện được nghe",
+    "body": "Được ai đó tin tưởng kể chuyện là một điều đáng trân trọng.",
+    "prompt": "Cảm ơn ai đó đã tin bạn để kể chuyện riêng."
+  },
+  {
+    "id": "gratitude-15",
+    "theme": "light",
+    "title": "Hôm nay có nước",
+    "body": "Một ngụm nước mát là điều rất thật bạn có thể nhận ngay lúc này.",
+    "prompt": "Uống chậm một ngụm nước và để ý cảm giác dễ chịu."
+  },
+  {
+    "id": "gratitude-16",
+    "theme": "light",
+    "title": "Lời cảm ơn muộn",
+    "body": "Một lời biết ơn nói muộn vẫn có thể tìm được người cần nghe.",
+    "prompt": "Gửi một lời cảm ơn bạn từng chưa kịp nói."
+  },
+  {
+    "id": "gratitude-17",
+    "theme": "light",
+    "title": "Nhớ một thuận lợi",
+    "body": "Thử gọi tên một điều khiến hôm nay nhẹ hơn, dù chỉ một chút.",
+    "prompt": "Nhớ lại một việc hôm nay đã dễ hơn nhờ được hỗ trợ."
+  },
+  {
+    "id": "gratitude-18",
+    "theme": "light",
+    "title": "Không ép vui lên",
+    "body": "Bạn bè mang đồ ăn qua đúng hôm bạn nhận tin buồn. Bạn vẫn buồn khi họ về, chỉ thấy ấm bụng hơn và bớt phải lo một bữa. Bạn có thể quý bữa ăn ấy trong khi vẫn để nỗi buồn ở đó.",
+    "prompt": "Thử gọi tên một điều dễ chịu hôm nay, nếu có, rồi cho phép cảm xúc còn lại ở nguyên."
+  },
+  {
+    "id": "gratitude-19",
+    "theme": "light",
+    "title": "Một chỗ dựa nhỏ",
+    "body": "Điều giúp bạn vững hơn có thể chỉ là một thói quen hay một người chịu lắng nghe. Chỗ dựa nhỏ vẫn là chỗ dựa.",
+    "prompt": "Giữ lại một điều nhỏ đang giúp mình thấy vững hơn."
+  },
+  {
+    "id": "change-01",
+    "theme": "star",
+    "title": "Chuyển một món đồ",
+    "body": "Đổi chỗ một vật nhỏ có thể là cách nhẹ nhàng đón một nhịp mới.",
+    "prompt": "Đổi chỗ một món đồ để góc quen dễ dùng hơn."
+  },
+  {
+    "id": "change-02",
+    "theme": "star",
+    "title": "Thói quen vừa vặn",
+    "body": "Một thói quen từng hợp có thể cần sửa khi cuộc sống của bạn đổi khác.",
+    "prompt": "Điều chỉnh một thói quen theo lịch sống hiện tại."
+  },
+  {
+    "id": "change-03",
+    "theme": "star",
+    "title": "Rời chiếc áo cũ",
+    "body": "Trong lúc dọn tủ, bạn tìm được chiếc áo từng mặc mỗi ngày. Nó đã chật, nhưng khi gấp lại bạn nhớ nó từng là món mình vui nhất lúc mua. Có những thứ rất hợp với mình ở một thời điểm, và chừng ấy đã đủ để quý chúng.",
+    "prompt": "Nếu đang bỏ một thói quen cũ, thử nhớ điều nó từng giúp bạn làm được."
+  },
+  {
+    "id": "change-04",
+    "theme": "star",
+    "title": "Cái mới còn lạ",
+    "body": "Cảm giác chưa quen không tự động có nghĩa lựa chọn mới là sai.",
+    "prompt": "Cho một điều mới thêm thời gian để thấy quen."
+  },
+  {
+    "id": "change-05",
+    "theme": "star",
+    "title": "Mang theo điều tốt",
+    "body": "Bắt đầu giai đoạn mới không có nghĩa phải bỏ hết điều cũ. Bạn có thể mang theo những người, thói quen và bài học vẫn còn hợp.",
+    "prompt": "Chọn một điều tốt muốn mang sang giai đoạn mới."
+  },
+  {
+    "id": "change-06",
+    "theme": "star",
+    "title": "Đổi đường về",
+    "body": "Một lối về khác có thể cho bạn nhận ra góc phố mình từng đi qua.",
+    "prompt": "Thử một lối đi khác nếu thuận tiện và an toàn."
+  },
+  {
+    "id": "change-07",
+    "theme": "star",
+    "title": "Tên gọi mới",
+    "body": "Càng hiểu mình, bạn có thể càng nói rõ điều mình muốn. Chưa gọi tên được trước đây không có nghĩa bây giờ đã quá muộn.",
+    "prompt": "Viết rõ một điều gần đây bạn nhận ra mình muốn."
+  },
+  {
+    "id": "change-08",
+    "theme": "star",
+    "title": "Một thói quen thay thế",
+    "body": "Bớt một việc sẽ dễ hơn khi có điều dịu dàng khác để đặt vào.",
+    "prompt": "Chọn một việc thay thế cho thói quen muốn giảm."
+  },
+  {
+    "id": "change-09",
+    "theme": "star",
+    "title": "Nhịp sống cập nhật",
+    "body": "Lịch của bạn có thể được viết lại theo con người bạn đang trở thành.",
+    "prompt": "Sửa một mục trong lịch không còn hợp với bạn."
+  },
+  {
+    "id": "change-10",
+    "theme": "star",
+    "title": "Giữ quyền thử",
+    "body": "Một thử nghiệm nhỏ không bắt bạn phải cam kết với nó mãi mãi.",
+    "prompt": "Thử một điều mới trong thời gian ngắn, chưa cần cam kết lâu."
+  },
+  {
+    "id": "change-11",
+    "theme": "star",
+    "title": "Không phải xóa hết",
+    "body": "Không phải việc gì cũng cần làm lại từ đầu. Giữ phần đang tốt và sửa phần bất tiện có thể đã tạo ra khác biệt.",
+    "prompt": "Giữ phần hữu ích và sửa phần bất tiện của một cách làm."
+  },
+  {
+    "id": "change-12",
+    "theme": "star",
+    "title": "Chào một chương",
+    "body": "Bạn có thể nhớ giai đoạn cũ mà vẫn muốn đi tiếp. Quý một chương đã qua không có nghĩa phải ở lại trang ấy.",
+    "prompt": "Nhớ điều đẹp của giai đoạn cũ rồi chọn bước tiếp theo."
+  },
+  {
+    "id": "change-13",
+    "theme": "star",
+    "title": "Dọn ngăn kéo",
+    "body": "Dọn một ngăn kéo là cách nhỏ để tạo thêm chỗ trống. Đôi khi một thay đổi nhìn thấy được giúp bạn dễ bắt đầu hơn.",
+    "prompt": "Dọn một ngăn kéo nhỏ để có thêm chỗ trống."
+  },
+  {
+    "id": "change-14",
+    "theme": "star",
+    "title": "Thay câu tự kể",
+    "body": "Mỗi lần có việc cần nói trước nhóm, bạn buột miệng “Mình dở khoản này”. Rồi một hôm nghe lại đoạn mình giải thích cho người mới, bạn thấy mình nói khá rõ khi có thời gian chuẩn bị. Câu tự kể cũ đã bỏ sót một điều kiện quan trọng.",
+    "prompt": "Thử thêm “khi nào” vào một nhận xét bạn hay dùng về bản thân."
+  },
+  {
+    "id": "change-15",
+    "theme": "star",
+    "title": "Một ngày chuyển mùa",
+    "body": "Khi lịch sống thay đổi, bạn có thể cần vài ngày để quen. Chưa bắt nhịp ngay không có nghĩa bạn không thích nghi được.",
+    "prompt": "Cho mình một ngày làm quen khi lịch sinh hoạt đổi khác."
+  },
+  {
+    "id": "change-16",
+    "theme": "star",
+    "title": "Điều bạn thôi thích",
+    "body": "Thôi thích một điều không làm những lần từng thích trở thành giả.",
+    "prompt": "Cất lại một sở thích bạn không còn muốn theo đuổi."
+  },
+  {
+    "id": "change-17",
+    "theme": "star",
+    "title": "Chỉnh lại hướng",
+    "body": "Một điều chỉnh nhỏ hôm nay có thể giúp bạn đi gần mong muốn hơn.",
+    "prompt": "Điều chỉnh một bước để gần điều mình muốn hơn."
+  },
+  {
+    "id": "change-18",
+    "theme": "star",
+    "title": "Dành chỗ bất ngờ",
+    "body": "Không phải mọi thay đổi tốt đều có mặt trong kế hoạch ban đầu.",
+    "prompt": "Chừa một buổi có thể đón một lời mời bất ngờ."
+  },
+  {
+    "id": "change-19",
+    "theme": "star",
+    "title": "Từ từ bước sang",
+    "body": "Bạn không cần thay đổi tất cả cùng lúc để cuộc sống có thêm khoảng mới.",
+    "prompt": "Chọn đúng một thay đổi nhỏ cho tuần này."
+  },
+  {
+    "id": "worth-01",
+    "theme": "moon",
+    "title": "Không chỉ kết quả",
+    "body": "Bạn không chỉ là những việc đã làm xong. Cách bạn quan tâm, giữ lời và đối xử với mọi người cũng nói lên con người bạn.",
+    "prompt": "Ghi một điểm tốt ở mình không liên quan đến thành tích."
+  },
+  {
+    "id": "worth-02",
+    "theme": "moon",
+    "title": "Ngày không nổi bật",
+    "body": "Bạn vẫn đáng được đối xử tử tế vào một ngày chẳng làm được gì đáng kể.",
+    "prompt": "Chăm sóc mình bằng một việc nhỏ trong ngày ít kết quả."
+  },
+  {
+    "id": "worth-03",
+    "theme": "moon",
+    "title": "Nhớ quan tâm cả mình",
+    "body": "Khi nghĩ xem ai đang cần được quan tâm, nhớ tính cả mình. Bạn cũng là một người có nhu cầu, không chỉ là người chăm lo cho người khác.",
+    "prompt": "Viết tên mình vào danh sách những người cần được quan tâm."
+  },
+  {
+    "id": "worth-04",
+    "theme": "moon",
+    "title": "Không cần chứng tỏ",
+    "body": "Có những cuộc gặp bạn được phép đến chỉ để hiện diện.",
+    "prompt": "Đến một cuộc gặp mà không ép mình phải gây ấn tượng."
+  },
+  {
+    "id": "worth-05",
+    "theme": "moon",
+    "title": "Một nét không giống",
+    "body": "Điều khác biệt của bạn không cần được mọi người hiểu ngay mới có giá trị.",
+    "prompt": "Giữ một nét riêng khiến bạn thấy đúng là mình."
+  },
+  {
+    "id": "worth-06",
+    "theme": "moon",
+    "title": "Bên ngoài bảng điểm",
+    "body": "Bạn xem kết quả bài tập và thấy điểm thấp hơn mong đợi. Ngay hôm đó, một bạn trong nhóm nhắn rằng nhờ ví dụ bạn giải thích mà họ hiểu phần đó lần đầu. Điểm cho bạn biết chỗ cần xem lại, còn tin nhắn nhắc bạn về một việc mình đã làm được.",
+    "prompt": "Khi xem điểm, thử nhớ thêm một điều bạn làm tốt trong quá trình học."
+  },
+  {
+    "id": "worth-07",
+    "theme": "moon",
+    "title": "Lời khen được nhận",
+    "body": "Bạn có thể nhận một lời khen bằng cảm ơn, chưa cần lập tức giảm nhẹ nó.",
+    "prompt": "Nhận lời khen bằng một câu cảm ơn."
+  },
+  {
+    "id": "worth-08",
+    "theme": "moon",
+    "title": "Mình của năm trước",
+    "body": "Có những việc giờ bạn đã biết cách làm mà năm trước còn rất lo. Nhìn lại để thấy mình đã học được gì, không chỉ còn thiếu gì.",
+    "prompt": "So một việc bạn làm được với mình của năm trước."
+  },
+  {
+    "id": "worth-09",
+    "theme": "moon",
+    "title": "Không thi cùng đường",
+    "body": "Bạn đi học về muộn, mở nhóm lớp thấy một bạn đã nộp xong hai bài. Một lúc sau người ấy hỏi bạn làm sao nhớ được kiến thức khi vừa học vừa đi làm. Mỗi người đang thấy ở người kia một đoạn đường mình chưa phải đi qua.",
+    "prompt": "Nếu đang so mình với ai đó, thử gọi tên một khác biệt trong hoàn cảnh của hai người."
+  },
+  {
+    "id": "worth-10",
+    "theme": "moon",
+    "title": "Được yêu khi vụng",
+    "body": "Bạn không cần làm mọi việc khéo léo mới xứng đáng được quý mến.",
+    "prompt": "Cho mình được vụng về khi thử điều mới."
+  },
+  {
+    "id": "worth-11",
+    "theme": "moon",
+    "title": "Giá trị ngoài công việc",
+    "body": "Bạn vẫn đáng được chăm sóc trong ngày làm ít việc. Giá trị của một người không được tính bằng số giờ họ bận rộn.",
+    "prompt": "Nghỉ một lúc mà không tính xem mình đã làm đủ chưa."
+  },
+  {
+    "id": "worth-12",
+    "theme": "moon",
+    "title": "Một ý thích riêng",
+    "body": "Điều bạn thích không cần thật đặc biệt mới đáng được dành thời gian.",
+    "prompt": "Dành vài phút cho một sở thích không cần ai công nhận."
+  },
+  {
+    "id": "worth-13",
+    "theme": "moon",
+    "title": "Lắng nghe nhu cầu",
+    "body": "Nhu cầu nghỉ ngơi hay được giúp của bạn không phải một sự phiền phức.",
+    "prompt": "Nói ra một nhu cầu nhỏ thay vì giấu vì sợ phiền."
+  },
+  {
+    "id": "worth-14",
+    "theme": "moon",
+    "title": "Thành thật về mình",
+    "body": "Nhận ra điểm chưa giỏi có thể đi cùng việc trân trọng phần đã tốt.",
+    "prompt": "Ghi một điểm muốn cải thiện và một điểm mình đã làm tốt."
+  },
+  {
+    "id": "worth-15",
+    "theme": "moon",
+    "title": "Không chậm hơn ai",
+    "body": "Bạn và người khác không có cùng hoàn cảnh, sức lực hay điểm xuất phát. Hãy chọn mục tiêu theo cuộc sống mình đang có.",
+    "prompt": "Chọn mục tiêu theo hoàn cảnh của chính bạn."
+  },
+  {
+    "id": "worth-16",
+    "theme": "moon",
+    "title": "Câu trả lời dịu",
+    "body": "Bạn có thể trả lời lỗi của mình bằng trách nhiệm, thay vì lời cay nghiệt.",
+    "prompt": "Sửa một lỗi mà không gọi mình bằng lời nặng nề."
+  },
+  {
+    "id": "worth-17",
+    "theme": "moon",
+    "title": "Một người đang học",
+    "body": "Bạn được phép là người đang học, ngay cả trong điều người khác đã thành thạo.",
+    "prompt": "Hỏi một câu cơ bản trong điều mình đang học."
+  },
+  {
+    "id": "worth-18",
+    "theme": "moon",
+    "title": "Hôm nay vẫn là bạn",
+    "body": "Một lần cư xử chưa tốt là điều cần nhìn nhận và sửa. Nhưng nó không xóa hết những lần bạn đã cố gắng quan tâm người khác.",
+    "prompt": "Nhớ một lần bạn đã cố gắng cư xử dịu dàng."
+  },
+  {
+    "id": "worth-19",
+    "theme": "moon",
+    "title": "Bạn cũng cần được chăm",
+    "body": "Bạn cũng cần được ăn, nghỉ và nghe những lời tử tế. Đừng để mình đứng ngoài sự chăm sóc mà bạn luôn muốn dành cho người thân.",
+    "prompt": "Dành cho mình một sự chăm sóc bạn không muốn người thân thiếu."
+  },
+  {
+    "id": "focus-01",
+    "theme": "light",
+    "title": "Một tab đang mở",
+    "body": "Giữ nhiều việc trước mắt có thể khiến bạn khó bắt đầu. Thử để lại một việc chính, như dọn một khoảng trống trên bàn.",
+    "prompt": "Đóng bớt một tab không cần cho việc đang làm."
+  },
+  {
+    "id": "focus-02",
+    "theme": "light",
+    "title": "Việc gần nhất",
+    "body": "Chọn thao tác gần nhất bạn có thể làm, chưa cần xử lý cả dự án.",
+    "prompt": "Viết bước gần nhất có thể làm ngay."
+  },
+  {
+    "id": "focus-03",
+    "theme": "light",
+    "title": "Bàn làm việc nhẹ",
+    "body": "Bớt một món trên bàn có thể nhường thêm chỗ cho điều bạn đang chú ý.",
+    "prompt": "Cất một món không cần dùng khỏi bàn."
+  },
+  {
+    "id": "focus-04",
+    "theme": "light",
+    "title": "Đặt giờ kết thúc",
+    "body": "Biết lúc nào được dừng có thể giúp bạn an tâm bắt đầu.",
+    "prompt": "Đặt giờ kết thúc cho buổi làm việc này."
+  },
+  {
+    "id": "focus-05",
+    "theme": "light",
+    "title": "Tờ giấy giữ hộ",
+    "body": "Đang đánh răng, bạn nhớ ra ba việc chưa làm và sợ lên giường sẽ quên. Bạn ghi chúng lên mặt sau tờ hóa đơn, thêm một dòng việc nào làm trước. Sáng ra, tờ giấy vẫn ở đó và bạn không cần bắt đầu ngày bằng việc cố nhớ.",
+    "prompt": "Ghi việc đang lặp lại trong đầu cùng bước đầu tiên để mai dễ quay lại."
+  },
+  {
+    "id": "focus-06",
+    "theme": "light",
+    "title": "Bước hai phút",
+    "body": "Một việc chỉ kéo dài hai phút cũng có thể mở đường cho phần khó hơn.",
+    "prompt": "Làm một bước chỉ mất khoảng hai phút."
+  },
+  {
+    "id": "focus-07",
+    "theme": "light",
+    "title": "Trở lại không trách",
+    "body": "Phân tâm không có nghĩa cả buổi đã hỏng. Khoảnh khắc nhận ra là lúc bạn có thể nhẹ nhàng quay về việc chính.",
+    "prompt": "Quay lại việc chính sau khi nhận ra mình vừa phân tâm."
+  },
+  {
+    "id": "focus-08",
+    "theme": "light",
+    "title": "Ưu tiên có tên",
+    "body": "Một việc ghi rõ cần làm gì sẽ dễ bắt đầu hơn câu “phải cố hơn”. Sự rõ ràng có thể giúp bạn bớt phải tự thúc mình.",
+    "prompt": "Đổi một việc mơ hồ thành một thao tác cụ thể."
+  },
+  {
+    "id": "focus-09",
+    "theme": "light",
+    "title": "Để thông báo chờ",
+    "body": "Không phải tiếng báo nào cũng cần nhận sự chú ý ngay khi vang lên.",
+    "prompt": "Để một thông báo không gấp chờ đến giờ nghỉ."
+  },
+  {
+    "id": "focus-10",
+    "theme": "light",
+    "title": "Chuẩn bị từ trước",
+    "body": "Đặt sẵn tài liệu cần dùng là một món quà nhỏ cho lần bắt đầu sau.",
+    "prompt": "Đặt sẵn tài liệu cho lần làm việc tiếp theo."
+  },
+  {
+    "id": "focus-11",
+    "theme": "light",
+    "title": "Chia việc thành đoạn",
+    "body": "Một đoạn có điểm dừng rõ sẽ bớt khiến bạn thấy bị ngợp.",
+    "prompt": "Chia một việc lớn thành ba đoạn có điểm dừng."
+  },
+  {
+    "id": "focus-12",
+    "theme": "light",
+    "title": "Đếm phần đã làm",
+    "body": "Đôi khi nhìn phần đã hoàn thành giúp bạn tìm lại sức cho phần còn lại.",
+    "prompt": "Đánh dấu phần mình đã hoàn thành hôm nay."
+  },
+  {
+    "id": "focus-13",
+    "theme": "light",
+    "title": "Một nơi cho ý phụ",
+    "body": "Cất ý nghĩ chen ngang vào một danh sách để có thể quay về việc chính.",
+    "prompt": "Ghi ý nghĩ chen ngang vào một danh sách riêng."
+  },
+  {
+    "id": "focus-14",
+    "theme": "light",
+    "title": "Giờ hợp với mình",
+    "body": "Thử nhận ra lúc bạn dễ tập trung, rồi dành một việc khó cho khoảng ấy.",
+    "prompt": "Nhận ra khoảng giờ bạn thường dễ tập trung nhất."
+  },
+  {
+    "id": "focus-15",
+    "theme": "light",
+    "title": "Đủ rõ để làm",
+    "body": "Bạn chưa cần kế hoạch hoàn hảo, chỉ cần biết bước tiếp theo trông thế nào.",
+    "prompt": "Viết một câu mô tả bước tiếp theo."
+  },
+  {
+    "id": "focus-16",
+    "theme": "light",
+    "title": "Bắt đầu bằng dọn",
+    "body": "Dọn góc làm việc trong hai phút có thể giúp bạn chuyển sang nhịp tập trung. Không cần dọn cả phòng mới bắt đầu được.",
+    "prompt": "Dọn chỗ ngồi trong hai phút trước khi bắt đầu."
+  },
+  {
+    "id": "focus-17",
+    "theme": "light",
+    "title": "Chậm để chính xác",
+    "body": "Một lần nhìn lại yêu cầu có thể giúp bạn tránh chạy nhanh sai hướng.",
+    "prompt": "Đọc lại yêu cầu trước khi làm tiếp."
+  },
+  {
+    "id": "focus-18",
+    "theme": "light",
+    "title": "Chọn phần cốt lõi",
+    "body": "Nếu thời gian ít, hãy hỏi phần nào thật sự tạo ra giá trị cho việc này.",
+    "prompt": "Chọn phần quan trọng nhất nếu hôm nay không đủ giờ."
+  },
+  {
+    "id": "focus-19",
+    "theme": "light",
+    "title": "Đánh dấu chỗ dừng",
+    "body": "Bạn mở tệp hôm qua và mất mười phút mới nhớ mình đang dò tới dòng nào. Lần sau, trước khi đứng dậy, bạn để một ghi chú ngay ở dòng còn nghi. Ngày hôm sau, người được giúp bởi ghi chú ấy chính là bạn.",
+    "prompt": "Trước khi đóng một việc dở, để lại một câu ghi đúng chỗ cần làm tiếp."
+  },
+  {
+    "id": "joy-01",
+    "theme": "sun",
+    "title": "Bài hát mở lại",
+    "body": "Bạn có thể nghe lại một bài hát chỉ vì nó khiến chân muốn nhún nhảy.",
+    "prompt": "Mở một bài hát bạn vẫn thích nghe lại."
+  },
+  {
+    "id": "joy-02",
+    "theme": "sun",
+    "title": "Một món thích ăn",
+    "body": "Thưởng thức món quen cũng là dành sự chú ý cho niềm vui mình hiểu rõ.",
+    "prompt": "Chọn một món quen và ăn chậm để thưởng thức."
+  },
+  {
+    "id": "joy-03",
+    "theme": "sun",
+    "title": "Ánh nắng trên bàn",
+    "body": "Một vệt nắng trên bàn không phải chuyện lớn, nhưng có thể làm mắt bạn thấy dễ chịu. Niềm vui nhỏ vẫn là niềm vui.",
+    "prompt": "Nhìn một vệt nắng hoặc một khoảng sáng gần mình."
+  },
+  {
+    "id": "joy-04",
+    "theme": "sun",
+    "title": "Cười chuyện ngốc",
+    "body": "Không phải niềm vui nào cũng cần có lý do sâu sắc.",
+    "prompt": "Cho mình cười một chuyện nhỏ không cần lý do lớn."
+  },
+  {
+    "id": "joy-05",
+    "theme": "sun",
+    "title": "Một chuyến vòng quanh",
+    "body": "Đi ra ngoài một đoạn ngắn có thể cho ngày của bạn thêm một cảnh mới.",
+    "prompt": "Ra ngoài đổi cảnh một lát nếu thuận tiện."
+  },
+  {
+    "id": "joy-06",
+    "theme": "sun",
+    "title": "Màu mình yêu",
+    "body": "Mặc hoặc dùng một màu bạn thích là cách nhỏ để ngày có dấu của mình.",
+    "prompt": "Dùng một món đồ có màu bạn thích."
+  },
+  {
+    "id": "joy-07",
+    "theme": "sun",
+    "title": "Góc nhìn lên trời",
+    "body": "Bầu trời luôn có một hình khác để bạn nhìn thấy nếu ngước lên.",
+    "prompt": "Ngước nhìn trời và tìm một hình mây thú vị."
+  },
+  {
+    "id": "joy-08",
+    "theme": "sun",
+    "title": "Thử món mới",
+    "body": "Một lựa chọn nhỏ khác thường có thể làm bữa ăn quen có thêm câu chuyện.",
+    "prompt": "Thử một hương vị mới trong khả năng của mình."
+  },
+  {
+    "id": "joy-09",
+    "theme": "sun",
+    "title": "Niềm vui không chụp",
+    "body": "Bữa tối hôm ấy chẳng có tấm ảnh nào vì cả bàn đang bận chuyền một đĩa bánh nóng. Về nhà, bạn vẫn nhớ người cuối cùng bẻ đôi miếng bánh để chia. Có lúc được dự phần đã là cách đủ tốt để giữ một kỷ niệm.",
+    "prompt": "Nếu gặp một khoảnh khắc dễ chịu, thử ở đó thêm một nhịp trước khi lấy điện thoại."
+  },
+  {
+    "id": "joy-10",
+    "theme": "sun",
+    "title": "Cửa tiệm quen",
+    "body": "Có những nơi khiến bạn dễ chịu chỉ vì ở đó mọi thứ quen vừa đủ.",
+    "prompt": "Ghé một nơi quen khiến bạn thấy dễ chịu."
+  },
+  {
+    "id": "joy-11",
+    "theme": "sun",
+    "title": "Một vòng nhảy nhỏ",
+    "body": "Bạn được phép chuyển động theo nhạc mà không cần biết mình nhảy có đẹp không.",
+    "prompt": "Đứng lên chuyển động một chút theo bài nhạc thích."
+  },
+  {
+    "id": "joy-12",
+    "theme": "sun",
+    "title": "Chơi không tính điểm",
+    "body": "Một việc làm chỉ để vui không cần trở thành cuộc thi hay thành tích.",
+    "prompt": "Chơi một trò mà không đặt mục tiêu thắng."
+  },
+  {
+    "id": "joy-13",
+    "theme": "sun",
+    "title": "Mùi bánh nóng",
+    "body": "Những điều dễ chịu đôi khi tìm đến bằng mùi hương trước khi thành lời.",
+    "prompt": "Để ý một mùi hương dễ chịu bạn bắt gặp."
+  },
+  {
+    "id": "joy-14",
+    "theme": "sun",
+    "title": "Gửi ảnh vui",
+    "body": "Một tấm ảnh vui có thể là cái cớ dễ thương để hỏi thăm ai đó. Không phải cuộc trò chuyện nào cũng cần mở đầu bằng chuyện quan trọng.",
+    "prompt": "Gửi một tấm ảnh vui cho người muốn chia sẻ cùng."
+  },
+  {
+    "id": "joy-15",
+    "theme": "sun",
+    "title": "Đổi hình nền",
+    "body": "Một hình nền khiến bạn mỉm cười cũng là một thay đổi đáng làm.",
+    "prompt": "Đổi hình nền sang một bức khiến bạn mỉm cười."
+  },
+  {
+    "id": "joy-16",
+    "theme": "sun",
+    "title": "Một buổi tùy hứng",
+    "body": "Đôi khi cho mình chọn ngay lúc ấy sẽ giữ lại chút háo hức trong ngày.",
+    "prompt": "Để mình chọn một việc vui nhỏ theo cảm hứng."
+  },
+  {
+    "id": "joy-17",
+    "theme": "sun",
+    "title": "Kỷ niệm bé xíu",
+    "body": "Bạn có thể cất một vé xe hay tờ giấy vì nó giữ một ngày vui.",
+    "prompt": "Cất lại một kỷ vật gợi một ngày bạn muốn nhớ."
+  },
+  {
+    "id": "joy-18",
+    "theme": "sun",
+    "title": "Tự tạo tiếng cười",
+    "body": "Kể lại một chuyện vui cho chính mình cũng có thể làm chiều bớt dài.",
+    "prompt": "Kể lại một chuyện từng khiến bạn bật cười."
+  },
+  {
+    "id": "joy-19",
+    "theme": "sun",
+    "title": "Không hoãn niềm vui",
+    "body": "Bạn cất gói trà ngon để chờ một dịp đặc biệt. Đến một chiều mưa đang sửa bài dở, bạn pha một ấm và thấy căn phòng thơm lên. Ngày ấy vẫn là một ngày bình thường, chỉ có thêm một chuyện bạn muốn nhớ.",
+    "prompt": "Dùng một món nhỏ bạn vẫn để dành, nếu hôm nay bạn thấy thích."
+  },
+  {
+    "id": "listen-01",
+    "theme": "moon",
+    "title": "Nghe tiếng mưa",
+    "body": "Có những âm thanh không cần bạn trả lời, chỉ cần bạn ở đó một lát.",
+    "prompt": "Nghe tiếng mưa hoặc một âm thanh quanh mình một lát."
+  },
+  {
+    "id": "listen-02",
+    "theme": "moon",
+    "title": "Khoảng dừng trong câu",
+    "body": "Bạn sắp nói “Ừ, để mình” như mọi lần, rồi dừng lại một nhịp. Trong nhịp đó bạn nhớ tối nay đã hẹn ăn cơm ở nhà. Chậm một chút giúp câu trả lời khớp hơn với ngày bạn đang có.",
+    "prompt": "Trước một lời nhờ, thử thở một nhịp rồi mới đáp."
+  },
+  {
+    "id": "listen-03",
+    "theme": "moon",
+    "title": "Hỏi mình thấy gì",
+    "body": "Trước khi tìm cách sửa cảm xúc, thử nhận ra nó đang có hình dáng nào.",
+    "prompt": "Thử gọi tên cảm xúc đang có mà chưa sửa nó."
+  },
+  {
+    "id": "listen-04",
+    "theme": "moon",
+    "title": "Đọc chậm một dòng",
+    "body": "Một câu đọc vội có thể chưa chạm đến bạn. Thử đọc chậm lại và xem nó có liên quan gì đến ngày của mình.",
+    "prompt": "Đọc chậm lại một câu khiến bạn chú ý."
+  },
+  {
+    "id": "listen-05",
+    "theme": "moon",
+    "title": "Nhìn trước khi gọi",
+    "body": "Bạn có thể nhìn một điều thật kỹ trước khi vội đặt tên hay đánh giá.",
+    "prompt": "Nhìn kỹ một đồ vật trước khi nhận xét về nó."
+  },
+  {
+    "id": "listen-06",
+    "theme": "moon",
+    "title": "Nghe điều chưa nói",
+    "body": "Một câu hỏi mở có thể dành chỗ cho điều người kia còn đang ngại.",
+    "prompt": "Hỏi “Bạn có muốn kể thêm không?”."
+  },
+  {
+    "id": "listen-07",
+    "theme": "moon",
+    "title": "Phân biệt tiếng ồn",
+    "body": "Lời nói chắc chắn hoặc được nhắc nhiều chưa chắc đã hợp với bạn. Bạn có thể nghe rồi chọn phần phù hợp với hoàn cảnh mình.",
+    "prompt": "Xem một lời khuyên có thật sự hợp hoàn cảnh của bạn."
+  },
+  {
+    "id": "listen-08",
+    "theme": "moon",
+    "title": "Cảm giác ở bàn tay",
+    "body": "Chú ý nhiệt độ chiếc cốc có thể đưa bạn về với khoảnh khắc đang có.",
+    "prompt": "Để ý nhiệt độ chiếc cốc trong tay."
+  },
+  {
+    "id": "listen-09",
+    "theme": "moon",
+    "title": "Đợi câu trả lời",
+    "body": "Sau một câu hỏi, một chút yên lặng có thể giúp câu trả lời thành thật hơn.",
+    "prompt": "Chờ vài giây sau một câu hỏi thay vì hỏi tiếp ngay."
+  },
+  {
+    "id": "listen-10",
+    "theme": "moon",
+    "title": "Đọc lại tin nhắn",
+    "body": "Tin nhắn ngắn đôi khi nghe lạnh hơn ý người gửi. Nếu chưa rõ, bạn có thể hỏi lại thay vì đoán điều buồn nhất.",
+    "prompt": "Đọc lại một tin nhắn với giả định người gửi có ý tốt."
+  },
+  {
+    "id": "listen-11",
+    "theme": "moon",
+    "title": "Một điều cơ thể báo",
+    "body": "Cơn đói, cơn buồn ngủ cũng là những lời nhắc đáng được lắng nghe.",
+    "prompt": "Xem mình có đang đói, buồn ngủ hay cần đổi tư thế."
+  },
+  {
+    "id": "listen-12",
+    "theme": "moon",
+    "title": "Nghe cho rõ trước",
+    "body": "Bạn có thể nhắc lại điều vừa nghe để chắc mình đang hiểu đúng.",
+    "prompt": "Nhắc lại ý vừa nghe để hỏi xem mình hiểu đúng chưa."
+  },
+  {
+    "id": "listen-13",
+    "theme": "moon",
+    "title": "Ngồi cạnh cảm xúc",
+    "body": "Bạn về nhà bực đến mức muốn nhắn ngay một đoạn dài. Đến lúc rửa cốc, bạn nhận ra điều làm mình khó chịu nhất là đã bị ngắt lời khi nói chuyện quan trọng. Khi gọi đúng việc đã xảy ra, bạn biết mình muốn nói gì với người kia.",
+    "prompt": "Nếu đang thấy nặng lòng, thử gọi tên khoảnh khắc khiến cảm giác ấy bắt đầu."
+  },
+  {
+    "id": "listen-14",
+    "theme": "moon",
+    "title": "Không đoán hộ người",
+    "body": "Người trước mặt có thể có câu chuyện khác với điều bạn đang tưởng tượng.",
+    "prompt": "Hỏi người kia thay vì kết luận họ đang nghĩ gì."
+  },
+  {
+    "id": "listen-15",
+    "theme": "moon",
+    "title": "Điều khiến bạn nhẹ",
+    "body": "Để ý lúc nào mình thấy nhẹ người hơn có thể giúp bạn hiểu mình cần gì. Cảm giác dễ chịu cũng là một thông tin đáng nghe.",
+    "prompt": "Nhớ một lúc gần đây bạn cảm thấy nhẹ người hơn."
+  },
+  {
+    "id": "listen-16",
+    "theme": "moon",
+    "title": "Một khoảng không nhạc",
+    "body": "Thử để yên một lúc để nghe âm thanh của nơi bạn đang sống.",
+    "prompt": "Tắt nhạc vài phút để nghe nơi mình đang ở."
+  },
+  {
+    "id": "listen-17",
+    "theme": "moon",
+    "title": "Tên của cảm xúc",
+    "body": "Gọi đúng điều mình thấy có thể làm nó bớt mơ hồ và khó mang.",
+    "prompt": "Chọn một từ gần đúng với cảm xúc lúc này."
+  },
+  {
+    "id": "listen-18",
+    "theme": "moon",
+    "title": "Hỏi điều cần lúc này",
+    "body": "Có thể bạn cần được nghe, cần lời khuyên, hoặc chỉ cần một cốc nước.",
+    "prompt": "Hỏi mình đang cần người nghe, lời khuyên hay một lúc nghỉ."
+  },
+  {
+    "id": "listen-19",
+    "theme": "moon",
+    "title": "Chú ý không vội",
+    "body": "Chú ý thêm một chút có thể giúp bạn thấy điều ban đầu đã bỏ sót. Với người đang kể chuyện, sự hiện diện ấy đôi khi quý hơn lời khuyên.",
+    "prompt": "Chú ý thêm một chi tiết ở người đang trò chuyện cùng."
+  },
+  {
+    "id": "retry-01",
+    "theme": "star",
+    "title": "Nét gạch sửa",
+    "body": "Bạn gạch một phép tính sai và suýt xé cả trang. Nhìn lại, bạn thấy ba dòng đầu vẫn đúng, còn lỗi nằm ở chỗ đổi đơn vị. Giữ trang ấy giúp bạn mai sau biết cần nhìn kỹ vào đâu.",
+    "prompt": "Khoanh bước đầu tiên bị sai và giữ lại phần bạn đã làm đúng."
+  },
+  {
+    "id": "retry-02",
+    "theme": "star",
+    "title": "Sai ở một bước",
+    "body": "Một bước sai không có nghĩa tất cả các bước trước đều vô ích.",
+    "prompt": "Tách bước làm sai khỏi những bước đã đúng."
+  },
+  {
+    "id": "retry-03",
+    "theme": "star",
+    "title": "Thử cách nhỏ hơn",
+    "body": "Nếu cách đang làm quá khó, thử chia nhỏ hoặc chọn phiên bản đơn giản hơn. Bước ngắn hơn vẫn có thể đưa bạn đi tiếp.",
+    "prompt": "Thử một phiên bản dễ hơn của việc đang mắc."
+  },
+  {
+    "id": "retry-04",
+    "theme": "star",
+    "title": "Chỗ vấp có tên",
+    "body": "Gọi rõ điều khiến bạn vấp sẽ giúp bạn tìm một cách luyện tập cụ thể.",
+    "prompt": "Viết rõ mình đang vướng ở bước nào."
+  },
+  {
+    "id": "retry-05",
+    "theme": "star",
+    "title": "Bỏ bản không hợp",
+    "body": "Bạn có thể bỏ một bản nháp mà không cần bỏ ý tưởng mình yêu.",
+    "prompt": "Giữ ý chính và bỏ bản nháp không còn hợp."
+  },
+  {
+    "id": "retry-06",
+    "theme": "star",
+    "title": "Nhờ mắt thứ hai",
+    "body": "Một người nhìn cùng đôi khi thấy lỗi mà bạn đã nhìn quá quen.",
+    "prompt": "Nhờ một người nhìn giúp phần bạn đã kiểm tra nhiều lần."
+  },
+  {
+    "id": "retry-07",
+    "theme": "star",
+    "title": "Lần thử có ghi chú",
+    "body": "Ghi lại điều không hiệu quả sẽ làm lần thử ấy có ích hơn.",
+    "prompt": "Ghi lại một cách đã thử nhưng chưa hiệu quả."
+  },
+  {
+    "id": "retry-08",
+    "theme": "star",
+    "title": "Không sửa tất cả",
+    "body": "Chọn một lỗi để sửa trước có thể làm việc quay lại bớt đáng sợ.",
+    "prompt": "Chọn một lỗi duy nhất để sửa trước."
+  },
+  {
+    "id": "retry-09",
+    "theme": "star",
+    "title": "Bắt đầu sau gián đoạn",
+    "body": "Một thói quen bị ngắt vẫn có thể được nối bằng việc rất nhỏ hôm nay.",
+    "prompt": "Quay lại một thói quen bằng thời lượng ngắn nhất."
+  },
+  {
+    "id": "retry-10",
+    "theme": "star",
+    "title": "Giữ phần đã đúng",
+    "body": "Làm lại không có nghĩa mọi thứ trước đó đều bỏ đi. Giữ phần đã đúng, rồi sửa phần đang vướng.",
+    "prompt": "Chọn phần làm tốt để giữ lại khi bắt đầu lại."
+  },
+  {
+    "id": "retry-11",
+    "theme": "star",
+    "title": "Lời xin lỗi rõ",
+    "body": "Một lời xin lỗi đi cùng cách sửa cụ thể có thể mở đường cho lòng tin.",
+    "prompt": "Xin lỗi rõ việc đã làm và nói cách bạn sẽ sửa."
+  },
+  {
+    "id": "retry-12",
+    "theme": "star",
+    "title": "Đổi điều kiện thử",
+    "body": "Nếu cứ vấp cùng chỗ, thử đổi thời gian, công cụ hoặc cách nhờ giúp.",
+    "prompt": "Đổi một điều kiện thay vì lặp y nguyên cách cũ."
+  },
+  {
+    "id": "retry-13",
+    "theme": "star",
+    "title": "Lỗi không giấu kỹ",
+    "body": "Nói sớm về một lỗi có thể giúp cả nhóm có thêm thời gian xử lý.",
+    "prompt": "Báo sớm một lỗi cần người khác cùng xử lý."
+  },
+  {
+    "id": "retry-14",
+    "theme": "star",
+    "title": "Không cần bù hết",
+    "body": "Sau một ngày lỡ nhịp, bạn có thể quay về mức vừa sức thay vì làm gấp đôi.",
+    "prompt": "Trở lại lịch bình thường sau một hôm lỡ nhịp."
+  },
+  {
+    "id": "retry-15",
+    "theme": "star",
+    "title": "Học từ phản hồi",
+    "body": "Bạn có thể nhận góp ý để sửa việc mình làm mà không coi đó là lời phán xét toàn bộ con người mình. Chọn phần cụ thể và hữu ích để mang theo.",
+    "prompt": "Lấy một góp ý cụ thể có thể giúp việc mình tốt hơn."
+  },
+  {
+    "id": "retry-16",
+    "theme": "star",
+    "title": "Bài toán khác cách",
+    "body": "Một hướng chưa ra không ngăn bạn vẽ sơ đồ hoặc hỏi theo cách khác.",
+    "prompt": "Vẽ thử sơ đồ cho điều chưa tìm ra lời giải."
+  },
+  {
+    "id": "retry-17",
+    "theme": "star",
+    "title": "Chừa chỗ sửa",
+    "body": "Lần trước, bạn đợi bản trình bày thật đẹp mới cho người khác xem. Đến lúc họ bảo ví dụ khó hiểu, bạn đã sửa nó trên mười trang. Lần này, bạn đưa đúng một trang còn thô và vẫn còn cả buổi chiều để đổi cách kể.",
+    "prompt": "Cho một người xem phần bạn còn dễ sửa và hỏi họ hiểu đoạn nào trước."
+  },
+  {
+    "id": "retry-18",
+    "theme": "star",
+    "title": "Nói mình đã thử",
+    "body": "Dám ghi nhận nỗ lực giúp bạn nhìn lần chưa thành bằng con mắt công bằng.",
+    "prompt": "Ghi nhận một lần bạn đã thật sự thử sức."
+  },
+  {
+    "id": "retry-19",
+    "theme": "star",
+    "title": "Lần làm lại của bạn",
+    "body": "Bạn đã biết thêm điều gì đó từ lần trước. Thử lại với kinh nghiệm ấy là một bước mới, không phải trở về số không.",
+    "prompt": "Làm lại một bước với điều vừa rút kinh nghiệm."
+  },
+  {
+    "id": "hope-01",
+    "theme": "light",
+    "title": "Ánh đèn cuối ngõ",
+    "body": "Nếu tương lai còn mơ hồ, tìm một việc gần nhất có thể giúp mình. Một đốm sáng gần cũng đủ để đi thêm một đoạn.",
+    "prompt": "Chọn một điều gần nhất có thể giúp hôm nay dễ hơn."
+  },
+  {
+    "id": "hope-02",
+    "theme": "light",
+    "title": "Ngày chưa xảy ra",
+    "body": "Chuyện hôm nay chưa tốt không có nghĩa ngày mai cũng sẽ vậy. Bạn có thể để ngày chưa đến còn một chút chỗ cho điều khác.",
+    "prompt": "Để trống một kết luận quá sớm về ngày mai."
+  },
+  {
+    "id": "hope-03",
+    "theme": "light",
+    "title": "Một hẹn nhỏ",
+    "body": "Có một điều dễ chịu để chờ có thể làm tuần dài bớt trống.",
+    "prompt": "Hẹn một việc nhỏ bạn có thể mong chờ trong tuần."
+  },
+  {
+    "id": "hope-04",
+    "theme": "light",
+    "title": "Cửa chưa gõ",
+    "body": "Nếu nơi vừa hỏi chưa giúp được, có thể vẫn còn người hoặc cách khác để thử. Một cánh cửa đóng chưa kể hết những lối còn lại.",
+    "prompt": "Tìm một nơi hoặc một người bạn chưa thử hỏi."
+  },
+  {
+    "id": "hope-05",
+    "theme": "light",
+    "title": "Giữ một mong muốn",
+    "body": "Bạn có thể giữ một mong muốn dù chưa biết nó có thành hiện thực không. Có điều muốn hướng tới đôi khi đã làm hôm nay có thêm ý nghĩa.",
+    "prompt": "Viết một mong muốn nhỏ bạn vẫn muốn giữ."
+  },
+  {
+    "id": "hope-06",
+    "theme": "light",
+    "title": "Bên kia buổi chiều",
+    "body": "Một buổi chiều khó chỉ là một phần của ngày, không phải lời báo trước cho cả tuần. Bạn vẫn có thể gặp điều dễ chịu ở một lúc khác.",
+    "prompt": "Nhớ rằng một buổi khó không quyết định cả tuần."
+  },
+  {
+    "id": "hope-07",
+    "theme": "light",
+    "title": "Chút sáng dành lại",
+    "body": "Để dành một bài hát, món ăn hay cuộc hẹn cho ngày tới cũng được. Một điều nhỏ để chờ có thể làm ngày mai gần hơn một chút.",
+    "prompt": "Dành lại một điều yêu thích cho ngày sắp tới."
+  },
+  {
+    "id": "hope-08",
+    "theme": "light",
+    "title": "Cơ hội từ người quen",
+    "body": "Một cuộc trò chuyện bình thường đôi khi đưa đến hướng bạn chưa biết.",
+    "prompt": "Bắt đầu một cuộc trò chuyện về điều bạn đang tìm hiểu."
+  },
+  {
+    "id": "hope-09",
+    "theme": "light",
+    "title": "Chưa phải trang cuối",
+    "body": "Một thư từ chối khiến bạn muốn đóng cả thư mục hồ sơ. Vài ngày sau, mở lại, bạn thấy có một dự án mình vẫn muốn kể cho người khác nghe. Thư trả lời đã khép lần ứng tuyển ấy, còn dự án vẫn là việc bạn từng làm được và có thể mang theo.",
+    "prompt": "Chọn một điều đáng mang sang lần thử sau."
+  },
+  {
+    "id": "hope-10",
+    "theme": "light",
+    "title": "Mong chờ vừa đủ",
+    "body": "Bạn có thể hy vọng mà vẫn đi từng bước có thể làm hôm nay.",
+    "prompt": "Làm một điều trong khả năng thay vì chờ chắc chắn mọi thứ."
+  },
+  {
+    "id": "hope-11",
+    "theme": "light",
+    "title": "Ngày tốt theo cách khác",
+    "body": "Kế hoạch đi chơi bị hủy vì mưa. Hai người chuyển sang nấu bữa tối ở nhà, và bạn nghe được chuyện mà bình thường đi giữa phố đông khó có thời gian hỏi. Bạn vẫn tiếc chuyến đi, đồng thời có một buổi tối đáng nhớ theo cách khác.",
+    "prompt": "Nếu một kế hoạch vừa đổi, thử xem còn điều gì của buổi đó bạn vẫn muốn giữ."
+  },
+  {
+    "id": "hope-12",
+    "theme": "light",
+    "title": "Mầm ý định",
+    "body": "Một ý định còn mơ hồ có thể bắt đầu bằng một dòng ghi chú. Chưa cần kế hoạch lớn, chỉ cần một bước đủ nhỏ để thử.",
+    "prompt": "Ghi ý định mới và một bước thử thật nhỏ."
+  },
+  {
+    "id": "hope-13",
+    "theme": "light",
+    "title": "Điều mới để biết",
+    "body": "Vẫn còn bài hát bạn chưa nghe, nơi bạn chưa ghé và người bạn chưa gặp. Cuộc sống còn những điều bạn chưa có dịp biết tới.",
+    "prompt": "Tìm một bài hát hoặc một góc phố bạn chưa biết."
+  },
+  {
+    "id": "hope-14",
+    "theme": "light",
+    "title": "Một cuộc gặp sắp tới",
+    "body": "Bạn chưa biết cuộc trò chuyện nào sau này sẽ khiến mình nhớ lâu.",
+    "prompt": "Dành chỗ cho một cuộc gặp bạn thấy muốn tham gia."
+  },
+  {
+    "id": "hope-15",
+    "theme": "light",
+    "title": "Để ánh sáng vào",
+    "body": "Chỉnh đèn, mở rèm hay dọn một góc phòng có thể giúp lúc này dễ chịu hơn. Không phải thay đổi nào cũng cần bắt đầu thật lớn.",
+    "prompt": "Chỉnh một góc phòng để sáng sủa hơn."
+  },
+  {
+    "id": "hope-16",
+    "theme": "light",
+    "title": "Không hứa điều xa",
+    "body": "Bạn chưa cần tin mọi việc sẽ ổn ngay, chỉ cần tìm điều giúp lúc này nhẹ hơn.",
+    "prompt": "Chọn một việc giúp giờ tiếp theo bớt khó."
+  },
+  {
+    "id": "hope-17",
+    "theme": "light",
+    "title": "Chờ điều tử tế",
+    "body": "Bạn có thể đón nhận điều tốt mới mà vẫn nhớ chuyện từng làm mình buồn. Hai điều ấy không nhất thiết loại trừ nhau.",
+    "prompt": "Đón nhận một lời giúp đỡ nếu bạn thấy phù hợp."
+  },
+  {
+    "id": "hope-18",
+    "theme": "light",
+    "title": "Một mục tiêu gần",
+    "body": "Mục tiêu chưa cần thật xa hay thật lớn. Một điều gần, rõ và vừa sức cũng có thể giúp bạn biết hôm nay nên làm gì.",
+    "prompt": "Chọn một mục tiêu có thể chạm tới trong vài ngày."
+  },
+  {
+    "id": "hope-19",
+    "theme": "light",
+    "title": "Giữ chỗ cho ngày mai",
+    "body": "Hôm nay chưa có điều dễ chịu bạn muốn cũng không sao. Thử hẹn cho mình một khoảng nhỏ vào ngày mai, thay vì gác nó vô thời hạn.",
+    "prompt": "Hẹn một khoảng ngắn ngày mai cho điều mình thích."
+  },
+  {
+    "id": "nature-01",
+    "theme": "sun",
+    "title": "Lá không giống nhau",
+    "body": "Những chiếc lá trên cùng một cành vẫn khác nhau. Bạn cũng không cần lớn lên giống người khác mới là đang lớn.",
+    "prompt": "Chọn một việc theo nhịp của mình, thay vì nhịp người khác."
+  },
+  {
+    "id": "nature-02",
+    "theme": "sun",
+    "title": "Mây đi qua",
+    "body": "Cảm giác lúc này có thể chưa dễ chịu, nhưng không phải cảm giác nào cũng ở mãi. Như mây đổi hình, lòng mình cũng có lúc thay đổi.",
+    "prompt": "Nhìn trời thay đổi và nhớ một cảm xúc của mình cũng đã đổi."
+  },
+  {
+    "id": "nature-03",
+    "theme": "sun",
+    "title": "Vệt nắng di chuyển",
+    "body": "Khi ngồi lâu một chỗ, bạn có thể thấy mọi thứ như đứng yên. Thử nhìn vệt nắng đã đi tới đâu; thay đổi nhỏ vẫn đang xảy ra.",
+    "prompt": "Tìm một thay đổi nhỏ quanh chỗ bạn ngồi."
+  },
+  {
+    "id": "nature-04",
+    "theme": "sun",
+    "title": "Mùi đất sau mưa",
+    "body": "Đi chậm một chút, bạn có thể nhận ra mùi đất sau mưa hay tiếng lá. Có những điều dễ chịu không cần đi xa mới tìm thấy.",
+    "prompt": "Dừng lại để nhận ra một mùi, một màu hoặc một âm thanh."
+  },
+  {
+    "id": "nature-05",
+    "theme": "sun",
+    "title": "Cành cây nghiêng",
+    "body": "Nếu cách cũ không còn phù hợp, bạn có thể đổi hướng. Cành cây nghiêng vẫn có thể lớn về phía có ánh sáng.",
+    "prompt": "Thử đổi cách làm nếu lối cũ đang quá chật."
+  },
+  {
+    "id": "nature-06",
+    "theme": "sun",
+    "title": "Mùa quả chín",
+    "body": "Trái trên cùng cây cũng không chín cùng ngày. Bạn có thể cần thêm thời gian cho một việc, dù người khác đã làm xong.",
+    "prompt": "Cho một kết quả đang chờ thêm thời gian hợp lý."
+  },
+  {
+    "id": "nature-07",
+    "theme": "sun",
+    "title": "Nước tìm đường",
+    "body": "Sau trận mưa, lối quen ngập đến mắt cá. Bạn vòng qua con hẻm phía sau và vẫn đến đúng nơi, chỉ bỏ lỡ khúc đường mình hay đi. Nếu cách quen đang kẹt, thử hỏi điều mình muốn tới có nhất thiết phải qua chỗ đó hay không.",
+    "prompt": "Chọn một việc đang mắc và nghĩ ra một cách khác để đạt cùng mục đích."
+  },
+  {
+    "id": "nature-08",
+    "theme": "sun",
+    "title": "Hoa bên lối nhỏ",
+    "body": "Một bông hoa ở lối ít người qua vẫn đẹp. Có những điều bạn làm cũng đáng quý dù chưa được nhiều người chú ý.",
+    "prompt": "Nhìn kỹ một điều đẹp ở nơi ít người chú ý."
+  },
+  {
+    "id": "nature-09",
+    "theme": "sun",
+    "title": "Khoảng trời giữa mái",
+    "body": "Giữa phố chật, đôi khi vẫn có một khoảng trời nhìn qua mái nhà. Nếu ngày đang bí bách, thử tìm một khoảng nhỏ cho mình dễ thở.",
+    "prompt": "Tìm một khoảng trời có thể nhìn thấy từ nơi bạn ở."
+  },
+  {
+    "id": "nature-10",
+    "theme": "sun",
+    "title": "Tiếng chim buổi sớm",
+    "body": "Một tiếng chim hay âm thanh quen có thể báo rằng ngày mới đã bắt đầu. Bạn có thể bắt đầu ngày bằng việc lắng nghe, trước khi vội làm gì.",
+    "prompt": "Nghe một âm thanh quen vào buổi sáng."
+  },
+  {
+    "id": "nature-11",
+    "theme": "sun",
+    "title": "Cây bên cửa",
+    "body": "Chăm cây là nhìn xem hôm nay cây cần nước, nắng hay chỉ cần được để yên. Chăm mình cũng có lúc cần để ý điều thật sự đang thiếu.",
+    "prompt": "Xem chậu cây hoặc một góc sống quanh mình cần gì."
+  },
+  {
+    "id": "nature-12",
+    "theme": "sun",
+    "title": "Hạt nằm trong quả",
+    "body": "Trong quả chín có hạt để bắt đầu một mùa mới. Khi làm xong một việc, bạn có thể vừa nghỉ ngơi vừa nghĩ xem mình muốn thử gì tiếp.",
+    "prompt": "Ghi một điều muốn bắt đầu sau khi xong việc hiện tại."
+  },
+  {
+    "id": "nature-13",
+    "theme": "sun",
+    "title": "Bóng mát cho người",
+    "body": "Bóng cây giúp người qua đường mát hơn, dù họ không biết ai trồng. Một việc tốt của bạn vẫn có ích khi chẳng ai nhớ tên người làm.",
+    "prompt": "Làm một việc tốt cho người có thể bạn không quen."
+  },
+  {
+    "id": "nature-14",
+    "theme": "sun",
+    "title": "Con đường có lá",
+    "body": "Con đường quen có thể khác sau một đêm mưa hay thay lá. Điều bạn tưởng đã biết hết đôi khi vẫn còn chi tiết để khám phá.",
+    "prompt": "Chú ý một chi tiết mới trên đường quen."
+  },
+  {
+    "id": "nature-15",
+    "theme": "sun",
+    "title": "Màu trời lúc muộn",
+    "body": "Cuối ngày vẫn có thể có một khoảng trời đẹp để nhìn. Một ngày chưa như ý không nhất thiết phải kết thúc bằng sự vội vã.",
+    "prompt": "Dành một phút nhìn ánh sáng cuối ngày."
+  },
+  {
+    "id": "nature-16",
+    "theme": "sun",
+    "title": "Giọt nước trên lá",
+    "body": "Một giọt nước nhỏ cũng có thể bắt được ánh sáng. Đôi khi điều làm bạn vui không lớn, chỉ cần bạn nhìn gần hơn.",
+    "prompt": "Nhìn gần một chi tiết nhỏ thay vì lướt qua nó."
+  },
+  {
+    "id": "nature-17",
+    "theme": "sun",
+    "title": "Gốc cây vững",
+    "body": "Một tháng bận, bạn bỏ dần bữa trưa và cứ thắc mắc sao đến chiều việc quen cũng làm sai. Hôm ăn đúng giờ, bạn vẫn có nhiều việc nhưng đọc được một mạch mà không phải quay lại từ đầu. Có những việc rất cơ bản chỉ lộ vai trò khi mình bỏ chúng vài lần.",
+    "prompt": "Để ý xem hôm nay một bữa ăn, giấc ngủ hay khoảng nghỉ đã giúp bạn ở lúc nào."
+  },
+  {
+    "id": "nature-18",
+    "theme": "sun",
+    "title": "Gió không giữ lại",
+    "body": "Bạn có thể tận hưởng một làn gió mà không giữ được nó. Có những khoảnh khắc chỉ cần thấy dễ chịu khi đang có mặt, chưa cần biến thành kỷ niệm.",
+    "prompt": "Tận hưởng một điều dễ chịu mà không cố giữ nó lại."
+  },
+  {
+    "id": "nature-19",
+    "theme": "sun",
+    "title": "Nhìn lại một mùa",
+    "body": "Nhìn lại vài tuần, bạn có thể thấy cây trước cửa đã khác. Với bản thân cũng vậy: có những đổi thay chỉ thấy khi mình chịu nhìn lại.",
+    "prompt": "Nhìn lại một thay đổi quanh mình trong tuần qua."
+  },
+  {
+    "id": "everyday-01",
+    "theme": "moon",
+    "title": "Gấp chiếc áo",
+    "body": "Gấp một chiếc áo hôm nay là bớt cho sáng mai một việc. Những chăm sóc nhỏ vẫn có ích, dù chẳng mấy ai nhìn thấy.",
+    "prompt": "Gấp gọn một chiếc áo sẽ dùng vào ngày mai."
+  },
+  {
+    "id": "everyday-02",
+    "theme": "moon",
+    "title": "Chìa khóa đúng chỗ",
+    "body": "Đặt đồ về chỗ quen là bớt cho mình một lần tìm trong vội vã.",
+    "prompt": "Đặt chìa khóa hoặc món dễ quên về một chỗ cố định."
+  },
+  {
+    "id": "everyday-03",
+    "theme": "moon",
+    "title": "Chiếc cốc sạch",
+    "body": "Rửa một chiếc cốc có thể là điểm kết thúc gọn gàng cho một buổi dài.",
+    "prompt": "Rửa chiếc cốc vừa dùng để khép lại một buổi làm việc."
+  },
+  {
+    "id": "everyday-04",
+    "theme": "moon",
+    "title": "Đường về nhà",
+    "body": "Đoạn đường về có thể là lúc bạn chuyển từ nhịp làm sang nhịp nghỉ. Bạn không cần mang nguyên sự vội vàng của cả ngày vào nhà.",
+    "prompt": "Dành đoạn đường về cho việc chuyển sang nhịp nghỉ."
+  },
+  {
+    "id": "everyday-05",
+    "theme": "moon",
+    "title": "Chuẩn bị đôi giày",
+    "body": "Đặt sẵn thứ cần dùng giúp buổi sáng bớt phải đưa ra quá nhiều lựa chọn.",
+    "prompt": "Chuẩn bị một món cần mang trước khi đi ngủ."
+  },
+  {
+    "id": "everyday-06",
+    "theme": "moon",
+    "title": "Góc bàn có hoa",
+    "body": "Một nhành lá hay bông hoa nhỏ có thể làm góc quen được bạn chú ý trở lại.",
+    "prompt": "Đặt một nhành lá hoặc món đồ yêu thích ở góc bàn."
+  },
+  {
+    "id": "everyday-07",
+    "theme": "moon",
+    "title": "Một lời chào sáng",
+    "body": "Chào người bạn thường gặp là cách rất nhỏ để nơi quen có thêm hơi ấm.",
+    "prompt": "Chào một người bạn thường gặp hôm nay."
+  },
+  {
+    "id": "everyday-08",
+    "theme": "moon",
+    "title": "Bữa sáng đơn giản",
+    "body": "Một bữa sáng vừa sức chuẩn bị vẫn có thể là sự chăm sóc đáng quý.",
+    "prompt": "Chuẩn bị một bữa sáng đơn giản trong khả năng của mình."
+  },
+  {
+    "id": "everyday-09",
+    "theme": "moon",
+    "title": "Sửa món còn dùng",
+    "body": "Sửa một vật nhỏ có thể kéo dài câu chuyện đồng hành của nó với bạn.",
+    "prompt": "Thử sửa một món nhỏ thay vì bỏ ngay."
+  },
+  {
+    "id": "everyday-10",
+    "theme": "moon",
+    "title": "Ngăn giấy tờ",
+    "body": "Cất một giấy tờ quan trọng đúng chỗ là giúp phiên bản tương lai của bạn.",
+    "prompt": "Cất một giấy tờ quan trọng vào nơi dễ tìm."
+  },
+  {
+    "id": "everyday-11",
+    "theme": "moon",
+    "title": "Bật đèn đúng lúc",
+    "body": "Bạn về nhà muộn và thấy đèn ngoài hiên đã bật. Người ở nhà bảo chỉ nhớ bạn hay vấp ở bậc cuối. Đôi khi được quan tâm là thấy có người nhớ một chuyện rất nhỏ về mình và làm giúp trước khi mình phải nhờ.",
+    "prompt": "Nếu nhớ một việc nhỏ có thể giúp ai đó, thử hỏi xem họ có muốn bạn giúp không."
+  },
+  {
+    "id": "everyday-12",
+    "theme": "moon",
+    "title": "Gửi tin đã hứa",
+    "body": "Gửi đúng điều đã hứa có thể khiến người chờ thấy an tâm. Sự tin cậy thường lớn lên từ những việc rất bình thường.",
+    "prompt": "Gửi lại một thông tin mình đã hứa gửi."
+  },
+  {
+    "id": "everyday-13",
+    "theme": "moon",
+    "title": "Tưới vừa đủ",
+    "body": "Chăm sóc không phải lúc nào cũng là làm thêm. Như tưới cây, có lúc vừa đủ mới là điều cần thiết.",
+    "prompt": "Xem việc nào đang cần làm vừa đủ thay vì làm thêm."
+  },
+  {
+    "id": "everyday-14",
+    "theme": "moon",
+    "title": "Một vòng dọn nhỏ",
+    "body": "Bạn không cần dọn cả phòng để có một góc đủ yên cho mình.",
+    "prompt": "Dọn đúng một góc nhỏ, chưa cần dọn cả phòng."
+  },
+  {
+    "id": "everyday-15",
+    "theme": "moon",
+    "title": "Danh sách mua ngắn",
+    "body": "Biết mình thật sự cần gì có thể làm một chuyến đi bớt mệt.",
+    "prompt": "Viết một danh sách ngắn trước chuyến mua đồ."
+  },
+  {
+    "id": "everyday-16",
+    "theme": "moon",
+    "title": "Bỏ món đã hỏng",
+    "body": "Bạn được phép bỏ một thứ không còn dùng được, dù từng tiếc nó rất lâu.",
+    "prompt": "Bỏ một món đã hỏng mà bạn không thể dùng lại."
+  },
+  {
+    "id": "everyday-17",
+    "theme": "moon",
+    "title": "Nhìn lại hôm nay",
+    "body": "Cuối ngày, thử nhớ một khoảnh khắc mình đã thực sự có mặt.",
+    "prompt": "Nhớ một khoảnh khắc hôm nay bạn không làm gì vội."
+  },
+  {
+    "id": "everyday-18",
+    "theme": "moon",
+    "title": "Chúc mình ngủ ngon",
+    "body": "Một lời dịu dàng trước khi ngủ có thể là cách khép lại ngày không hoàn hảo.",
+    "prompt": "Nói với mình một câu dịu dàng trước khi ngủ."
+  },
+  {
+    "id": "everyday-19",
+    "theme": "moon",
+    "title": "Ngày bình thường đáng quý",
+    "body": "Trong một ngày chẳng có tin gì lớn, bạn ăn cơm, sửa lại một cái nút áo và gọi về hỏi nhà có mưa không. Vài năm sau, những điều có thể khiến bạn nhớ quãng này chính là giọng nói ở đầu dây hay cái áo đã mặc đến sờn. Có những ngày đáng quý vì chúng chứa một phần đời mình đang sống.",
+    "prompt": "Chọn một chi tiết rất thường của hôm nay mà bạn muốn nhớ."
+  }
+]

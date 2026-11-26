@@ -78,3 +78,8 @@ html[data-theme=dark] .auth-dialog .auth-sign-in a.auth-google-button:hover{back
 html[data-theme=dark] .auth-dialog .auth-sign-in a.auth-google-button[aria-disabled=true]{background:#e6ece5;color:#586a5b;opacity:1}
 html[data-theme=dark] .auth-dialog .auth-sign-in .auth-error{color:#ffd2c5}
 html[data-theme=dark] .auth-dialog .auth-sign-in .auth-retry{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+/* Account controls need dark hover/focus colors as well as their resting state. */
+html[data-theme=dark][data-dark-content=true] .navigation-refresh :is(.navigation-upgrade-link,.notification-trigger,.theme-toggle,.navigation-dua-coins):is(:hover,:focus-visible,[aria-current=page],[aria-expanded=true]){background:var(--theme-raised);color:var(--theme-green);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh :is(.navigation-upgrade-link,.notification-trigger,.theme-toggle,.navigation-dua-coins):is(:hover,:focus-visible,[aria-current=page],[aria-expanded=true])>svg{color:inherit}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh .auth-account:is([open],:hover,:focus-within)>summary{background:var(--theme-raised);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme=dark][data-dark-content=true] .navigation-refresh :is(.navigation-upgrade-link,.notification-trigger,.theme-toggle,.navigation-dua-coins,.auth-account>summary):focus-visible{outline:2px solid var(--theme-green);outline-offset:3px}

@@ -1,3 +1,4 @@
+import AnswerReveal from './AnswerReveal'
 import ExcelFigure from './ExcelFigure'
 import {useState} from 'react'
 import {ArrowLeft,ArrowRight,Download,FileSpreadsheet} from 'lucide-react'
@@ -59,7 +60,7 @@ export default function ExcelLab({onLanguage,onSection}:{onLanguage:(language:Le
     <details className="excel-lesson-outline" open><summary>Nội dung bài học</summary><nav aria-label="Mục lục bài Excel">{lesson.sections.map(section=><a key={section.id} href={`#excel-${section.id}`}>{section.title}</a>)}<a href="#excel-exercise">Đến lượt bạn</a></nav></details>
     {lesson.id==='excel-04'&&<FractionDemo/>}{lesson.id==='excel-21'&&<DashboardDemo/>}
     {lesson.sections.map(section=><section className="ai-doc-section" id={`excel-${section.id}`} key={section.id}><h2>{section.title}</h2><Blocks blocks={section.blocks}/></section>)}
-    <section className="ai-doc-section" id="excel-exercise"><p className="excel-demo-label">ĐẾN LƯỢT BẠN</p><p>{lesson.exercise}</p><details className="excel-answer"><summary>Xem gợi ý và kết quả đối chiếu</summary><p>{lesson.answer}</p></details><aside className="ai-doc-note"><strong>Ghi nhớ khi làm bài</strong><ul>{lesson.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
+    <section className="ai-doc-section" id="excel-exercise"><p className="excel-demo-label">ĐẾN LƯỢT BẠN</p><p>{lesson.exercise}</p><AnswerReveal<{answer:string}> course={excelCourse} lesson={lesson.id} label="Xem gợi ý và kết quả đối chiếu">{content=><p>{content.answer}</p>}</AnswerReveal><aside className="ai-doc-note"><strong>Ghi nhớ khi làm bài</strong><ul>{lesson.notes.map(note=><li key={note}>{note}</li>)}</ul></aside></section>
     <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(lessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{lessons[index-1]?.title??'Bắt đầu series'}</span></button><button disabled={index===lessons.length-1} onClick={()=>select(lessons[index+1].id)}><span><small>Bài tiếp</small>{lessons[index+1]?.title??'Hoàn thành series'}</span><ArrowRight size={16}/></button></nav>
     <TheoryProgress course={excelCourse} lesson={lesson.id} onComplete={()=>{if(lessons[index+1])select(lessons[index+1].id)}}/>
    </article></div>

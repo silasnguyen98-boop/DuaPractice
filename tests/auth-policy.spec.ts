@@ -14,3 +14,8 @@ for (const path of ['/practice/python-thinking', '/practice/python-data-analyst'
   expect(canUseAction({ role: 'guest' }, action)).toBe(false)
   expect(canUseAction({ role: 'student' }, action)).toBe(true)
 })
+
+test('written solutions require Plus or above unless a lesson purchase is checked by the server',()=>{
+ expect(canUseAction({role:'guest'},'view-answer')).toBe(false)
+ for(const role of ['plus','student','admin'])expect(canUseAction({role},'view-answer')).toBe(true)
+})

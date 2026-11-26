@@ -1,3 +1,4 @@
+import AnswerReveal from './AnswerReveal'
 import {da101EditableLessons} from './da101EditableLessons'
 import useEditableLessons from './useEditableLessons'
 import Da101Visual from './Da101Visual'
@@ -16,7 +17,7 @@ const topics = da101Lessons.map(({ id, title, category }) => ({ id, title, categ
 const groups = [...new Set(topics.map(topic => topic.category))]
 const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
 function DataTable({ table }: { table: Da101Table }) {
-  return <div className="ai-case-table"><table><caption>{table.caption}</caption><thead><tr>{table.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead><tbody>{table.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
+  return <div className="ai-case-table"><table><caption>{table.caption}</caption><thead><tr>{table.columns.map(column => <th scope="col" key={column} className={column.endsWith('↔')?'da101-link-column':undefined}>{column}</th>)}</tr></thead><tbody>{table.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} className={table.columns[j].endsWith('↔')?'da101-link-column':undefined}>{cell}</td>)}</tr>)}</tbody></table></div>
 }
 function RevenueExplorer() {
   const [channel, setChannel] = useState<'Tất cả' | 'Web' | 'App'>('Tất cả')
@@ -47,7 +48,7 @@ export default function Da101Lab({ onLanguage, onSection }: { onLanguage: (langu
       <div className="ai-docs-layout"><article className="ai-doc-article thinking-article" key={activeId}>
         <header className="ai-doc-header"><p className="ai-doc-breadcrumb">DA101 - Nhập môn Data <span>/</span> {lesson.category}</p><p className="thinking-lesson-meta">Bài {String(index + 1).padStart(2, '0')} / {editedLessons.length} · Nhập môn Data</p><h1>{lesson.title}</h1><p className="ai-doc-lead">{lesson.intro}</p></header>
         <section className="ai-doc-section thinking-prose da101-reading" id="da101-foundation"><h2>{foundation.title}</h2>{foundation.knowledge.map((paragraph,i)=><p key={i}>{paragraph}</p>)}</section>
-        <section className="ai-doc-section thinking-prose da101-reading" id="da101-data"><h2>Cùng Dừa đọc tình huống</h2><p>{caseStudy.intro}</p><div id="da101-case"><ThinkingCharacters lessonId={activeId} story={caseStudy}/></div><DataTable table={caseStudy.table}/>
+        <section className="ai-doc-section thinking-prose da101-reading" id="da101-data"><h2>Cùng Dừa đọc tình huống</h2><p>{caseStudy.intro}</p><div id="da101-case"><ThinkingCharacters lessonId={activeId} story={caseStudy}/></div>{caseStudy.inputTables?.map(table=><DataTable key={table.caption} table={table}/>)}<DataTable table={caseStudy.table}/>
           <div id="da101-analysis" className="da101-case-reasoning">
             <h3 className="da101-analysis-heading">Đi từng bước để trả lời</h3><ol className="da101-reasoning-steps">{caseStudy.steps.map((step,stepIndex)=><li key={step.title}><h4>{step.title.replace(/^\d+\.\s*/, '')}</h4><p>{step.text}</p><span className="da101-step-count" aria-hidden="true">{stepIndex+1}</span></li>)}</ol>
             {lesson.explanations.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
@@ -59,7 +60,7 @@ export default function Da101Lab({ onLanguage, onSection }: { onLanguage: (langu
           <div id="da101-conclusion" className="da101-reading-conclusion"><p><strong>Điều cần nhớ: </strong>{foundation.scope}</p></div>
           <details className="da101-optional-visual"><summary>Xem sơ đồ tóm tắt</summary><Da101Visual key={activeId} lessonId={activeId}/></details>
         </section>
-        <section className="ai-doc-section thinking-prose da101-reading da101-practice" id="da101-check"><h2>Dừng một chút, thử tự trả lời</h2><p>{lesson.exercise}</p><details className="da101-practice-answer"><summary>Xem cách lập luận gợi ý</summary><p>{lesson.answer}</p></details></section>
+        <section className="ai-doc-section thinking-prose da101-reading da101-practice" id="da101-check"><h2>Dừng một chút, thử tự trả lời</h2><p>{lesson.exercise}</p><AnswerReveal<{answer:string}> course="theory/da101" lesson={lesson.id} label="Xem cách lập luận gợi ý">{content=><p>{content.answer}</p>}</AnswerReveal></section>
         <aside className="da101-lesson-bridge" aria-label={index===editedLessons.length-1?'Sau DA101':'Nối sang bài tiếp theo'}><p>{lesson.bridge}</p></aside>
         {activeId==='da101-16'  && <RevenueExplorer />}
         <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index === 0} onClick={() => select(editedLessons[index - 1].id)}><ArrowLeft size={16} /><span><small>Bài trước</small>{editedLessons[index - 1]?.title ?? 'Bắt đầu DA101'}</span></button><button disabled={index === editedLessons.length - 1} onClick={() => select(editedLessons[index + 1].id)}><span><small>Bài tiếp</small>{editedLessons[index + 1]?.title ?? 'Hoàn thành DA101'}</span><ArrowRight size={16} /></button></nav>

@@ -3267,7 +3267,7 @@
     "steps": [
       {
         "title": "Bắt đầu từ dữ liệu",
-        "description": "Bạn muốn tìm khách có tổng tiền mua từ 500 trở lên.",
+        "description": "Một khách có thể mua nhiều lần. Bạn cần cộng tiền của từng khách, rồi giữ những khách có tổng từ 500 trở lên. Ta sẽ làm từng bước và dùng CTE để đặt tên cho kết quả cộng tiền.",
         "tables": [
           {
             "name": "orders",
@@ -3308,12 +3308,12 @@
         "code": ""
       },
       {
-        "title": "Bước 1: tính totals",
-        "description": "Cộng số tiền của từng khách trước khi lọc theo ngưỡng.",
+        "title": "Bước 1: cộng tiền theo khách",
+        "description": "An: 300 + 250 = 550; Bình: 200 + 150 = 350; Chi: 700. AS revenue đặt tên cột tổng tiền là revenue.",
         "code": "SELECT customer, SUM(amount) AS revenue\nFROM orders\nGROUP BY customer;",
         "tables": [
           {
-            "name": "Bước xử lý",
+            "name": "Tổng tiền theo khách",
             "columns": [
               "customer",
               "revenue"
@@ -3336,8 +3336,60 @@
         ]
       },
       {
-        "title": "Đối chiếu kết quả",
-        "description": "Đây là kết quả của toàn bộ câu lệnh ở phần Chạy thử bên dưới.",
+        "title": "Bước 2: đặt tên totals và đọc lại",
+        "description": "WITH totals AS (...) đặt tên cho kết quả cộng tiền. SELECT phía sau đọc FROM totals nên vẫn nhận đủ ba khách.",
+        "code": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals;",
+        "tables": [
+          {
+            "name": "Đọc từ totals",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "An",
+                550
+              ],
+              [
+                "Bình",
+                350
+              ],
+              [
+                "Chi",
+                700
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bước 3: giữ tổng tiền từ 500",
+        "description": "revenue đã là cột của totals. WHERE revenue >= 500 giữ An 550 và Chi 700, loại Bình 350.",
+        "code": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500;",
+        "tables": [
+          {
+            "name": "Khách có tổng tiền từ 500",
+            "columns": [
+              "customer",
+              "revenue"
+            ],
+            "rows": [
+              [
+                "An",
+                550
+              ],
+              [
+                "Chi",
+                700
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bước 4: sắp xếp và xem câu lệnh đầy đủ",
+        "description": "ORDER BY revenue DESC đưa Chi 700 lên trước An 550. Chạy cả phần WITH và SELECT phía sau để nhận kết quả này.",
         "code": "WITH totals AS (\n    SELECT customer, SUM(amount) AS revenue\n    FROM orders\n    GROUP BY customer\n)\nSELECT customer, revenue\nFROM totals\nWHERE revenue >= 500\nORDER BY revenue DESC;",
         "tables": [
           {

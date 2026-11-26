@@ -1,37 +1,115 @@
+import {useState, type ReactNode} from 'react'
 import {isAdminOnlyCourse} from './courseAccess'
 import PendingEnrollmentContact from './PendingEnrollmentContact'
-import { useCourseEnrollment } from './courseEnrollmentState'
+import {useCourseEnrollment} from './courseEnrollmentState'
 import LoadingScreen from './LoadingScreen'
-import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react'
-import AppNavigation from './AppNavigation'
-import { useAuth } from './authState'
-import { useLearningProgress } from './LearningProgress'
+import {BarChart3, BookOpen, CheckCircle2, Code2, Database, Flame, GraduationCap} from 'lucide-react'
+import {useAuth} from './authState'
+import {useLearningProgress} from './LearningProgress'
 import learningCourses from './courseSummaries.json'
-import type { LearningRoute } from './routeModel'
-export default function MyLearningPage({ language, onLanguage, onSection }: { language: LearningRoute['language']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
-  const { user, requestLogin } = useAuth()
-  const { entries, status, retry } = useLearningProgress()
-  const { courses: policies, enrollments, loading, error, reload } = useCourseEnrollment()
-  const courses = learningCourses.filter(course => (!isAdminOnlyCourse(course.id) || user?.role==='admin') && !loading && !error && enrollments.some(item => item.course === course.id)).map(course => {
-    const enrollment = enrollments.find(item => item.course === course.id)!
-    const progress = entries.filter(entry => entry.course === course.id && course.lessons.some(lesson => lesson.id === entry.lesson)).sort((a,b) => b.updatedAt - a.updatedAt)
-    const done = progress.filter(entry => entry.completed).length
-    const recent = progress[0]
-    const next = recent && !recent.completed ? course.lessons.find(lesson => lesson.id === recent.lesson)! : course.lessons.find(lesson => !progress.some(entry => entry.lesson === lesson.id && entry.completed)) ?? course.lessons[0]
-    return { ...course, title: policies.find(item=>item.id===course.id)?.title ?? course.title, enrollment, progress, done, recent, next }
+
+const learningViews = [
+  {id:'self',label:'Tự học'},
+  {id:'classes',label:'Lớp học'},
+  {id:'calendar',label:'Lịch học'},
+  {id:'history',label:'Lịch sử'},
+] as const
+
+type LearningView = typeof learningViews[number]['id']
+
+function courseIcon(id:string) {
+  if (id.includes('sql')) return Database
+  if (id.includes('python')) return Code2
+  if (id.includes('excel') || id.includes('power-bi')) return BarChart3
+  return BookOpen
+}
+
+export default function LearningCollection({completed,finished,streak,calendar,history,initialCalendar}:{
+  completed:number
+  finished:number
+  streak?:number
+  initialCalendar:boolean
+  calendar:ReactNode
+  history:ReactNode
+}){
+  const [view,setView]=useState<LearningView>(initialCalendar?'calendar':'self')
+  const [visibleCount,setVisibleCount]=useState(6)
+  const {user,requestLogin}=useAuth()
+  const {entries,status,retry}=useLearningProgress()
+  const {courses:policies,enrollments,loading,error,reload}=useCourseEnrollment()
+  const courses=loading||error?[]:learningCourses.flatMap(course=>{
+    if (isAdminOnlyCourse(course.id)&&user?.role!=='admin') return []
+    const enrollment=enrollments.find(item=>item.course===course.id)
+    if (!enrollment) return []
+    const policy=policies.find(item=>item.id===course.id)
+    const isClass=policy?.mode==='approval'||course.kind==='E-learning'||enrollment.status!=='approved'
+    if (isClass!==(view==='classes')) return []
+    const progress=entries.filter(entry=>entry.course===course.id&&course.lessons.some(lesson=>lesson.id===entry.lesson)).sort((a,b)=>b.updatedAt-a.updatedAt)
+    const done=new Set(progress.filter(entry=>entry.completed).map(entry=>entry.lesson)).size
+    const recent=progress[0]
+    const next=recent&&!recent.completed
+      ? course.lessons.find(lesson=>lesson.id===recent.lesson)
+      : course.lessons.find(lesson=>!progress.some(entry=>entry.lesson===lesson.id&&entry.completed))??course.lessons[0]
+    return [{...course,title:policy?.title??course.title,enrollment,progress,done,next,finished:enrollment.status==='approved'&&course.lessons.length>0&&done===course.lessons.length}]
   })
-  const latest = courses.filter(course => course.enrollment.status === 'approved' && course.recent).sort((a,b) => b.recent!.updatedAt - a.recent!.updatedAt)[0]
-  const count = courses.reduce((total, course) => total + course.done, 0)
-  const href = (course: typeof courses[number]) => `${course.path ?? '/' + course.id}?lesson=${encodeURIComponent(course.next.id)}`
-  return <div className="app-shell general-shell"><AppNavigation section="my-learning" language={language} onLanguage={onLanguage} onSection={onSection} trail="Việc học của tôi" /><main className="my-learning-main">
-    <header><p className="eyebrow">HÀNH TRÌNH HỌC TẬP</p><h1>Việc học của tôi</h1><p>{user ? `Chào ${user.name}, bạn đã hoàn thành ${count} bài học.` : 'Đăng nhập để lưu tiến độ và tiếp tục học trên mọi thiết bị.'}</p></header>
-    {!user ? <button className="check-button" onClick={() => requestLogin()}>Đăng nhập để theo dõi tiến độ</button> : <>
-      <div className="progress-sync-status" role="status">{status}{status.startsWith('Chưa') && <button onClick={retry}>Thử đồng bộ lại</button>}</div>
-      {loading ? <LoadingScreen compact message="Đang tải lớp đã ghi danh…"/> : error ? <p role="alert">{error} <button onClick={reload}>Thử lại</button></p> : !courses.length ? <section className="learning-resume"><BookOpen size={28}/><div><h2>Bạn chưa ghi danh lớp nào</h2><p>Chọn lớp và ghi danh để bắt đầu học.</p></div><a className="check-button" href="/theory">Khám phá lớp học<ArrowRight size={16}/></a></section> : <>
-      <section className="learning-resume"><BookOpen size={28}/><div><h2>{latest ? `Tiếp tục ${latest.title}` : 'Bắt đầu hành trình của bạn'}</h2><p>{latest ? latest.next.title : 'Các lớp bạn đã ghi danh nằm bên dưới.'}</p></div>{latest && <a className="check-button" href={href(latest)}>Tiếp tục học<ArrowRight size={16}/></a>}</section>
-      <div className="learning-course-grid">{courses.map(course => <section className="learning-course-card" key={course.id}><span className="eyebrow">{course.kind}</span><h2>{course.title}</h2>{course.enrollment.status !== 'approved' ? <>{course.enrollment.status === 'pending' ? <PendingEnrollmentContact courseTitle={course.title} email={user?.email}/> : <p>Yêu cầu ghi danh chưa được chấp thuận.</p>}<a className="learning-course-action" href={href(course)}>Xem trạng thái<ArrowRight size={16}/></a></> : <><p>{course.done}/{course.lessons.length} bài hoàn thành <strong>· {Math.round(course.done/course.lessons.length*100)}%</strong></p><progress max={course.lessons.length} value={course.done} aria-label={`Tiến độ ${course.title} ${course.kind}`}/><p className="learning-next">{course.done === course.lessons.length ? 'Bạn đã hoàn thành tất cả bài học.' : `Bài tiếp theo: ${course.next.title}`}</p><a className="learning-course-action" href={href(course)}>{course.progress.length ? 'Tiếp tục học' : 'Bắt đầu học'}<ArrowRight size={16}/></a><details><summary>Xem tiến độ từng bài</summary><ul className="learning-lesson-list">{course.lessons.map(lesson => { const entry = course.progress.find(item => item.lesson === lesson.id); return <li key={lesson.id}><a href={`${course.path ?? '/' + course.id}?lesson=${encodeURIComponent(lesson.id)}`}>{lesson.title}</a><span className={entry?.completed ? 'learning-done' : ''}>{entry?.completed ? <><CheckCircle2 size={13}/>Hoàn thành</> : entry ? 'Đang học' : 'Chưa học'}</span></li> })}</ul></details></>}</section>)}</div>
-      </>}
-      {!loading && !error && courses.length > 0 && <p className="learning-explanation">Lý thuyết và hướng dẫn PL-300 được ghi nhận khi bạn bấm “Đã học xong”. Thực hành hoàn thành khi vượt qua kiểm tra bài.</p>}
+  const groups=[
+    {label:'Đang học',courses:courses.filter(course=>course.enrollment.status==='approved'&&!course.finished)},
+    {label:'Đã hoàn thành',courses:courses.filter(course=>course.finished)},
+    {label:'Ghi danh',courses:courses.filter(course=>course.enrollment.status!=='approved')},
+  ]
+  let remaining=visibleCount
+  const link=(course:typeof courses[number],lesson=course.next)=>lesson
+    ? `${course.path??'/'+course.id}?lesson=${encodeURIComponent(lesson.id)}`
+    : course.path??'/'+course.id
+
+  if (!user) return <button className="check-button" onClick={()=>requestLogin()}>Đăng nhập để theo dõi tiến độ</button>
+
+  return <section className="profile-panel profile-social-card profile-learning-journey" aria-labelledby="profile-journey-title">
+    <header><h2 id="profile-journey-title">Hành trình học tập</h2><BookOpen size={23} aria-hidden="true"/></header>
+    <dl className="profile-journey-stats">
+      <div><dt><BookOpen size={20} aria-hidden="true"/>Bài hoàn thành</dt><dd>{completed}</dd></div>
+      <div><dt><Flame size={20} aria-hidden="true"/>Chuỗi điểm danh</dt><dd>{streak===undefined?'—':`${streak} ngày`}</dd></div>
+      <div><dt><GraduationCap size={20} aria-hidden="true"/>Khóa hoàn thành</dt><dd>{finished}</dd></div>
+    </dl>
+    <div className="profile-journey-views" role="group" aria-label="Nội dung việc học">
+      {learningViews.map(item=><button key={item.id} type="button" aria-pressed={view===item.id} onClick={()=>{setView(item.id);setVisibleCount(6)}}>{item.label}</button>)}
+    </div>
+    {view==='calendar'?calendar:view==='history'?history:<>
+      {status.startsWith('Chưa')&&<div className="progress-sync-status" role="status">{status}<button onClick={retry}>Thử đồng bộ lại</button></div>}
+      {loading?<LoadingScreen compact message="Đang tải lớp đã ghi danh…"/>:error?<p role="alert">{error} <button onClick={reload}>Thử lại</button></p>:!courses.length?
+        <div className="profile-journey-empty"><p>{view==='classes'?'Bạn chưa ghi danh lớp học nào.':'Bạn chưa có khóa tự học nào.'}</p><a href="/theory">Khám phá khóa học</a></div>:
+        groups.map(group=>{
+          const visible=group.courses.slice(0,remaining)
+          remaining-=visible.length
+          if (!visible.length) return null
+          return <section className="profile-journey-group" key={group.label}>
+            <header><h3>{group.label}</h3><span>{group.courses.length} khóa học</span></header>
+            {visible.map(course=>{
+              const Icon=course.finished?CheckCircle2:courseIcon(course.id)
+              const approved=course.enrollment.status==='approved'
+              const percent=course.lessons.length?Math.round(course.done/course.lessons.length*100):0
+              return <article className="profile-journey-course" key={course.id}>
+                <a className="profile-journey-link" href={link(course)}>
+                  <span className="profile-journey-icon"><Icon size={24} aria-hidden="true"/></span>
+                  <span><strong>{course.title}</strong><small>{approved?(course.finished?'Hoàn thành 100%':`${course.done}/${course.lessons.length} bài đã hoàn thành`):course.enrollment.status==='pending'?'Chờ duyệt':'Chưa được duyệt'}</small></span>
+                  <span className="profile-journey-action">{approved?(course.finished?'Ôn lại':course.progress.length?'Học tiếp':'Bắt đầu'):'Xem trạng thái'}</span>
+                </a>
+                {approved&&!course.finished&&course.lessons.length>0&&<div className="profile-journey-meter">
+                  <progress max={course.lessons.length} value={course.done} aria-label={`Tiến độ ${course.title} ${course.kind}`}/><span>{percent}%</span>
+                </div>}
+                <details><summary>{approved?'Chi tiết bài học':'Chi tiết ghi danh'}</summary>{approved?
+                  <ul className="learning-lesson-list">{course.lessons.map(lesson=>{
+                    const entry=course.progress.find(item=>item.lesson===lesson.id)
+                    return <li key={lesson.id}><a href={link(course,lesson)}>{lesson.title}</a><span>{entry?.completed?'Hoàn thành':entry?'Đang học':'Chưa học'}</span></li>
+                  })}</ul>:course.enrollment.status==='pending'?<PendingEnrollmentContact courseTitle={course.title} email={user.email}/>:<p>Yêu cầu ghi danh chưa được chấp thuận.</p>}</details>
+              </article>
+            })}
+          </section>
+        })}
+      {courses.length>6&&<div className="learning-list-controls">
+        {visibleCount<courses.length&&<button type="button" onClick={()=>setVisibleCount(count=>count+6)}>Xem thêm {Math.min(6,courses.length-visibleCount)} khóa</button>}
+        {visibleCount>6&&<button type="button" onClick={()=>setVisibleCount(6)}>Thu gọn</button>}
+      </div>}
     </>}
-  </main></div>
+  </section>
 }

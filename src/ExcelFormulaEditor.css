@@ -1,0 +1,26 @@
+.excel-formula-editor .practice-editor-size button{display:inline-flex;gap:7px;align-items:center}.excel-formula-editor kbd{font-size:10px;opacity:.7;border:0}
+.excel-formula-editor .cm-editor{font:14px/1.9 'IBM Plex Mono',ui-monospace,monospace;background:var(--theme-surface,#fff);color:var(--theme-text,#294b37)}
+.excel-formula-editor .cm-content{min-height:240px;caret-color:var(--theme-text,#294b37)}
+.excel-formula-editor .cm-gutters{background:var(--theme-raised,#f4f8f1);border-color:var(--theme-border,#dce8df);color:var(--theme-muted,#7d8f7d)}
+.excel-formula-editor .cm-tooltip{max-width:min(450px,calc(100vw - 32px));border:1px solid var(--theme-border,#bacfba);background:var(--theme-surface,#fff);color:var(--theme-text,#294b37);box-shadow:0 6px 22px #15382520}
+.excel-formula-editor .cm-tooltip-autocomplete>ul{max-width:min(450px,calc(100vw - 32px));font:12px/1.8 'IBM Plex Mono',monospace;overflow:auto}
+.excel-formula-editor .cm-completionDetail{font-size:10px;opacity:.75}.excel-formula-editor .cm-tooltip-autocomplete>ul>li[aria-selected]{background:var(--theme-raised,#e6f1e4);color:var(--theme-text,#235d37)}
+.excel-formula-editor .cm-completionInfo{font:13px/1.7 inherit;white-space:normal;max-width:300px;padding:10px}
+.excel-formula-signature{padding:11px 14px;border-top:1px solid var(--theme-border,#dce8df);background:var(--theme-raised,#f7faf5);font-size:12px;line-height:1.8;overflow-wrap:anywhere;color:var(--theme-muted,#5e765f)}
+.excel-formula-signature code{font:12px/1.8 'IBM Plex Mono',monospace}.excel-formula-signature strong{color:var(--theme-text,#215d39);background:var(--theme-surface,#e5f0df);padding:2px 3px;border-radius:3px}.excel-formula-signature p{margin:5px 0 0}
+.excel-practice-shell .excel-practice-hint{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;color:inherit;background:var(--theme-raised,#f7faf5);border:1px solid var(--theme-border,#ccddcc);border-radius:6px;padding:8px 11px;cursor:pointer}
+@media(max-width:620px){.excel-formula-editor .cm-content{min-height:190px}.excel-formula-editor kbd{display:none}}
+/* Explicit token colors stay readable in both classroom themes. */
+.excel-formula-editor .cm-content .excel-token-function{color:#6d28b0}
+.excel-formula-editor .cm-content .excel-token-reference{color:#075b9b}
+.excel-formula-editor .cm-content .excel-token-string{color:#216b32}
+.excel-formula-editor .cm-content .excel-token-number{color:#98420a}
+.excel-formula-editor .cm-content .excel-token-boolean{color:#6d28b0}
+.excel-formula-editor .cm-content .excel-token-operator{color:#a12b3c}
+.excel-formula-editor .cm-content .excel-token-punctuation{color:var(--theme-text,#294b37)}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-function{color:#dfb4ff}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-reference{color:#9ed7ff}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-string{color:#b1e59b}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-number{color:#ffce93}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-boolean{color:#dfb4ff}
+html[data-theme=dark] .excel-formula-editor .cm-content .excel-token-operator{color:#ffb8ac}

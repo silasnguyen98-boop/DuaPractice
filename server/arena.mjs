@@ -1,3 +1,5 @@
+import {createDailySnapshots,dailyMovement,createRankingAudience} from './daily-rankings.mjs'
+import {formatDua} from '../src/duaCurrency.mjs'
 import {createHostedRooms} from './arena-hosted-rooms.mjs'
 import {createArenaQuestionSets} from './arena-question-sets.mjs'
 import {createArenaChat} from './arena-chat.mjs'
@@ -74,7 +76,7 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
       JOIN arena_members m ON m.match_id=a.match_id AND m.room_id=a.room_id AND m.user_id=a.user_id
       JOIN users u ON u.id=a.user_id
       WHERE a.room_id=? AND a.match_id=? AND a.question_index=? AND a.choice=q.answer AND m.eligible=1 AND u.disabled=0`).all(roomId,matchId,index)
-    for(const player of correct)creditGardenCoins(db,player.userId,{event:`arena:${roomId}:${matchId}:${index}`,amount:coinsPerCorrect,label:`Arena · Trả lời đúng câu ${index+1} · +${coinsPerCorrect} DUA`},at)
+    for(const player of correct)creditGardenCoins(db,player.userId,{event:`arena:${roomId}:${matchId}:${index}`,amount:coinsPerCorrect,label:`Arena · Trả lời đúng câu ${index+1} · +${formatDua(coinsPerCorrect)} DUA`},at)
   }
   db.exec(`CREATE TABLE IF NOT EXISTS arena_presence (room_id TEXT NOT NULL,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,last_seen_at INTEGER NOT NULL,PRIMARY KEY(room_id,user_id))`)
   function touch(roomId,userId,now){if(userId)db.prepare('UPDATE arena_presence SET last_seen_at=? WHERE room_id=? AND user_id=? AND last_seen_at<?').run(now,roomId,userId,now-5000)}
@@ -94,7 +96,8 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
     for(const {id}of empty)removeRoom(id)
     return empty.length
   }
-  let cleanedAt = 0, boardCache = null, boardCachedAt = 0
+  const dailySnapshots=createDailySnapshots(db),rankingAudience=createRankingAudience(db)
+  let cleanedAt = 0
   function clean(now) {
     if (now - cleanedAt < 3600000) return
     cleanedAt = now
@@ -180,7 +183,6 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
           if (everyoneAnswered || now >= deadline) {
             round.revealAt = everyoneAnswered ? Math.min(deadline,answers.lastAnswerAt) : deadline
             round.everyoneAnswered = everyoneAnswered ? 1 : 0
-            boardCache = null
             db.exec('SAVEPOINT arena_reveal')
             try {
               db.prepare('UPDATE arena_rounds SET reveal_at=?,everyone_answered=? WHERE match_id=? AND room_id=? AND question_index=?').run(round.revealAt,round.everyoneAnswered,matchId,roomId,index)
@@ -199,8 +201,8 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
     }
   }
   function overallLeaderboard(now, userId) {
-    if (!boardCache || now < boardCachedAt || now-boardCachedAt >= 5000) {
-      boardCache = db.prepare(`SELECT u.id,u.name,
+    const {value,previous,...timing}=dailySnapshots.capture('arena:world',()=>{
+      let boardCache = db.prepare(`SELECT u.id,u.name,
         SUM(CASE WHEN a.choice=COALESCE(p.answer,(${answerKeySql})) THEN 1 ELSE 0 END) AS score,
         COUNT(DISTINCT a.room_id || ':' || a.match_id) AS matches
         FROM arena_answers a JOIN arena_rounds r ON r.match_id=a.match_id AND r.room_id=a.room_id AND r.question_index=a.question_index
@@ -213,11 +215,13 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
         if (player.score!==previousScore) {rank=index+1;previousScore=player.score}
         return {...player,rank,key:index+1}
       })
-      boardCachedAt=now
-    }
+      return boardCache
+    },now)
+    const active=rankingAudience()
+    const boardCache=dailyMovement(value,previous,e=>e.id).filter(e=>active.has(e.id))
     const visible = ({id,...player}) => ({...player,isYou:id===userId})
     const me=boardCache.find(player=>player.id===userId)
-    return {entries:boardCache.slice(0,10).map(visible),currentUser:me?visible(me):null,total:boardCache.length}
+    return {...timing,entries:boardCache.slice(0,10).map(visible),currentUser:me?visible(me):null,total:boardCache.length}
   }
   function leaderboard(room, clock) {
     const revealed = clock.phase === 'waiting' ? -1 : clock.phase === 'question' ? clock.index - 1 : clock.phase === 'results' ? questionCount-1 : clock.index
@@ -311,6 +315,7 @@ export function createArena(db, { now: currentTime = Date.now, firstStartsAt } =
       hosted.begin(roomId,clock.matchId,players,now)
       return this.view(roomId,user.id,now)
     },
+    refreshDailyRankings(now=currentTime()){overallLeaderboard(now,null)},
     lobby(now = currentTime(), userId) {
       sweepRooms(now);clean(now)
       const rooms = catalog.map(({id,title,description,color,questions}) => {

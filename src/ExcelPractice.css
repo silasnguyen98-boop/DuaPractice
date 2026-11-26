@@ -1,0 +1,57 @@
+/* Reuse the shared practice classroom; keep only spreadsheet-specific rules here. */
+.excel-practice-shell .excel-practice-lesson-group{font-size:11px;font-weight:600;line-height:1.7;color:var(--muted,#6b7e70);margin:15px 12px 6px}
+.excel-practice-shell .excel-lab-grid-wrap{overflow:auto;max-width:100%;max-height:360px}
+.excel-practice-shell .excel-lab-grid{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}
+.excel-practice-shell .excel-lab-grid th,.excel-practice-shell .excel-lab-grid td{border-right:1px solid var(--theme-border,#e1e8de);border-bottom:1px solid var(--theme-border,#e1e8de);color:var(--theme-text,#304739);background:var(--theme-surface,#fff);padding:11px 13px;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.excel-practice-shell .excel-lab-grid th{background:var(--theme-raised,#f3f7ef);font-weight:600}
+.excel-practice-shell .excel-lab-grid .excel-lab-row-number{text-align:center;color:var(--theme-muted,#536d59);font-weight:400;font-size:11px;padding:8px}
+.excel-practice-shell .excel-lab-sheet-tabs{display:flex;overflow:auto;border-bottom:1px solid var(--theme-border,#dce8df);padding:7px 10px 0;gap:5px}
+.excel-practice-shell .excel-lab-sheet-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:inherit;font:inherit;font-size:12px;padding:9px 12px;cursor:pointer}
+.excel-practice-shell .excel-lab-sheet-tabs button[aria-selected=true]{border-bottom-color:var(--green,#19765c);color:var(--green,#19765c);font-weight:600}
+.excel-practice-formula{display:flex;align-items:flex-start;gap:12px;padding:18px 14px;background:var(--theme-surface,#fff)}
+.excel-practice-formula>span{font:italic 20px Georgia;color:var(--green,#19765c);padding-top:8px}
+.excel-practice-formula textarea{width:100%;min-height:265px;resize:vertical;box-sizing:border-box;border:1px solid var(--theme-border,#dce8df);border-radius:6px;background:var(--theme-raised,#f7faf5);color:var(--theme-text,#294b37);padding:13px;font:14px/1.9 'IBM Plex Mono',ui-monospace,monospace}
+.excel-practice-formula textarea:focus-visible{outline:2px solid var(--green,#19765c);outline-offset:2px}
+.excel-practice-shell .excel-practice-output{padding:14px;min-width:0}
+.excel-practice-shell .excel-practice-output>.output-content{margin:0;padding:6px;min-height:80px}
+.excel-practice-shell .excel-lab-scalar{display:block;font:20px/1.7 'IBM Plex Mono',ui-monospace,monospace;color:var(--green,#19765c);overflow-wrap:anywhere;padding:5px 0}
+.excel-practice-shell .excel-lab-download{display:inline-flex;align-items:center;gap:6px;margin:12px;padding:8px 12px;font:inherit;font-size:12px;border:1px solid var(--theme-border,#ccddcc);border-radius:6px;background:var(--theme-raised,#f5f9f2);color:inherit;cursor:pointer}
+.excel-practice-shell .excel-practice-output .excel-lab-download{margin-left:0}
+.excel-practice-shell .excel-lab-answer{padding:16px;border-top:1px solid var(--theme-border,#dce8df)}
+.excel-practice-shell .excel-lab-answer pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 'IBM Plex Mono',ui-monospace,monospace;max-height:330px}
+.excel-practice-shell .excel-lab-answer>button,.excel-practice-shell .excel-practice-stop{border:1px solid var(--theme-border,#ccddcc);border-radius:6px;background:var(--theme-raised,#f7faf5);color:inherit;padding:8px 11px;cursor:pointer;font:inherit;font-size:12px}
+.excel-practice-shell .excel-lab-fail{padding:12px;font-size:13px;line-height:1.8;background:var(--theme-raised,#fff6e3);border:1px solid var(--theme-border,#ecd6ac);border-radius:6px;margin-top:12px}
+.excel-practice-shell .excel-practice-output details pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.excel-practice-shell .lesson-meta>.eyebrow{min-width:0;line-height:1.8}
+.excel-practice-shell .lesson-meta{flex-wrap:wrap}
+@media(max-width:620px){.excel-practice-formula textarea{min-height:200px;font-size:13px}.excel-practice-shell .excel-practice-output{padding:12px}.excel-practice-shell .statusbar{flex-wrap:wrap;gap:8px}}
+
+/* Beginner instructions use the same reading panel, with explicit numbered steps. */
+.excel-practice-shell .excel-beginner-start{margin:16px 0 22px;padding:16px 18px;border:1px solid var(--theme-border,#cbdcc8);border-left:3px solid #72956b;border-radius:8px;background:var(--theme-raised,#f5f9f1);color:var(--theme-text,#344b3d);font-size:14px;line-height:1.85}
+.excel-practice-shell .excel-beginner-start>summary{font-size:15px;font-weight:600;cursor:pointer}
+.excel-practice-shell .excel-beginner-start h3{font-size:15px;margin:18px 0 10px}
+.excel-practice-shell .excel-beginner-start li{margin-bottom:10px}.excel-practice-shell .excel-beginner-start ol{padding-left:24px}
+.excel-practice-shell .excel-beginner-start details{margin-top:14px}.excel-practice-shell .excel-beginner-start details>summary{cursor:pointer;font-weight:550}
+.excel-practice-shell .excel-beginner-start dt{font-weight:600;margin-top:14px}.excel-practice-shell .excel-beginner-start dd{margin:4px 0 0}
+.excel-practice-shell .excel-beginner-start code{font-size:12px;overflow-wrap:anywhere}
+.excel-practice-shell .excel-beginner-start button{margin-top:16px;padding:9px 12px;border:1px solid var(--theme-border,#b8d0b5);border-radius:6px;background:var(--theme-surface,#fff);color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.excel-practice-shell .excel-beginner-guide h3{margin-top:24px}.excel-practice-shell .excel-beginner-guide>h3:first-child{margin-top:0}
+.excel-practice-shell .excel-beginner-guide li{margin-bottom:12px;white-space:pre-wrap}.excel-practice-shell .excel-beginner-guide ul{padding-left:23px}
+.excel-practice-shell .excel-beginner-example{margin:20px 0;padding:16px;border:1px solid var(--theme-border,#d7e2d0);border-radius:7px;background:var(--theme-surface,#fff)}
+.excel-practice-shell .excel-beginner-example h3{margin-top:0}.excel-practice-shell .excel-beginner-reminder{margin-top:24px!important;padding-top:16px!important;border-top:1px solid var(--theme-border,#d7e2d0);font-size:14px!important}
+@media(max-width:620px){.excel-practice-shell .excel-beginner-start{padding:14px;font-size:14px}.excel-practice-shell .excel-beginner-example{padding:12px}}
+
+/* Task-specific explanations flow as an article; reference material stays optional. */
+.excel-practice-shell .excel-guide-article>p{margin-bottom:18px}
+.excel-practice-shell .excel-guide-article>p:first-child{margin-top:0}
+.excel-practice-shell .excel-guide-code,.excel-practice-shell .excel-guide-table{margin:20px 0;min-width:0}
+.excel-practice-shell .excel-guide-code pre{margin:0}.excel-practice-shell .excel-guide-code figcaption,.excel-practice-shell .excel-guide-table figcaption{font-size:13px;line-height:1.7;color:var(--theme-muted,#67796b);margin:8px 0}
+.excel-practice-shell .excel-guide-table>div{overflow:auto;border:1px solid var(--theme-border,#dce8df);border-radius:6px;max-width:100%}
+.excel-practice-shell .excel-guide-table table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.7;text-align:left}
+.excel-practice-shell .excel-guide-table :is(th,td){padding:9px 11px;border-bottom:1px solid var(--theme-border,#dce8df);vertical-align:top;min-width:40px}
+.excel-practice-shell .excel-guide-table th{background:var(--theme-raised,#eef5e9);font-weight:600;white-space:nowrap}
+.excel-practice-shell .excel-guide-table tr:last-child td{border-bottom:0}
+.excel-practice-shell .excel-guide-note{margin:20px 0;padding:0 0 0 14px;border-left:2px solid var(--theme-border,#b7cbb1);font-size:14px;line-height:1.85;color:var(--theme-muted,#536d59)}
+.excel-practice-shell .excel-guide-reference{margin-top:26px;padding-top:14px;border-top:1px solid var(--theme-border,#dce8df)}
+.excel-practice-shell .excel-guide-reference summary{cursor:pointer;font-size:13px;color:var(--theme-muted,#637968)}
+.excel-practice-shell .excel-guide-reference[open] summary{margin-bottom:18px}

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict'
+import {chromium} from '@playwright/test'
+import {readFileSync} from 'node:fs'
+const verify=Boolean(process.env.SHOP_FIX_CSS||process.env.SHOP_DEPLOYED)
+const browser=await chromium.launch({headless:true}),page=await browser.newPage({viewport:{width:1440,height:1100},reducedMotion:'reduce'})
+const resp=await page.request.get('https://duaedu.net/api/shop'),shop=await resp.json();shop.coins=500000000;shop.orders=[];shop.companion=null
+shop.products=shop.products.map(p=>p.id==='plus-7d'?{...p,description:p.description+' Bạn đã đổi 0 lượt.'}:p)
+await page.route('**/api/**',r=>{const p=new URL(r.request().url()).pathname;let v={ok:true,items:[],notifications:[],total:0,unreadCount:0,progress:[],courses:[],enrollments:[],badges:[]};if(p==='/api/auth/session')v={configured:true,user:{id:'shop-cards-fixture',name:'Minh Anh',email:'shop@example.test',role:'admin'}};if(p==='/api/shop')v=shop;if(p==='/api/learning/garden')v={garden:{coins:shop.coins}};if(p.endsWith('/stream'))return r.fulfill({contentType:'text/event-stream',body:': fixture\n\n'});return r.fulfill({json:v})})
+await page.goto('https://duaedu.net/shop');await page.locator('.shop-grid .shop-card').first().waitFor();await page.mouse.move(0,0)
+if(process.env.SHOP_FIX_CSS)await page.addStyleTag({content:readFileSync(process.env.SHOP_FIX_CSS,'utf8')})
+for(const width of [1440,1197,1024,768,390,320]){
+ await page.setViewportSize({width,height:1100});await page.waitForTimeout(150)
+ const stats=await page.locator('.shop-grid .shop-card').evaluateAll(es=>es.slice(0,4).map(e=>{const r=e.getBoundingClientRect(),p=e.querySelector('.shop-preview').getBoundingClientRect(),t=e.querySelector('.shop-card-body>p'),f=e.querySelector('footer').getBoundingClientRect();return {title:e.querySelector('h2')?.textContent,x:r.x,y:r.y,w:r.width,h:r.height,preview:p.height,footer:f.bottom,text:t?{font:getComputedStyle(t).fontSize,height:t.getBoundingClientRect().height}:null}}))
+ console.log(width,JSON.stringify(stats));if(verify){assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow');for(const card of stats){assert.equal(card.preview,width<=600?166:176);assert.equal(card.text.font,'13px');assert.ok(card.h<460,'cards compact');}const groups=new Map();for(const card of stats)groups.set(card.y,[...(groups.get(card.y)??[]),card]);for(const group of groups.values()){assert.ok(Math.max(...group.map(x=>x.h))-Math.min(...group.map(x=>x.h))<1,'same row height');assert.ok(Math.max(...group.map(x=>x.footer))-Math.min(...group.map(x=>x.footer))<1,'footer alignment');}assert.ok(await page.locator('.shop-card-body>p').evaluateAll(es=>es.every(e=>e.scrollHeight<=e.clientHeight+1)),'full text visible');assert.ok(await page.locator('.shop-card footer').evaluateAll(es=>es.every(e=>{const p=e.querySelector('.shop-price')?.getBoundingClientRect(),b=e.querySelector('button')?.getBoundingClientRect();return !p||!b||p.right<=b.left+1||p.bottom<=b.top+1})),'prices and actions do not overlap');}await page.locator('.shop-market').screenshot({path:`/tmp/shop-cards-${process.env.SHOP_FIX_CSS?'after':'before'}-${width}.png`})
+}
+if(verify)console.log('PASS: uniform previews, row heights/footer baselines, compact cards, full text, no price/button overlap, no horizontal overflow at 6 widths');await browser.close()

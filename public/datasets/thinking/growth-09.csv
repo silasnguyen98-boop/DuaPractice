@@ -1,6 +1,6 @@
-﻿Phần,Hành vi,Một cách đo
-Acquisition,Đăng ký lần đầu,Số đăng ký mới
-Activation,Hoàn tất bài đầu,Tỷ lệ trong 7 ngày
-Retention,Học tuần kế tiếp,Tỷ lệ cohort quay lại
-Referral,Bạn được mời kích hoạt,Số người được mời kích hoạt
-Revenue,Mua gói học,"Khách trả tiền, doanh thu thuần"
+﻿AARRR stage,Event ví dụ,Metric cần đo
+Acquisition,Lần đầu đến website,New Users theo source
+Activation,Thanh toán đơn đầu tiên,Activation Rate 7 ngày
+Retention,Mua lại trong 30 ngày kế tiếp,Monthly Retention
+Referral,Bạn được mời activation,Activated referred users
+Revenue,Mua sản phẩm,"Paying users, net revenue"

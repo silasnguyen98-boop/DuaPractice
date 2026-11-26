@@ -145,3 +145,20 @@ test('admin image messages enforce upload permissions and preserve pinned images
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_chat_images').get().n,1)
  }finally{for(const controller of controllers)controller.abort();chat.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));db.close()}
 })
+
+test('private change notifications reach only the participants and carry no message content',async()=>{
+ const {EventEmitter}=await import('node:events'),db=new DatabaseSync(':memory:'),chat=createWorldChat(db),connections=[]
+ try{
+  for(const id of ['a','a','b','outsider']){
+   const response=new EventEmitter();response.events=[];response.writeHead=()=>{};response.flushHeaders=()=>{};response.write=chunk=>{response.events.push(chunk);return true};response.end=()=>response.emit('close')
+   const user={id,name:id};connections.push({id,response})
+   await chat.handle({request:{method:'GET',headers:{}},response,url:new URL('http://localhost/api/world-chat/stream'),user,origin:'http://localhost',sessionUser:()=>user})
+  }
+  chat.notifyPrivate(['a','b'])
+  for(const {id,response} of connections){
+   const events=response.events.filter(e=>e.startsWith('event: private-changed\n'))
+   assert.equal(events.length,id==='outsider'?0:1)
+   if(events.length)assert.equal(events[0],'event: private-changed\ndata: {}\n\n')
+  }
+ }finally{chat.close();db.close()}
+})

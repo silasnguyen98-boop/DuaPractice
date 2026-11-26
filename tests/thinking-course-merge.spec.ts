@@ -29,7 +29,7 @@ for(const [course,old,expected] of [['data-mindset','mindset-03','mindset-03'],[
  await page.goto(`/theory/${course}?lesson=${old}&ref=legacy`)
  await expect(page).toHaveURL(new RegExp(`/theory/data-driven\\?lesson=${expected}&ref=legacy`))
  await expect(page.locator('.thinking-article h1')).toHaveText(mergedThinkingLessons.find(l=>l.id===expected)!.title)
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await expect.poll(()=>saved.some(p=>p.course==='theory/data-driven'&&p.lesson===expected&&p.completed===true)).toBe(true)
 })
 for(const width of [1440,390])test(`all 23 merged lessons render and navigate at ${width}px`,async({page})=>{

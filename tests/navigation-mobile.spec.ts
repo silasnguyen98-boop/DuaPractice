@@ -1,0 +1,52 @@
+import {test,expect} from '@playwright/test'
+for(const width of [320,390,700])for(const signedIn of [false,true])test(`mobile navbar ${width}px ${signedIn?'member':'guest'}`,async({page})=>{
+ await page.setViewportSize({width,height:740})
+ await page.route('**/api/**',route=>{
+  const path=new URL(route.request().url()).pathname
+  if(path==='/api/auth/session')return route.fulfill({json:{configured:true,user:signedIn?{id:'nav-mobile',name:'Người dùng có tên dài',role:'student'}:null}})
+  return route.fulfill({json:{courses:[],enrollments:[],progress:[],entries:[],currentUser:null,total:0,items:[],unreadCount:0,badges:[],garden:{coins:1250000,version:0},battle:null,prompt:null}})
+ })
+ await page.goto('/leaderboard')
+ const header=page.locator('.app-navigation'),toggle=header.locator('.class-mobile-menu-toggle')
+ await expect(toggle).toHaveAttribute('aria-expanded','false')
+ await expect(header.getByRole('navigation',{name:'Điều hướng chính'})).toBeHidden()
+ await expect(header.getByRole('navigation',{name:'Hoạt động cộng đồng'})).toBeHidden()
+ await expect(header.getByRole('button',{name:'Thông báo',exact:true})).toBeVisible()
+ expect((await header.boundingBox())!.height).toBeLessThanOrEqual(68)
+ for(const selector of ['.class-mobile-menu-toggle','.notification-trigger',signedIn?'.auth-account summary':'.auth-nav-login']){
+  const box=(await header.locator(selector).boundingBox())!;expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44)
+ }
+ await page.screenshot({path:`/tmp/navbar-mobile-${width}-${signedIn?'member':'guest'}-closed.png`})
+ await toggle.click()
+ await expect(header.getByRole('link',{name:'Thực hành',exact:true})).toBeVisible()
+ for(const name of ['Bảng xếp hạng','Vườn Dứa','Nhiệm vụ','Tiệm Dứa'])await expect(header.getByRole('link',{name,exact:true})).toBeVisible()
+ await expect(header.getByRole('link',{name:'Lớp học Zoom',exact:true})).toBeVisible()
+ await header.getByRole('button',{name:'Học thêm',exact:true}).click()
+ const more=page.getByRole('navigation',{name:'Học thêm',exact:true})
+ await expect(more.getByRole('link',{name:'Sự kiện',exact:true})).toBeVisible()
+ await page.keyboard.press('Escape')
+ await expect(more).toHaveCount(0)
+ await expect(toggle).toHaveAttribute('aria-expanded','true')
+ await page.keyboard.press('Escape')
+ await expect(toggle).toHaveAttribute('aria-expanded','false')
+ await expect(toggle).toBeFocused()
+ await toggle.click()
+ await page.screenshot({path:`/tmp/navbar-mobile-${width}-${signedIn?'member':'guest'}-open.png`})
+ await header.getByRole('link',{name:'Thực hành',exact:true}).click()
+ await expect(page).toHaveURL(/\/practice$/)
+ await expect(toggle).toHaveAttribute('aria-expanded','false')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ if(signedIn){await header.getByLabel('Menu tài khoản',{exact:true}).click();await expect(header.getByRole('link',{name:'Hồ sơ của tôi',exact:true})).toBeInViewport()}
+ else {await header.getByRole('button',{name:'Đăng nhập',exact:true}).click();await expect(page.locator('.auth-dialog')).toBeVisible()}
+})
+for(const width of [1024,1440])test(`desktop navbar remains accessible at ${width}px`,async({page})=>{
+ await page.setViewportSize({width,height:900})
+ await page.route('**/api/**',route=>route.fulfill({json:new URL(route.request().url()).pathname==='/api/auth/session'?{configured:true,user:{id:'desktop-nav',name:'Học viên',role:'student'}}:{courses:[],enrollments:[],entries:[],currentUser:null,total:0,items:[],unreadCount:0,progress:[],garden:{coins:1250000,version:0}}}))
+ await page.goto('/leaderboard')
+ const header=page.locator('.app-navigation')
+ await expect(header.locator('.class-mobile-menu-toggle')).toBeHidden()
+ for(const name of ['Thực hành','Bảng xếp hạng','Tiệm Dứa','Lớp học Zoom'])await expect(header.getByRole('link',{name,exact:true})).toBeInViewport()
+ await expect(header.getByRole('button',{name:'Thông báo',exact:true})).toBeInViewport()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ await page.screenshot({path:`/tmp/navbar-desktop-${width}.png`})
+})

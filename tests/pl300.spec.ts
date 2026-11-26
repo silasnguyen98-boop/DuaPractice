@@ -54,7 +54,7 @@ test('completion uses the certification progress course', async ({ page }) => {
     return route.fulfill({ json: { progress: [] } })
   })
   await page.goto(guide + '?lesson=dax-fundamentals')
-  await page.getByRole('button', { name: /Đánh dấu đã học xong|Học xong · sang bài tiếp/ }).click()
+  await page.getByRole('button', { name: /Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/ }).click()
   await expect(page.getByRole('button', { name: 'Đã học xong', exact: true })).toBeDisabled()
   await expect.poll(() => writes.some(value => value.course === 'certification/power-bi' && value.lesson === 'dax-fundamentals' && value.completed)).toBe(true)
 })

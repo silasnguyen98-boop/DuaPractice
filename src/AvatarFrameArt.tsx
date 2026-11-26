@@ -1,5 +1,20 @@
-type Frame='frame-leaf'|'frame-sun'|'frame-sky'|'frame-champion-level'|'frame-champion-wealth'
+export type Frame='frame-hoc-gioi'|'frame-leaf'|'frame-sun'|'frame-sky'|'frame-champion-level'|'frame-champion-wealth'
 export default function AvatarFrameArt({frame}:{frame:Frame}){
+ if(frame==='frame-hoc-gioi')return <svg className="avatar-frame-art art-frame-hoc-gioi" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  <circle cx="80" cy="80" r="59" stroke="#55452e" strokeWidth="8"/>
+  <circle cx="80" cy="80" r="59" stroke="#e7ca8f" strokeWidth="5"/>
+  <circle cx="80" cy="80" r="54" stroke="#fff3d7" strokeWidth="1.5"/>
+  <path d="M54 22h52v17q-7-9-26-9t-26 9Z" fill="#171719" stroke="#09090a" strokeWidth="1.8"/>
+  <path d="m36 19 44-15 44 15-44 16Z" fill="#222226" stroke="#0a0a0b" strokeWidth="1.8" strokeLinejoin="round"/>
+  <path d="m41 18 39-13 38 13" stroke="#535157" strokeWidth="1.1" strokeLinecap="round"/>
+  <path d="M80 18 46 22q-7 1-7 9v10" stroke="#e5b858" strokeWidth="2.4" strokeLinecap="round"/>
+  <circle cx="80" cy="18" r="2.1" fill="#dcb25d"/>
+  <path d="m36 41-3 14 10 1-1-15Z" fill="#e9bf69" stroke="#9b6d2b" strokeWidth="1.2" strokeLinejoin="round"/>
+  <path d="m37 45-1 8m4-8 1 8" stroke="#ad7c33" strokeWidth="1"/>
+  <path d="m49 130-11-2 6 8-6 7 16-1m57-12 11-2-6 8 6 7-16-1" fill="#dbb277" stroke="#926637" strokeWidth="1.4" strokeLinejoin="round"/>
+  <rect x="46" y="128" width="68" height="20" rx="6" fill="#fff0cf" stroke="#926637" strokeWidth="1.6"/>
+  <text x="80" y="142" textAnchor="middle" fontSize="11" fontWeight="800" fill="#4c3724">Học Giỏi</text>
+ </svg>
  if(frame==='frame-champion-level'||frame==='frame-champion-wealth'){
   const wealth=frame==='frame-champion-wealth',color=wealth?'#e6ac34':'#7b72d9',edge=wealth?'#9c681c':'#504397'
   return <svg className={`avatar-frame-art art-${frame}`} viewBox="0 0 160 160" fill="none" aria-hidden="true">

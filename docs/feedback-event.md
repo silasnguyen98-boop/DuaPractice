@@ -14,3 +14,7 @@ API riêng: `GET /api/admin/feedback-rewards?q=...&page=...` chỉ trả danh s�
 SQLite tạo bảng mới khi auth khởi động. Không sửa/xóa claims hoặc phần thưởng Threads; chỉ đóng nhận bài mới và cập nhật thời gian kết thúc quầy cũ. Sao lưu SQLite trước khi triển khai.
 
 Kiểm tra backend: `node --test server/feedback-rewards.test.mjs server/community-missions.test.mjs` (Node 24). UI: `npx playwright test tests/feedback-event.spec.ts tests/community-missions.spec.ts tests/events.spec.ts --workers=1`.
+
+## Đóng trên website ngày 16/11/2026
+
+Sự kiện đã chuyển sang trạng thái lưu trữ; các CTA công khai chuyển sang Threads với 100 suất mới. Quyền Plus và lịch sử đã cấp giữ nguyên. Admin vẫn đối chiếu phản hồi gửi trước khi kết thúc. Cấu hình Google Form bên ngoài không được thay đổi. Chi tiết: threads-100-production-20261116.md.

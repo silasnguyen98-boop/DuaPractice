@@ -70,3 +70,14 @@
 .world-chat-panel[hidden],.chat-tab-content[hidden]{display:none}.chat-tabs{display:flex;flex-shrink:0;border-bottom:1px solid #dbe6dc;padding:5px 10px;gap:6px}.chat-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:9px;background:transparent;padding:10px 5px;color:#63816d;font-size:12px}.chat-tabs button[aria-selected=true]{background:#dcebdd;color:#285846;font-weight:700}.chat-tabs b{border-radius:12px;background:#b43e34;color:white;font-size:10px;padding:2px 6px}.chat-tab-content{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 .world-chat-compose{display:flex;flex-direction:column;min-height:0}.world-chat-compose>form{flex-shrink:0}.world-chat-emoji-picker{min-height:0;flex-shrink:1}.world-chat-note{flex-shrink:0}
 @media(min-width:541px){.world-chat-panel.is-private{width:380px;height:min(580px,calc(100dvh - 120px))}}
+
+.private-chat-kinds{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #e2e8da;flex-shrink:0}
+.private-chat-kinds button{flex:1;border:1px solid transparent;border-radius:9px;padding:7px;background:transparent;color:#647e5f;font-size:12px}
+.private-chat-kinds button[aria-pressed=true]{background:#e7efde;border-color:#c6d5b7;color:#365f38;font-weight:700}
+.private-support-thread{display:flex;flex:1;min-height:0;flex-direction:column}
+.private-support-thread[hidden]{display:none}
+.world-chat-delete-button{margin-left:12px;color:#a35d4e}
+.world-chat-delete-button:hover{color:#813a31}
+html[data-theme=dark] .private-chat-kinds button{color:var(--chat-text)}
+html[data-theme=dark] .private-chat-kinds button[aria-pressed=true]{background:var(--chat-raised);border-color:var(--chat-border)}
+html[data-theme=dark] .pet-social-dialog.is-embedded{background:var(--chat-panel);color:var(--chat-text)}

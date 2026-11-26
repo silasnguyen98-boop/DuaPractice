@@ -23,19 +23,30 @@ export function ThinkingLessonBody({lesson,story}:{lesson:Lesson;story?:typeof t
  const detail=thinkingLessonDetails[lesson.id]
  const number=Number(lesson.id.slice(-2))
  const growth=lesson.id.startsWith('growth')
+ const hasVisual=!['growth-02','growth-07','growth-09'].includes(lesson.id)
+ const understand=<section className="ai-doc-section thinking-prose" id="lesson-understand"><h2>{detail.explanation.title}</h2><Paragraphs text={lesson.sections[0].text}/><Paragraphs text={detail.explanation.text}/></section>
+ const example=<section className="ai-doc-section thinking-prose" id="lesson-data" data-lesson={lesson.id}>
+  <h2>{growth?'Bắt đầu từ câu hỏi và dữ liệu':number>=19?'Dữ liệu của case':'Làm việc với một ví dụ cụ thể'}</h2>
+  <ThinkingCharacters lessonId={lesson.id} story={story}/><Paragraphs text={lesson.sections[1].text}/>
+  {detail.tableGuide&&<p className="growth-table-guide"><strong>Đọc bảng trước: </strong>{detail.tableGuide}</p>}
+  <div className="thinking-data-heading"><p>{lesson.id==='growth-02'?`Ví dụ phân công · ${detail.table.rows.length} công việc`:`Số liệu giả lập · ${detail.table.rows.length} dòng`}</p><a download href={`/datasets/thinking/${lesson.id}.csv`}><Download size={14} aria-hidden="true"/> Tải bảng CSV</a></div>
+  <div className="thinking-data-table"><table><caption>{detail.table.caption}</caption><thead><tr>{detail.table.columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{detail.table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j} data-label={detail.table.columns[j]}>{cell}</td>)}</tr>)}</tbody></table></div>
+  {!growth&&hasVisual&&<ThinkingVisual key={lesson.id} lessonId={lesson.id}/>}
+ </section>
+ const analysis=<section className="ai-doc-section thinking-prose" id="lesson-analysis">
+  <h2>{detail.worked.title}</h2><Paragraphs text={detail.worked.text}/>
+  {growth&&hasVisual&&<ThinkingVisual key={lesson.id} lessonId={lesson.id}/>}
+  {detail.deepDive&&<details className="growth-deep-dive"><summary>{detail.deepDive.title}</summary><Paragraphs text={detail.deepDive.text}/></details>}
+  <aside className="thinking-caution"><h3>Điểm dễ nhầm</h3><p>{detail.pitfall}</p></aside>
+ </section>
  return <>
-
- <section className="ai-doc-section thinking-prose" id="lesson-understand"><h2>{detail.explanation.title}</h2><Paragraphs text={lesson.sections[0].text}/><Paragraphs text={detail.explanation.text}/></section>
- <section className="ai-doc-section thinking-prose" id="lesson-data"><h2>{growth&&number>=22||!growth&&number>=19?'Dữ liệu của case':'Làm việc với một ví dụ cụ thể'}</h2><ThinkingCharacters lessonId={lesson.id} story={story}/><Paragraphs text={lesson.sections[1].text}/>
- <div className="thinking-data-heading"><p>Số liệu giả lập · {detail.table.rows.length} dòng</p><a download href={`/datasets/thinking/${lesson.id}.csv`}><Download size={14} aria-hidden="true"/> Tải bảng CSV</a></div>
- <div className="thinking-data-table"><table><caption>{detail.table.caption}</caption><thead><tr>{detail.table.columns.map(c=><th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{detail.table.rows.map((row,i)=><tr key={i}>{row.map((cell,j)=>j===0?<th scope="row" key={j}>{cell}</th>:<td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
- <ThinkingVisual key={lesson.id} lessonId={lesson.id}/></section>
- <section className="ai-doc-section thinking-prose" id="lesson-analysis"><h2>{detail.worked.title}</h2><Paragraphs text={detail.worked.text}/><aside className="thinking-caution"><h3>Điểm dễ nhầm</h3><p>{detail.pitfall}</p></aside></section>
- {thinkingCaseWorkshops[lesson.id]?.map((section,i)=><section className="ai-doc-section thinking-prose" id={`case-workshop-${i}`} key={section.title}><h2>{section.title}</h2><Paragraphs text={section.text}/></section>)}
- {lesson.sections.slice(2).map((section,i)=><section className="ai-doc-section thinking-prose" key={i}><h2>{section.title}</h2><Paragraphs text={section.text}/></section>)}
- <section className="ai-doc-section thinking-prose thinking-case-conclusion" id="lesson-conclusion"><h2>Kết luận từ tình huống</h2><Paragraphs text={detail.conclusion}/></section>
+  {growth?<>{example}{understand}{analysis}</>:<>{understand}{example}{analysis}</>}
+  {thinkingCaseWorkshops[lesson.id]?.map((section,i)=><section className="ai-doc-section thinking-prose" id={`case-workshop-${i}`} key={section.title}><h2>{section.title}</h2><Paragraphs text={section.text}/></section>)}
+  {lesson.sections.slice(2).map((section,i)=><section className="ai-doc-section thinking-prose" key={i}><h2>{section.title}</h2><Paragraphs text={section.text}/></section>)}
+  <section className="ai-doc-section thinking-prose thinking-case-conclusion" id="lesson-conclusion"><h2>{growth?'Dừa sẽ báo lại điều gì?':'Kết luận từ tình huống'}</h2><Paragraphs text={detail.conclusion}/></section>
  </>
 }
+
 export default function ThinkingCourse({lessons:sourceLessons,title,language,courseId,renderBody,wideReading=false,onLanguage,onSection}:{lessons:Lesson[];title:string;language:LearningRoute['language'];courseId?:string;renderBody?:(lesson:Lesson)=>ReactNode;wideReading?:boolean;onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}) {
  const course=courseId??`theory/${language}`
  const lessons=useEditableLessons(course,sourceLessons)

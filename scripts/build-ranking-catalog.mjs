@@ -17,7 +17,7 @@ function moduleUrl(path) {
 const { learningCourses } = await import(moduleUrl('src/learningCourses.ts'))
 const catalog = Object.fromEntries(learningCourses.map(course => [course.id, course.lessons.map(lesson => lesson.id)]))
 writeFileSync('server/ranking-catalog.json', JSON.stringify(catalog, null, 2) + '\n')
-const enrollmentCatalog = learningCourses.filter(course => course.lessons.length).map(({ id, title, kind, path }) => ({ id, title, kind, path: path ?? `/${id}`, mode: requiresProAccount(id) || ['theory/growth-analytics', 'theory/python-data-analyst-advanced'].includes(id) || (id.startsWith('practice/') && !['practice/python', 'practice/sql'].includes(id)) || id.startsWith('certification/') ? 'approval' : 'open', ...(['theory/da-interview-intern','theory/cv-portfolio-da'].includes(id)?{pricing:'free'}:requiresProAccount(id) ? {pricing:'members'} : {}) }))
+const enrollmentCatalog = learningCourses.filter(course => course.lessons.length).map(({ id, title, kind, path }) => ({ id, title, kind, path: path ?? `/${id}`, mode: requiresProAccount(id) || ['theory/growth-analytics', 'theory/python-data-analyst-advanced'].includes(id) || (id.startsWith('practice/') && !['practice/python', 'practice/sql', 'practice/excel-functions'].includes(id)) || id.startsWith('certification/') ? 'approval' : 'open', ...(['theory/da-interview-intern','theory/cv-portfolio-da','practice/excel-functions'].includes(id)?{pricing:'free'}:requiresProAccount(id) ? {pricing:'members'} : {}) }))
 const classCatalog = JSON.parse(readFileSync('server/class-catalog.json', 'utf8'))
 writeFileSync('server/course-catalog.json', JSON.stringify([...enrollmentCatalog, ...classCatalog], null, 2) + '\n')
 const { theoryCatalog } = await import(moduleUrl('src/theoryCatalog.ts'))
@@ -46,3 +46,5 @@ for (const course of editableCourses) {
   if (['domain-knowledge','data-driven-marketing','financial-analytics','banking-analytics','ecommerce-analytics','operations-analytics','product-analytics'].includes(name)) course.lessons=JSON.parse(readFileSync(`server/${name}.json`,'utf8')).lessons
 }
 writeFileSync('server/lesson-content-catalog.json', JSON.stringify(editableCourses)+'\n')
+const {buildAnswerCatalog}=await import('./build-answer-catalog.mjs')
+await buildAnswerCatalog({moduleUrl,learningCourses,editableCourses})

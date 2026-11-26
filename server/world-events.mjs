@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto'
-import {missionStartsAt,missionEndsAt} from './community-missions.mjs'
+import {missionStartsAt,missionEndsAt,missionNewRoundAt} from './community-missions.mjs'
 export function eventInput(body){
  const title=typeof body.title==='string'?body.title.trim():'',description=typeof body.description==='string'?body.description.trim():''
  if(!title||title.length>70||description.length>180)throw Error('Tên tối đa 70 ký tự, mô tả tối đa 180 ký tự.')
@@ -16,10 +16,21 @@ export function createWorldEvents(db){
  db.exec(`CREATE TABLE IF NOT EXISTS world_events(id TEXT PRIMARY KEY,title TEXT NOT NULL,description TEXT NOT NULL,href TEXT NOT NULL,starts_at INTEGER NOT NULL,ends_at INTEGER NOT NULL,theme TEXT NOT NULL,enabled INTEGER NOT NULL,updated_at INTEGER NOT NULL)`)
  const write=db.prepare('INSERT INTO world_events VALUES(?,?,?,?,?,?,?,?,?)')
  db.prepare('INSERT OR IGNORE INTO world_events VALUES(?,?,?,?,?,?,?,?,?)').run('threads-sharing-2026','Chia sẻ · Nhận Plus','Chia sẻ trải nghiệm DUA Edu trên Threads · Bài được duyệt nhận Plus 30 ngày.','/community/missions',missionStartsAt,missionEndsAt,'gift',1,Date.now())
- // Close the archived Threads booth without overwriting other admin-created events.
- db.prepare('UPDATE world_events SET ends_at=?,updated_at=? WHERE id=? AND href=? AND (ends_at=0 OR ends_at>?)').run(missionEndsAt,Date.now(),'threads-sharing-2026','/community/missions',missionEndsAt)
- // Zero is an open-ended event; no closing date was announced for feedback.
- db.prepare('INSERT OR IGNORE INTO world_events VALUES(?,?,?,?,?,?,?,?,?)').run('feedback-experience-2026','Feedback · Nhận Plus','Điền form nhận Plus 14 ngày. Góp ý chi tiết, hữu ích được tặng thêm 16 ngày.','/community/feedback',missionEndsAt,0,'gift',1,Date.now())
+ if(Date.now()<missionNewRoundAt){
+  db.prepare('UPDATE world_events SET ends_at=?,updated_at=? WHERE id=? AND href=? AND (ends_at=0 OR ends_at>?)').run(missionEndsAt,Date.now(),'threads-sharing-2026','/community/missions',missionEndsAt)
+  db.prepare('INSERT OR IGNORE INTO world_events VALUES(?,?,?,?,?,?,?,?,?)').run('feedback-experience-2026','Feedback · Nhận Plus','Điền form nhận Plus 14 ngày. Góp ý chi tiết, hữu ích được tặng thêm 16 ngày.','/community/feedback',missionEndsAt,0,'gift',1,Date.now())
+ }
+ // Switch the two built-in booths once; keep administrator events and later edits.
+ db.exec('CREATE TABLE IF NOT EXISTS world_event_releases(id TEXT PRIMARY KEY)')
+ if(Date.now()>=missionNewRoundAt&&!db.prepare('SELECT 1 FROM world_event_releases WHERE id=?').get('threads-100-20261116')){
+  db.exec('BEGIN IMMEDIATE')
+  try{
+   db.prepare('UPDATE world_events SET ends_at=?,enabled=0,updated_at=? WHERE id=?').run(missionNewRoundAt,Date.now(),'feedback-experience-2026')
+   db.prepare('UPDATE world_events SET title=?,description=?,href=?,starts_at=?,ends_at=0,enabled=1,updated_at=? WHERE id=?').run('Threads · 100 suất Plus','Chia sẻ trải nghiệm trên Threads · 100 suất mới, mỗi bạn nhận 30 ngày Plus sau duyệt.','/missions?tab=events&mission=threads',missionNewRoundAt,Date.now(),'threads-sharing-2026')
+   db.prepare('INSERT INTO world_event_releases VALUES(?)').run('threads-100-20261116')
+   db.exec('COMMIT')
+  }catch(error){db.exec('ROLLBACK');throw error}
+ }
  const present=r=>({id:r.id,title:r.title,description:r.description,href:r.href,startsAt:r.starts_at,endsAt:r.ends_at,theme:r.theme,enabled:Boolean(r.enabled),updatedAt:r.updated_at})
  return {
  list(admin=false,now=Date.now()){return {events:db.prepare(`SELECT * FROM world_events ${admin?'':'WHERE enabled=1 AND (ends_at=0 OR ends_at>?)'} ORDER BY starts_at,id`).all(...(admin?[]:[now])).map(present),serverTime:now}},

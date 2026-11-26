@@ -1,0 +1,48 @@
+.data-squad-art .data-orbit{transform-origin:80px 126px;animation:data-orbit 8s linear infinite}.data-squad-art .data-sparkles{animation:data-sparkle 2.8s ease-in-out infinite}.data-squad-art .data-held-prop{animation:data-prop-glow 4s ease-in-out infinite}.data-squad-art:not(.pet-animated) *{animation:none!important}@keyframes data-orbit{to{transform:rotate(360deg)}}@keyframes data-sparkle{50%{opacity:.35}}@keyframes data-prop-glow{50%{filter:drop-shadow(0 0 2px #fff1bb)}}@media(prefers-reduced-motion:reduce){.data-squad-art *{animation:none!important}}
+.bb-set-tabs{display:flex;gap:9px;padding:16px 24px;border-bottom:1px solid #e0e6d7;background:#fbfcf4;flex-wrap:wrap}.bb-set-tabs button{padding:10px 15px;border:1px solid #d6dfcc;border-radius:12px;background:none;color:#879575;font-size:12px!important}.bb-set-tabs button[aria-pressed=true]{background:#e6edde;color:#56724c;border-color:#a6bd91}.bb-set-tabs button:last-child[aria-pressed=true]{background:#e8e4f4;color:#85709f;border-color:#bbadd2}
+/* Independent little gestures keep hands/feet alive without shaking the whole card. */
+.data-squad-art .data-paw{transform-box:fill-box;transform-origin:50% 70%}
+.data-squad-art.pet-animated .data-paw-left{animation:data-paw-cuddle 3.2s ease-in-out infinite}
+.data-squad-art.pet-animated .data-paw-right{animation:data-paw-cuddle 3.2s ease-in-out -.3s infinite reverse}
+.data-squad-art.pet-animated .pet-foot-left{animation:data-foot-tap 4.6s ease-in-out infinite}
+.data-squad-art.pet-animated .pet-foot-right{animation:data-foot-tap 4.6s ease-in-out -2.3s infinite}
+.data-squad-art.pet-animated .data-held-prop{animation:data-prop-glow 4s ease-in-out infinite,data-prop-bob 3.2s ease-in-out infinite}
+.is-walking .data-squad-art.pet-animated .pet-foot-left{animation:data-walk-step .5s ease-in-out infinite}
+.is-walking .data-squad-art.pet-animated .pet-foot-right{animation:data-walk-step .5s ease-in-out -.25s infinite}
+.is-walking .data-squad-art.pet-animated .data-paw{animation-duration:.5s}
+.data-squad-art.pet-mood-happy .data-paw-left,.data-squad-art.pet-mood-petted .data-paw-left{animation:data-paw-wave .65s ease-in-out 3}
+.data-squad-art.pet-mood-happy .pet-foot,.data-squad-art.pet-mood-petted .pet-foot{animation:data-walk-step .65s ease-in-out 3}
+.pet-room-player.is-seated .data-squad-art .pet-foot,.data-squad-art.pet-mood-sleepy .pet-foot,.data-squad-art.pet-mood-sleepy .data-paw{animation:none!important}
+.garden-buddy:is(.is-paused,.is-resting) .data-squad-art *{animation-play-state:paused!important}
+@keyframes data-paw-cuddle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2px) rotate(6deg)}}
+@keyframes data-foot-tap{0%,32%,52%,100%{transform:translateY(0) rotate(0)}39%,46%{transform:translateY(-2.5px) rotate(-7deg)}}
+@keyframes data-walk-step{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-10deg)}}
+@keyframes data-paw-wave{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-19deg)}}
+@keyframes data-prop-bob{50%{transform:translateY(-1.3px)}}
+@media(prefers-reduced-motion:reduce){.data-squad-art.pet-animated *{animation:none!important}}
+
+@media (prefers-reduced-motion: no-preference) {
+ .data-squad-art.pet-animated .outfit-wing-flap {
+  transform-origin: 64px 115px;
+  animation: outfit-wing-flap 1.45s ease-in-out infinite;
+ }
+ .data-squad-art.pet-animated .outfit-aura-glow {
+  transform-origin: 80px 83px;
+  animation: outfit-aura-glow 2.8s ease-in-out infinite;
+ }
+ .data-squad-art.pet-animated .outfit-aura-orbit {
+  transform-origin: 80px 83px;
+  animation: outfit-aura-orbit 15s linear infinite;
+ }
+}
+
+@keyframes outfit-wing-flap {
+ 0%, 100% { transform: rotate(3deg) scaleX(.97); }
+ 35% { transform: rotate(18deg) scaleX(1.06); }
+ 68% { transform: rotate(-8deg) scaleX(.77); }
+}
+@keyframes outfit-aura-glow {
+ 0%, 100% { opacity: .64; transform: scale(.94); }
+ 50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes outfit-aura-orbit { to { transform: rotate(360deg); } }

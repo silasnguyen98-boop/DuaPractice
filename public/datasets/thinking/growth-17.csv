@@ -1,6 +1,6 @@
 ﻿Biến động khách,Số lượng
-Khách đầu kỳ,200
-Khách đầu kỳ rời,20
+Khách active đầu kỳ,200
+Khách đầu kỳ quá 90 ngày không mua,20
 Khách mới còn hoạt động,50
-Khách cuối kỳ,230
+Khách active cuối kỳ,230
 Churn cohort đầu kỳ,10%

@@ -12,6 +12,10 @@ export default function useLearningRoute() {
       url.pathname='/theory/data-driven'
       if(url.pathname+url.search!==pathname+window.location.search)window.history.replaceState(null,'',url.pathname+url.search+url.hash)
     }
+    if(/^\/community\/missions\/?$/.test(window.location.pathname)){
+      const url=new URL(window.location.href);url.pathname='/missions';url.searchParams.set('tab','events');url.searchParams.set('mission','threads')
+      window.history.replaceState(null,'',url.pathname+url.search+url.hash)
+    }
     return parseRoute(window.location.pathname)
   }
   const [route, setRoute] = useState(readRoute)
@@ -31,6 +35,7 @@ export default function useLearningRoute() {
     const path = routePath(next)
     if (path === window.location.pathname) return
     window.history.pushState(null, '', path)
+    window.dispatchEvent(new Event('dua-route-changed'))
     setRoute(next)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }

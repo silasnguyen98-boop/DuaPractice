@@ -85,6 +85,12 @@ Cấu hình production dùng project `dua-datalab-prod`, image `dua-datalab:prod
 docker compose -f compose.production.yaml up -d --build
 ```
 
+Đợt triển khai bộ chọn hệ SQL dùng thêm `compose.sql-dialects.yaml`. Tệp local `.env.mysql-lab.local` cần đặt hai giá trị hex bí mật `MYSQL_LAB_ROOT_PASSWORD` và `MYSQL_LAB_PASSWORD`. MySQL chỉ chạy trên mạng nội bộ với ba bộ dữ liệu mẫu, không mở cổng ra ngoài. Khi khởi động hoặc dựng lại production có MySQL, dùng:
+
+```bash
+docker compose --env-file .env.mysql-lab.local -f compose.production.yaml -f compose.sql-dialects.yaml up -d --build
+```
+
 Có thể đặt `HTTP_PORT` để đổi cổng. Quản lý bản production:
 
 ```bash

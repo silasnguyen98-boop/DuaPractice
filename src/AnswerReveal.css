@@ -1,0 +1,24 @@
+.answer-access{margin:14px 0;color:#36533c}.answer-access-toggle{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;padding:10px 13px;background:#f1f5e9;border:1px solid #d4dfc6;border-radius:8px;color:#526c43;font:inherit;font-size:12px;font-weight:550;cursor:pointer}.answer-access-toggle:disabled{opacity:.6;cursor:wait}.answer-access-toggle>small{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:500;border-left:1px solid #d0dac3;padding-left:8px;color:#5e764c}.answer-access-content{margin-top:15px}.answer-access-error{font-size:12px!important;line-height:1.7!important;color:#a05a3a!important}.answer-access-dialog{position:fixed;max-width:440px;width:calc(100% - 32px);padding:30px;border:1px solid #dce5d1;border-radius:20px;background:#fffef8;color:#35513a;box-shadow:0 20px 80px #18321c33;text-align:center;max-height:90vh;overflow:auto}.answer-access-dialog::backdrop{background:#263c345c;backdrop-filter:blur(3px)}.answer-access-close{position:absolute;right:12px;top:12px;border:0;background:transparent;color:#8b9b7d;cursor:pointer;padding:7px}.answer-access-icon{display:inline-flex;align-items:center;justify-content:center;background:#edf3e2;border:1px solid #d4e1c4;border-radius:15px;width:58px;height:58px;color:#78975c;margin:9px 0 17px}.answer-access-kicker{font-size:9px!important;color:#647c53!important;letter-spacing:1.2px;margin:0 0 7px!important}.answer-access-dialog h2{font-size:25px;letter-spacing:-.6px;margin:0 0 12px;font-weight:600}.answer-access-dialog>p{font-size:13px;line-height:1.8;color:#63745c}.answer-access-plus{display:flex;align-items:center;gap:12px;background:#f0f5e6;border:1px solid #d2dfbc;border-radius:10px;padding:15px;text-decoration:none;color:#587842;text-align:left;margin-top:21px}.answer-access-plus span{display:grid;gap:4px}.answer-access-plus strong{font-size:14px}.answer-access-plus small{font-size:10px;line-height:1.6;color:#5e704e}.answer-access-or{font-size:9px;color:#627454;letter-spacing:1px;margin:16px 0}.answer-access-buy{display:flex;justify-content:center;align-items:center;gap:9px;background:#385e42;border:1px solid #385e42;border-radius:9px;padding:14px;width:100%;color:#fffaf0;font:inherit;font-size:13px;cursor:pointer}.answer-access-buy:disabled{opacity:.6;cursor:wait}.answer-access-dialog .answer-access-footnote{font-size:10px;line-height:1.8;color:#67765f;margin:12px 0 0}.answer-access-content .answer-panel{margin:0}@media(max-width:450px){.answer-access-dialog{padding:26px 20px}.answer-access-dialog h2{font-size:23px}.answer-access-toggle{font-size:11px}.answer-access-toggle>small{font-size:8px}.answer-access-buy{font-size:12px}}
+/* Keep the unlock controls on the same palette as the surrounding classroom. */
+html[data-theme=dark] .answer-access-toggle{background:var(--theme-raised,#2a3a2f);color:var(--theme-text,#f1f5ed);border-color:var(--theme-border,#617566)}
+html[data-theme=dark] .answer-access-toggle>small{color:var(--theme-muted,#c0cdbc);border-color:var(--theme-border,#617566)}
+html[data-theme=dark] .answer-access-dialog{background:var(--theme-surface,#1b2720);color:var(--theme-text,#f1f5ed);border-color:var(--theme-border,#617566);color-scheme:dark;box-shadow:0 24px 80px #0008}
+html[data-theme=dark] .answer-access-dialog::backdrop{background:#06100ab3}
+html[data-theme=dark] .answer-access-dialog .answer-access-icon{background:#2b402b;color:#c4e9a7;border-color:#58734c}
+html[data-theme=dark] .answer-access-dialog .answer-access-kicker{color:#b9d79f!important}
+html[data-theme=dark] .answer-access-dialog .answer-access-close{color:#c0cdbc}
+html[data-theme=dark] .answer-access-dialog .answer-access-close:hover{background:#2a3a2f;color:#f1f5ed;border-radius:7px}
+html[data-theme=dark] .answer-access-dialog .answer-access-plus{background:#293c2a;color:#dfefd3;border-color:#58734c}
+html[data-theme=dark] .answer-access-dialog .answer-access-or{color:#b7c8b0}
+html[data-theme=dark] .answer-access-dialog .answer-access-buy{background:#3b6948;color:#f5fff0;border-color:#688e60}
+html[data-theme=dark] .answer-access-dialog .answer-access-error{color:#ffd0b5!important}
+
+html[data-theme=dark] .answer-access-dialog :is(h2,.answer-access-plus strong){color:var(--theme-text,#f1f5ed)}
+html[data-theme=dark] .answer-access-dialog :is(p,.answer-access-footnote,.answer-access-plus small){color:var(--theme-muted,#c0cdbc)}
+
+/* Share the action row for Free, Plus and previously purchased lessons. */
+.run-actions > .answer-access{display:contents}
+.run-actions > .answer-access > .answer-access-toggle{flex-shrink:0}
+.run-actions > .answer-access > .answer-access-content,
+.run-actions > .answer-access > .answer-access-error{flex-basis:100%;min-width:0}
+.answer-access-toggle > svg,.answer-access-plus > svg,.answer-access-buy > svg{flex-shrink:0}

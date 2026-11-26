@@ -44,7 +44,7 @@ for(const width of [1440,390])test(`Excel course renders, switches lessons and s
  await expect(demo.getByRole('status')).toContainText('10')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
  const download=page.waitForEvent('download');await page.getByRole('link',{name:'Tải Excel',exact:true}).click();expect((await download).suggestedFilename()).toBe('excel-data-analyst-practice.xlsx')
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect.poll(()=>progress.get('theory/excel:excel-04')?.completed).toBe(true)
  await expect(page.getByRole('heading',{level:1})).toHaveText(lessons[4].title)

@@ -99,7 +99,7 @@ export function createAdvancedRunner(config={}){
   const manager=()=>managerPromise??=new sql.ConnectionPool({...common,user:'sa',password,database:'master',pool:{max:2,min:0,idleTimeoutMillis:10000}}).connect().catch(error=>{managerPromise=undefined;throw error})
   async function runFixture(lesson,code,index,jobDeadline=Date.now()+45000){
     const source=bankingCatalogs[lesson.datasetId]??(lesson.datasetId==='credit'?creditCatalog:lesson.datasetId==='retail-banking'?retailBankingCatalog:lesson.datasetId==='product'?productCatalog:lesson.datasetId==='marketing'?marketingCatalog:catalog)
-    const fixture=source.fixtures[index]
+    const fixture=lesson.dialectFixture??source.fixtures[index]
     const name='lab_'+randomBytes(12).toString('hex'),login=name+'_u',pass='Dua!'+randomBytes(24).toString('hex')
     const owner=await manager();let learner=null,setup=null,created=false,loginCreated=false
     const deadline=Math.min(Date.now()+45000,jobDeadline)
@@ -109,7 +109,10 @@ export function createAdvancedRunner(config={}){
       setup=await new sql.ConnectionPool({...common,user:'sa',password,database:name,pool:{max:1,min:0}}).connect()
       const tables=fixture.tables.filter(table=>(lesson.tables??[]).includes(table.name))
       await setup.request().batch(setupSql(tables))
-      await setup.request().batch(`CREATE USER ${ident(login)} FOR LOGIN ${ident(login)} WITH DEFAULT_SCHEMA=dbo; ALTER ROLE db_ddladmin ADD MEMBER ${ident(login)}; ALTER ROLE db_datareader ADD MEMBER ${ident(login)}; ALTER ROLE db_datawriter ADD MEMBER ${ident(login)}; GRANT EXECUTE,SHOWPLAN TO ${ident(login)};`)
+      const access=lesson.dialectFixture
+        ? `ALTER ROLE db_datareader ADD MEMBER ${ident(login)};`
+        : `ALTER ROLE db_ddladmin ADD MEMBER ${ident(login)}; ALTER ROLE db_datareader ADD MEMBER ${ident(login)}; ALTER ROLE db_datawriter ADD MEMBER ${ident(login)}; GRANT EXECUTE,SHOWPLAN TO ${ident(login)};`
+      await setup.request().batch(`CREATE USER ${ident(login)} FOR LOGIN ${ident(login)} WITH DEFAULT_SCHEMA=dbo; ${access}`)
       learner=await new sql.ConnectionPool({...common,user:login,password:pass,database:name,pool:{max:1,min:1}}).connect()
       let result=null;const plans=[],messages=[]
       for(const chunk of splitBatches(code)){
@@ -148,6 +151,15 @@ export function createAdvancedRunner(config={}){
     }
   }
   return {
+    async runDialectExample(table,code){
+      if(active>=1)throw Object.assign(new Error('SQL Server đang bận. Bạn thử lại sau vài giây.'),{status:429})
+      active++
+      try{
+        const tables=Array.isArray(table)?table:[table]
+        return await runFixture({tables:tables.map(item=>item.name),dialectFixture:{tables}},code,0)
+      }
+      finally{active--}
+    },
     async validateReference(lesson,index){return runFixture(lesson,lesson.answer,index)},
     async run({lessonId,code,check=false}){
       const lesson=catalog.lessons.find(l=>l.id===lessonId)??theoryLessons.find(l=>l.id===lessonId)??marketingCatalog.lessons.find(l=>l.id===lessonId)??productCatalog.lessons.find(l=>l.id===lessonId)??retailBankingCatalog.lessons.find(l=>l.id===lessonId)??creditCatalog.lessons.find(l=>l.id===lessonId)??Object.values(bankingCatalogs).flatMap(c=>c.lessons).find(l=>l.id===lessonId)

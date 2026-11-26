@@ -1,0 +1,27 @@
+/* Keep the title and wallet in reach without pushing the shelves below the fold. */
+.shop-shell .shop-heading {
+  min-height: 0;
+  padding: 10px 18px 14px;
+  gap: 12px;
+}
+.shop-shell .shop-heading h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -.045em;
+  margin: 0;
+}
+.shop-shell .shop-heading h1 svg { width: 19px; height: 19px; right: -23px; top: 4px; }
+.shop-shell .shop-hero-copy > :not(h1), .shop-shell .shop-keeper-bubble,
+.shop-shell .shop-keeper-name, .shop-shell .shop-keeper-sparkle, .shop-shell .shop-cloud { display: none; }
+.shop-shell .shop-keeper { min-width: 0; align-self: center; }
+.shop-shell .shop-keeper > img { width: 67px; height: 88px; }
+.shop-shell .shop-market { padding-top: 35px; }
+.shop-shell .shop-awning, .shop-shell .shop-awning > span { height: 25px; }
+.shop-shell .shop-awning > span { border-bottom-width: 2px; border-radius: 0 0 8px 8px; }
+.shop-shell .shop-awning > span:first-child { border-top-left-radius: 17px; }
+.shop-shell .shop-awning > span:last-child { border-top-right-radius: 17px; }
+@media (max-width: 700px) {
+  .shop-shell .shop-heading { padding: 7px 10px 10px; }
+  .shop-shell .shop-keeper > img { width: 48px; height: 62px; }
+  .shop-shell .shop-market { padding-top: 30px; }
+  .shop-shell .shop-awning, .shop-shell .shop-awning > span { height: 20px; }
+}

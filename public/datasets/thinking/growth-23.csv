@@ -1,7 +1,7 @@
-﻿Bước,Cohort A,Cohort B
-Đăng ký,1000,1500
-Kích hoạt,600,600
-Quay lại sau kích hoạt,240,180
-Tỷ lệ kích hoạt,60%,40%
-Retention trên kích hoạt,40%,30%
-Đi hết chuỗi / đăng ký,24%,12%
+﻿Event / metric,Cohort A,Cohort B
+Sign-ups,1000,1500
+Activated users,600,600
+Repeat buyers,240,180
+Activation Rate,60%,40%
+Retention sau activation,40%,30%
+Returned / Sign-ups,24%,12%

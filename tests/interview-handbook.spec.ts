@@ -37,7 +37,7 @@ test('Free reader finds the interview category, enrolls immediately and resumes 
  await card.getByRole('button',{name:`Ghi danh: ${title}`,exact:true}).click()
  await card.getByRole('link',{name:`Bắt đầu học: ${title}`,exact:true}).click()
  await expect(page.getByRole('heading',{name:'Hiểu về DA Interview',exact:true})).toBeVisible()
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect(page.getByRole('heading',{name:'CV & Portfolio',exact:true})).toBeVisible()
  await expect.poll(()=>saved.some(p=>p.course===course&&p.lesson==='interview-intern-01'&&p.completed===true)).toBe(true)

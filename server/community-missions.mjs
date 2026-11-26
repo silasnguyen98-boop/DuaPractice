@@ -1,7 +1,10 @@
 import {randomUUID} from 'node:crypto'
 export const missionStartsAt=Date.parse('2026-10-22T00:00:00+07:00'),missionEndsAt=Date.parse('2026-10-29T22:37:18+07:00')
-const limit=100, day=86400000
-const campaignStatus=now=>now<missionStartsAt?'upcoming':now>=missionEndsAt?'ended':'active'
+export const missionReopensAt=Date.parse('2026-11-06T00:00:00+07:00')
+export const missionNewRoundAt=Date.parse('2026-11-16T13:22:46+07:00')
+const currentCampaign='threads-20261116',limit=100,day=86400000
+const campaignFor=now=>now>=missionNewRoundAt?currentCampaign:'legacy'
+const campaignStatus=now=>now<missionStartsAt?'upcoming':now>=missionReopensAt?'active':now>=missionEndsAt?'ended':'active'
 export function threadsPost(value){
  if(typeof value!=='string'||value.length>500)throw Error('INVALID_LINK')
  let url;try{url=new URL(value.trim())}catch{throw Error('INVALID_LINK')}
@@ -14,17 +17,24 @@ export function createCommunityMissions(db){
  status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')),requested_at INTEGER NOT NULL,
  reviewed_at INTEGER,reviewed_by TEXT REFERENCES users(id),note TEXT NOT NULL DEFAULT '',expires_at INTEGER
  )`)
+ if(!db.prepare('PRAGMA table_info(community_mission_claims)').all().some(c=>c.name==='campaign_id'))db.exec("ALTER TABLE community_mission_claims ADD COLUMN campaign_id TEXT NOT NULL DEFAULT 'legacy'")
  const get=id=>db.prepare('SELECT user_id AS userId,post_url AS postUrl,status,requested_at AS requestedAt,note,expires_at AS expiresAt FROM community_mission_claims WHERE user_id=?').get(id)??null
- const remaining=()=>Math.max(0,limit-db.prepare("SELECT count(*) AS n FROM community_mission_claims WHERE status IN ('pending','approved')").get().n)
+ const remaining=(now=Date.now())=>Math.max(0,(now>=missionNewRoundAt?limit:150)-db.prepare("SELECT count(*) AS n FROM community_mission_claims WHERE campaign_id=? AND status IN ('pending','approved')").get(campaignFor(now)).n)
  const notify=(userId,title,body,now)=>{
  const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
- db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/community/missions','Xem nhiệm vụ',userId,at,now,now)
+ db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/missions?tab=events&mission=threads','Xem nhiệm vụ',userId,at,now,now)
  }
  return {
  view(userId,now=Date.now()){
- const recipients=db.prepare(`SELECT u.name,u.image,c.reviewed_at AS receivedAt FROM community_mission_claims c JOIN users u ON u.id=c.user_id WHERE c.status='approved' AND u.disabled=0 ORDER BY c.reviewed_at DESC,c.user_id LIMIT 10`).all()
+ const recipients=db.prepare(`SELECT u.name,u.image,c.reviewed_at AS receivedAt FROM community_mission_claims c JOIN users u ON u.id=c.user_id WHERE c.status='approved' AND u.disabled=0 ORDER BY c.reviewed_at DESC,c.user_id LIMIT 1000`).all()
+ const feedbackRow=userId&&db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='feedback_reward_grants'").get()?db.prepare('SELECT base_at,bonus_at FROM feedback_reward_grants WHERE user_id=?').get(userId):null
+ const feedback={baseClaimed:Boolean(feedbackRow?.base_at),bonusClaimed:Boolean(feedbackRow?.bonus_at)}
  const recipientCount=db.prepare("SELECT count(*) AS n FROM community_mission_claims c JOIN users u ON u.id=c.user_id WHERE c.status='approved' AND u.disabled=0").get().n
- return {remaining:remaining(),quantity:limit,startsAt:missionStartsAt,endsAt:missionEndsAt,status:campaignStatus(now),claim:userId?get(userId):null,recipients,recipientCount}
+ const previousRecipientCount=db.prepare("SELECT COUNT(*) AS n FROM community_mission_claims c JOIN users u ON u.id=c.user_id WHERE c.status='approved' AND c.campaign_id='legacy' AND u.disabled=0").get().n
+ const previousRecipients=db.prepare("SELECT u.name,u.image,c.reviewed_at AS receivedAt FROM community_mission_claims c JOIN users u ON u.id=c.user_id WHERE c.status='approved' AND c.campaign_id='legacy' AND u.disabled=0 ORDER BY c.reviewed_at DESC,c.user_id LIMIT 1000").all()
+ const currentCounts=db.prepare("SELECT COALESCE(SUM(status='approved'),0) AS roundApprovedCount,COALESCE(SUM(status='pending'),0) AS roundPendingCount FROM community_mission_claims WHERE campaign_id=?").get(campaignFor(now))
+ const counts=db.prepare("SELECT COALESCE(SUM(status='approved'),0) AS approvedCount,COALESCE(SUM(status='pending'),0) AS pendingCount FROM community_mission_claims").get()
+ return {...counts,...currentCounts,previousRecipientCount,previousRecipients,roundId:campaignFor(now),previousQuantity:now>=missionNewRoundAt?150:100,addedQuantity:now>=missionNewRoundAt?100:50,remaining:remaining(now),quantity:now>=missionNewRoundAt?limit:150,startsAt:now>=missionNewRoundAt?missionNewRoundAt:missionStartsAt,endsAt:now>=missionReopensAt?null:missionEndsAt,feedback,status:campaignStatus(now),claim:userId?get(userId):null,recipients,recipientCount}
  },
  submit(userId,value,now=Date.now()){
  const postUrl=threadsPost(value)
@@ -37,10 +47,10 @@ export function createCommunityMissions(db){
  if(campaignStatus(now)==='upcoming')throw Error('NOT_STARTED')
  if(campaignStatus(now)==='ended')throw Error('CAMPAIGN_ENDED')
  if(['student','admin'].includes(user.role))throw Error('ALREADY_TIER')
- if(remaining()===0)throw Error('SOLD_OUT')
+ if(remaining(now)===0)throw Error('SOLD_OUT')
  if(db.prepare('SELECT 1 FROM community_mission_claims WHERE post_url=? AND user_id<>?').get(postUrl,userId))throw Error('DUPLICATE_LINK')
  const requestedAt=Math.max(now,(old?.requestedAt??0)+1)
- db.prepare(`INSERT INTO community_mission_claims(user_id,post_url,status,requested_at) VALUES(?,?,'pending',?) ON CONFLICT(user_id) DO UPDATE SET post_url=excluded.post_url,status='pending',requested_at=excluded.requested_at,reviewed_at=NULL,reviewed_by=NULL,note='',expires_at=NULL`).run(userId,postUrl,requestedAt)
+ db.prepare(`INSERT INTO community_mission_claims(user_id,post_url,status,requested_at,campaign_id) VALUES(?,?,'pending',?,?) ON CONFLICT(user_id) DO UPDATE SET post_url=excluded.post_url,status='pending',requested_at=excluded.requested_at,reviewed_at=NULL,reviewed_by=NULL,note='',expires_at=NULL,campaign_id=excluded.campaign_id`).run(userId,postUrl,requestedAt,campaignFor(now))
  const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
  db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'admin',?,?,?)`).run(randomUUID(),'Nhiệm vụ cộng đồng chờ duyệt','Có bài chia sẻ Threads mới cần kiểm tra.','/admin?tab=community-missions','Duyệt bài',at,now,now)
  db.exec('COMMIT');return get(userId)
@@ -72,7 +82,7 @@ export function createCommunityMissions(db){
  }
  }
 }
-const messages={NOT_STARTED:'Nhiệm vụ mở từ 22/10/2026. Hẹn bạn quay lại!',CAMPAIGN_ENDED:'Sự kiện chia sẻ Threads đã kết thúc. Mời bạn tham gia sự kiện feedback trải nghiệm.',INVALID_LINK:'Nhập link Threads hợp lệ dạng /@ten/post/... hoặc /share/... trên threads.com hoặc threads.net.',DUPLICATE_LINK:'Bài đăng này đã được gửi bởi tài khoản khác.',ACCOUNT_UNAVAILABLE:'Tài khoản không khả dụng.',ALREADY_TIER:'Tài khoản Pro hoặc quản trị đã có quyền cao hơn Plus.',SOLD_OUT:'Đã hết suất nhận thưởng đợt này.',ADMIN_REQUIRED:'Bạn không có quyền quản trị.',NOT_FOUND:'Không tìm thấy yêu cầu.',STALE_REVIEW:'Yêu cầu đã thay đổi. Vui lòng làm mới.',INVALID_REVIEW:'Vui lòng nhập lý do cần bổ sung (tối đa 500 ký tự) và trạng thái hợp lệ.'}
+const messages={NOT_STARTED:'Nhiệm vụ mở từ 22/10/2026. Hẹn bạn quay lại!',CAMPAIGN_ENDED:'Sự kiện chia sẻ Threads đã kết thúc. Theo dõi các sự kiện tiếp theo tại DUA Edu.',INVALID_LINK:'Nhập link Threads hợp lệ dạng /@ten/post/... hoặc /share/... trên threads.com hoặc threads.net.',DUPLICATE_LINK:'Bài đăng này đã được gửi bởi tài khoản khác.',ACCOUNT_UNAVAILABLE:'Tài khoản không khả dụng.',ALREADY_TIER:'Tài khoản Pro hoặc quản trị đã có quyền cao hơn Plus.',SOLD_OUT:'Đã hết suất nhận thưởng đợt này.',ADMIN_REQUIRED:'Bạn không có quyền quản trị.',NOT_FOUND:'Không tìm thấy yêu cầu.',STALE_REVIEW:'Yêu cầu đã thay đổi. Vui lòng làm mới.',INVALID_REVIEW:'Vui lòng nhập lý do cần bổ sung (tối đa 500 ký tự) và trạng thái hợp lệ.'}
 export async function handleCommunityMissions({request,response,url,user,store,origin,json,readJson}){
  const own=url.pathname==='/api/community-missions',admin=url.pathname==='/api/admin/community-missions',review=/^\/api\/admin\/community-missions\/([^/]+)$/.exec(url.pathname)
  if(!own&&!admin&&!review)return false

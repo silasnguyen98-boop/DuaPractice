@@ -1,3 +1,4 @@
+import AnswerReveal from './AnswerReveal'
 import useEditableLessons from './useEditableLessons'
 import { useLearningProgress, initialLesson, TheoryProgress } from './LearningProgress'
 import { useState } from 'react'
@@ -50,7 +51,7 @@ export default function MlLab({onLanguage,onSection}: {onLanguage:(language:Lear
           {section.code && <pre className="ml-code"><code>{section.code}</code></pre>}
         </section>)}
         <section className="ai-doc-section" id="ml-visual"><h2>Khám phá trực quan</h2><MlVisual key={activeId} lesson={index}/></section>
-        <section className="ai-doc-section" id="ml-worked"><h2>{lesson.worked.title}</h2><ol className="stat-worked-steps">{lesson.worked.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
+        <section className="ai-doc-section" id="ml-worked"><h2>{lesson.worked.title}</h2><AnswerReveal<{worked:{steps:string[]}}> course="theory/machine-learning" lesson={lesson.id} label="Xem lời giải từng bước">{content=><ol className="stat-worked-steps">{content.worked.steps.map(step=><li key={step}>{step}</li>)}</ol>}</AnswerReveal></section>
         <nav className="ai-doc-pagination" aria-label="Điều hướng bài"><button disabled={index===0} onClick={()=>select(editedLessons[index-1].id)}><ArrowLeft size={16}/><span><small>Bài trước</small>{editedLessons[index-1]?.title??'Bắt đầu Machine Learning'}</span></button><button disabled={index===editedLessons.length-1} onClick={()=>select(editedLessons[index+1].id)}><span><small>Bài tiếp</small>{editedLessons[index+1]?.title??'Hoàn thành Machine Learning'}</span><ArrowRight size={16}/></button></nav>
       <TheoryProgress course="theory/machine-learning" lesson={activeId} onComplete={() => { const next = editedLessons[index + 1]; if (next) select(next.id) }} /></article></div>
     </main>

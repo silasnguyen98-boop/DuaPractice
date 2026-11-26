@@ -1,0 +1,11 @@
+# Independent table listening — 2026-11-09
+
+Local/demo only. CafeVoiceControls now provides separate listening and microphone toggles. Listen-only joins the same authenticated, table-scoped signaling with an empty local MediaStream and an audio sendrecv transceiver, without requesting microphone permission. A later microphone enable uses replaceTrack on the existing sender, not another PeerConnection/audio element. Mic-off replaces the outgoing track with null and stops capture, while remote audio remains available. Listening-off mutes and pauses remote audio; listening-on resumes playback independently of outgoing mic state. Table changes and leave close peers, remove audio elements and stop tracks.
+
+Echo mitigation: request echoCancellation and noiseSuppression, mono capture, disable automatic gain amplification, ignore self peers, deduplicate peer records, and maintain one playback audio element per remote peer. No local stream is played. Late ontrack events from old peer sessions are ignored. This does not guarantee removal of physical acoustic feedback from nearby speaker/microphone devices; headphones or muting one device's listening remain useful.
+
+Mic errors persist near the controls rather than disappearing when room snapshots clear the general room error. Permission denial while listening preserves the audio session. Existing same-table server checks and STUN/TURN configuration are unchanged.
+
+Validation: TypeScript and Vite build passed. Two synthetic isolated browser contexts with fake microphones established a real RTCPeerConnection and received inbound RTP audio bytes. Listener capture count remained zero until explicit mic enable. Hearing mute/pause and resume verified independently of the other participant's live mic; adding mic reused the same peer/audio, mic-off set the sender track to null while listening remained enabled. Denied mic permission left listening intact with a persistent visible error. Mobile rendering and table-leave audio cleanup/disabled controls passed. This validates browser media flow on the test host, not physical echo performance across every device/network. No production deployment or real microphone capture was performed.
+
+Production update: deployed on 2026-11-09. See [release record](cafe-production-20261109.md).

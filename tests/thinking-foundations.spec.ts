@@ -61,7 +61,7 @@ test('Free reader enrolls, sees introduction and resumes independent progress',a
  await expect(page.getByRole('heading',{name:course.introduction.title,exact:true})).toBeVisible()
  await page.getByRole('link',{name:'Vào lớp học',exact:true}).click()
  await expect(page.locator('.thinking-article h1')).toHaveText(course.lessons[0].title)
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect(page.locator('.thinking-article h1')).toHaveText(course.lessons[1].title)
  await expect.poll(()=>saved.some(p=>p.course===course.id&&p.lesson===course.lessons[0].id&&p.completed)).toBe(true)

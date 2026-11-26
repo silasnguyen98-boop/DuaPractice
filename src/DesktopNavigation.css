@@ -1,0 +1,195 @@
+@font-face {
+  font-family: Nunito;
+  src: url('/fonts/nunito-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+.desktop-navigation { display: none; }
+
+@media (min-width: 1101px) {
+  .app-shell[data-desktop-menu] {
+    --desktop-menu-width: 240px;
+    margin-inline-start: var(--desktop-menu-width);
+    width: calc(100% - var(--desktop-menu-width));
+    box-sizing: border-box;
+  }
+  .app-shell[data-desktop-menu="compact"] { --desktop-menu-width: 72px; }
+  .app-shell[data-desktop-menu] .app-navigation.has-desktop-sidebar {
+    left: var(--desktop-menu-width);
+    right: 0;
+    width: auto;
+  }
+  .app-navigation.has-desktop-sidebar .navigation-primary {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    min-height: 64px;
+    padding-block: 8px;
+  }
+  .app-navigation.has-desktop-sidebar .navigation-primary > :is(.navigation-brand,.section-switch,.class-mobile-menu-toggle),
+  .app-navigation.has-desktop-sidebar .navigation-play-shortcuts,
+  .app-navigation.has-desktop-sidebar .navigation-mobile-tools > .companion-nav-button,
+  .app-navigation.has-desktop-sidebar .navigation-account-actions > .auth-account { display: none; }
+  .app-navigation.has-desktop-sidebar .navigation-account-actions { margin: 0; border: 0; padding: 0; }
+
+  .desktop-navigation {
+    --desktop-menu-paper: #fff;
+    --desktop-menu-ink: #38543a;
+    --desktop-menu-brand: #315e48;
+    --desktop-menu-muted: #617b64;
+    --desktop-menu-line: #e1ddc3;
+    --desktop-menu-hover: #f2f6ef;
+    --desktop-menu-selected: #edf7e4;
+    --desktop-menu-active: #3c7836;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 31;
+    display: flex;
+    flex-direction: column;
+    width: var(--desktop-menu-width);
+    box-sizing: border-box;
+    padding: 20px 13px 12px;
+    border-inline-end: 1px solid var(--desktop-menu-line);
+    background: var(--desktop-menu-paper);
+    color: var(--desktop-menu-ink);
+    font-family: Nunito, system-ui, sans-serif;
+  }
+  html[data-navigation-theme="dark"] .desktop-navigation {
+    --desktop-menu-paper: #182b20;
+    --desktop-menu-ink: #d9e6d3;
+    --desktop-menu-brand: #e3efdc;
+    --desktop-menu-muted: #abbfa1;
+    --desktop-menu-line: #3b5141;
+    --desktop-menu-hover: #293e2e;
+    --desktop-menu-selected: #334e35;
+    --desktop-menu-active: #e5f4da;
+  }
+  .desktop-navigation-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 3px 14px;
+    color: var(--desktop-menu-brand);
+    text-decoration: none;
+  }
+  .desktop-navigation-mascot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #e4e8b7;
+    border-radius: 17px;
+    background: #edf4e3;
+  }
+  .desktop-navigation-mascot .pet-art { width: 42px; height: 42px; }
+  .desktop-navigation-wordmark { display: grid; gap: 3px; }
+  .desktop-navigation-wordmark strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    line-height: 1;
+    font-weight: 750;
+    letter-spacing: -.065em;
+  }
+  .desktop-navigation-wordmark strong b { color: #6a963f; font-weight: inherit; }
+  html[data-navigation-theme="dark"] .desktop-navigation-wordmark strong b { color: #b6d691; }
+  .desktop-navigation-wordmark small { color: var(--desktop-menu-muted); font-size: 10px; }
+  .desktop-navigation-links { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+  .desktop-navigation-links [role="group"] { display: grid; gap: 2px; }
+  .desktop-navigation-links [role="group"] + [role="group"] { margin-top: 10px; }
+  :is(.desktop-navigation-heading,.desktop-navigation-group-toggle) {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    color: var(--desktop-menu-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .desktop-navigation :is(.desktop-navigation-item,.navigation-explore-trigger,.desktop-navigation-toggle) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 40px;
+    width: 100%;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 750;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .desktop-navigation :is(.desktop-navigation-item,.navigation-explore-trigger,.desktop-navigation-toggle) svg {
+    flex: none;
+    color: var(--desktop-menu-muted);
+  }
+  .desktop-menu-art {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 30px;
+  }
+  .desktop-navigation .desktop-menu-symbol { width: 30px; height: 30px; }
+  .desktop-navigation .navigation-explore-trigger > .desktop-menu-symbol { margin-inline: 1px; }
+  .desktop-navigation .navigation-explore-trigger > svg:last-child { margin-inline-start: auto; }
+  .desktop-navigation :is(.desktop-navigation-item,.navigation-explore-trigger,.desktop-navigation-toggle):hover,
+  .desktop-navigation .navigation-explore-trigger[aria-expanded="true"] { background: var(--desktop-menu-hover); }
+  .desktop-navigation :is(.desktop-navigation-item,.navigation-explore-trigger)[aria-current="page"] {
+    border-color: currentColor;
+    background: var(--desktop-menu-selected);
+    color: var(--desktop-menu-active);
+  }
+  .desktop-navigation .desktop-navigation-item.is-logout { color: #8e4b38; }
+  html[data-navigation-theme="dark"] .desktop-navigation .desktop-navigation-item.is-logout { color: #f0b6a2; }
+  .desktop-navigation :is([aria-disabled="true"],:disabled) { opacity: .5; cursor: default; }
+  .desktop-navigation :is(a,button):focus-visible { outline: 2px solid var(--desktop-menu-muted); outline-offset: -3px; }
+  .desktop-navigation .desktop-navigation-toggle {
+    margin-top: 10px;
+    border-color: var(--desktop-menu-line);
+    border-radius: 11px;
+    color: var(--desktop-menu-muted);
+  }
+  [data-desktop-menu="compact"] .desktop-navigation { padding-inline: 9px; }
+  [data-desktop-menu="compact"] .desktop-navigation-brand { justify-content: center; margin-inline: 0; }
+  [data-desktop-menu="compact"] .desktop-navigation-mascot { width: 42px; height: 42px; border-radius: 13px; }
+  [data-desktop-menu="compact"] .desktop-navigation-mascot .pet-art { width: 36px; height: 36px; }
+  [data-desktop-menu="compact"] .desktop-navigation-wordmark { display: none; }
+  [data-desktop-menu="compact"] .desktop-navigation :is(.desktop-navigation-item,.navigation-explore-trigger,.desktop-navigation-toggle) { justify-content: center; padding-inline: 4px; }
+  [data-desktop-menu="compact"] .desktop-navigation :is(.desktop-navigation-heading,.desktop-navigation-toggle > span,.desktop-navigation-item > .desktop-menu-label,.navigation-explore-trigger > span,.navigation-explore-trigger > svg:last-child) { display: none; }
+}
+
+@media (min-width: 1101px) {
+  .desktop-navigation-group-toggle {
+    justify-content: space-between;
+    min-height: 32px;
+    padding-inline-end: 9px;
+    gap: 6px;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
+  .desktop-navigation-group-toggle:hover { background: var(--desktop-menu-hover); }
+  .desktop-navigation-group-toggle:focus-visible { outline: 2px solid var(--desktop-menu-active); outline-offset: -2px; }
+  .desktop-navigation-group-toggle[aria-expanded="true"] .desktop-navigation-group-chevron { transform: rotate(180deg); }
+  .desktop-navigation-group-icon { display: none; }
+  .desktop-navigation-group-items:not([hidden]) { display: grid; gap: 2px; }
+  [data-desktop-menu="compact"] .desktop-navigation-group-toggle { justify-content: center; min-height: 36px; padding-inline: 4px; }
+  [data-desktop-menu="compact"] .desktop-navigation-group-icon { display: block; }
+  [data-desktop-menu="compact"] .desktop-navigation-group-toggle :is(span,.desktop-navigation-group-chevron) { display: none; }
+}

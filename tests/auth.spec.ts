@@ -4,6 +4,7 @@ async function session(page: Page, signedIn: boolean | 'guest' = false) {
   const currentUser = signedIn ? { ...user, role: signedIn === 'guest' ? 'guest' : 'student' } : null
   await page.route('**/api/learning/progress', route => route.fulfill({ json: { progress: [] } }))
   await page.route('**/api/auth/session', route => route.fulfill({ json: { user: currentUser, configured: true } }))
+  await page.route('**/api/learning/answers?**',route=>route.fulfill({json:{allowed:false,purchased:false,price:50000}}))
   await page.route('**/api/auth/access', route => route.fulfill({ status: !currentUser ? 401 : currentUser.role === 'guest' && route.request().postDataJSON().action === 'practice' ? 403 : 200, json: currentUser?.role === 'guest' && route.request().postDataJSON().action === 'practice' ? { error: 'Tính năng này chỉ dành cho học viên từ các lớp học của DUA Edu.', role: 'guest' } : currentUser ? { allowed: true } : { error: 'Vui lòng đăng nhập để tiếp tục.' } }))
 }
 test('guest account gets the DUA Edu enrollment message for advanced practice', async ({ page }) => {
@@ -57,7 +58,7 @@ test('ordinary knowledge stays readable; examples require login', async ({ page 
   await expect(page.getByRole('dialog')).toContainText('chạy thử code')
   await expect(page.locator('.theory-output, .theory-result')).toHaveCount(0)
 })
-test('guest can see logged-in knowledge results and answers', async ({ page }) => {
+test('guest can explore knowledge but must unlock written solutions', async ({ page }) => {
   await session(page, 'guest')
   await page.goto('/theory/statistics')
   await expect(page.locator('.ai-doc-header h1')).toBeVisible()
@@ -65,7 +66,8 @@ test('guest can see logged-in knowledge results and answers', async ({ page }) =
   await expect(page.locator('#stat-visual .stat-visual')).toBeVisible()
   await page.locator('#stat-visual select').selectOption('all')
   await page.getByRole('button', { name: 'Xem lời giải và giải thích' }).click()
-  await expect(page.locator('.worked-reason')).toBeVisible()
+  await expect(page.locator('.answer-access-dialog[open]')).toContainText('50.000 DUA')
+  await expect(page.locator('.worked-reason')).toHaveCount(0)
 })
 test('keyboard shortcut cannot bypass login', async ({ page }) => {
   let startedWorker = false

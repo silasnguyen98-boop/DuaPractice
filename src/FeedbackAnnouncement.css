@@ -1,0 +1,139 @@
+.feedback-announcement {
+  background: #edf4e3;
+  border-bottom: 1px solid #d6e4ca;
+  color: #28432d;
+}
+
+.feedback-announcement-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 56px;
+}
+
+.feedback-announcement-inner > svg,
+.feedback-announcement-inner > button {
+  flex-shrink: 0;
+}
+
+.feedback-announcement-inner > p {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.feedback-announcement-inner > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.feedback-announcement-inner > button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset-inline-end: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feedback-announcement-inner > button:hover {
+  background: #28432d12;
+}
+
+html[data-navigation-theme=dark] .feedback-announcement {
+  background: #24372d;
+  color: #e2efda;
+  border-color: #405348;
+}
+
+@media (max-width: 540px) {
+  .feedback-announcement-inner {
+    gap: 2px 6px;
+    padding: 5px 46px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .feedback-announcement-inner > p,
+  .feedback-announcement-inner > a {
+    font-size: 12px;
+  }
+
+  .feedback-announcement-inner > button {
+    inset-inline-end: 2px;
+  }
+
+  .feedback-announcement-inner > svg,
+  .feedback-announcement-inner > a > svg {
+    display: none;
+  }
+}
+
+.feedback-announcement-inner > p {
+  overflow-wrap: anywhere;
+}
+
+.feedback-announcement-inner > a {
+  flex-shrink: 0;
+}
+
+.admin-site-announcement form {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+
+.admin-site-announcement label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.admin-site-announcement label:has([type="checkbox"]) {
+  display: flex;
+  align-items: center;
+}
+
+.admin-site-announcement input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #a7b6a3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-site-announcement button {
+  justify-self: start;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #2c5540;
+  border-radius: 8px;
+  background: #2c5540;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-site-announcement > button {
+  margin-top: 12px;
+}

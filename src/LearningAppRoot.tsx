@@ -22,6 +22,7 @@ const VisualizationPython=pythonCourse(async()=>{const m=await import('./pythonV
 const ThinkingPython=pythonCourse(async()=>{const m=await import('./pythonThinkingLessons');return {lessons:m.pythonThinkingLessons,tracks:m.pythonThinkingTracks}})
 const SqlLab=lazy(()=>import('./SqlLab'))
 const Da101Lab=lazy(()=>import('./Da101Lab'))
+const ExcelPractice=lazy(()=>import('./ExcelPractice'))
 const ExcelLab=lazy(()=>import('./ExcelLab'))
 const SheetsLab=lazy(()=>import('./SheetsLab'))
 const AppliedMathLab=lazy(()=>import('./AppliedMathLab'))
@@ -64,6 +65,7 @@ function LearningApp({route}:RouteProps){
  else if(section==='knowledge'&&route.theoryCourse==='cv-portfolio-da')content=<CvPortfolioCourse {...common}/>
  else if(section==='knowledge'&&route.theoryCourse==='da-interview-intern')content=<InterviewHandbook {...common}/>
  else if(language==='da101')content=<Da101Lab {...common}/>
+ else if(section==='practice'&&(route.practiceCourse==='excel-functions'||route.practiceCourse==='python-excel'))content=<ExcelPractice slug={route.practiceCourse} {...common}/>
  else if(language==='excel')content=<ExcelLab {...common}/>
  else if(language==='google-sheets')content=<SheetsLab {...common}/>
  else if(language==='power-bi')content=<UpcomingSubjectPage section={section} language={language} {...common}/>
@@ -86,8 +88,14 @@ function LearningApp({route}:RouteProps){
 }
 
 function App({ route }: { route: ReturnType<typeof useLearningRoute> }) {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
   const { enrollments } = useCourseEnrollment()
+  if(route.practiceCourse==='excel-functions')return <AuthGatePage route={route} action="basic-practice"><LearningApp key={`${user?.id||'guest'}:excel-functions`} route={route}/></AuthGatePage>
+  if(route.practiceCourse==='python-excel'){
+    if(loading)return <LoadingScreen message="Đang kiểm tra quyền truy cập…"/>
+    if(user?.role!=='admin')return <div className="app-shell general-shell"><AppNavigation language={route.language} section={route.section} onLanguage={route.setLanguage} onSection={route.setSection} trail="Quyền truy cập"/><main><h1>Lớp học chưa mở công khai</h1><p>Chỉ quản trị viên có quyền xem lớp này.</p><a href="/practice">Về thư viện thực hành</a></main></div>
+    return <LearningApp key={`${user.id}:${route.practiceCourse}`} route={route}/>
+  }
   const managed = courseForPath(window.location.pathname)
   const approved = managed && enrollments.some(item => item.course === managed.id && item.status === 'approved')
   const access = approved ? null : routeAccess(route)

@@ -1,3 +1,5 @@
+import DuaSpendingFeedback from './DuaSpendingFeedback'
+import TeamBattleEngagement from './TeamBattleEngagement'
 import MonthlyAttendance from './MonthlyAttendance'
 import ArenaAccessGate from './ArenaAccessGate'
 import StudyGardenRewards from './StudyGardenRewards'
@@ -11,12 +13,14 @@ import LoadingScreen from './LoadingScreen'
 import useLearningRoute from './useLearningRoute'
 import './App.css'
 import LearningProgressProvider from './LearningProgress'
+const TeamBattle=lazy(()=>import('./TeamBattle'))
 const KnowledgeWorld = lazy(() => import('./KnowledgeWorld'))
+const PetRoom=lazy(()=>import('./PetRoom'))
 const ShopPage = lazy(() => import('./ShopPage'))
 const DuaArena = lazy(() => import('./DuaArena'))
 const MemberProfile = lazy(() => import('./MemberProfile'))
 const EventsPage = lazy(() => import('./EventsPage'))
-const CommunityMissions = lazy(() => import('./CommunityMissions'))
+const MissionsPage = lazy(() => import('./MissionsPage'))
 const FeedbackEvent=lazy(()=>import('./FeedbackEvent'))
 const GiftClaimPage = lazy(() => import('./GiftClaimPage'))
 const GardenPage = lazy(() => import('./GardenPage'))
@@ -25,22 +29,23 @@ const DomainKnowledgeCourse = lazy(() => import('./DomainKnowledgeCourse'))
 const ResourcesPage = lazy(() => import('./ResourcesPage'))
 const LearningAppRoot = lazy(() => import('./LearningAppRoot'))
 const TheoryLibrary=lazy(()=>import('./TheoryLibrary'))
-const MyLearningPage=lazy(()=>import('./MyLearningPage'))
 const ProfilePage=lazy(()=>import('./ProfilePage'))
 const LeaderboardPage=lazy(()=>import('./LeaderboardPage'))
 const GeneralPage=lazy(()=>import('./GeneralPage'))
 export default function App() {
   const route = useLearningRoute()
-  return <><MonthlyAttendance/><StudyGardenRewards route={route}/><AppContent route={route}/></>
+  return <TeamBattleEngagement><DuaSpendingFeedback/><MonthlyAttendance/><StudyGardenRewards route={route}/><AppContent route={route}/></TeamBattleEngagement>
 }
 function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
+  if (route.section === 'team-battle') return <Suspense fallback={<LoadingScreen/>}><TeamBattle route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'pet-room') return <Suspense fallback={<LoadingScreen message="Đang mở Tiệm Trà Dứa…"/>}><PetRoom route={route}/></Suspense>
   if (route.section === 'shop') return <Suspense fallback={<LoadingScreen/>}><ShopPage route={route}/><SiteFooter/></Suspense>
   if (route.section === 'world') return <Suspense fallback={<LoadingScreen message="Đang mở bản đồ…"/>}><KnowledgeWorld route={route}/></Suspense>
   if (route.section === 'arena') return <ArenaAccessGate route={route}><Suspense fallback={<LoadingScreen/>}><DuaArena route={route}/><SiteFooter/></Suspense></ArenaAccessGate>
   if (route.section === 'member') return <Suspense fallback={<LoadingScreen/>}><MemberProfile key={route.memberId} route={route}/><SiteFooter/></Suspense>
   if (route.section === 'events') return <Suspense fallback={<LoadingScreen message="Đang mở sự kiện…"/>}><EventsPage route={route}/><SiteFooter/></Suspense>
   if (route.section === 'feedback') return <Suspense fallback={<LoadingScreen/>}><FeedbackEvent route={route}/><SiteFooter/></Suspense>
-  if (route.section === 'missions') return <Suspense fallback={<LoadingScreen/>}><CommunityMissions route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'missions') return <Suspense fallback={<LoadingScreen/>}><MissionsPage route={route}/><SiteFooter/></Suspense>
   if (route.section === 'claim') return <Suspense fallback={<LoadingScreen/>}><GiftClaimPage key={route.claimToken} route={route}/><SiteFooter/></Suspense>
   if (route.section === 'garden') return <Suspense fallback={<LoadingScreen/>}><GardenPage route={route}/></Suspense>
   if (route.section === 'elearning') return <Suspense fallback={<LoadingScreen/>}><LearningProgressProvider><UnifiedClassroom route={route}><ElearningPage key={route.elearningCourse ?? 'catalog'} route={route}/></UnifiedClassroom></LearningProgressProvider><SiteFooter/></Suspense>
@@ -50,7 +55,7 @@ function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
   const common={language:route.language,onLanguage:route.setLanguage,onSection:route.setSection}
   const overview=route.section==='library'?<TheoryLibrary key="theory-library" {...common}/>:
     route.section==='practice-library'?<TheoryLibrary key="practice-library" practice {...common}/>:
-    route.section==='my-learning'?<MyLearningPage {...common}/>:
+    route.section==='my-learning'?<ProfilePage {...common}/>:
     route.section==='profile'?<ProfilePage {...common}/>:
     route.section==='leaderboard'?<LeaderboardPage {...common}/>:
     ['gifts','upgrade','roadmap','community','courses'].includes(route.section)?<GeneralPage section={route.section as 'gifts'|'upgrade'|'roadmap'|'community'|'courses'} {...common}/>:null

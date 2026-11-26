@@ -1,3 +1,5 @@
+import AnswerReveal from './AnswerReveal'
+import {courseForPath} from './courseAccess'
 import {useState} from 'react'
 import {Download} from 'lucide-react'
 import ThinkingCharacters from './ThinkingCharacters'
@@ -59,5 +61,5 @@ export default function MarketingLessonBody({lesson}:{lesson:MarketingLesson}) {
   </>}
   {index===1&&lesson.visual&&<MarketingVisual key={lesson.id} visual={lesson.visual}/>}
   {index===2&&lesson.pitfall&&<aside className="thinking-caution"><h3>Điểm dễ nhầm</h3><p>{lesson.pitfall}</p></aside>}
- </section>)}{support&&<section className="marketing-self-check" aria-labelledby={`${lesson.id}-self-check`}><h2 id={`${lesson.id}-self-check`}>Dừng lại và thử tự giải</h2><p>{support.question}</p><details><summary>Xem gợi ý</summary><p>{support.hint}</p></details><details><summary>Xem lời giải và cách hiểu</summary><p>{support.answer}</p></details></section>}</>
+ </section>)}{support&&<section className="marketing-self-check" aria-labelledby={`${lesson.id}-self-check`}><h2 id={`${lesson.id}-self-check`}>Dừng lại và thử tự giải</h2><p>{support.question}</p><details><summary>Xem gợi ý</summary><p>{support.hint}</p></details><AnswerReveal<MarketingLesson> course={courseForPath(location.pathname)?.id??'theory/domain-knowledge'} lesson={lesson.id} label="Xem lời giải và cách hiểu">{content=><p>{content.learningSupport?.answer}</p>}</AnswerReveal></section>}</>
 }

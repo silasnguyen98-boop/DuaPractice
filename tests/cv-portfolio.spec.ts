@@ -39,7 +39,7 @@ test('Free reader discovers CV course beside Interview, enrolls and resumes inde
  await card.getByRole('link',{name:`Bắt đầu học: ${title}`,exact:true}).click()
  if(new URL(page.url()).searchParams.get('intro')==='1')await page.getByRole('link',{name:'Vào lớp học',exact:true}).click()
  await expect(page.getByRole('heading',{name:lessons[0].title,exact:true})).toBeVisible()
- await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp/,exact:true}).click()
+ await page.getByRole('button',{name:/Đánh dấu đã học xong|Học xong · sang bài tiếp|Hoàn thành · Nhận [\d.]+ DUA/,exact:true}).click()
  await page.getByRole('button',{name:'Bỏ qua',exact:true}).click()
  await expect(page.getByRole('heading',{name:lessons[1].title,exact:true})).toBeVisible()
  await expect.poll(()=>saved.some(p=>p.course===course&&p.lesson==='cv-portfolio-01'&&p.completed===true)).toBe(true)

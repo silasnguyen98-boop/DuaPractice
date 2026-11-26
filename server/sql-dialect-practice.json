@@ -1,0 +1,796 @@
+{
+  "lessons": {
+    "sql-basic-order-07": {
+      "tables": [
+        "Products"
+      ],
+      "expected": [
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              7,
+              "Cable",
+              200000
+            ],
+            [
+              2,
+              "Mouse",
+              500000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              40,
+              "Zero price",
+              0
+            ],
+            [
+              27,
+              "Cable",
+              260000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              7,
+              "Cable",
+              200000
+            ],
+            [
+              2,
+              "Mouse",
+              500000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "sql-basic-order-08": {
+      "tables": [
+        "Orders"
+      ],
+      "expected": [
+        {
+          "columns": [
+            "OrderID",
+            "Revenue"
+          ],
+          "values": [
+            [
+              106,
+              3000000
+            ],
+            [
+              103,
+              2400000
+            ],
+            [
+              108,
+              2000000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "OrderID",
+            "Revenue"
+          ],
+          "values": [
+            [
+              126,
+              2500000
+            ],
+            [
+              123,
+              2020000
+            ],
+            [
+              128,
+              1700000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "OrderID",
+            "Revenue"
+          ],
+          "values": []
+        },
+        {
+          "columns": [
+            "OrderID",
+            "Revenue"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "sql-basic-select-08": {
+      "tables": [
+        "Products"
+      ],
+      "expected": [
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              4,
+              "Tablet",
+              3000000
+            ],
+            [
+              6,
+              "Phone",
+              2000000
+            ],
+            [
+              1,
+              "Laptop Pro",
+              1500000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              800000
+            ],
+            [
+              5,
+              "Keyboard",
+              750000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              24,
+              "Tablet",
+              2500000
+            ],
+            [
+              41,
+              "Top tie",
+              2500000
+            ],
+            [
+              26,
+              "Phone",
+              1700000
+            ],
+            [
+              21,
+              "Laptop Pro",
+              1300000
+            ],
+            [
+              23,
+              "Monitor Pro",
+              740000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": [
+            [
+              4,
+              "Tablet",
+              3000000
+            ],
+            [
+              6,
+              "Phone",
+              2000000
+            ],
+            [
+              1,
+              "Laptop Pro",
+              1500000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              800000
+            ],
+            [
+              5,
+              "Keyboard",
+              750000
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Price"
+          ],
+          "values": []
+        }
+      ]
+    },
+    "sql-basic-select-09": {
+      "tables": [
+        "Orders"
+      ],
+      "expected": [
+        {
+          "columns": [
+            "OrderID",
+            "OrderDate",
+            "Revenue"
+          ],
+          "values": [
+            [
+              108,
+              "2026-03-31",
+              2000000
+            ],
+            [
+              106,
+              "2026-03-05",
+              3000000
+            ],
+            [
+              105,
+              "2026-03-01",
+              0
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "OrderID",
+            "OrderDate",
+            "Revenue"
+          ],
+          "values": [
+            [
+              128,
+              "2026-03-31",
+              1700000
+            ],
+            [
+              126,
+              "2026-03-05",
+              2500000
+            ],
+            [
+              125,
+              "2026-03-01",
+              0
+            ]
+          ]
+        },
+        {
+          "columns": [
+            "OrderID",
+            "OrderDate",
+            "Revenue"
+          ],
+          "values": []
+        },
+        {
+          "columns": [
+            "OrderID",
+            "OrderDate",
+            "Revenue"
+          ],
+          "values": []
+        }
+      ]
+    }
+  },
+  "fixtures": [
+    {
+      "label": "Dữ liệu mẫu",
+      "database": "practice_0",
+      "tables": [
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              1,
+              "Laptop Pro",
+              "Electronics",
+              1500000,
+              1100000
+            ],
+            [
+              2,
+              "Mouse",
+              "Accessories",
+              500000,
+              300000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              "Electronics",
+              800000,
+              600000
+            ],
+            [
+              4,
+              "Tablet",
+              "Electronics",
+              3000000,
+              2200000
+            ],
+            [
+              5,
+              "Keyboard",
+              "Accessories",
+              750000,
+              450000
+            ],
+            [
+              6,
+              "Phone",
+              "Electronics",
+              2000000,
+              1400000
+            ],
+            [
+              7,
+              "Cable",
+              null,
+              200000,
+              250000
+            ],
+            [
+              8,
+              "Stand",
+              "Accessories",
+              500000,
+              200000
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "2026-01-15",
+              1500000,
+              "Paid",
+              0.1,
+              "2026-01-17"
+            ],
+            [
+              102,
+              2,
+              "2026-01-31",
+              1000000,
+              "Paid",
+              null,
+              "2026-02-02"
+            ],
+            [
+              103,
+              1,
+              "2026-02-01",
+              2400000,
+              "Paid",
+              0,
+              "2026-02-03"
+            ],
+            [
+              104,
+              3,
+              "2026-02-20",
+              500000,
+              "Cancelled",
+              0,
+              null
+            ],
+            [
+              105,
+              4,
+              "2026-03-01",
+              0,
+              "Pending",
+              null,
+              null
+            ],
+            [
+              106,
+              2,
+              "2026-03-05",
+              3000000,
+              "Paid",
+              0.2,
+              "2026-03-10"
+            ],
+            [
+              107,
+              null,
+              "2025-12-31",
+              750000,
+              "Paid",
+              0,
+              null
+            ],
+            [
+              108,
+              999,
+              "2026-03-31",
+              2000000,
+              "Paid",
+              0.05,
+              "2026-04-02"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dữ liệu khác, đồng hạng, NULL và nhiều chi tiết",
+      "database": "practice_1",
+      "tables": [
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              21,
+              "Laptop Pro",
+              "Electronics",
+              1300000,
+              980000
+            ],
+            [
+              22,
+              "Mouse",
+              "Accessories",
+              500000,
+              340000
+            ],
+            [
+              23,
+              "Monitor Pro",
+              "Electronics",
+              740000,
+              580000
+            ],
+            [
+              24,
+              "Tablet",
+              "Electronics",
+              2500000,
+              1860000
+            ],
+            [
+              25,
+              "Keyboard",
+              "Accessories",
+              700000,
+              460000
+            ],
+            [
+              26,
+              "Phone",
+              "Electronics",
+              1700000,
+              1220000
+            ],
+            [
+              27,
+              "Cable",
+              null,
+              260000,
+              300000
+            ],
+            [
+              28,
+              "Stand",
+              "Accessories",
+              500000,
+              260000
+            ],
+            [
+              40,
+              "Zero price",
+              "Accessories",
+              0,
+              10000
+            ],
+            [
+              41,
+              "Top tie",
+              "Electronics",
+              2500000,
+              1500000
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": [
+            [
+              121,
+              21,
+              "2026-01-15",
+              1300000,
+              "Paid",
+              0.1,
+              "2026-01-17"
+            ],
+            [
+              122,
+              22,
+              "2026-01-31",
+              900000,
+              "Paid",
+              null,
+              "2026-02-02"
+            ],
+            [
+              123,
+              21,
+              "2026-02-01",
+              2020000,
+              "Paid",
+              0,
+              "2026-02-03"
+            ],
+            [
+              124,
+              23,
+              "2026-02-20",
+              500000,
+              "Cancelled",
+              0,
+              null
+            ],
+            [
+              125,
+              24,
+              "2026-03-01",
+              0,
+              "Pending",
+              null,
+              null
+            ],
+            [
+              126,
+              22,
+              "2026-03-05",
+              2500000,
+              "Paid",
+              0.2,
+              "2026-03-10"
+            ],
+            [
+              127,
+              null,
+              "2025-12-31",
+              700000,
+              "Paid",
+              0,
+              null
+            ],
+            [
+              128,
+              999,
+              "2026-03-31",
+              1700000,
+              "Paid",
+              0.05,
+              "2026-04-02"
+            ],
+            [
+              140,
+              21,
+              "2026-02-28",
+              null,
+              "Pending",
+              null,
+              null
+            ],
+            [
+              141,
+              22,
+              "2026-01-31",
+              1000000,
+              "Paid",
+              0,
+              "2026-02-05"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Khách chưa đặt đơn",
+      "database": "practice_2",
+      "tables": [
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": [
+            [
+              1,
+              "Laptop Pro",
+              "Electronics",
+              1500000,
+              1100000
+            ],
+            [
+              2,
+              "Mouse",
+              "Accessories",
+              500000,
+              300000
+            ],
+            [
+              3,
+              "Monitor Pro",
+              "Electronics",
+              800000,
+              600000
+            ],
+            [
+              4,
+              "Tablet",
+              "Electronics",
+              3000000,
+              2200000
+            ],
+            [
+              5,
+              "Keyboard",
+              "Accessories",
+              750000,
+              450000
+            ],
+            [
+              6,
+              "Phone",
+              "Electronics",
+              2000000,
+              1400000
+            ],
+            [
+              7,
+              "Cable",
+              null,
+              200000,
+              250000
+            ],
+            [
+              8,
+              "Stand",
+              "Accessories",
+              500000,
+              200000
+            ]
+          ]
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "label": "Tất cả bảng rỗng",
+      "database": "practice_3",
+      "tables": [
+        {
+          "name": "Products",
+          "columns": [
+            "ProductID",
+            "ProductName",
+            "Category",
+            "Price",
+            "Cost"
+          ],
+          "rows": []
+        },
+        {
+          "name": "Orders",
+          "columns": [
+            "OrderID",
+            "CustomerID",
+            "OrderDate",
+            "Revenue",
+            "Status",
+            "Discount",
+            "ShippedDate"
+          ],
+          "rows": []
+        }
+      ]
+    }
+  ]
+}

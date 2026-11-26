@@ -7,7 +7,7 @@ import type {CoursePolicy,TheoryCourseInfo} from './courseEnrollmentState'
 import type {RoadmapResource,RoadmapPair} from './roadmapLearning'
 
 export type RoadmapCatalogState={role?:string;courses?:CoursePolicy[];theoryCards?:TheoryCourseInfo[];practiceCards?:TheoryCourseInfo[];loading?:boolean;error?:string}
-const defaultCards:{id:string;course:string;title:string;visible?:boolean;group?:string}[]=[...defaultTheoryCards,...defaultPracticeCards]
+const defaultCards:{id:string;course:string;title:string;visible?:boolean;group?:string;description?:string;level?:string;graphic?:string|null}[]=[...defaultTheoryCards,...defaultPracticeCards]
 export function resolveRoadmapResource(ref:RoadmapResource,state:RoadmapCatalogState={}){
  if(state.loading||state.error)return undefined
  const source=learningCourses.find(c=>c.id===ref.course)
@@ -21,7 +21,7 @@ export function resolveRoadmapResource(ref:RoadmapResource,state:RoadmapCatalogS
  const certificate=certificationCourses.find(c=>c.course===ref.course)
  const courseTitle=certificate?.title??overrides?.title??state.courses?.find(c=>c.id===ref.course)?.title??card?.title??source.title
  const path=certificate?.path||source.path||`/${source.id}`
- return {ref,source,courseTitle,title:lesson?.title??courseTitle,href:lesson?`${path}${path.includes('?')?'&':'?'}lesson=${encodeURIComponent(lesson.id)}`:path,lessonIds:lesson?[lesson.id]:source.lessons.map(l=>l.id),label:ref.embedded?'Bài vận dụng trong lớp':ref.course.startsWith('practice/')?'Thực hành':ref.course.startsWith('certification/')?'Tự học · Chứng chỉ':'Tự học'}
+ return {description:overrides?.description??card?.description??'',level:overrides?.level??card?.level??'',graphic:overrides?.graphic??card?.graphic,ref,source,courseTitle,title:lesson?.title??courseTitle,href:lesson?`${path}${path.includes('?')?'&':'?'}lesson=${encodeURIComponent(lesson.id)}`:path,lessonIds:lesson?[lesson.id]:source.lessons.map(l=>l.id),label:ref.embedded?'Bài vận dụng trong lớp':ref.course.startsWith('practice/')?'Thực hành':ref.course.startsWith('certification/')?'Tự học · Chứng chỉ':'Tự học'}
 }
 export function roadmapResources(pairs:RoadmapPair[],side:'study'|'practice',state:RoadmapCatalogState={}){
  const seen=new Set<string>()

@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 const courses=new Map(JSON.parse(readFileSync(new URL('./lesson-content-catalog.json',import.meta.url),'utf8')).filter(c=>c.id.startsWith('theory/')).map(c=>[c.id,{id:c.id,title:c.title,lessons:c.lessons.map(lesson=>({id:lesson.id,title:lesson.title}))}]))
-export const feedbackTags=['Diễn đạt khó hiểu','Thiếu ví dụ','Đề bài chưa rõ','Lỗi kỹ thuật']
+const {reasons,steps}=JSON.parse(readFileSync(new URL('../src/lessonFeedbackChoices.json',import.meta.url),'utf8'))
+export const feedbackTags=[...reasons,...steps]
 export function createLessonFeedback(db){
  db.exec(`CREATE TABLE IF NOT EXISTS lesson_feedback(
  id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -21,12 +22,37 @@ export function createLessonFeedback(db){
    if(request.method==='GET'){
     const page=Math.max(1,Math.min(100000,Number(url.searchParams.get('page'))||1))
     if(!Number.isInteger(page))return json(response,400,{error:'Trang không hợp lệ.'})
-    const status=url.searchParams.get('status')??'',course=url.searchParams.get('course')??'',low=url.searchParams.get('low')==='true'
-    if(!['','new','resolved'].includes(status))return json(response,400,{error:'Bộ lọc không hợp lệ.'})
-    const where="WHERE (?='' OR f.status=?) AND (?='' OR f.course=?) AND (?=0 OR f.stars<=3)",args=[status,status,course,course,low?1:0]
+    const status=url.searchParams.get('status')??'',course=url.searchParams.get('course')??'',low=url.searchParams.get('low')==='true',view=url.searchParams.get('view')??'feedback'
+    if(!['','new','resolved'].includes(status)||!['feedback','summary','all'].includes(view))return json(response,400,{error:'Bộ lọc không hợp lệ.'})
+    const from=url.searchParams.get('from')??''
+    const parsedFrom=from?Date.parse(`${from}T00:00:00+07:00`):0
+    if(from&&(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!Number.isFinite(parsedFrom)||new Date(parsedFrom+7*3600000).toISOString().slice(0,10)!==from)){
+     return json(response,400,{error:'Ngày bắt đầu không hợp lệ.'})
+    }
+    const actionable="(TRIM(f.comment)<>'' OR json_array_length(f.tags)>0 OR f.stars<=3)"
+    const quiet="(TRIM(f.comment)='' AND json_array_length(f.tags)=0)"
+    const scope="(?='' OR f.course=?) AND f.created_at>=?",scopeArgs=[course,course,parsedFrom]
+    const summary=db.prepare(`SELECT COUNT(*) AS total,AVG(f.stars) AS average,
+      COALESCE(SUM(CASE WHEN ${quiet} THEN 1 ELSE 0 END),0) AS ratingsOnly,
+      AVG(CASE WHEN ${quiet} THEN f.stars END) AS ratingsOnlyAverage,
+      COALESCE(SUM(CASE WHEN f.status='new' AND ${actionable} THEN 1 ELSE 0 END),0) AS pending,
+      COALESCE(SUM(CASE WHEN f.stars<=3 THEN 1 ELSE 0 END),0) AS lowCount
+      FROM lesson_feedback f WHERE ${scope}`).get(...scopeArgs)
+    const distribution=db.prepare(`SELECT f.stars,COUNT(*) AS count FROM lesson_feedback f WHERE ${scope} GROUP BY f.stars ORDER BY f.stars DESC`).all(...scopeArgs)
+    const where=`WHERE ${scope} AND (?='' OR f.status=?) AND (?=0 OR f.stars<=3) ${view==='all'?'':`AND ${actionable}`}`,args=[...scopeArgs,status,status,low?1:0]
     const {total,average}=db.prepare(`SELECT COUNT(*) AS total,AVG(f.stars) AS average FROM lesson_feedback f ${where}`).get(...args)
-    const items=db.prepare(`SELECT f.id,f.course,f.lesson,f.stars,f.comment,f.tags,f.status,f.created_at AS createdAt,f.updated_at AS updatedAt,f.reviewed_at AS reviewedAt,u.name AS userName FROM lesson_feedback f JOIN users u ON u.id=f.user_id ${where} ORDER BY f.updated_at DESC,f.id LIMIT 20 OFFSET ?`).all(...args,(page-1)*20).map(present)
-    return json(response,200,{items,total,average,page,pageSize:20,courses:[...courses.values()].map(c=>({id:c.id,title:c.title}))})
+    const items=view==='summary'?[]:db.prepare(`SELECT f.id,f.course,f.lesson,f.stars,f.comment,f.tags,f.status,f.created_at AS createdAt,f.updated_at AS updatedAt,f.reviewed_at AS reviewedAt,u.name AS userName FROM lesson_feedback f JOIN users u ON u.id=f.user_id ${where} ORDER BY CASE WHEN EXISTS(SELECT 1 FROM json_each(f.tags) WHERE value='Lỗi kỹ thuật') THEN 0 ELSE 1 END,f.updated_at DESC,f.id LIMIT 20 OFFSET ?`).all(...args,(page-1)*20).map(present)
+    let lessonSummaries=[],lessonTotal=0
+    if(view==='summary'){
+     lessonTotal=db.prepare(`SELECT COUNT(*) AS total FROM (SELECT f.course,f.lesson FROM lesson_feedback f WHERE ${scope} GROUP BY f.course,f.lesson)`).get(...scopeArgs).total
+     lessonSummaries=db.prepare(`SELECT f.course,f.lesson,COUNT(*) AS count,AVG(f.stars) AS average,
+       SUM(CASE WHEN f.stars<=3 THEN 1 ELSE 0 END) AS lowCount,
+       SUM(CASE WHEN EXISTS (SELECT 1 FROM json_each(f.tags) WHERE value='Diễn đạt khó hiểu') THEN 1 ELSE 0 END) AS confusingCount,
+       SUM(CASE WHEN ${quiet} THEN 1 ELSE 0 END) AS ratingsOnly,
+       AVG(CASE WHEN ${quiet} THEN f.stars END) AS ratingsOnlyAverage
+       FROM lesson_feedback f WHERE ${scope} GROUP BY f.course,f.lesson ORDER BY average ASC,count DESC,f.course,f.lesson LIMIT 20 OFFSET ?`).all(...scopeArgs,(page-1)*20).map(row=>({...row,courseTitle:courses.get(row.course)?.title??row.course,lessonTitle:courses.get(row.course)?.lessons.find(l=>l.id===row.lesson)?.title??row.lesson}))
+    }
+    return json(response,200,{items,total,average,summary:{...summary,distribution},lessonSummaries,lessonTotal,page,pageSize:20,courses:[...courses.values()].map(c=>({id:c.id,title:c.title}))})
    }
    if(request.method!=='PATCH')return json(response,405,{error:'Phương thức không được hỗ trợ.'})
    const body=await readJson(request,4096)
@@ -42,7 +68,7 @@ export function createLessonFeedback(db){
   const old=db.prepare('SELECT * FROM lesson_feedback WHERE user_id=? AND course=? AND lesson=?').get(user.id,body.course,body.lesson)
   if(request.method==='GET')return json(response,200,{feedback:old?{stars:old.stars,comment:old.comment,tags:JSON.parse(old.tags)}:null})
   if(request.method!=='POST')return json(response,405,{error:'Phương thức không được hỗ trợ.'})
-  if(!Number.isInteger(body.stars)||body.stars<1||body.stars>5||typeof body.comment!=='string'||body.comment.length>2000||!Array.isArray(body.tags)||body.tags.some(tag=>!feedbackTags.includes(tag)))return json(response,400,{error:'Chọn từ 1 đến 5 sao; góp ý tối đa 2.000 ký tự.'})
+  if(!Number.isInteger(body.stars)||body.stars<1||body.stars>5||typeof body.comment!=='string'||body.comment.length>2000||!Array.isArray(body.tags)||body.tags.some(tag=>!feedbackTags.includes(tag))||new Set(body.tags.filter(tag=>steps.includes(tag))).size>1)return json(response,400,{error:'Chọn từ 1 đến 5 sao; góp ý tối đa 2.000 ký tự.'})
   if(!db.prepare('SELECT 1 FROM learning_progress WHERE user_id=? AND course=? AND lesson=? AND completed=1').get(user.id,body.course,body.lesson))return json(response,409,{error:'Tiến độ hoàn thành chưa đồng bộ. Bạn chờ một chút rồi gửi lại nhé.'})
   const comment=body.comment.trim(),tags=body.stars<=3?[...new Set(body.tags)]:[],time=Date.now(),id=old?.id??randomUUID()
   if(old&&old.stars===body.stars&&old.comment===comment&&old.tags===JSON.stringify(tags))return json(response,200,{ok:true})

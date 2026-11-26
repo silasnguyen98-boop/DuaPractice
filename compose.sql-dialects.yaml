@@ -1,0 +1,42 @@
+services:
+  auth:
+    environment:
+      MYSQL_LAB_HOST: mysqlsandbox
+      MYSQL_LAB_PASSWORD: ${MYSQL_LAB_PASSWORD:?Set the MySQL lab reader password}
+    networks:
+      - default
+      - mysql-lab
+
+  mysqlsandbox:
+    image: mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+    command: ["--local-infile=OFF", "--secure-file-priv=NULL", "--max-execution-time=3500", "--max-connections=12", "--innodb-buffer-pool-size=96M", "--mysqlx=OFF"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_LAB_ROOT_PASSWORD:?Set the MySQL lab root password}
+      MYSQL_LAB_PASSWORD: ${MYSQL_LAB_PASSWORD:?Set the MySQL lab reader password}
+    volumes:
+      - mysql-lab-data:/var/lib/mysql
+      - ./docker/mysql-lab:/docker-entrypoint-initdb.d:ro
+    networks:
+      - mysql-lab
+    mem_limit: 640m
+    cpus: 0.65
+    pids_limit: 100
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_LAB_PASSWORD mysql --protocol=tcp -h 127.0.0.1 -u dua_learner -D lab_sql_intro -Nse 'SELECT COUNT(*) FROM orders'"]
+      interval: 10s
+      timeout: 4s
+      start_period: 35s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  mysql-lab-data:
+
+networks:
+  mysql-lab:
+    internal: true
