@@ -1,4 +1,6 @@
 import { randomInt } from 'node:crypto'
+import { fitFeedback } from '../shared/quiz-fit-feedback.mjs'
+import { grantPersonalityMascot, personalityMascotRequest } from './blind-box.mjs'
 import { duaScale, formatDua } from '../src/duaCurrency.mjs'
 import { creditGardenCoins } from './garden.mjs'
 import { createDailyMissionActivity } from './daily-mission-activity.mjs'
@@ -17,10 +19,20 @@ const publicQuiz = ({ questions, version: _version, position: _position, ...quiz
   questionCount: questions?.length ?? quiz.questionCount,
 })
 
+const quizWithQuestions = quiz => ({
+  ...publicQuiz(quiz),
+  questions: quiz.questions.map(({ prompt, options, context }) => ({ prompt, options, ...(context && { context }) })),
+})
+
+const validAnswers = (quiz, answers) => Array.isArray(answers) && answers.length <= quiz.questions.length &&
+  answers.every((answer, index) => Number.isInteger(answer) && answer >= 0 && answer < quiz.questions[index].options.length)
+
 const fail = (status, message) => { throw Object.assign(new Error(message), { status }) }
 const percentage = (score, total) => Math.round(score * 100 / total)
 function presentResult({ giftRange: _giftRange, ...result }) {
-  return result.mode === 'personality' ? presentPersonalityResult(result) : result
+  if (result.mode === 'personality') return presentPersonalityResult(result)
+  if (result.mode === 'fit') return { ...result, advice: fitFeedback(result.percent) }
+  return result
 }
 
 function grade(quiz, answers) {
@@ -32,12 +44,7 @@ function grade(quiz, answers) {
     }, 0)
     const maxScore = quiz.questions.reduce((sum, question) => sum + question.options.length - 1, 0)
     const percent = percentage(score, maxScore)
-    const advice = percent >= 75
-      ? 'Bạn hứng thú với nhiều công việc thường ngày của Data Analyst. Hãy thử một dự án nhỏ, từ đặt câu hỏi đến trình bày kết quả.'
-      : percent >= 50
-        ? 'Bạn đã có một số điểm hứng thú. Hãy thử phân tích một bộ dữ liệu nhỏ để xem mình thích bước nào nhất.'
-        : 'Hãy thử một bài phân tích ngắn theo chủ đề bạn thích để có thêm trải nghiệm trước khi chọn hướng học.'
-    return { mode: quiz.mode, percent, advice, questionCount: quiz.questions.length, passed: true }
+    return { mode: quiz.mode, percent, questionCount: quiz.questions.length, passed: true }
   }
   const feedback = quiz.questions.map(({ prompt, options, correct, explanation, context }, index) => ({
     prompt,
@@ -104,15 +111,20 @@ export function createQuiz(db) {
     db.exec('ROLLBACK')
     throw error
   }
-  const progressQuery = `SELECT p.quiz_id, p.result, p.best_score, p.earned, p.personality_box_code, b.amount, b.opened_at
+  const progressQuery = `SELECT p.quiz_id, p.result, p.best_score, p.earned, p.personality_box_code, b.amount, b.opened_at,
+    CASE WHEN p.quiz_id='personality' THEN EXISTS(SELECT 1 FROM blind_box_pulls owned WHERE owned.user_id=p.user_id AND owned.request_id='${personalityMascotRequest}') END AS box_claimed
     FROM quiz_progress p LEFT JOIN quiz_coin_boxes b ON b.user_id=p.user_id AND b.quiz_id=p.quiz_id WHERE p.user_id=?`
   const rows = db.prepare(progressQuery)
   const progressFor = db.prepare(progressQuery + ' AND p.quiz_id=?')
-  const progressView = row => ({
-    id: row.quiz_id, result: presentResult(JSON.parse(row.result)), bestScore: row.best_score,
-    earned: row.earned, box: personalityBox(row.personality_box_code),
-    coinBox: row.amount === null ? null : row.opened_at === null ? { opened: false } : { opened: true, amount: row.amount },
-  })
+  const progressView = row => {
+    const result = JSON.parse(row.result)
+    return {
+      id: row.quiz_id, result: presentResult(result), bestScore: row.best_score, earned: row.earned,
+      box: personalityBox(row.personality_box_code ?? result.profileKey ?? result.code),
+      ...(result.mode === 'personality' && { boxClaimed: Boolean(row.box_claimed) }),
+      coinBox: row.amount === null ? null : row.opened_at === null ? { opened: false } : { opened: true, amount: row.amount },
+    }
+  }
   const submitted = db.prepare('SELECT 1 FROM quiz_progress WHERE user_id = ? AND quiz_id = ?')
   const save = db.prepare(`INSERT INTO quiz_progress (user_id, quiz_id, result, best_score, earned, personality_box_code)
     VALUES (?, ?, ?, ?, ?, ?)`)
@@ -140,8 +152,44 @@ export function createQuiz(db) {
     return {completed:completed.size,total:catalog.length,active}
   }
 
+  async function handleGuest({ request, url, origin, readJson }, reply) {
+    const isRead = request.method === 'GET'
+    if (!isRead && request.method !== 'POST') return reply(405, { error: 'Phương thức không hợp lệ.' })
+    let payload
+    if (isRead) {
+      payload = { id: url.searchParams.get('id'), version: url.searchParams.has('version') ? Number(url.searchParams.get('version')) : undefined }
+    } else {
+      if (request.headers.origin !== origin || !['same-origin', 'none', undefined].includes(request.headers['sec-fetch-site'])) {
+        return reply(403, { error: 'Yêu cầu không hợp lệ.' })
+      }
+      try { payload = await readJson(request, 2000) }
+      catch { return reply(400, { error: 'Dữ liệu bài làm không hợp lệ.' }) }
+    }
+    const { id, version, answers } = payload ?? {}
+    if ((!isRead || version !== undefined) && (!Number.isSafeInteger(version) || version < 1)) {
+      return reply(400, { error: 'Phiên bản bài làm không hợp lệ.' })
+    }
+    const assessment = assessments.find(item => item.id === id)
+    const quiz = assessment ?? (typeof id === 'string' ? bank.get(id, version) : null)
+    if (!quiz) return reply(404, { error: 'Không tìm thấy bài quiz.' })
+    const quizVersion = quiz.version ?? 1
+    if (version !== undefined && version !== quizVersion) return reply(409, { error: 'Phiên bản bài quiz đã thay đổi.' })
+    if (isRead) return reply(200, { quiz: quizWithQuestions(quiz), enrollment: { id, answers: [], revision: 0, quizVersion } })
+    if (!validAnswers(quiz, answers) || answers.length !== quiz.questions.length) {
+      return reply(400, { error: 'Hãy trả lời tất cả câu hỏi trước khi nộp bài.' })
+    }
+    const result = grade(quiz, answers)
+    const progress = {
+      id, result: presentResult(result), bestScore: result.mode === 'knowledge' ? result.percent : null,
+      earned: 0, box: personalityBox(result.profileKey), coinBox: null,
+      ...(result.mode === 'personality' && { boxClaimed: false }),
+    }
+    return reply(200, { progress, enrollment: { id, answers: [], revision: 0, quizVersion }, awarded: 0, boxAwarded: false })
+  }
+
   async function handle({ request, response, url, user, origin, json, readJson }) {
     const reply = (status, body) => json(response, status, body)
+    if (url.searchParams.get('guest') === '1') return handleGuest({ request, url, origin, readJson }, reply)
     if (request.method === 'GET') {
       const id = url.searchParams.get('id')
       if (id !== null) {
@@ -151,7 +199,7 @@ export function createQuiz(db) {
         if (submitted.get(user.id, id)) return reply(409, { error: 'Bạn đã nộp bài này. Mở mục Đã làm để xem lại kết quả.' })
         const quiz = assessments.find(item => item.id === id) ?? bank.get(id, entry.quiz_version)
         if (!quiz) return reply(404, { error: 'Không tìm thấy phiên bản bài quiz.' })
-        return reply(200, { quiz: { ...publicQuiz(quiz), questions: quiz.questions.map(({ prompt, options, context }) => ({ prompt, options, ...(context && { context }) })) }, enrollment: enrollmentView(entry) })
+        return reply(200, { quiz: quizWithQuestions(quiz), enrollment: enrollmentView(entry) })
       }
       const countByQuiz = new Map(counts.all().map(row => [row.quiz_id, row.count]))
       const progress = user ? rows.all(user.id).map(progressView) : []
@@ -180,6 +228,30 @@ export function createQuiz(db) {
       if (action === 'enroll') {
         enroll.run(user.id, id, quizInfo.version ?? 1)
         return reply(200, { enrollment: enrollmentView(enrolled.get(user.id, id)), participantCount: count.get(id).count })
+      }
+      if (action === 'claim-personality' && assessment?.mode === 'personality') {
+        db.exec('BEGIN IMMEDIATE')
+        let progress
+        try {
+          let row = progressFor.get(user.id, id)
+          if (!row) {
+            if (payload.version !== assessment.version || !validAnswers(assessment, payload.answers) ||
+                payload.answers.length !== assessment.questions.length) fail(400, 'Hoàn thành bài khám phá phong cách để nhận mascot.')
+            const result = gradePersonality(payload.answers)
+            enroll.run(user.id, id, assessment.version)
+            save.run(user.id, id, JSON.stringify(result), null, 0, result.profileKey)
+            row = progressFor.get(user.id, id)
+          }
+          const box = progressView(row).box
+          if (!box) fail(404, 'Chưa tìm thấy mascot cho kết quả này.')
+          grantPersonalityMascot(db, user.id, box.artwork)
+          progress = progressView(progressFor.get(user.id, id))
+          db.exec('COMMIT')
+        } catch (error) {
+          db.exec('ROLLBACK')
+          throw error
+        }
+        return reply(200, { progress, awarded: 0 })
       }
       if (action === 'open-box') {
         db.exec('BEGIN IMMEDIATE')
@@ -215,9 +287,7 @@ export function createQuiz(db) {
       if (alreadySubmitted()) fail(409, closedMessage)
       if (!Number.isSafeInteger(payload.revision) || payload.revision < 0) fail(400, 'Phiên bản bài làm không hợp lệ.')
       const answers = payload?.answers
-      if (!Array.isArray(answers) || answers.length > quiz.questions.length || answers.some((answer, index) =>
-        !Number.isInteger(answer) || answer < 0 || answer >= quiz.questions[index].options.length
-      )) fail(400, 'Hãy chọn một đáp án hợp lệ cho mỗi câu hỏi.')
+      if (!validAnswers(quiz, answers)) fail(400, 'Hãy chọn một đáp án hợp lệ cho mỗi câu hỏi.')
 
       const writeDraft = draft => {
         if (!updateDraft.run(JSON.stringify(draft), user.id, quiz.id, payload.revision).changes) {

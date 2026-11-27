@@ -1,3 +1,4 @@
+import { blindBoxCatalog } from './blind-box.mjs'
 import { personalityReflections } from './quiz-personality-reflections.mjs'
 
 const axes = [
@@ -76,31 +77,32 @@ const items = axes[0].questions.flatMap((_, round) => axes.map((axis, index) => 
 export const personalityQuestions = items
 
 const profiles = [
-  ['Dứa Điều Phối', 'data-dashboard', 'Bạn giỏi thu gọn một yêu cầu mơ hồ thành câu hỏi rõ ràng. Bạn thường xác định nhóm cần biết gì trước khi chọn số liệu và làm báo cáo.'],
-  ['Dứa Thử Nhanh', 'data-python', 'Bạn thích bắt đầu bằng một mẫu dữ liệu nhỏ. Nhìn vài dòng số thật giúp bạn sớm biết ý tưởng nào đáng tìm hiểu tiếp.'],
-  ['Dứa Kết Nối', 'dream-cloud', 'Bạn để ý khi hai nhóm cùng nhắc đến một chỉ số nhưng hiểu nó khác nhau. Bạn giúp cả nhóm thống nhất đang đếm gì trước khi so số liệu.', 'quiz-connect'],
-  ['Dứa Kể Chuyện', 'data-story', 'Bạn hay tìm một ví dụ dễ hình dung để giải thích con số. Khi trình bày, bạn giúp người nghe hiểu điều gì đã thay đổi và vì sao họ nên quan tâm.'],
-  ['Dứa Chiến Lược', 'data-oracle', 'Bạn đọc số liệu với một quyết định cụ thể trong đầu. Chẳng hạn, để cân nhắc kéo dài khuyến mãi, bạn nhìn cả số đơn lẫn tiền lời mỗi đơn.'],
-  ['Dứa Hỏi Ngược', 'data-detective', 'Khi số liệu thay đổi, bạn thường hỏi vì sao trước khi tin vào lời giải thích đầu tiên. Nếu tỷ lệ mua giảm, bạn cân nhắc cả hành vi khách hàng lẫn khả năng cách đo vừa thay đổi.'],
-  ['Dứa Dẫn Dắt', 'dream-dawn', 'Bạn giúp cả nhóm nhìn vào một phát hiện chính thay vì bị ngợp bởi nhiều biểu đồ. Bạn thường để ý phần nào của kết quả còn cần làm rõ.', 'quiz-present'],
-  ['Dứa Nối Ý', 'dream-stars', 'Bạn hay ghép manh mối từ nhiều bảng để hiểu chuyện gì đã xảy ra. Chẳng hạn, bạn có thể nối thông tin giao hàng với đánh giá của khách theo mã đơn.', 'quiz-combine'],
-  ['Dứa Giữ Chuẩn', 'data-sql', 'Bạn chú ý cách đếm và nguồn của từng con số. Báo cáo của bạn thường rõ đến mức người khác có thể dùng cùng dữ liệu để ra cùng kết quả.'],
-  ['Dứa Gỡ Rối', 'data-cleaner', 'Khi một con số trông sai, bạn thường lần về từng bước xử lý để tìm lỗi. Bạn dễ phát hiện những chuyện như một đơn bị đếm hai lần khi nối bảng.'],
-  ['Dứa Lưu Dấu', 'dream-memory', 'Bạn hay nhớ chuyện gì đã xảy ra quanh lúc số liệu thay đổi, như ngày đổi menu hay tuần thiếu dữ liệu. Nhờ vậy, bạn biết những giai đoạn nào có thể so trực tiếp.', 'quiz-history'],
-  ['Dứa Nhìn Kỹ', 'dream-tears', 'Bạn hay chú ý đến những trường hợp số trung bình dễ che mất. Chẳng hạn, doanh thu cả quán có thể ổn trong khi riêng ca chiều bán chậm.', 'quiz-segment'],
-  ['Dứa Vạch Đường', 'dream-moon', 'Bạn thường chia một câu hỏi lớn thành vài phần có thể kiểm tra riêng. Khi một con số thay đổi, bạn nhìn xem phần nào đã đổi và phần nào vẫn ổn. Cách đó giúp bạn khoanh vùng nguyên nhân trước khi đi sâu vào chi tiết.', 'quiz-plan'],
-  ['Dứa Soi Manh Mối', 'data-excel', 'Bạn thích nhìn cùng một con số từ nhiều góc. Chẳng hạn, bạn có thể xem doanh thu theo khu vực rồi theo khung giờ để hiểu mức giảm tập trung ở đâu.'],
-  ['Dứa Đọc Bối Cảnh', 'dream-worries', 'Bạn hay đặt số liệu cạnh những gì đang diễn ra ngoài bảng, như kỳ nghỉ hoặc thay đổi ở cửa hàng. Điều đó giúp bạn hiểu vì sao hai giai đoạn có thể cho kết quả khác nhau.', 'quiz-context'],
-  ['Dứa Ươm Ý Tưởng', 'dream-wish', 'Bạn thường bắt đầu từ câu hỏi có ích cho người dùng. Chẳng hạn, khi nhiều khách bỏ giỏ hàng, bạn tò mò nhất về bước nào khiến họ dừng lại.', 'quiz-discovery'],
+  ['data-dashboard', 'Bạn giỏi thu gọn một yêu cầu mơ hồ thành câu hỏi rõ ràng. Bạn thường xác định nhóm cần biết gì trước khi chọn số liệu và làm báo cáo.', 'quiz-dashboard'],
+  ['data-python', 'Bạn thích bắt đầu bằng một mẫu dữ liệu nhỏ. Nhìn vài dòng số thật giúp bạn sớm biết ý tưởng nào đáng tìm hiểu tiếp.', 'quiz-python'],
+  ['dream-cloud', 'Bạn để ý khi hai nhóm cùng nhắc đến một chỉ số nhưng hiểu nó khác nhau. Bạn giúp cả nhóm thống nhất đang đếm gì trước khi so số liệu.', 'quiz-connect'],
+  ['data-story', 'Bạn hay tìm một ví dụ dễ hình dung để giải thích con số. Khi trình bày, bạn giúp người nghe hiểu điều gì đã thay đổi và vì sao họ nên quan tâm.', 'quiz-story'],
+  ['data-oracle', 'Bạn đọc số liệu với một quyết định cụ thể trong đầu. Chẳng hạn, để cân nhắc kéo dài khuyến mãi, bạn nhìn cả số đơn lẫn tiền lời mỗi đơn.', 'quiz-oracle'],
+  ['data-detective', 'Khi số liệu thay đổi, bạn thường hỏi vì sao trước khi tin vào lời giải thích đầu tiên. Nếu tỷ lệ mua giảm, bạn cân nhắc cả hành vi khách hàng lẫn khả năng cách đo vừa thay đổi.', 'quiz-detective'],
+  ['dream-dawn', 'Bạn giúp cả nhóm nhìn vào một phát hiện chính thay vì bị ngợp bởi nhiều biểu đồ. Bạn thường để ý phần nào của kết quả còn cần làm rõ.', 'quiz-present'],
+  ['dream-stars', 'Bạn hay ghép manh mối từ nhiều bảng để hiểu chuyện gì đã xảy ra. Chẳng hạn, bạn có thể nối thông tin giao hàng với đánh giá của khách theo mã đơn.', 'quiz-combine'],
+  ['data-sql', 'Bạn chú ý cách đếm và nguồn của từng con số. Báo cáo của bạn thường rõ đến mức người khác có thể dùng cùng dữ liệu để ra cùng kết quả.', 'quiz-sql'],
+  ['data-cleaner', 'Khi một con số trông sai, bạn thường lần về từng bước xử lý để tìm lỗi. Bạn dễ phát hiện những chuyện như một đơn bị đếm hai lần khi nối bảng.', 'quiz-cleaner'],
+  ['dream-memory', 'Bạn hay nhớ chuyện gì đã xảy ra quanh lúc số liệu thay đổi, như ngày đổi menu hay tuần thiếu dữ liệu. Nhờ vậy, bạn biết những giai đoạn nào có thể so trực tiếp.', 'quiz-history'],
+  ['dream-tears', 'Bạn hay chú ý đến những trường hợp số trung bình dễ che mất. Chẳng hạn, doanh thu cả quán có thể ổn trong khi riêng ca chiều bán chậm.', 'quiz-segment'],
+  ['dream-moon', 'Bạn thường chia một câu hỏi lớn thành vài phần có thể kiểm tra riêng. Khi một con số thay đổi, bạn nhìn xem phần nào đã đổi và phần nào vẫn ổn. Cách đó giúp bạn khoanh vùng nguyên nhân trước khi đi sâu vào chi tiết.', 'quiz-plan'],
+  ['data-excel', 'Bạn thích nhìn cùng một con số từ nhiều góc. Chẳng hạn, bạn có thể xem doanh thu theo khu vực rồi theo khung giờ để hiểu mức giảm tập trung ở đâu.', 'quiz-excel'],
+  ['dream-worries', 'Bạn hay đặt số liệu cạnh những gì đang diễn ra ngoài bảng, như kỳ nghỉ hoặc thay đổi ở cửa hàng. Điều đó giúp bạn hiểu vì sao hai giai đoạn có thể cho kết quả khác nhau.', 'quiz-context'],
+  ['dream-wish', 'Bạn thường bắt đầu từ câu hỏi có ích cho người dùng. Chẳng hạn, khi nhiều khách bỏ giỏ hàng, bạn tò mò nhất về bước nào khiến họ dừng lại.', 'quiz-discovery'],
 ]
 
 // Historical keys are accepted when reading an existing result or collectible.
 const legacyKeys = ['ESTJ','ESTP','ESFJ','ESFP','ENTJ','ENTP','ENFJ','ENFP','ISTJ','ISTP','ISFJ','ISFP','INTJ','INTP','INFJ','INFP']
-const findProfile = key => profiles.find(profile => profile[1] === key) ?? profiles[legacyKeys.indexOf(key)]
+const findProfile = key => profiles.find(profile => profile[0] === key) ?? profiles[legacyKeys.indexOf(key)]
 
 export function personalityBox(key) {
   const profile = findProfile(key)
-  return profile ? { name: profile[0], artwork: profile[3] ?? profile[1] } : null
+  const card = profile && blindBoxCatalog.find(item => item.id === profile[2])
+  return card ? { name: card.name, artwork: card.id } : null
 }
 
 export function presentPersonalityResult(result) {
@@ -108,7 +110,8 @@ export function presentPersonalityResult(result) {
   const legacy = !result.profileKey && !result.profile
   const profile = findProfile(result.profileKey ?? result.code)
   if (!profile) return base
-  const [title, key, description] = profile
+  const [key, description] = profile
+  const title = personalityBox(key).name
   return { ...base, profile: { title, description, reflection: personalityReflections[key] }, ...(legacy && { legacy: true }) }
 }
 
@@ -122,5 +125,5 @@ export function gradePersonality(answers) {
     const side = difference === 0 ? axisVotes[0] : Number(difference > 0)
     return profile * 2 + side
   }, 0)
-  return { mode: 'personality', profileKey: profiles[profileIndex][1], passed: true }
+  return { mode: 'personality', profileKey: profiles[profileIndex][0], passed: true }
 }

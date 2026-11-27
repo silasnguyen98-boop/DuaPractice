@@ -29,7 +29,7 @@ test('analysis profiles have distinct collectibles and work-style reflections', 
   assert.equal(balanced.profileKey, 'data-detective')
   assert.deepEqual(personalityBox('ENTP'), personalityBox(balanced.profileKey))
   assert.deepEqual(presentPersonalityResult({ ...balanced, profileKey: undefined, code: 'ENTP', profile: {} }), presentPersonalityResult(balanced))
-  assert.deepEqual(personalityBox('dream-moon'), { name: 'Dứa Vạch Đường', artwork: 'quiz-plan' })
+  assert.deepEqual(personalityBox('dream-moon'), { name: 'Người dẫn đường', artwork: 'quiz-plan' })
 })
 
 test('upgrading quiz questions keeps older results and resets only outdated drafts', t => {
@@ -139,6 +139,26 @@ test('quiz enrollment and drafts are private, and submissions cannot be changed 
     assert.equal(quiz.questions, undefined)
     assert.equal(quiz.giftRange, undefined)
   }
+  const guestQuizUrl = `${url}?guest=1`
+  const guestQuizResponse = await fetch(`${guestQuizUrl}&id=${sql.id}`)
+  assert.equal(guestQuizResponse.status, 200)
+  const { quiz: guestQuiz, enrollment: guestEnrollment } = await guestQuizResponse.json()
+  assert.deepEqual(Object.keys(guestQuiz.questions[0]).sort(), ['options', 'prompt'])
+  assert.equal(guestEnrollment.quizVersion, bank.get(sql.id).version)
+  const gradeGuest = (body, from = origin) => fetch(guestQuizUrl, {
+    method: 'POST', headers: { Origin: from, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  })
+  const guestAttempt = { id: sql.id, version: guestEnrollment.quizVersion, answers: sql.answers }
+  assert.equal((await gradeGuest(guestAttempt, 'https://outside.example')).status, 403)
+  assert.equal((await gradeGuest({ ...guestAttempt, answers: [0] })).status, 400)
+  const graded = await gradeGuest(guestAttempt)
+  assert.equal(graded.status, 200)
+  const guestResult = await graded.json()
+  assert.equal(guestResult.progress.result.correct, 5)
+  assert.equal(guestResult.progress.result.passed, true)
+  assert.equal(guestResult.progress.coinBox, null)
+  assert.equal(guestResult.awarded, 0)
+  assert.equal((await read()).catalog.find(item => item.id === sql.id).participantCount, 0)
   assert.equal((await readQuestions(sql.id)).status, 401)
   assert.equal((await readQuestions(sql.id, learner)).status, 403)
   assert.equal((await submit(sql, null)).status, 401)
@@ -212,7 +232,9 @@ test('quiz enrollment and drafts are private, and submissions cannot be changed 
   assert.equal(fitQuiz.questions.length, 20)
   for (const question of fitQuiz.questions) {
     assert.deepEqual(Object.keys(question).sort(), ['options', 'prompt'])
-    assert.deepEqual(question.options, ['1', '2', '3', '4', '5'])
+    assert.deepEqual(question.options, [
+      'Hoàn toàn không giống mình', 'Ít giống mình', 'Nửa giống, nửa không', 'Khá giống mình', 'Rất giống mình',
+    ])
   }
   const submitFit = (answers, session = learner) => submit({ id: 'da-fit', answers, revision: 0 }, session)
   assert.equal((await submitFit(Array(8).fill(3))).status, 400)
@@ -239,14 +261,38 @@ test('quiz enrollment and drafts are private, and submissions cannot be changed 
   assert.deepEqual(Object.keys(personalityQuiz.questions[0]).sort(), ['options', 'prompt'])
   assert.equal((await submit({ id: 'personality', answers: Array(12).fill(1), revision: 0 })).status, 400)
   const personality = await (await submit({ id: 'personality', answers: personalityAnswers(() => 1), revision: 0 })).json()
-  assert.equal(personality.progress.result.profile.title, 'Dứa Ươm Ý Tưởng')
+  assert.equal(personality.progress.result.profile.title, 'Người ươm ý tưởng')
   assert.deepEqual(Object.keys(personality.progress.result).sort(), ['mode', 'passed', 'profile'])
   assert.equal(personality.boxAwarded, true)
   assert.equal(personality.awarded, 0)
-  assert.deepEqual(personality.progress.box, { name: 'Dứa Ươm Ý Tưởng', artwork: 'quiz-discovery' })
+  assert.deepEqual(personality.progress.box, { name: 'Người ươm ý tưởng', artwork: 'quiz-discovery' })
   assert.equal((await submit({ id: 'personality', answers: personalityAnswers(() => 0), revision: 1 })).status, 409)
   assert.deepEqual((await read(learner)).progress.find(item => item.id === 'personality'), personality.progress)
+  assert.equal(personality.progress.boxClaimed, false)
+  const claim = { id: 'personality', action: 'claim-personality' }
+  assert.equal((await submit(claim, null)).status, 401)
+  assert.equal((await submit(claim, other)).status, 400)
+  const [firstClaim, secondClaim] = await Promise.all([submit(claim), submit(claim)])
+  assert.equal(firstClaim.status, 200)
+  assert.equal(secondClaim.status, 200)
+  assert.equal((await firstClaim.json()).progress.boxClaimed, true)
+  const [mascot] = store.shop.petBankSnapshot(learner.user).pets.filter(pet => pet.species === 'quiz-discovery')
+  assert.equal(mascot.name, 'Người ươm ý tưởng')
+  assert.equal(mascot.capacity, 30_000_000)
+  assert.equal(mascot.ratePerHour, .075)
+  assert.equal(mascot.cardIds.length, 1)
+  const depositedAt = Date.now()
+  store.shop.petBankAct(learner.user, { cardId: mascot.id, action: 'deposit', amount: 1000, requestId: 'quiz-mascot-deposit-001' }, depositedAt)
+  const account = store.shop.petBankSnapshot(learner.user, depositedAt + 3_600_000).accounts.find(pet => pet.cardId === mascot.id)
+  assert.equal(account.interest, 75)
   assert.equal((await read(learner)).progress.length, 3)
+
+  const guestPersonality = await (await gradeGuest({ id: 'personality', version: 2, answers: personalityAnswers(() => 0) })).json()
+  assert.equal(guestPersonality.progress.boxClaimed, false)
+  const imported = await submit({ ...claim, version: 2, answers: personalityAnswers(() => 0) }, other)
+  assert.equal(imported.status, 200)
+  assert.deepEqual((await imported.json()).progress.box, guestPersonality.progress.box)
+  assert.equal(store.shop.petBankSnapshot(other.user).pets.some(pet => pet.species === guestPersonality.progress.box.artwork), true)
 
   const id = 'sql-fundamentals'
   await enroll(id)

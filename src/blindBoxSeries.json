@@ -24,5 +24,10 @@
     "productId": "zodiac-reward",
     "common": { "capacity": 500000, "upgradeCapacity": 250000 },
     "secret": { "capacity": 10000000, "upgradeCapacity": 5000000 }
+  },
+  "personality": {
+    "rateNumerator": 30,
+    "common": { "capacity": 30000000, "upgradeCapacity": 0 },
+    "secret": { "capacity": 30000000, "upgradeCapacity": 0 }
   }
 }

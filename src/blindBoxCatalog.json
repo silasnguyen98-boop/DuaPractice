@@ -294,5 +294,197 @@
   {"id": "zodiac-sagittarius", "name": "Dứa Nhân Mã", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#9d5b6b", "chance": 8, "series": "zodiac", "symbol": "♐"},
   {"id": "zodiac-capricorn", "name": "Dứa Ma Kết", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#776353", "chance": 8, "series": "zodiac", "symbol": "♑"},
   {"id": "zodiac-aquarius", "name": "Dứa Bảo Bình", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#4c8393", "chance": 8, "series": "zodiac", "symbol": "♒"},
-  {"id": "zodiac-pisces", "name": "Dứa Song Ngư", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#685d9c", "chance": 8, "series": "zodiac", "symbol": "♓"}
+  {"id": "zodiac-pisces", "name": "Dứa Song Ngư", "subtitle": "Cung Hoàng Đạo", "color": "#eef1e8", "accent": "#685d9c", "chance": 8, "series": "zodiac", "symbol": "♓"},
+  {
+    "id": "quiz-dashboard",
+    "name": "Người điều phối",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#edddf7",
+    "accent": "#9a78b7",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-dashboard"
+  },
+  {
+    "id": "quiz-python",
+    "name": "Người thử nhanh",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#dce8fa",
+    "accent": "#5c84b4",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-python"
+  },
+  {
+    "id": "quiz-connect",
+    "name": "Người kết nối",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#fce2ee",
+    "accent": "#b86691",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-lime",
+    "artOutfit": {
+      "top": "outfit-data-studio",
+      "accessory": "outfit-data-headphones"
+    }
+  },
+  {
+    "id": "quiz-story",
+    "name": "Người kể chuyện",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#f8dce3",
+    "accent": "#b97e91",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-story"
+  },
+  {
+    "id": "quiz-oracle",
+    "name": "Người hoạch định",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#e6daf8",
+    "accent": "#9771be",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-oracle"
+  },
+  {
+    "id": "quiz-detective",
+    "name": "Người đặt câu hỏi",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#f3dfc5",
+    "accent": "#ad8558",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-detective"
+  },
+  {
+    "id": "quiz-present",
+    "name": "Người dẫn dắt",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#ffe7cd",
+    "accent": "#c27951",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-sky",
+    "artOutfit": {
+      "top": "outfit-data-lab",
+      "hair": "outfit-data-hair-chestnut"
+    }
+  },
+  {
+    "id": "quiz-combine",
+    "name": "Người xâu chuỗi",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#e5defb",
+    "accent": "#7965b5",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-lime",
+    "artOutfit": {
+      "top": "outfit-data-lab",
+      "accessory": "outfit-set-sql-accessory"
+    }
+  },
+  {
+    "id": "quiz-sql",
+    "name": "Người giữ chuẩn",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#dceee6",
+    "accent": "#548b76",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-sql"
+  },
+  {
+    "id": "quiz-cleaner",
+    "name": "Người gỡ rối",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#d6edf2",
+    "accent": "#6f9eaa",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-cleaner"
+  },
+  {
+    "id": "quiz-history",
+    "name": "Người lưu dấu",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#f7e7d5",
+    "accent": "#a47667",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-sky",
+    "artOutfit": {
+      "top": "outfit-data-field",
+      "hair": "outfit-data-hair-chestnut"
+    }
+  },
+  {
+    "id": "quiz-segment",
+    "name": "Người quan sát",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#dceff9",
+    "accent": "#548ba7",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-lime",
+    "artOutfit": {
+      "top": "outfit-set-excel-top",
+      "accessory": "outfit-set-cleaner-accessory"
+    }
+  },
+  {
+    "id": "quiz-plan",
+    "name": "Người dẫn đường",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#e0e7ff",
+    "accent": "#697ebf",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-lime",
+    "artOutfit": {
+      "top": "outfit-data-field",
+      "accessory": "outfit-data-cap"
+    }
+  },
+  {
+    "id": "quiz-excel",
+    "name": "Người tìm manh mối",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#dceecb",
+    "accent": "#7d9d5d",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-excel"
+  },
+  {
+    "id": "quiz-context",
+    "name": "Người đọc bối cảnh",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#eae1f6",
+    "accent": "#805e97",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-sky",
+    "artOutfit": {
+      "top": "outfit-data-studio",
+      "hair": "outfit-data-hair-silver"
+    }
+  },
+  {
+    "id": "quiz-discovery",
+    "name": "Người ươm ý tưởng",
+    "subtitle": "Mascot từ Quiz nhanh",
+    "color": "#e4f4df",
+    "accent": "#588b71",
+    "chance": 0,
+    "series": "personality",
+    "artSpecies": "data-starter-sky",
+    "artOutfit": {
+      "top": "outfit-set-story-top",
+      "hair": "outfit-data-hair-lilac"
+    }
+  }
 ]

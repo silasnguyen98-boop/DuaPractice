@@ -18,6 +18,12 @@ export function pickBlindBox(roll=randomInt(100),series='friends'){
  let upper=0
  const cards=blindBoxCatalog.filter(card=>(card.series??'friends')===series);if(cards.reduce((n,c)=>n+c.chance,0)!==100)throw Error('Invalid blind box series');return cards.find(card=>roll<(upper+=card.chance)).id
 }
+export const personalityMascotRequest = 'quiz:personality:reward'
+export function grantPersonalityMascot(db,userId,species,now=Date.now()){
+ db.prepare(`INSERT INTO blind_box_pulls(id,user_id,request_id,species,price,created_at,product_id,after_bank_merge)
+  VALUES(?,?,?,?,0,?,'personality-reward',1) ON CONFLICT(user_id,request_id) DO NOTHING`)
+  .run(randomUUID(),userId,personalityMascotRequest,species,now)
+}
 export function createBlindBox(db,{charge,companion,snapshot,fail}){
  db.exec(`CREATE TABLE IF NOT EXISTS blind_box_pulls(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,species TEXT NOT NULL,price INTEGER NOT NULL,created_at INTEGER NOT NULL,UNIQUE(user_id,request_id))`)
  db.exec(`CREATE TABLE IF NOT EXISTS starter_pets(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,id TEXT NOT NULL UNIQUE,created_at INTEGER NOT NULL)`)

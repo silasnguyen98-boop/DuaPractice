@@ -43,7 +43,7 @@ const palette=(card:Card)=>({'--bb-color':card.color,'--bb-accent':card.accent})
 function CollectibleCard({card,owned=0,concealed=false}:{card:Card;owned?:number;concealed?:boolean}){
  const rank=blindBoxRank(card.series)
  const series=seriesOf(card)
- const set=series==='zodiac'?{tag:'ZODIAC',name:'Cung Hoàng Đạo'}:sets[series]
+ const set=series==='zodiac'?{tag:'ZODIAC',name:'Cung Hoàng Đạo'}:series==='personality'?{tag:'QUIZ',name:'Quiz nhanh'}:sets[series]
  return <div data-card-rank={rank} className={`bb-card ${card.secret?'is-secret':''} ${concealed?'is-concealed':''}`} style={palette(card)}>
  <div className="bb-card-top">{rank&&<span className="bb-card-rank" aria-label={`Hạng ${rank}`}>{rank}</span>}<span>{card.secret?'✧ SECRET':`NO. 0${allCatalog.filter(c=>(c.series??'friends')===(card.series??'friends')).indexOf(card)+1}`}</span><span>{owned?`✓ ×${owned}`:set.tag}</span></div>
  <div className="bb-card-art"><span className="bb-card-orbit"/><span className="bb-card-spark bb-spark-a">✦</span><span className="bb-card-spark bb-spark-b">✧</span><CompanionArt species={card.id}/>{concealed&&<span className="bb-secret-question">?</span>}</div>

@@ -1,6 +1,12 @@
 import { personalityQuestions } from './quiz-personality.mjs'
 
-const scale = ['1', '2', '3', '4', '5']
+const scale = [
+  'Hoàn toàn không giống mình',
+  'Ít giống mình',
+  'Nửa giống, nửa không',
+  'Khá giống mình',
+  'Rất giống mình',
+]
 const fit = (prompt, reverse = false) => ({ prompt, options: scale, reverse })
 
 export const assessments = [
