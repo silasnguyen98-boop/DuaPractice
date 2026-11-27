@@ -21,6 +21,18 @@ Mở địa chỉ local mà Vite in ra trên terminal. Build production bằng `
 
 Chọn bài ở thanh bên, sửa code mẫu, rồi chọn **Chạy thử** hoặc **Kiểm tra bài**. Code và tiến độ được đồng bộ theo tài khoản lên auth service; bản nháp chưa đồng bộ được giữ trong local storage. Python được thực thi phía client bằng Pyodide; lần đầu chạy cần kết nối mạng để tải runtime từ jsDelivr.
 
+## Cập nhật ngân hàng DUA Quiz
+
+Các bài chấm điểm lấy câu hỏi từ SQLite của auth service. Hai bài tự đánh giá được quản lý trong mã nguồn. Dữ liệu mẫu chỉ được nạp cho những mã bài chưa có trong database. Dùng Node.js 24 như auth service để chạy lệnh xuất và nhập.
+
+```bash
+node server/quiz-bank-cli.mjs export ./data/auth.sqlite sql-fundamentals > quiz.json
+# Sửa quiz.json và tăng version, sau đó nhập lại
+node server/quiz-bank-cli.mjs import ./data/auth.sqlite quiz.json
+```
+
+Dùng đúng đường dẫn `AUTH_DATABASE_PATH` của auth service nếu đã cấu hình. Mỗi bộ cần 10 câu, mỗi câu có bốn lựa chọn, chỉ số `correct` từ 0 đến 3 và phần `explanation`. Câu hỏi có thể kèm `context` dạng `code` (trường `text`, tùy chọn `tables`), `table` (`columns`, `rows` và tùy chọn `title`) hoặc `chart` (`title`, `points` với `label` và `value`). Tệp nhập có thể chứa một bộ hoặc một mảng các bộ. Thay đổi có hiệu lực ngay cho lượt ghi danh mới, còn bài đang làm giữ phiên bản đã ghi danh.
+
 ## Bài học hiện có
 
 - Hàm và giá trị trả về

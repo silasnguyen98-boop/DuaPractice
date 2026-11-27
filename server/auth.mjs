@@ -1,3 +1,4 @@
+import { createQuiz } from './quiz.mjs'
 import {dailyUserMetrics, matchesDailyUserMetricsToken} from './daily-user-metrics.mjs'
 import {createMysqlDialectRunner,dialectLessons,runDialectPractice,validateDialectRequest} from './sql-dialect-runner.mjs'
 import {createSiteAnnouncement} from './site-announcement.mjs'
@@ -79,6 +80,7 @@ async function readJson(request, limit = 2048) {
   return JSON.parse(body || '{}')
 }
 export function createAuthServer({ origin, store, provider, configured = true, sessionDuration = 30 * 86400000, log = console, advancedRunner = createAdvancedRunner(), arena = createArena(store.db) }) {
+  const quiz = createQuiz(store.db)
   const petRoom=createPetRoom(store.db)
   const worldChat=createWorldChat(store.db)
   const petSocial=createPetSocial(store.db,{resolvePeer:petRoom.resolvePeer,notify:ids=>{try{worldChat.notifyPrivate(ids)}finally{petRoom.notifySocial(ids)}}})
@@ -113,6 +115,9 @@ export function createAuthServer({ origin, store, provider, configured = true, s
     const url = new URL(request.url, origin)
     const jar = cookies(request)
     try {
+      if (url.pathname === '/api/learning/quiz') {
+        return await quiz({ request, response, url, user: store.session(jar[sessionName]), origin, json, readJson })
+      }
       if (request.method === 'GET' && url.pathname === '/api/reports/daily-user-metrics') {
         const token = process.env.DAILY_USER_METRICS_TOKEN
         if (!token) return json(response, 404, { error: 'Report unavailable.' })

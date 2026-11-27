@@ -1,4 +1,4 @@
-export type LearningRoute = { memberId?:string; claimToken?:string; elearningCourse?: string; section: 'pet-room' | 'team-battle' | 'gifts' | 'events' | 'shop' | 'world' | 'arena' | 'member' | 'feedback' | 'missions' | 'claim' | 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'excel' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'data-storytelling' | 'business-thinking' | 'kpi-metrics' | 'cv-portfolio-da' | 'da-interview-intern' | 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'excel-functions' | 'python-excel' | 'sql-banking-fraud' | 'sql-banking-debt-collection' | 'sql-digital-banking' | 'sql-credit' | 'sql-retail-banking' | 'sql-product' | 'sql-marketing' | 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
+export type LearningRoute = { memberId?:string; claimToken?:string; elearningCourse?: string; section: 'pet-room' | 'team-battle' | 'gifts' | 'events' | 'shop' | 'world' | 'arena' | 'member' | 'feedback' | 'missions' | 'quiz' | 'claim' | 'garden' | 'elearning' | 'upgrade' | 'profile' | 'home' | 'resources' | 'leaderboard' | 'practice-library' | 'library' | 'my-learning' | 'knowledge' | 'practice' | 'certification' | 'roadmap' | 'community' | 'courses'; language: 'python' | 'sql' | 'power-bi' | 'ai' | 'excel' | 'google-sheets' | 'statistics' | 'da101' | 'machine-learning' | 'data-mindset' | 'data-driven' | 'growth-analytics'; guide?: string; theoryCourse?: 'data-storytelling' | 'business-thinking' | 'kpi-metrics' | 'cv-portfolio-da' | 'da-interview-intern' | 'product-analytics' | 'operations-analytics' | 'ecommerce-analytics' | 'banking-analytics' | 'financial-analytics' | 'data-driven-marketing' | 'domain-knowledge' | 'applied-math' | 'sql-advanced' | 'python-data-analyst' | 'python-intermediate' | 'python-data-analyst-intermediate' | 'python-data-analyst-advanced'; practiceCourse?: 'excel-functions' | 'python-excel' | 'sql-banking-fraud' | 'sql-banking-debt-collection' | 'sql-digital-banking' | 'sql-credit' | 'sql-retail-banking' | 'sql-product' | 'sql-marketing' | 'python-data-analyst' | 'python-thinking' | 'python-visualization' | 'sql-advanced' }
 export const defaultRoute: LearningRoute = { section: 'home', language: 'python' }
 
 
@@ -22,6 +22,7 @@ export function routePath(route: LearningRoute): string {
   if (section === 'member') return `/members/${normalized.memberId??''}`
   if (section === 'feedback') return '/community/feedback'
   if (section === 'missions') return '/missions'
+  if (section === 'quiz') return '/quiz'
   if (section === 'claim') return `/claim/${normalized.claimToken??''}`
   if (section === 'gifts') return '/gifts'
   if (section === 'upgrade') return '/upgrade'
@@ -89,7 +90,7 @@ export function parseRoute(pathname: string): LearningRoute {
   const guide = /^\/certification\/(python|sql|power-bi|ai|google-sheets|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics)\/guide\/(hackerrank-sql-advanced|hackerrank-sql|power-bi|tableau|datacamp|google-data|ibm|google-advanced)\/?$/.exec(pathname)
   if (guide) return normalizeRoute({ section: 'certification', language: guide[1] as LearningRoute['language'], guide: guide[2] })
   if (/^\/tiem-tra-dua\/?$/.test(pathname)) return { section: 'pet-room', language: 'python' }
-  const general = /^\/(pet-room|team-battle|gifts|events|shop|world|arena|garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
+  const general = /^\/(pet-room|team-battle|gifts|events|quiz|shop|world|arena|garden|upgrade|profile|resources|leaderboard|my-learning|roadmap|community|courses)\/?$/.exec(pathname)
   if (general) return { section: general[1] as LearningRoute['section'], language: 'python' }
   const match = /^\/(theory|practice|certification)(?:\/(python|sql|power-bi|ai|google-sheets|excel|statistics|da101|machine-learning|data-mindset|data-driven|growth-analytics))?\/?$/.exec(pathname)
   if (!match) return defaultRoute
