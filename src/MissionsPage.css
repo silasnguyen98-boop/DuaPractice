@@ -1,34 +1,135 @@
-.missions-hub{background:#f5f4e9}.missions-hub-main{box-sizing:border-box;max-width:1120px;margin:auto;padding:28px 26px 65px}.missions-hub-title{display:flex;align-items:center;gap:15px;margin-bottom:20px}.missions-hub-title h1{margin:0;font-size:30px;color:#5b422b}.missions-hub-title>span{padding:6px 10px;border:1px solid #c9ac75;border-bottom:3px solid #b18d56;border-radius:7px;background:#fff0c8;color:#85602c;font-size:10px;letter-spacing:1px;font-weight:750;transform:rotate(-2deg)}.missions-hub-tabs{display:flex;gap:10px;margin-bottom:23px}.missions-hub-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 20px;border:2px solid #c9b587;border-bottom:5px solid #b29a68;border-radius:10px;background:#f4e9cb;color:#7b6947;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.missions-hub-tabs button[aria-selected=true]{background:#ffdf86;color:#66471b;border-color:#ac8043;border-bottom-color:#86602d}.missions-hub-tabs button:focus-visible{outline:3px solid #a2be78;outline-offset:3px}.missions-hub-main .daily-shop{margin-top:0}.event-shop{border-color:#cbb17b;border-bottom-color:#af905c}.event-shop .daily-shop-awning{background:repeating-linear-gradient(90deg,#9e753f 0 48px,#f4d87a 48px 96px);border-bottom-color:#7d5c32}.event-shop .daily-shop-header{padding-bottom:25px}.event-shop-ticket{display:flex;align-items:center;gap:8px;margin-left:auto;padding:13px 17px;border:2px solid #c09b4f;border-bottom:4px solid #a98137;border-radius:10px;background:#ffe7a5;color:#936c21;font-size:17px;font-weight:800;transform:rotate(3deg)}.event-shop-list{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px;padding:0 25px 27px}.event-quest{display:flex;align-items:flex-start;gap:13px;padding:20px;border:2px solid #dfcc9e;border-bottom:5px solid #ccb580;border-radius:14px;background:#fffaf0;min-width:0;color:#57442d}.event-quest-icon{display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;border:1px solid #cfb576;border-radius:12px;background:#fff0be;color:#9b7331}.threads-quest .event-quest-icon{background:#e9eddb;border-color:#a6bc8a;color:#5e7951}.event-quest-body{flex:1;min-width:0}.event-quest-label{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:9px;letter-spacing:1px;font-weight:750;color:#94743d}.event-quest-label>span{font-weight:500;letter-spacing:0;font-size:11px;padding:4px 6px;background:#f1ead6;border-radius:5px}.event-quest h3{font-size:19px;line-height:1.4;margin:8px 0;color:inherit}.event-quest p{font-size:12px;line-height:1.85;margin:9px 0;color:#7f735b}.event-quest-reward{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#9b7227;font-size:18px;font-weight:800;margin:17px 0}.event-quest-reward small{font-size:10px;font-weight:500}.event-quest .event-quest-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border:1px solid #9d773e;border-bottom:4px solid #80592b;border-radius:8px;background:#ad8243;color:#fff9e8;text-decoration:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.event-quest .event-quest-action:disabled{opacity:.5;cursor:default}.event-quest details{font-size:11px;line-height:1.8;margin-top:15px;color:#796e55}.event-quest summary{cursor:pointer}.event-quest-status{padding:11px;border:1px solid #d4dfc4;border-radius:9px;background:#f1f6e9;font-size:12px;color:#586d47}.event-quest-status>strong,.event-quest-status>a{display:flex;align-items:center;gap:6px}.event-quest-status>a{color:inherit;margin:10px 0}.event-quest-status button{padding:7px 9px;border:1px solid #b4c79c;border-radius:6px;background:#fff;color:#5f7650;font:inherit;font-size:11px;cursor:pointer}.threads-mission-form label{display:block;font-size:12px;color:#6e644e}.threads-mission-form input[type=url]{box-sizing:border-box;width:100%;margin:7px 0 13px;padding:11px;border:1px solid #c7b48b;border-radius:7px;background:#fffdf7;color:#57442d;font:inherit;font-size:12px}.threads-mission-form .threads-mission-consent{display:flex;align-items:flex-start;gap:7px;line-height:1.8;margin-bottom:13px;font-size:11px}.threads-mission-consent input{margin-top:4px;flex-shrink:0;accent-color:#8f713c}.event-quest .event-quest-error,.event-quest .event-quest-rejected{color:#ad5b3b}
-@media(max-width:850px){.event-shop-list{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.missions-hub-main{padding:20px 12px 50px}.missions-hub-title h1{font-size:25px}.missions-hub-title{margin-bottom:17px}.missions-hub-tabs{gap:8px;margin-bottom:17px}.missions-hub-tabs button{flex:1;padding:10px 7px;font-size:12px;gap:5px;min-width:0}.missions-hub-tabs button svg{width:15px;flex-shrink:0}.event-shop-list{padding:0 15px 19px;gap:15px}.event-quest{padding:15px 12px;gap:10px}.event-quest-icon{width:32px;height:35px;border-radius:9px}.event-quest-icon svg{width:21px}.event-quest h3{font-size:17px}.event-shop-ticket{font-size:12px;padding:8px 11px}.event-shop .daily-shop-header>div{flex:1}.event-shop .daily-shop-header>img{width:58px;height:70px}.event-shop .daily-shop-header{flex-wrap:nowrap;gap:10px}.event-shop .daily-shop-header h2{font-size:20px}.event-quest-label{font-size:8px}}
-html[data-theme=dark] .missions-hub{background:#202b22}html[data-theme=dark] .missions-hub-title h1{color:#e7ebd7}html[data-theme=dark] .event-quest{background:#2d3328;border-color:#80704c;color:#eee5cd}html[data-theme=dark] .event-quest p,html[data-theme=dark] .event-quest details,html[data-theme=dark] .threads-mission-form label{color:#c9c2ad}html[data-theme=dark] .event-quest-label{color:#e0c487}html[data-theme=dark] .event-quest-label>span{background:#484332}html[data-theme=dark] .event-quest-reward{color:#ffe09b}html[data-theme=dark] .event-quest-status{background:#34442d;color:#e0e8d4;border-color:#74865a}html[data-theme=dark] .threads-mission-form input[type=url]{background:#222b21;color:#eee5cd;border-color:#8b7a53}
-.threads-quota-history{margin:13px 0;padding:11px 12px;border:1px solid #dac18c;border-radius:9px;background:#fff0c9;color:#79592d}.threads-quota-history>strong{display:block;font-size:12px;line-height:1.7}.event-quest .threads-quota-history>p{margin:3px 0 9px;font-size:10px;color:#8b734d}.threads-quota-history>div{display:flex;gap:7px;flex-wrap:wrap}.threads-quota-history>div>span{display:flex;gap:6px;align-items:center;padding:5px 7px;border:1px solid #e2d0a7;border-radius:5px;background:#fff9e7;font-size:10px}.threads-quota-history b{font-size:12px}.threads-recipients{margin-top:17px}.threads-recipients-toggle{display:flex;align-items:center;gap:7px;box-sizing:border-box;width:100%;padding:10px;border:1px solid #cfbc91;border-bottom:3px solid #b9a06d;border-radius:8px;background:#f7edcf;color:#7d633a;text-align:left;font:inherit;font-size:11px;line-height:1.7;cursor:pointer}.threads-recipients-toggle>svg{flex-shrink:0}.threads-recipients-toggle>span{flex:1}.threads-recipients-toggle .is-open{transform:rotate(180deg)}.threads-recipients section{margin-top:8px;padding:0 10px;border:1px solid #e0d2b2;border-radius:8px;background:#fffdf7}.threads-recipients ol{list-style:none;margin:0;padding:0;max-height:310px;overflow-y:auto;scrollbar-width:thin}.threads-recipients li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #eee5d0;min-width:0}.threads-recipients li:last-child{border-bottom:0}.threads-recipients li>.user-avatar{flex-shrink:0;width:30px;height:30px;font-size:12px}.threads-recipients li>div{flex:1;min-width:0}.threads-recipients li strong{display:block;font-size:12px;line-height:1.6;overflow-wrap:anywhere}.threads-recipients li small{display:block;font-size:9px;line-height:1.8;color:#8b7a5b}.threads-recipients li>svg{flex-shrink:0;color:#73915a}
-html[data-theme=dark] .threads-quota-history{background:#443b25;border-color:#8e784a;color:#f3daa0}html[data-theme=dark] .event-quest .threads-quota-history>p{color:#cab98f}html[data-theme=dark] .threads-quota-history>div>span{background:#302c20;border-color:#756341}html[data-theme=dark] .threads-recipients-toggle{background:#403a29;border-color:#857148;color:#e9d8ad}html[data-theme=dark] .threads-recipients section{background:#282d24;border-color:#756341}html[data-theme=dark] .threads-recipients li{border-color:#4f4d37}html[data-theme=dark] .threads-recipients li small{color:#c9c0a7}
+.missions-hub{
+ --mission-bg:#f5f5ea;--mission-paper:#fffef7;--mission-surface:#f7faed;--mission-ink:#244633;--mission-muted:#54664e;
+ --mission-accent:#356642;--mission-border:#d7dfc6;--mission-edge:#cbd5b7;--mission-tint:#e8f0da;--mission-error:#a13b2b;
+ --mission-gold-bg:#fff1ca;--mission-gold-ink:#76521f;--mission-gold-border:#e4cf90;
+ --mission-diamond-bg:#e8f3ec;--mission-diamond-border:#c2d8c8;--mission-diamond-edge:#a4c4b4;
+ background:var(--mission-bg);color:var(--mission-ink);
+}
+html[data-theme=dark] .missions-hub,html[data-navigation-theme=dark] .missions-hub{
+ --mission-bg:#202b22;--mission-paper:#28372a;--mission-surface:#2f4331;--mission-ink:#edf2db;--mission-muted:#bdc9ae;
+ --mission-accent:#cbe2ad;--mission-border:#465a42;--mission-edge:#3e553b;--mission-tint:#3b5038;--mission-error:#ffc0ad;
+ --mission-gold-bg:#473e27;--mission-gold-ink:#ffe2a2;--mission-gold-border:#786236;
+ --mission-diamond-bg:#2f4542;--mission-diamond-border:#4d6765;--mission-diamond-edge:#435e58;
+ color-scheme:dark;
+}
+.missions-hub-main{box-sizing:border-box;width:min(calc(100% - 48px),1040px);margin:0 auto;padding:28px 0 62px;font-family:Nunito,system-ui,sans-serif;color:var(--mission-ink)}
+.missions-hub-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.missions-hub-title h1{margin:0;color:var(--mission-ink);font-size:clamp(1.65rem,4.2vw,2.35rem);line-height:1.15;font-weight:950;letter-spacing:-.035em}
+.missions-shop-link{
+ display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--mission-border);border-radius:9px;
+ color:var(--mission-accent);font-size:.8rem;font-weight:800;text-decoration:none;
+}
+.missions-shop-link:hover{color:var(--mission-ink);background:var(--mission-tint)}
+.missions-hub-tabs{display:flex;flex-wrap:wrap;gap:5px 18px;margin-bottom:17px;border-bottom:1px solid var(--mission-border)}
+.missions-hub-tabs button{
+ position:relative;display:flex;align-items:center;gap:7px;min-height:43px;padding:9px 4px 11px;border:0;background:transparent;
+ color:var(--mission-muted);font:inherit;font-size:.89rem;font-weight:800;cursor:pointer;
+}
+.missions-hub-tabs button[aria-selected=true]{color:var(--mission-accent)}
+.missions-hub-tabs button[aria-selected=true]::after{
+ content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:4px 4px 0 0;background:var(--mission-accent);
+}
+.missions-hub-main :is(a,button,summary,input):focus-visible{outline:2px solid var(--mission-accent);outline-offset:3px}
 
-.missions-shop-link{display:inline-flex;align-items:center;gap:8px;background:#ffe5a0;color:#704721;border:2px solid #ae8048;border-radius:12px;padding:10px 15px;font-weight:750;text-decoration:none;box-shadow:0 3px 0 #9a713f}.missions-shop-link:hover{background:#ffda7a}.missions-shop-link:focus-visible{outline:3px solid #24876c;outline-offset:4px}
+.event-shop{display:grid;gap:16px}
+.event-hero{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,31%);align-items:center;
+ min-height:235px;overflow:hidden;padding:clamp(20px,4.5vw,50px);border:1px solid var(--mission-border);border-bottom:5px solid var(--mission-edge);
+ border-radius:22px;color:var(--mission-ink);background:linear-gradient(120deg,var(--mission-tint),var(--mission-paper) 68%,var(--mission-tint));
+}
+.event-hero-copy{position:relative;z-index:1;min-width:0}
+.event-hero .event-hero-label{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--mission-accent);font-weight:850;font-size:.87rem}
+.event-hero h2{max-width:21ch;margin:0;line-height:1.13;font-size:clamp(1.65rem,4vw,2.8rem);font-weight:950;letter-spacing:-.035em}
+.event-hero p{max-width:49ch;margin:10px 0 0;color:var(--mission-muted);line-height:1.55;font-size:.97rem}
+.event-hero-ticket,.event-quest-action{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border:1px solid #31593d;border-bottom-width:3px;
+ border-radius:9px;background:#386545;color:#fffdf0;text-decoration:none;font:inherit;font-size:.85rem;font-weight:850;cursor:pointer;
+}
+.event-hero-ticket{margin-top:17px}
+.event-hero-ticket:hover,.event-quest-action:not(:disabled):hover{background:#2a5338;color:#fff}
+.event-quest-action:disabled{opacity:.5;cursor:default}
+.event-hero-art{position:relative;isolation:isolate;display:grid;place-items:center;height:100%;min-width:0}
+.event-hero-art::before{
+ content:"";position:absolute;z-index:-1;width:min(94%,192px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ecf4c9,#cee1a2);
+ border:1px solid #b9cf95;box-shadow:0 0 0 8px #c3d99f45;
+}
+.event-hero-art>.pet-art{width:min(86%,182px);height:auto;filter:drop-shadow(0 5px 2px #20482927)}
+.event-art-star{position:absolute;top:8%;left:10%;width:25px;height:25px;color:var(--mission-accent)}
+.event-hero-art>span{
+ position:absolute;right:5%;bottom:5%;display:grid;place-items:center;width:49px;aspect-ratio:1;border-radius:13px;
+ color:#396043;background:#f8f5d9;border:1px solid #a8bc8f;border-bottom:3px solid #9cb583;transform:rotate(10deg);
+}
+.event-shop-message{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mission-error)}
+.event-shop-message p{margin:0}
 
-/* A quiet toolbar leaves the game styling to the mission cards. */
-.missions-hub .missions-hub-title{justify-content:space-between;gap:16px;margin-bottom:14px}
-.missions-hub .missions-hub-title h1{font-size:26px;line-height:1.3}
-.missions-hub .missions-shop-link{flex-shrink:0;gap:7px;padding:8px 11px;border:1px solid #d9cdb2;border-radius:8px;background:transparent;box-shadow:none;color:#806946;font-size:12px;font-weight:600}
-.missions-hub .missions-shop-link svg{width:16px;height:16px}
-.missions-hub .missions-shop-link:hover{background:#eee8d7;color:#604a2e}
-.missions-hub .missions-hub-tabs{gap:22px;margin-bottom:22px;border-bottom:1px solid #dedbc9}
-.missions-hub .missions-hub-tabs button{position:relative;flex:none;min-height:43px;gap:7px;padding:10px 1px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#8c8a77;font-size:13px;font-weight:600}
-.missions-hub .missions-hub-tabs button svg{width:16px;height:16px}
-.missions-hub .missions-hub-tabs button[aria-selected=true]{background:transparent;color:#426c46}
-.missions-hub .missions-hub-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:#63835a}
-@media(max-width:600px){.missions-hub .missions-hub-title h1{font-size:23px}.missions-hub .missions-hub-title{gap:10px;margin-bottom:10px}.missions-hub .missions-hub-tabs{gap:20px;margin-bottom:18px}.missions-hub .missions-hub-tabs button{font-size:12px;gap:6px}.missions-hub .missions-shop-link{font-size:11px;padding:7px 9px}}
-html[data-theme=dark] .missions-hub .missions-shop-link{border-color:#5c624b;color:#d2c39d}
-html[data-theme=dark] .missions-hub .missions-shop-link:hover{background:#343d2c}
-html[data-theme=dark] .missions-hub .missions-hub-tabs{border-color:#4b5743}
-html[data-theme=dark] .missions-hub .missions-hub-tabs button{color:#a7af98}
-html[data-theme=dark] .missions-hub .missions-hub-tabs button[aria-selected=true]{color:#d3e1b7}
-html[data-theme=dark] .missions-hub .missions-hub-tabs button[aria-selected=true]::after{background:#a7c083}
+.event-quest,.event-shop .threads-proof{
+ box-sizing:border-box;padding:clamp(15px,3vw,28px);border:1px solid var(--mission-border);border-bottom:4px solid var(--mission-edge);
+ border-radius:16px;background:var(--mission-paper);color:var(--mission-ink);
+}
+.event-quest{scroll-margin-block:90px}
+.event-quest-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.event-quest h3{margin:0;font-size:1.35rem;font-weight:900;line-height:1.25}
+.event-quest-heading>span{
+ padding:5px 9px;border-radius:7px;background:var(--mission-tint);color:var(--mission-accent);font-size:.8rem;font-weight:800;
+}
+.event-quest p,.event-quest details{font-size:.88rem;line-height:1.6;color:var(--mission-muted)}
+.event-quest p{margin:6px 0 8px}
+.event-quest :is(h4,h5){margin:0;color:var(--mission-ink);font-size:.96rem;font-weight:850}
+.threads-how-to{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0;padding:0;list-style:none}
+.threads-how-to>li{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--mission-border);border-radius:11px;background:var(--mission-surface)}
+.threads-how-to>li>span{
+ display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:7px;background:var(--mission-tint);color:var(--mission-accent);font-size:.81rem;font-weight:900;
+}
+.threads-how-to p{font-size:.85rem}
+.threads-how-to a,.event-quest-status>a{display:inline-flex;align-items:center;gap:5px;color:var(--mission-accent);font-size:.85rem;font-weight:800;text-underline-offset:3px}
+.threads-submit-area{border-top:1px solid var(--mission-border);padding-top:15px;margin:18px 0 14px}
+.event-quest-status{padding:12px 14px;border:1px solid var(--mission-border);border-radius:10px;background:var(--mission-tint);color:var(--mission-ink)}
+.event-quest-status>strong{display:flex;gap:6px;align-items:center}
+.event-quest-status button{
+ margin-left:10px;padding:5px 9px;border:1px solid var(--mission-border);border-radius:6px;background:var(--mission-paper);color:var(--mission-accent);
+ font:inherit;font-size:.8rem;cursor:pointer;
+}
+.threads-mission-form{display:grid;gap:10px;max-width:620px}
+.threads-mission-form label{display:grid;gap:5px;font-size:.87rem;color:var(--mission-ink);font-weight:750}
+.threads-mission-form input[type=url]{
+ box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--mission-border);border-radius:8px;
+ background:var(--mission-surface);color:var(--mission-ink);font:inherit;font-weight:500;
+}
+.threads-mission-form .threads-mission-consent{display:flex;align-items:flex-start;gap:7px;color:var(--mission-muted);font-weight:500}
+.threads-mission-consent input{accent-color:#386545;margin-top:4px;flex-shrink:0}
+.threads-mission-form button{justify-self:start}
+.threads-mission-form small{color:var(--mission-muted)}
+.event-quest :is(.event-quest-error,.event-quest-rejected){color:var(--mission-error)}
+.threads-gift-terms summary{cursor:pointer;color:var(--mission-accent);font-weight:800}
+.event-shop .threads-proof{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px}
+.event-shop .threads-proof-count strong{color:var(--mission-ink);font-size:1.14rem}
+.event-shop .threads-proof-count span,.event-shop .threads-proof li small,.event-shop .threads-proof-names{color:var(--mission-muted)}
+.event-shop .threads-proof-faces{grid-column:2;grid-row:1/3;flex-wrap:wrap;row-gap:5px;margin:0}
+.event-shop .threads-proof details{grid-column:1/-1;margin:0}
+.event-shop .threads-proof ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
 
-/* Explain participation before asking for a post link. */
-.event-shop .daily-shop-header>div>p{font-size:13px;line-height:1.8;color:#8a8d70;max-width:560px;margin:10px 0 0}.event-shop .daily-shop-header h2{font-size:27px;line-height:1.35}.event-shop .event-shop-ticket{font-size:12px;white-space:nowrap;gap:7px}.event-shop-list{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.event-shop .threads-quest{padding:26px}.event-shop .threads-quest h3{font-size:23px;letter-spacing:-.4px;line-height:1.4;margin:12px 0}.event-shop .threads-gift-description{font-size:13px;line-height:1.9;margin-bottom:22px}.threads-how-to{list-style:none;padding:0;margin:24px 0;display:grid;gap:22px}.threads-how-to>li{display:flex;align-items:flex-start;gap:13px}.threads-how-to>li>span{display:grid;place-items:center;flex-shrink:0;width:29px;height:29px;border:1px solid #c6b07e;border-bottom:3px solid #b39a64;border-radius:9px;background:#f8edcf;color:#846a36;font-size:13px;font-weight:750}.threads-how-to>li>div{min-width:0}.threads-how-to h4,.threads-submit-area h4{margin:0;font-size:15px;line-height:1.6;color:#5d6345}.event-quest .threads-how-to p{font-size:12px;line-height:1.9;margin:5px 0 0;color:#8a8e75}.threads-how-to a{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:12px;font-weight:650;color:#65804d;text-underline-offset:3px}.threads-submit-area{margin:24px 0 18px;padding-top:22px;border-top:1px solid #e6ddc4}.threads-submit-area>p{font-size:12px}.threads-mission-form>h4{margin:0 0 15px}.threads-mission-form>small{display:block;font-size:10px;color:#939680;line-height:1.8}.threads-gift-terms{font-size:11px;line-height:1.9;color:#8b8d77}.threads-gift-terms summary{cursor:pointer;color:#748164}.event-quest .threads-gift-terms p{font-size:11px}.event-shop .threads-proof-card .threads-proof{padding:24px}.event-shop .threads-proof-card .threads-proof-count strong{font-size:21px}@media(max-width:850px){.event-shop-list{grid-template-columns:minmax(0,1fr)}.event-shop .daily-shop-header h2{font-size:24px}.event-shop .event-shop-ticket{display:none}.event-shop .daily-shop-header>div>p{font-size:12px}.event-shop .threads-quest{padding:23px}.event-shop .threads-quest h3{font-size:22px}}@media(max-width:600px){.event-shop .daily-shop-header h2{font-size:22px}.event-shop .daily-shop-header>img{width:52px}.event-shop .threads-quest{padding:20px 17px}.threads-how-to{gap:20px}.threads-how-to>li{gap:10px}.event-shop .threads-proof-card .threads-proof{padding:20px 17px}.event-shop .threads-proof-card .threads-proof-count strong{font-size:20px}}
-.event-shop-list.threads-no-recipients{grid-template-columns:minmax(0,1fr)}.threads-no-recipients .threads-quest .event-quest-body{max-width:720px;margin-inline:auto}
-
-.threads-community-spotlight{margin:0 25px 25px}.threads-community-spotlight .threads-proof{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;padding:24px 26px;border:1px solid #cbd9af;border-bottom:4px solid #a8bc85;background:linear-gradient(110deg,#edf4df,#f8faef);border-radius:16px}.threads-community-spotlight .threads-proof-count strong{font-size:28px;color:#4b713b}.threads-community-spotlight .threads-proof-count span{font-size:12px;line-height:1.8;max-width:420px}.threads-community-spotlight .threads-proof-faces{grid-column:2;grid-row:1/3;margin:0;padding-left:10px}.threads-community-spotlight .threads-proof-faces>.user-avatar{width:46px;height:46px;margin-left:-10px;border-color:#f3f7e8}.threads-community-spotlight .threads-proof-names{grid-column:1;margin:0;font-size:12px}.threads-community-spotlight .threads-proof details{grid-column:1/-1;margin-top:0;padding-top:13px;border-top:1px solid #d7e2c6}.threads-community-spotlight .threads-proof summary{font-size:12px}.threads-community-spotlight .threads-proof ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.event-shop .daily-shop-header>div>p{max-width:660px}.event-shop .threads-no-recipients .threads-quest{width:100%}@media(max-width:850px){.threads-community-spotlight .threads-proof{grid-template-columns:minmax(0,1fr);gap:12px}.threads-community-spotlight .threads-proof-faces{grid-column:1;grid-row:auto}.threads-community-spotlight .threads-proof-count strong{font-size:25px}}@media(max-width:600px){.threads-community-spotlight{margin:0 15px 20px}.threads-community-spotlight .threads-proof{padding:20px 17px}.threads-community-spotlight .threads-proof-count strong{font-size:23px}.threads-community-spotlight .threads-proof-count span{font-size:11px}.threads-community-spotlight .threads-proof-faces>.user-avatar{width:38px;height:38px;margin-left:-8px}.threads-community-spotlight .threads-proof ol{grid-template-columns:1fr}.threads-community-spotlight .threads-proof-names{font-size:11px}}html[data-theme=dark] .threads-community-spotlight .threads-proof{background:#293828}html[data-theme=dark] .threads-community-spotlight .threads-proof-count strong{color:#dceac6}
-.threads-community-spotlight .threads-proof-faces{flex-wrap:wrap;row-gap:5px}
+@media(max-width:760px){
+ .threads-how-to{grid-template-columns:minmax(0,1fr);gap:7px}
+ .threads-how-to>li{padding:9px}
+ .threads-how-to p{margin:4px 0}
+}
+@media(max-width:560px){
+ .missions-hub-main{width:calc(100% - 24px);padding-top:19px}
+ .missions-hub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:12px}
+ .missions-hub-tabs button{justify-content:center;font-size:.76rem;gap:4px;padding-inline:0;white-space:nowrap}
+ .missions-hub-tabs button svg{width:15px}
+ .missions-shop-link{font-size:.72rem;padding:6px 8px}
+ .missions-shop-link svg{width:15px}
+ .event-hero{grid-template-columns:minmax(0,1fr) 85px;min-height:164px;gap:4px;padding:17px 14px;border-radius:15px}
+ .event-hero .event-hero-label{font-size:.75rem;gap:6px;margin-bottom:7px}
+ .event-hero p{font-size:.82rem;margin-top:7px}
+ .event-hero-ticket{margin-top:11px;padding:6px 8px;font-size:.76rem}
+ .event-hero-ticket svg,.event-art-star{width:16px;height:16px}
+ .event-hero-art>.pet-art{width:100%}
+ .event-hero-art>span{width:27px;border-radius:7px;right:0;bottom:15%}
+ .event-hero-art>span svg{width:16px}
+ .event-art-star{top:18%;left:0}
+ .event-shop .threads-proof{grid-template-columns:minmax(0,1fr)}
+ .event-shop .threads-proof-faces{grid-column:1;grid-row:auto}
+ .event-shop .threads-proof ol{grid-template-columns:minmax(0,1fr)}
+}

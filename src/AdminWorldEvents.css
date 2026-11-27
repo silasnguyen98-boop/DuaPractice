@@ -1,1 +1,7 @@
 .admin-world-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,1fr);gap:28px}.admin-world-form{display:grid;gap:14px;align-content:start}.admin-world-form label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-weight:600}.admin-world-form input:not([type=checkbox]),.admin-world-form select,.admin-world-form textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #b8c9b2;border-radius:9px;background:#fff;color:#294e39;font:inherit}.admin-world-form>svg{width:150px;height:125px}.admin-world-form button,.admin-world-entry button{padding:9px 15px;border:1px solid #849c75;border-radius:8px;background:#eef5e7;color:#285238;cursor:pointer}.admin-world-entry{padding:16px;border:1px solid #c7d5bd;border-radius:12px;margin-bottom:12px}.admin-world-entry small{line-height:1.7}.admin-world-entry h3{margin-top:0}@media(max-width:760px){.admin-world-grid{grid-template-columns:1fr}}
+
+.admin-world-preview{margin-bottom:20px}
+.admin-world-preview>.events-shell{min-height:0;max-width:360px;background:none}
+.admin-world-form>small{color:#4c654e}
+.admin-world-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-world-entry h4{margin:0}

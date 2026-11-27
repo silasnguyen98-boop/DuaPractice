@@ -27,7 +27,7 @@ const features = [
   { id:'team-battles', title:'Đấu đội Dưa & Dừa', description:'Mở trận đấu XP theo đội và quản lý quỹ thưởng từng trận.', icon:Users },
   { id: 'lesson-feedback', title: 'Phản hồi bài học', description: 'Xem đánh giá sao và xử lý góp ý của từng bài tự học.', icon: BookOpen },
   { id: 'lesson-content', title: 'Nội dung tự học', description: 'Chỉnh sửa nội dung từng bài học của các lớp tự học.', icon: BookOpen },
-  { id: 'world-events', title: 'Sự kiện bản đồ', description: 'Tạo sự kiện, chọn trang trí và hẹn lịch hiển thị trên bản đồ.', icon: Bell },
+  { id: 'world-events', title: 'Sự kiện', description: 'Tạo sự kiện, chọn mẫu thẻ và hẹn lịch hiển thị trên Thế giới Dứa.', icon: Bell },
   { id: 'overview', title: 'Tổng quan', description: 'Theo dõi lớp học, học viên và các yêu cầu cần xử lý.', icon: LayoutDashboard },
   { id: 'courses', title: 'Lớp học', description: 'Quản lý thông tin, minh họa, học phí và quyền vào học của tất cả lớp.', icon: BookOpen },
   { id: 'pending', title: 'Chờ duyệt', description: 'Xử lý yêu cầu ghi danh đang chờ từ tất cả lớp học.', icon: GraduationCap },

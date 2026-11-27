@@ -116,7 +116,17 @@ export function createAuthServer({ origin, store, provider, configured = true, s
     const jar = cookies(request)
     try {
       if (url.pathname === '/api/learning/quiz') {
-        return await quiz({ request, response, url, user: store.session(jar[sessionName]), origin, json, readJson })
+        return await quiz.handle({ request, response, url, user: store.session(jar[sessionName]), origin, json, readJson })
+      }
+      if (request.method === 'GET' && url.pathname === '/api/learning/home') {
+        const user = store.session(jar[sessionName])
+        if (!user) return json(response,401,{error:'Vui lòng đăng nhập để xem tổng quan học tập.'})
+        const {complete,total,missions,bundle} = store.dailyMissions.view(user.id)
+        return json(response,200,{
+          ...store.homeLearningOverview(user),
+          quizzes:quiz.summary(user.id),
+          daily:{complete,total,missions:missions.map(({id,title,complete,claimed,tier})=>({id,title,complete,claimed,tier})),diamondReady:bundle.complete&&!bundle.claimed&&user.role!=='admin'},
+        })
       }
       if (request.method === 'GET' && url.pathname === '/api/reports/daily-user-metrics') {
         const token = process.env.DAILY_USER_METRICS_TOKEN

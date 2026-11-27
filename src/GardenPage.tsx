@@ -4,7 +4,6 @@ import ShopPopup from './ShopPopup'
 import GardenTravelDock from './GardenTravelDock'
 import GardenCompanion from './GardenCompanion'
 import {formatDua} from './duaCurrency.mjs'
-import DailyGardenVisit from './DailyGardenVisit'
 import GardenSaleEffect,{type GardenSaleReward} from './GardenSaleEffect'
 import GardenWorldSelector from './GardenWorldSelector'
 import './GardenWorlds.css'
@@ -188,7 +187,7 @@ function GardenSession({name,image,onTravel,route}:{name:string;image?:string|nu
   <GameResource kind="coins" value={garden.coins} action="Mở cửa hàng" onClick={()=>openShop()}/>
   <GameResource kind="water" value={garden.water} action="Cách nhận thêm" onClick={()=>setGuideOpen(true)}/>
   <GameResource kind="fertilizer" value={garden.fertilizer} action="Cách nhận thêm" onClick={()=>setGuideOpen(true)}/>
- </>}/><DailyGardenVisit/><div className="garden-explore-shell"> <header className="garden-play-hud">
+ </>}/><div className="garden-explore-shell"> <header className="garden-play-hud">
   <section className="garden-player-hud" aria-label="Người chơi và khu vườn"><button className="garden-player-card" onClick={()=>setKeeperOpen('journal')} aria-label="Cấp độ và nhật ký khu vườn"><span className="garden-player-avatar"><UserAvatar image={image} name={name}/></span><span className="garden-player-summary"><span className="garden-player-identity"><strong>{name}</strong><b>Lv. {progress.level}</b></span><progress value={progress.current} max={progress.required} aria-label="Tiến độ lên cấp"/><small>{progress.current}/{progress.required} XP</small></span></button>{garden&&<button className="garden-hud-world" onClick={()=>{setError('');setWorldsOpen(true)}} aria-label={`Chọn khu vườn · ${currentWorld.name}`} aria-haspopup="dialog"><Sprout size={14}/><span>{currentWorld.name}</span><ChevronRight size={14}/></button>}</section>
   <nav className="garden-play-menu" aria-label="Tiện ích khu vườn">{garden?.welcomeGift==='pending'&&<button onClick={()=>{setError('');setWelcomeGiftMode('open')}} aria-label="Nhận quà chào mừng" title="Quà chào mừng chưa nhận"><Gift/></button>}<button onClick={()=>setInventoryOpen(true)} aria-label="Mở kho đồ"><Backpack/></button><button onClick={()=>openShop()} aria-label="Mở tiệm hạt và trang trí"><Store/></button><button onClick={()=>setGuideOpen(true)} aria-label="Mở hướng dẫn chơi"><HelpCircle/></button></nav>
  </header><div ref={viewport} className="garden-world-viewport" role="region" aria-label="Khu vườn. Bật Dạo vườn để di chuyển pet; chế độ chăm vườn giữ pet đứng yên và cho phép kéo xem vườn." tabIndex={0}><div className="garden-world-canvas"><main className={`garden-main garden-clean-world garden-chibi-world garden-reference-world${currentWorld.id!=='meadow'?' garden-'+currentWorld.id+'-world':''}`}>

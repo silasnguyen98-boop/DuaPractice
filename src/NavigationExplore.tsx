@@ -11,11 +11,9 @@ type Section=LearningRoute['section']
 type Group='learning'|'account'
 type Item={section?:Section;href:string;title:string;description:string;art:MenuArtKind;activeSections?:Section[]}
 const groups:Record<Group,{label:string;description?:string;icon:LucideIcon;sections:Section[];items:Item[]}>= {
- learning:{label:'Học thêm',description:'Video, tài liệu, sự kiện và đố vui',icon:Compass,sections:['elearning','resources','events','arena'],items:[
+ learning:{label:'Học thêm',description:'Video, tài liệu và đố vui',icon:Compass,sections:['elearning','resources','arena'],items:[
   {section:'elearning',href:'/elearning',title:'E-learning',description:'Học qua video theo nhịp của bạn',art:'elearning'},
   {section:'resources',href:'/resources',title:'Tài nguyên',description:'Dataset, tài liệu và công cụ',art:'resources'},
-
-  {section:'events',href:'/events',title:'Sự kiện',description:'Workshop và hoạt động cùng DUA Edu',art:'events'},
   {section:'arena',href:'/arena',title:'Đố vui',description:'Thử sức tại đấu trường tri thức',art:'arena'},
  ]},
  account:{label:'Thêm',icon:Ellipsis,sections:[],items:[]},

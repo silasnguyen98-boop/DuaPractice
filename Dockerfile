@@ -21,7 +21,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && mkdir /data && chown node:node /data
 COPY server ./server
 COPY shared ./shared
-COPY src/sqlDialectLessons.json src/lessonFeedbackChoices.json src/blindBoxSeries.json src/blindBoxCatalog.json src/duaStarterCatalog.json src/gardenCatalog.json src/duaPrices.json src/duaCurrency.mjs src/monthlyAttendanceRewards.mjs src/gardenBulk.mjs src/lessonDuaRewards.json src/dailyMissionRewards.json ./src/
+COPY src/sqlDialectLessons.json src/lessonFeedbackChoices.json src/blindBoxSeries.json src/blindBoxCatalog.json src/duaStarterCatalog.json src/gardenCatalog.json src/duaPrices.json src/duaCurrency.mjs src/monthlyAttendanceRewards.mjs src/gardenBulk.mjs src/lessonDuaRewards.json ./src/
 COPY src/courseSummaries.json src/experienceRules.json src/experienceCurve.mjs src/courseMembership.mjs ./src/
 USER node
 ENV PORT=3001 AUTH_DATABASE_PATH=/data/auth.sqlite

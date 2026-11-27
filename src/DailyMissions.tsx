@@ -1,67 +1,209 @@
-import dailyMissionRewards from './dailyMissionRewards.json'
 import {formatDua} from './duaCurrency.mjs'
 import {useCallback,useEffect,useRef,useState} from 'react'
-import {ArrowRight,BookOpen,Check,Code2,Coins,Gift,LockKeyhole,RefreshCw,Sparkles,Sprout,Zap} from 'lucide-react'
+import {
+ ArrowRight,BookOpen,Check,Clock3,Code2,Coins,ExternalLink,Gem,GraduationCap,LockKeyhole,
+ MessageCircle,RefreshCw,ScrollText,Send,Sparkles,Sprout,Target,X,Zap,
+} from 'lucide-react'
 import {useAuth} from './authState'
+import CompanionArt from './CompanionArt'
 import './DailyMissions.css'
-type Mission={id:'theory'|'practice'|'xp'|'garden';title:string;description:string;progress:number;target:number;href:string;reward:number;complete:boolean;claimed:boolean}
-type Missions={day:string;serverTime:number;endsAt:number;eligible:boolean;missions:Mission[];complete:number;total:number;bundle:{reward:number;complete:boolean;claimed:boolean};awarded?:number}
-const number=formatDua
-const icons={theory:BookOpen,practice:Code2,xp:Zap,garden:Sprout}
+
+const api='/api/learning/daily-missions'
+const icons={teacher:GraduationCap,theory:BookOpen,practice:Code2,xp:Zap,garden:Sprout,quiz:Target,threads:MessageCircle}
+const chestNames={silver:'Rương bạc',gold:'Rương vàng',diamond:'Rương kim cương'}
+type Tier=keyof typeof chestNames
+type Chest={tier:Tier;complete:boolean;claimed:boolean;amount?:number}
+type Mission=Chest&{id:keyof typeof icons;title:string;description:string;progress:number;target:number;href?:string}
+type Thread={status:'pending'|'approved'|'rejected';postUrl:string;note:string}
+type Carryover={day:string;id:'threads'|'bundle';tier:Tier}
+type Missions={
+ day:string;serverTime:number;endsAt:number;eligible:boolean;missions:Mission[];complete:number;total:number;
+ bundle:Chest;thread:Thread|null;carryover:Carryover[];awarded?:number
+}
+
+function ChestArt({tier,open=false}:{tier:Tier;open?:boolean}){
+ return <span className="mission-chest-art" data-tier={tier} data-open={open||undefined} aria-hidden="true">
+  <span className="mission-chest-glow"/><span className="mission-chest-base"/><span className="mission-chest-lid"/>
+  <span className="mission-chest-lock">{tier==='diamond'?<Gem/>:<span/>}</span>
+  <Sparkles className="mission-chest-sparkles"/>
+ </span>
+}
+
+function BoardHero({clock,children}:{clock?:string;children?:React.ReactNode}){
+ return <header className="mission-board-hero">
+  <div className="mission-board-copy">
+   <p className="mission-board-label"><ScrollText size={17}/> Nhiệm vụ hằng ngày</p>
+   <h2 id="daily-board-title">Hành trình hôm nay</h2>
+   <p>Mỗi nhiệm vụ mở một rương. Hoàn thành cả bảy để mở rương kim cương.</p>
+   {clock&&<p className="mission-board-clock"><Clock3 size={16}/> Làm mới sau <strong>{clock}</strong></p>}
+   {children}
+  </div>
+  <div className="mission-board-illustration" aria-hidden="true">
+   <Sparkles className="mission-hero-star"/><CompanionArt species="data-starter-lime" outfit={{top:'outfit-data-field',accessory:'outfit-data-cap'}} animated={false}/>
+   <ChestArt tier="gold"/>
+  </div>
+ </header>
+}
+
 export default function DailyMissions(){
  const {user,loading,requestLogin}=useAuth()
- if(loading)return null
- if(!user)return <section className="daily-shop daily-shop-guest" id="daily-missions"><div><span className="daily-shop-kicker">TIỆM DỨA · NHIỆM VỤ MỖI NGÀY</span><h2>Làm việc nhỏ, rinh quà to!</h2><p>4 nhiệm vụ, thưởng từng món. Hoàn thành hết để mở thêm gói {number(dailyMissionRewards.bundle)} DUA.</p></div><button onClick={()=>requestLogin()}>Đăng nhập nhận nhiệm vụ<ArrowRight size={17}/></button></section>
+ if(loading)return <p role="status" className="mission-board-message">Đang tải nhiệm vụ…</p>
+ if(!user)return <section className="mission-board" id="daily-missions" aria-labelledby="daily-board-title">
+  <BoardHero><button className="mission-board-action" onClick={()=>requestLogin()}>Đăng nhập để bắt đầu <ArrowRight size={17}/></button></BoardHero>
+ </section>
  return <MissionSession key={user.id}/>
 }
+
 function MissionSession(){
- const [data,setData]=useState<Missions|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(''),[reward,setReward]=useState(0),[now,setNow]=useState(()=>Date.now()),[offset,setOffset]=useState(0)
+ const [data,setData]=useState<Missions|null>(null)
+ const [error,setError]=useState(''),[busy,setBusy]=useState('')
+ const [reward,setReward]=useState<{amount:number;tier:Tier}|null>(null)
+ const [now,setNow]=useState(()=>Date.now()),[offset,setOffset]=useState(0)
+ const [postUrl,setPostUrl]=useState(''),[accepted,setAccepted]=useState(false),[threadError,setThreadError]=useState('')
  const alive=useRef(true),sequence=useRef(0),inFlight=useRef(false)
+ const popup=useRef<HTMLDialogElement>(null)
+ const followedLink=useRef(false)
+ const acceptData=useCallback((body:Missions)=>{
+  setData(body);setOffset(body.serverTime-Date.now());setNow(body.serverTime)
+ },[])
+
  const load=useCallback(async()=>{
   if(inFlight.current)return
   const version=++sequence.current
   try{
-   const response=await fetch('/api/learning/daily-missions',{cache:'no-store'})
+   const response=await fetch(api,{cache:'no-store'})
    const body=await response.json()
-   if(!response.ok)throw Error(body.error||'Chưa mở được quầy nhiệm vụ.')
-   if(alive.current&&version===sequence.current){setData(body);setError('');setOffset(body.serverTime-Date.now());setNow(body.serverTime)}
-  }catch(e){if(alive.current&&version===sequence.current)setError(e instanceof Error?e.message:'Chưa mở được quầy nhiệm vụ.')}
- },[])
+   if(!response.ok)throw Error(body.error||'Chưa tải được bảng nhiệm vụ.')
+   if(alive.current&&version===sequence.current){acceptData(body);setError('')}
+  }catch(reason){if(alive.current&&version===sequence.current)setError(reason instanceof Error?reason.message:'Chưa tải được bảng nhiệm vụ.')}
+ },[acceptData])
+
  useEffect(()=>{
   alive.current=true;void load()
   const update=()=>{if(!document.hidden)void load()}
-  window.addEventListener('focus',update);window.addEventListener('datalab-progress-saved',update);window.addEventListener('datalab-daily-missions-changed',update);document.addEventListener('visibilitychange',update)
+  window.addEventListener('focus',update)
+  window.addEventListener('datalab-progress-saved',update)
+  document.addEventListener('visibilitychange',update)
   const timer=setInterval(update,30000)
-  return()=>{alive.current=false;++sequence.current;clearInterval(timer);window.removeEventListener('focus',update);window.removeEventListener('datalab-progress-saved',update);window.removeEventListener('datalab-daily-missions-changed',update);document.removeEventListener('visibilitychange',update)}
+  return()=>{alive.current=false;++sequence.current;clearInterval(timer);window.removeEventListener('focus',update)
+   window.removeEventListener('datalab-progress-saved',update);document.removeEventListener('visibilitychange',update)}
  },[load])
  useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()+offset),1000);return()=>clearInterval(timer)},[offset])
  const endsAt=data?.endsAt
- useEffect(()=>{if(!endsAt)return;const timer=setTimeout(()=>void load(),Math.max(0,Math.min(2147483647,endsAt-Date.now()-offset+100)));return()=>clearTimeout(timer)},[endsAt,offset,load])
- useEffect(()=>{if(!reward)return;const timer=setTimeout(()=>setReward(0),5000);return()=>clearTimeout(timer)},[reward])
- async function claim(mission:string){
+ useEffect(()=>{
+  if(!endsAt)return
+  const timer=setTimeout(()=>void load(),Math.max(0,endsAt-Date.now()-offset+150))
+  return()=>clearTimeout(timer)
+ },[endsAt,offset,load])
+ useEffect(()=>{if(reward&&popup.current&&!popup.current.open)popup.current.showModal()},[reward])
+ useEffect(()=>{
+  if(!data||followedLink.current)return
+  const anchor=location.hash.slice(1)
+  if(!['daily-threads','daily-threads-carryover'].includes(anchor))return
+  const target=document.getElementById(anchor)
+  if(target){followedLink.current=true;target.scrollIntoView({block:'start'})}
+ },[data])
+
+ async function mutate(path:'claim'|'threads', action:string, payload:Record<string,unknown>, tier?:Tier){
   if(!data||inFlight.current)return
-  inFlight.current=true;++sequence.current;setBusy(mission);setError('');setReward(0)
+  inFlight.current=true;++sequence.current;setBusy(action);setError('');setThreadError('')
   try{
-   const response=await fetch('/api/learning/daily-missions/claim',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mission,day:data.day})}),body=await response.json()
-   if(!response.ok)throw Error(body.error||'Chưa nhận được quà. Thử lại nhé!')
+   const response=await fetch(`${api}/${path}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+   const body=await response.json()
+   if(!response.ok)throw Error(body.error||'Chưa lưu được nhiệm vụ. Thử lại nhé!')
    if(!alive.current)return
-   setData(body);setOffset(body.serverTime-Date.now());setNow(body.serverTime);setReward(body.awarded??0)
-   window.dispatchEvent(new Event('datalab-garden-changed'))
-  }catch(e){if(alive.current){setError(e instanceof Error?e.message:'Chưa nhận được quà.');}}
-  finally{inFlight.current=false;if(alive.current)setBusy('')}
+   acceptData(body)
+   if(tier&&body.awarded){
+    setReward({amount:body.awarded,tier})
+    window.dispatchEvent(new Event('datalab-garden-changed'))
+   }
+   if(path==='threads'){setPostUrl('');setAccepted(false)}
+  }catch(reason){
+   if(alive.current)(path==='threads'?setThreadError:setError)(reason instanceof Error?reason.message:'Chưa lưu được nhiệm vụ.')
+  }finally{inFlight.current=false;if(alive.current)setBusy('')}
  }
- const seconds=data?Math.max(0,Math.ceil((data.endsAt-now)/1000)):0,clock=`${String(Math.floor(seconds/3600)).padStart(2,'0')}:${String(Math.floor(seconds%3600/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`
- return <section className="daily-shop" id="daily-missions" aria-labelledby="daily-shop-title">
-  <div className="daily-shop-awning" aria-hidden="true"/>
-  <header className="daily-shop-header"><img src="/images/profile/pineapple-simple-v2.png" alt="Dứa, chủ tiệm nhiệm vụ" width="100" height="100"/><div><span className="daily-shop-kicker">TIỆM DỨA · QUẦY NHIỆM VỤ</span><h2 id="daily-shop-title">Làm việc nhỏ, rinh quà to!</h2><p>“Khách chăm học là tiệm chiều. Xong bốn việc, Dứa gói quà liền!”</p></div><div className="daily-shop-clock"><span>LÀM MỚI SAU</span><strong>{data?clock:'—'}</strong><small>00:00 · Giờ Việt Nam</small></div></header>
-  {!data&&!error&&<p className="daily-shop-message" role="status">Dứa đang bày nhiệm vụ lên quầy…</p>}
-  {error&&<div className="daily-shop-message" role="alert"><p>{error}</p><button onClick={()=>void load()} disabled={Boolean(busy)}><RefreshCw size={15}/>Tải lại nhiệm vụ</button></div>}
-  {data&&<><div className="daily-shop-progress"><span><Sparkles size={16}/>{data.complete}/{data.total} nhiệm vụ đã xong</span><progress value={data.complete} max={data.total} aria-label="Tiến độ nhiệm vụ hôm nay"/></div>
-   {!data.eligible&&<p className="daily-shop-message">Admin chỉ xem nhiệm vụ, không nhận thưởng.</p>}
-   <div className="daily-shop-quests">{data.missions.map(mission=>{const Icon=icons[mission.id];return <article key={mission.id} className={`daily-quest${mission.claimed?' is-claimed':mission.complete?' is-ready':''}`}><span className="daily-quest-icon"><Icon size={24}/></span><div className="daily-quest-copy"><h3>{mission.title}</h3><p>{mission.description}</p><div className="daily-quest-progress"><progress value={mission.progress} max={mission.target} aria-label={mission.title}/><span>{mission.progress}/{mission.target}{mission.id==='xp'?' XP':''}</span></div></div><strong className="daily-quest-reward"><Coins size={15}/>{number(mission.reward)} <small>DUA</small></strong>{mission.claimed?<span className="daily-quest-claimed"><Check size={16}/>Đã nhận</span>:mission.complete?<button className="daily-quest-claim" disabled={Boolean(busy)||!data.eligible} onClick={()=>void claim(mission.id)}>{busy===mission.id?'Đang nhận…':'Nhận quà'}</button>:<a className="daily-quest-go" href={mission.href}>Đi thôi<ArrowRight size={15}/></a>}</article>})}</div>
-   <div className={`daily-bundle${data.bundle.complete?' is-ready':''}${data.bundle.claimed?' is-open':''}`}><div className="daily-chest" aria-hidden="true"><div className="daily-chest-lid"/><div className="daily-chest-box"/><span>{data.bundle.claimed?'✦':'Đ'}</span><i>✦</i><i>✧</i></div><div className="daily-bundle-copy"><span>GÓI CHỐT QUẦY · XONG CẢ 4 NHIỆM VỤ</span><h3><Gift size={23}/>{number(data.bundle.reward)} <small>DUA</small></h3><p>{data.bundle.claimed?'Quà đã vào ví. Mai ghé tiệm, Dứa lại có việc mới!':data.bundle.complete?'Đủ bốn dấu rồi! Mở gói quà của bạn thôi.':'Nhận riêng từng phần thưởng và thêm gói lớn khi xong cả bốn.'}</p></div><button disabled={!data.bundle.complete||data.bundle.claimed||Boolean(busy)||!data.eligible} onClick={()=>void claim('bundle')}>{data.bundle.claimed?<><Check size={17}/>Đã mở gói</>:busy==='bundle'?'Đang mở…':data.bundle.complete?<><Gift size={17}/>Mở gói quà</>:<><LockKeyhole size={17}/>Còn {data.total-data.complete} nhiệm vụ</>}</button></div>
-   <p className="daily-shop-fine">Mỗi quà nhận một lần/ngày. Chỉ tính bài hoàn thành lần đầu; các nhiệm vụ có thể tiến triển cùng lúc. Quà chưa nhận không chuyển sang ngày sau. Thưởng DUA không cộng thêm XP.</p>
+ function claim(id:string,tier:Tier,day=data?.day){
+  void mutate('claim',`${day}:${id}`,{mission:id,day},tier)
+ }
+
+ const seconds=data?Math.max(0,Math.ceil((data.endsAt-now)/1000)):0
+ const clock=data?[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(value=>String(value).padStart(2,'0')).join(':'):undefined
+ const missing=data?data.total-data.complete:0
+
+ return <section className="mission-board" id="daily-missions" aria-labelledby="daily-board-title">
+  <BoardHero clock={clock}/>
+  {!data&&!error&&<p className="mission-board-message" role="status">Đang tải nhiệm vụ…</p>}
+  {error&&<div className="mission-board-message is-error" role="alert"><p>{error}</p><button type="button" className="mission-quiet" onClick={()=>void load()} disabled={!!busy}><RefreshCw size={15}/> Tải lại</button></div>}
+  {data&&<>
+   <section className="mission-finale" data-ready={data.bundle.complete||undefined} aria-labelledby="mission-finale-title">
+    <div className="mission-finale-art"><ChestArt tier="diamond" open={data.bundle.claimed}/></div>
+    <div className="mission-finale-copy">
+     <h3 id="mission-finale-title">Rương kim cương</h3>
+     <p><strong>{data.complete}/{data.total}</strong> nhiệm vụ hoàn thành</p>
+     <div className="mission-stamps" role="progressbar" aria-label="Tiến độ nhiệm vụ hôm nay" aria-valuemin={0} aria-valuemax={data.total} aria-valuenow={data.complete}>
+      {data.missions.map(mission=>{const Icon=mission.complete?Check:icons[mission.id];return <span key={mission.id} data-done={mission.complete||undefined} title={mission.title}><Icon size={17} aria-hidden="true"/></span>})}
+     </div>
+    </div>
+    <div className="mission-finale-action">
+     {data.bundle.claimed?<span className="mission-receipt"><Check size={17}/>{data.bundle.amount!==undefined?`+${formatDua(data.bundle.amount)} DUA`:'Đã mở rương'}</span>:data.bundle.complete
+      ?<button type="button" className="mission-board-action" disabled={!!busy||!data.eligible} onClick={()=>claim('bundle','diamond')}><Gem size={17}/>{busy===`${data.day}:bundle`?'Đang mở…':'Mở rương kim cương'}</button>
+      :<span className="mission-locked"><LockKeyhole size={16}/> Còn {missing} nhiệm vụ</span>}
+    </div>
+   </section>
+
+   {!!data.carryover.length&&<section className="mission-carryover" id="daily-threads-carryover" aria-labelledby="mission-carryover-title">
+    <h3 id="mission-carryover-title">Rương mở khóa sau khi duyệt Threads</h3>
+    {data.carryover.map(entry=><div key={`${entry.day}:${entry.id}`}>
+     <span>{entry.day.split('-').reverse().join('/')} · {chestNames[entry.tier]}</span>
+     <button className="mission-board-action" type="button" disabled={!!busy||!data.eligible} onClick={()=>claim(entry.id,entry.tier,entry.day)}>Mở rương</button>
+    </div>)}
+   </section>}
+
+   {!data.eligible&&<p className="mission-board-message">Tài khoản quản trị có thể xem tiến độ. Rương dành cho người học.</p>}
+   <div className="mission-quest-grid">
+    {data.missions.map(mission=>{
+     const Icon=icons[mission.id],pending=mission.id==='threads'&&data.thread?.status==='pending'
+     return <article className="mission-quest" id={`daily-${mission.id}`} key={mission.id} data-tier={mission.tier}
+      data-state={mission.claimed?'opened':mission.complete?'ready':pending?'pending':'active'}>
+      <div className="mission-quest-head">
+       <span className="mission-quest-icon"><Icon size={21} aria-hidden="true"/></span>
+       <div><h3>{mission.title}</h3><p>{mission.description}</p></div>
+      </div>
+      <div className="mission-quest-progress">
+       <progress value={mission.progress} max={mission.target} aria-label={mission.title}/>
+       <span>{mission.progress}/{mission.target}{mission.id==='xp'?' XP':''}</span>
+      </div>
+      <div className="mission-quest-footer">
+       <span className="mission-chest-label"><ChestArt tier={mission.tier} open={mission.claimed}/>{chestNames[mission.tier]}</span>
+       {mission.claimed?<span className="mission-receipt"><Check size={15}/>{mission.amount!==undefined?`+${formatDua(mission.amount)} DUA`:'Đã mở'}</span>:mission.complete
+        ?<button type="button" className="mission-board-action" disabled={!!busy||!data.eligible} aria-label={`Mở ${chestNames[mission.tier].toLowerCase()} cho ${mission.title}`} onClick={()=>claim(mission.id,mission.tier)}>{busy===`${data.day}:${mission.id}`?'Đang mở…':'Mở rương'}</button>
+        :mission.href?<a className="mission-quiet" href={mission.href}>Đi làm <ArrowRight size={15}/></a>
+        :pending?<span className="mission-locked"><Clock3 size={16}/> Chờ duyệt</span>:null}
+      </div>
+      {mission.id==='threads'&&!mission.complete&&data.eligible&&<div className="mission-threads-form">
+       {pending&&data.thread?<p role="status">Bài đã gửi đang chờ duyệt. <a href={data.thread.postUrl} target="_blank" rel="noopener noreferrer">Xem bài đã gửi</a></p>:
+        <form onSubmit={event=>{event.preventDefault();void mutate('threads','thread-submit',{postUrl,accepted,day:data.day})}}>
+         {data.thread?.status==='rejected'&&<p className="mission-inline-error">{data.thread.note}</p>}
+         <label>Link bài viết trên Threads<input type="url" placeholder="Dán link bài Threads của bạn" value={postUrl} maxLength={500} required onChange={event=>setPostUrl(event.target.value)}/></label>
+         <p>Đăng bài trong ngày và nhắc đến DUA Edu. <a href="https://www.threads.com/" target="_blank" rel="noopener noreferrer">Mở Threads <ExternalLink size={13}/></a></p>
+         <label className="mission-threads-consent"><input type="checkbox" checked={accepted} required onChange={event=>setAccepted(event.target.checked)}/> Đây là bài viết công khai do mình đăng.</label>
+         <button className="mission-board-action" type="submit" disabled={!!busy||!accepted||!postUrl.trim()}>{busy==='thread-submit'?'Đang gửi…':'Gửi duyệt'} <Send size={15}/></button>
+         {threadError&&<p className="mission-inline-error" role="alert">{threadError}</p>}
+        </form>}
+      </div>}
+     </article>
+    })}
+   </div>
+   <p className="mission-board-fine">Bảng làm mới lúc 00:00 giờ Việt Nam. Mỗi rương mở một lần. Nếu Threads được duyệt muộn, rương vừa mở khóa vẫn chờ bạn.</p>
   </>}
-  <div className={`daily-shop-loot${reward?' is-visible':''}`} role="status" aria-live="polite">{reward>0&&<><Coins size={20}/><strong>+{number(reward)} DUA</strong><span>Đã cất vào ví của bạn!</span></>}</div>
+
+  {reward&&<dialog className="mission-reveal" ref={popup} aria-labelledby="mission-reveal-title" onClose={()=>setReward(null)}>
+   <button className="mission-reveal-close" type="button" aria-label="Đóng" onClick={()=>popup.current?.close()}><X size={20}/></button>
+   <ChestArt tier={reward.tier} open/>
+   <h3 id="mission-reveal-title">Đã mở {chestNames[reward.tier].toLowerCase()}</h3>
+   <strong><Coins size={22}/> +{formatDua(reward.amount)} DUA</strong>
+   <p>Phần thưởng đã vào ví.</p>
+   <button className="mission-board-action" type="button" onClick={()=>popup.current?.close()}>Tiếp tục <ArrowRight size={16}/></button>
+  </dialog>}
  </section>
 }

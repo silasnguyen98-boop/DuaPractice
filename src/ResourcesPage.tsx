@@ -8,7 +8,8 @@ import type useLearningRoute from './useLearningRoute'
 import './Resources.css'
 
 export default function ResourcesPage({route}: {route: ReturnType<typeof useLearningRoute>}) {
-  const [query, setQuery] = useState(''), [search, setSearch] = useState('')
+  const initialQuery = () => new URLSearchParams(location.search).get('q') ?? ''
+  const [query, setQuery] = useState(initialQuery), [search, setSearch] = useState(initialQuery)
   const [category, setCategory] = useState(''), [page, setPage] = useState(1), [version, setVersion] = useState(0)
   const {data, loading, error} = useResources(false, version, search, category, page)
   return <div className="app-shell general-shell"><AppNavigation section="resources" language={route.language} onLanguage={route.setLanguage} onSection={route.setSection} trail="Tài nguyên"/>

@@ -1,10 +1,11 @@
 import { randomInt } from 'node:crypto'
 import { duaScale, formatDua } from '../src/duaCurrency.mjs'
 import { creditGardenCoins } from './garden.mjs'
+import { createDailyMissionActivity } from './daily-mission-activity.mjs'
 import { assessments } from './quiz-catalog.mjs'
 import { createQuizBank } from './quiz-bank.mjs'
 import { legacyKnowledge } from './quiz-knowledge-legacy.mjs'
-import { newKnowledge } from './quiz-knowledge-seed.mjs'
+import { newKnowledge, stockQuizVersions } from './quiz-knowledge-seed.mjs'
 import { gradePersonality, personalityBox, presentPersonalityResult } from './quiz-personality.mjs'
 
 const passPercent = 50
@@ -55,11 +56,12 @@ function grade(quiz, answers) {
 }
 
 export function createQuiz(db) {
+  const dailyActivity = createDailyMissionActivity(db)
   const bank = createQuizBank(db)
   const seeds = [...legacyKnowledge.map((quiz, index) => ({ ...quiz, position: index })), ...newKnowledge]
-  const installed = new Set(bank.list().map(item => item.id))
-  const missing = seeds.filter(quiz => !installed.has(quiz.id))
-  if (missing.length) bank.publish(missing, true)
+  const installed = new Map(bank.list().map(({ id, version }) => [id, version]))
+  const pending = seeds.filter(({ id }) => !installed.has(id) || installed.get(id) === stockQuizVersions.get(id)?.version)
+  if (pending.length) bank.publish(pending, { seed: true, replaceStock: stockQuizVersions })
   db.exec(`CREATE TABLE IF NOT EXISTS quiz_progress (
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     quiz_id TEXT NOT NULL,
@@ -121,6 +123,7 @@ export function createQuiz(db) {
   const enrolled = db.prepare('SELECT quiz_id, draft, revision, quiz_version FROM quiz_enrollments WHERE user_id = ? AND quiz_id = ?')
   const enrollments = db.prepare('SELECT quiz_id, draft, revision FROM quiz_enrollments WHERE user_id = ?')
   const counts = db.prepare('SELECT quiz_id, COUNT(*) AS count FROM quiz_enrollments GROUP BY quiz_id')
+  const completedQuizIds = db.prepare('SELECT quiz_id FROM quiz_progress WHERE user_id=?')
   const count = db.prepare('SELECT COUNT(*) AS count FROM quiz_enrollments WHERE quiz_id = ?')
   const updateDraft = db.prepare(`UPDATE quiz_enrollments SET draft = ?, revision = revision + 1
     WHERE user_id = ? AND quiz_id = ? AND revision = ? AND NOT EXISTS (
@@ -128,7 +131,16 @@ export function createQuiz(db) {
     )`)
   const enrollmentView = row => ({ id: row.quiz_id, answers: JSON.parse(row.draft), revision: row.revision })
 
-  return async function handle({ request, response, url, user, origin, json, readJson }) {
+  const catalogItems = () => [...assessments, ...bank.list()]
+  function summary(userId) {
+    const catalog = catalogItems()
+    const ids = new Set(catalog.map(item => item.id))
+    const completed = new Set(completedQuizIds.all(userId).map(row => row.quiz_id).filter(id => ids.has(id)))
+    const active = enrollments.all(userId).filter(row => ids.has(row.quiz_id) && !completed.has(row.quiz_id)).length
+    return {completed:completed.size,total:catalog.length,active}
+  }
+
+  async function handle({ request, response, url, user, origin, json, readJson }) {
     const reply = (status, body) => json(response, status, body)
     if (request.method === 'GET') {
       const id = url.searchParams.get('id')
@@ -143,7 +155,7 @@ export function createQuiz(db) {
       }
       const countByQuiz = new Map(counts.all().map(row => [row.quiz_id, row.count]))
       const progress = user ? rows.all(user.id).map(progressView) : []
-      const catalog = [...assessments, ...bank.list()].sort((a, b) => levelRank[a.level] - levelRank[b.level])
+      const catalog = catalogItems().sort((a, b) => levelRank[a.level] - levelRank[b.level])
       return reply(200, {
         catalog: catalog.map(quiz => ({ ...publicQuiz(quiz), participantCount: countByQuiz.get(quiz.id) ?? 0 })),
         progress, enrollments: user ? enrollments.all(user.id).map(enrollmentView) : [],
@@ -180,7 +192,7 @@ export function createQuiz(db) {
             const now = Date.now()
             if (creditGardenCoins(db, user.id, {
               event: `quiz:${id}:coin-box`, amount: row.amount,
-              label: `Hộp quà DUA Quiz · ${quizInfo.title} · +${formatDua(row.amount)} DUA`,
+              label: `Hộp quà Quiz nhanh · ${quizInfo.title} · +${formatDua(row.amount)} DUA`,
             }, now)) awarded = row.amount
             openCoinBox.run(now, user.id, id)
             saveBoxEarnings.run(row.amount, user.id, id)
@@ -225,7 +237,7 @@ export function createQuiz(db) {
         if (result.passed && quiz.reward > 0) {
           if (creditGardenCoins(db, user.id, {
             event: `quiz:${quiz.id}`, amount: quiz.reward,
-            label: `DUA Quiz · ${quiz.title} · +${formatDua(quiz.reward)} DUA`,
+            label: `Quiz nhanh · ${quiz.title} · +${formatDua(quiz.reward)} DUA`,
           })) awarded = quiz.reward
           earned = quiz.reward
         }
@@ -233,6 +245,7 @@ export function createQuiz(db) {
         const boxAwarded = result.mode === 'personality'
         const boxCode = boxAwarded ? result.profileKey : null
         save.run(user.id, quiz.id, JSON.stringify(result), bestScore, earned, boxCode)
+        if (result.mode === 'knowledge') dailyActivity.record(user.id, 'quiz', Date.now())
         if (result.mode === 'knowledge' && result.passed) {
           const amount = randomInt(baseGift.min, baseGift.max + 1) * levelMultipliers[quiz.level] * duaScale
           addCoinBox.run(user.id, quiz.id, amount)
@@ -249,4 +262,5 @@ export function createQuiz(db) {
       throw error
     }
   }
+  return {handle,summary}
 }

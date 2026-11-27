@@ -21,7 +21,7 @@ Mở địa chỉ local mà Vite in ra trên terminal. Build production bằng `
 
 Chọn bài ở thanh bên, sửa code mẫu, rồi chọn **Chạy thử** hoặc **Kiểm tra bài**. Code và tiến độ được đồng bộ theo tài khoản lên auth service; bản nháp chưa đồng bộ được giữ trong local storage. Python được thực thi phía client bằng Pyodide; lần đầu chạy cần kết nối mạng để tải runtime từ jsDelivr.
 
-## Cập nhật ngân hàng DUA Quiz
+## Cập nhật ngân hàng Quiz nhanh
 
 Các bài chấm điểm lấy câu hỏi từ SQLite của auth service. Hai bài tự đánh giá được quản lý trong mã nguồn. Dữ liệu mẫu chỉ được nạp cho những mã bài chưa có trong database. Dùng Node.js 24 như auth service để chạy lệnh xuất và nhập.
 

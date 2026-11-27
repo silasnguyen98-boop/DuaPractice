@@ -15,9 +15,9 @@
  .app-navigation.navigation-refresh .class-mobile-menu-toggle{grid-column:4;grid-row:1;display:flex;flex-direction:column;gap:2px;width:52px;min-height:44px;padding:3px;font-size:10px;border:0;background:transparent}
  .app-navigation.navigation-refresh .navigation-mobile-tools{display:none;grid-column:1/-1;grid-row:3;padding:12px 0 4px;border-top:1px solid #78946b44;gap:10px;align-items:center;grid-template-columns:repeat(3,minmax(0,1fr))}
  .app-navigation.navigation-refresh.is-menu-open .navigation-mobile-tools{display:grid}
- .app-navigation.navigation-refresh .navigation-play-shortcuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0;margin:0;padding:0}
+ .app-navigation.navigation-refresh .navigation-play-shortcuts{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border:0;margin:0;padding:0}
  .app-navigation.navigation-refresh .navigation-play-shortcuts .navigation-play-icon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:64px;padding:8px 2px;box-sizing:border-box;font-size:11px}
- .app-navigation.navigation-refresh .navigation-shortcut-label{display:block}
+ .app-navigation.navigation-refresh .navigation-shortcut-label{display:block;text-align:center;white-space:normal;line-height:1.2}
  .app-navigation.navigation-refresh .navigation-mobile-tools :is(.navigation-dua-coins,.companion-nav-button,.theme-toggle){display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:auto;margin:0;padding:8px;box-sizing:border-box}
  .app-navigation.navigation-refresh .navigation-mobile-tools .companion-nav-button::after{content:'Tiệm trà';font-size:11px;color:#456438}
  .app-navigation.navigation-refresh .navigation-mobile-tools .theme-toggle::after{content:'Giao diện';font-size:11px}

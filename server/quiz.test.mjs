@@ -4,6 +4,7 @@ import { createAuthServer } from './auth.mjs'
 import { createStore } from './store.mjs'
 import { createQuiz } from './quiz.mjs'
 import { createQuizBank } from './quiz-bank.mjs'
+import { stockQuizVersions } from './quiz-knowledge-seed.mjs'
 import { gradePersonality, personalityBox, personalityQuestions, presentPersonalityResult } from './quiz-personality.mjs'
 
 const personalityAnswers = sideForAxis => personalityQuestions.map(({ axis, reversed }) =>
@@ -53,6 +54,47 @@ test('upgrading quiz questions keeps older results and resets only outdated draf
   assert.deepEqual({ ...draft.get(user.id, 'da-fit') }, { draft: '[1,1]', revision: 5 })
   const progress = store.db.prepare('SELECT result, earned, personality_box_code FROM quiz_progress WHERE user_id=?').get(user.id)
   assert.deepEqual({ ...progress }, { result: legacyResult, earned: 1000, personality_box_code: null })
+})
+
+test('revising paired questions upgrades stock editions while preserving saved and edited versions', t => {
+  const { db, close } = createStore(':memory:')
+  t.after(close)
+  const bank = createQuizBank(db)
+  const putSet = db.prepare('INSERT INTO quiz_bank_sets VALUES (?, ?, ?, ?, ?, ?)')
+  const putVersion = db.prepare('INSERT INTO quiz_bank_versions VALUES (?, ?, ?)')
+  const putQuestion = db.prepare('INSERT INTO quiz_bank_questions VALUES (?, ?, ?, ?, ?, ?, ?)')
+  const putOption = db.prepare('INSERT INTO quiz_bank_options VALUES (?, ?, ?, ?, ?)')
+
+  function installStock(id) {
+    const { title, position, category, icon, level, description, version, questions } = stockQuizVersions.get(id)
+    putSet.run(id, position, title, category, icon, description)
+    putVersion.run(id, version, level)
+    for (const [index, { prompt, explanation, context, correct, options }] of questions.entries()) {
+      putQuestion.run(id, version, index, prompt, explanation, context ? JSON.stringify(context) : null, correct)
+      options.forEach((option, position) => putOption.run(id, version, index, position, option))
+    }
+  }
+  installStock('biz-sales')
+  installStock('biz-finance')
+  db.prepare("UPDATE quiz_bank_questions SET explanation = ? WHERE quiz_id = 'biz-finance' AND position = 0").run('Đã chỉnh thủ công.')
+  assert.equal(bank.get('biz-sales').questions[0].prompt, bank.get('biz-sales').questions[1].prompt)
+
+  createQuiz(db)
+  createQuiz(db)
+  assert.equal(bank.get('biz-sales').version, 2)
+  assert.deepEqual(bank.get('biz-sales', 1).questions, stockQuizVersions.get('biz-sales').questions)
+  assert.equal(bank.get('biz-finance').version, 1)
+  assert.equal(bank.get('biz-finance').questions[0].explanation, 'Đã chỉnh thủ công.')
+  for (const { id } of bank.list().filter(({ id }) => id !== 'biz-finance')) {
+    const { questions } = bank.get(id)
+    assert.equal(new Set(questions.map(question => question.prompt)).size, 10, id)
+  }
+
+  const duplicate = structuredClone(bank.get('biz-sales'))
+  duplicate.version++
+  duplicate.questions[1].prompt = '  ' + duplicate.questions[0].prompt.toUpperCase().replaceAll(' ', '  ')
+  assert.throws(() => bank.publish([duplicate]), /trùng lời câu hỏi/)
+  assert.equal(bank.get('biz-sales').version, 2)
 })
 
 test('quiz enrollment and drafts are private, and submissions cannot be changed or repeated', async t => {

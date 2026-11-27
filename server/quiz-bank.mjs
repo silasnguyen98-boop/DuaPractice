@@ -1,6 +1,7 @@
 const levels = ['Cơ bản', 'Trung bình', 'Nâng cao']
 const icons = ['brain', 'briefcase', 'chart', 'compass', 'database', 'fingerprint', 'sparkles', 'table']
 const text = value => typeof value === 'string' && value.trim().length > 0
+const normalizePrompt = prompt => prompt.trim().normalize().toLowerCase().replace(/\s+/g, ' ')
 const validScalar = value => text(value) || Number.isFinite(value)
 const validTable = value => value && (value.title == null || text(value.title)) &&
   Array.isArray(value.columns) && value.columns.length >= 1 && value.columns.every(text) &&
@@ -27,9 +28,18 @@ function validate(quiz) {
     if (!item || !text(item.prompt) || !text(item.explanation) || !Array.isArray(item.options) || item.options.length !== 4 ||
       !item.options.every(text) || new Set(item.options.map(option => option.trim().normalize())).size !== 4 ||
       !Number.isInteger(item.correct) || item.correct < 0 || item.correct > 3 || !validContext(item.context) ||
-      prompts.has(JSON.stringify([item.prompt, item.context ?? null]))) throw new Error(`${quiz.id}: câu ${index + 1} không hợp lệ hoặc trùng.`)
-    prompts.add(JSON.stringify([item.prompt, item.context ?? null]))
+      prompts.has(normalizePrompt(item.prompt))) throw new Error(`${quiz.id}: câu ${index + 1} không hợp lệ hoặc trùng lời câu hỏi.`)
+    prompts.add(normalizePrompt(item.prompt))
   }
+}
+
+function sameEdition(first, second) {
+  if (!first || !second) return false
+  const fields = ['id', 'version', 'position', 'title', 'level', 'category', 'icon', 'description']
+  if (!fields.every(field => first[field] === second[field])) return false
+  const content = quiz => quiz.questions.map(({ prompt, explanation, context, correct, options }) =>
+    [prompt, explanation, context, correct, options])
+  return JSON.stringify(content(first)) === JSON.stringify(content(second))
 }
 
 export function createQuizBank(db) {
@@ -82,7 +92,7 @@ export function createQuizBank(db) {
     return { ...set, version, level: revision.get(id, version).level, mode: 'knowledge', questions: items }
   }
 
-  function publish(batch, seed = false) {
+  function publish(batch, { seed = false, replaceStock = new Map() } = {}) {
     if (!Array.isArray(batch) || !batch.length || new Set(batch.map(quiz => quiz?.id)).size !== batch.length) {
       throw new Error('Cần danh sách bộ quiz có mã duy nhất.')
     }
@@ -93,7 +103,10 @@ export function createQuizBank(db) {
       for (const quiz of batch) {
         const { id, position, title, category, level, icon, description, version } = quiz
         const current = info.get(id)
-        if (seed && current) continue
+        if (seed && current) {
+          const previous = replaceStock.get(id)
+          if (current.version !== previous?.version || !sameEdition(get(id, current.version), previous)) continue
+        }
         if (current && version <= current.version) throw new Error(`${id}: phiên bản mới phải lớn hơn ${current.version}.`)
         putSet.run(id, position, title, category, icon, description)
         putVersion.run(id, version, level)

@@ -17,7 +17,7 @@ import {createWorldEvents} from './world-events.mjs'
 import {createCommunityMissions} from './community-missions.mjs'
 import {createGiftCampaigns} from './gift-campaigns.mjs'
 import {createProClaims} from './pro-claims.mjs'
-import {experienceRules,levelFromXP} from './experience.mjs'
+import {experienceRules,levelFromXP,lessonXP} from './experience.mjs'
 import {createGarden} from './garden.mjs'
 import {proExpiry,proDurations} from './pro-membership.mjs'
 import {requiresProAccount, hasCourseTier} from './pro-only-courses.mjs'
@@ -303,6 +303,21 @@ export function createStore(path) {
   migrateDuaCurrency(db)
   const store = {
     dailyMissions:createDailyMissions(db,rankingCatalog),
+    homeLearningOverview(user) {
+      const progress = db.prepare(`SELECT course,lesson,completed,updated_at AS updatedAt
+        FROM learning_progress WHERE user_id=? ORDER BY updated_at DESC`).all(user.id)
+        .filter(entry => rankingCatalog[entry.course]?.includes(entry.lesson) && (user.role==='admin' || !isAdminOnlyCourse(entry.course)))
+        .map(entry => ({...entry, completed:Boolean(entry.completed)}))
+      let xp = 0
+      const completed = new Map()
+      for (const entry of progress) {
+        if (!entry.completed) continue
+        xp += lessonXP(entry.course)
+        completed.set(entry.course,(completed.get(entry.course)??0)+1)
+      }
+      const completedCourses = [...completed].filter(([course,count]) => count===rankingCatalog[course].length).length
+      return {progress,xp,completedCourses}
+    },
     teamBattles:createTeamBattles(db,rankingCatalog),
     worldEvents: createWorldEvents(db),
     communityMissions,

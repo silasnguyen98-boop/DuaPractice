@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Brain, Briefcase, CalendarDays, ChartNoAxesCombined, Check, ChevronDown, ChevronRight, Coins,
   Combine, Compass, Database, Fingerprint, Gift, Layers, Lightbulb, ListFilter, Lock, Presentation,
-  Route, Search, Sparkles, Table2, Trophy, Users, X, type LucideIcon,
+  Route, Search, Share2, Sparkles, Table2, Trophy, Users, X, type LucideIcon,
 } from 'lucide-react'
 import AppNavigation from './AppNavigation'
 import CourseParticipants from './CourseParticipants'
@@ -106,10 +106,10 @@ const fitAssessments = [
 export default function QuizPage({ route }: { route: ReturnType<typeof useLearningRoute> }) {
   const { user, loading } = useAuth()
   return <div className="app-shell general-shell quiz-shell">
-    <AppNavigation language={route.language} section="quiz" trail="DUA Quiz" onLanguage={route.setLanguage} onSection={route.setSection}/>
+    <AppNavigation language={route.language} section="quiz" trail="Quiz nhanh" onLanguage={route.setLanguage} onSection={route.setSection}/>
     <main className="quiz-main">
       <header className="quiz-header">
-        <h1>DUA Quiz</h1>
+        <h1>Quiz nhanh</h1>
         <p>Khám phá bản thân và thử sức với nghề Data.</p>
       </header>
       <QuizExperience key={user?.id ?? 'anonymous'} signedIn={Boolean(user)} authLoading={loading}/>
@@ -117,15 +117,53 @@ export default function QuizPage({ route }: { route: ReturnType<typeof useLearni
   </div>
 }
 
+function QuizShareButton({ quiz }: { quiz: Quiz }) {
+  const [status, setStatus] = useState<'copied' | 'manual' | null>(null)
+  const [busy, setBusy] = useState(false)
+  const url = new URL('/quiz', location.origin)
+  url.searchParams.set('id', quiz.id)
+
+  async function share() {
+    setBusy(true)
+    setStatus(null)
+    try {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: quiz.title, url: url.href })
+          return
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return
+        }
+      }
+      await navigator.clipboard.writeText(url.href)
+      setStatus('copied')
+    } catch {
+      setStatus('manual')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <div className="quiz-share">
+    <button type="button" className="quiz-share-button" aria-label={`Chia sẻ bài ${quiz.title}`} disabled={busy} onClick={() => void share()}>
+      {status === 'copied' ? <Check size={16} aria-hidden="true"/> : <Share2 size={16} aria-hidden="true"/>}
+      <span>{status === 'copied' ? 'Đã sao chép' : 'Chia sẻ'}</span>
+    </button>
+    <span className="quiz-share-status" role="status">{status === 'copied' ? 'Đã sao chép link bài quiz.' : status === 'manual' ? 'Bạn có thể sao chép link bên dưới.' : ''}</span>
+    {status === 'manual' && <input autoFocus type="url" readOnly value={url.href} aria-label="Link bài quiz" onFocus={event => event.currentTarget.select()}/>}
+  </div>
+}
+
 function QuizExperience({ signedIn, authLoading }: { signedIn: boolean; authLoading: boolean }) {
   const { requestLogin } = useAuth()
+  const sharedQuizId = new URLSearchParams(location.search).get('id')
   const [data, setData] = useState<QuizData | null>(null)
   const [error, setError] = useState('')
   const [reload, setReload] = useState(0)
-  const [stage, setStage] = useState<Stage>('Khám phá')
+  const [stage, setStage] = useState<Stage>(() => new URLSearchParams(location.search).get('stage') === 'doing' ? 'Đang làm' : 'Khám phá')
   const [level, setLevel] = useState<Level>('Tất cả')
   const [category, setCategory] = useState('')
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
   const [visibleCount, setVisibleCount] = useState(pageSize)
   const [collection, setCollection] = useState(false)
   const [running, setRunning] = useState<Attempt | null>(null)
@@ -227,7 +265,8 @@ function QuizExperience({ signedIn, authLoading }: { signedIn: boolean; authLoad
     <button type="button" className="quiz-secondary" onClick={() => { setError(''); setReload(value => value + 1) }}>Thử lại</button>
   </div>
   if (!data) return <p className="quiz-notice" role="status">Đang tải kho quiz…</p>
-  if (running) return <QuizAttempt {...running} onBack={() => {
+  const backLabel = sharedQuizId !== null ? 'Về bài quiz' : 'Kho thử thách'
+  if (running) return <QuizAttempt {...running} backLabel={backLabel} onBack={() => {
     setRunning(null)
     setReload(value => value + 1)
   }} onSave={saveEnrollment} onComplete={submission => complete(running.quiz, submission)}/>
@@ -235,7 +274,7 @@ function QuizExperience({ signedIn, authLoading }: { signedIn: boolean; authLoad
   const { catalog, progress, enrollments } = data
   const progressById = new Map(progress.map(entry => [entry.id, entry]))
   const enrollmentsById = new Map(enrollments.map(entry => [entry.id, entry]))
-  if (result) return <QuizResult {...result} onBack={() => setResult(null)} onReward={update => {
+  if (result) return <QuizResult {...result} backLabel={backLabel} onBack={() => setResult(null)} onReward={update => {
     recordProgress(update)
     setResult(previous => previous && { ...previous, progress: update.progress })
   }}/>
@@ -260,24 +299,84 @@ function QuizExperience({ signedIn, authLoading }: { signedIn: boolean; authLoad
     setSearch(value)
     setVisibleCount(pageSize)
   }
+  function renderCard(quiz: Quiz) {
+    const Icon = icons[quiz.icon]
+    const artwork = artworkFor(quiz)
+    const tagSelected = query === fold(artwork.hashtag)
+    const saved = progressById.get(quiz.id)
+    const enrollment = enrollmentsById.get(quiz.id)
+    const inProgressAction = enrollment?.answers.length ? 'Tiếp tục' : 'Bắt đầu'
+    const action = saved ? 'Xem kết quả' : enrollment ? inProgressAction : 'Ghi danh'
+    function openCard() {
+      if (saved) {
+        setClosedFrom(quiz.id)
+        setResult({ quiz, progress: saved, awarded: 0 })
+      } else if (enrollment) void start(quiz)
+      else void enrollQuiz(quiz)
+    }
+    return <article className="quiz-card" key={quiz.id}>
+      <div className="quiz-card-cover" data-topic={quiz.icon}>
+        <div className="quiz-cover-art" aria-hidden="true">
+          <span className="quiz-cover-topic"><Icon size={25}/></span>
+          <CompanionArt species={artwork.species} outfit={artwork.outfit} animated={false}/>
+        </div>
+        <span className="quiz-card-level" data-level={quiz.level}>{quiz.level}</span>
+        {sharedQuizId === null
+          ? <button type="button" className="quiz-card-hashtag" aria-pressed={tagSelected} onClick={() => updateSearch(tagSelected ? '' : artwork.hashtag)}>{artwork.hashtag}</button>
+          : <span className="quiz-card-hashtag quiz-card-hashtag-static">{artwork.hashtag}</span>}
+      </div>
+      <div className="quiz-card-body">
+        <h3>{quiz.title}</h3>
+        <p>{quiz.description}</p>
+        <QuizShareButton quiz={quiz}/>
+        <div className="quiz-card-details">
+          <small className="quiz-card-meta">{quiz.questionCount} câu hỏi</small>
+          {enrollment && !saved && <small className="quiz-card-meta">{enrollment.answers.length}/{quiz.questionCount} câu đã lưu</small>}
+          {quiz.mode === 'personality' && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>{saved?.box ? 'Đã nhận Blind Box' : 'Blind Box bí mật'}</span>}
+          {saved?.coinBox && !saved.coinBox.opened && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>Có hộp quà</span>}
+          {!saved && quiz.mode === 'knowledge' && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>Hộp quà bí mật</span>}
+          {!saved && quiz.mode === 'fit' && quiz.reward !== undefined && <span className="quiz-reward"><Coins size={16} aria-hidden="true"/>+{formatDua(quiz.reward)} DUA</span>}
+        </div>
+        <div className="quiz-card-footer">
+          <CourseParticipants policy={quiz} label="người ghi danh" title="Số tài khoản đã ghi danh bài quiz này"/>
+          <button type="button" className="quiz-card-action" ref={button => { startButtons.current[quiz.id] = button }} disabled={authLoading || !!enrolling || !!starting} onClick={openCard} aria-label={`${action} ${quiz.title}`}>
+            {enrolling === quiz.id ? 'Đang ghi danh…' : starting === quiz.id ? 'Đang tải bài…' : action} <ChevronRight size={16}/>
+          </button>
+        </div>
+      </div>
+    </article>
+  }
+
+  if (sharedQuizId !== null) {
+    const sharedQuiz = catalog.find(quiz => quiz.id === sharedQuizId)
+    return <section className="quiz-shared" aria-label="Bài quiz được chia sẻ">
+      <a className="quiz-text-button quiz-back" href="/quiz"><ArrowLeft size={17} aria-hidden="true"/> Kho thử thách</a>
+      {enrollmentMessage && <p className={enrollmentMessage.error ? 'quiz-stage-message quiz-error' : 'quiz-stage-message'} role={enrollmentMessage.error ? 'alert' : 'status'}>{enrollmentMessage.text}</p>}
+      {sharedQuiz ? renderCard(sharedQuiz) : <p className="quiz-notice" role="status">Bài quiz này không còn khả dụng.</p>}
+    </section>
+  }
+
   return <>
     {personality && stage === 'Khám phá' && !personalityEnrollment && !personalityProgress && <section className="quiz-feature" aria-labelledby="quiz-feature-title">
       <div className="quiz-feature-copy">
         <span className="quiz-feature-label"><Sparkles size={17}/> Khám phá phong cách phân tích</span>
         <h2 id="quiz-feature-title">{personality.title}</h2>
         <p>Qua 48 tình huống, khám phá cách bạn tìm manh mối trong dữ liệu. Một Blind Box bí mật đợi bạn ở cuối bài.</p>
-        <button className="quiz-feature-action" type="button" aria-label="Ghi danh khám phá phong cách phân tích" disabled={authLoading || !!enrolling} onClick={() => void enrollQuiz(personality)}>
-          {enrolling === personality.id ? 'Đang ghi danh…' : 'Ghi danh'} <ArrowRight size={17}/>
-        </button>
+        <div className="quiz-feature-actions">
+          <button className="quiz-feature-action" type="button" aria-label="Ghi danh khám phá phong cách phân tích" disabled={authLoading || !!enrolling} onClick={() => void enrollQuiz(personality)}>
+            {enrolling === personality.id ? 'Đang ghi danh…' : 'Ghi danh'} <ArrowRight size={17}/>
+          </button>
+          <QuizShareButton quiz={personality}/>
+        </div>
       </div>
       <div className="quiz-feature-art" aria-hidden="true">
-        <CompanionArt species="data-starter-lime" animated={false}/>
+        <CompanionArt species="data-starter-lime" animated/>
         <span className="quiz-art-chart"><ChartNoAxesCombined/></span>
         <span className="quiz-art-search"><Search/></span>
         <span className="quiz-art-box"><Gift/></span>
       </div>
     </section>}
-    <div className="quiz-stats" aria-label="Tiến độ DUA Quiz">
+    <div className="quiz-stats" aria-label="Tiến độ Quiz nhanh">
       <div className="quiz-stat">
         <span className="quiz-stat-icon" aria-hidden="true"><DesktopMenuArt kind="library"/></span>
         <div className="quiz-stat-content">
@@ -342,50 +441,7 @@ function QuizExperience({ signedIn, authLoading }: { signedIn: boolean; authLoad
         </select>
       </div>
       {filtered.length ? <div className="quiz-grid">
-        {filtered.slice(0, visibleCount).map(quiz => {
-          const Icon = icons[quiz.icon]
-          const artwork = artworkFor(quiz)
-          const tagSelected = query === fold(artwork.hashtag)
-          const saved = progressById.get(quiz.id)
-          const enrollment = enrollmentsById.get(quiz.id)
-          const inProgressAction = enrollment?.answers.length ? 'Tiếp tục' : 'Bắt đầu'
-          const action = saved ? 'Xem kết quả' : enrollment ? inProgressAction : 'Ghi danh'
-          function openCard() {
-            if (saved) {
-              setClosedFrom(quiz.id)
-              setResult({ quiz, progress: saved, awarded: 0 })
-            } else if (enrollment) void start(quiz)
-            else void enrollQuiz(quiz)
-          }
-          return <article className="quiz-card" key={quiz.id}>
-            <div className="quiz-card-cover" data-topic={quiz.icon}>
-              <div className="quiz-cover-art" aria-hidden="true">
-                <span className="quiz-cover-topic"><Icon size={25}/></span>
-                <CompanionArt species={artwork.species} outfit={artwork.outfit} animated={false}/>
-              </div>
-              <span className="quiz-card-level" data-level={quiz.level}>{quiz.level}</span>
-              <button type="button" className="quiz-card-hashtag" aria-pressed={tagSelected} onClick={() => updateSearch(tagSelected ? '' : artwork.hashtag)}>{artwork.hashtag}</button>
-            </div>
-            <div className="quiz-card-body">
-              <h3>{quiz.title}</h3>
-              <p>{quiz.description}</p>
-              <div className="quiz-card-details">
-                <small className="quiz-card-meta">{quiz.questionCount} câu hỏi</small>
-                {enrollment && !saved && <small className="quiz-card-meta">{enrollment.answers.length}/{quiz.questionCount} câu đã lưu</small>}
-                {quiz.mode === 'personality' && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>{saved?.box ? 'Đã nhận Blind Box' : 'Blind Box bí mật'}</span>}
-                {saved?.coinBox && !saved.coinBox.opened && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>Có hộp quà</span>}
-                {!saved && quiz.mode === 'knowledge' && <span className="quiz-reward"><Gift size={16} aria-hidden="true"/>Hộp quà bí mật</span>}
-                {!saved && quiz.mode === 'fit' && quiz.reward !== undefined && <span className="quiz-reward"><Coins size={16} aria-hidden="true"/>+{formatDua(quiz.reward)} DUA</span>}
-              </div>
-              <div className="quiz-card-footer">
-                <CourseParticipants policy={quiz} label="người ghi danh" title="Số tài khoản đã ghi danh bài quiz này"/>
-                <button type="button" className="quiz-card-action" ref={button => { startButtons.current[quiz.id] = button }} disabled={authLoading || !!enrolling || !!starting} onClick={openCard} aria-label={`${action} ${quiz.title}`}>
-                  {enrolling === quiz.id ? 'Đang ghi danh…' : starting === quiz.id ? 'Đang tải bài…' : action} <ChevronRight size={16}/>
-                </button>
-              </div>
-            </div>
-          </article>
-        })}
+        {filtered.slice(0, visibleCount).map(renderCard)}
       </div> : <p className="quiz-notice" role="status">{query || category || level !== 'Tất cả' ? 'Không tìm thấy bài quiz phù hợp.' : {
         'Khám phá': 'Bạn đã ghi danh tất cả bài quiz hiện có.',
         'Đang làm': 'Bài đã ghi danh và chưa nộp sẽ xuất hiện tại đây.',
@@ -429,8 +485,8 @@ function QuizContext({ context }: { context: QuestionContext }) {
   </figure>
 }
 
-function QuizAttempt({ quiz, enrollment, onBack, onSave, onComplete }: Attempt & {
-  onBack: () => void; onSave: (value: Enrollment) => void; onComplete: (submission: Submission) => void
+function QuizAttempt({ quiz, enrollment, backLabel, onBack, onSave, onComplete }: Attempt & {
+  backLabel: string; onBack: () => void; onSave: (value: Enrollment) => void; onComplete: (submission: Submission) => void
 }) {
   const [draft, setDraft] = useState(enrollment)
   const [index, setIndex] = useState(Math.min(enrollment.answers.length, quiz.questions.length - 1))
@@ -479,7 +535,10 @@ function QuizAttempt({ quiz, enrollment, onBack, onSave, onComplete }: Attempt &
   }
 
   return <section className="quiz-panel" aria-labelledby="quiz-question-title">
-    <button className="quiz-text-button quiz-back" type="button" onClick={onBack} disabled={!!busy}><ArrowLeft size={17}/> Kho thử thách</button>
+    <div className="quiz-panel-toolbar">
+      <button className="quiz-text-button quiz-back" type="button" onClick={onBack} disabled={!!busy}><ArrowLeft size={17}/> {backLabel}</button>
+      <QuizShareButton quiz={quiz}/>
+    </div>
       <div className="quiz-attempt-meta"><strong>{quiz.title}</strong><span>Câu {index + 1} / {quiz.questions.length}</span></div>
       <progress className="quiz-attempt-progress" aria-label="Tiến độ bài quiz" value={answers.length} max={quiz.questions.length}/>
       {quiz.mode === 'personality' && <p className="quiz-attempt-note">Chọn cách bạn thường làm khi gặp tình huống này trong một bài phân tích.</p>}
@@ -531,7 +590,7 @@ function PersonalityBoxCard({ box }: { box: PersonalityBox }) {
       <CompanionArt species={visual?.species ?? box.artwork} outfit={visual?.outfit} animated={false}/>
       {Symbol && <Symbol className="quiz-personality-symbol"/>}
     </div>
-    <div><span><Gift size={16} aria-hidden="true"/> Blind Box DUA Quiz</span><strong>{box.name}</strong></div>
+    <div><span><Gift size={16} aria-hidden="true"/> Blind Box từ Quiz nhanh</span><strong>{box.name}</strong></div>
   </div>
 }
 
@@ -597,8 +656,8 @@ function QuizAnswerReview({ feedback }: { feedback: QuizFeedback[] }) {
   </section>
 }
 
-function QuizResult({ quiz, progress, awarded, boxAwarded = false, onBack, onReward }: {
-  quiz: Quiz; progress: Progress; awarded: number; boxAwarded?: boolean; onBack: () => void; onReward: (update: RewardUpdate) => void
+function QuizResult({ quiz, progress, awarded, boxAwarded = false, backLabel, onBack, onReward }: {
+  quiz: Quiz; progress: Progress; awarded: number; boxAwarded?: boolean; backLabel: string; onBack: () => void; onReward: (update: RewardUpdate) => void
 }) {
   const { result, box, coinBox } = progress
   const [boxOpen, setBoxOpen] = useState(!boxAwarded)
@@ -623,7 +682,10 @@ function QuizResult({ quiz, progress, awarded, boxAwarded = false, onBack, onRew
     }
   }
   return <section className="quiz-panel" aria-labelledby="quiz-result-title">
-    <button type="button" className="quiz-text-button quiz-back" onClick={onBack} disabled={opening}><ArrowLeft size={17}/> Kho thử thách</button>
+    <div className="quiz-panel-toolbar">
+      <button type="button" className="quiz-text-button quiz-back" onClick={onBack} disabled={opening}><ArrowLeft size={17}/> {backLabel}</button>
+      <QuizShareButton quiz={quiz}/>
+    </div>
     <div className="quiz-result-hero">
       <span>{quiz.title}</span>
       <h2 id="quiz-result-title" tabIndex={-1} ref={heading}>
@@ -641,7 +703,7 @@ function QuizResult({ quiz, progress, awarded, boxAwarded = false, onBack, onRew
     {fitAssessment && <p className="quiz-fit-assessment">{fitAssessment.description}</p>}
     {result.mode === 'personality' && result.profile?.reflection && <PersonalityReflectionTable reflection={result.profile.reflection}/>}
     {box && <section className="quiz-box-result" aria-label="Phần thưởng Blind Box">
-      {boxOpen ? <><PersonalityBoxCard box={box}/><p>Hộp từ lần hoàn thành đầu tiên, đã lưu trong bộ sưu tập DUA Quiz.</p></>
+      {boxOpen ? <><PersonalityBoxCard box={box}/><p>Hộp từ lần hoàn thành đầu tiên, đã lưu trong bộ sưu tập Quiz nhanh.</p></>
         : <button type="button" className="quiz-feature-action" onClick={() => setBoxOpen(true)}><Gift size={18} aria-hidden="true"/> Mở Blind Box bí mật</button>}
     </section>}
     {coinBox && <section className="quiz-coin-box" aria-label="Hộp quà">

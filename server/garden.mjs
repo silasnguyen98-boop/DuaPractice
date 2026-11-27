@@ -5,6 +5,7 @@ import {formatDua} from '../src/duaCurrency.mjs'
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {lessonXP} from './experience.mjs'
+import {createDailyMissionActivity} from './daily-mission-activity.mjs'
 import {applyGardenProgression,gardenLevel,dayAt} from './garden-progression.mjs'
 export const gardenCatalog=JSON.parse(readFileSync(new URL('../src/gardenCatalog.json',import.meta.url),'utf8'))
 const lessonDuaRewards=JSON.parse(readFileSync(new URL('../src/lessonDuaRewards.json',import.meta.url),'utf8'))
@@ -43,6 +44,8 @@ function changeGarden(state,id){
 function allowedInGarden(item,state){const active=state.activeGarden??'meadow';return item?.gardens?item.gardens.includes(active):(item?.garden??'meadow')===active}
 
 export function createGarden(db,catalog) {
+ const dailyActivity=createDailyMissionActivity(db)
+ const careActions=new Set(['plant','buy-and-plant','plant-all','plant-batch','water','fertilize','harvest','harvest-all'])
  const validLessons=new Map(Object.entries(catalog).map(([course,lessons])=>[course,new Set(lessons)]))
  db.exec(`CREATE TABLE IF NOT EXISTS gardens(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,state TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS garden_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,event TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,event));
@@ -300,6 +303,7 @@ export function createGarden(db,catalog) {
     if(state.coins<decoration.price)throw new Error('Chưa đủ DUA Coins.')
     state.coins-=decoration.price;state.decorations.push(decoration.id)
    }else throw new Error('Thao tác không hợp lệ.')
+   if(careActions.has(body.type))dailyActivity.record(userId,'garden',now)
   },now)
  }
  function study(userId,body,now=Date.now()) {

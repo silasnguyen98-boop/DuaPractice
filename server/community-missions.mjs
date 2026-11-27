@@ -90,14 +90,19 @@ export async function handleCommunityMissions({request,response,url,user,store,o
  if(own&&request.method==='GET')return reply(200,store.communityMissions.view(user?.id))
  if(!user)return reply(401,{error:'Vui lòng đăng nhập để tiếp tục.'})
  if(!own&&user.role!=='admin')return reply(403,{error:messages.ADMIN_REQUIRED})
+ const daily=!own&&url.searchParams.get('scope')==='daily'
  if(admin&&request.method==='GET'){
  const status=url.searchParams.get('status')||'pending',page=Number(url.searchParams.get('page')||1)
  if(!['pending','approved','rejected'].includes(status)||!Number.isSafeInteger(page)||page<1||page>100000)return reply(400,{error:'Bộ lọc không hợp lệ.'})
- return reply(200,store.communityMissions.list(status,page))
+ return reply(200,daily?store.dailyMissions.threads.list(status,page):store.communityMissions.list(status,page))
  }
  if(!(own&&request.method==='POST')&&!(review&&request.method==='PATCH'))return reply(405,{error:'Phương thức không hợp lệ.'})
  if(request.headers.origin!==origin||(request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site'])))return reply(403,{error:'Yêu cầu không hợp lệ.'})
  let body;try{body=await readJson(request,4000)}catch{return reply(400,{error:'Dữ liệu không hợp lệ.'})}
  if(own&&body?.accepted!==true)return reply(400,{error:'Vui lòng xác nhận điều kiện tham gia.'})
+ if(daily){
+  try{return reply(200,{claim:store.dailyMissions.threads.review(user.id,review[1],body??{},Date.now())})}
+  catch(e){if(e.status)return reply(e.status,{error:e.message});throw e}
+ }
  try{return reply(200,{claim:own?store.communityMissions.submit(user.id,body.postUrl):store.communityMissions.review(user.id,review[1],body?.status,body?.requestedAt,body?.note)})}catch(e){if(messages[e.message])return reply(e.message==='ADMIN_REQUIRED'?403:e.message==='NOT_FOUND'?404:400,{error:messages[e.message]});throw e}
 }

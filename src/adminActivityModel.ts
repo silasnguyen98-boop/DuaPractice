@@ -9,5 +9,5 @@ export const adminActionLabels:Record<string,string>={
  'promo-code.delete':'Xóa mã quà tặng','promo-code.create':'Tạo mã quà tặng','promo-code.update':'Cập nhật mã quà tặng',
  'registration.updated':'Cập nhật đăng ký',
  'lesson.updated':'Sửa nội dung bài học',
- 'world-event.create':'Tạo sự kiện bản đồ','world-event.update':'Cập nhật sự kiện bản đồ',
+ 'world-event.create':'Tạo sự kiện','world-event.update':'Cập nhật sự kiện',
   'community-mission.review': 'Duyệt nhiệm vụ cộng đồng','gift.created':'Tạo link nhận quà','gift.published':'Xuất bản / đóng link nhận quà','gift.review':'Duyệt claim quà tặng','pro-claim.review':'Duyệt yêu cầu nhận Pro','notification.created':'Soạn thông báo','notification.updated':'Sửa thông báo','notification.published':'Gửi thông báo','notification.deleted':'Xóa thông báo','resource.created':'Thêm tài nguyên','resource.updated':'Sửa tài nguyên','resource.deleted':'Xóa tài nguyên','course.updated':'Sửa thông tin lớp','course.policy':'Đổi học phí / chế độ ghi danh','enrollment.deleted':'Xóa ghi danh','enrollment.review':'Duyệt / thu hồi quyền học','user.role':'Đổi quyền tài khoản','user.moderator':'Cấp / thu hồi quyền Mod','user.status':'Khóa / mở tài khoản'}
