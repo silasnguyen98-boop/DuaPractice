@@ -39,8 +39,7 @@
 .profile-scenic .profile-section-title h2{font-size:19px}
 .profile-scenic .profile-badge{box-shadow:none;border-color:transparent;background:#f8faf6}
 .profile-scenic .profile-benefits-grid{margin-top:28px;gap:20px}
-.profile-scenic .profile-membership{box-shadow:none;background:transparent;padding:22px;min-height:0}
-.profile-scenic .profile-membership-art{display:none}
+.profile-scenic .profile-membership{box-shadow:none;background:#fff;padding:22px;min-height:0}
 .profile-scenic .profile-garden-link{min-height:180px;background:#f5f8f0;box-shadow:none}
 .profile-scenic .profile-garden-link>img{width:88px;height:88px;right:12px}
 .profile-scenic .profile-garden-link:before,.profile-scenic .profile-garden-sign{display:none}

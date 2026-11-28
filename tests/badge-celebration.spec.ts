@@ -5,6 +5,7 @@ test('earned badges stay in notifications without opening a celebration',async({
   const path=new URL(r.request().url()).pathname
   if(path==='/api/learning/badges'){badgeRequests++;return r.fulfill({json:{badges:[{id:'first-day',name:'Khởi đầu mới',detail:'Điểm danh ngày đầu tiên'}]}})}
   if(path==='/api/auth/session')return r.fulfill({json:{configured:true,user:{id:'badge-test',name:'Minh',email:'badge@test.local',role:'student',attendance:{today:'2026-11-04',current:1,longest:1,total:1,days:['2026-11-04']}}}})
+  if(path==='/api/learning/home')return r.fulfill({json:{progress:[],xp:0,completedCourses:0,quizzes:{completed:0,total:0,active:0},daily:{complete:0,total:7,missions:[]}}})
   if(path==='/api/notifications')return r.fulfill({json:{items:[{id:'badge',title:'Huy hiệu mới: Khởi đầu mới',body:'Điểm danh ngày đầu tiên',link:'/profile',ctaLabel:'Xem huy hiệu',publishedAt:Date.now()}],total:1,unreadCount:1,page:1,pageSize:20}})
   return r.fulfill({json:{progress:[],enrollments:[],courses:[],items:[]}})
  })
@@ -14,8 +15,9 @@ test('earned badges stay in notifications without opening a celebration',async({
  await page.getByRole('button',{name:'Thông báo, 1 chưa đọc'}).click()
  await expect(page.getByText('Huy hiệu mới: Khởi đầu mới',{exact:true})).toBeVisible()
  await expect(page.getByRole('link',{name:'Xem huy hiệu',exact:true})).toHaveAttribute('href','/profile#badges')
- await page.goto('/profile#badges')
- await expect(page.getByRole('tab',{name:'Huy hiệu',exact:true})).toHaveAttribute('aria-selected','true')
+ await page.getByRole('link',{name:'Xem huy hiệu',exact:true}).click()
+ await expect(page.getByRole('tab',{name:'Tổng quan',exact:true})).toHaveAttribute('aria-selected','true')
+ await expect(page.getByRole('region',{name:'Thành tựu'})).toBeFocused()
  await expect(page.locator('.profile-badge.is-earned')).toHaveCount(1)
  expect(badgeRequests).toBe(0)
 })

@@ -9,4 +9,11 @@
 
 .upgrade-comparison th:nth-child(4){width:62px;text-align:center}.upgrade-comparison td svg[aria-label="Không bao gồm"]{color:#829388}.upgrade-comparison th:nth-child(3),.upgrade-comparison td:nth-child(3){background:#eef6fb;color:#287eab}@media(max-width:600px){.upgrade-comparison th:nth-child(4){width:44px}}
 
-.upgrade-plus-offer{display:flex;align-items:center;gap:22px;padding:28px 30px;margin:0 0 32px;border:1px solid #d8b85c;border-radius:20px;background:linear-gradient(110deg,#fff3cc,#fff9e9);color:#233d2e;box-shadow:0 8px 24px #9a762012}.plus-offer-icon{display:grid;place-items:center;flex-shrink:0;width:64px;height:64px;background:#f6db89;border-radius:18px;color:#6b4b0d}.upgrade-plus-offer>div{flex:1}.plus-offer-label{font-size:11px;letter-spacing:1.3px;font-weight:800;color:#785818}.upgrade-plus-offer h2{font-size:25px;line-height:1.35;margin:8px 0;color:#253c2e}.upgrade-plus-offer p{font-size:15px;line-height:1.7;margin:0;max-width:620px;color:#535e48}.upgrade-plus-offer>a{display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;padding:15px 20px;border-radius:12px;background:#205d44;color:#fff;text-decoration:none;font-weight:750;font-size:15px;box-shadow:0 3px 0 #12432f}.upgrade-plus-offer>a:hover{background:#174b36}.upgrade-plus-offer>a:focus-visible{outline:3px solid #93712b;outline-offset:4px}@media(max-width:900px){.upgrade-plus-offer{flex-wrap:wrap}.upgrade-plus-offer>a{margin-left:86px}}@media(max-width:600px){.upgrade-plus-offer{padding:22px;gap:16px}.plus-offer-icon{width:46px;height:46px;border-radius:12px}.upgrade-plus-offer h2{font-size:22px}.upgrade-plus-offer>div{flex-basis:calc(100% - 62px)}.upgrade-plus-offer>a{margin:0;width:100%;box-sizing:border-box}}
+
+.upgrade-comparison thead th { vertical-align: top; }
+.upgrade-plan-price { display: block; margin-top: 3px; font-size: .76rem; line-height: 1.4; white-space: nowrap; }
+.upgrade-plan-price strong { font-weight: 800; }
+@media(max-width:600px){
+ .upgrade-plan-price { font-size: .68rem; }
+ .upgrade-plan-price > span { display: block; }
+}

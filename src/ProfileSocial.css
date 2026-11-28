@@ -286,41 +286,34 @@ html[data-theme=dark] .profile-social {
 .profile-overview-awards { border-top: 1px solid var(--social-line); margin-top: 22px; padding-top: 18px; }
 .profile-overview-awards header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .profile-overview-awards header span { color: var(--social-muted); font-size: .875rem; }
-.profile-overview-awards ul {
-  --badge-main: #37845a;
-  --badge-deep: #256444;
-  --badge-ribbon: #e8bd5b;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
-  gap: 8px;
-  list-style: none;
-  margin: 0 0 12px;
-  padding: 0;
-}
-.profile-overview-awards li { display: grid; justify-items: center; gap: 3px; text-align: center; padding: 10px 7px; border-radius: 10px; background: var(--social-tint); font-size: .875rem; }
-.profile-scenic .profile-overview-awards .profile-medal { width: 52px; height: 56px; margin: 0; background: transparent; border: 0; }
-.profile-scenic .profile-overview-awards .profile-emblem-icon { width: 24px; height: 24px; }
+.profile-overview-awards .profile-badge-grid { margin: 12px 0; }
 .profile-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 640px) {
   .profile-overview-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.profile-achievement-summary dl { margin: 0; }
-.profile-achievement-summary dl div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; }
-.profile-achievement-summary dd { margin: 0; font-weight: 700; text-align: right; }
+#badges, #attendance { scroll-margin-top: 120px; }
 .profile-attendance-details { margin-top: 14px; }
 .profile-attendance-details > summary { cursor: pointer; font-weight: 700; }
 .profile-attendance-details[open] > summary { margin-bottom: 14px; }
 .profile-inventory > section + section { margin-top: 20px; }
 .profile-inventory h3 { margin: 12px 0; font-size: 1rem; }
 .profile-inventory-items { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(136px,100%),1fr)); gap: 10px; }
-.profile-inventory-items li { display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; padding: 10px; border: 1px solid var(--social-line); border-radius: 12px; overflow-wrap: anywhere; }
+.profile-inventory-items li { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; padding: 10px; border: 1px solid var(--social-line); border-radius: 12px; overflow-wrap: anywhere; }
+.profile-inventory-count {
+ position: absolute; inset: 7px 7px auto auto; padding: 2px 6px; border-radius: 6px;
+ background: var(--social-tint); color: var(--social-text); font-size: .78rem; font-weight: 800;
+}
 .profile-inventory-items .pet-art { width: min(100%,100px); }
 .profile-inventory-avatar { width: 56px; height: 56px; }
 .profile-inventory-cover { width: 100%; height: 72px; border-radius: 8px; background: var(--profile-landscape,var(--social-tint)); }
 .profile-inventory > a { margin-top: 12px; text-decoration: none; }
 .profile-wardrobe-preview { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 12px; background: var(--social-tint); border-radius: 12px; }
 .profile-wardrobe-preview .pet-art { width: 72px; flex: none; }
-.profile-wardrobe-preview select { max-width: 100%; font: inherit; }
+.profile-wardrobe-preview label { min-width: 0; }
+.profile-wardrobe-preview select {
+ display: block; max-width: 100%; margin-top: 4px; padding: 6px; border: 1px solid var(--social-line);
+ border-radius: 6px; background: var(--social-surface); color: var(--social-text); font: inherit;
+}
 .profile-friends .pet-social-tabs { display: flex; flex-wrap: wrap; }

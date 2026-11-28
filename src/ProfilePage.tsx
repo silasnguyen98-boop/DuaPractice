@@ -3,9 +3,9 @@ import LearningCalendar from './LearningCalendar'
 import MonthlyAttendance from './MonthlyAttendance'
 import StreakChallenge from './StreakChallenge'
 import {useEffect,useState} from 'react'
-import {Award,BookOpen,Check,Flame,LockKeyhole,Target,Trophy,ArrowRight,GraduationCap,CalendarDays,Crown,Sprout,Pencil,UserRound,Shirt,Layers,Users} from 'lucide-react'
+import {Award,BookOpen,Check,Flame,Target,Trophy,ArrowRight,GraduationCap,CalendarDays,Crown,Sprout,Pencil,UserRound,Shirt,Layers,Users} from 'lucide-react'
 import AppNavigation from './AppNavigation'
-import AccountTierBadge from './AccountTierBadge'
+import AccountTierBadge, {accountTierForUser} from './AccountTierBadge'
 import UserAvatar from './UserAvatar'
 import {useAuth} from './authState'
 import {useLearningProgress} from './LearningProgress'
@@ -16,7 +16,6 @@ import type {LearningRoute} from './routeModel'
 import type {GardenState} from './gardenModel'
 import ProfileDisplayName from './ProfileDisplayName'
 import ProfileMembership from './ProfileMembership'
-import ProfileBadgeArt from './ProfileBadgeArt'
 import ProfileOverview from './ProfileOverview'
 import ProfileInventory from './ProfileInventory'
 import PetSocial from './PetSocial'
@@ -33,7 +32,6 @@ const profileTabs=[
  {id:'courses',label:'Việc học',icon:BookOpen},
  {id:'wardrobe',label:'Tủ đồ',icon:Shirt},
  {id:'collection',label:'Bộ sưu tập',icon:Layers},
- {id:'badges',label:'Thành tựu',icon:Trophy},
  {id:'friends',label:'Bạn bè',icon:Users},
 ] as const
 const ignoreUnread=()=>{}
@@ -43,27 +41,36 @@ function readProfileTab():ProfileTab{
  const hash=window.location.hash.slice(1)
  return hash==='learning'||hash==='calendar'||window.location.pathname==='/my-learning'
   ? 'courses'
-  : hash==='account'?'account':hash==='attendance'?'badges':profileTabs.find(item=>item.id===hash)?.id??'overview'
+  : hash==='account'?'account':profileTabs.find(item=>item.id===hash)?.id??'overview'
 }
 export default function ProfilePage({language,onLanguage,onSection}:{language:LearningRoute['language'];onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}){
  const [tab,setTab]=useState<ProfileTab>(readProfileTab)
+ const [anchor,setAnchor]=useState(()=>window.location.hash)
  const [learningCalendar,setLearningCalendar]=useState(()=>['#learning','#calendar'].includes(window.location.hash))
  useEffect(()=>{
   const update=()=>{
    setTab(readProfileTab())
+   setAnchor(window.location.hash)
    setLearningCalendar(['#learning','#calendar'].includes(window.location.hash))
   }
   window.addEventListener('hashchange',update)
   return()=>window.removeEventListener('hashchange',update)
  },[])
- const chooseTab=(value:ProfileTab)=>{setTab(value);setLearningCalendar(false);history.replaceState(null,'',`/profile#${value}`)}
- const openOverviewTab=(value:'courses'|'badges'|'account'|'wardrobe')=>{
+ const chooseTab=(value:ProfileTab)=>{setTab(value);setAnchor(`#${value}`);setLearningCalendar(false);history.replaceState(null,'',`/profile#${value}`)}
+ const openOverviewTab=(value:'courses'|'account'|'wardrobe')=>{
   chooseTab(value)
   if(value==='account')requestAnimationFrame(()=>document.getElementById('profile-panel-account')?.focus())
   else document.getElementById(`profile-tab-${value}`)?.focus()
  }
  useEffect(()=>{if(window.location.pathname==='/my-learning')history.replaceState(null,'','/profile#courses')},[])
  const {user,requestLogin}=useAuth()
+ const tier=accountTierForUser(user)
+ useEffect(()=>{
+  if(!user?.id||tab!=='overview'||!['#badges','#attendance','#profile-membership-title'].includes(anchor))return
+  const target=document.getElementById(anchor.slice(1))
+  target?.focus({preventScroll:true})
+  target?.scrollIntoView({block:'start'})
+ },[anchor,tab,user?.id])
  const {entries,status,retry}=useLearningProgress()
  const completedEntries=entries.filter(entry=>entry.completed&&learningCourses.some(course=>course.id===entry.course&&course.lessons.some(lesson=>lesson.id===entry.lesson)))
  const completed=completedEntries.length
@@ -90,7 +97,7 @@ export default function ProfilePage({language,onLanguage,onSection}:{language:Le
   {name:'Chinh phục tri thức',detail:'Hoàn thành 50 bài học',value:completed,goal:50,icon:GraduationCap,color:'green'},
   {name:'Về đích',detail:'Hoàn thành một lớp học',value:finished,goal:1,icon:Award,color:'gold'},
  ]
- const unlocked=badges.filter(b=>b.value>=b.goal).length,today=attendance?.today
+ const today=attendance?.today
  const recentLessons=tab==='courses'?completedEntries
   .map(entry=>({entry,date:entry.completedAt??0}))
   .filter(({date})=>date>0&&Number.isFinite(new Date(date).getTime()))
@@ -115,13 +122,13 @@ export default function ProfilePage({language,onLanguage,onSection}:{language:Le
   <div className="profile-identity">
    <div className="profile-avatar-frame">
     <UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} fallbackImage="/images/profile/pineapple-simple-v2.png" className="profile-avatar"/>
-    {['student','admin'].includes(user.role)&&<span className="profile-avatar-crown" aria-hidden="true"><Crown size={22}/></span>}
+    {(tier==='pro'||tier==='admin')&&<span className="profile-avatar-crown" aria-hidden="true"><Crown size={22}/></span>}
    </div>
    <div className="profile-bio">
     <h2>{user.name}</h2>
     <div className="profile-social-meta">
-     <AccountTierBadge role={user.role}/>
      <span className="profile-level-tag">Lv {level.level}</span>
+     <a href="/upgrade" className="profile-tier-link" aria-label="Xem các gói đăng ký"><AccountTierBadge tier={tier} showIcon/></a>
      <span>{completed} bài đã hoàn thành</span>
     </div>
    </div>
@@ -138,22 +145,17 @@ export default function ProfilePage({language,onLanguage,onSection}:{language:Le
  }}><item.icon size={20} aria-hidden="true"/><span>{item.label}</span></button>)}</div>
  </section>
  <div className="profile-tab-content" role={tab==='account'?'region':'tabpanel'} id={`profile-panel-${tab}`} aria-labelledby={tab==='account'?'profile-account-title':`profile-tab-${tab}`} tabIndex={0}>
- {tab==='overview'&&<ProfileOverview key={user.id} userId={user.id} level={level} xp={xp} completed={completed} streak={attendance?.current} badges={badges} onBadges={()=>openOverviewTab('badges')} onCourses={()=>openOverviewTab('courses')} onWardrobe={()=>openOverviewTab('wardrobe')}/>}
  {tab==='courses'&&<LearningCollection key={String(learningCalendar)} initialCalendar={learningCalendar} completed={completed} finished={finished} streak={attendance?.current} calendar={<LearningCalendar entries={completedEntries}/>} history={learningHistory}/>}
  {(tab==='wardrobe'||tab==='collection')&&<ProfileInventory key={user.id} view={tab}/>}
  {tab==='friends'&&<PetSocial key={user.id} embedded showFollows initialTab="friends" userId={user.id} target={null} version={0} onUnreadChange={ignoreUnread} onClose={()=>chooseTab('overview')}/>}
- {tab==='badges'&&<section className="profile-panel profile-social-card profile-achievement-summary">
-  <h2>Danh hiệu và kỷ lục</h2>
-  <dl>
-   <div><dt>Danh hiệu</dt><dd>Nhà thám hiểm dữ liệu</dd></div>
-   <div><dt>Chuỗi điểm danh dài nhất</dt><dd>{attendance?.longest==null?'—':`${attendance.longest} ngày`}</dd></div>
-   <div><dt>Khóa học hoàn thành</dt><dd>{finished}</dd></div>
-  </dl>
- </section>}
- {tab==='badges'&&<details id="attendance" className="profile-panel profile-social-card profile-attendance-details" open={window.location.hash==='#attendance'}><summary>Điểm danh</summary><MonthlyAttendance inline/><section className="profile-panel profile-calendar"><StreakChallenge/><h3 className="streak-week-heading">Điểm danh tuần này</h3><div className="profile-week">{week.map(day=><div key={day.day} className={day.day===today?'is-today':''}><span>{day.label}</span><div className={`profile-day ${day.checked?'is-checked':''}`} aria-label={`${day.day}${day.checked?': đã điểm danh':': chưa điểm danh'}`}>{day.checked?<Flame size={22}/>:day.date}</div><small>{day.day===today?'Hôm nay':'\u00a0'}</small></div>)}</div><p className="profile-total">Đã ghé thăm <b>{attendance?.total??'—'} ngày</b></p><details className="profile-rule"><summary>Quy tắc điểm danh</summary>Tự động điểm danh khi truy cập với tài khoản đã đăng nhập. Mỗi ngày tính một lần theo giờ Việt Nam (UTC+7). Bỏ lỡ một ngày, chuỗi bắt đầu lại từ 1.</details></section>
- </details>}
- {tab==='badges'&&<section className="profile-badges profile-panel" id="badges"><div className="profile-section-title"><div className="profile-badge-heading"><Award size={44}/><div><p className="eyebrow">Bộ sưu tập của bạn</p><h2>Mỗi huy hiệu, một nỗ lực <Sprout size={21}/></h2></div></div><span className="profile-collection-count"><LockKeyhole size={16}/>{unlocked}/{badges.length} đã mở khóa</span></div><div className="profile-badge-grid">{badges.map(badge=>{const earned=badge.value>=badge.goal,value=Math.min(badge.goal,badge.value);return <article className={`profile-panel profile-badge ${earned?'is-earned':'is-locked'} badge-${badge.color}`} key={badge.name}><ProfileBadgeArt icon={badge.icon} color={badge.color}/><span className="profile-badge-state">{earned?<><Check size={12}/>Đã đạt</>:<><LockKeyhole size={12}/>Chưa mở</>}</span><h3>{badge.name}</h3><p>{badge.detail}</p><div className="profile-badge-progress"><progress max={badge.goal} value={value} aria-label={`${badge.name}: ${value}/${badge.goal}`}/><strong>{value}/{badge.goal}</strong></div></article>})}</div></section>
- }
+ {tab==='overview'&&<>
+  <ProfileOverview key={user.id} userId={user.id} level={level} xp={xp} completed={completed} finished={finished}
+   streak={attendance?.current} longestStreak={attendance?.longest} badges={badges}
+   onCourses={()=>openOverviewTab('courses')} onWardrobe={()=>openOverviewTab('wardrobe')}/>
+  <ProfileMembership user={user}/>
+  <details id="attendance" className="profile-panel profile-social-card profile-attendance-details" open={anchor==='#attendance'} tabIndex={-1}><summary>Điểm danh</summary><MonthlyAttendance inline/><section className="profile-panel profile-calendar"><StreakChallenge/><h3 className="streak-week-heading">Điểm danh tuần này</h3><div className="profile-week">{week.map(day=><div key={day.day} className={day.day===today?'is-today':''}><span>{day.label}</span><div className={`profile-day ${day.checked?'is-checked':''}`} aria-label={`${day.day}${day.checked?': đã điểm danh':': chưa điểm danh'}`}>{day.checked?<Flame size={22}/>:day.date}</div><small>{day.day===today?'Hôm nay':'\u00a0'}</small></div>)}</div><p className="profile-total">Đã ghé thăm <b>{attendance?.total??'—'} ngày</b></p><details className="profile-rule"><summary>Quy tắc điểm danh</summary>Tự động điểm danh khi truy cập với tài khoản đã đăng nhập. Mỗi ngày tính một lần theo giờ Việt Nam (UTC+7). Bỏ lỡ một ngày, chuỗi bắt đầu lại từ 1.</details></section>
+ </details>
+ </>}
  {tab==='account'&&<><section className="profile-panel profile-account-settings"><h2 id="profile-account-title">Thông tin tài khoản</h2><p>Tên hiển thị của bạn</p><ProfileDisplayName/></section>
  <div className="profile-benefits-grid"><ProfileMembership user={user}/><a className="profile-garden-link" href="/garden"><div className="profile-garden-copy"><span aria-hidden="true"><Sprout size={40}/></span><div><strong>Khu vườn của bạn</strong><small>Bấm vào khu vườn để chăm sóc cây và thu thập thêm phần thưởng nhé!</small></div></div><span className="profile-garden-arrow" aria-hidden="true"><ArrowRight size={26}/></span><img src="/images/profile/pineapple-simple-v2.png" alt=""/><span className="profile-garden-sign" aria-hidden="true">DUA <Sprout size={16}/><br/>Garden</span></a></div>
  </>}

@@ -199,11 +199,8 @@ a.home-stat-tile:hover{background:var(--home-leaf-end)}
  .home-world-tile:last-child{grid-column:1/-1}
 }
 @media(max-width:700px){
- .home-shell .app-navigation.navigation-refresh .navigation-primary{grid-template-columns:minmax(0,1fr) 40px 44px 44px 52px}
+ .home-shell .app-navigation.navigation-refresh .navigation-primary{grid-template-columns:minmax(0,1fr) 40px 40px 44px 44px 48px}
  .home-shell .app-navigation.navigation-refresh .navigation-primary>.home-search-launcher{grid-column:2;grid-row:1;justify-content:center;min-height:44px}
- .home-shell .app-navigation.navigation-refresh .notification-bell{grid-column:3}
- .home-shell .app-navigation.navigation-refresh :is(.auth-account,.auth-nav-login){grid-column:4}
- .home-shell .app-navigation.navigation-refresh .class-mobile-menu-toggle{grid-column:5}
  .home-main{padding:14px 12px 0}
  .home-dashboard{gap:16px}
  .home-welcome{
@@ -225,6 +222,9 @@ a.home-stat-tile:hover{background:var(--home-leaf-end)}
  .home-panel{padding:12px}
 }
 @media(max-width:360px){
+ .home-shell .app-navigation.navigation-refresh .navigation-primary{padding-inline:8px;gap:3px}
+ .home-shell .app-navigation.navigation-refresh .navigation-wordmark>strong{font-size:19px}
+ .home-shell .app-navigation.navigation-refresh .navigation-wordmark>small{font-size:7px}
  .home-welcome{grid-template-columns:67px minmax(0,1fr);gap:7px}
  .home-overview-heading>a{font-size:.68rem}
  .home-shell .home-search-launcher{padding:4px}

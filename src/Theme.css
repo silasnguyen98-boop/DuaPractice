@@ -1,5 +1,7 @@
+:root{--learning-page-bg:#f8f9f8;--learning-card-bg:#fff}
+html:is([data-theme=dark],[data-navigation-theme=dark]){--learning-page-bg:#101713;--learning-card-bg:#152019}
 .theme-toggle{width:36px;height:36px;display:inline-grid;place-items:center;flex-shrink:0;border:1px solid #dce5d7;border-radius:10px;background:#f5f8f1;color:#526e46;cursor:pointer;padding:0}.theme-toggle:hover{background:#e6efdf}.theme-toggle:focus-visible{outline:2px solid #7da76c;outline-offset:3px}
-html[data-theme=dark]{--theme-bg:#101713;--theme-surface:#1b2720;--theme-raised:#2a3a2f;--theme-border:#617566;--theme-text:#f1f5ed;--theme-muted:#c0cdbc;--theme-green:#c4e9a7}
+html[data-theme=dark]{--theme-bg:var(--learning-page-bg);--theme-surface:#1b2720;--theme-raised:#2a3a2f;--theme-border:#617566;--theme-text:#f1f5ed;--theme-muted:#c0cdbc;--theme-green:#c4e9a7}
 html[data-theme=dark][data-dark-content=true]{background:var(--theme-bg);color:var(--theme-text)}
 html[data-theme=dark][data-dark-content=true] body{background:var(--theme-bg);color:var(--theme-text)}
 html[data-theme=dark][data-dark-content=true] .app-shell{--ink:#e1e9df;--muted:#a6b6a1;--line:#3a4b3e;--paper:#1d2821;--canvas:#141b18;--green:#a8d18f;--green-dark:#bde4a7;--green-wash:#2b3e2b;background:var(--theme-bg);color:var(--theme-text)}
@@ -43,7 +45,7 @@ html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-reco
 html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended-step button>.theory-step-number{color:var(--theme-green)}
 html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-recommended-step button:hover strong{color:var(--theme-green);text-decoration:underline}
 html[data-theme=dark][data-dark-content=true] .theory-library-shell:has(.theory-level-filters) .theory-library-section{background:var(--theme-surface);border-color:var(--theme-border)}
-html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-item,.theory-course-item.is-enrolled){background:#152019;border-color:#617566;box-shadow:none}
+html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-item,.theory-course-item.is-enrolled){background:var(--learning-card-bg);border-color:#617566;box-shadow:none}
 html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-item>.theory-course-card{background:transparent;color:var(--theme-text)}
 html[data-theme=dark][data-dark-content=true] .theory-library-shell .theory-course-item:hover{border-color:#b1d68b;box-shadow:0 4px 16px #0003}
 html[data-theme=dark][data-dark-content=true] .theory-library-shell :is(.theory-course-footer,.theory-course-item.is-enrolled .theory-course-footer){background:#223228;border-top:1px solid #617566;color:var(--theme-muted)}

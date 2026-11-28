@@ -1,5 +1,6 @@
-import { ArrowRight, Check, Crown, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import type { User } from './authState'
+import {AccountTierIcon,accountTierForUser} from './AccountTierBadge'
 import './ProfileMembership.css'
 
 const dateLabel = (timestamp: number) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).format(timestamp)
@@ -7,15 +8,16 @@ const dateLabel = (timestamp: number) => new Intl.DateTimeFormat('vi-VN', { day:
 export default function ProfileMembership({ user }: { user: User }) {
   const now = Date.now()
   const expired = user.proExpiresAt != null && user.proExpiresAt <= now
-  const admin = user.role === 'admin'
-  const plus = user.role === 'plus'
-  const pro = user.role === 'student' && !expired
+  const tier = accountTierForUser(user)
+  const admin = tier === 'admin'
+  const plus = tier === 'plus'
+  const pro = tier === 'pro'
   const days = user.proExpiresAt != null ? Math.ceil((user.proExpiresAt - now) / 86400000) : null
   const benefits = pro || admin
     ? ['Lớp học, bài tập và tài nguyên Pro', 'Tham gia các lớp E-learning miễn phí', 'Workshop, Meetup và Career Talk']
     : plus ? ['Mở tất cả các lớp tự học', 'Mở tất cả bài thực hành', 'Lưu tiến độ học tập và thành tích'] : ['Học các lớp tự học miễn phí', 'Lưu tiến độ học tập và thành tích', 'Tham gia cộng đồng chung']
-  return <section className={`profile-panel profile-membership ${pro || admin ? 'has-pro' : ''}`} aria-labelledby="profile-membership-title"><span className="profile-membership-art" aria-hidden="true"><Crown size={104}/></span>
-    <div className="profile-membership-top"><div><p className="eyebrow">GÓI TÀI KHOẢN</p><h2 id="profile-membership-title">{admin ? <ShieldCheck size={23}/> : <Crown size={23}/>} {admin ? 'Quản trị viên' : pro ? 'EduLab Pro' : plus ? 'EduLab Plus' : 'EduLab Free'}</h2></div>
+  return <section className={`profile-panel profile-membership ${pro || admin ? 'has-pro' : ''}`} aria-labelledby="profile-membership-title">
+    <div className="profile-membership-top"><div><p className="eyebrow">GÓI TÀI KHOẢN</p><h2 id="profile-membership-title" tabIndex={-1}><AccountTierIcon tier={tier} size={23}/> {admin ? 'Quản trị viên' : pro ? 'EduLab Pro' : plus ? 'EduLab Plus' : 'EduLab Free'}</h2></div>
       <span className="profile-membership-status">{admin ? 'Có quyền truy cập Pro' : pro ? days == null ? 'Đang sử dụng Pro' : days === 1 ? 'Còn dưới 1 ngày' : `Còn ${days} ngày` : plus ? 'Đang sử dụng Plus' : 'Gói miễn phí'}</span>
     </div>
     {plus && user.plusExpiresAt != null && <p className="profile-membership-note">Plus có hiệu lực đến {dateLabel(user.plusExpiresAt)}. Khi hết hạn, tài khoản chuyển về Free và giữ nguyên tiến độ học.</p>}

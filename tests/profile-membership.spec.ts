@@ -14,7 +14,13 @@ for (const variant of ['plus', 'pro', 'legacy', 'expired', 'free', 'admin'] as c
     await page.goto('/profile')
     const panel = page.getByRole('region', { name: variant === 'plus' ? 'EduLab Plus' : variant === 'admin' ? 'Quản trị viên' : variant === 'pro' || variant === 'legacy' ? 'EduLab Pro' : 'EduLab Free' })
     await expect(panel).toBeVisible()
-    await expect(page.locator('.navigation-upgrade-link')).toHaveAccessibleName(variant === 'pro' || variant === 'legacy' || variant === 'admin' ? 'Gói Pro của bạn' : variant === 'plus' ? 'Gói Plus của bạn' : 'Nâng cấp')
+    const navPlan = page.locator('.navigation-membership-link')
+    const tier = variant === 'legacy' ? 'pro' : variant === 'expired' ? 'free' : variant
+    await expect(navPlan).toBeVisible()
+    await expect(navPlan).toHaveAccessibleName(tier === 'pro' ? 'Gói Pro của bạn' : tier === 'plus' ? 'Gói Plus của bạn' : tier === 'admin' ? 'Gói quản trị của bạn' : 'Nâng cấp')
+    await expect(navPlan).toHaveAttribute('data-tier', tier)
+    await expect(navPlan.locator('svg')).toHaveCount(1)
+    await expect(navPlan).toHaveAttribute('href', '/upgrade')
     if (variant === 'plus') {
       await expect(panel).toContainText('Mở tất cả các lớp tự học')
       await expect(panel).toContainText('Mở tất cả bài thực hành')
@@ -37,7 +43,16 @@ for (const variant of ['plus', 'pro', 'legacy', 'expired', 'free', 'admin'] as c
       await expect(panel.getByRole('link', { name: 'Khám phá EduLab Pro' })).toHaveAttribute('href', '/upgrade')
     }
     await page.setViewportSize({ width: 390, height: 844 })
+    await expect(navPlan).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (variant === 'pro') await panel.screenshot({ path: '/tmp/profile-membership-mobile.png' })
+    const profilePlan = page.getByRole('link', { name: 'Xem các gói đăng ký' })
+    await expect(profilePlan).toHaveAttribute('href', '/upgrade')
+    await profilePlan.click()
+    await expect(page).toHaveURL('/upgrade')
+    await page.goBack()
+    await expect(panel).toBeVisible()
+    await navPlan.click()
+    await expect(page).toHaveURL('/upgrade')
   })
 }

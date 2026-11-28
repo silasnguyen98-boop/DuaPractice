@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {BookOpen,Flame,Layers,Shirt,Trophy,Zap,type LucideIcon} from 'lucide-react'
+import {BookOpen,Check,Flame,GraduationCap,Layers,LockKeyhole,Shirt,Trophy,Zap,type LucideIcon} from 'lucide-react'
 import {isDuaCharacter} from '../shared/data-outfits.mjs'
 import {formatDua} from './duaCurrency.mjs'
 import CompanionArt from './CompanionArt'
@@ -12,17 +12,18 @@ type ShopSnapshot={
  companion?:Companion|null
 }
 type BankSnapshot={totals?:{principal:number;interest:number}}
-type Badge={name:string;icon:LucideIcon;color:string;value:number;goal:number}
+type Badge={name:string;detail:string;icon:LucideIcon;color:string;value:number;goal:number}
 const format=new Intl.NumberFormat('vi-VN')
 
-export default function ProfileOverview({userId,level,xp,completed,streak,badges,onBadges,onCourses,onWardrobe}:{
+export default function ProfileOverview({userId,level,xp,completed,finished,streak,longestStreak,badges,onCourses,onWardrobe}:{
  userId:string
  level:{level:number;current:number;required:number}
  xp:number
  completed:number
+ finished:number
  streak?:number
+ longestStreak?:number
  badges:Badge[]
- onBadges:()=>void
  onCourses:()=>void
  onWardrobe:()=>void
 }){
@@ -62,6 +63,8 @@ export default function ProfileOverview({userId,level,xp,completed,streak,badges
  const stats=[
   {icon:BookOpen,label:'Bài học hoàn thành',value:format.format(completed)},
   {icon:Flame,label:'Chuỗi điểm danh',value:streak===undefined?'—':`${format.format(streak)} ngày`},
+  {icon:Flame,label:'Chuỗi điểm danh dài nhất',value:longestStreak===undefined?'—':`${format.format(longestStreak)} ngày`},
+  {icon:GraduationCap,label:'Khóa học hoàn thành',value:format.format(finished)},
   {icon:Zap,label:'Tổng kinh nghiệm',value:format.format(xp)},
   {icon:Layers,label:'Thẻ sở hữu',value:cards===undefined?'—':format.format(cards.length)},
   {icon:Trophy,label:'Thành tựu',value:`${earned.length}/${badges.length}`},
@@ -96,13 +99,23 @@ export default function ProfileOverview({userId,level,xp,completed,streak,badges
     </section>
    </div>
   </div>
-  <section className="profile-overview-awards" aria-labelledby="profile-trophy-title">
-   <header><h2 id="profile-trophy-title">Huy hiệu nổi bật</h2><span>{earned.length}/{badges.length} đã mở khóa</span></header>
-   {earned.length>0?<ul>{earned.map(badge=><li className={`badge-${badge.color}`} key={badge.name}>
-    <ProfileBadgeArt icon={badge.icon} color={badge.color}/><strong>{badge.name}</strong>
-   </li>)}</ul>:<p>Bạn chưa mở khóa huy hiệu nào.</p>}
+  <section id="badges" tabIndex={-1} className="profile-overview-awards" aria-labelledby="profile-trophy-title">
+   <header><h2 id="profile-trophy-title">Thành tựu</h2><span>{earned.length}/{badges.length} đã mở khóa</span></header>
+   <div className="profile-badge-grid">{badges.map(badge=>{
+    const isEarned=badge.value>=badge.goal
+    const value=Math.min(badge.value,badge.goal)
+    return <article className={`profile-panel profile-badge ${isEarned?'is-earned':'is-locked'} badge-${badge.color}`} key={badge.name}>
+     <ProfileBadgeArt icon={badge.icon} color={badge.color}/>
+     <span className="profile-badge-state">{isEarned?<><Check size={12}/>Đã đạt</>:<><LockKeyhole size={12}/>Chưa mở</>}</span>
+     <h3>{badge.name}</h3>
+     <p>{badge.detail}</p>
+     <div className="profile-badge-progress">
+      <progress max={badge.goal} value={value} aria-label={`${badge.name}: ${value}/${badge.goal}`}/>
+      <strong>{value}/{badge.goal}</strong>
+     </div>
+    </article>
+   })}</div>
    <div className="profile-overview-actions">
-    <button type="button" className="profile-edit-button" onClick={onBadges}>Xem tất cả huy hiệu</button>
     <button type="button" className="profile-edit-button" onClick={onCourses}>Tiếp tục học</button>
    </div>
   </section>

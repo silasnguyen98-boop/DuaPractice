@@ -209,14 +209,16 @@
 /* Landscape phones keep one compact header and one bottom control rail. */
 @media(orientation:landscape) and (max-width:1000px) and (max-height:600px){
  html body .garden-shell .app-navigation.navigation-refresh{height:61px;box-sizing:border-box;z-index:200}
- html body .garden-shell .app-navigation.navigation-refresh .navigation-primary{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 52px;gap:4px;padding:8px 12px;min-height:60px;box-sizing:border-box;align-content:start;background:inherit}
+ html body .garden-shell .app-navigation.navigation-refresh .navigation-primary{display:grid;grid-template-columns:minmax(0,1fr) 40px 44px 44px 52px;gap:4px;padding:8px 12px;min-height:60px;box-sizing:border-box;align-content:start;background:inherit}
  html body .garden-shell .navigation-refresh .navigation-brand{grid-column:1;grid-row:1;border:0;margin:0;padding:0}
  html body .garden-shell .navigation-refresh .navigation-account-actions{display:contents}
- html body .garden-shell .navigation-refresh .notification-bell{grid-column:2;grid-row:1}
+ html body .garden-shell .navigation-refresh .navigation-membership-link{grid-column:2;grid-row:1;justify-self:center;width:38px;padding:0}
+ html body .garden-shell .navigation-refresh .navigation-membership-link>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ html body .garden-shell .navigation-refresh .notification-bell{grid-column:3;grid-row:1}
  html body .garden-shell .navigation-refresh .notification-trigger{width:44px;height:44px;padding:11px}
- html body .garden-shell .navigation-refresh :is(.auth-account,.auth-nav-login){grid-column:3;grid-row:1;justify-self:center}
+ html body .garden-shell .navigation-refresh :is(.auth-account,.auth-nav-login){grid-column:4;grid-row:1;justify-self:center}
  html body .garden-shell .navigation-refresh .auth-account>summary{min-width:44px;min-height:44px;display:grid;place-items:center;box-sizing:border-box}
- html body .garden-shell .navigation-refresh .class-mobile-menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:4;grid-row:1;min-height:44px;width:52px;padding:3px;font-size:10px}
+ html body .garden-shell .navigation-refresh .class-mobile-menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:5;grid-row:1;min-height:44px;width:52px;padding:3px;font-size:10px}
  html body .garden-shell .navigation-refresh .navigation-primary>.navigation-courses,html body .garden-shell .navigation-refresh .garden-map-return-link{display:none}
  html body .garden-shell .app-navigation.navigation-refresh .navigation-primary>.section-switch{display:none;grid-column:1/-1;grid-row:2;padding:8px 0}
  html body .garden-shell .app-navigation.navigation-refresh.is-menu-open .navigation-primary>.section-switch{display:flex}

@@ -15,7 +15,7 @@ for(const width of [1440,1200,390])test(`mixed E-learning enrollment states alig
  const program=page.getByRole('complementary',{name:'Tặng toàn bộ lớp E-learning trị giá 2.500.000 VNĐ'})
  await expect(program).toBeVisible()
  await expect(program.getByRole('link',{name:'Ghi danh lớp học Zoom'})).toHaveAttribute('href','/courses')
- await expect(page.getByRole('link',{name:'Gói Pro của bạn',exact:true})).toHaveAttribute('href','/profile#profile-membership-title')
+ await expect(page.getByRole('link',{name:'Gói Pro của bạn',exact:true})).toHaveAttribute('href','/upgrade')
  const cards=page.locator('.elearning-course-card')
  await expect(cards).toHaveCount(3)
  await expect(page.locator('.elearning-combo .elearning-course-card h3')).toHaveText(['SQL vỡ lòng','Power BI vỡ lòng'])

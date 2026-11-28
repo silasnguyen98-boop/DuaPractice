@@ -11,11 +11,10 @@ test('profile displays real attendance, badge progress and fits mobile',async({p
   await page.goto('/profile')
   await expect(page.getByRole('heading',{name:'Hồ sơ của tôi'})).toBeVisible()
   await expect(page.getByRole('tab',{name:'Tổng quan'})).toHaveAttribute('aria-selected','true')
-  await expect(page.getByRole('tab')).toHaveText(['Tổng quan','Việc học','Tủ đồ','Bộ sưu tập','Thành tựu','Bạn bè'])
+  await expect(page.getByRole('tab')).toHaveText(['Tổng quan','Việc học','Tủ đồ','Bộ sưu tập','Bạn bè'])
   await expect(page.getByRole('heading',{name:'Nhà thám hiểm dữ liệu'})).toBeVisible()
-  await expect(page.getByRole('region',{name:'Huy hiệu nổi bật'})).toContainText('3/8 đã mở khóa')
-  await page.getByRole('button',{name:'Xem tất cả huy hiệu'}).click()
-  await expect(page.getByRole('tab',{name:'Thành tựu'})).toBeFocused()
+  await expect(page.getByRole('region',{name:'Thành tựu'})).toContainText('3/8 đã mở khóa')
+  await expect(page.locator('.profile-level-tag + .profile-tier-link')).toContainText('Pro')
   await expect(page.locator('.profile-badge.is-earned')).toHaveCount(3)
   await page.locator('.profile-attendance-details > summary').click()
   await expect(page.getByRole('progressbar',{name:'Mục tiêu 14 ngày: 5/14'})).toHaveAttribute('value','5')
@@ -97,4 +96,49 @@ for(const avatar of ['missing','google','broken'] as const)test(`profile uses ${
  await expect(page.locator('.profile-hero-progress')).toContainText('320 / 650 EXP')
  await expect(page.locator('.auth-account summary .auth-avatar img')).toHaveAttribute('src',avatar==='google'?image!:'/images/profile/default-avatar-v1.png')
  await page.setViewportSize({width:320,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})
+
+test('collection groups duplicate cards and wardrobe keeps separately acquired items',async({page})=>{
+ const user={id:'inventory-test',name:'Học viên',email:'inventory@example.test',role:'plus'}
+ const snapshot={
+  collection:[
+   {id:'starter',species:'data-starter-lime',starter:true},
+   {id:'sql-card',species:'data-sql'},
+   ...Array.from({length:30},(_,index)=>({id:`moon-${index}`,species:'dream-moon'})),
+   {id:'oracle',species:'data-oracle'},
+  ],
+  products:[
+   {id:'frame-green',name:'Khung xanh',kind:'frame'},
+   {id:'bg-green',name:'Bìa xanh',kind:'background'},
+  ],
+  orders:['frame-green','bg-green','outfit-data-studio','outfit-data-headphones'].map(productId=>({productId})),
+  unlockedOutfits:['outfit-set-sql-top','outfit-set-sql-bottom','outfit-set-sql-accessory'],
+  companion:{cardId:'starter',outfits:{}},
+ }
+ await page.route('**/api/**',route=>route.fulfill({json:{items:[],courses:[],enrollments:[],progress:[]}}))
+ await page.route('**/api/auth/session',route=>route.fulfill({json:{configured:true,user}}))
+ await page.route('**/api/shop',route=>route.fulfill({json:snapshot}))
+ await page.route('**/api/shop/equip',route=>{
+  expect(route.request().postDataJSON()).toEqual({cardId:'starter',outfitSet:'data-sql'})
+  return route.fulfill({json:{...snapshot,companion:{cardId:'starter',outfits:{starter:{top:'outfit-set-sql-top',bottom:'outfit-set-sql-bottom',accessory:'outfit-set-sql-accessory'}}}}})
+ })
+ await page.setViewportSize({width:390,height:844})
+ await page.goto('/profile#collection')
+ const collection=page.getByRole('region',{name:'Bộ sưu tập'})
+ await expect(collection.getByRole('listitem').getByText('Kẻ ôm trăng ngủ',{exact:true})).toHaveCount(1)
+ await expect(collection.getByText('×30',{exact:true})).toBeVisible()
+ await expect(collection.getByRole('button',{name:'Thẻ thường · 32'})).toHaveAttribute('aria-pressed','true')
+ const equipped=page.waitForRequest('**/api/shop/equip')
+ await collection.getByRole('button',{name:/Trang bị bộ Dứa SQL/}).click()
+ await equipped
+ await expect(collection.getByRole('button',{name:'Đang mặc bộ Dứa SQL'})).toBeDisabled()
+ await collection.getByRole('button',{name:'Secret · 1'}).click()
+ await expect(collection.getByRole('listitem').getByText('Dứa Oracle',{exact:true})).toBeVisible()
+ await page.getByRole('tab',{name:'Tủ đồ',exact:true}).click()
+ const wardrobe=page.getByRole('region',{name:'Tủ đồ'})
+ await expect(wardrobe.getByRole('heading',{level:3})).toHaveText(['Ảnh bìa','Khung avatar','Áo quần','Phụ kiện'])
+ await expect(wardrobe.getByText('Áo Khoác Studio',{exact:true})).toBeVisible()
+ await expect(wardrobe.getByText('Tai Nghe Studio',{exact:true})).toBeVisible()
+ await expect(wardrobe.getByText('Áo SQL',{exact:true})).toHaveCount(0)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })

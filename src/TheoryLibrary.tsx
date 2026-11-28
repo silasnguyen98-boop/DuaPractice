@@ -177,12 +177,12 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
       <div className="theory-course-copy"><div className="theory-course-heading"><h3 title={card.title}>{card.title}</h3></div><p className="theory-course-description" title={describeCourse(card)}>{describeCourse(card)}</p><div className="theory-course-meta"><span>{`${card.lessons.length} bài học`}</span>{card.level !== 'Cơ bản đến ứng dụng' && <span>{card.level}</span>}{isCase ? <span>Đang cập nhật</span> : locked && <span className="course-pro-row"><span className="course-pro-badge">{memberCourseLabel(card.course)}</span></span>}</div>{user && !unavailable && completed>0 && <div className="theory-card-progress"><progress max={card.lessons.length} value={completed} aria-label={`${card.title}: ${completed}/${card.lessons.length} bài hoàn thành`}/><span>{completed}/{card.lessons.length} hoàn thành</span></div>}</div><ChevronRight size={15} className="theory-card-arrow" aria-hidden="true"/>
     </CardTag>{!unavailable && <div className="theory-course-footer"><CourseParticipants policy={policy}/> {enrolled?<a className="theory-course-study-link" href={href} aria-label={`${actionLabel}: ${card.title}`}>{actionLabel}<ArrowRight size={15} aria-hidden="true"/></a>:<CourseEnrollmentButton course={card.course} title={card.title}/>}</div>}</div>
   }
-  return <div className={`app-shell general-shell theory-library-shell${practice ? '' : ' self-study-shell'}`}><LearningActivityToast/><AppNavigation language={language} section={practice ? 'practice-library' : 'library'} onLanguage={onLanguage} onSection={onSection} trail="Thư viện học tập"/><main className="theory-library-main">
+  return <div className={`app-shell general-shell theory-library-shell learning-library-shell${practice ? '' : ' self-study-shell'}`}><LearningActivityToast/><AppNavigation language={language} section={practice ? 'practice-library' : 'library'} onLanguage={onLanguage} onSection={onSection} trail="Thư viện học tập"/><main className="theory-library-main">
     <div className="theory-library-topbar">
-      {!practice && <header className="self-study-heading">
-        <span className="self-study-icon" aria-hidden="true"><DesktopMenuArt kind="library"/></span>
-        <h1>Tự học</h1>
-      </header>}
+      <header className="learning-library-title">
+        <span className="learning-library-icon" aria-hidden="true"><DesktopMenuArt kind={practice ? "practice" : "library"}/></span>
+        <h1>{practice ? "Thực hành" : "Tự học"}</h1>
+      </header>
       <nav className="theory-library-view-switch" aria-label={practice?'Chế độ thực hành':'Chế độ tự học'}>
         {(practice?practiceViews:libraryViews).map(([view,label])=><button key={view} type="button" aria-pressed={filters.view===view}
           onClick={()=>change({view,subject:'all',group:null,search:''})}>{label}</button>)}
@@ -194,7 +194,7 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
         :<>
           <header className="practice-sql-hero">
             <div className="practice-sql-hero-copy">
-              <h1 id={caseHeadingId+'-sql'}>97 dự án thực chiến SQL</h1>
+              <h2 id={caseHeadingId+'-sql'}>97 dự án thực chiến SQL</h2>
               <p>Luyện truy vấn SQL trên các bộ dữ liệu nghiệp vụ. Các dự án mới sẽ được bổ sung theo từng lĩnh vực.</p>
               <a className="practice-sql-hero-action" href="#practice-sql-project-list">Xem danh sách dự án <ArrowRight size={16} aria-hidden="true"/></a>
             </div>
@@ -241,8 +241,8 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
       </select>
       <CommunityGroupLink compact/>
     </div>}
-    {practice && <header className="theory-library-heading"><div>
-      <h1>{learning ? 'Lớp bạn đang học' : 'Chọn bài thực hành Data'}</h1>
+    {practice && <header className="theory-library-heading self-study-explore-heading"><div>
+      <h2>{learning ? 'Lớp bạn đang học' : 'Chọn bài thực hành Data'}</h2>
       <p>{learning ? 'Xem và tiếp tục các lớp thực hành bạn đã ghi danh.' : 'Luyện Python, SQL và Excel từ bài tập nền tảng đến tình huống nghiệp vụ.'}</p>
     </div></header>}
     {exploringTheory && <section className="theory-library-heading self-study-explore-heading" aria-label="Khám phá lộ trình học Data">

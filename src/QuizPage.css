@@ -1,6 +1,6 @@
 .quiz-shell {
-  --quiz-bg: #f5f5ea;
-  --quiz-paper: #fffef7;
+  --quiz-bg: var(--learning-page-bg);
+  --quiz-paper: var(--learning-card-bg);
   --quiz-ink: #244633;
   --quiz-muted: #54664e;
   --quiz-accent: #356642;
@@ -21,8 +21,6 @@
   background: var(--quiz-bg);
 }
 html[data-navigation-theme="dark"] .quiz-shell {
-  --quiz-bg: #202b22;
-  --quiz-paper: #28372a;
   --quiz-ink: #edf2db;
   --quiz-muted: #bdc9ae;
   --quiz-accent: #cbe2ad;

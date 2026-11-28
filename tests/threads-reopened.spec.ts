@@ -44,8 +44,7 @@ for(const width of [390,1440])test(`Threads offers 100 new slots, real recipient
  await expect(page.getByRole('link',{name:'Mở form feedback'})).toHaveCount(0)
  await expect(page.getByRole('link',{name:'Chia sẻ Threads · 100 suất mới'})).toBeVisible()
  await page.goto('/upgrade')
- await expect(page.locator('.upgrade-plus-offer')).toContainText('100 SUẤT MỚI')
- await expect(page.locator('.upgrade-plus-offer a')).toHaveAttribute('href','/missions?tab=events&mission=threads')
+ await expect(page.locator('.upgrade-plus-offer')).toHaveCount(0)
  expect(errors).toEqual([])
 })
 test('no previous winners are invented when the API has none',async({page})=>{

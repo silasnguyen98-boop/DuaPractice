@@ -1,6 +1,6 @@
 import UserAvatar from './UserAvatar'
 import DesktopMenuArt from './DesktopMenuArt'
-import AccountTierBadge from './AccountTierBadge'
+import AccountTierBadge, {accountTierForUser} from './AccountTierBadge'
 import { courseForPath } from './courseAccess'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Gift, ArrowUpRight, ShieldCheck, LogIn, LogOut, X, ChevronDown } from 'lucide-react'
@@ -60,8 +60,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer)
   }, [error, refresh])
   useEffect(()=>{
-    if(user?.role!=='student'||!user.proExpiresAt)return
-    const timer=window.setTimeout(()=>void refresh(),Math.min(2147483647,Math.max(0,user.proExpiresAt-Date.now())+100))
+    const expiry=user?.role==='student'?user.proExpiresAt:user?.role==='plus'?user.plusExpiresAt:null
+    if(!expiry)return
+    const timer=window.setTimeout(()=>void refresh(),Math.min(2147483647,Math.max(0,expiry-Date.now())+100))
     return()=>clearTimeout(timer)
   },[user,refresh])
   useEffect(() => {
@@ -121,7 +122,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 export function AccountButton() {
   const { user, loading, requestLogin } = useAuth()
   if (!user) return <button className="auth-nav-login" aria-label={loading ? 'Đang tải đăng nhập' : 'Đăng nhập'} disabled={loading} onClick={() => requestLogin()}><LogIn size={16}/><span>{loading ? 'Đang tải…' : 'Đăng nhập'}</span></button>
-  return <details className="auth-account"><summary aria-label="Menu tài khoản"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><span className="auth-account-name"><span className="auth-account-display-name">{user.name}</span> <AccountTierBadge role={user.role}/></span><ChevronDown className="auth-account-chevron" size={14} aria-hidden="true"/></summary><div className="auth-account-menu"><div className="auth-account-menu-header"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><div className="auth-account-menu-identity"><strong>{user.name}</strong><span>{user.email}</span><AccountTierBadge role={user.role}/></div></div><a href="/profile"><ShieldCheck size={15}/>Hồ sơ của tôi</a><AccountActions/></div></details>
+  return <details className="auth-account"><summary aria-label="Menu tài khoản"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><span className="auth-account-name"><span className="auth-account-display-name">{user.name}</span> <AccountTierBadge tier={accountTierForUser(user)}/></span><ChevronDown className="auth-account-chevron" size={14} aria-hidden="true"/></summary><div className="auth-account-menu"><div className="auth-account-menu-header"><UserAvatar frame={user.avatarFrame} image={user.image} name={user.name} className="auth-avatar"/><div className="auth-account-menu-identity"><strong>{user.name}</strong><span>{user.email}</span><AccountTierBadge tier={accountTierForUser(user)}/></div></div><a href="/profile"><ShieldCheck size={15}/>Hồ sơ của tôi</a><AccountActions/></div></details>
 }
 
 
