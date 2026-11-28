@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import {useAuth} from './authState'
 import CompanionArt from './CompanionArt'
+import ChestArt from './RewardChest'
 import './DailyMissions.css'
 
 const api='/api/learning/daily-missions'
@@ -19,14 +20,6 @@ type Carryover={day:string;id:'threads'|'bundle';tier:Tier}
 type Missions={
  day:string;serverTime:number;endsAt:number;eligible:boolean;missions:Mission[];complete:number;total:number;
  bundle:Chest;thread:Thread|null;carryover:Carryover[];awarded?:number
-}
-
-function ChestArt({tier,open=false}:{tier:Tier;open?:boolean}){
- return <span className="mission-chest-art" data-tier={tier} data-open={open||undefined} aria-hidden="true">
-  <span className="mission-chest-glow"/><span className="mission-chest-base"/><span className="mission-chest-lid"/>
-  <span className="mission-chest-lock">{tier==='diamond'?<Gem/>:<span/>}</span>
-  <Sparkles className="mission-chest-sparkles"/>
- </span>
 }
 
 function BoardHero({clock,children}:{clock?:string;children?:React.ReactNode}){

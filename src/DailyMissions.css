@@ -95,32 +95,6 @@ html:is([data-theme=dark],[data-navigation-theme=dark]) .mission-board-clock str
 .mission-chest-label .mission-chest-art{--chest-size:35px}
 .mission-chest-label .mission-chest-sparkles,.mission-chest-label .mission-chest-glow{display:none}
 
-.mission-chest-art{
- --chest-size:80px;--chest-ink:#526365;--chest-shadow:#738b8c;--chest-body:#a3b6b1;--chest-lid:#c6d6cc;--chest-trim:#eaf4e8;--chest-light:#fff9db;
- position:relative;display:inline-block;flex-shrink:0;width:var(--chest-size);aspect-ratio:1;isolation:isolate;
- filter:drop-shadow(0 3px 1px #192b2229);
-}
-.mission-chest-art[data-tier="gold"]{--chest-ink:#886022;--chest-shadow:#ad752d;--chest-body:#d39a42;--chest-lid:#f3ba53;--chest-trim:#ffe19b;--chest-light:#fff0b1}
-.mission-chest-art[data-tier="diamond"]{--chest-ink:#355d62;--chest-shadow:#487d81;--chest-body:#70aaa8;--chest-lid:#91cbd3;--chest-trim:#d1f5ec;--chest-light:#f0ffcd}
-.mission-chest-glow{position:absolute;inset:6%;z-index:-1;border-radius:50%;background:radial-gradient(circle,var(--chest-light),transparent 71%);opacity:.73}
-.mission-chest-base,.mission-chest-lid{
- position:absolute;left:12%;width:76%;box-sizing:border-box;border:solid var(--chest-ink);border-width:max(1px,calc(var(--chest-size) / 30));
- background:linear-gradient(90deg,var(--chest-shadow) 10%,var(--chest-trim) 10% 21%,var(--chest-body) 21% 79%,var(--chest-trim) 79% 90%,var(--chest-shadow) 90%);
-}
-.mission-chest-base{top:51%;height:31%;border-radius:5% 5% 16% 16%;box-shadow:inset 0 -5px #10342822}
-.mission-chest-lid{
- top:27%;height:27%;border-radius:38% 38% 8% 8%;transform-origin:8% 100%;
- background:linear-gradient(90deg,var(--chest-body) 10%,var(--chest-trim) 10% 21%,var(--chest-lid) 21% 79%,var(--chest-trim) 79% 90%,var(--chest-body) 90%);
- box-shadow:inset 0 2px #fff6;transition:transform .32s ease-out;
-}
-.mission-chest-lock{
- position:absolute;left:40%;top:46%;width:20%;height:20%;display:grid;place-items:center;box-sizing:border-box;border-radius:24%;
- color:var(--chest-ink);border:solid var(--chest-ink);border-width:max(1px,calc(var(--chest-size) / 44));background:var(--chest-trim);
-}
-.mission-chest-lock>span{width:20%;height:33%;border-radius:40%;background:var(--chest-ink)}
-.mission-chest-lock svg{width:80%;height:80%;stroke-width:2.2}
-.mission-chest-sparkles{position:absolute;top:8%;right:3%;width:21%;height:23%;color:var(--chest-ink)}
-.mission-chest-art[data-open] .mission-chest-lid{transform:translateY(-8%) rotate(-19deg)}
 @keyframes mission-treasure-float{50%{transform:translateY(-5px) rotate(-2deg)}}
 
 .mission-board-message,.mission-board-fine{color:var(--mission-muted);font-size:.83rem;line-height:1.55;margin:13px 0}
@@ -175,5 +149,4 @@ html:is([data-theme=dark],[data-navigation-theme=dark]) .mission-board-clock str
 }
 @media(prefers-reduced-motion:reduce){
  .mission-finale[data-ready] .mission-chest-art,.mission-reveal .mission-chest-art{animation:none}
- .mission-chest-lid{transition:none}
 }

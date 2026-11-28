@@ -69,9 +69,11 @@ export default function ProfileOverview({userId,level,xp,completed,streak,badges
  return <section className="profile-panel profile-social-card profile-overview" aria-label="Tổng quan hồ sơ">
   <div className="profile-overview-grid">
    <section className="profile-character-card" aria-labelledby="profile-character-title">
-    <span className="profile-character-level">Lv {level.level}</span>
-    <div className="profile-character-portrait" aria-hidden="true">
-     <CompanionArt species={species??'data-starter-lime'} outfit={cardId?companion?.outfits?.[cardId]:undefined} animated={false}/>
+    <div className="profile-character-portrait">
+     <span className="profile-character-level">Lv {level.level}</span>
+     <div className="profile-character-art" aria-hidden="true">
+      <CompanionArt species={species??'data-starter-lime'} outfit={cardId?companion?.outfits?.[cardId]:undefined}/>
+     </div>
     </div>
     <h2 id="profile-character-title">Nhà thám hiểm dữ liệu</h2>
     <div className="profile-hero-progress">

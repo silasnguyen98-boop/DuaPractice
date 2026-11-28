@@ -1,5 +1,23 @@
 // Refresh previous default descriptions without replacing custom admin copy.
 const previousDescriptions: Record<string,string> = {
+  "Cùng Dừa phân tích website bán đồ gia dụng: Acquisition, funnel, Retention và experiment để đề xuất bước tăng trưởng tiếp theo.": "Đọc phễu chuyển đổi, đo giữ chân và đánh giá thử nghiệm tăng trưởng.",
+  "Cùng Dứa phân tích website bán đồ gia dụng: Acquisition, funnel, Retention và experiment để đề xuất bước tăng trưởng tiếp theo.": "Đọc phễu chuyển đổi, đo giữ chân và đánh giá thử nghiệm tăng trưởng.",
+  "Tư duy dữ liệu từ đặt câu hỏi, đọc chỉ số đến kiểm tra nguyên nhân và ra quyết định có căn cứ.": "Đặt câu hỏi, đọc chỉ số và kiểm tra nguyên nhân trước khi ra quyết định.",
+  "Từ yêu cầu của quản lý đến một báo cáo dễ hiểu: đọc bảng, chọn thông điệp, viết slide và email có bước tiếp theo.": "Chọn thông điệp và trình bày kết quả qua báo cáo, slide hoặc email.",
+  "Trình bày insight, xây dựng thông điệp và truyền đạt kết quả phân tích theo câu hỏi của người nghe.": "Chọn thông điệp và trình bày kết quả qua báo cáo, slide hoặc email.",
+  "Cẩm nang kinh nghiệm cho người mới: từ CV, portfolio và HR đến technical interview, kể dự án và chuẩn bị trước buổi phỏng vấn.": "Chuẩn bị hồ sơ, kể dự án và trả lời câu hỏi phỏng vấn Data Analyst.",
+  "Xây dựng CV và portfolio cho DA Intern/Fresher: viết kỹ năng, kể dự án, phân tích hồ sơ mẫu và chuẩn bị trước khi ứng tuyển.": "Viết CV và trình bày dự án trong portfolio cho vị trí Data Analyst.",
+  "Nền tảng Marketing dựa trên dữ liệu: đọc hiểu chỉ số, đánh giá chiến dịch và ra quyết định có căn cứ.": "Đọc chỉ số và đánh giá hiệu quả chiến dịch marketing.",
+  "Hiểu nghiệp vụ các ngành để đặt câu hỏi, chọn KPI và đưa ra đề xuất kinh doanh. Bắt đầu với Marketing Data Analytics.": "Hiểu nghiệp vụ từng ngành để chọn KPI và đề xuất hướng phân tích.",
+  "Phân tích doanh thu, chi phí, lợi nhuận, ngân sách và dòng tiền; xây báo cáo tài chính có thể đối soát.": "Đọc doanh thu, chi phí và dòng tiền để lập báo cáo tài chính.",
+  "Phân tích khách hàng, tiền gửi, tín dụng, giao dịch, rủi ro và hiệu quả chi nhánh ngân hàng.": "Phân tích tiền gửi, tín dụng, rủi ro và hiệu quả chi nhánh ngân hàng.",
+  "Phân tích đơn hàng, doanh thu, sản phẩm, khách hàng, chuyển đổi, giao nhận và hiệu quả thương mại điện tử.": "Đo doanh thu, chuyển đổi và hiệu quả giao nhận của cửa hàng trực tuyến.",
+  "Phân tích quy trình, năng suất, SLA, khối lượng công việc, chất lượng và hiệu quả sử dụng nguồn lực doanh nghiệp.": "Đo năng suất, chất lượng và thời gian xử lý trong vận hành.",
+  "Phân tích hành vi, onboarding, activation, engagement, feature adoption, retention và thử nghiệm cải tiến sản phẩm số.": "Phân tích hành vi, tỷ lệ quay lại và thử nghiệm trên sản phẩm số.",
+  "Đọc công việc bán hàng từ doanh thu, tiền thu và chi phí; tính điều kiện để một phương án có hiệu quả.": "Đọc doanh thu, tiền thu và chi phí để đánh giá phương án bán hàng.",
+  "Hiểu con số đang đếm gì, đọc đúng tỷ lệ và kiểm tra dữ liệu trước khi dùng KPI để quyết định.": "Đọc đúng tỷ lệ và kiểm tra cách tính KPI trước khi ra quyết định.",
+  "25 bài từ nền tảng Excel, công thức và Pivot Table đến dashboard, Power Query và Power BI.": "Dùng công thức, Pivot Table và Power Query để tổng hợp dữ liệu.",
+  "Bắt đầu từ ô, hàng, cột; làm từng phép tính nhỏ rồi tự tạo báo cáo bán hàng đầu tiên.": "Dùng công thức Google Sheets để lập báo cáo bán hàng.",
   "Đo lường thu hút, chuyển đổi, giữ chân và doanh thu; tìm điểm nghẽn và tối ưu tăng trưởng. 8 chương · 24 bài · Không yêu cầu lập trình.": "Hiểu hành vi khách hàng, tìm điểm nghẽn và cải thiện tăng trưởng.",
   "Từ yêu cầu tư duy dữ liệu trong JD đến cách đọc chỉ số, phân tích vấn đề và ra quyết định. 7 chương · 21 bài · Không yêu cầu đầu vào.": "Đọc số liệu, tìm nguyên nhân và ra quyết định có căn cứ.",
 

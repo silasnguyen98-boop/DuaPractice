@@ -1,28 +1,109 @@
 import {roundDuaText} from './duaCurrency.mjs'
-import {monthlyAttendanceReward} from './monthlyAttendanceRewards.mjs'
+import {monthlyAttendanceChest,monthlyAttendanceReward} from './monthlyAttendanceRewards.mjs'
 import {useTeamBattleEngagement} from './teamBattleEngagementState'
-import {useEffect,useRef} from 'react'
-import {Check,Crown,GraduationCap,Leaf,Sparkles,X} from 'lucide-react'
+import {useEffect,useId,useRef,useState} from 'react'
+import {Check,Crown,Flame,Flag,GraduationCap,Sparkles,Sprout,X} from 'lucide-react'
 import {useAuth} from './authState'
+import CompanionArt from './CompanionArt'
+import ChestArt from './RewardChest'
 import './MonthlyAttendance.css'
+
+const chestNames={wood:'Rương gỗ',gold:'Rương vàng',diamond:'Rương kim cương'} as const
+const grassOutfit={top:'outfit-data-field',accessory:'outfit-data-cap'} as const
+
+function AttendanceRewardArt({day,received=false}:{day:number;received?:boolean}){
+ const tier=monthlyAttendanceChest(day)
+ if(tier)return <ChestArt tier={tier} open={received}/>
+ if(day===21)return <span className="monthly-plus-art" aria-hidden="true"><Crown size={16}/><b>PLUS</b></span>
+ return <span className="monthly-ticket-art" aria-hidden="true"><GraduationCap size={17}/><b>{day===14?'5%':'10%'}</b></span>
+}
+
 export default function MonthlyAttendance({inline=false}:{inline?:boolean}){
  const {ready,suppressAttendance}=useTeamBattleEngagement()
- const {user,refresh}=useAuth(),dialog=useRef<HTMLDialogElement>(null),data=user?.monthlyAttendance
+ const {user,refresh}=useAuth()
+ const dialog=useRef<HTMLDialogElement>(null)
+ const titleId=useId(),detailId=useId()
+ const data=user?.monthlyAttendance
+ const [selected,setSelected]=useState<{date:string;day:number}|null>(null)
  useEffect(()=>{
   if(inline||!user||!data||!ready||suppressAttendance)return
   const key=`dua-attendance:${user.id}:${data.today}`
   try{if(localStorage.getItem(key))return;dialog.current?.showModal();localStorage.setItem(key,'1')}catch{dialog.current?.showModal()}
  },[user,data,inline,ready,suppressAttendance])
- useEffect(()=>{if(inline||!user)return;const update=()=>{if(!document.hidden)void refresh()};window.addEventListener('focus',update);document.addEventListener('visibilitychange',update);const timer=window.setInterval(update,60000);return()=>{window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);clearInterval(timer)}},[user,inline,refresh])
+ useEffect(()=>{
+  if(inline||!user)return
+  const update=()=>{if(!document.hidden)void refresh()}
+  window.addEventListener('focus',update)
+  document.addEventListener('visibilitychange',update)
+  const timer=setInterval(update,60000)
+  return()=>{window.removeEventListener('focus',update);document.removeEventListener('visibilitychange',update);clearInterval(timer)}
+ },[user,inline,refresh])
  if(!data)return null
- const todayGift=data.gifts.find(g=>g.slot===data.day)
- const content=<><header className="monthly-heading"><div className="monthly-intro"><span className="monthly-eyebrow"><Sparkles size={13}/> MỖI NGÀY MỘT NIỀM VUI</span><h2>Ghé học chăm,<br/>rinh quà <em>xịn!</em></h2><p>28 ngày cùng DUA · Hành trình nhỏ, quà thật to.</p><div className="monthly-today-gift"><span className="monthly-coin" aria-hidden="true">Đ</span><div><small>QUÀ HÔM NAY · NGÀY {data.day}</small><strong>{todayGift?.reward??'Quà đang chờ bạn'}</strong></div><span className="monthly-hero-check"><Check size={13}/>Đã nhận</span></div></div><div className="monthly-mascot"><span>Hôm nay bạn<br/>lại giỏi hơn rồi!</span><img src="/images/garden/dua-keeper-chibi-v4.png" alt="Dứa vui vẻ đồng hành cùng bạn"/><i>✦</i><i>✧</i></div></header><div className="monthly-calendar-title"><h3><Sparkles size={16}/>Lịch quà của bạn</h3><span>Chu kỳ 28 ngày · {data.gifts.length} ngày đã nhận</span></div><div className="monthly-grid">{Array.from({length:28},(_,i)=>{
-  const day=i+1,gift=data.gifts.find(g=>g.slot===day),special=day%7===0
-  const label=gift?.reward??monthlyAttendanceReward(day)
-  return <div key={day} className={`monthly-day ${special?`monthly-special monthly-special-${day}`:''} ${gift?'monthly-received':''} ${day===data.day?'monthly-today':''}`} aria-label={`Ngày ${day}: ${label}, ${gift?'đã nhận':day<data.day?'đã bỏ lỡ':'chưa nhận'}`}><b><span>NGÀY </span>{day}</b><div className="monthly-reward-art" aria-hidden="true">{day===7?<span className="monthly-frame-art"><span><Leaf size={20}/></span><Crown size={20}/></span>:day===21?<span className="monthly-plus-art"><Crown size={24}/><b>PLUS</b><small>1 NGÀY</small></span>:special?<span className="monthly-ticket-art"><GraduationCap size={24}/><b>{day===14?'5%':'10%'}</b></span>:<span className="monthly-coin">Đ</span>}</div><strong>{label}</strong>{[14,28].includes(day)&&<small>Bình dân học Data</small>}{gift?<span className="monthly-tick"><Check size={16}/>Đã nhận</span>:<span className="monthly-empty">{day===data.day?'Hôm nay':day<data.day?'Bỏ lỡ':'○'}</span>}</div>
- })}</div><footer className="monthly-footer"><div><strong>Tiến độ của bạn · {data.gifts.length}/28 ngày</strong><div className="monthly-progress" role="progressbar" aria-label="Tiến độ điểm danh" aria-valuemin={0} aria-valuemax={28} aria-valuenow={data.gifts.length}><span style={{width:`${data.gifts.length/28*100}%`}}/></div><p>Ngày {data.day}/28 · Quà hôm nay đã tự động nhận</p></div><button onClick={()=>inline?dialog.current?.showModal():dialog.current?.close()}>{inline?'Xem quà đã nhận':'Học tiếp, mai nhận quà mới →'}</button></footer><details className="monthly-note"><summary>Cách nhận quà mỗi ngày</summary>6 ngày nhận DUA, ngày thứ 7 nhận quà đặc biệt. Chu kỳ bắt đầu {data.startDay.split('-').reverse().join('/')}, tự làm mới sau 28 ngày. Ngày bỏ lỡ không nhận bù. Tính theo giờ Việt Nam.</details></>
- const vouchers=data.gifts.filter(g=>g.code)
- const rewards=<div className="monthly-vouchers">{vouchers.map(g=><p key={g.slot}><GraduationCap size={18}/><span>{roundDuaText(g.reward)} lớp Bình dân học Data<br/><code>{g.code}</code><br/><small>Gửi mã khi đăng ký lớp để dùng học bổng.</small></span></p>)}</div>
- if(inline)return <section className="monthly-card">{content}<dialog ref={dialog} className="monthly-dialog"><button className="monthly-close" aria-label="Đóng" onClick={()=>dialog.current?.close()}><X/></button><h2>Quà đã nhận</h2>{data.gifts.map(g=><p key={g.slot}>Ngày {g.slot}: {roundDuaText(g.reward)}</p>)}{rewards}</dialog></section>
- return <dialog ref={dialog} className="monthly-dialog" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}><button className="monthly-close" aria-label="Đóng điểm danh" onClick={()=>dialog.current?.close()}><X/></button>{content}{rewards}</dialog>
+
+ const gifts=new Map(data.gifts.map(gift=>[gift.slot,gift]))
+ const selectedDay=selected?.date===data.today?selected.day:data.day
+ const selectedGift=gifts.get(selectedDay)
+ const selectedTier=monthlyAttendanceChest(selectedDay)
+ const selectedReward=selectedGift?.reward??monthlyAttendanceReward(selectedDay)
+ const vouchers=data.gifts.filter(gift=>gift.code)
+ const close=()=>dialog.current?.close()
+
+ const content=<>
+  <header className="monthly-heading">
+   <div className="monthly-heading-copy">
+    <h2 id={titleId}>Hành trình 28 ngày</h2>
+    <p>Điểm danh mỗi ngày để giữ chuỗi và mở khóa phần thưởng.</p>
+   </div>
+   <div className="monthly-streak"><Flame size={29} aria-hidden="true"/><span>Chuỗi hiện tại<strong>{user.attendance?.current??0} ngày</strong></span></div>
+  </header>
+  <section className="monthly-route" aria-label="Bản đồ phần thưởng">
+   <div className="monthly-explorer" aria-hidden="true"><Sparkles size={25}/><CompanionArt species="data-starter-lime" outfit={grassOutfit} mood="happy"/></div>
+   <div className="monthly-board">
+    {Array.from({length:4},(_,row)=><ol className="monthly-lane" start={row*7+1} key={row}>
+     {Array.from({length:7},(_,index)=>{
+      const day=row*7+index+1
+      const tier=monthlyAttendanceChest(day),gift=gifts.get(day)
+      const state=gift?'received':day<data.day?'missed':'pending'
+      return <li key={day}>
+       <button type="button" className="monthly-stop" data-day={day} data-tier={tier??'special'} data-state={state}
+        aria-pressed={selectedDay===day} aria-current={day===data.day?'date':undefined} aria-controls={detailId}
+        aria-label={`Ngày ${day}, ${tier?chestNames[tier]:monthlyAttendanceReward(day)}, ${gift?'đã nhận':state==='missed'?'đã bỏ lỡ':'chưa nhận'}`}
+        onClick={()=>setSelected({date:data.today,day})}>
+        <span className="monthly-stop-art"><AttendanceRewardArt day={day} received={!!gift}/></span>
+        <span className="monthly-stop-number">{day}{gift&&<Check size={12}/>}</span>
+       </button>
+      </li>
+     })}
+    </ol>)}
+    <Flag className="monthly-finish" size={28} aria-hidden="true"/>
+   </div>
+  </section>
+  <section className="monthly-selection" id={detailId} aria-live="polite">
+   <div className="monthly-selection-art"><AttendanceRewardArt day={selectedDay} received={!!selectedGift}/></div>
+   <div className="monthly-selection-copy">
+    <span>Ngày {selectedDay}{selectedDay===data.day?' · Hôm nay':''}</span>
+    <h3>{selectedTier?chestNames[selectedTier]:selectedReward}</h3>
+    {selectedTier&&<p>{selectedReward}</p>}
+   </div>
+   <strong className="monthly-state" data-received={selectedGift?true:undefined}>
+    {selectedGift?<><Check size={14} aria-hidden="true"/> Đã nhận</>:selectedDay<data.day?'Đã bỏ lỡ':'Chưa nhận'}
+   </strong>
+  </section>
+  <footer className="monthly-footer">
+   <ul className="monthly-legend" aria-label="Các loại rương">
+    {(Object.keys(chestNames) as (keyof typeof chestNames)[]).map(tier=><li key={tier}><ChestArt tier={tier}/>{chestNames[tier]}</li>)}
+   </ul>
+   <div className="monthly-progress-copy"><Sprout size={17} aria-hidden="true"/> {data.gifts.length}/28 ngày đã nhận quà</div>
+  </footer>
+  <details className="monthly-note">
+   <summary>Cách nhận quà</summary>
+   <p>Quà tự động vào tài khoản khi bạn điểm danh. Chu kỳ này bắt đầu {data.startDay.split('-').reverse().join('/')} và làm mới sau 28 ngày theo giờ Việt Nam. Ngày bỏ lỡ không nhận bù.</p>
+  </details>
+ </>
+ const rewards=vouchers.length>0&&<div className="monthly-vouchers">{vouchers.map(gift=><p key={gift.slot}><GraduationCap size={18}/><span>{roundDuaText(gift.reward)} lớp Bình dân học Data<br/><code>{gift.code}</code><br/><small>Gửi mã khi đăng ký lớp để dùng học bổng.</small></span></p>)}</div>
+ if(inline)return <section className="monthly-card" aria-labelledby={titleId}>{content}{rewards}</section>
+ return <dialog ref={dialog} className="monthly-dialog" aria-labelledby={titleId} onClick={event=>{if(event.target===event.currentTarget)close()}}>
+  <button type="button" className="monthly-close" aria-label="Đóng điểm danh" onClick={close}><X size={21}/></button>
+  {content}{rewards}
+ </dialog>
 }

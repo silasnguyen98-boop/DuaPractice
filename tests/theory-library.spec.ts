@@ -13,7 +13,7 @@ test('Theory opens a public course library with real lesson counts and working c
   await page.goto('/practice/sql')
   await page.getByRole('navigation',{name:'Điều hướng chính'}).getByRole('link', { name: 'Tự học', exact: true }).click()
   await expect(page).toHaveURL('/theory')
-  await expect(page.getByRole('heading', { name: 'Khám phá lộ trình học Data' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Tự học', exact: true })).toBeVisible()
   await expect(page.locator('.theory-library-section')).toHaveCount(4)
   await expect(page.locator('.theory-course-card')).toHaveCount(theoryCatalog.length)
   await expect(page.getByRole('heading', { name: 'Tư duy trực quan hóa', exact: true })).toHaveCount(0)
@@ -28,7 +28,7 @@ test('Theory opens a public course library with real lesson counts and working c
 test('subject filters, group focus, search, refresh and browser history work', async ({ page }) => {
   await setup(page)
   await page.goto('/theory')
-  await page.getByRole('button', { name: 'SQL', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Lọc môn học' }).selectOption('sql')
   await expect(page.locator('.theory-course-card')).toHaveCount(theoryCatalog.filter(card => card.subject === 'sql').length)
   await expect(page).toHaveURL('/theory?subject=sql')
   await page.getByRole('button', { name: 'Xem tất cả: Học công cụ' }).click()

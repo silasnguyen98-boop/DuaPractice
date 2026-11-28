@@ -152,6 +152,32 @@ export function createQuiz(db) {
     return {completed:completed.size,total:catalog.length,active}
   }
 
+  const rankedEarners = db.prepare(`WITH earnings AS (
+    SELECT user_id, SUM(earned) AS earned
+    FROM quiz_progress GROUP BY user_id HAVING SUM(earned) > 0
+  ), ranked AS (
+    SELECT u.id, COALESCE(NULLIF(TRIM(u.display_name),''), u.name) AS name, u.image, e.earned,
+      RANK() OVER (ORDER BY e.earned DESC) AS rank,
+      ROW_NUMBER() OVER (ORDER BY e.earned DESC, u.name, u.id) AS position,
+      COUNT(*) OVER () AS total
+    FROM earnings e JOIN users u ON u.id=e.user_id
+    WHERE u.disabled=0 AND u.role<>'admin'
+  ) SELECT * FROM ranked WHERE position<=20 OR id=? ORDER BY position`)
+
+  function leaderboard(userId) {
+    const entries = rankedEarners.all(userId)
+    const present = ({id,name,image,earned,rank,position}) => ({
+      name, image: image?.startsWith('https://') ? image : null, earned, rank, position,
+      isCurrentUser: id === userId,
+    })
+    const current = entries.find(row => row.id === userId)
+    return {
+      entries: entries.filter(row => row.position <= 20).map(present),
+      currentUser: current ? present(current) : null,
+      total: entries[0]?.total ?? 0,
+    }
+  }
+
   async function handleGuest({ request, url, origin, readJson }, reply) {
     const isRead = request.method === 'GET'
     if (!isRead && request.method !== 'POST') return reply(405, { error: 'Phương thức không hợp lệ.' })
@@ -189,6 +215,11 @@ export function createQuiz(db) {
 
   async function handle({ request, response, url, user, origin, json, readJson }) {
     const reply = (status, body) => json(response, status, body)
+    if (url.searchParams.get('view') === 'leaderboard') {
+      if (request.method !== 'GET') return reply(405, { error: 'Phương thức không hợp lệ.' })
+      if (!user) return reply(401, { error: 'Đăng nhập để xem bảng xếp hạng Quiz nhanh.' })
+      return reply(200, leaderboard(user.id))
+    }
     if (url.searchParams.get('guest') === '1') return handleGuest({ request, url, origin, readJson }, reply)
     if (request.method === 'GET') {
       const id = url.searchParams.get('id')

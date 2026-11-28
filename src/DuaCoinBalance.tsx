@@ -40,18 +40,15 @@ function BalanceSession({disabled,showLearningStats,attendance}:{disabled:boolea
  },[])
  useEffect(()=>{if(coins===null)return;const from=shownRef.current??coins,start=performance.now();let frame=0;const tick=(at:number)=>{const t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(at-start)/850),n=Math.round(from+(coins-from)*(1-(1-t)**3));shownRef.current=n;setShown(n);if(t<1)frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[coins])
  const amount=shown===null?'—':formatDuaCompact(shown)
- const label=coins===null?'DUA Coins: chưa tải được số dư':`${formatDua(coins)} DUA Coins`
+ const label=coins===null?'Số dư ví DUA đang tải':`${formatDua(coins)} DUA trong ví`
  const progress=xp===null?null:levelProgress(xp)
  return <>
-  <a className="navigation-dua-coins navigation-wallet-link" href="/shop" aria-label={label} title={label} aria-disabled={disabled||undefined} onClick={event=>{if(disabled)event.preventDefault()}}><Coins size={17} className="navigation-coin-fallback" aria-hidden="true"/><strong>{amount}</strong><span>DUA</span></a>
+  <StatPanel kind="wallet" label={label} disabled={disabled} compact trigger={<><strong>{amount}</strong><span>DUA</span></>}>
+   {open=><WalletDetails coins={coins} open={open}/>}
+  </StatPanel>
   {showLearningStats&&<div className="navigation-learning-stats" role="group" aria-label="DUA, streak và cấp độ">
    <StatPanel kind="wallet" label={label} disabled={disabled} trigger={<><strong>{amount}</strong><span>DUA</span></>}>
-    <div className="navigation-stat-hero">
-     <StatTitle kind="wallet" caption="Bạn đang có" value={coins===null?'— DUA':`${formatDua(coins)} DUA`}/>
-    </div>
-    <div className="navigation-stat-body">
-     <a href="/shop">Đi mua sắm <span aria-hidden="true">→</span></a>
-    </div>
+    {open=><WalletDetails coins={coins} open={open}/>}
    </StatPanel>
    <StatPanel kind="streak" label={streak===undefined?'Streak đang tải':`Streak ${streak} ngày`} disabled={disabled} trigger={<><strong>{streak??'—'}</strong><span>ngày</span></>}>
     <div className="navigation-stat-hero">
@@ -80,6 +77,50 @@ function BalanceSession({disabled,showLearningStats,attendance}:{disabled:boolea
  </>
 }
 
+function WalletDetails({coins,open}:{coins:number|null;open:boolean}){
+ const [jar,setJar]=useState<{principal:number;interest:number}|null>(null)
+ const [unavailable,setUnavailable]=useState(false)
+ useEffect(()=>{
+  if(!open)return
+  let request:AbortController|undefined
+  async function load(){
+   request?.abort()
+   const controller=new AbortController()
+   request=controller
+   try{
+    const response=await fetch('/api/shop/pet-bank',{cache:'no-store',signal:controller.signal})
+    if(!response.ok)throw new Error()
+    const {totals}=await response.json()
+    if(!Number.isSafeInteger(totals?.principal)||totals.principal<0||!Number.isSafeInteger(totals.interest)||totals.interest<0||
+       !Number.isSafeInteger(totals.principal+totals.interest))throw new Error()
+    if(!controller.signal.aborted){setJar(totals);setUnavailable(false)}
+   }catch{
+    if(!controller.signal.aborted)setUnavailable(true)
+   }
+  }
+  const refresh=()=>{if(!document.hidden)void load()}
+  void load()
+  window.addEventListener('focus',refresh)
+  window.addEventListener('datalab-shop-changed',refresh)
+  return()=>{request?.abort();window.removeEventListener('focus',refresh);window.removeEventListener('datalab-shop-changed',refresh)}
+ },[open])
+ return <>
+  <div className="navigation-stat-hero">
+   <StatTitle kind="wallet" caption="Trong ví" value={coins===null?'— DUA':`${formatDua(coins)} DUA`}/>
+  </div>
+  <div className="navigation-stat-body">
+   <a className="navigation-stat-secondary navigation-jar-link" href="/shop?tab=pet#pet-bank-title">
+    <DesktopMenuArt kind="jar"/>
+    <span><strong>Trong Hũ Dứa</strong><span className="navigation-jar-value" aria-live="polite">
+     {unavailable?'Chưa tải được số dư':jar?`${formatDua(jar.principal+jar.interest)} DUA`:'Đang tải…'}
+    </span>{!unavailable&&jar&&jar.interest>0&&<small>Gồm tiền gốc và lãi chờ nhận</small>}</span>
+    <span aria-hidden="true">→</span>
+   </a>
+   <a href="/shop">Đi mua sắm <span aria-hidden="true">→</span></a>
+  </div>
+ </>
+}
+
 function StatTitle({kind,caption,value}:{kind:'wallet'|'streak'|'level';caption:string;value:string}){
  return <div className="navigation-stat-title">
   <div><p>{caption}</p><h2>{value}</h2></div>
@@ -103,7 +144,7 @@ function StreakWeek({today,days}:{today:string;days:string[]}){
  </ul>
 }
 
-function StatPanel({kind,label,disabled,trigger,children}:{kind:'wallet'|'streak'|'level';label:string;disabled:boolean;trigger:ReactNode;children:ReactNode}){
+function StatPanel({kind,label,disabled,trigger,children,compact=false}:{kind:'wallet'|'streak'|'level';label:string;disabled:boolean;trigger:ReactNode;children:ReactNode|((open:boolean)=>ReactNode);compact?:boolean}){
  const id=useId()
  const button=useRef<HTMLButtonElement>(null)
  const panel=useRef<HTMLDivElement>(null)
@@ -115,9 +156,9 @@ function StatPanel({kind,label,disabled,trigger,children}:{kind:'wallet'|'streak
   setVisited(true)
   setOpen(true)
  }
- return <div className={`navigation-stat-wrap is-${kind}`}
-  onPointerEnter={event=>{if(event.pointerType!=='touch')show()}}
-  onPointerLeave={()=>{if(!panel.current?.contains(document.activeElement))setOpen(false)}}
+ return <div className={`navigation-stat-wrap is-${kind}${compact?' navigation-wallet-compact':''}`}
+  onPointerEnter={event=>{if(!compact&&event.pointerType!=='touch')show()}}
+  onPointerLeave={()=>{if(!compact&&!panel.current?.contains(document.activeElement))setOpen(false)}}
   onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setOpen(false)}}
   onKeyDown={event=>{
    if(event.key!=='Escape'||!expanded)return
@@ -125,14 +166,14 @@ function StatPanel({kind,label,disabled,trigger,children}:{kind:'wallet'|'streak
    button.current?.focus()
    setOpen(false)
   }}>
-  <button ref={button} type="button" className={`navigation-learning-stat is-${kind}`} aria-label={label}
+  <button ref={button} type="button" className={compact?'navigation-dua-coins':`navigation-learning-stat is-${kind}`} aria-label={label}
    aria-expanded={expanded} aria-controls={id} disabled={disabled}
-   onFocus={event=>{if(event.currentTarget.matches(':focus-visible'))show()}}
-   onClick={()=>{if(expanded&&button.current?.matches(':focus-visible'))setOpen(false);else show()}}>
-   <DesktopMenuArt kind={kind}/>{trigger}
+   onFocus={event=>{if(!compact&&event.currentTarget.matches(':focus-visible'))show()}}
+   onClick={()=>{if(expanded&&(compact||button.current?.matches(':focus-visible')))setOpen(false);else show()}}>
+   {compact?<Coins size={17} aria-hidden="true"/>:<DesktopMenuArt kind={kind}/>}{trigger}
   </button>
   <div ref={panel} id={id} className="navigation-stat-panel" hidden={!expanded}>
-   {visited&&<div className="navigation-stat-card">{children}</div>}
+   {visited&&<div className="navigation-stat-card">{typeof children==='function'?children(expanded):children}</div>}
   </div>
  </div>
 }

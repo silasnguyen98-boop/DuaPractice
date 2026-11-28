@@ -21,137 +21,215 @@ async function avatar(url?:string|null):Promise<HTMLImageElement|null> {
   img.src=url
  })
 }
-export async function drawLeaderboardPoster(canvas:HTMLCanvasElement,data:PosterData,story:boolean) {
- canvas.width=1080;canvas.height=story?1920:1350
- const ctx=canvas.getContext('2d');if(!ctx)throw Error('Trình duyệt chưa hỗ trợ tạo ảnh.')
- await Promise.all([document.fonts.load('700 32px "IBM Plex Sans"'),document.fonts.load('500 24px "IBM Plex Sans"')])
- const entries=data.entries.slice(0,10),portraits=await Promise.all(entries.map(e=>avatar(e.image)))
- const h=canvas.height,ink='#294735',muted='#79816d',rule='#dce2d2',paper='#fffdf4'
- const font=(size:number,weight=500)=>`${weight} ${size}px "IBM Plex Sans", sans-serif`
- const text=(value:string,x:number,y:number,size:number,color=ink,weight=500,align:CanvasTextAlign='left')=>{ctx.font=font(size,weight);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y)}
- const panel=(x:number,y:number,w:number,height:number,r:number,fill:string)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,height,r);ctx.fill()}
- const leaf=(x:number,y:number,length:number,angle:number,color:string)=>{
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-length*.4,-length*.55,0,-length);ctx.quadraticCurveTo(length*.4,-length*.55,0,0);ctx.fill();ctx.restore()
+async function renderMascot(source: SVGSVGElement) {
+ const svg=source.cloneNode(true) as SVGSVGElement
+ svg.setAttribute('width','320')
+ svg.setAttribute('height','320')
+ const markup=new XMLSerializer().serializeToString(svg)
+ const url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}))
+ try {
+  const image=new Image()
+  image.src=url
+  await image.decode()
+  return image
+ } finally {
+  URL.revokeObjectURL(url)
+ }
+}
+
+export async function drawLeaderboardPoster(canvas:HTMLCanvasElement,data:PosterData,story:boolean,mascot:SVGSVGElement) {
+ canvas.width=1080
+ canvas.height=story?1920:1350
+ const ctx=canvas.getContext('2d')
+ if(!ctx)throw Error('Trình duyệt chưa hỗ trợ tạo ảnh.')
+ const entries=data.entries.slice(0,10)
+ const [character,portraits]=await Promise.all([
+  renderMascot(mascot),
+  Promise.all(entries.map(entry=>avatar(entry.image))),
+  document.fonts.load('900 64px Nunito'),
+ ])
+ const ink='#224533',muted='#52664e',line='#dce5ce',green='#346741',paper='#fffef8',gold='#79521e'
+ const font=(size:number,weight:number)=>`${weight} ${size}px Nunito, system-ui, sans-serif`
+ const text=(value:string,x:number,y:number,size:number,color=ink,weight=700,align:CanvasTextAlign='left',maxWidth?:number)=>{
+  ctx.font=font(size,weight)
+  ctx.fillStyle=color
+  ctx.textAlign=align
+  ctx.fillText(value,x,y,maxWidth)
+ }
+ const rounded=(x:number,y:number,width:number,height:number,radius:number,fill:string,border?:string)=>{
+  ctx.beginPath()
+  ctx.roundRect(x,y,width,height,radius)
+  ctx.fillStyle=fill
+  ctx.fill()
+  if(border){ctx.strokeStyle=border;ctx.lineWidth=2;ctx.stroke()}
+ }
+ const ellipse=(x:number,y:number,rx:number,ry:number,color:string)=>{
+  ctx.beginPath()
+  ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2)
+  ctx.fillStyle=color
+  ctx.fill()
  }
  const sparkle=(x:number,y:number,r:number,color:string)=>{
-  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x+r*.2,y-r*.2,x+r,y);ctx.quadraticCurveTo(x+r*.2,y+r*.2,x,y+r);ctx.quadraticCurveTo(x-r*.2,y+r*.2,x-r,y);ctx.quadraticCurveTo(x-r*.2,y-r*.2,x,y-r);ctx.fill()
+  ctx.beginPath()
+  ctx.moveTo(x,y-r)
+  ctx.quadraticCurveTo(x+r*.2,y-r*.2,x+r,y)
+  ctx.quadraticCurveTo(x+r*.2,y+r*.2,x,y+r)
+  ctx.quadraticCurveTo(x-r*.2,y+r*.2,x-r,y)
+  ctx.quadraticCurveTo(x-r*.2,y-r*.2,x,y-r)
+  ctx.fillStyle=color
+  ctx.fill()
  }
- const pineapple=(x:number,y:number,scale:number)=>{
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
-  for(const [angle,length,color] of [[-.85,48,'#73955b'],[-.4,58,'#89a966'],[0,64,'#4e7950'],[.5,55,'#73955b'],[.9,44,'#a0b878']] as const)leaf(0,-24,length,angle,color)
-  ctx.fillStyle='#f3d17f';ctx.strokeStyle='#cba454';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-34,-32,68,83,28);ctx.fill();ctx.stroke()
-  ctx.save();ctx.beginPath();ctx.roundRect(-32,-30,64,79,26);ctx.clip();ctx.strokeStyle='#d6b464';ctx.lineWidth=1.5
-  for(let i=-80;i<90;i+=20){ctx.beginPath();ctx.moveTo(i,-35);ctx.lineTo(i+85,55);ctx.moveTo(i,55);ctx.lineTo(i+85,-35);ctx.stroke()}
-  ctx.restore();ctx.fillStyle='#5e6740'
-  for(const dx of [-11,11]){ctx.beginPath();ctx.arc(dx,4,2.5,0,Math.PI*2);ctx.fill()}
-  ctx.strokeStyle='#5e6740';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,10,5,0,Math.PI);ctx.stroke()
-  ctx.fillStyle='#e8a882';for(const dx of [-19,19]){ctx.beginPath();ctx.ellipse(dx,13,6,3,0,0,Math.PI*2);ctx.fill()}
+ const crown=(x:number,y:number)=>{
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.beginPath()
+  ctx.moveTo(-24,11)
+  ctx.lineTo(-30,-14)
+  ctx.lineTo(-12,-6)
+  ctx.lineTo(0,-22)
+  ctx.lineTo(12,-6)
+  ctx.lineTo(30,-14)
+  ctx.lineTo(24,11)
+  ctx.closePath()
+  ctx.fillStyle='#f7d272'
+  ctx.strokeStyle='#966427'
+  ctx.lineWidth=2
+  ctx.fill()
+  ctx.stroke()
+  rounded(-24,11,48,7,3,'#dfa442')
   ctx.restore()
  }
- const coin=(x:number,y:number,r:number)=>{
-  ctx.fillStyle='#d3a355';ctx.beginPath();ctx.ellipse(x,y+4,r,r*.86,0,0,Math.PI*2);ctx.fill()
-  ctx.fillStyle='#f5d88a';ctx.strokeStyle='#c59a4d';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,r,r*.86,0,0,Math.PI*2);ctx.fill();ctx.stroke()
-  ctx.strokeStyle='#dfb75e';ctx.beginPath();ctx.ellipse(x,y,r*.73,r*.61,0,0,Math.PI*2);ctx.stroke();sparkle(x,y,r*.44,'#bd9148')
+ const fit=(value:string,width:number,size:number,weight:number)=>{
+  ctx.font=font(size,weight)
+  if(ctx.measureText(value).width<=width)return value
+  const characters=Array.from(value)
+  while(characters.length&&ctx.measureText(characters.join('')+'…').width>width)characters.pop()
+  return characters.join('').trimEnd()+'…'
  }
- const crown=(x:number,y:number,scale:number)=>{
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#f2d88b';ctx.strokeStyle='#b58d44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-27,10);ctx.lineTo(-34,-17);ctx.lineTo(-14,-6);ctx.lineTo(0,-28);ctx.lineTo(14,-6);ctx.lineTo(34,-17);ctx.lineTo(27,10);ctx.closePath();ctx.fill();ctx.stroke();panel(-27,10,54,9,4,'#ddb25b');ctx.restore()
- }
- const line=(x:number,y:number,endX:number,color=rule)=>{ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,y);ctx.stroke()}
- const fit=(value:string,max:number,size:number,weight=500)=>{ctx.font=font(size,weight);let result=value;while(result.length&&ctx.measureText(result+(result===value?'':'…')).width>max)result=result.slice(0,-1);return result===value?value:result+'…'}
- const nameLines=(value:string,max:number,size:number)=>{
-  ctx.font=font(size,600);const words=value.trim().split(/\s+/);let first=''
-  while(words.length&&ctx.measureText(`${first} ${words[0]}`.trim()).width<=max)first=`${first} ${words.shift()}`.trim()
-  if(!first)first=words.shift()||''
-  return [fit(first,max,size,600),words.length?fit(words.join(' '),max,size,600):'']
+ const winnerName=(value:string,width:number,size:number)=>{
+  ctx.font=font(size,900)
+  if(ctx.measureText(value).width<=width)return [value]
+  const words=value.trim().split(/\s+/)
+  let first=''
+  while(words.length&&ctx.measureText(`${first} ${words[0]}`.trim()).width<=width){
+   first=`${first} ${words.shift()}`.trim()
+  }
+  return first?[first,fit(words.join(' '),width,size,900)]:[fit(value,width,size,900)]
  }
  const portrait=(index:number,x:number,y:number,r:number)=>{
   const entry=entries[index],img=portraits[index]
-  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip()
-  ctx.fillStyle='#e6ecd9';ctx.fillRect(x-r,y-r,r*2,r*2)
-  if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,x-r,y-r,r*2,r*2)}
-  else text(entry.name.trim().split(/\s+/).slice(-1)[0]?.charAt(0).toLocaleUpperCase('vi-VN')||'?',x,y+r*.35,r,ink,500,'center')
+  ctx.save()
+  ctx.beginPath()
+  ctx.arc(x,y,r,0,Math.PI*2)
+  ctx.clip()
+  ctx.fillStyle='#e7efda'
+  ctx.fillRect(x-r,y-r,r*2,r*2)
+  if(img){
+   const side=Math.min(img.naturalWidth,img.naturalHeight)
+   ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,x-r,y-r,r*2,r*2)
+  }else{
+   const initial=entry.name.trim().split(/\s+/).at(-1)?.charAt(0).toLocaleUpperCase('vi-VN')||'?'
+   text(initial,x,y+r*.35,r,ink,900,'center')
+  }
   ctx.restore()
  }
- ctx.fillStyle=paper;ctx.fillRect(0,0,1080,h)
- // Striped shop awning and small scallops frame the scene without adding copy.
+ const points=(entry:PosterEntry)=>data.wealth?formatDua(entry.points):entry.points.toLocaleString('vi-VN')
+
+ ctx.fillStyle='#f5f6ec'
+ ctx.fillRect(0,0,canvas.width,canvas.height)
+ const headerY=story?120:48,headerH=story?340:264
+ rounded(64,headerY+5,952,headerH,34,'#d6e1c6')
+ rounded(64,headerY,952,headerH,34,'#edf4e1',line)
  ctx.save()
- for(let i=0;i<18;i++){const x=i*60;ctx.fillStyle=i%2?'#f4ecd6':'#819d68';ctx.fillRect(x,0,60,17);ctx.beginPath();ctx.ellipse(x+30,17,30,13,0,0,Math.PI);ctx.fill()}
+ ctx.clip()
+ ellipse(884,headerY+headerH+15,246,116,'#e1edcf')
+ ellipse(979,headerY+headerH+10,139,77,'#d7e8be')
+ const haloY=headerY+headerH/2
+ ellipse(861,haloY,story?126:105,story?126:105,'#f8fbe9')
+ const mascotSize=story?294:248
+ ctx.drawImage(character,861-mascotSize/2,haloY-mascotSize/2,mascotSize,mascotSize)
+ sparkle(760,haloY-49,12,'#eaba57')
+ sparkle(958,haloY+17,10,'#7da759')
  ctx.restore()
- const brandY=story?142:89
- text('DUA',64,brandY,40,'#087431',700);text('Edu',152,brandY,40,'#377543',400)
- text('CỘNG ĐỒNG DUA EDU',1016,brandY-5,16,muted,500,'right')
- const kickerY=story?260:164,titleY=story?348:247,dateY=story?401:296
- panel(64,kickerY-27,330,40,10,'#e6d7b5')
- panel(68,kickerY-23,322,32,7,'#f3e8cc')
- text(data.period==='all'?'BẢNG XẾP HẠNG TỔNG':data.period==='month'?'BẢNG XẾP HẠNG THÁNG':'BẢNG XẾP HẠNG TUẦN',84,kickerY,17,'#5c754b',600)
- text(data.wealth?'Top Tài Phiệt':'Top chăm học',64,titleY,82,ink,600)
- pineapple(935,titleY-18,.85);sparkle(863,titleY-55,13,'#c8a661');sparkle(1002,titleY-12,9,'#87a46b')
- text(data.snapshotAt?`Bản chốt ${new Date(data.snapshotAt).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}`:data.wealth?'Tổng tài sản':posterPeriod(data.period),64,dateY,24,muted,400)
- text(`${data.total.toLocaleString('vi-VN')} người tham gia`,1016,dateY,20,muted,400,'right')
- line(64,dateY+28,1016)
- const heroY=story?470:350,heroH=story?318:240
+
+ const x=98
+ const brandY=headerY+(story?66:54)
+ text('DUA',x,brandY,38,ink,950)
+ ctx.font=font(38,950)
+ text('Edu',x+ctx.measureText('DUA').width+6,brandY,38,'#54873f',900)
+ const periodLabel=data.period==='all'?'Toàn bộ thời gian':data.period==='month'?'Bảng xếp hạng tháng':data.period==='previous-week'?'Tuần trước':'Tuần này'
+ const labelY=headerY+(story?127:108)
+ ctx.font=font(20,850)
+ rounded(x,labelY-26,ctx.measureText(periodLabel).width+34,36,12,'#dfeccf')
+ text(periodLabel,x+17,labelY,20,green,850)
+ const titleY=headerY+(story?207:174)
+ text(data.wealth?'Top Tài Phiệt':'Top chăm học',x,titleY,story?68:64,ink,950,'left',590)
+ const date=data.snapshotAt?`Bản chốt ${new Date(data.snapshotAt).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}`:data.wealth?'Tổng tài sản':posterPeriod(data.period)
+ text(date,x,titleY+37,22,muted)
+ text(`${data.total.toLocaleString('vi-VN')} người tham gia`,x,titleY+68,22,muted)
+
+ const heroY=story?491:337,heroH=story?276:238
  if(entries.length){
   const winner=entries[0]
-  ctx.save();ctx.shadowColor='#29473520';ctx.shadowBlur=24;ctx.shadowOffsetY=10
-  panel(64,heroY,952,heroH,26,'#b18a55')
-  panel(64,heroY-5,952,heroH-3,26,'#d4b57f')
-  const gradient=ctx.createLinearGradient(76,heroY,1004,heroY+heroH);gradient.addColorStop(0,'#3b6045');gradient.addColorStop(1,'#254a36')
-  ctx.fillStyle=gradient;ctx.beginPath();ctx.roundRect(76,heroY+8,928,heroH-22,18);ctx.fill();ctx.restore()
-  for(const x of [85,995])for(const y of [heroY+16,heroY+heroH-23]){ctx.fillStyle='#a27d47';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}
-  for(const side of [-1,1])for(let i=0;i<3;i++)leaf(side===-1?72:1008,heroY+heroH-10-i*8,33+i*7,side*(.6+i*.2),i%2?'#9db77b':'#74975d')
-  ctx.save();ctx.beginPath();ctx.roundRect(64,heroY,952,heroH,28);ctx.clip()
-  ctx.strokeStyle='#ffffff0c';ctx.lineWidth=2
-  for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(1010,heroY+heroH,95+i*46,0,Math.PI*2);ctx.stroke()}
-  ctx.restore()
-  const px=story?197:183,py=heroY+heroH/2,pr=story?89:73
-  ctx.strokeStyle='#ddc68c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(px,py,pr+9,0,Math.PI*2);ctx.stroke()
+  rounded(64,heroY+5,952,heroH,30,'#e9d7a4')
+  rounded(64,heroY,952,heroH,30,'#fff4d6','#eddda9')
+  const px=187,py=heroY+heroH/2+5,pr=story?80:70
+  ellipse(px,py,pr+8,pr+8,'#e9c472')
+  ellipse(px,py,pr+3,pr+3,paper)
   portrait(0,px,py,pr)
-  crown(px,py-pr-11,.8)
-  for(const side of [-1,1])for(let i=0;i<4;i++)leaf(px+side*(pr+10-i*2),py+pr*.7-i*19,22,side*(.65+i*.18),'#bdcc91')
-  panel(px-25,py+pr-9,50,34,17,'#e5cf96');text('01',px,py+pr+15,20,'#294735',700,'center')
-  const x=story?324:300,nameSize=story?43:39,names=nameLines(winner.name,650,nameSize)
-  text(`${String(winner.rank).padStart(2,'0')}  /  DẪN ĐẦU BẢNG XẾP HẠNG`,x,heroY+(story?52:37),15,'#e5cf96',600)
-  text(names[0],x,heroY+(story?113:89),nameSize,'#fffdf4',600)
-  if(names[1])text(names[1],x,heroY+(story?163:135),nameSize,'#fffdf4',600)
-  const scoreY=heroY+(story?246:198),score=data.wealth?formatDua(winner.points):winner.points.toLocaleString('vi-VN')
-  let scoreSize=story?52:45
-  ctx.font=font(scoreSize,600)
-  while(scoreSize>26&&ctx.measureText(score).width>500){scoreSize--;ctx.font=font(scoreSize,600)}
-  text(score,x,scoreY,scoreSize,'#e5cf96',600)
-  ctx.font=font(scoreSize,600);const scoreWidth=ctx.measureText(score).width
-  text(data.wealth?'DUA':`XP · Level ${winner.level??levelFromXP(winner.points)}`,x+scoreWidth+15,scoreY,20,'#c4d2bd',400)
- }else text('Chưa có người xếp hạng trong kỳ này.',64,heroY+120,30,muted,400)
- const startY=story?886:657,rowH=story?80:55
- text('HẠNG',64,startY-22,15,muted,500)
- text('THÀNH VIÊN',181,startY-22,15,muted,500)
- text(data.wealth?'TỔNG TÀI SẢN DUA':'XP TRONG KỲ',1016,startY-22,15,muted,500,'right')
- for(let i=1;i<entries.length;i++){
-  const entry=entries[i],y=startY+(i-1)*rowH,center=y+rowH/2
-  if(i<3){
-   panel(64,y+3,952,rowH-6,12,i===1?'#e9eddb':'#f2e9d7')
-   const medal=i===1?'#d5dfd1':'#e6ceaa'
-   ctx.fillStyle=medal;ctx.beginPath();ctx.arc(92,center,story?25:21,0,Math.PI*2);ctx.fill()
-   ctx.strokeStyle=i===1?'#a3b39c':'#c7aa7d';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(92,center,story?21:17,0,Math.PI*2);ctx.stroke()
-  }
-  text(String(entry.rank).padStart(2,'0'),76,center+9,25,i<3?ink:muted,i<3?600:400)
-  portrait(i,139,center,story?23:19)
-  const points=data.wealth?formatDua(entry.points):entry.points.toLocaleString('vi-VN')
-  ctx.font=font(story?30:27,500);const nameWidth=Math.min(590,1016-181-ctx.measureText(points).width-30)
-  text(fit(entry.name,nameWidth,story?30:27,i<3?600:400),181,center+9,story?30:27,ink,i<3?600:400)
-  text(data.wealth?formatDua(entry.points):entry.points.toLocaleString('vi-VN'),1016,center+9,story?30:27,ink,500,'right')
-  if(i>=3)line(76,y+rowH,1016)
+  crown(px,py-pr-3)
+
+  const winnerX=310,rankLabel=`Hạng ${winner.rank} · Dẫn đầu`
+  ctx.font=font(20,850)
+  rounded(winnerX,heroY+26,ctx.measureText(rankLabel).width+34,36,12,'#f4e3ae')
+  text(rankLabel,winnerX+17,heroY+51,20,gold,850)
+  const nameSize=story?49:45
+  const names=winnerName(winner.name,668,nameSize)
+  const nameY=heroY+(names.length>1?99:story?127:118)
+  names.forEach((name,index)=>text(name,winnerX,nameY+index*(nameSize-5),nameSize,ink,900))
+  const score=points(winner)
+  const scoreY=heroY+(story?208:187)
+  const scoreSize=story?58:52
+  text(score,winnerX,scoreY,scoreSize,gold,950,'left',495)
+  ctx.font=font(scoreSize,950)
+  const unitX=winnerX+Math.min(495,ctx.measureText(score).width)+14
+  text(data.wealth?'DUA':`XP · Level ${winner.level??levelFromXP(winner.points)}`,unitX,scoreY,23,muted,800,'left',980-unitX)
+ }else{
+  rounded(64,heroY,952,heroH,30,paper,line)
+  text('Chưa có người xếp hạng trong kỳ này.',x,heroY+heroH/2+10,27,muted)
  }
+
+ const listY=story?804:602,headerHeight=story?70:57,rowH=story?80:56
+ const listHeight=headerHeight+Math.max(0,entries.length-1)*rowH+10
+ rounded(64,listY,952,listHeight,28,paper,line)
+ rounded(76,listY+10,928,headerHeight-12,16,'#eef4e5')
+ text('Hạng',116,listY+headerHeight/2+13,19,green,850,'center')
+ text('Thành viên',226,listY+headerHeight/2+13,19,green,850)
+ text(data.wealth?'Tổng tài sản (DUA)':'XP trong kỳ',982,listY+headerHeight/2+13,19,green,850,'right')
+ for(let index=1;index<entries.length;index++){
+  const entry=entries[index],y=listY+headerHeight+(index-1)*rowH,center=y+rowH/2
+  if(index<3)rounded(76,y+3,928,rowH-6,13,index===1?'#eef3f1':'#f9f0e4')
+  else if(index%2===0)rounded(76,y+3,928,rowH-6,13,'#f7f9f0')
+  if(index<3)ellipse(116,center,21,21,index===1?'#dde9e2':'#efdcc2')
+  text(String(entry.rank).padStart(2,'0'),116,center+8,24,index<3?ink:muted,850,'center')
+  portrait(index,175,center,story?25:20)
+  const score=points(entry),size=story?31:27
+  ctx.font=font(size,900)
+  const scoreWidth=Math.min(270,ctx.measureText(score).width)
+  text(fit(entry.name,982-226-scoreWidth-28,size,800),226,center+9,size,ink,800)
+  text(score,982,center+9,size,ink,900,'right',270)
+ }
+
+ const rewardY=listY+listHeight+22
  if(data.period!=='all'){
-  const rewardY=story?1692:1202
-  panel(64,rewardY-12,952,story?100:88,18,'#f4eedc')
-  panel(83,rewardY+6,52,52,14,'#e8d8aa')
-  crown(109,rewardY+30,.56)
-  coin(964,rewardY+47,20);coin(936,rewardY+53,16);sparkle(977,rewardY+12,10,'#b3914f')
-  text('QUÀ QUÁN QUÂN TUẦN',154,rewardY+19,13,'#9a7a3c',600)
-  text('Khung vinh danh 30 ngày',154,rewardY+49,25,'#735c33',600)
+  rounded(64,rewardY,952,story?98:84,22,'#faf0d4','#eddda9')
+  rounded(84,rewardY+11,62,62,18,'#f6e3ac')
+  crown(115,rewardY+40)
+  text('Quà quán quân tuần',167,rewardY+33,17,gold,850)
+  text('Khung vinh danh 30 ngày',167,rewardY+60,25,gold,900)
  }
- const footerY=story?1838:1310
+ const footerY=story?1778:1307
  const updated=new Date().toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
- text(`Cập nhật ${updated} · Giờ Việt Nam`,64,footerY,16,muted,400)
- text('duaedu.net',1016,footerY,21,ink,600,'right')
+ text(`Cập nhật ${updated} · Giờ Việt Nam`,64,footerY,18,muted)
+ text('duaedu.net',1016,footerY,23,green,900,'right')
 }

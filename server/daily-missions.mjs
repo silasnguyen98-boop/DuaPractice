@@ -1,5 +1,5 @@
-import {randomInt} from 'node:crypto'
-import {duaScale,formatDua} from '../src/duaCurrency.mjs'
+import {rollDuaChest} from './dua-chest-rewards.mjs'
+import {formatDua} from '../src/duaCurrency.mjs'
 import {creditGardenCoins} from './garden.mjs'
 import {dayAt} from './garden-progression.mjs'
 import {lessonXP} from './experience.mjs'
@@ -8,11 +8,7 @@ import {createDailyThreadMissions} from './daily-thread-missions.mjs'
 
 const fail = (status,message) => { throw Object.assign(new Error(message),{status}) }
 const dayLength = 86400000
-const chests = {
-  silver:{name:'Rương bạc',min:50_000,max:100_000},
-  gold:{name:'Rương vàng',min:500_000,max:1_000_000},
-  diamond:{name:'Rương kim cương',min:500_000,max:3_000_000},
-}
+const chestNames = { silver: 'Rương bạc', gold: 'Rương vàng', diamond: 'Rương kim cương' }
 const definitions = [
   {id:'teacher', title:'Đố vui cùng Thầy Tuấn Mạnh Data', description:'Trả lời đúng 5 câu hỏi SQL của thầy.', target:5, href:'/tiem-tra-dua', tier:'gold'},
   {id:'theory', title:'Học thêm một điều', description:'Hoàn thành 1 bài tự học mới.', target:1, href:'/theory', tier:'silver'},
@@ -94,8 +90,8 @@ export function createDailyMissions(db,catalog) {
         let awarded = 0
         if (!reward.claimed) {
           if (!reward.complete) fail(409,'Hoàn thành nhiệm vụ trước khi mở rương nhé!')
-          const {name,min,max} = chests[reward.tier]
-          awarded = randomInt(min,max+1)*duaScale
+          const name = chestNames[reward.tier]
+          awarded = rollDuaChest(reward.tier)
           insertClaim.run(userId,day,id,awarded,now)
           if (!creditGardenCoins(db,userId,{event:`arena:daily-mission:${day}:${id}`,amount:awarded,label:`${name} nhiệm vụ · +${formatDua(awarded)} DUA`},now)) {
             fail(409,'Rương này đã được mở.')

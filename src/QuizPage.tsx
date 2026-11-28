@@ -14,6 +14,7 @@ import { fitFeedback } from '../shared/quiz-fit-feedback.mjs'
 import type { OutfitPieces } from '../shared/data-outfits.mjs'
 import type useLearningRoute from './useLearningRoute'
 import bankSeries from './blindBoxSeries.json'
+import QuizLeaderboard from './QuizLeaderboard'
 import './QuizPage.css'
 
 const icons = {
@@ -119,9 +120,9 @@ export default function QuizPage({ route }: { route: ReturnType<typeof useLearni
 }
 
 function QuizCatalogHeader() {
-  return <header className="quiz-header">
-    <h1>Quiz nhanh</h1>
-    <p>Khám phá bản thân và thử sức với nghề Data.</p>
+  return <header className="quiz-header quiz-header-with-nav">
+    <div><h1>Quiz nhanh</h1><p>Khám phá bản thân và thử sức với nghề Data.</p></div>
+    <QuizLeaderboard/>
   </header>
 }
 

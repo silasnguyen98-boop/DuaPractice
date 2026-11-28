@@ -44,9 +44,12 @@ export default function FeedbackAnnouncement() {
   return (
     <aside className="feedback-announcement" aria-label="Thông báo DUA Edu">
       <div className="feedback-announcement-inner">
-        <MessageSquare size={17} aria-hidden="true" />
-        <p>{banner.message.split(/(30 ngày Plus)/).map((part, index) => part === '30 ngày Plus' ? <strong key={index}>{part}</strong> : part)}</p>
-        <a href={banner.href}>{banner.linkLabel} <ArrowRight size={15} aria-hidden="true" /></a>
+        <div className="feedback-announcement-copy">
+          <MessageSquare size={16} aria-hidden="true" />
+          <p>{banner.message.split(/(30 ngày Plus)/).map((part, index) => part === '30 ngày Plus' ? <strong key={index}>{part}</strong> : part)}</p>
+          {' '}
+          <a href={banner.href}>{banner.linkLabel} <ArrowRight size={14} aria-hidden="true" /></a>
+        </div>
         <button type="button" aria-label="Đóng thông báo" onClick={dismiss}>
           <X size={18} aria-hidden="true" />
         </button>

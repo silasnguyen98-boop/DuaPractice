@@ -1,53 +1,65 @@
+.app-shell.general-shell:has(> .feedback-announcement) {
+  align-content: start;
+}
+
 .feedback-announcement {
+  min-width: 0;
   background: #edf4e3;
   border-bottom: 1px solid #d6e4ca;
   color: #28432d;
 }
 
 .feedback-announcement-inner {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  box-sizing: border-box;
+  gap: 6px;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 56px;
+  padding-inline: 8px;
 }
 
-.feedback-announcement-inner > svg,
-.feedback-announcement-inner > button {
-  flex-shrink: 0;
-}
-
-.feedback-announcement-inner > p {
-  margin: 0;
+.feedback-announcement-copy {
   min-width: 0;
-  font-size: 14px;
-  line-height: 1.35;
+  padding: 6px 0;
+  margin-inline-start: 44px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: .875rem;
+  line-height: 1.4;
 }
 
-.feedback-announcement-inner > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.feedback-announcement-copy > p {
+  display: inline;
+  margin: 0;
+}
+
+.feedback-announcement-copy > a {
   color: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 750;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.feedback-announcement-copy svg {
+  vertical-align: -0.18em;
+}
+
+.feedback-announcement-copy > svg {
+  margin-inline-end: 6px;
+}
+
+.feedback-announcement-copy > a > svg {
+  margin-inline-start: 2px;
 }
 
 .feedback-announcement-inner > button {
   display: grid;
   place-items: center;
-  position: absolute;
-  inset-inline-end: 8px;
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -56,7 +68,7 @@
 }
 
 .feedback-announcement-inner > button:hover {
-  background: #28432d12;
+  background: #77997824;
 }
 
 html[data-navigation-theme=dark] .feedback-announcement {
@@ -66,34 +78,14 @@ html[data-navigation-theme=dark] .feedback-announcement {
 }
 
 @media (max-width: 540px) {
-  .feedback-announcement-inner {
-    gap: 2px 6px;
-    padding: 5px 46px;
-    flex-wrap: wrap;
-    text-align: center;
+  .feedback-announcement-copy {
+    margin-inline-start: 0;
+    font-size: .76rem;
   }
 
-  .feedback-announcement-inner > p,
-  .feedback-announcement-inner > a {
-    font-size: 12px;
-  }
-
-  .feedback-announcement-inner > button {
-    inset-inline-end: 2px;
-  }
-
-  .feedback-announcement-inner > svg,
-  .feedback-announcement-inner > a > svg {
+  .feedback-announcement-copy svg {
     display: none;
   }
-}
-
-.feedback-announcement-inner > p {
-  overflow-wrap: anywhere;
-}
-
-.feedback-announcement-inner > a {
-  flex-shrink: 0;
 }
 
 .admin-site-announcement form {

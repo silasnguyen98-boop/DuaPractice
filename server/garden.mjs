@@ -14,7 +14,7 @@ export function initialGardenState(){return {returnPolicyVersion:2,economyVersio
 
 // A persistent event key makes external rewards safe to retry, even after Arena history expires.
 export function creditGardenCoins(db,userId,{event,amount,label},now=Date.now()) {
- if(!Number.isSafeInteger(amount)||amount<=0||!['arena:','quiz:'].some(prefix=>event.startsWith(prefix)))throw new Error('Invalid DUA reward')
+ if(!Number.isSafeInteger(amount)||amount<=0||!['arena:','quiz:','attendance:'].some(prefix=>event.startsWith(prefix)))throw new Error('Invalid DUA reward')
  db.exec('SAVEPOINT garden_coin_credit')
  try {
   const claimed=db.prepare('INSERT OR IGNORE INTO garden_rewards(user_id,event,created_at) VALUES(?,?,?)').run(userId,event,now)

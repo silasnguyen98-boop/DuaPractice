@@ -9,7 +9,7 @@ for(const width of [320,390,430])test(`mobile destinations and actions fit the a
  const entries=Array.from({length:10},(_,i)=>({rank:i+1,name:'Nguyễn Thị Minh Anh Với Tên Dài',points:1200000-i*100,level:20,isCurrentUser:false}))
  await page.route('**/api/learning/leaderboard?*',r=>r.fulfill({json:{entries,currentUser:null,total:100}}))
  await page.route('**/api/learning/wealth-leaderboard?*',r=>r.fulfill({json:{entries,currentUser:null,total:100}}))
- for(const [path,heading] of [['/','Học SQL, Python'],['/theory','Khám phá lộ trình học Data'],['/practice','Chọn bài thực hành Data'],['/events','Sự kiện'],['/leaderboard','Bảng xếp hạng']] as const){
+ for(const [path,heading] of [['/','Học SQL, Python'],['/theory','Tự học'],['/practice','Chọn bài thực hành Data'],['/events','Sự kiện'],['/leaderboard','Bảng xếp hạng']] as const){
   await page.goto(path)
   await expect(page.getByRole('heading',{name:new RegExp(heading)}).first()).toBeVisible()
   expect(await page.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth}))).toEqual({inner:width,scroll:width})
