@@ -31,15 +31,16 @@ const subjects: { id: CatalogSubject | 'all'; label: string }[] = [
   { id: 'all', label: 'Tất cả' }, { id: 'growth-analytics', label: 'Growth Analytics' }, { id: 'data-driven', label: 'Data Mindset & Data-Driven' }, { id: 'da101', label: 'DA101' }, { id: 'sql', label: 'SQL' }, { id: 'python', label: 'Python' }, { id: 'power-bi', label: 'Power BI' }, { id: 'statistics', label: 'Xác suất & thống kê' }, { id: 'excel', label: 'Excel' }, { id: 'google-sheets', label: 'Google Sheets' }, { id: 'machine-learning', label: 'Machine Learning' }, { id: 'ai', label: 'AI' },
 ]
 const theoryGroups = [
-  { id: 'mindset', title: 'Học tư duy', description: 'Xây nền tảng và tư duy đúng về dữ liệu' },
-  { id: 'tools', title: 'Học công cụ', description: 'Làm chủ các công cụ phổ biến trong phân tích dữ liệu' },
+  { id: 'mindset', title: 'Học tư duy', description: 'Xây nền tảng và tư duy đúng về dữ liệu', recommendation: 'Hiểu đúng nền tảng' },
+  { id: 'tools', title: 'Học công cụ', description: 'Làm chủ các công cụ phổ biến trong phân tích dữ liệu', recommendation: 'Thành thạo công cụ' },
   { id: 'data-literacy', title: 'Tư duy dữ liệu theo nghề nghiệp', description: 'Dùng dữ liệu trong công việc Marketing, HR, Kế toán và các phòng ban' },
   { id: 'domain', title: 'Domain Knowledge cho Data Analyst', description: 'Hiểu nghiệp vụ, dữ liệu và bài toán phân tích của từng ngành' },
-  { id: 'cases', title: 'Giải case', description: 'Áp dụng kiến thức vào các bài toán thực tế' },
+  { id: 'cases', title: 'Giải case', description: 'Áp dụng kiến thức vào các bài toán thực tế', recommendation: 'Áp dụng thực tế' },
   { id: 'interview', title: 'Luyện phỏng vấn', description: 'Chuẩn bị CV, kể dự án và tự tin trao đổi cho cơ hội Data Analyst đầu tiên' },
   { id: 'certification', title: 'Luyện thi chứng chỉ', description: 'Ôn luyện theo từng chứng chỉ' },
   { id: 'advanced', title: 'Học AI & Machine Learning', description: 'Làm quen với AI và các mô hình học máy' },
 ] as const
+const recommendedSteps = theoryGroups.filter(group => 'recommendation' in group)
 const covers = {
   foundation: { label: 'DA101' },
   mindset: { label: 'Tư duy' },
@@ -142,6 +143,12 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
   })).sort((a,b)=>b.projects.length-a.projects.length) : []
   const sqlProjectCount = projectGroups.reduce((total,group)=>total+group.projects.length,0)
   const learning = filters.view === 'learning'
+  const exploringTheory = !practice && filters.view === 'explore'
+  const searchField = <label className="theory-library-search">
+    <Search size={16} aria-hidden="true"/>
+    <input aria-label="Tìm lớp học" type="search" placeholder="Tìm lớp học" value={filters.search}
+      onChange={event => change({ ...filters, search: event.target.value }, true)}/>
+  </label>
   const enrolledCourses = new Set(enrollments.filter(entry=>entry.status==='approved').map(entry=>entry.course))
   const visible = catalog.filter(card => (!learning || enrolledCourses.has(card.course)) && card.group !== 'practice' && (filters.subject === 'all' || card.subject === filters.subject) && (!filters.group || (practice ? practiceGroup(card) : card.group) === filters.group) && (!filters.search.trim() || `${card.title} ${describeCourse(card)} ${card.description} ${card.tag}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi'))))
   const hasElearningMatches = !practice && !learning && !filters.group && elearningCatalog.some(course => (filters.subject === 'all' || course.subject === filters.subject) && `${course.title} ${course.description}`.toLocaleLowerCase('vi').includes(filters.search.trim().toLocaleLowerCase('vi')))
@@ -216,18 +223,18 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
         </>}
     </section>:<>
     {(!practice || learning) && catalogError && <p role="alert">{catalogError} <button onClick={reloadCatalog}>Thử lại</button></p>}
-    {practice ? <div className="theory-library-controls">
+    {practice || exploringTheory ? <div className="theory-library-controls">
       <nav className="theory-library-filters" aria-label="Lọc môn học">
-        {subjects.filter(({id}) => ['all', 'sql', 'python', 'excel'].includes(id)).map(subject =>
-          <button key={subject.id} className={filters.subject === subject.id ? 'filter-active' : ''} aria-pressed={filters.subject === subject.id}
+        {subjects.filter(({id}) => !practice || ['all', 'sql', 'python', 'excel'].includes(id)).map(subject =>
+          <button key={subject.id} type="button" className={filters.subject === subject.id ? 'filter-active' : ''} aria-pressed={filters.subject === subject.id}
             onClick={() => change({ ...filters, subject: subject.id, group: null })}>{subject.label}</button>)}
       </nav>
       <div className="theory-library-tools">
-        <label className="theory-library-search"><Search size={16} aria-hidden="true"/><input aria-label="Tìm lớp học" type="search" placeholder="Tìm lớp học" value={filters.search} onChange={event => change({ ...filters, search: event.target.value }, true)}/></label>
+        {searchField}
         <CommunityGroupLink/>
       </div>
     </div> : <div className="self-study-controls">
-      <label className="theory-library-search"><Search size={17} aria-hidden="true"/><input aria-label="Tìm lớp học" type="search" placeholder="Tìm lớp học" value={filters.search} onChange={event => change({ ...filters, search: event.target.value }, true)}/></label>
+      {searchField}
       <select className="self-study-subject" aria-label="Lọc môn học" value={filters.subject}
         onChange={event => change({ ...filters, subject: event.target.value as typeof filters.subject, group: null })}>
         {subjects.map(subject => <option key={subject.id} value={subject.id}>{subject.id === 'all' ? 'Tất cả môn học' : subject.label}</option>)}
@@ -238,6 +245,33 @@ export default function TheoryLibrary({ language, onLanguage, onSection, practic
       <h1>{learning ? 'Lớp bạn đang học' : 'Chọn bài thực hành Data'}</h1>
       <p>{learning ? 'Xem và tiếp tục các lớp thực hành bạn đã ghi danh.' : 'Luyện Python, SQL và Excel từ bài tập nền tảng đến tình huống nghiệp vụ.'}</p>
     </div></header>}
+    {exploringTheory && <section className="theory-library-heading self-study-explore-heading" aria-label="Khám phá lộ trình học Data">
+      <div>
+        <h2>Khám phá lộ trình học Data</h2>
+        <p>Chọn môn để đọc bài, luyện tập và tiếp tục phần đang học.</p>
+      </div>
+      <aside className="theory-recommended" aria-label="Lộ trình đề xuất cho người mới">
+        <div className="theory-recommended-title">
+          <div>
+            <strong>Lộ trình đề xuất cho người mới</strong>
+            <p>Bắt đầu với tư duy dữ liệu, sau đó học công cụ và luyện bài.</p>
+          </div>
+        </div>
+        <div className="theory-recommended-steps">
+          {recommendedSteps.map((group,index) => <div className="theory-recommended-step" key={group.id}>
+            <button type="button" onClick={() => {
+              change({ ...filters, subject: 'all', group: group.id, search: '' })
+              window.requestAnimationFrame(() => document.getElementById(`library-${group.id}`)?.scrollIntoView({ block: 'start' }))
+            }}>
+              <span className="theory-step-number" aria-hidden="true">{index + 1}</span>
+              <strong>{group.title}</strong>
+              <small>{group.recommendation}</small>
+            </button>
+            {index < recommendedSteps.length - 1 && <ChevronRight size={15} aria-hidden="true"/>}
+          </div>)}
+        </div>
+      </aside>
+    </section>}
     {filters.group && <button className="theory-library-back" onClick={() => change({ ...filters, group: null })}><ArrowLeft size={15}/>Tất cả nhóm học</button>}
     <div className="theory-library-sections">{groups.map(group => { if (group.id === 'certification') return !practice && !learning && (!filters.group || filters.group === 'certification') ? <CertificationCourses key={group.id} subject={filters.subject} search={filters.search} focused={filters.group === 'certification'} onExpand={() => change({...filters,group:'certification'})}/> : null; const cards = visible.filter(card => (practice ? practiceGroup(card) : card.group) === group.id); if (!cards.length) return null; const level = groupLevels[group.id] ?? 'Tất cả'; const levelCards = cards.filter(card => level === 'Tất cả' || card.level === level); return <section id={`library-${group.id}`} className={`theory-library-section library-${group.id}`} key={group.id}><header><div><h2>{group.title}</h2><p>{group.description}</p></div>{!filters.group && <button aria-label={`Xem tất cả: ${group.title}`} onClick={() => change({ ...filters, group: group.id })}>Xem tất cả<ArrowRight size={14}/></button>}</header>{!practice && <nav className="theory-level-filters" aria-label={`Mức độ: ${group.title}`}>{['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao'].map(value => <button key={value} aria-pressed={level === value} onClick={() => setGroupLevels(current => ({ ...current, [group.id]: value }))}>{value}</button>)}</nav>}<div className="theory-course-grid">{(practice ? cards : levelCards).map(renderCourseCard)}</div>{!practice && !levelCards.length && <p className="theory-level-empty" role="status">Chưa có lớp học ở mức {level.toLocaleLowerCase('vi')}.</p>}</section> })}</div>
     {(!learning || !catalogLoading && !catalogError) && !visible.length && !hasElearningMatches && !(!practice && !learning && (!filters.group || filters.group === 'certification') && matchingCertificates(filters.subject,filters.search).length) && <div className="theory-library-empty"><Search size={28}/><h2>{learning&&!filters.search&&filters.subject==='all'?(practice?'Bạn chưa ghi danh lớp thực hành nào':'Bạn chưa ghi danh lớp tự học nào'):'Chưa tìm thấy lớp học phù hợp'}</h2><p>{learning?'Khám phá thư viện để bắt đầu một lớp mới.':'Thử từ khóa khác hoặc xem tất cả môn học.'}</p><button onClick={() => change({ subject: 'all', group: null, search: '', view: 'explore' })}>Xem tất cả lớp học</button></div>}
