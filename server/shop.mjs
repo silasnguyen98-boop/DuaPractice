@@ -17,6 +17,8 @@ const defaults=[
  {id:'mystery-egg',kind:'pet',name:'Blind Box - Dứa & Friend',description:'Một túi, một người bạn bất ngờ. Bộ sưu tập 7 bé thường (14% mỗi bé) và 1 Secret (2%). Mở ngay, có thể trùng thẻ; mỗi lần mở độc lập.',price:duaPrices.shop['mystery-egg'],enabled:true},
  {id:'data-squad-box',kind:'pet',name:'Blind Box - Biệt Đội Data',description:'7 bé Dứa làm Data và 1 Secret Dứa Oracle. Mỗi bé thường 14%, Secret 2%; xé trùng để lên cấp.',price:duaPrices.shop['data-squad-box'],enabled:true},
  {id:'dreamers-box',kind:'pet',name:'Blind Box - Những kẻ mộng mơ',description:'The Dreamers gồm 7 bé Dứa và 1 Secret. Mỗi bé thường 14%, Secret 2%.',price:duaPrices.shop['dreamers-box'],enabled:true},
+ {id:'fallen-box',kind:'pet',name:'Blind Box - Những kẻ phản diện',description:'The Fallen kể lại 8 câu chuyện về những bé Dứa từng đánh mất điều quý giá. Mỗi bé thường 14%, Secret 2%.',price:duaPrices.shop['fallen-box'],enabled:true},
+ {id:'choice-box',kind:'pet',name:'Blind Box - Sự lựa chọn',description:'The Choice gồm 8 bé Dứa đứng trước những ngã rẽ khác nhau. Mỗi thẻ thường 14%, Secret 2%.',price:duaPrices.shop['choice-box'],enabled:true},
  {id:'noel-box',kind:'pet',name:'Blind Box - Dứa Đêm Noel',description:'7 bé Dứa hóa trang Giáng sinh và một Secret Nữ Hoàng Băng. Mở trùng để tăng hạn mức hũ DUA.',price:duaPrices.shop['noel-box'],enabled:true},
  {id:'scholarship-5',kind:'voucher',name:'Học bổng 5%',description:'Học bổng 5% lớp Bình dân học Data · Quà điểm danh ngày 14.',price:null,enabled:false,rewardOnly:true},
  {id:'background-meadow',kind:'background',name:'Đồng cỏ bình yên',description:'Nền hồ sơ xanh dịu với những triền đồi và nắng sớm. Sở hữu vĩnh viễn.',price:duaPrices.shop['background-meadow'],enabled:true},

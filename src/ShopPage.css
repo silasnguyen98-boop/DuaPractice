@@ -137,3 +137,10 @@
 .shop-item-dreamers-box .shop-blind-box-preview {
   background: linear-gradient(145deg, #eae2fa, #fbe7f3);
 }
+
+.shop-item-fallen-box .shop-blind-box-preview {
+ background: radial-gradient(ellipse at 50% 35%, #f9eadf 0%, #ebd9ed 64%, #dbc3e3 100%);
+}
+.shop-item-choice-box .shop-blind-box-preview {
+ background: radial-gradient(ellipse at 50% 35%, #fff0ca 0%, #dcece1 62%, #bed7cc 100%);
+}

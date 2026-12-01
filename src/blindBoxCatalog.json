@@ -486,5 +486,172 @@
       "top": "outfit-set-story-top",
       "hair": "outfit-data-hair-lilac"
     }
+  },
+  {
+    "id": "fallen-king",
+    "name": "Vị vua mất ngai",
+    "subtitle": "Ông vẫn giữ chiếc vương miện vỡ, vì đó là thứ cuối cùng còn lại của một vương quốc ông từng yêu.",
+    "story": "Ông từng mở kho lương cho dân qua mùa đói. Đến ngày họ quay lưng, ông rời cung điện với chiếc vương miện đã vỡ. Bao năm sau, ông vẫn nhớ tên những người từng được mình cứu, kể cả người đã khóa cổng sau lưng ông.",
+    "color": "#e7dcf3",
+    "accent": "#82536a",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-time",
+    "name": "Phù thủy thời gian",
+    "subtitle": "Bà muốn quay về buổi chiều mình đã lỡ hẹn.",
+    "story": "Hôm ấy, bà nghĩ ngày mai vẫn còn để gặp người mình thương. Đến khi tin buồn tới, bà chỉ còn chiếc đồng hồ cát hai người từng làm chung. Bà sửa nó hết lần này đến lần khác, mong có thêm một buổi chiều để nói lời từ biệt.",
+    "color": "#dce4f8",
+    "accent": "#67518a",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-knowledge",
+    "name": "Kẻ đánh cắp tri thức",
+    "subtitle": "Ông khóa những cuốn sách từng đem tặng, vì đã thấy chúng rơi vào tay người dùng sai.",
+    "story": "Ông từng mở thư viện cho bất cứ ai muốn học. Khi một người dùng những trang sách ấy để lừa cả làng, ông đi thu lại từng cuốn. Giờ trước cửa thư viện vẫn có những học trò vô can chờ ông mở khóa.",
+    "color": "#f3deeb",
+    "accent": "#7e5a88",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-fate",
+    "name": "Kẻ điều khiển số phận",
+    "subtitle": "Nụ cười của bà chỉ vững khi những sợi chỉ còn nằm trong tay.",
+    "story": "Suốt tuổi thơ, bà phải sống theo những quyết định người khác đưa ra. Khi tự cầm được sợi chỉ, bà sợ buông tay sẽ lại mất tự do. Bà vẫn chưa biết phải làm gì khi người trước mặt cũng muốn tự chọn đường đi.",
+    "color": "#f5e5d6",
+    "accent": "#8e4e65",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-painter",
+    "name": "Họa sĩ không màu",
+    "subtitle": "Ông vẫn rửa hai chiếc cọ mỗi tối, dù đã lâu chỉ còn một người vẽ.",
+    "story": "Người bạn từng pha màu cùng ông để lại một bức tranh dang dở. Ông thử tô tiếp, nhưng màu nào cũng gợi nhớ ngày họ còn ngồi cạnh nhau. Ông cất hết màu đi và vẫn để trống chỗ ngồi bên giá vẽ.",
+    "color": "#dcecf3",
+    "accent": "#7e657b",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-angel",
+    "name": "Thiên thần bị lãng quên",
+    "subtitle": "Đôi cánh đã sẫm màu, nhưng bà vẫn nhớ đường về từng căn nhà.",
+    "story": "Bà từng đứng trên mái nhà suốt những đêm bão để người trong làng được ngủ yên. Nhiều năm sau, họ chỉ còn nhớ những đêm ấy luôn an toàn. Bà vẫn ghé qua mỗi khi trời nổi gió, mong một lần có người ngẩng lên.",
+    "color": "#e9def5",
+    "accent": "#786583",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-knight",
+    "name": "Hiệp sĩ không lời thề",
+    "subtitle": "Ông giữ thanh kiếm gãy để nhớ những người từng đứng cạnh mình.",
+    "story": "Ông từng thề bảo vệ vương quốc. Khi triều đình ruồng bỏ ông, những người từng thề cùng ông cũng im lặng. Giờ ông khó tin vào lời hứa, nhưng vẫn quay lại giúp khi thấy ai bị bỏ lại trên đường.",
+    "color": "#f5e1d2",
+    "accent": "#875965",
+    "chance": 14,
+    "series": "fallen"
+  },
+  {
+    "id": "fallen-heart",
+    "name": "Kẻ mang trái tim rỗng",
+    "subtitle": "Chiếc mặt nạ giúp người ấy giấu đi cả những lúc muốn được an ủi.",
+    "story": "Sau quá nhiều lần bị tổn thương, người ấy đổi mọi cảm xúc lấy một trái tim pha lê. Từ đó, nỗi đau thôi tìm đến. Một hôm, ai đó gọi tên người ấy bằng giọng rất dịu và người ấy chợt nhớ mình từng vui thế nào khi được đón về nhà.",
+    "color": "#dcece0",
+    "accent": "#604570",
+    "chance": 2,
+    "series": "fallen",
+    "secret": true
+  },
+  {
+    "id": "choice-crossroads",
+    "name": "Kẻ đứng giữa ngã ba",
+    "subtitle": "Biết đường nào cũng đi được, bé vẫn chưa biết mình muốn tới đâu.",
+    "story": "Bé đã đánh dấu mọi ngả trên bản đồ và hỏi đường từng người đi qua. Đến lúc ngồi xuống giữa ngã ba, bé mới nhận ra mình biết rõ mọi người muốn đi đâu, còn điều mình muốn thì chưa từng hỏi.",
+    "color": "#e6def2",
+    "accent": "#806b94",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-coin",
+    "name": "Kẻ tung đồng xu",
+    "subtitle": "Bé nhờ đồng xu chọn hộ, rồi lặng lẽ mong nó rơi về một mặt.",
+    "story": "Bé tung đồng xu cho cả những chuyện nhỏ nhất. Một lần, khi đồng xu còn ở trên không, bé đã kịp mong nó rơi ngửa. Từ hôm ấy, bé bắt đầu tự hỏi mình đang đợi kết quả hay đợi một lý do để làm điều đã muốn từ lâu.",
+    "color": "#f6e6cd",
+    "accent": "#95724e",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-letter",
+    "name": "Kẻ chờ được chọn",
+    "subtitle": "Bé giữ một phong thư chưa mở và mong lần này người nhận là mình.",
+    "story": "Bé luôn nhận thêm việc, nhớ món mọi người thích và đến sớm hơn một chút. Tối ấy, có một lá thư đề tên bé. Bé ôm thư thật lâu trước khi mở, vì đã quen nghĩ rằng mình phải cố thêm một chút nữa mới xứng đáng được nhớ đến.",
+    "color": "#f5e0e9",
+    "accent": "#996477",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-upstream",
+    "name": "Kẻ đi ngược dòng",
+    "subtitle": "Bé rẽ khỏi con đường đã được vạch sẵn, dù chẳng ai biết lối kia dẫn tới đâu.",
+    "story": "Tấm biển đầu làng chỉ về con đường ai cũng bảo là an toàn. Bé từng đi theo cho đến ngày nhận ra mình chỉ mong tới chỗ được rẽ. Lần này bé mang thêm một chiếc đèn, để nếu trời tối vẫn nhìn thấy bước tiếp theo.",
+    "color": "#dfe9f5",
+    "accent": "#617d9c",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-missed",
+    "name": "Kẻ ôm điều đã bỏ lỡ",
+    "subtitle": "Bé giữ chiếc chìa khóa cũ của một cánh cửa đã lâu không quay lại.",
+    "story": "Ngày ấy, bé có chìa khóa, có một bông hoa và có đủ thời gian để gõ cửa. Bé đã đi qua. Nhiều năm sau, bé vẫn giữ cả hai món, đôi khi để tự hỏi chuyện gì đã có thể xảy ra, đôi khi chỉ để nhớ rằng mình từng rất muốn ở lại.",
+    "color": "#f5e6d8",
+    "accent": "#986c61",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-door",
+    "name": "Kẻ mở cánh cửa",
+    "subtitle": "Bé thử từng chìa một, rồi tự làm thêm một cánh cửa.",
+    "story": "Cứ mỗi lần có ai bảo phải đợi đúng lúc, bé lại thử một chiếc chìa khác. Đến khi chùm chìa chẳng vừa ổ khóa nào, bé nhặt gỗ về đóng cửa mới. Điều bé thích nhất là biết từ hôm đó, ai gõ cửa cũng có thể được mời vào.",
+    "color": "#d9eee9",
+    "accent": "#4f8175",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-rewrite",
+    "name": "Kẻ viết lại số phận",
+    "subtitle": "Bé đặt bút vào khoảng trống ở cuối cuốn sách đã viết sẵn về mình.",
+    "story": "Trong cuốn sách có tên trường bé sẽ học, việc bé sẽ làm và cả nơi bé sẽ sống. Bé đọc hết từ đầu đến cuối rồi mở một trang mới. Câu đầu tiên còn vụng về, nhưng đó là câu đầu tiên bé tự viết.",
+    "color": "#e9e0f3",
+    "accent": "#7a648e",
+    "chance": 14,
+    "series": "choice"
+  },
+  {
+    "id": "choice-self",
+    "name": "Kẻ chọn chính mình",
+    "subtitle": "Lần đầu soi gương, bé tự hỏi mình muốn gì trước khi nghĩ đến người khác.",
+    "story": "Bé đã dành nhiều năm để bước vừa vào những chỗ người khác dành sẵn. Chiếc gương nhỏ chỉ cho bé thấy một gương mặt quen, đang kiên nhẫn đợi mình để ý. Hôm ấy, bé cho mình quyền nói có với điều mình thực sự muốn.",
+    "color": "#dcefe0",
+    "accent": "#548774",
+    "chance": 2,
+    "series": "choice",
+    "secret": true,
+    "ending": [
+      "Có người chọn bạn. Có người không.",
+      "Có những con đường bạn chọn. Có những con đường cuộc đời chọn thay bạn.",
+      "Nhưng đừng quên, bạn luôn có quyền chọn chính mình."
+    ]
   }
 ]

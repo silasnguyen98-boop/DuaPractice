@@ -3,6 +3,8 @@ import {wornPieces} from '../shared/data-outfits.mjs'
 import type {CompanionOutfit} from '../shared/data-outfits.mjs'
 import {NoelBackdrop,NoelDetails,NoelHeadwear,noelOutfits,SantaBeard} from './NoelArt'
 import {DreamerAccessory,DreamerBackdrop,DreamerClothes,DreamerProp} from './DreamerArt'
+import {FallenBackdrop,FallenClothes,FallenExpression,FallenFace,FallenProp} from './FallenArt'
+import {ChoiceBackdrop,ChoiceClothes,ChoiceExpression,ChoiceFace,ChoiceProp} from './ChoiceArt'
 import {useId} from 'react'
 import catalog from './blindBoxCatalog.json'
 import starterCatalog from './duaStarterCatalog.json'
@@ -16,9 +18,11 @@ export default function DataSquadArt({species,identity=species,label,mood='idle'
  const pants=starterCatalog.outfits.find(item=>item.id===pieces.bottom)
  const accessory=starterCatalog.outfits.find(item=>item.id===pieces.accessory)
  const hair=starterCatalog.outfits.find(item=>item.id===pieces.hair)
- const id=useId(),role=species==='sprout'?'student':species.replace(/^(data|noel|dream)-/,''),dreamer=species.startsWith('dream-'),noel=species.startsWith('noel-'),zodiac=species.startsWith('zodiac-'),secret=role==='oracle'||role==='wish',front=view==='front',card=catalog.find(c=>c.id===species),outfit=starter?.accent??(dreamer||zodiac?card?.accent:undefined)??(noel?noelOutfits[role]:({sql:'#548e80',python:'#719ed4',dashboard:'#b397d4',excel:'#82ae68',detective:'#bc9875',story:'#d68d9e',cleaner:'#7db6c5',oracle:'#9d84c5',teacher:'#81a473',student:'#90b685',streak:'#78a763',trophy:'#84aa69',barista:'#9eb58a',gardener:'#86a270'} as Record<string,string>)[role]??'#7caa88'),happy=['happy','petted'].includes(mood)||['dashboard','story','oracle'].includes(role)&&mood==='idle',sleepy=mood==='sleepy'||(dreamer&&role==='moon'&&mood==='idle')
+ const id=useId(),role=species==='sprout'?'student':species.replace(/^(data|noel|dream|fallen|choice)-/,''),dreamer=species.startsWith('dream-'),fallen=species.startsWith('fallen-'),choice=species.startsWith('choice-'),noel=species.startsWith('noel-'),zodiac=species.startsWith('zodiac-'),secret=role==='oracle'||role==='wish',front=view==='front',card=catalog.find(c=>c.id===species),outfit=starter?.accent??(dreamer||zodiac?card?.accent:undefined)??(noel?noelOutfits[role]:({sql:'#548e80',python:'#719ed4',dashboard:'#b397d4',excel:'#82ae68',detective:'#bc9875',story:'#d68d9e',cleaner:'#7db6c5',oracle:'#9d84c5',teacher:'#81a473',student:'#90b685',streak:'#78a763',trophy:'#84aa69',barista:'#9eb58a',gardener:'#86a270'} as Record<string,string>)[role]??'#7caa88'),happy=['happy','petted'].includes(mood)||['dashboard','story','oracle'].includes(role)&&mood==='idle',sleepy=mood==='sleepy'||(dreamer&&role==='moon'&&mood==='idle')
  return <svg className={`pet-art data-squad-art ${noel?'noel-art ':''}${animated?'pet-animated':''} pet-mood-${mood} role-${role}`} data-species={identity} data-costume={costume} data-view={view} viewBox="0 0 160 160" role="img" aria-label={`${label??starter?.name??card?.name??(role==='teacher'?'Tuấn mạnh Data':role==='student'?'Mầm Nhỏ':role==='barista'?'Dứa chủ quán':role==='gardener'?'Dứa giữ vườn':'Dứa Biệt Đội Data')}${front?'':' · đang quay vào bàn'}`} fill="none"><defs><clipPath id={id}><ellipse cx="80" cy="77" rx="44" ry="35"/></clipPath><clipPath id={`${id}-shirt-hem`}><path d="M0 0h160v124H0z"/></clipPath></defs><ellipse className="pet-shadow" cx="80" cy="146" rx="33" ry="5" fill="#66543c" opacity=".12"/><g className="pet-body">
  {accessory&&isBackAccessory(accessory.id)&&<OutfitPiece item={accessory} front={front}/>}
+ {choice&&<ChoiceBackdrop role={role} color={card?.color}/>}
+ {fallen&&<FallenBackdrop role={role} color={card?.color}/>}
  {dreamer&&<DreamerBackdrop role={role} color={card?.color}/>}
  {noel&&<NoelBackdrop role={role}/>}
  {role==='oracle'&&!clothing&&<path d="M48 98Q39 117 35 137q44 18 90 0-4-20-13-39Z" fill="#c8b3e3" stroke="#a68cc7" strokeWidth="1.2"/>}
@@ -26,7 +30,7 @@ export default function DataSquadArt({species,identity=species,label,mood='idle'
  {role==='story'&&<g transform="translate(113 99) rotate(9)"><path d="M0 0h33v29H0Z" fill="#fffdf4" stroke="#c6ae98" strokeWidth="1.3"/><path d="m7 19 7-6 7 3 7-8M16 29v16m-7 0h14" stroke="#93b28c" strokeWidth="2" strokeLinecap="round"/></g>}
  <g className="pet-feet" fill="#e7b75e" stroke="#b9955d" strokeWidth="1"><ellipse className="pet-foot pet-foot-left" cx="62" cy="141" rx="13" ry="6"/><ellipse className="pet-foot pet-foot-right" cx="98" cy="141" rx="13" ry="6"/></g>
  {!clothing&&<g className="data-default-clothing" clipPath={pants?`url(#${id}-shirt-hem)`:undefined}>
- {dreamer?<DreamerClothes role={role} front={front}/>:<rect x="52" y="98" width="56" height="43" rx="24" fill={santa?noelOutfits.santa:outfit} stroke={santa?'#973f43':secret?'#8972ac':'#76927c'} strokeWidth="1.2"/>}
+ {choice?<ChoiceClothes role={role} front={front}/>:fallen?<FallenClothes role={role} front={front}/>:dreamer?<DreamerClothes role={role} front={front}/>:<rect x="52" y="98" width="56" height="43" rx="24" fill={santa?noelOutfits.santa:outfit} stroke={santa?'#973f43':secret?'#8972ac':'#76927c'} strokeWidth="1.2"/>}
  {santa&&<g strokeLinejoin="round">
   <path d="M76 103h8v34h-8Z" fill="#fff3dc"/>
   <path d="M56 126h48v7H56Z" fill="#614438"/><rect x="76" y="125" width="8" height="9" rx="1.5" fill="#614438" stroke="#efc773" strokeWidth="1.8"/>
@@ -61,13 +65,17 @@ export default function DataSquadArt({species,identity=species,label,mood='idle'
  <ellipse cx="80" cy="77" rx="44" ry="35" fill={secret?'#ffe6aa':'#ffdc8b'} stroke="#c2a678" strokeWidth="1.3"/>
  <g className="data-rind" clipPath={`url(#${id})`} stroke="#d7b36c" strokeWidth="1.1" opacity=".35" strokeLinejoin="round">{[[48,58],[111,58],[41,78],[119,78],[49,98],[111,98],[68,47],[94,47]].map(([x,y])=><path key={`${x}:${y}`} d={`m${x} ${y-3} 3 3-3 3-3-3Z`}/>)}</g>
  {hair&&<OutfitPiece item={hair} front={front}/>}
- {front&&<><ellipse cx="49" cy="86" rx="9" ry="5.5" fill="#efb0a4" opacity=".65"/><ellipse cx="111" cy="86" rx="9" ry="5.5" fill="#efb0a4" opacity=".65"/>{happy||sleepy?<g stroke="#715746" strokeWidth="2.5" strokeLinecap="round"><path d={happy?'M58 77q6-8 12 0':'M58 76q6 5 12 0'}/><path d={happy?'M90 77q6-8 12 0':'M90 76q6 5 12 0'}/></g>:<g className="pet-eyes"><ellipse cx="64" cy="76" rx="5" ry="6" fill="#715746"/>{['python','cleaner'].includes(role)?<path d="M90 77q6-7 12 0" stroke="#715746" strokeWidth="2.5" strokeLinecap="round"/>:<><ellipse cx="96" cy="76" rx="5" ry="6" fill="#715746"/><circle cx="97.5" cy="74" r="1.8" fill="#fffdf5"/><circle cx="94.5" cy="78.5" r=".8" fill="#d6bba0"/></>}<circle cx="65.5" cy="74" r="1.8" fill="#fffdf5"/><circle cx="62.5" cy="78.5" r=".8" fill="#d6bba0"/></g>}
- {['python','story','dashboard'].includes(role)?<><path d="M74 90q6 3 12 0-1 10-6 10t-6-10Z" fill="#8a6551"/><path d="M77 97q3-4 6 0" stroke="#efa9a7" strokeWidth="2.5" strokeLinecap="round"/></>:<path d="M75 92q2 4 5 0 3 4 5 0" stroke="#715746" strokeWidth="2" strokeLinecap="round"/>}
+ {front&&<><ellipse cx="49" cy="86" rx="9" ry="5.5" fill="#efb0a4" opacity=".65"/><ellipse cx="111" cy="86" rx="9" ry="5.5" fill="#efb0a4" opacity=".65"/>{!fallen&&!choice&&(happy||sleepy?<g stroke="#715746" strokeWidth="2.5" strokeLinecap="round"><path d={happy?'M58 77q6-8 12 0':'M58 76q6 5 12 0'}/><path d={happy?'M90 77q6-8 12 0':'M90 76q6 5 12 0'}/></g>:<g className="pet-eyes"><ellipse cx="64" cy="76" rx="5" ry="6" fill="#715746"/>{['python','cleaner'].includes(role)?<path d="M90 77q6-7 12 0" stroke="#715746" strokeWidth="2.5" strokeLinecap="round"/>:<><ellipse cx="96" cy="76" rx="5" ry="6" fill="#715746"/><circle cx="97.5" cy="74" r="1.8" fill="#fffdf5"/><circle cx="94.5" cy="78.5" r=".8" fill="#d6bba0"/></>}<circle cx="65.5" cy="74" r="1.8" fill="#fffdf5"/><circle cx="62.5" cy="78.5" r=".8" fill="#d6bba0"/></g>)}
+ {!fallen&&!choice&&(['python','story','dashboard'].includes(role)?<><path d="M74 90q6 3 12 0-1 10-6 10t-6-10Z" fill="#8a6551"/><path d="M77 97q3-4 6 0" stroke="#efa9a7" strokeWidth="2.5" strokeLinecap="round"/></>:<path d="M75 92q2 4 5 0 3 4 5 0" stroke="#715746" strokeWidth="2" strokeLinecap="round"/>)}
+ {choice&&<ChoiceExpression role={role} mood={mood}/>}
+ {fallen&&<FallenExpression role={role} mood={mood}/>}
  {role==='starter-sky'&&<g fill="none" stroke="#af8254" strokeWidth="1.5" strokeLinecap="round"><path d="m58 88 2-1m4 2 2-1m28 0 2-1m4 2 2-1"/></g>}
  {role==='detective'&&<path d="m60 65 6-1m27-1 5 2" stroke="#b49b70" strokeWidth="1.5" strokeLinecap="round"/>}
  {!accessory&&['sql','teacher'].includes(role)&&<g stroke="#87a896" strokeWidth="1.7"><circle cx="64" cy="77" r="10.5"/><circle cx="96" cy="77" r="10.5"/><path d="M74.5 76q5.5-3 11 0m-32 0h-15m68 0h15"/></g>}
  {role==='dashboard'&&!accessory&&!hair&&<g stroke="#9779b7" strokeWidth="4" strokeLinecap="round"><path d="M37 78q-7-39 43-39t43 39"/><path d="M36 76v12m88-12v12" strokeWidth="7"/></g>}
  </>}
+ {choice&&<ChoiceFace role={role} front={front} showHeadwear={!hair&&!accessory}/>}
+ {fallen&&<FallenFace role={role} front={front} showHeadwear={!hair&&!accessory}/>}
  {dreamer&&!hair&&!accessory&&<DreamerAccessory role={role} front={front}/>}
  {(noel||santa)&&<NoelHeadwear role={santa?'santa':role}/>}
  {front&&santa&&<SantaBeard/>}
@@ -122,6 +130,8 @@ export default function DataSquadArt({species,identity=species,label,mood='idle'
  {role==='detective'&&<g stroke="#947c59" strokeWidth="3"><circle cx="96" cy="117" r="11" fill="#d9edf0" fillOpacity=".8"/><path d="m88 126-10 13" strokeWidth="5" strokeLinecap="round"/><path d="m94 112 6 5m-6 4h3" stroke="#8ab1ae" strokeWidth="1.3"/></g>}
  {role==='story'&&<g><rect x="66" y="120" width="28" height="18" rx="4" fill="#f6e6da" stroke="#b58e89" strokeWidth="1.2"/><path d="m72 132 6-5 5 2 6-5" stroke="#c88d9b" strokeWidth="2" strokeLinecap="round"/></g>}
  {role==='cleaner'&&<g><path d="m91 111-10 19" stroke="#b2976d" strokeWidth="4" strokeLinecap="round"/><path d="m74 127 15 7-5 10-15-7Z" fill="#eed58f" stroke="#c1a866" strokeWidth="1"/><path d="m75 133-3 6m7-4-3 6m7-4-3 6" stroke="#c5ac6e" strokeWidth="1"/></g>}
+ {choice&&<ChoiceProp role={role}/>}
+ {fallen&&<FallenProp role={role}/>}
  {dreamer&&<DreamerProp role={role}/>}
  {role==='trophy'&&<g stroke="#a57530" strokeWidth="1.65" strokeLinejoin="round">
   <path d="M64 108H54v6q0 9 14 11m28-17h10v6q0 9-14 11" stroke="#bf903d" strokeWidth="3"/>

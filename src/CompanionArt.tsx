@@ -35,7 +35,7 @@ function Gift({species}:{species:string}){
 export default function CompanionArt({species:kind,careDays=0,mood='idle',animated=true,view='front',outfit:equippedOutfit}:{species:string|null;outfit?:CompanionOutfit;view?:'front'|'back';careDays?:number;mood?:'idle'|'happy'|'sleepy'|'eating'|'petted'|'waking'|'away';animated?:boolean}){
  const card=catalog.find(c=>c.id===kind)
  if(card?.artSpecies)return <DataSquadArt species={card.artSpecies} identity={kind??undefined} label={card.name} mood={mood} animated={animated} view={view} outfit={equippedOutfit??card.artOutfit}/>
- if(kind==='sprout'||kind?.startsWith('data-')||kind?.startsWith('noel-')||kind?.startsWith('dream-')||kind?.startsWith('zodiac-'))return <DataSquadArt species={kind} mood={mood} animated={animated} view={view} outfit={equippedOutfit}/>
+ if(kind==='sprout'||kind?.startsWith('data-')||kind?.startsWith('noel-')||kind?.startsWith('dream-')||kind?.startsWith('fallen-')||kind?.startsWith('choice-')||kind?.startsWith('zodiac-'))return <DataSquadArt species={kind} mood={mood} animated={animated} view={view} outfit={equippedOutfit}/>
  const {body,shade,light,line}=palettes[kind??'']??palettes.cat,ink='#654d47'
  const roundEars=kind&&['bear','capybara','otter'].includes(kind)
  return <svg className={`pet-art ${animated?'pet-animated':''} pet-mood-${mood}`} data-species={kind??'egg'} data-view={view} viewBox="0 0 160 160" role="img" aria-label={`${card?.name??'Trứng đang ấp'}${view==='back'?' · đang quay vào bàn':''}`} fill="none" style={{'--pet-line':line} as CSSProperties}>

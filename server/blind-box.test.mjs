@@ -130,16 +130,16 @@ test('Data Squad pulls unlock outfits without replacing the main character or ch
 test('ten bags debit atomically, preserve independent pulls and retry without charging again',()=>{
  const s=createStore(':memory:')
  try{
-  const user=sign(s,'batch-collector');fund(s,user,90000000)
-  for(const [productId,series] of [['mystery-egg','friends'],['data-squad-box','data'],['dreamers-box','dreamers']]){
-   const price=series==='dreamers'?5000000:2000000
+  const user=sign(s,'batch-collector');fund(s,user,215000000)
+  for(const [productId,series] of [['mystery-egg','friends'],['data-squad-box','data'],['dreamers-box','dreamers'],['fallen-box','fallen'],['choice-box','choice']]){
+   const price={dreamers:5000000,fallen:5000000,choice:7500000}[series]??2000000
    const body={...box(`batch-${productId}-request-0001`,price),productId,quantity:10}
    const before=s.shop.snapshot(user),result=s.shop.buy(user,body)
    assert.equal(result.pulls.length,10);assert.equal(new Set(result.pulls.map(p=>p.id)).size,10)
    assert.equal(result.coins,before.coins-10*price);assert.equal(result.collection.length,before.collection.length+10)
    const species=new Set(blindBoxCatalog.filter(card=>(card.series??'friends')===series).map(card=>card.id))
    assert.ok(result.pulls.every(p=>species.has(p.species)))
-   if(series==='dreamers'){
+   if(['dreamers','fallen','choice'].includes(series)){
     const chosen=s.shop.careCompanion(user,{action:'select',cardId:result.pull.id}).companion
     assert.equal(chosen.species,result.pull.species)
     assert.equal(cafeCompanionSlot(chosen.species),'cafeCharacter')
@@ -181,24 +181,33 @@ test('Noel box debits 1,000,000 DUA and uses the Noel vault limits',()=>{
 })
 
 
-test('Dreamers vaults double Data capacity and accrue 3% or 6% per hour',()=>{
+for(const [series,common,secret,price,vaults] of [
+ ['dreamers','dream-moon','dream-wish',5000000,[[4500000,500000,.03],[30000000,10000000,.06]]],
+ ['fallen','fallen-king','fallen-heart',5000000,[[4500000,500000,.03],[30000000,10000000,.06]]],
+ ['choice','choice-crossroads','choice-self',7500000,[[6750000,750000,.035],[45000000,15000000,.07]]],
+])test(`${series} vaults apply the series limits and hourly interest`,()=>{
+ const cards=blindBoxCatalog.filter(card=>card.series===series)
+ assert.equal(cards.length,8)
+ assert.equal(cards.filter(card=>card.secret).length,1)
+ const outcomes=Array.from({length:100},(_,roll)=>pickBlindBox(roll,series))
+ for(const card of cards)assert.equal(outcomes.filter(species=>species===card.id).length,card.secret?2:14)
  const s=createStore(':memory:')
  try{
-  const user=sign(s,'dreamers-vaults');fund(s,user,50000000)
-  const {pulls}=s.shop.buy(user,{...box('dreamers-bank-purchase',5000000),productId:'dreamers-box',quantity:10})
+  const user=sign(s,`${series}-vaults`);fund(s,user,10*price)
+  const {pulls}=s.shop.buy(user,{...box(`${series}-bank-purchase`,price),productId:`${series}-box`,quantity:10})
   const assign=s.db.prepare('UPDATE blind_box_pulls SET species=? WHERE id=?')
-  pulls.slice(0,8).forEach(pull=>assign.run('dream-moon',pull.id))
-  pulls.slice(8).forEach(pull=>assign.run('dream-wish',pull.id))
+  pulls.slice(0,8).forEach(pull=>assign.run(common,pull.id))
+  pulls.slice(8).forEach(pull=>assign.run(secret,pull.id))
   fund(s,user,1000000)
   const now=Date.now(),pets=s.shop.petBankSnapshot(user,now).pets
-  for(const [species,capacity,upgradeCapacity,rate] of [['dream-moon',4500000,500000,.03],['dream-wish',30000000,10000000,.06]]){
+  for(const [species,capacity,upgradeCapacity,rate] of [[common,...vaults[0]],[secret,...vaults[1]]]){
    const pet=pets.find(p=>p.species===species)
    assert.equal(pet.capacity,capacity)
    assert.equal(pet.upgradeCapacity,upgradeCapacity)
    assert.equal(pet.ratePerHour,rate)
-   s.shop.petBankAct(user,{action:'deposit',cardId:pet.id,amount:10000,requestId:`dreamers-bank-deposit-${species}`},now)
+   s.shop.petBankAct(user,{action:'deposit',cardId:pet.id,amount:10000,requestId:`${series}-bank-deposit-${species}`},now)
    const account=s.shop.petBankSnapshot(user,now+3600000).accounts.find(a=>a.cardId===pet.id)
-   assert.equal(account.interest,10000*rate)
+   assert.equal(account.interest,Math.round(10000*rate))
   }
  }finally{s.close()}
 })

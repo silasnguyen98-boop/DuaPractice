@@ -46,3 +46,18 @@
  50% { opacity: 1; transform: scale(1.04); }
 }
 @keyframes outfit-aura-orbit { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pet-animated .choice-coin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: choice-coin-toss 4.8s ease-in-out infinite;
+  }
+  .pet-animated .choice-door-light { animation: choice-door-glow 4s ease-in-out infinite; }
+  @keyframes choice-coin-toss {
+    0%, 58%, 100% { transform: none; }
+    72% { transform: translateY(-13px) scaleX(.25); }
+    86% { transform: translateY(-5px) scaleX(-.7); }
+  }
+  @keyframes choice-door-glow { 50% { opacity: .58; } }
+}

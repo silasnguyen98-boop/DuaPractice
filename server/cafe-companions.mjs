@@ -6,7 +6,7 @@ export function createCafeCompanions(db){
  const activeCompanion=db.prepare('SELECT state FROM learning_companions WHERE user_id=?')
  const starter=db.prepare('SELECT id,species FROM starter_pets WHERE user_id=?')
  const lastPull=db.prepare(`SELECT id,species FROM blind_box_pulls
-  WHERE user_id=? AND (species LIKE 'data-%' OR species LIKE 'noel-%' OR species LIKE 'dream-%')=?
+  WHERE user_id=? AND (species LIKE 'data-%' OR species LIKE 'noel-%' OR species LIKE 'dream-%' OR species LIKE 'fallen-%' OR species LIKE 'choice-%')=?
   ORDER BY created_at DESC,rowid DESC LIMIT 1`)
  const defaultDua={species:'data-starter-lime',name:'Dứa'}
 

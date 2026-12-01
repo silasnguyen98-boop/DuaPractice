@@ -15,6 +15,18 @@
     "common": { "capacity": 1000000, "upgradeCapacity": 500000 },
     "secret": { "capacity": 20000000, "upgradeCapacity": 10000000 }
   },
+  "fallen": {
+    "productId": "fallen-box",
+    "rateNumerator": 12,
+    "common": { "capacity": 1000000, "upgradeCapacity": 500000 },
+    "secret": { "capacity": 20000000, "upgradeCapacity": 10000000 }
+  },
+  "choice": {
+    "productId": "choice-box",
+    "rateNumerator": 14,
+    "common": { "capacity": 1500000, "upgradeCapacity": 750000 },
+    "secret": { "capacity": 30000000, "upgradeCapacity": 15000000 }
+  },
   "noel": {
     "productId": "noel-box",
     "common": { "capacity": 2500000, "upgradeCapacity": 1250000 },
