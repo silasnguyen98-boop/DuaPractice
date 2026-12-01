@@ -269,6 +269,33 @@
     animation: bb-hero-bob 5s ease-in-out infinite;
   }
   @keyframes bb-hero-bob { 50% { translate: 0 -6px; } }
+
+  .bb-series-choice .bb-float-left {
+    animation: bb-choice-lean 4.8s ease-in-out infinite;
+    transform-origin: 50% 82%;
+  }
+  .bb-series-choice .bb-float-right {
+    animation: bb-choice-hop 4.8s ease-in-out infinite;
+    animation-delay: -1.4s;
+    transform-origin: 50% 82%;
+  }
+  .bb-series-choice :is(.bb-hero-star, .bb-hero-flower) {
+    animation: bb-choice-twinkle 3.2s ease-in-out infinite alternate;
+  }
+  .bb-series-choice .bb-hero-flower { animation-delay: -1.6s; }
+
+  @keyframes bb-choice-lean {
+    0%, 16%, 76%, 100% { translate: 0 0; rotate: 0deg; }
+    42%, 54% { translate: 5px -7px; rotate: 8deg; }
+  }
+  @keyframes bb-choice-hop {
+    0%, 30%, 68%, 100% { translate: 0 0; rotate: 0deg; }
+    49% { translate: -1px -12px; rotate: -6deg; }
+  }
+  @keyframes bb-choice-twinkle {
+    from { opacity: .5; scale: .86; }
+    to { opacity: 1; scale: 1.08; }
+  }
 }
 :is(.bb-series-fallen,.bb-series-choice) .bb-lineup { padding-top: clamp(18px, 2.5vw, 30px); background: #fffdfa; }
 :is(.bb-series-fallen,.bb-series-choice) .bb-section-heading h2 { margin: 0 0 6px; color: #4c3049; }

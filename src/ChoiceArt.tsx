@@ -62,24 +62,34 @@ export function ChoiceFace({role,front,showHeadwear}:{role:string;front:boolean;
 }
 
 export function ChoiceExpression({role,mood}:{role:string;mood:string}){
- const happy=mood==='happy'||mood==='petted'||role==='door'
- const closed=['coin','missed','rewrite','self'].includes(role)||mood==='sleepy'
- return <g stroke={ink} strokeWidth="2.4" strokeLinecap="round" fill="none">
-  {happy?<path d="M57 77q7-9 13 0m20 0q6-9 13 0"/>:closed?<path d="M57 76q7 7 13 0m20 0q6 7 13 0"/>:<g fill={ink}>
-   <ellipse cx="64" cy="76" rx="4" ry="5"/><circle cx="65" cy="74" r="1.5" fill="#fff5e2" stroke="none"/>
-   {role==='upstream'?<path d="m91 79 6-5 6 1" fill="none"/>:<><ellipse cx="96" cy="76" rx="4" ry="5"/><circle cx="97" cy="74" r="1.5" fill="#fff5e2" stroke="none"/></>}
-  </g>}
-  <path d={happy?'M76 90q4 8 9 0':role==='missed'||role==='crossroads'?'M76 94q4-4 8 0':'M76 91q4 5 8 0'}/>
+ const sleepy=mood==='sleepy'
+ const happy=!sleepy&&(mood==='happy'||mood==='petted'||role==='door')
+ const resting=!happy&&['coin','missed','rewrite','self'].includes(role)
+ const expression=sleepy?'sleepy':happy?'happy':resting?'resting':'awake'
+ const winking=role==='upstream'&&expression==='awake'
+ return <g className="choice-expression" data-expression={expression} stroke={ink} strokeWidth="2.4" strokeLinecap="round" fill="none">
+  {expression==='sleepy'||happy
+   ?<path className="choice-eyes-curve" d={happy?'M57 77q7-9 13 0m20 0q6-9 13 0':'M57 76q7 7 13 0m20 0q6 7 13 0'}/>
+   :<>
+     <g className="choice-eyes-open" opacity={resting?0:1} fill={ink}>
+      {(winking?[64]:[64,96]).map(x=><g key={x}>
+       <ellipse cx={x} cy="76" rx="4" ry="5"/><circle cx={x+1} cy="74" r="1.5" fill="#fff5e2" stroke="none"/>
+      </g>)}
+     </g>
+     <path className="choice-eyes-lids" opacity={resting?1:0} d={winking?'M57 77q7 5 13 0':'M57 77q7 5 13 0m20 0q6 5 13 0'}/>
+     {winking&&<path d="m91 79 6-5 6 1"/>}
+    </>}
+  <path className="choice-mouth" d={happy?'M75 90q5 9 10 0':role==='missed'||role==='crossroads'?'M76 94q4-4 8 0':'M76 91q4 5 8 0'}/>
  </g>
 }
 
 const props:Record<string,ReactNode>={
- crossroads:<><path d="m64 111 14 2 13-6 15 4-3 26-15-4-11 5-14-4Z" fill="#fff0ca"/><path d="m78 113-1 25m14-31-3 26m-19-11 12 7 16-11" fill="none" stroke="#b99069"/><circle cx="52" cy="114" r="8" fill="#f2d48e"/><path d="m49 117 5-6" stroke="#67816b"/></>,
+ crossroads:<><path d="m64 111 14 2 13-6 15 4-3 26-15-4-11 5-14-4Z" fill="#fff0ca"/><path d="m78 113-1 25m14-31-3 26m-19-11 12 7 16-11" fill="none" stroke="#b99069"/><circle cx="52" cy="114" r="8" fill="#f2d48e"/><path className="choice-compass-needle" d="m49 117 6-6" stroke="#527458" strokeWidth="2"/></>,
  coin:<g className="choice-coin"><ellipse cx="117" cy="103" rx="9" ry="11" transform="rotate(24 117 103)" fill="#f5cf7c"/><ellipse cx="117" cy="103" rx="5" ry="7" transform="rotate(24 117 103)" fill="none" stroke="#b5895c"/><path d={star} transform="translate(117 103) scale(.55)" fill="#fff1b9" stroke="none"/></g>,
  letter:<g transform="rotate(-9 80 124)"><rect x="62" y="112" width="35" height="23" rx="3" fill="#fff4dc"/><path d="m63 113 17 12 16-12" fill="none" stroke="#af8774"/><path d="M77 123q-3-5 3-3 6-2 3 3l-3 3Z" fill="#d88985" stroke="none"/></g>,
  upstream:<><path d="M104 127v-6q4-6 9 0v6" fill="none"/><rect x="101" y="126" width="16" height="15" rx="4" fill="#f7d581"/><path d="m109 129 3 7h-6Z" fill="#fff3b5"/></>,
  missed:<><Key x={72} y={120} angle={18}/><path d="M94 138v-21q1-14 11-14 11 0 11 14v21Z" fill="#f9ebda"/><path d="M103 135q6-13-1-23m0 0q-9 9 3 10" fill="none" stroke="#9d6870"/></>,
- door:<><path d="M103 110q8-7 16 0" fill="none" stroke="#9a7750"/><Key x={105} y={123} angle={14}/><Key x={118} y={122} angle={-14}/></>,
+ door:<g className="choice-keyring"><path d="M103 110q8-7 16 0" fill="none" stroke="#9a7750"/><Key x={105} y={123} angle={14}/><Key x={118} y={122} angle={-14}/></g>,
  rewrite:<><path d="M58 119q14-6 22 3 10-9 24-3v16q-13-4-24 4-11-7-22-4Z" fill="#fff0ca"/><path d="M80 122v17m-17-14 12 2m10 0 13-2" stroke="#c6a47b" fill="none"/><path d="M100 123q5-16 20-17-4 11-16 14l-6 8" fill="#f5e6cd"/></>,
  self:<><path d="m105 122-9 15" stroke={gold} strokeWidth="4"/><ellipse cx="109" cy="113" rx="11" ry="15" transform="rotate(28 109 113)" fill="#eff5e9" stroke={gold} strokeWidth="2.5"/><path d={star} transform="translate(109 113)" fill="#f2cd79" stroke="none"/></>,
 }

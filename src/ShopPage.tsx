@@ -82,8 +82,8 @@ export default function ShopPage({route,embedded=false,onBusyChange}:{route:Retu
  const description=(text:string,voucher:boolean)=>voucher?text.split(/(Bình dân học Data)/gi).map((part,index)=>/^Bình dân học Data$/i.test(part)?<RouteLink key={index} href="/courses" active={false} onNavigate={()=>route.setSection('courses')} className="shop-course-link">{part}</RouteLink>:part):text
  const blindBoxProduct=data?.products.find(product=>product.kind==='pet'&&product.id==='mystery-egg'),showBlindBox=tab==='all'&&!!blindBoxProduct
  const storyBoxes=[
-  {series:'choice',Box:ChoiceBoxArt,tag:'THE CHOICE',left:'choice-crossroads',right:'choice-door',description:'Tám bé Dứa, tám cách bước qua những ngã rẽ của riêng mình.'},
-  {series:'fallen',Box:FallenBoxArt,tag:'THE FALLEN',left:'fallen-time',right:'fallen-king',description:'Tám câu chuyện về những bé Dứa từng đánh mất điều quý giá.'},
+  {series:'choice',Box:ChoiceBoxArt,tag:'THE CHOICE',left:'choice-crossroads',right:'choice-door',description:'Tám câu chuyện về những lúc mình phân vân, chờ được chọn hoặc tự chọn lối đi.'},
+  {series:'fallen',Box:FallenBoxArt,tag:'THE FALLEN',left:'fallen-time',right:'fallen-king',description:'Một vương miện vỡ, một buổi hẹn bị lỡ và tám câu chuyện do chính các nhân vật kể lại.'},
   {series:'dreamers',Box:DreamersBoxArt,tag:'THE DREAMERS',left:'dream-stars',right:'dream-moon',description:'Gặp các bé Dứa nhặt sao, ôm trăng và đánh thức bình minh.'},
  ] as const
  const storyProducts=storyBoxes.flatMap(box=>{
@@ -130,7 +130,7 @@ export default function ShopPage({route,embedded=false,onBusyChange}:{route:Retu
  <div className="shop-shelf-title"><div><span className="shop-shelf-dot"/><h2>{tab==='owned'?'Túi đồ của bạn':tab==='outfit'?'Trang phục Biệt Đội Data':tab==='voucher'?'Một chút tiếp sức học tập':tab==='frame'?'Khung cho avatar':tab==='background'?'Một sắc màu riêng cho hồ sơ':'Góc chọn quà'}</h2></div><span>{visible.length+(showBlindBox?1:0)+(showUniverse?1:0)+(tab==='all'?storyProducts.length:0)} {tab==='owned'?'món đã sưu tầm':'món đồ'}</span></div>
  {!data&&!error?<p role="status">Đang mở cửa hàng…</p>:<div className="shop-grid">{tab==='all'&&storyProducts.map(({series,Box,tag,left,right,description,product})=><article key={series} className={`shop-card shop-item-blind-box shop-item-${series}-box`}>
   <div className="shop-preview shop-blind-box-preview" aria-hidden="true">
-   <span className="shop-item-ribbon">7 bé Dứa + 1 Secret</span><span className="shop-blind-box-orbit"/>
+   <span className="shop-item-ribbon">{series==='dreamers'?'7 bé Dứa':'7 thẻ thường'} + 1 Secret</span><span className="shop-blind-box-orbit"/>
    <div className="shop-blind-box-bag"><Box/></div>
    <span className="shop-blind-box-buddy shop-blind-box-buddy-left"><CompanionArt species={left}/></span>
    <span className="shop-blind-box-buddy shop-blind-box-buddy-right"><CompanionArt species={right}/></span>
