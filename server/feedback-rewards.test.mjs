@@ -63,11 +63,14 @@ test('feedback reward API is admin-only, checks origin and explicit form verific
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));s.close()}
 })
 
-test('world booth closes feedback and reopens Threads with 100 new slots',()=>{
+test('world booth reopens feedback with a secret gift and preserves the Threads round',()=>{
  const s=createStore(':memory:')
  try{
-  const events=s.worldEvents.list(false,missionNewRoundAt+1).events
-  assert.equal(events.some(e=>e.id==='feedback-experience-2026'),false)
+  const events=s.worldEvents.list().events
+  const feedback=events.find(e=>e.id==='feedback-experience-2026')
+  assert.equal(feedback.title,'Góp ý trải nghiệm, nhận quà')
+  assert.match(feedback.description,/quà bí mật/i)
+  assert.doesNotMatch(feedback.description,/Plus/)
   const threads=events.find(e=>e.id==='threads-sharing-2026')
   assert.equal(threads.href,'/missions?tab=events&mission=threads');assert.equal(threads.endsAt,0)
   assert.equal(s.communityMissions.view(null,missionNewRoundAt+1).quantity,100)

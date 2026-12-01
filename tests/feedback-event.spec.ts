@@ -1,18 +1,44 @@
 import {test,expect} from '@playwright/test'
-for(const width of [1440,390,320])test(`closed feedback event preserves history and links to Threads at ${width}px`,async({page})=>{
+import {readFileSync} from 'node:fs'
+
+const survey = JSON.parse(readFileSync(new URL('../server/feedback-survey.json',import.meta.url),'utf8'))
+
+for(const width of [1440,390,320])test(`feedback survey offers gifts and opens the new form at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900})
  await page.route('**/api/**',route=>{
-  if(new URL(route.request().url()).pathname==='/api/auth/session')return route.fulfill({json:{configured:true,user:{id:'learner',role:'guest',name:'Người học',email:'learner@example.test'}}})
+  const path = new URL(route.request().url()).pathname
+  if(path==='/api/auth/session')return route.fulfill({json:{configured:true,user:null}})
+  if(path==='/api/world/events'){
+   const serverTime=Date.now()
+   return route.fulfill({json:{serverTime,events:[{id:survey.id,enabled:true,startsAt:serverTime-1,endsAt:0}]}})
+  }
   return route.fulfill({json:{courses:[],enrollments:[],contacts:[],items:[],notifications:[],badges:[],unread:0}})
  })
  await page.goto('/community/feedback')
- await expect(page.getByText('Sự kiện chia sẻ trải nghiệm đã kết thúc.',{exact:true})).toBeVisible()
- await expect(page.getByRole('link',{name:'Mở form feedback',exact:true})).toHaveCount(0)
- await expect(page.getByRole('link',{name:'Chia sẻ Threads · 100 suất mới'})).toHaveAttribute('href','/missions?tab=events&mission=threads')
- await expect(page.locator('main')).toContainText('Các phần thưởng Plus đã cấp được giữ nguyên')
+ await expect(page.getByRole('heading',{name:'Góp ý trải nghiệm, nhận quà'})).toBeVisible()
+ await expect(page.locator('.feedback-event .mission-pineapple svg[data-species="data-starter-lime"]')).toBeVisible()
+ await expect(page.getByRole('link',{name:'Mở form góp ý'})).toHaveAttribute('href',survey.formUrl)
+ await expect(page.locator('main')).toContainText('một món quà bí mật')
+ await expect(page.locator('main')).toContainText('một món quà to bự')
+ await expect(page.locator('main')).not.toContainText('Plus')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
- await page.screenshot({path:`/tmp/dua-feedback-event-${width}.png`,fullPage:true})
+
+ await page.emulateMedia({colorScheme:'dark'})
+ await page.reload()
+ await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+ await expect(page.locator('.feedback-event .mission-hero')).toHaveCSS('background-color','rgb(27, 39, 32)')
+ await expect(page.locator('.feedback-invitation p').first()).toHaveCSS('color','rgb(192, 205, 188)')
+ await expect(page.getByRole('link',{name:'Mở form góp ý'})).toHaveAttribute('href',survey.formUrl)
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })
+
+test('closed survey does not show the form link',async({page})=>{
+ await page.route('**/api/**',route=>route.fulfill({json:{events:[],serverTime:Date.now(),courses:[],enrollments:[],items:[],user:null}}))
+ await page.goto('/community/feedback')
+ await expect(page.getByText('Sự kiện hiện chưa nhận phản hồi.')).toBeVisible()
+ await expect(page.getByRole('link',{name:'Mở form góp ý'})).toHaveCount(0)
+})
+
 test('admin verifies form and grants 14 days, then a separate 16-day useful-feedback bonus',async({page})=>{
  let baseAt:number|null=null,bonusAt:number|null=null
  const grants:string[]=[]

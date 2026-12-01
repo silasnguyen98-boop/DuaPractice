@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto'
 import {missionStartsAt,missionEndsAt,missionNewRoundAt} from './community-missions.mjs'
+import survey from './feedback-survey.json' with {type:'json'}
 const templates=['booth','threads','battle','ranking']
 export function eventInput(body,existing){
  const template=body.template===undefined?existing?.template??'booth':body.template
@@ -54,6 +55,10 @@ export function createWorldEvents(db){
        SELECT 1 FROM admin_events WHERE action='world-event.update'
        AND target=world_events.id AND created_at>=world_events.updated_at
       )`).run(missionNewRoundAt)
+   }
+   if(markRelease.run('feedback-survey-gift-reopening-20261201').changes){
+    db.prepare(`UPDATE world_events SET title=?,description=?,href=?,starts_at=?,ends_at=0,enabled=1,
+      show_on_map=1,action_label='Điền form',updated_at=? WHERE id=?`).run(survey.title,survey.description,survey.path,now,now,survey.id)
    }
    db.exec('COMMIT')
   }catch(error){db.exec('ROLLBACK');throw error}

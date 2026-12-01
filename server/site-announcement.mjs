@@ -1,6 +1,6 @@
 const initial = {
  enabled: true,
- message: 'Chia sẻ trải nghiệm, nhận 30 ngày Plus nhé.',
+ message: 'Góp ý trải nghiệm, nhận quà bí mật từ team Dứa.',
  linkLabel: 'Xem chi tiết',
  href: '/community/feedback',
  revision: 0,

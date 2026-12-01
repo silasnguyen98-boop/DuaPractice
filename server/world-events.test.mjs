@@ -33,8 +33,11 @@ test('legacy map events and admin edits survive the board migration and database
   assert.equal(map().find(event=>event.id==='legacy-event').template,'booth')
   assert.equal(board().find(event=>event.id==='threads-sharing-2026').title,'Threads đã chỉnh sửa')
   assert.equal(board().find(event=>event.id==='threads-sharing-2026').template,'threads')
-  assert.equal(map().some(event=>event.id==='feedback-experience-2026'),false)
-  assert.equal(board().find(event=>event.id==='feedback-experience-2026').endsAt,missionNewRoundAt)
+  const feedback=map().find(event=>event.id==='feedback-experience-2026')
+  assert.equal(feedback.title,'Góp ý trải nghiệm, nhận quà')
+  assert.equal(feedback.endsAt,0)
+  assert.equal(feedback.actionLabel,'Điền form')
+  assert.equal(board().find(event=>event.id===feedback.id).href,'/community/feedback')
 
   const fields={title:'Ngày hội',description:'Chơi theo đội',href:'/arena',startsAt:now+60000,endsAt:now+120000,theme:'study',enabled:true}
   assert.throws(()=>store.worldEvents.save('unknown',null,fields),/ADMIN_REQUIRED/)
@@ -51,8 +54,11 @@ test('legacy map events and admin edits survive the board migration and database
   const ranking=board().find(event=>event.template==='ranking')
   store.worldEvents.save(actor,ranking.id,{...ranking,title:'Đua hạng mới',enabled:false})
 
+  store.worldEvents.save(actor,feedback.id,{...feedback,enabled:false})
+
   store.close()
   store=createStore(path)
+  assert.equal(board().some(event=>event.id===feedback.id),false)
   assert.equal(board().find(event=>event.id===created.id).title,'Ngày hội mới')
   assert.equal(board().some(event=>event.id===ranking.id),false)
   assert.equal(store.worldEvents.list(true).events.find(event=>event.id===ranking.id).title,'Đua hạng mới')

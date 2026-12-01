@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test'
-for(const width of [390,1440])test(`Threads offers 100 new slots, real recipients and closes feedback at ${width}px`,async({page})=>{
+for(const width of [390,1440])test(`Threads offers 100 new slots and shows real recipients at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900})
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
  const people=Array.from({length:101},(_,i)=>({name:`Bạn đã nhận ${i+1}`,image:null,receivedAt:Date.parse('2026-10-27T10:00:00+07:00')}))
@@ -39,10 +39,6 @@ for(const width of [390,1440])test(`Threads offers 100 new slots, real recipient
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
  await page.screenshot({path:`/tmp/threads-new-missions-${width}.png`,fullPage:true})
- await page.goto('/community/feedback')
- await expect(page.getByText('Sự kiện chia sẻ trải nghiệm đã kết thúc.',{exact:true})).toBeVisible()
- await expect(page.getByRole('link',{name:'Mở form feedback'})).toHaveCount(0)
- await expect(page.getByRole('link',{name:'Chia sẻ Threads · 100 suất mới'})).toBeVisible()
  await page.goto('/upgrade')
  await expect(page.locator('.upgrade-plus-offer')).toHaveCount(0)
  expect(errors).toEqual([])
