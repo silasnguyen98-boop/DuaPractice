@@ -37,7 +37,7 @@ test('open enrollment, pending approval, rejection and course-specific execution
   store.updateTheoryCourse('sql',metadata,admin.user.id)
   const catalog=await(await fetch(base+'/api/learning/courses')).json()
   const expectedCatalog=JSON.parse(readFileSync(new URL('./course-catalog.json',import.meta.url)))
-  assert.equal(catalog.courses.length,expectedCatalog.filter(c=>!isAdminOnlyCourse(c.id)).length)
+  assert.equal(catalog.courses.length,expectedCatalog.filter(c=>!isAdminOnlyCourse(c.id) && c.visible!==false).length)
   for(const c of catalog.courses) assert.equal(c.mode,expectedCatalog.find(item=>item.id===c.id).mode)
   for(const course of ['theory/data-driven','theory/growth-analytics']) {
     assert.equal(catalog.courses.find(c=>c.id===course).mode,'approval')

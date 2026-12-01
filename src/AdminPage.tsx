@@ -13,6 +13,7 @@ import './AdminWorkspace.css'
 import AdminNotifications from './AdminNotifications'
 import AdminResources from './AdminResources'
 import AdminCourses from './AdminCourses'
+import AdminClassCohorts from './AdminClassCohorts'
 import AdminActivity from './AdminActivity'
 import {adminActionLabels,type AdminEvent} from './adminActivityModel'
 import AdminEnrollments from './AdminEnrollments'
@@ -30,6 +31,7 @@ const features = [
   { id: 'world-events', title: 'Sự kiện', description: 'Tạo sự kiện, chọn mẫu thẻ và hẹn lịch hiển thị trên Thế giới Dứa.', icon: Bell },
   { id: 'overview', title: 'Tổng quan', description: 'Theo dõi lớp học, học viên và các yêu cầu cần xử lý.', icon: LayoutDashboard },
   { id: 'courses', title: 'Lớp học', description: 'Quản lý thông tin, minh họa, học phí và quyền vào học của tất cả lớp.', icon: BookOpen },
+  { id: 'class-cohorts', title: 'Lớp học Zoom', description: 'Quản lý đợt khai giảng, học phí và hiển thị lớp trên trang đăng ký.', icon: GraduationCap },
   { id: 'pending', title: 'Chờ duyệt', description: 'Xử lý yêu cầu ghi danh đang chờ từ tất cả lớp học.', icon: GraduationCap },
   { id: 'promo-codes', title: 'Mã quà tặng', description: 'Tạo mã quà tặng theo thời hạn và giới hạn số lượt nhận.', icon: ShieldCheck },
   { id: 'pro-claims', title: 'Link nhận quà', description: 'Tạo, xuất bản link nhận gói tài khoản và duyệt các yêu cầu claim.', icon: ShieldCheck },
@@ -44,7 +46,7 @@ const features = [
 type Feature = typeof features[number]['id']
 const featureGroups:{title:string;ids:Feature[]}[]=[
  {title:'Điều hành',ids:['overview','enrollments','users']},
- {title:'Học tập',ids:['learning-paths','courses','lesson-content','resources','lesson-feedback']},
+ {title:'Học tập',ids:['learning-paths','courses','class-cohorts','lesson-content','resources','lesson-feedback']},
  {title:'Cộng đồng & thông báo',ids:['notifications','site-announcement','world-events','team-battles']},
  {title:'Ưu đãi & quà tặng',ids:['promo-codes','pro-claims','community-missions']},
  {title:'Hệ thống',ids:['administration']},
@@ -109,6 +111,7 @@ export default function AdminPage() {
     {active === 'lesson-content' && <AdminLessonContent/>}
     {active === 'site-announcement' && <AdminSiteAnnouncement/>}
     {active === 'learning-paths' && <AdminLearningPaths reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
+    {active === 'class-cohorts' && <AdminClassCohorts reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'courses' && <AdminCourses reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {(active==='enrollments'||active==='pending')&&<><nav className="admin-registration-tabs" aria-label="Quản lý đăng ký">{[{label:'Đăng ký',id:'enrollments',view:'registrations',path:'/admin?tab=enrollments'},{label:'Chờ duyệt quyền học',id:'pending',view:'registrations',path:'/admin?tab=pending'},{label:'Quyền học theo lớp',id:'enrollments',view:'access',path:'/admin?tab=enrollments&view=access'}].map(item=><a key={item.label} href={item.path} aria-current={active===item.id&&enrollmentView===item.view?'page':undefined} onClick={event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();window.history.pushState(null,'',item.path);setActive(item.id as Feature);setEnrollmentView(item.view)}}>{item.label}</a>)}</nav>{active==='pending'?<AdminPendingEnrollments reload={version} onChanged={()=>setVersion(v=>v+1)}/>:enrollmentView==='access'?<AdminEnrollments key={new URLSearchParams(location.search).get('course')||'all'} reload={version} onChanged={()=>setVersion(v=>v+1)}/>:<AdminRegistrations reload={version} onChanged={()=>setVersion(v=>v+1)}/>}</>}
     {active === 'resources' && <AdminResources reload={version}/>}

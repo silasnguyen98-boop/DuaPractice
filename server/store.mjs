@@ -1,3 +1,4 @@
+import { createClassCohorts } from './class-cohorts.mjs'
 import {isLoginOnlyCourse} from '../shared/login-course-access.mjs'
 import {createCommunityStatisticsRevision} from './course-community-revision.mjs'
 import {applyExcelCourseOpening} from './excel-course-opening.mjs'
@@ -242,6 +243,7 @@ export function createStore(path) {
     for(const course of ['theory/domain-knowledge','theory/financial-analytics','theory/banking-analytics','theory/ecommerce-analytics','theory/operations-analytics','theory/product-analytics'])if(requiresProAccount(course))db.prepare("UPDATE course_policies SET mode='approval',pricing='members',price_vnd=NULL WHERE course=?").run(course)
     db.exec('COMMIT')
   } catch (error) { db.exec('ROLLBACK'); throw error }
+  const classCohorts = createClassCohorts(db, courseCatalog.filter(course => course.id.startsWith('classes/')))
   applyExcelCourseOpening(db)
   db.exec(`CREATE TABLE IF NOT EXISTS community_posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -261,7 +263,7 @@ export function createStore(path) {
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/theory','Khám phá lớp học',userId,publishedAt,grantedAt,grantedAt)
   }
   function notifyEnrollmentApproved(course, userId) {
-    const info = courseCatalog.find(item => item.id === course)
+    const info = classCohorts.get(course) ?? courseCatalog.find(item => item.id === course)
     if (!info) throw new Error('UNKNOWN_COURSE')
     const card = libraryCatalog.find(item => item.course === course && !['sheets-case','powerbi-case','python-cases'].includes(item.id))
     const title = (card && db.prepare('SELECT title FROM theory_courses WHERE id=?').get(card.id)?.title) || info.title
@@ -271,7 +273,7 @@ export function createStore(path) {
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),'Ghi danh đã được duyệt',`Bạn đã được duyệt vào lớp “${title}”. Bạn có thể bắt đầu học ngay.`,info.path,'Vào học',userId,publishedAt,now,now)
   }
   function notifyEnrollmentPending(course, userId) {
-    const info = courseCatalog.find(item => item.id === course)
+    const info = classCohorts.get(course) ?? courseCatalog.find(item => item.id === course)
     if (!info) throw new Error('UNKNOWN_COURSE')
     const card = libraryCatalog.find(item => item.course === course && !['sheets-case','powerbi-case','python-cases'].includes(item.id))
     const title = (card && db.prepare('SELECT title FROM theory_courses WHERE id=?').get(card.id)?.title) || info.title
@@ -636,10 +638,12 @@ export function createStore(path) {
        FROM course_enrollments e WHERE e.user_id=? ORDER BY e.enrolled_at DESC`).all(id).map(e=>({...e,title:courses.find(c=>c.id===e.course)?.title ?? e.course,totalLessons:rankingCatalog[e.course]?.length ?? 0}))
       return {user,enrollments}
     },
+    classCohorts,
     coursePolicies() {
       const modes = new Map(db.prepare('SELECT course, mode, pricing, price_vnd AS priceVnd FROM course_policies').all().map(({course, ...policy}) => [course, policy]))
       const titles=new Map(this.libraryCourses().filter(c=>!['sheets-case','powerbi-case','python-cases'].includes(c.id)).map(c=>[c.course,c.title]))
-      return courseCatalog.map(course => ({ ...course, ...modes.get(course.id), title: titles.get(course.id) ?? course.title }))
+      const library = courseCatalog.filter(course => !course.id.startsWith('classes/'))
+      return [...library, ...classCohorts.list()].map(course => ({ ...course, ...modes.get(course.id), title: titles.get(course.id) ?? course.title }))
     },
     hasCourseAccess(user, course) {
       this.expireProMemberships()

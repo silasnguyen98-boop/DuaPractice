@@ -1,3 +1,4 @@
+import { parseClassCohort } from './class-cohorts.mjs'
 import { createQuiz } from './quiz.mjs'
 import {dailyUserMetrics, matchesDailyUserMetricsToken} from './daily-user-metrics.mjs'
 import {createMysqlDialectRunner,dialectLessons,runDialectPractice,validateDialectRequest} from './sql-dialect-runner.mjs'
@@ -44,7 +45,7 @@ const sqlTheoryLessonIds = new Set(JSON.parse(readFileSync(new URL('./sql-theory
 const availabilityOptions = JSON.parse(readFileSync(new URL('./class-availability.json', import.meta.url), 'utf8'))
 const elearningCourses = JSON.parse(readFileSync(new URL('./elearning-content.json', import.meta.url), 'utf8'))
 const elearningById = new Map(elearningCourses.map(course => [course.id, course]))
-const enrollmentCourses = new Set(enrollmentCatalog.map(course => course.id))
+const enrollmentCourses = new Set(enrollmentCatalog.filter(course => !course.id.startsWith('classes/')).map(course => course.id))
 import { createAdvancedRunner } from './sql-advanced-runner.mjs'
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
@@ -80,6 +81,7 @@ async function readJson(request, limit = 2048) {
   return JSON.parse(body || '{}')
 }
 export function createAuthServer({ origin, store, provider, configured = true, sessionDuration = 30 * 86400000, log = console, advancedRunner = createAdvancedRunner(), arena = createArena(store.db) }) {
+  const hasEnrollmentCourse = id => typeof id === 'string' && (id.startsWith('classes/') ? Boolean(store.classCohorts.get(id)) : enrollmentCourses.has(id))
   const quiz = createQuiz(store.db)
   const petRoom=createPetRoom(store.db)
   const worldChat=createWorldChat(store.db)
@@ -296,7 +298,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if(request.headers.origin!==origin || (request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site'])))return json(response,403,{error:'Yêu cầu không hợp lệ.'})
         let body
         try{body=await readJson(request,2000)}catch{return json(response,400,{error:'Dữ liệu không hợp lệ.'})}
-        if(!body || typeof body.course!=='string' || !enrollmentCourses.has(body.course) || !store.hasCourseAccess(user,body.course) || (isAdminOnlyCourse(body.course)&&user.role!=='admin') || (requiresProAccount(body.course)&&!hasCourseTier(user.role,body.course)&&!store.promoCodes.hasCourseAccess(user.id,body.course)))return json(response,403,{error:'Bạn chưa có quyền học lớp này.'})
+        if(!body || typeof body.course!=='string' || !hasEnrollmentCourse(body.course) || !store.hasCourseAccess(user,body.course) || (isAdminOnlyCourse(body.course)&&user.role!=='admin') || (requiresProAccount(body.course)&&!hasCourseTier(user.role,body.course)&&!store.promoCodes.hasCourseAccess(user.id,body.course)))return json(response,403,{error:'Bạn chưa có quyền học lớp này.'})
         try{return json(response,200,store.gardenStudy(user.id,body))}catch(error){return json(response,400,{error:error.message})}
       }
       if (url.pathname === '/api/learning/garden' && ['GET','POST'].includes(request.method)) {
@@ -419,7 +421,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
       }
       if (request.method === 'GET' && url.pathname === '/api/learning/courses') {
         const admin=store.session(jar[sessionName])?.role==='admin'
-        return json(response, 200, { courses: store.publicCourseCommunity().filter(c=>admin || !isAdminOnlyCourse(c.id)), theoryCards: store.theoryCourses().filter(c=>admin || !isAdminOnlyCourse(c.course) || isUpcomingDomainCourse(c.course)).map(c=>!admin && isUpcomingDomainCourse(c.course)?{...c,status:'updating'}:c), practiceCards: store.practiceCourses().filter(c=>admin || !isAdminOnlyCourse(c.course)) })
+        return json(response, 200, { courses: store.publicCourseCommunity().filter(c=>c.visible !== false && (admin || !isAdminOnlyCourse(c.id))), theoryCards: store.theoryCourses().filter(c=>admin || !isAdminOnlyCourse(c.course) || isUpcomingDomainCourse(c.course)).map(c=>!admin && isUpcomingDomainCourse(c.course)?{...c,status:'updating'}:c), practiceCards: store.practiceCourses().filter(c=>admin || !isAdminOnlyCourse(c.course)) })
       }
       if(request.method==='PATCH' && url.pathname==='/api/auth/profile'){
         const user=store.session(jar[sessionName])
@@ -556,7 +558,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         let body
         try { body = await readJson(request, 100000) } catch { return json(response, 400, { error: 'Dữ liệu không hợp lệ.' }) }
         if (!body || typeof body.course !== 'string' || typeof body.lesson !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(body.lesson) || typeof body.completed !== 'boolean' || (body.code !== undefined && (typeof body.code !== 'string' || body.code.length > 80000))) return json(response, 400, { error: 'Tiến độ không hợp lệ.' })
-        if (!enrollmentCourses.has(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
+        if (!hasEnrollmentCourse(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
         if (requiresProAccount(body.course) && !hasCourseTier(user.role,body.course)&&!store.promoCodes.hasCourseAccess(user.id,body.course)) return json(response, 403, {error:'Gói tài khoản hiện tại chưa bao gồm lớp học này.'})
         if (isAdminOnlyCourse(body.course) && user.role!=='admin') return json(response,403,{error:isUpcomingDomainCourse(body.course)?'Khóa học đang cập nhật, chưa mở ghi danh.':'Lớp này chỉ dành cho quản trị viên.'})
         if (!(isAdminOnlyCourse(body.course) && user.role==='admin') && !store.hasCourseAccess(user, body.course)) return json(response, 403, { error: 'Vui lòng ghi danh và chờ duyệt nếu lớp yêu cầu.', course: body.course })
@@ -581,18 +583,36 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (request.headers.origin !== origin || (request.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(request.headers['sec-fetch-site']))) return json(response, 403, { error: 'Yêu cầu không hợp lệ.' })
         let body
         try { body = await readJson(request) } catch { return json(response, 400, { error: 'Dữ liệu không hợp lệ.' }) }
-        if (!body || !enrollmentCourses.has(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
+        if (!body || !hasEnrollmentCourse(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
         if (requiresProAccount(body.course) && !hasCourseTier(user.role,body.course)&&!store.promoCodes.hasCourseAccess(user.id,body.course)) return json(response, 403, {error:'Gói tài khoản hiện tại chưa bao gồm lớp học này.'})
         if (isAdminOnlyCourse(body.course) && user.role!=='admin') return json(response,403,{error:isUpcomingDomainCourse(body.course)?'Khóa học đang cập nhật, chưa mở ghi danh.':'Lớp này chỉ dành cho quản trị viên.'})
         let zaloPhone = null
         let availability = null
         if (body.course.startsWith('classes/')) {
+          if (!store.classCohorts.get(body.course).visible && !store.enrollments(user.id).some(item=>item.course===body.course)) {
+            return json(response, 409, {error:'Lớp này đã ngừng nhận ghi danh.'})
+          }
           zaloPhone = typeof body.zaloPhone === 'string' && body.zaloPhone.length <= 32 ? body.zaloPhone.replace(/[\s().-]/g, '').replace(/^\+84/, '0') : ''
           if (body.availability != null && body.availability !== '' && !availabilityOptions.includes(body.availability)) return json(response, 400, { error: 'Vui lòng chọn khung giờ hợp lệ.' })
           availability = availabilityOptions.includes(body.availability) ? body.availability : null
           if (!/^0[35789][0-9]{8}$/.test(zaloPhone)) return json(response, 400, { error: 'Vui lòng nhập SĐT Zalo Việt Nam hợp lệ (10 số hoặc +84).' })
         }
         return json(response, 200, { enrollment: store.enroll(user.id, body.course, zaloPhone, availability, body.referral) })
+      }
+      if (url.pathname === '/api/admin/class-cohorts' && ['GET','POST','PATCH'].includes(request.method)) {
+        const admin = store.session(jar[sessionName])
+        if (!admin) return json(response, 401, {error:'Vui lòng đăng nhập.'})
+        if (admin.role !== 'admin') return json(response, 403, {error:'Chỉ quản trị viên mới được truy cập.'})
+        if (request.method === 'GET') return json(response, 200, {courses:store.coursePolicies().filter(c=>c.id.startsWith('classes/'))})
+        if (request.headers.origin !== origin || (request.headers['sec-fetch-site'] && !['same-origin','none'].includes(request.headers['sec-fetch-site']))) return json(response, 403, {error:'Yêu cầu không hợp lệ.'})
+        let cohort
+        try { cohort = parseClassCohort(await readJson(request, 12000)) } catch { /* Invalid request body. */ }
+        if (!cohort) return json(response, 400, {error:'Thông tin đợt khai giảng không hợp lệ.'})
+        if (store.session(jar[sessionName])?.role !== 'admin') return json(response, 403, {error:'Chỉ quản trị viên mới được truy cập.'})
+        const create = request.method === 'POST'
+        if (!store.classCohorts.save(cohort, create)) return json(response, create ? 409 : 404, {error:create ? 'Mã lớp đã tồn tại.' : 'Không tìm thấy lớp học.'})
+        store.recordAdminEvent(admin.id, 'course.updated', cohort.id, cohort)
+        return json(response, create ? 201 : 200, {ok:true})
       }
       if ((request.method === 'PATCH' && ['/api/admin/course-policy', '/api/admin/enrollments', '/api/admin/theory-courses', '/api/admin/courses'].includes(url.pathname)) || (request.method === 'DELETE' && url.pathname === '/api/admin/enrollments')) {
         const user = store.session(jar[sessionName])
@@ -613,7 +633,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
           store.recordAdminEvent(currentAdmin.id,'course.updated',body.id,{title:value.title,visible:value.visible})
           return json(response,200,{ok:true})
         }
-        if (!body || !enrollmentCourses.has(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
+        if (!body || !hasEnrollmentCourse(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
         if (request.method === 'DELETE') {
           if (typeof body.userId !== 'string' || !body.userId.trim()) return json(response,400,{error:'Người học không hợp lệ.'})
           if (!store.removeEnrollment(body.course,body.userId,currentAdmin.id)) return json(response,404,{error:'Không tìm thấy ghi danh.'})
@@ -649,7 +669,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (!Number.isSafeInteger(page) || page < 1 || page > 1000000) return json(response, 400, {error: 'Trang không hợp lệ.'})
         const search = (url.searchParams.get('search') || '').trim().slice(0, 200)
         const course = url.searchParams.get('course') || ''
-        if (course && !enrollmentCourses.has(course)) return json(response, 400, {error: 'Lớp học không hợp lệ.'})
+        if (course && !hasEnrollmentCourse(course)) return json(response, 400, {error: 'Lớp học không hợp lệ.'})
         return json(response, 200, store.pendingEnrollments(search, page, course))
       }
       if (request.method === 'GET' && url.pathname === '/api/admin/enrollments') {
@@ -658,7 +678,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if (user.role !== 'admin') return json(response, 403, { error: 'Chỉ quản trị viên mới được truy cập.' })
         const course = url.searchParams.get('course') || enrollmentCatalog[0].id
         const page = Number(url.searchParams.get('page') || '1')
-        if (!enrollmentCourses.has(course) || !Number.isSafeInteger(page) || page < 1 || page > 1000000) return json(response, 400, { error: 'Lớp học hoặc trang không hợp lệ.' })
+        if (!hasEnrollmentCourse(course) || !Number.isSafeInteger(page) || page < 1 || page > 1000000) return json(response, 400, { error: 'Lớp học hoặc trang không hợp lệ.' })
         const status = url.searchParams.get('status') || 'all'
         if (!['all','pending','approved','rejected'].includes(status)) return json(response, 400, { error: 'Trạng thái không hợp lệ.' })
         const counts = new Map(store.enrollmentCounts().map(row => [row.course, row]))
@@ -794,7 +814,7 @@ export function createAuthServer({ origin, store, provider, configured = true, s
         if(body.action==='view-answer'&&!['plus','student','admin'].includes(user.role))return json(response,403,{allowed:false,price:answerPrice,error:`Mở lời giải bằng Plus hoặc ${formatDua(answerPrice)} DUA cho một bài.`})
         if (body.action === 'hackerrank-guide' && !store.hasCourseAccess(user,body.course === 'certification/hackerrank-sql-advanced' ? body.course : 'certification/hackerrank-sql')) return json(response, 403, { error: 'Vui lòng ghi danh và chờ admin duyệt lớp HackerRank.', hackerRankAccess: false })
         if (body.course !== undefined) {
-          if (!enrollmentCourses.has(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
+          if (!hasEnrollmentCourse(body.course)) return json(response, 400, { error: 'Lớp học không hợp lệ.' })
           if (!store.hasCourseAccess(user, body.course)) return json(response, 403, { error: 'Bạn chưa được cấp quyền học lớp này.', course: body.course })
           return json(response, 200, { allowed: true })
         }

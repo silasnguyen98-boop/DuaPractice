@@ -10,20 +10,16 @@ import './CourseIntroduction.css'
 import CourseEnrollmentButton from './CourseEnrollmentButton'
 import CourseParticipants from './CourseParticipants'
 import CoursePrice from './CoursePrice'
-import { useCourseEnrollment } from './courseEnrollmentState'
-import allClasses from '../server/class-catalog.json'
+import { isClassCohort, useCourseEnrollment } from './courseEnrollmentState'
 import type { LearningRoute } from './routeModel'
 import './ClassLearningPage.css'
 import './ClassLearningRefresh.css'
 import './ClassLearningLanding.css'
 import './ClassLearningModern.css'
 
-// Keep the old cohort's enrollment records, but stop listing it for registration.
-const classCatalog = allClasses.filter(course => course.id !== 'classes/binh-dan-hoc-data')
-
-
 export default function ClassLearningPage({ language, onLanguage, onSection }: { language: LearningRoute['language']; onLanguage: (language: LearningRoute['language']) => void; onSection: (section: LearningRoute['section']) => void }) {
-  const { courses } = useCourseEnrollment()
+  const { courses, loading, error, reload } = useCourseEnrollment()
+  const classCatalog = courses.filter(isClassCohort).filter(course => course.visible !== false)
   const roadmap = useRef<HTMLDialogElement>(null)
  const photoViewer = useRef<HTMLDialogElement>(null)
  const [heroPhoto,setHeroPhoto] = useState(0)
@@ -32,9 +28,14 @@ export default function ClassLearningPage({ language, onLanguage, onSection }: {
  useEffect(()=>{const strip=heroThumbnails.current;const active=strip?.children[heroPhoto] as HTMLElement|undefined;if(strip&&active)strip.scrollTo({left:active.offsetLeft-(strip.clientWidth-active.clientWidth)/2,behavior:'instant'})},[heroPhoto])
  const photo = heroPhotos[heroPhoto]
   const cohortFooter = useRef<HTMLElement>(null)
-  const [selectedCourse, setSelectedCourse] = useState<string>(() => classCatalog.find(course => window.location.hash && course.path.endsWith(window.location.hash))?.id ?? classCatalog[0].id)
+  const [selectedHash, setSelectedHash] = useState(() => window.location.hash)
+  const selectedCourse = (classCatalog.find(course => selectedHash && course.path.endsWith(selectedHash)) ?? classCatalog[0])?.id
   const [roadmapTitle, setRoadmapTitle] = useState('Bình Dân học Data')
-  function selectMonth(id: string) { setSelectedCourse(id); window.history.replaceState(null,'',window.location.pathname+window.location.search+'#'+id.split('/')[1]) }
+  function selectMonth(id: string) {
+    const hash = '#' + id.split('/')[1]
+    setSelectedHash(hash)
+    window.history.replaceState(null, '', window.location.pathname + window.location.search + hash)
+  }
   return <div className="app-shell general-shell class-learning-shell"><AppNavigation section="courses" language={language} onLanguage={onLanguage} onSection={onSection} trail="Học theo lớp"/><main className="class-learning-main">
       <section className="class-hero" aria-labelledby="class-hero-title">
         <div className="class-hero-copy">
@@ -59,12 +60,13 @@ export default function ClassLearningPage({ language, onLanguage, onSection }: {
       <dialog ref={photoViewer} className="class-photo-viewer" aria-labelledby="class-photo-viewer-title" onClick={event=>{if(event.target===event.currentTarget)photoViewer.current?.close()}}><header><div><h2 id="class-photo-viewer-title">{photo.title}</h2><p>{photo.description}</p></div><form method="dialog"><button aria-label="Đóng ảnh lớp học" autoFocus><X size={21}/></button></form></header><img src={photo.src} alt={photo.title}/></dialog>
       <div className="class-study-facts" aria-label="Thông tin lớp học"><p><strong>250<span>+</span></strong><span>học viên đã đồng hành</span></p><p><strong>{classCurriculum.length}</strong><span>buổi học trực tiếp cùng giảng viên</span></p><p><strong>01</strong><span>đồ án thực hành cuối khóa</span></p></div>
       <section className="class-registration-block" aria-label="Chọn lớp và học phí">
-      <div className="class-cohort-heading"><h2>Lịch khai giảng</h2><p>Chọn tháng học phù hợp với bạn.</p></div>
+      <div className="class-cohort-heading"><h2>Lịch khai giảng</h2>{classCatalog.length > 1 && <p>Chọn tháng học phù hợp với bạn.</p>}</div>
       <section className="class-cohort-selection" id="class-cohorts" aria-label="Đợt khai giảng và thông tin lớp">
-      <div className="cohort-timeline" role="tablist" aria-label="Chọn đợt khai giảng">{classCatalog.map((course,index)=><button key={course.id} id={`tab-${course.id.split('/')[1]}`} type="button" role="tab" aria-selected={selectedCourse===course.id} tabIndex={selectedCourse===course.id?0:-1} aria-controls={course.id.split('/')[1]} onClick={()=>selectMonth(course.id)} onKeyDown={event=>{const next=event.key==='ArrowRight'?(index+1)%classCatalog.length:event.key==='ArrowLeft'?(index+classCatalog.length-1)%classCatalog.length:event.key==='Home'?0:event.key==='End'?classCatalog.length-1:-1;if(next<0)return;event.preventDefault();selectMonth(classCatalog[next].id);document.getElementById('tab-'+classCatalog[next].id.split('/')[1])?.focus()}}><span className="cohort-timeline-dot" aria-hidden="true"/><strong>{course.scheduleLabel}</strong><small>{index===0?'Đợt gần nhất':'Ghi danh sớm'}</small></button>)}</div>
-      <div className="class-learning-grid">{classCatalog.filter(course=>course.id===selectedCourse).map(course => { const policy = courses.find(item => item.id === course.id); const saving = policy?.offerActive ? (policy.originalPriceVnd ?? 0) - (policy.earlyPriceVnd ?? 0) : 0; const discount = policy?.originalPriceVnd ? Math.round(saving/policy.originalPriceVnd*100) : 0; return <article role="tabpanel" aria-labelledby={`tab-${course.id.split('/')[1]}`} className="cohort-card" key={course.id} id={course.id.split('/')[1]}><div className="cohort-card-top"><div className="cohort-copy"><div className="cohort-title-row"><h2>{course.title}</h2><span className="cohort-open">Đang mở</span></div><p>15 buổi học trực tuyến · Dành cho người mới bắt đầu.</p><div className="cohort-pricing">{policy?.offerActive && policy.originalPriceVnd && <del>{policy.originalPriceVnd.toLocaleString('vi-VN')}đ</del>}<CoursePrice course={course.id}/></div><div className="cohort-tags"><span>Excel</span><span>SQL</span><span>Power BI</span><span>Data Mindset</span><span>Đồ án thực tế</span></div></div></div>
+      {!classCatalog.length && (error ? <p role="alert">{error} <button type="button" onClick={reload}>Thử lại</button></p> : <p role="status">{loading ? 'Đang tải lịch khai giảng…' : 'Chưa có đợt khai giảng đang mở.'}</p>)}
+      {!!classCatalog.length && <div className="cohort-timeline" role="tablist" aria-label="Chọn đợt khai giảng">{classCatalog.map((course,index)=><button key={course.id} id={`tab-${course.id.split('/')[1]}`} type="button" role="tab" aria-selected={selectedCourse===course.id} tabIndex={selectedCourse===course.id?0:-1} aria-controls={course.id.split('/')[1]} onClick={()=>selectMonth(course.id)} onKeyDown={event=>{const next=event.key==='ArrowRight'?(index+1)%classCatalog.length:event.key==='ArrowLeft'?(index+classCatalog.length-1)%classCatalog.length:event.key==='Home'?0:event.key==='End'?classCatalog.length-1:-1;if(next<0)return;event.preventDefault();selectMonth(classCatalog[next].id);document.getElementById('tab-'+classCatalog[next].id.split('/')[1])?.focus()}}><span className="cohort-timeline-dot" aria-hidden="true"/><strong>{course.scheduleLabel}</strong><small>{index===0?'Đợt gần nhất':'Ghi danh sớm'}</small></button>)}</div>}
+      <div className="class-learning-grid">{classCatalog.filter(course=>course.id===selectedCourse).map(course => { const policy = course; const saving = policy?.offerActive ? (policy.originalPriceVnd ?? 0) - (policy.earlyPriceVnd ?? 0) : 0; const discount = policy?.originalPriceVnd ? Math.round(saving/policy.originalPriceVnd*100) : 0; return <article role="tabpanel" aria-labelledby={`tab-${course.id.split('/')[1]}`} className="cohort-card" key={course.id} id={course.id.split('/')[1]}><div className="cohort-card-top"><div className="cohort-copy"><div className="cohort-title-row"><h2>{course.title}</h2><span className="cohort-open">Đang mở</span></div><p>15 buổi học trực tuyến · Dành cho người mới bắt đầu.</p><div className="cohort-pricing">{policy?.offerActive && policy.originalPriceVnd && <del>{policy.originalPriceVnd.toLocaleString('vi-VN')}đ</del>}<CoursePrice course={course.id}/></div><div className="cohort-tags"><span>Excel</span><span>SQL</span><span>Power BI</span><span>Data Mindset</span><span>Đồ án thực tế</span></div></div></div>
         <div className="cohort-meta"><span><CalendarDays size={16}/>Khai giảng {course.startDate.split('-').reverse().slice(0,2).join('/')} (Dự kiến)</span><span><Monitor size={16}/>Học trực tiếp qua Zoom</span><span><Clock3 size={16}/>{course.timeLabel}</span></div>
-        {course.discountBefore && <div className="cohort-offer"><div><strong>{policy?.offerActive ? `Giảm ${discount}% học phí (Tiết kiệm ${saving.toLocaleString('vi-VN')} VNĐ)` : policy ? 'Học phí niêm yết' : 'Đang tải ưu đãi…'}</strong><span>{policy?.offerActive ? `Đăng ký trước ${course.discountBefore.split('-').reverse().join('/')}` : policy ? 'Ưu đãi đăng ký sớm đã kết thúc.' : `Hạn ưu đãi: trước ${course.discountBefore.split('-').reverse().join('/')}`}</span></div></div>}
+        {course.discountBefore && <div className="cohort-offer"><div><strong>{policy?.offerActive ? `Giảm ${discount}% học phí (Tiết kiệm ${saving.toLocaleString('vi-VN')} VNĐ)` : 'Học phí niêm yết'}</strong><span>{policy?.offerActive ? `Đăng ký trước ${course.discountBefore.split('-').reverse().join('/')}` : 'Ưu đãi đăng ký sớm đã kết thúc.'}</span></div></div>}
         <footer ref={cohortFooter} className="cohort-footer"><CourseParticipants policy={policy}/><div className="cohort-enrollment-actions"><button className="cohort-roadmap-button" type="button" aria-label={`Xem lộ trình: ${course.title}`} aria-haspopup="dialog" onClick={()=>{setRoadmapTitle(course.title);roadmap.current?.showModal()}}>Xem lộ trình<ArrowRight size={17}/></button><CourseEnrollmentButton course={course.id} title={course.title} ctaLabel={course.id===classCatalog[0].id?'Ghi danh ngay':'Ghi danh sớm'}/></div></footer>
         <details className="cohort-bonus"><summary><span className="cohort-bonus-icon" aria-hidden="true"><Crown size={21}/></span><span className="cohort-bonus-copy"><strong>Quà tặng kèm khóa học</strong><small>Tổng trị giá 4.500.000 VNĐ</small></span><span className="cohort-bonus-action">Xem thêm chi tiết<ChevronDown size={17}/></span></summary><div className="cohort-bonus-content"><ul className="cohort-included-benefits" aria-label={`Quyền lợi kèm theo ${course.title}`}>
           <li><div><h3>Combo lớp Elearning vỡ lòng (SQL + PowerBI)</h3><p>Giúp ôn luyện trước, trị giá <strong>1.500.000đ</strong>.</p></div></li>
@@ -104,5 +106,5 @@ export default function ClassLearningPage({ language, onLanguage, onSection }: {
       <p className="class-support-line" id="class-benefits-title" tabIndex={-1}>Có video học lại <span>·</span> Giảng viên hỗ trợ <span>·</span> Tài liệu thực hành</p>
       <StudentProjectAlbum compact/>
 
-  </main><aside className="class-mobile-enrollment" aria-label="Học phí và ghi danh lớp đang chọn"><div><span>{classCatalog.find(course=>course.id===selectedCourse)?.title.replace('Lớp ','')}</span><CoursePrice course={selectedCourse}/></div><button type="button" onClick={()=>{cohortFooter.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});cohortFooter.current?.querySelector<HTMLButtonElement>('.course-enrollment-button')?.focus({preventScroll:true})}}>Xem & ghi danh<ArrowRight size={17}/></button></aside></div>
+  </main>{selectedCourse && <aside className="class-mobile-enrollment" aria-label="Học phí và ghi danh lớp đang chọn"><div><span>{classCatalog.find(course=>course.id===selectedCourse)?.title.replace('Lớp ','')}</span><CoursePrice course={selectedCourse}/></div><button type="button" onClick={()=>{cohortFooter.current?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});cohortFooter.current?.querySelector<HTMLButtonElement>('.course-enrollment-button')?.focus({preventScroll:true})}}>Xem & ghi danh<ArrowRight size={17}/></button></aside>}</div>
 }

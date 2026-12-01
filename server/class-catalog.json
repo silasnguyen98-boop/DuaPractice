@@ -12,7 +12,8 @@
     "originalPriceVnd": 5000000,
     "earlyPriceVnd": 3900000,
     "discountBefore": "2026-10-31",
-    "startDate": "2026-10-22"
+    "startDate": "2026-10-22",
+    "visible": false
   },
   {
     "id": "classes/binh-dan-hoc-data-2026-11",
@@ -27,7 +28,8 @@
     "discountBefore": "2026-11-15",
     "scheduleLabel": "Tháng 11/2026",
     "timeLabel": "Lịch học chi tiết sẽ được thông báo",
-    "startDate": "2026-11-22"
+    "startDate": "2026-11-22",
+    "visible": false
   },
   {
     "id": "classes/binh-dan-hoc-data-2026-12",
@@ -36,10 +38,7 @@
     "path": "/courses#binh-dan-hoc-data-2026-12",
     "mode": "approval",
     "pricing": "paid",
-    "priceVnd": 5000000,
-    "originalPriceVnd": 5000000,
-    "earlyPriceVnd": 2900000,
-    "discountBefore": "2026-12-15",
+    "priceVnd": 3500000,
     "scheduleLabel": "Tháng 12/2026",
     "timeLabel": "Lịch học chi tiết sẽ được thông báo",
     "startDate": "2026-12-22"
