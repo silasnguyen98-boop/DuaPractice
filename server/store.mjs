@@ -3,6 +3,7 @@ import {isLoginOnlyCourse} from '../shared/login-course-access.mjs'
 import {createCommunityStatisticsRevision} from './course-community-revision.mjs'
 import {applyExcelCourseOpening} from './excel-course-opening.mjs'
 import {createDailyRankings} from './daily-rankings.mjs'
+import {leaderboardParticipantReport} from './daily-leaderboard-participants.mjs'
 import {migrateDuaCurrency} from './dua-currency-migration.mjs'
 import {createDailyMissions} from './daily-missions.mjs'
 import {createTeamBattles} from './team-battles.mjs'
@@ -639,6 +640,9 @@ export function createStore(path) {
       return {user,enrollments}
     },
     classCohorts,
+    leaderboardParticipantReport(range, now) {
+      return leaderboardParticipantReport(db, rankingCatalog, range, now)
+    },
     coursePolicies() {
       const modes = new Map(db.prepare('SELECT course, mode, pricing, price_vnd AS priceVnd FROM course_policies').all().map(({course, ...policy}) => [course, policy]))
       const titles=new Map(this.libraryCourses().filter(c=>!['sheets-case','powerbi-case','python-cases'].includes(c.id)).map(c=>[c.course,c.title]))

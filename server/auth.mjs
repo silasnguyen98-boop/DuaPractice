@@ -1,6 +1,7 @@
 import { parseClassCohort } from './class-cohorts.mjs'
 import { createQuiz } from './quiz.mjs'
 import {dailyUserMetrics, matchesDailyUserMetricsToken} from './daily-user-metrics.mjs'
+import {participantRange} from './daily-leaderboard-participants.mjs'
 import {createMysqlDialectRunner,dialectLessons,runDialectPractice,validateDialectRequest} from './sql-dialect-runner.mjs'
 import {createSiteAnnouncement} from './site-announcement.mjs'
 import {createLearningPaths} from './learning-paths.mjs'
@@ -130,21 +131,27 @@ export function createAuthServer({ origin, store, provider, configured = true, s
           daily:{complete,total,missions:missions.map(({id,title,complete,claimed,tier})=>({id,title,complete,claimed,tier})),diamondReady:bundle.complete&&!bundle.claimed&&user.role!=='admin'},
         })
       }
-      if (request.method === 'GET' && url.pathname === '/api/reports/daily-user-metrics') {
-        const token = process.env.DAILY_USER_METRICS_TOKEN
-        if (!token) return json(response, 404, { error: 'Report unavailable.' })
-        if (!matchesDailyUserMetricsToken(request.headers.authorization, token)) {
-          return json(response, 401, { error: 'Invalid report token.' })
+      if (request.method === 'GET' && /^\/api\/(reports|dashboard)\/(daily-user-metrics|daily-leaderboard-participants)$/.test(url.pathname)) {
+        if (url.pathname.startsWith('/api/reports/')) {
+          const token = process.env.DAILY_USER_METRICS_TOKEN
+          if (!token) return json(response, 404, { error: 'Report unavailable.' })
+          if (!matchesDailyUserMetricsToken(request.headers.authorization, token)) {
+            return json(response, 401, { error: 'Invalid report token.' })
+          }
+        } else {
+          const user = store.session(jar[sessionName])
+          if (!user) return json(response, 401, { error: 'Vui lòng đăng nhập để xem báo cáo.' })
+          if (user.role !== 'admin' && !user.isMod) {
+            return json(response, 403, { error: 'Chỉ Admin và Mod được xem báo cáo.' })
+          }
         }
-        return json(response, 200, { rows: dailyUserMetrics(store.db) })
-      }
-      if (request.method === 'GET' && url.pathname === '/api/dashboard/daily-user-metrics') {
-        const user = store.session(jar[sessionName])
-        if (!user) return json(response, 401, { error: 'Vui lòng đăng nhập để xem báo cáo.' })
-        if (user.role !== 'admin' && !user.isMod) {
-          return json(response, 403, { error: 'Chỉ Admin và Mod được xem báo cáo.' })
+        if (url.pathname.endsWith('/daily-user-metrics')) {
+          return json(response, 200, { rows: dailyUserMetrics(store.db) })
         }
-        return json(response, 200, { rows: dailyUserMetrics(store.db) })
+        const now = Date.now()
+        const range = participantRange(url.searchParams, now)
+        if (!range) return json(response, 400, {error:'Chọn tối đa 366 ngày đã kết thúc theo giờ Việt Nam.'})
+        return json(response, 200, store.leaderboardParticipantReport(range, now))
       }
       if (url.pathname === '/api/site-announcement' || url.pathname === '/api/admin/site-announcement') {
         const admin = url.pathname.startsWith('/api/admin/')
