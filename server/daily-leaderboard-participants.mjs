@@ -35,7 +35,9 @@ export function dailyLeaderboardParticipants(db, rankingCatalog, {first, last}) 
       FROM garden_coin_events e JOIN eligible_users u ON u.id=e.user_id CROSS JOIN bounds b
       WHERE e.created_at>=b.start AND e.created_at<b.end AND e.amount>0
         AND (
-          e.event LIKE 'quiz:%' OR e.event LIKE 'attendance:%'
+          e.event LIKE 'quiz:%'
+          OR e.event LIKE 'pet-bank:interest:%'
+          OR e.event LIKE 'pet-bank:interest-all:%'
           OR (e.event LIKE 'arena:%' AND e.event NOT LIKE 'arena:pet-duel:%')
           -- Garden transactions and lesson reward sync write ledger rows with UUID keys.
           OR (e.event GLOB '????????-????-4???-[89ab]???-????????????' AND e.event NOT GLOB '*[^0-9a-f-]*')
