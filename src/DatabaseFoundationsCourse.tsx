@@ -21,12 +21,7 @@ function LessonHeading({level, number, id, children}: {
   </Heading>
 }
 
-function LessonIllustration({src, alt}: {src: string; alt: string}) {
-  return <img className="database-illustration" src={src}
-    alt={alt} width={900} height={600} loading="lazy" decoding="async"/>
-}
-
-function DataTable({title, columns, rows, emphasis = []}: ExampleTable) {
+function DataTable({title, columns, rows, emphasis = [], note}: ExampleTable) {
   return <div className="database-table-scroll">
     <table role="table" data-wide={columns.length > 3 || undefined}>
       <caption>{title}</caption>
@@ -48,6 +43,7 @@ function DataTable({title, columns, rows, emphasis = []}: ExampleTable) {
           </Cell>
         })}
       </tr>)}</tbody>
+      {note && <tfoot><tr><td colSpan={columns.length}>{note}</td></tr></tfoot>}
     </table>
   </div>
 }
@@ -76,6 +72,32 @@ function JoinExample() {
   </>
 }
 
+function OrderStorage({orderId, products}: Extract<DatabaseVisual, {kind: 'order-storage'}>) {
+  return <div className="database-storage">
+    <section className="database-storage-card">
+      <h4>Quan hệ · Hai bảng</h4>
+      <div className="database-storage-order">
+        <span>Bảng đơn hàng</span><strong>{orderId}</strong>
+      </div>
+      <div className="database-storage-link"><span aria-hidden="true">↓</span> Nối bằng mã đơn</div>
+      <DataTable title="Bảng dòng hàng" columns={['Mã đơn', 'Món']} emphasis={[0]}
+        rows={products.map(({id,name}) => [orderId, `${name} · ${id}`])}/>
+    </section>
+    <section className="database-storage-card">
+      <h4>Tài liệu · Một đơn</h4>
+      <div className="database-storage-document">
+        <div className="database-storage-order">
+          <span>Mã đơn</span><strong>{orderId}</strong>
+        </div>
+        <div className="database-storage-items">
+          <strong>Danh sách món trong đơn</strong>
+          <ul>{products.map(({id,name}) => <li key={id}>{name} <span>{id}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+  </div>
+}
+
 function LessonVisual({visual}: {visual: DatabaseVisual}) {
   switch (visual.kind) {
     case 'dashboard':
@@ -92,14 +114,19 @@ function LessonVisual({visual}: {visual: DatabaseVisual}) {
         </li>)}
       </ol>
     case 'compare':
-      return <div className="database-panel-grid">{visual.options.map(({title,text}, index) =>
-        <div className="database-example-card" key={index}><h3>{title}</h3><p>{text}</p></div>)}</div>
+      return <div className="database-compare-grid">{visual.options.map(({title,text}, index) =>
+        <div className="database-example-card" key={index}><h4>{title}</h4><p>{text}</p></div>)}</div>
     case 'code':
       return <div className="database-panel-grid">{visual.examples.map(({title,text}, index) =>
         <div className="database-code" key={index}><h3>{title}</h3><pre><code>{text}</code></pre></div>)}</div>
+    case 'order-storage':
+      return <OrderStorage {...visual}/>
     case 'relationships':
       return <ul className="database-relationships">{visual.links.map(({left,label,right}, index) =>
-        <li key={index}><strong>{left}</strong><span>{label}</span><strong>{right}</strong></li>)}</ul>
+        <li key={index}><strong>{left}</strong>
+          <span>{label.endsWith('→') ? <>{label.slice(0, -1)}<span className="database-relationship-arrow">→</span></> : label}</span>
+          <strong>{right}</strong>
+        </li>)}</ul>
   }
 }
 
@@ -125,6 +152,10 @@ function LessonBody({lesson}: {lesson: DatabaseLesson}) {
   const recap = lesson.recap ?? lesson.sections.map(section => section.text)
   const map = guide.map && <DatabaseLessonMap map={guide.map}/>
   const showExampleFigure = !map || (visual.kind !== 'steps' && visual.kind !== 'compare')
+  const exampleFigure = showExampleFigure && <figure className="database-diagram">
+    <figcaption>{visual.title}</figcaption>
+    <LessonVisual visual={visual}/>
+  </figure>
   return <div className="database-lesson">
     <section className="database-theory" aria-labelledby="database-theory-heading">
       <LessonHeading level={2} number="1" id="database-theory-heading">Lý thuyết</LessonHeading>
@@ -132,49 +163,43 @@ function LessonBody({lesson}: {lesson: DatabaseLesson}) {
         <LessonHeading level={3} number="1.1">{reading.heading}</LessonHeading>
         <p>{reading.theory}</p>
       </div>
-      <div className="database-subsection">
-        <LessonHeading level={3} number="1.2">{illustration.title}</LessonHeading>
-        <LessonIllustration src={illustration.src} alt={illustration.alt}/>
-      </div>
+      <section className="database-subsection" aria-labelledby="database-illustration-heading">
+        <LessonHeading level={3} number="1.2" id="database-illustration-heading">{illustration.title}</LessonHeading>
+        <div className="database-illustration"><LessonVisual visual={illustration}/></div>
+      </section>
     </section>
     <section className="database-example" aria-labelledby="database-example-heading">
-      <LessonHeading level={2} number="2" id="database-example-heading">Ví dụ minh họa</LessonHeading>
-      <LessonHeading level={3} number="2.1">Đọc dữ liệu</LessonHeading>
-      <p className="database-example-intro">{reading.example}</p>
-      {!guide.mapAfterVisual && map}
-      {showExampleFigure && <figure className="database-diagram">
-        <figcaption>{visual.title}</figcaption>
-        <LessonVisual visual={visual}/>
-      </figure>}
-      {guide.mapAfterVisual && map}
-      <div className="database-subsection">
-        <LessonHeading level={3} number="2.2">Đọc kết quả</LessonHeading>
-        <p className="database-walkthrough">{reading.walkthrough}</p>
+      <LessonHeading level={2} number="2" id="database-example-heading">{reading.exampleHeading}</LessonHeading>
+      <div className="database-worked-example">
+        <p>{reading.example}</p>
+        {!guide.mapAfterVisual && map}
+        {!guide.optionalCodeExample && exampleFigure}
+        {guide.mapAfterVisual && map}
+        <p>{reading.walkthrough}</p>
       </div>
-      <div className="database-dialogue database-subsection">
-        <LessonHeading level={3} number="2.3">Dưa và Dừa trao đổi</LessonHeading>
+      {guide.optionalCodeExample && <details className="database-code-details">
+        <summary>Xem dạng bảng và JSON</summary>
+        {exampleFigure}
+      </details>}
+      <div className="database-dialogue">
         <ThinkingCharacters lessonId={lesson.id} story={lesson.dialogue}/>
       </div>
     </section>
     <QuickCheck check={lesson.check}/>
     <details className="database-reading">
-      <summary><LessonHeading level={2} number="4">Đọc sâu và áp dụng</LessonHeading></summary>
+      <summary><LessonHeading level={2} number="4">Đọc sâu</LessonHeading></summary>
       <div className="database-reading-content">
         <div className="database-subsection">
           <LessonHeading level={3} number="4.1">Giải thích thêm</LessonHeading>
           {reading.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
         <div className="database-subsection">
-          <LessonHeading level={3} number="4.2">Khi dùng dữ liệu thật</LessonHeading>
-          <p className="database-reading-application">{guide.deeper}</p>
-          <LessonIllustration src="/images/database-foundations/verify.jpg" alt="Kính lúp đặt giữa hai phiếu dữ liệu để so từng dòng."/>
-        </div>
-        <div className="database-subsection">
-          <LessonHeading level={3} number="4.3">Ghi nhớ nhanh</LessonHeading>
+          <LessonHeading level={3} number="4.2">Ghi nhớ nhanh</LessonHeading>
           <ul className="database-reading-recap">{recap.map((item, index) => <li key={index}>{item}</li>)}</ul>
         </div>
       </div>
     </details>
+    {reading.next && <p className="database-next-lesson">{reading.next}</p>}
   </div>
 }
 

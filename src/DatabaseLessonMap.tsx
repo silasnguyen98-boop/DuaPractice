@@ -40,7 +40,7 @@ function Scenario({scenarios}: {scenarios: Extract<LessonMap,{kind:'scenario'}>[
 }
 
 export default function DatabaseLessonMap({map}: {map: LessonMap}) {
-  return <figure className={`database-map database-map-${map.kind}`}>
+  return <figure className="database-map">
     <figcaption>{map.title}</figcaption>
 
     {map.kind === 'flow' && <ol className="database-map-flow">

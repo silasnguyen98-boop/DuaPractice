@@ -42,13 +42,13 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
   letter-spacing: -.025em;
 }
 .thinking-article:has(> .database-lesson) .classroom-lesson-header .ai-doc-lead {
-  max-width: 68ch;
+  max-width: none;
   color: var(--db-muted);
   font-size: 1.04rem;
   line-height: 1.65;
 }
-.database-lesson :is(h2, h3, p, pre) { margin: 0; }
-.database-lesson :is(h2, h3) { color: var(--db-ink); line-height: 1.35; }
+.database-lesson :is(h2, h3, h4, p, pre) { margin: 0; }
+.database-lesson :is(h2, h3, h4) { color: var(--db-ink); line-height: 1.35; }
 .database-lesson h2 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
 .database-lesson h3 { font-size: 1rem; }
 .database-lesson p { color: var(--db-muted); }
@@ -60,13 +60,69 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 .database-subsection { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .database-subheading { overflow-wrap: break-word; }
 .database-illustration {
-  display: block;
-  width: min(100%, 370px);
-  height: auto;
+  min-width: 0;
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid var(--db-line);
+  border-radius: 10px;
+  background: var(--db-soft);
+}
+.database-illustration .database-flow li { align-items: stretch; }
+.database-illustration .database-flow-arrow { align-self: center; }
+.database-illustration .database-example-card { border-block-start: 3px solid var(--db-accent); }
+.database-storage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 258px), 1fr));
+  gap: 14px;
+}
+.database-storage-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(10px, 2vw, 16px);
+  min-width: 0;
   border: 1px solid var(--db-line);
   border-radius: 8px;
+  background: var(--db-panel);
 }
+.database-storage-card h4 { margin: 0 0 2px; font-size: 1.05rem; }
+.database-storage-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--db-line);
+  border-radius: 6px;
+  font-weight: 650;
+}
+.database-storage-order strong {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--db-key);
+  color: var(--db-accent);
+  white-space: nowrap;
+}
+.database-storage-link { justify-self: start; color: var(--db-accent); font-size: .92rem; font-weight: 700; }
+.database-storage-link span { margin-inline-end: 4px; }
+.database-storage-document {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid var(--db-accent);
+  border-radius: 8px;
+  background: var(--db-soft);
+}
+.database-storage-document .database-storage-order,
+.database-storage-items { background: var(--db-panel); }
+.database-storage-items { padding: 9px 10px; border-radius: 6px; }
+.database-storage-items ul { margin: 5px 0 0; padding-inline-start: 20px; }
+.database-storage-items li + li { margin-block-start: 4px; }
+.database-storage-items li span { margin-inline-start: 5px; color: var(--db-muted); font-size: .9rem; }
+.database-example details > summary { cursor: pointer; color: var(--db-accent); font-weight: 650; width: fit-content; }
+.database-example details[open] > summary { margin-block-end: 10px; }
 .database-example { display: grid; gap: 14px; }
+.database-worked-example { display: grid; gap: 12px; min-width: 0; }
 .database-diagram {
   margin: 0;
   min-width: 0;
@@ -78,6 +134,10 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
   font-weight: 650;
 }
 .database-panel-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.database-compare-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.database-example-card { display: grid; align-content: start; gap: 6px; padding: 14px; }
+.database-example-card h4 { font-size: 1rem; }
+.database-example-card p { font-size: .95rem; }
 .database-table-scroll, .database-code, .database-example-card {
   min-width: 0;
   border: 1px solid var(--db-line);
@@ -93,12 +153,14 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 .database-table-scroll thead small { display: block; color: var(--db-muted); font-size: .73em; }
 .database-table-scroll [data-emphasis=true] { background: var(--db-key); color: var(--db-accent); }
 .database-table-scroll td[data-null=true] { color: var(--db-muted); font-family: monospace; }
-.database-example-card { padding: 14px; }
-.database-example-card p, .database-flow p { margin-top: 5px; font-size: .95rem; }
+.database-table-scroll tfoot td { color: var(--db-muted); font-weight: 650; }
+.database-table-scroll table:has(tfoot) { table-layout: fixed; }
+.database-flow p { margin-top: 5px; font-size: .95rem; }
 .database-code h3 { padding: 10px 12px; border-bottom: 1px solid var(--db-line); }
 .database-code pre { padding: 12px; white-space: pre-wrap; font-size: .85rem; }
 .database-code code { color: var(--db-ink); }
-.database-flow, .database-relationships { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.database-flow, .database-relationships { gap: 8px; list-style: none; margin: 0; padding: 0; }
+.database-flow { display: flex; }
 .database-flow li { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
 .database-flow li > div { width: 100%; min-height: 116px; padding: 12px; background: var(--db-panel); border: 1px solid var(--db-line); border-radius: 10px; }
 .database-step-number {
@@ -114,10 +176,15 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 }
 .database-flow-arrow, .database-flow-arrow-mobile { flex: none; color: var(--db-accent); }
 .database-flow-arrow-mobile { display: none; }
-.database-relationships { flex-direction: column; }
-.database-relationships li { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+.database-relationships { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.database-relationships li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: stretch;
+}
 .database-relationships strong { padding: 10px; border: 1px solid var(--db-line); border-radius: 8px; background: var(--db-panel); font-size: .875rem; }
-.database-relationships span { align-self: center; color: var(--db-accent); font-weight: 750; white-space: nowrap; }
+.database-relationships li > span { place-self: center; color: var(--db-accent); font-weight: 750; white-space: nowrap; }
 .database-join-controls { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-block: 14px; }
 .database-join-controls > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .database-join-controls button {
@@ -162,7 +229,14 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
   padding-inline: clamp(8px, 2vw, 24px);
 }
 .unified-classroom[data-course="theory/database-foundations"] .thinking-article {
+  max-inline-size: 50rem;
+  margin-inline: auto;
   padding-inline: clamp(14px, 2.7vw, 34px);
+}
+@media (min-width: 851px) {
+  .unified-classroom[data-course="theory/database-foundations"][data-outline-collapsed=true] .thinking-article {
+    max-inline-size: 60rem;
+  }
 }
 .database-lesson {
   grid-template-columns: minmax(0, 1fr);
@@ -170,14 +244,19 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
   container: database-body / inline-size;
 }
 .database-lesson > * { min-width: 0; }
-.database-lesson .database-theory p,
-.database-lesson .database-example-intro,
-.database-lesson .database-walkthrough,
-.database-lesson .database-reading p {
-  max-width: 66ch;
+.database-lesson :is(.database-subsection, .database-worked-example) > p,
+.database-lesson .database-next-lesson {
   color: var(--db-ink);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.65;
+}
+.database-lesson .database-next-lesson {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--db-accent);
+}
+.database-lesson .database-illustration :is(.database-flow, .database-compare-grid) p {
+  color: var(--db-ink);
+  line-height: 1.55;
 }
 .database-theory { display: grid; gap: 14px; }
 .database-reading-recap { margin: 0; padding-inline-start: 22px; }
@@ -223,12 +302,6 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 }
 .database-reading summary .database-section-heading { display: inline; padding-inline-start: 4px; border: 0; }
 .database-reading-content { display: grid; gap: 16px; padding-bottom: 14px; }
-.database-reading .database-illustration { width: min(100%, 260px); }
-.database-reading-application {
-  padding-inline-start: 12px;
-  border-inline-start: 2px solid var(--db-accent);
-}
-
 .database-map {
   margin: 0;
   padding: clamp(12px, 2vw, 20px);
@@ -241,6 +314,7 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 .database-map p { margin-top: 4px; font-size: .925rem; line-height: 1.45; }
 .database-map-flow { display: grid; gap: 8px; }
 .database-map-flow li { display: flex; align-items: flex-start; gap: 8px; }
+.database-map-flow li > div { min-width: 0; }
 .database-map-index {
   flex: 0 0 24px;
   width: 24px;
@@ -324,7 +398,27 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
 }
 .database-panel-grid:has(table[data-wide=true]) { grid-template-columns: minmax(0, 1fr); }
 .database-diagram :is(pre, code) { max-width: 100%; }
-.database-code pre { overflow-wrap: anywhere; }
+.database-code :is(pre, code) { overflow-wrap: anywhere; }
+
+@container database-body (min-width: 500px) {
+  .database-compare-grid:has(> :last-child:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .database-compare-grid:has(> :last-child:nth-child(2)) .database-example-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+@container database-body (min-width: 630px) {
+  .database-compare-grid:has(> :last-child:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .database-compare-grid:has(> :last-child:nth-child(3)) .database-example-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
 
 @container database-body (min-width: 640px) {
   .database-map-flow {
@@ -351,6 +445,13 @@ html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-
   .database-flow li > div { min-height: auto; }
   .database-flow-arrow { display: none; }
   .database-flow-arrow-mobile { display: block; align-self: center; }
+}
+
+@container database-body (max-width: 360px) {
+  .database-illustration .database-relationships { grid-template-columns: minmax(0, 1fr); }
+  .database-illustration .database-relationships li { row-gap: 4px; }
+  .database-illustration .database-relationships li > span { white-space: normal; }
+  .database-illustration .database-relationship-arrow { display: inline-block; rotate: 90deg; }
 }
 
 @container database-table (max-width: 432px) {

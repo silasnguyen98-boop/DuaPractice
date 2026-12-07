@@ -132,7 +132,7 @@
   {
     "id": "database-foundations",
     "title": "Nền tảng cơ sở dữ liệu",
-    "description": "Đọc bảng, nối dữ liệu và hiểu cách đơn hàng trở thành số liệu trên dashboard.",
+    "description": "Đọc và nối các bảng để hiểu số doanh thu trên báo cáo đến từ những đơn hàng nào.",
     "level": "Cơ bản",
     "tag": "Cơ sở dữ liệu",
     "course": "theory/database-foundations",

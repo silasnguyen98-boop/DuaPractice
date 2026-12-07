@@ -19,8 +19,10 @@ export default function CourseOutlineToggle({container,collapsed,onToggle}:{cont
    const nextHeader=root.querySelector<HTMLElement>('.app-navigation,.elearning-classroom-header')
    if(nextHeader!==header){if(header)resize.unobserve(header);header=nextHeader;if(header)resize.observe(header)}
    const right=sidebar.classList.contains('elearning-classroom-sidebar'),rect=sidebar.getBoundingClientRect()
-   const top=Math.min(window.innerHeight-90,Math.max(header?.getBoundingClientRect().bottom??0,collapsed?0:rect.top,0)+24)
-   const edge=collapsed?(right?Math.min(document.documentElement.clientWidth,document.body.clientWidth)-26:0):right?rect.left-13:rect.right-13
+   const headerRect=header?.getBoundingClientRect()
+   const top=Math.min(window.innerHeight-90,Math.max(headerRect?.bottom??0,collapsed?0:rect.top,0)+24)
+   const collapsedEdge=right?Math.min(document.documentElement.clientWidth,document.body.clientWidth)-26:Math.max(0,headerRect?.left??0)
+   const edge=collapsed?collapsedEdge:right?rect.left-13:rect.right-13
    setPosition(previous=>previous&&previous.edge===edge&&previous.top===top&&previous.right===right?previous:{edge,top,right})
   }
   const mutation=new MutationObserver(measure)

@@ -21,7 +21,8 @@ for(const id of ids)test(`course edge handle collapses and restores its outline:
  })
  if(id.startsWith('practice/python'))await page.addInitScript(()=>{if(localStorage.getItem('datalab-python-outline-collapsed')===null)localStorage.setItem('datalab-python-outline-collapsed','false')})
  const course=courses.find((c:{id:string})=>c.id===id)
- await page.goto(`${course.path}?lesson=${rankings[id][0]}`)
+ const database=id==='theory/database-foundations'
+ await page.goto(`${course.path}?lesson=${rankings[id][database?1:0]}`)
  const sidebar=page.locator('.app-shell > .sidebar,.elearning-classroom-sidebar').first()
  const button=page.getByRole('button',{name:'Thu gọn danh sách bài học',exact:true})
  await expect(button).toBeVisible({timeout:30000})
@@ -30,14 +31,33 @@ for(const id of ids)test(`course edge handle collapses and restores its outline:
  expect(Math.abs(control.x+control.width/2-(right?before.x:before.x+before.width))).toBeLessThan(2)
  const content=page.locator(right?'.elearning-classroom-main':'.main-area').first()
  const beforeWidth=(await content.boundingBox())!.width
+ const diagram=page.locator('.database-illustration')
+ const diagramWidth=database?(await diagram.boundingBox())!.width:0
  await button.click()
  await expect(sidebar).toBeHidden()
  const open=page.getByRole('button',{name:'Mở danh sách bài học',exact:true})
  await expect(open).toHaveAttribute('aria-expanded','false')
+ await page.mouse.move(0,0)
+ await expect(page.getByRole('tooltip',{name:'Mở danh sách bài học'})).toBeHidden()
  const collapsed=(await open.boundingBox())!
+ const desktopMenu=page.locator('.desktop-navigation:visible')
  if(right)expect(Math.abs(collapsed.x+collapsed.width-await page.evaluate(()=>Math.min(document.documentElement.clientWidth,document.body.clientWidth)))).toBeLessThan(2)
- else expect(collapsed.x).toBe(0)
+ else {
+  const menu=await desktopMenu.boundingBox()
+  expect(Math.abs(collapsed.x-(menu?menu.x+menu.width:0))).toBeLessThan(2)
+ }
  expect((await content.boundingBox())!.width).toBeGreaterThan(beforeWidth+200)
+ if(database){
+  expect((await diagram.boundingBox())!.width).toBeGreaterThan(diagramWidth+100)
+  const columns=await diagram.locator('.database-relationships li').evaluateAll(rows=>rows.map(row=>{
+   const [left,label,right]=Array.from(row.children,cell=>cell.getBoundingClientRect())
+   return [left.right,label.left+label.width/2,right.left]
+  }))
+  expect(columns).toHaveLength(3)
+  for(const edges of columns) {
+   expect(Math.max(...edges.map((edge,index)=>Math.abs(edge-columns[0][index])))).toBeLessThan(1)
+  }
+ }
  if(id.startsWith('theory/')||id.startsWith('certification/')){
   const layout=page.locator('.ai-docs-layout,.knowledge-main,.applied-math-main').first()
   const box=(await layout.boundingBox())!
@@ -56,6 +76,16 @@ for(const id of ids)test(`course edge handle collapses and restores its outline:
  await expect(page.getByRole('tooltip',{name:'Mở danh sách bài học'})).toBeVisible()
  await page.reload({waitUntil:'domcontentloaded'})
  await expect(open).toBeVisible()
+ if(database){
+  await page.getByRole('button',{name:'Thu gọn menu',exact:true}).click()
+  await expect.poll(async()=>{
+   const menu=(await desktopMenu.boundingBox())!,handle=(await open.boundingBox())!
+   return Math.abs(handle.x-menu.x-menu.width)
+  }).toBeLessThan(2)
+  await page.setViewportSize({width:1000,height:850})
+  await expect(desktopMenu).toHaveCount(0)
+  await expect.poll(async()=>(await open.boundingBox())?.x).toBe(0)
+ }
  await open.click()
  await expect(sidebar).toBeVisible()
  if(id==='practice/sql-product')await page.screenshot({path:'/tmp/course-outline-edge-expanded.png'})
