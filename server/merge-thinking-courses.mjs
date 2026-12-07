@@ -1,12 +1,14 @@
+import {migrationHistory} from './database-consolidation.mjs'
 import {readFileSync} from 'node:fs'
 export const thinkingMerge=JSON.parse(readFileSync(new URL('./thinking-course-merge.json',import.meta.url),'utf8'))
 export function mergeThinkingCourses(db,now=Date.now()){
  const {id,source,target,mapping,title}=thinkingMerge
- db.exec('CREATE TABLE IF NOT EXISTS course_merge_migrations(id TEXT PRIMARY KEY,applied_at INTEGER NOT NULL,summary TEXT NOT NULL);CREATE TABLE IF NOT EXISTS course_merge_archive(migration TEXT NOT NULL,table_name TEXT NOT NULL,row_number INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(migration,table_name,row_number))')
+ const history=migrationHistory(db,'course-merge')
+ db.exec('CREATE TABLE IF NOT EXISTS course_merge_archive(migration TEXT NOT NULL,table_name TEXT NOT NULL,row_number INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(migration,table_name,row_number))')
  const exists=table=>Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(table))
  db.exec('BEGIN IMMEDIATE')
  try{
-  if(db.prepare('SELECT 1 FROM course_merge_migrations WHERE id=?').get(id)){db.exec('COMMIT');return {alreadyApplied:true}}
+  if(history.get(id)){db.exec('COMMIT');return {alreadyApplied:true}}
   const tables=['learning_progress','course_enrollments','course_policies','learning_activity','lesson_content_edits','promo_course_grants','promo_codes','course_referrals','course_referral_links','garden_rewards','garden_study_presence','theory_courses']
   const save=db.prepare('INSERT INTO course_merge_archive VALUES(?,?,?,?)')
   for(const table of tables){
@@ -78,7 +80,7 @@ export function mergeThinkingCourses(db,now=Date.now()){
    db.prepare("DELETE FROM learning_activity WHERE course=? AND kind='completed' AND (SELECT COUNT(*) FROM learning_progress p WHERE p.user_id=learning_activity.user_id AND p.course=? AND p.completed=1)<?").run(target,target,total)
   }
   const summary={enrollments:enrollments.length,learners:byUser.size,progressBefore:rows.filter(r=>mapping[r.course]?.[r.lesson]).length,progressAfter:merged.size}
-  db.prepare('INSERT INTO course_merge_migrations VALUES(?,?,?)').run(id,now,JSON.stringify(summary))
+  history.record(id,now,JSON.stringify(summary))
   db.exec('COMMIT');return summary
  }catch(error){db.exec('ROLLBACK');throw error}
 }

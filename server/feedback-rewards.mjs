@@ -31,7 +31,7 @@ export function createFeedbackRewards(db){
    if(stage==='base')db.prepare('INSERT INTO feedback_reward_grants(user_id,base_at,base_by,note,expires_at) VALUES(?,?,?,?,?)').run(target.id,now,actorId,note.trim(),expiresAt)
    else db.prepare('UPDATE feedback_reward_grants SET bonus_at=?,bonus_by=?,note=?,expires_at=? WHERE user_id=?').run(now,actorId,note.trim(),expiresAt,target.id)
    db.prepare('INSERT INTO admin_events(actor_id,action,target,detail,created_at) VALUES(?,?,?,?,?)').run(actorId,'feedback-reward.'+stage,target.id,JSON.stringify({days,note:note.trim(),preserved,expiresAt}),now)
-   const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+   const at=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
    const title=stage==='base'?'Cảm ơn feedback của bạn · Plus 14 ngày':'Feedback hữu ích · Tặng thêm Plus 16 ngày'
    const body=preserved?'DUA Edu đã ghi nhận phản hồi của bạn. Quyền Plus vĩnh viễn hoặc Pro hiện có được giữ nguyên.':stage==='base'?'Cảm ơn bạn đã điền form góp ý trải nghiệm. DUA Edu đã cấp Plus 14 ngày cho tài khoản của bạn.':'Góp ý chi tiết và hữu ích của bạn đã được ghi nhận. DUA Edu đã cộng thêm Plus 16 ngày; tổng phần thưởng sự kiện là 30 ngày.'
    db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/profile#profile-membership-title','Xem gói tài khoản',target.id,at,now,now)

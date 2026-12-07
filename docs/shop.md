@@ -24,12 +24,12 @@ Giao diện có mục Gói Plus, hộp xác nhận giá, số dư sau khi đổi
 
 ## Giá voucher và khung — 25/10/2026
 
-Voucher Học bổng 10% mở bán ở mức 100.000 DUA; tên Bình dân học Data trong mô tả dẫn đến `/courses` (lớp Zoom). Giá khung Mầm xanh 5.000 DUA, Nắng vàng 10.000 DUA, Bầu trời 15.000 DUA. Gói Plus 1 ngày giữ giá 50.000 DUA. Bản cập nhật giá áp dụng một lần cho cả dữ liệu production cũ qua `shop_catalog_updates`; không thay đổi giá đơn đã mua hoặc quyền sở hữu. Những chỉnh sửa quản trị sau đợt cập nhật tiếp tục được giữ qua restart.
+Voucher Học bổng 10% mở bán ở mức 100.000 DUA; tên Bình dân học Data trong mô tả dẫn đến `/courses` (lớp Zoom). Giá khung Mầm xanh 5.000 DUA, Nắng vàng 10.000 DUA, Bầu trời 15.000 DUA. Gói Plus 1 ngày giữ giá 50.000 DUA. Bản cập nhật giá áp dụng một lần cho cả dữ liệu production cũ qua `app_migrations` với scope `shop`; không thay đổi giá đơn đã mua hoặc quyền sở hữu. Những chỉnh sửa quản trị sau đợt cập nhật tiếp tục được giữ qua restart.
 
 ## Nền hồ sơ — 26/10/2026
 
 Danh mục Nền hồ sơ bán ba mẫu vĩnh viễn: Đồng cỏ bình yên (`background-meadow`, 8.000 DUA), Chiều nắng ấm (`background-sunset`, 12.000 DUA), Đêm ngàn sao (`background-starlight`, 18.000 DUA). Thẻ hàng và hộp xác nhận có hình xem trước. Sau khi mua, vào Đồ của tôi để Dùng nền hoặc Tháo nền; không trừ thêm DUA khi đổi nền đã sở hữu. Admin quản lý giá, mô tả và mở bán như các sản phẩm khác.
 
-Nền đang dùng lưu riêng trong `shop_backgrounds`, độc lập khung avatar; server kiểm tra quyền sở hữu trước khi trang bị qua `/api/shop/equip` với `{background: id}` hoặc `{background: null}`. Session trả `profileBackground`; hồ sơ cá nhân và hồ sơ người học đều áp dụng nền ở phần thông tin đầu trang. Quyền sở hữu và lựa chọn giữ qua restart. Nền dùng CSS phong cảnh dùng chung giữa hình xem trước và hồ sơ.
+Nền và khung avatar lưu trong hai cột riêng của `shop_appearance`; server kiểm tra quyền sở hữu trước khi trang bị qua `/api/shop/equip` với `{background: id}` hoặc `{background: null}`. Session trả `profileBackground`; hồ sơ cá nhân và hồ sơ người học đều áp dụng nền ở phần thông tin đầu trang. Quyền sở hữu và lựa chọn giữ qua restart. Nền dùng CSS phong cảnh dùng chung giữa hình xem trước và hồ sơ.
 
 Ngày 27/10/2026: chuyển gói cửa hàng sang Plus 1 ngày, giữ giá 50.000 DUA và cấu hình mở bán. Mã nội bộ `plus-7d` được giữ để bảo toàn lịch sử. Migration cập nhật tên và mô tả một lần; các đơn cũ và hạn Plus đã cấp được giữ nguyên. Yêu cầu mua mới phải gửi `expectedDurationDays: 1`; phiên giao diện cũ được yêu cầu tải lại trước khi đổi.

@@ -32,7 +32,7 @@ test('weekly champions and reward notices skip admins even when their scores are
  const s=createStore(':memory:')
  try{
   const admin=login(s,'Admin','admin'),learner=login(s,'Learner','student'),now=Date.now(),p=rankingPeriod('previous-week',now)
-  s.db.prepare('UPDATE ranking_reward_clock SET next_start=?').run(p.start)
+  s.db.prepare("UPDATE app_clocks SET value=? WHERE name='ranking-reward'").run(p.start)
   for(const u of [admin,learner]){
    s.saveProgress(u.id,{course:'practice/sql',lesson:'sql-basic-select-01',completed:true})
    s.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(u.id,'test',u===admin?99999:20,p.start+1)

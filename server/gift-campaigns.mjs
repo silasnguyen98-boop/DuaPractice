@@ -69,7 +69,7 @@ export function createGiftCampaigns(db,notifyProGranted){
     if(present(c).reserved>=c.quantity)throw Error('SOLD_OUT')
     const id=old?.id??randomUUID(),requestedAt=Math.max(now,(old?.requested_at??0)+1)
     db.prepare(`INSERT INTO gift_claims(id,campaign_id,user_id,requested_at) VALUES(?,?,?,?) ON CONFLICT(campaign_id,user_id) DO UPDATE SET status='pending',requested_at=excluded.requested_at,reviewed_at=NULL,reviewed_by=NULL`).run(id,c.id,userId,requestedAt)
-    const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+    const at=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'admin',?,?,?)`).run(randomUUID(),'Có yêu cầu nhận quà mới',`Có người nhận quà từ link “${c.title}” đang chờ duyệt.`,'/admin?tab=pro-claims','Duyệt nhận quà',at,now,now)
     db.exec('COMMIT');return claimById(id)
    }catch(e){db.exec('ROLLBACK');throw e}
@@ -94,7 +94,7 @@ export function createGiftCampaigns(db,notifyProGranted){
       notifyProGranted(claim.userId,c.duration_months,now,expiry,false)
      }else if(u.role!=='plus'){
       db.prepare("UPDATE users SET role='plus',plus_expires_at=NULL,pro_granted_at=NULL,pro_expires_at=NULL,pro_duration_months=NULL,updated_at=? WHERE id=?").run(now,claim.userId)
-      const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+      const at=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
       db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),'Bạn đã được nâng cấp lên Plus','Quà tặng Plus đã được duyệt. Bạn có thể mở các lớp tự học và bài thực hành.','/profile','Xem gói tài khoản',claim.userId,at,now,now)
      }
     }

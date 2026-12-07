@@ -1,3 +1,4 @@
+import {migrateAppClocks} from './database-consolidation.mjs'
 import { createClassCohorts } from './class-cohorts.mjs'
 import {isLoginOnlyCourse} from '../shared/login-course-access.mjs'
 import {createCommunityStatisticsRevision} from './course-community-revision.mjs'
@@ -150,13 +151,13 @@ export function createStore(path) {
       db.exec('DROP TABLE resources; ALTER TABLE resources_next RENAME TO resources; COMMIT')
     } catch (error) {db.exec('ROLLBACK'); throw error}
   }
+  migrateAppClocks(db)
+  db.exec("INSERT INTO app_clocks VALUES ('notification',0) ON CONFLICT(name) DO NOTHING")
   db.exec('CREATE INDEX IF NOT EXISTS resources_listing ON resources(visible, sort_order, created_at DESC)')
   db.exec(`CREATE TABLE IF NOT EXISTS notifications (
     id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, link TEXT NOT NULL DEFAULT '',
     published_at INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
   ); CREATE INDEX IF NOT EXISTS notifications_published ON notifications(published_at DESC);
-  CREATE TABLE IF NOT EXISTS notification_clock (id INTEGER PRIMARY KEY CHECK(id=1), value INTEGER NOT NULL);
-  INSERT OR IGNORE INTO notification_clock VALUES(1,0);
   CREATE TABLE IF NOT EXISTS notification_reads (
     user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, read_through INTEGER NOT NULL
   )`)
@@ -259,7 +260,7 @@ export function createStore(path) {
     const format=value=>new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})
     const title=renewed?'Tài khoản Pro đã được cấp lại':'Bạn đã được nâng cấp lên Pro'
     const body=`Bạn đã được ${renewed?'cấp lại':'cấp'} tài khoản EduLab Pro trong ${duration}. Có hiệu lực từ ${format(grantedAt)} đến ${format(expiresAt)} (giờ Việt Nam). Bạn có thể sử dụng các quyền lợi dành cho Pro và khám phá các lớp học.`
-    const publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(grantedAt).value
+    const publishedAt=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(grantedAt).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/theory','Khám phá lớp học',userId,publishedAt,grantedAt,grantedAt)
   }
@@ -269,7 +270,7 @@ export function createStore(path) {
     const card = libraryCatalog.find(item => item.course === course && !['sheets-case','powerbi-case','python-cases'].includes(item.id))
     const title = (card && db.prepare('SELECT title FROM theory_courses WHERE id=?').get(card.id)?.title) || info.title
     const now = Date.now()
-    const publishedAt = db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+    const publishedAt = db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),'Ghi danh đã được duyệt',`Bạn đã được duyệt vào lớp “${title}”. Bạn có thể bắt đầu học ngay.`,info.path,'Vào học',userId,publishedAt,now,now)
   }
@@ -279,7 +280,7 @@ export function createStore(path) {
     const card = libraryCatalog.find(item => item.course === course && !['sheets-case','powerbi-case','python-cases'].includes(item.id))
     const title = (card && db.prepare('SELECT title FROM theory_courses WHERE id=?').get(card.id)?.title) || info.title
     const now = Date.now()
-    const publishedAt = db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+    const publishedAt = db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),course.startsWith('classes/')?'Đã nhận đăng ký lớp Zoom':'Đã nhận yêu cầu ghi danh',course.startsWith('classes/')?`DUA Edu đã nhận đăng ký lớp Zoom “${title}”. Vui lòng liên hệ DUA Edu để được tư vấn lịch học, học phí và hoàn tất ghi danh. Khi nhắn tin, bạn gửi tên lớp và email đã đăng ký để DUA Edu kiểm tra.`:`Đã nhận yêu cầu ghi danh lớp “${title}”. Vui lòng liên hệ DUA Edu để được duyệt vào lớp. Khi nhắn tin, bạn gửi tên lớp và email đã ghi danh để DUA Edu kiểm tra.`,'https://www.facebook.com/profile.php?id=61568059236647','Liên hệ DUA Edu qua Facebook',userId,publishedAt,now,now)
   }
@@ -383,7 +384,7 @@ export function createStore(path) {
       const items = db.prepare(`SELECT ${admin ? '(SELECT COUNT(*) FROM notification_views v WHERE v.notification_id=notifications.id) AS readCount,' : ''} id,title,body,link,cta_label AS ctaLabel,audience,published_at AS publishedAt,created_at AS createdAt,updated_at AS updatedAt FROM notifications ${where}
         ORDER BY COALESCE(published_at,created_at) DESC,id LIMIT 20 OFFSET ?`).all(...parameters, (page - 1) * 20).map(item => {const reward=recipient?rankingRewards.forNotification(item.id,recipient):null;return {...item,...(reward?{reward}:{}),read:item.publishedAt !== null && (item.publishedAt <= readThrough || viewed.has(item.id))}})
       const unreadCount = db.prepare(`SELECT COUNT(*) AS n FROM notifications WHERE ${visibility} AND ${unreadCondition}`).get(audience,recipient,readThrough,recipient).n
-      const latestPublishedAt = db.prepare('SELECT value FROM notification_clock WHERE id=1').get().value
+      const latestPublishedAt = db.prepare("SELECT value FROM app_clocks WHERE name='notification'").get().value
       return {items,total,page,pageSize:20,unreadCount,latestPublishedAt}
     },
     viewNotification(id,userId) {
@@ -396,7 +397,7 @@ export function createStore(path) {
     },
     notificationReadThrough(userId) {return db.prepare('SELECT read_through FROM notification_reads WHERE user_id=?').get(userId)?.read_through ?? 0},
     readNotifications(userId) {
-      const through = db.prepare('SELECT value FROM notification_clock WHERE id=1').get().value
+      const through = db.prepare("SELECT value FROM app_clocks WHERE name='notification'").get().value
       db.prepare('INSERT INTO notification_reads(user_id,read_through) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET read_through=MAX(read_through,excluded.read_through)').run(userId,through)
       return through
     },
@@ -413,7 +414,7 @@ export function createStore(path) {
         const item = db.prepare('SELECT published_at FROM notifications WHERE id=? AND recipient_user_id IS NULL').get(id)
         if (!item) {db.exec('ROLLBACK'); return null}
         if (item.published_at !== null) {db.exec('COMMIT'); return {publishedAt:item.published_at, alreadyPublished:true}}
-        const publishedAt = db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(Date.now()).value
+        const publishedAt = db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(Date.now()).value
         db.prepare('UPDATE notifications SET published_at=?,updated_at=? WHERE id=?').run(publishedAt,Date.now(),id)
         db.exec('COMMIT')
         return {publishedAt,alreadyPublished:false}
@@ -506,7 +507,7 @@ export function createStore(path) {
         try {
           const added = db.prepare('INSERT OR IGNORE INTO earned_badges(user_id,id,name,detail) VALUES(?,?,?,?)').run(userId,id,name,detail).changes
           if (added) {
-            const now=Date.now(), publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+            const now=Date.now(), publishedAt=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
             db.prepare('INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)').run(randomUUID(),`Huy hiệu mới: ${name}`,`Chúc mừng bạn đã mở khóa huy hiệu “${name}”! ${detail}. Mỗi nỗ lực đều xứng đáng được ghi nhận.`,'/profile#badges','Xem huy hiệu','all',userId,publishedAt,now,now)
           }
           db.exec('COMMIT')
@@ -586,8 +587,8 @@ export function createStore(path) {
     session(sessionToken, now = Date.now()) {
       this.expireProMemberships(now)
       if (!sessionToken) return null
-      const account = db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.is_mod AS isMod, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,(SELECT frame FROM shop_equipped WHERE user_id=users.id) AS avatarFrame,(SELECT background FROM shop_backgrounds WHERE user_id=users.id) AS profileBackground FROM sessions
-        JOIN users ON users.id = sessions.user_id WHERE token_hash = ? AND expires_at > ? AND users.disabled=0`).get(hash(sessionToken), now) ?? null
+      const account = db.prepare(`SELECT users.id, users.email, users.name, users.image, users.role, users.is_mod AS isMod, users.pro_granted_at AS proGrantedAt, users.pro_expires_at AS proExpiresAt,users.pro_duration_months AS proDurationMonths,users.plus_expires_at AS plusExpiresAt,appearance.background AS profileBackground FROM sessions
+        JOIN users ON users.id = sessions.user_id LEFT JOIN shop_appearance appearance ON appearance.user_id=users.id WHERE token_hash = ? AND expires_at > ? AND users.disabled=0`).get(hash(sessionToken), now) ?? null
       return account?{...account,isMod:Boolean(account.isMod),avatarFrame:shop.frame(account.id,now)}:null
     },
     libraryCourses() {

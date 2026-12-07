@@ -105,7 +105,7 @@ test('new shop prices migrate once, preserving prior purchases and later admin c
    const p=s.shop.snapshot(null).products.find(p=>p.id===id);s.db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...p,price,enabled:id!=='scholarship-10'}),id)
   }
   s.shop.buy(buyer.user,{productId:'frame-leaf',expectedPrice:150})
-  s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261025-scholarship-frame-prices');s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261107-dua-value-v2');s.close();s=createStore(file)
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261025-scholarship-frame-prices');s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261107-dua-value-v2');s.close();s=createStore(file)
   const prices=Object.fromEntries(s.shop.snapshot(null).products.filter(p=>!p.rewardOnly&&p.price!=null).map(p=>[p.id,p.price]))
   assert.deepEqual(prices,{"outfit-data-field":3750000,"outfit-data-studio":4800000,"outfit-data-lab":6500000,"outfit-data-cargo":2200000,"outfit-data-denim":2900000,"outfit-data-cap":20000000,"outfit-data-headphones":9000000,"outfit-data-leaf-wings":50000000,"outfit-data-frost-wings":50000000,"outfit-data-dusk-wings":50000000,"outfit-data-main-aura":5000000000,"outfit-data-hair-chestnut":100000,"outfit-data-hair-lilac":120000,"outfit-data-hair-cloud":140000,"noel-box":10000000,"dreamers-box":5000000,"fallen-box":5000000,"choice-box":7500000,"data-squad-box":2000000,"universe-message": 500000, "mystery-egg": 2000000, "background-meadow": 500000, "background-sunset": 1000000, "background-starlight": 2000000, "plus-7d": 1000000, "scholarship-10": 3000000, "frame-leaf": 300000, "frame-sun": 600000, "frame-sky": 1000000})
   assert.equal(s.shop.snapshot(null).products.find(p=>p.id==='scholarship-10').enabled,true)
@@ -167,7 +167,7 @@ test('Plus one-day migration updates legacy catalog once and preserves existing 
   const signed=sign(s,'legacy-duration'),expiry=Date.now()+7*86400000
   s.db.prepare("UPDATE users SET role='plus',plus_expires_at=? WHERE id=?").run(expiry,signed.user.id)
   s.db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({id:'plus-7d',kind:'membership',name:'Plus 7 ngày',description:'Plus 7 ngày',price:62000,enabled:false}),'plus-7d')
-  s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261027-plus-one-day');s.close();s=createStore(file)
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261027-plus-one-day');s.close();s=createStore(file)
   const product=s.shop.snapshot(null).products.find(p=>p.id==='plus-7d')
   assert.equal(product.name,'Plus 1 ngày');assert.match(product.description,/trong 1 ngày/);assert.equal(product.price,62000);assert.equal(product.enabled,false)
   assert.equal(s.session(signed.sessionToken).plusExpiresAt,expiry)

@@ -1,3 +1,4 @@
+import {migrationHistory,migrateShopAppearance} from './database-consolidation.mjs'
 import {isDuaCharacter,outfitSlots,wornPieces} from '../shared/data-outfits.mjs'
 import {createBlindBox,pickBlindBox,duaStarterCatalog} from './blind-box.mjs'
 import {createUniverseMessages} from './universe-messages.mjs'
@@ -41,64 +42,63 @@ export function createShop(db,rankingRewards){
  }
 
  db.exec(`CREATE TABLE IF NOT EXISTS shop_products(id TEXT PRIMARY KEY,config TEXT NOT NULL);
- CREATE TABLE IF NOT EXISTS shop_orders(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,product_id TEXT NOT NULL,price INTEGER NOT NULL,code TEXT UNIQUE,created_at INTEGER NOT NULL,redeemed_at INTEGER,description TEXT NOT NULL DEFAULT '',UNIQUE(user_id,product_id));
- CREATE TABLE IF NOT EXISTS shop_equipped(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,frame TEXT NOT NULL);`)
+ CREATE TABLE IF NOT EXISTS shop_orders(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,product_id TEXT NOT NULL,price INTEGER NOT NULL,code TEXT UNIQUE,created_at INTEGER NOT NULL,redeemed_at INTEGER,description TEXT NOT NULL DEFAULT '',UNIQUE(user_id,product_id));`)
  db.exec(`CREATE TABLE IF NOT EXISTS shop_membership_orders(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,product_id TEXT NOT NULL,price INTEGER NOT NULL,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,description TEXT NOT NULL,UNIQUE(user_id,request_id))`)
  for(const p of defaults)db.prepare('INSERT OR IGNORE INTO shop_products(id,config) VALUES(?,?)').run(p.id,JSON.stringify(p))
  // Apply this price release once, including products already configured in production.
- db.exec('CREATE TABLE IF NOT EXISTS shop_catalog_updates(id TEXT PRIMARY KEY)')
+ const history=migrationHistory(db,'shop')
  db.exec('BEGIN IMMEDIATE')
  try{
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get('20261025-scholarship-frame-prices')){
+  if(!history.get('20261025-scholarship-frame-prices')){
    for(const [id,price] of [['scholarship-10',100000],['frame-leaf',5000],['frame-sun',10000],['frame-sky',15000]]){
     const product=JSON.parse(db.prepare('SELECT config FROM shop_products WHERE id=?').get(id).config)
     db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...product,price,...(id==='scholarship-10'?{enabled:true}:{})}),id)
    }
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run('20261025-scholarship-frame-prices')
+   history.record('20261025-scholarship-frame-prices')
   }
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get('20261027-plus-one-day')){
+  if(!history.get('20261027-plus-one-day')){
    const product=JSON.parse(db.prepare('SELECT config FROM shop_products WHERE id=?').get('plus-7d').config)
    db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...product,name:'Plus 1 ngày',description:defaults.find(p=>p.id==='plus-7d').description}),'plus-7d')
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run('20261027-plus-one-day')
+   history.record('20261027-plus-one-day')
   }
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get(duaPrices.version)){
+  if(!history.get(duaPrices.version)){
    for(const [id,price] of Object.entries(duaPrices.shop)){
     const row=db.prepare('SELECT config FROM shop_products WHERE id=?').get(id)
     if(row)db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.config),price}),id)
    }
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(duaPrices.version)
+   history.record(duaPrices.version)
   }
   const outfitPriceRelease='20261125-outfit-prices'
-  if(!db.prepare('SELECT 1 FROM shop_catalog_updates WHERE id=?').get(outfitPriceRelease)){
+  if(!history.get(outfitPriceRelease)){
    const update=db.prepare("UPDATE shop_products SET config=json_set(config,'$.price',?) WHERE id=?")
    for(const item of duaStarterCatalog.outfits){
     if(item.price!==null&&['top','bottom','accessory'].includes(item.slot))update.run(duaMinor(item.price),item.id)
    }
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(outfitPriceRelease)
+   history.record(outfitPriceRelease)
   }
   const dreamersRelease='dreamers-box-500k'
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get(dreamersRelease)){
+  if(!history.get(dreamersRelease)){
    const product=JSON.parse(db.prepare('SELECT config FROM shop_products WHERE id=?').get('dreamers-box').config)
    if(product.price===2000000){
     db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...product,price:duaPrices.shop['dreamers-box']}),product.id)
    }
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(dreamersRelease)
+   history.record(dreamersRelease)
+  }
+  if(!history.get('20261107-blind-box-v1')){
+   const row=db.prepare('SELECT config FROM shop_products WHERE id=?').get('mystery-egg'),old=JSON.parse(row.config),item=defaults.find(p=>p.id==='mystery-egg')
+   db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...old,name:item.name,description:item.description}),'mystery-egg')
+   history.record('20261107-blind-box-v1')
   }
   db.exec('COMMIT')
  }catch(error){db.exec('ROLLBACK');throw error}
- if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get('20261107-blind-box-v1')){
-  const row=db.prepare('SELECT config FROM shop_products WHERE id=?').get('mystery-egg'),old=JSON.parse(row.config),item=defaults.find(p=>p.id==='mystery-egg')
-  db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...old,name:item.name,description:item.description}),'mystery-egg')
-  db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run('20261107-blind-box-v1')
- }
  // Apply the requested collection name/price once; retain receipts and later admin edits.
  db.exec('BEGIN IMMEDIATE')
  try{
   const release='20261108-blind-box-dua-friend-200k'
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get(release)){
+  if(!history.get(release)){
    const row=db.prepare('SELECT config FROM shop_products WHERE id=?').get('mystery-egg'),item=defaults.find(p=>p.id==='mystery-egg')
    db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.config),name:item.name,price:item.price}),'mystery-egg')
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(release)
+   history.record(release)
   }
   db.exec('COMMIT')
  }catch(error){db.exec('ROLLBACK');throw error}
@@ -106,27 +106,27 @@ export function createShop(db,rankingRewards){
  db.exec('BEGIN IMMEDIATE')
  try{
   const release='20261108-universe-366-daily-50k'
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get(release)){
+  if(!history.get(release)){
    const item=defaults.find(p=>p.id==='universe-message'),old=JSON.parse(db.prepare('SELECT config FROM shop_products WHERE id=?').get(item.id).config)
    db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...old,price:item.price,description:item.description}),item.id)
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(release)
+   history.record(release)
   }
   db.exec('COMMIT')
  }catch(error){db.exec('ROLLBACK');throw error}
  db.exec('BEGIN IMMEDIATE')
  try{
   const release='20261108-universe-3-per-day'
-  if(!db.prepare('SELECT id FROM shop_catalog_updates WHERE id=?').get(release)){
+  if(!history.get(release)){
    const row=db.prepare('SELECT config FROM shop_products WHERE id=?').get('universe-message'),item=defaults.find(p=>p.id==='universe-message')
    db.prepare('UPDATE shop_products SET config=? WHERE id=?').run(JSON.stringify({...JSON.parse(row.config),description:item.description}),item.id)
-   db.prepare('INSERT INTO shop_catalog_updates(id) VALUES(?)').run(release)
+   history.record(release)
   }
   db.exec('COMMIT')
  }catch(error){db.exec('ROLLBACK');throw error}
- db.exec('CREATE TABLE IF NOT EXISTS shop_backgrounds(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,background TEXT NOT NULL)')
- const background=userId=>db.prepare('SELECT background FROM shop_backgrounds WHERE user_id=?').get(userId)?.background??null
+ migrateShopAppearance(db)
+ const background=userId=>db.prepare('SELECT background FROM shop_appearance WHERE user_id=?').get(userId)?.background??null
  const products=()=>[...db.prepare('SELECT config FROM shop_products ORDER BY rowid').all().map(r=>JSON.parse(r.config)),...(rankingRewards?.products??[])]
- const frame=(userId,now=Date.now())=>{const id=db.prepare('SELECT frame FROM shop_equipped WHERE user_id=?').get(userId)?.frame??null;return id?.startsWith('frame-champion-')&&!(rankingRewards?.expiry(userId,id)>now)?null:id}
+ const frame=(userId,now=Date.now())=>{const id=db.prepare('SELECT frame FROM shop_appearance WHERE user_id=?').get(userId)?.frame??null;return id?.startsWith('frame-champion-')&&!(rankingRewards?.expiry(userId,id)>now)?null:id}
  const fail=(status,message)=>{throw Object.assign(new Error(message),{status})}
  const admin=user=>{if(user?.role!=='admin')fail(403,'Chỉ quản trị viên được thực hiện thao tác này.')}
  const visibleProducts=()=>products().map(product=>product.kind==='membership'?{...product,enabled:false}:product)
@@ -199,7 +199,7 @@ export function createShop(db,rankingRewards){
      SELECT ?,id,?,0,?,? FROM users WHERE id=? AND disabled=0
      ON CONFLICT(id) DO NOTHING`).run(id,schoolFrameId,now,schoolFrameDescription,userId)
     if(result.changes){
-     const publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+     const publishedAt=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
      db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
       VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(id,'Bạn vừa nhận khung Học Giỏi!',
        'Mừng ngày Nhà giáo Việt Nam 20/11! Khung Học Giỏi đã có trong Túi đồ của bạn và có thể dùng vĩnh viễn.',
@@ -287,15 +287,15 @@ export function createShop(db,rankingRewards){
    if(body&&Object.hasOwn(body,'background')){
     const id=body.background
     if(id!==null&&(!defaults.some(p=>p.id===id&&p.kind==='background')||!db.prepare('SELECT id FROM shop_orders WHERE user_id=? AND product_id=?').get(user.id,id)))fail(400,'Bạn chưa sở hữu nền hồ sơ này.')
-    if(id===null)db.prepare('DELETE FROM shop_backgrounds WHERE user_id=?').run(user.id)
-    else db.prepare('INSERT INTO shop_backgrounds(user_id,background) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET background=excluded.background').run(user.id,id)
+    if(id===null)db.prepare('UPDATE shop_appearance SET background=NULL WHERE user_id=?').run(user.id)
+    else db.prepare('INSERT INTO shop_appearance(user_id,background) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET background=excluded.background').run(user.id,id)
     return snapshot(user)
    }
    const id=body?.frame
    const rewardFrame=rankingRewards?.products.some(p=>p.id===id)
    if(id!==null&&(rewardFrame?!(rankingRewards.expiry(user.id,id)>now):(!defaults.some(p=>p.id===id&&p.kind==='frame')||!db.prepare('SELECT id FROM shop_orders WHERE user_id=? AND product_id=?').get(user.id,id))))fail(400,'Bạn chưa sở hữu khung này hoặc khung đã hết hạn.')
-   if(id===null)db.prepare('DELETE FROM shop_equipped WHERE user_id=?').run(user.id)
-   else db.prepare('INSERT INTO shop_equipped(user_id,frame) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET frame=excluded.frame').run(user.id,id)
+   if(id===null)db.prepare('UPDATE shop_appearance SET frame=NULL WHERE user_id=?').run(user.id)
+   else db.prepare('INSERT INTO shop_appearance(user_id,frame) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET frame=excluded.frame').run(user.id,id)
    return snapshot(user)
   },
   vouchers(user){admin(user);return {vouchers:db.prepare(`SELECT o.id,o.code,o.created_at AS createdAt,o.redeemed_at AS redeemedAt,u.name,u.email FROM shop_orders o JOIN users u ON u.id=o.user_id WHERE o.code IS NOT NULL UNION ALL SELECT 'attendance:' || g.day,g.code,CAST(strftime('%s',g.day) AS INTEGER)*1000,g.redeemed_at,u.name,u.email FROM attendance_gifts g JOIN users u ON u.id=g.user_id WHERE g.code IS NOT NULL ORDER BY createdAt DESC LIMIT 200`).all()}},

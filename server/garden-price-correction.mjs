@@ -1,13 +1,14 @@
+import {migrationHistory} from './database-consolidation.mjs'
 import {upgradeGardenReturns} from './garden-returns.mjs'
 import {formatDua} from '../src/duaCurrency.mjs'
 export function applyGardenPriceCorrection(db,catalog,plan,hash,now=Date.now()){
  if(plan.id!=='garden-current-price-20261107'||plan.cohortCheck!=='exact'||!Number.isSafeInteger(plan.until))throw Error('Unverified correction plan')
- db.exec(`CREATE TABLE IF NOT EXISTS garden_price_correction_runs(id TEXT PRIMARY KEY,hash TEXT NOT NULL,applied_at INTEGER NOT NULL,cutoff INTEGER NOT NULL);
- CREATE TABLE IF NOT EXISTS garden_price_corrections(user_id TEXT NOT NULL,source_event TEXT NOT NULL,paid INTEGER NOT NULL,expected INTEGER NOT NULL,amount INTEGER NOT NULL,evidence TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,source_event));`)
+ const history=migrationHistory(db,'garden-price-correction')
+ db.exec(`CREATE TABLE IF NOT EXISTS garden_price_corrections(user_id TEXT NOT NULL,source_event TEXT NOT NULL,paid INTEGER NOT NULL,expected INTEGER NOT NULL,amount INTEGER NOT NULL,evidence TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,source_event));`)
  db.exec('BEGIN IMMEDIATE')
  try{
-  const previous=db.prepare('SELECT hash FROM garden_price_correction_runs WHERE id=?').get(plan.id)
-  if(previous){if(previous.hash!==hash)throw Error('Plan changed after application');db.exec('COMMIT');return {replayed:true,amount:0,users:[],repriced:0}}
+  const previous=history.get(plan.id)
+  if(previous){if(JSON.parse(previous.details).hash!==hash)throw Error('Plan changed after application');db.exec('COMMIT');return {replayed:true,amount:0,users:[],repriced:0}}
   const adjustments=new Map(),seen=new Set()
   for(const row of plan.rows){
    if(seen.has(row.event))throw Error('Duplicate source event');seen.add(row.event)
@@ -31,7 +32,7 @@ export function applyGardenPriceCorrection(db,catalog,plan,hash,now=Date.now()){
   if(users.length!==adjustments.size)throw Error('Missing wallet')
   const amount=users.reduce((sum,u)=>sum+u.amount,0)
   if(amount!==plan.rows.reduce((sum,r)=>sum+r.difference,0))throw Error('Credit total mismatch')
-  db.prepare('INSERT INTO garden_price_correction_runs VALUES(?,?,?,?)').run(plan.id,hash,now,plan.until)
+  history.record(plan.id,now,JSON.stringify({hash,cutoff:plan.until}))
   db.exec('COMMIT');return {replayed:false,amount,users,repriced}
  }catch(error){db.exec('ROLLBACK');throw error}
 }

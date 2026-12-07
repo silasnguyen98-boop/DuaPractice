@@ -1,3 +1,4 @@
+import {migrationHistory} from './database-consolidation.mjs'
 import {randomUUID} from 'node:crypto'
 import {missionStartsAt,missionEndsAt,missionNewRoundAt} from './community-missions.mjs'
 import survey from './feedback-survey.json' with {type:'json'}
@@ -38,16 +39,15 @@ export function createWorldEvents(db){
  seed.run('ranking-weekly-board','Đường đua hằng tuần','Dẫn đầu Top chăm học hoặc Top Tài Phiệt để nhận khung vinh danh trong 30 ngày.','/leaderboard',missionStartsAt,0,'study',1,now,'ranking',0)
  seed.run('threads-sharing-2026','Chia sẻ · Nhận Plus','Chia sẻ trải nghiệm DUA Edu trên Threads · Bài được duyệt nhận Plus 30 ngày.','/community/missions',missionStartsAt,missionEndsAt,'gift',1,now,'threads',1)
  seed.run('feedback-experience-2026','Feedback · Nhận Plus','Điền form nhận Plus 14 ngày. Góp ý chi tiết, hữu ích được tặng thêm 16 ngày.','/community/feedback',missionEndsAt,now>=missionNewRoundAt?missionNewRoundAt:0,'gift',1,now,'booth',Number(now<missionNewRoundAt))
- db.exec('CREATE TABLE IF NOT EXISTS world_event_releases(id TEXT PRIMARY KEY)')
+ const history=migrationHistory(db,'world-events')
  if(now>=missionNewRoundAt){
   db.exec('BEGIN IMMEDIATE')
   try{
-   const markRelease=db.prepare('INSERT OR IGNORE INTO world_event_releases VALUES(?)')
-   if(markRelease.run('threads-100-20261116').changes){
+   if(history.record('threads-100-20261116')){
     db.prepare('UPDATE world_events SET ends_at=?,show_on_map=0,updated_at=? WHERE id=?').run(missionNewRoundAt,now,'feedback-experience-2026')
     db.prepare('UPDATE world_events SET title=?,description=?,href=?,starts_at=?,ends_at=0,enabled=1,updated_at=? WHERE id=?').run('Threads · 100 suất Plus','Chia sẻ trải nghiệm trên Threads · 100 suất mới, mỗi bạn nhận 30 ngày Plus sau duyệt.','/missions?tab=events&mission=threads',missionNewRoundAt,now,'threads-sharing-2026')
    }
-   if(markRelease.run('feedback-event-archive').changes){
+   if(history.record('feedback-event-archive')){
     // A previous release hid this booth automatically. Preserve later admin edits.
     db.prepare(`UPDATE world_events SET enabled=1,show_on_map=0
       WHERE id='feedback-experience-2026' AND ends_at=? AND enabled=0
@@ -56,7 +56,7 @@ export function createWorldEvents(db){
        AND target=world_events.id AND created_at>=world_events.updated_at
       )`).run(missionNewRoundAt)
    }
-   if(markRelease.run('feedback-survey-gift-reopening-20261201').changes){
+   if(history.record('feedback-survey-gift-reopening-20261201')){
     db.prepare(`UPDATE world_events SET title=?,description=?,href=?,starts_at=?,ends_at=0,enabled=1,
       show_on_map=1,action_label='Điền form',updated_at=? WHERE id=?`).run(survey.title,survey.description,survey.path,now,now,survey.id)
    }

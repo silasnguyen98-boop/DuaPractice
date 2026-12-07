@@ -21,7 +21,7 @@ Link http://, https:// và www. trong nội dung tin nhắn tự chuyển thành
 
 Admin có nút **Ghim** dưới mỗi tin nhắn chưa ghim. Mọi người thấy mục Tin đã ghim và số lượng ở phía trên lịch sử chat. Nội dung mặc định thu gọn; nhấn Hiện/Ẩn trên dòng tiêu đề để mở hoặc thu lại, dành thêm chiều cao cho tin thường. Lựa chọn được giữ khi đóng/mở box chat trong cùng phiên trang. Mọi tin nhắn đều không bị giới hạn thời gian hoặc số lượng; giữ nguyên khi tải lại trang, phòng trống và restart auth server. Admin chọn **Xóa tin ghim** để xóa tin đó khỏi database và lịch sử hiện tại. Người dùng thường không có nút quản lý và API cũng kiểm tra role admin từ phiên đăng nhập, cùng Origin.
 
-Bảng SQLite `world_chat_pins` lưu snapshot tin gốc (`id`, `payload`, `pinned_at`, `pinned_by`) trong cùng database auth được mount volume. Không lưu nội dung từ body quản trị thay cho snapshot gốc. Ghim lặp một tin là idempotent.
+Tin ghim lưu thời điểm và người ghim trong `world_chat_messages`. Bản chụp tin ghim cũ được giữ nếu khác nội dung trong lịch sử. Không lưu nội dung từ body quản trị thay cho snapshot gốc. Ghim lặp một tin là idempotent.
 
 - `PUT /api/world-chat/pins/:id`: ghim một tin còn trong lịch sử hoặc đã ghim; chỉ admin.
 - `DELETE /api/world-chat/messages/:id`: xóa tin khỏi phần ghim và lịch sử; chỉ admin.
@@ -44,6 +44,6 @@ Mỗi tin thường và tin ghim có nút Thả cảm xúc với 👍 ❤️ �
 
 `PUT /api/world-chat/messages/:id/reaction` nhận `{emoji}` hoặc `{emoji:null}`. Server lấy người dùng từ session, kiểm tra Origin, emoji và tin còn khả dụng; gửi lại cùng lựa chọn không tăng lượt. Sự kiện `reactions` trả tổng lượt và phiên bản cập nhật, chỉ gửi `myReaction` cho các kết nối của người thao tác. History và pins được cá nhân hóa để khôi phục lựa chọn khi kết nối lại. Client bỏ qua cập nhật phiên bản cũ.
 
-Lựa chọn lưu trong `world_chat_reactions`, phiên bản trong `world_chat_reaction_versions`. Cảm xúc của mọi tin nhắn được giữ qua thời gian và khởi động lại máy chủ. Xóa tin cũng xóa cảm xúc. Không phát danh sách ID người thả cảm xúc cho người xem.
+Lựa chọn lưu trong `world_chat_reactions`, phiên bản trong `world_chat_messages.reaction_version`. Cảm xúc của mọi tin nhắn được giữ qua thời gian và khởi động lại máy chủ. Xóa tin cũng xóa cảm xúc. Không phát danh sách ID người thả cảm xúc cho người xem.
 
 Kiểm tra backend: `server/world-chat.test.mjs`, `server/world-chat-reactions.test.mjs`. Kiểm tra giao diện: `tests/world-chat.spec.ts`, `tests/world-chat-reactions.spec.ts` trên desktop/mobile.

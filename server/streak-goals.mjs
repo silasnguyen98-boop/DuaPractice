@@ -122,7 +122,7 @@ export function createStreakGoals(db,memberId,resolveFrame){
     SELECT user_id,SUM(CASE WHEN julianday(latest)-julianday(day)=n-1 THEN 1 ELSE 0 END) AS streak
     FROM numbered GROUP BY user_id
   ), ranked AS (
-    SELECT u.id,u.name,u.image,(SELECT frame FROM shop_equipped WHERE user_id=u.id) AS avatarFrame,s.streak,
+    SELECT u.id,u.name,u.image,(SELECT frame FROM shop_appearance WHERE user_id=u.id) AS avatarFrame,s.streak,
       RANK() OVER(ORDER BY s.streak DESC) AS rank,
       ROW_NUMBER() OVER(ORDER BY s.streak DESC,u.name,u.id) AS position,COUNT(*) OVER() AS total
     FROM scores s JOIN users u ON u.id=s.user_id WHERE u.disabled=0 AND u.role<>'admin'

@@ -76,7 +76,7 @@ export function createLessonFeedback(db){
   try{
    db.prepare(`INSERT INTO lesson_feedback(id,user_id,course,lesson,stars,comment,tags,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id,course,lesson) DO UPDATE SET stars=excluded.stars,comment=excluded.comment,tags=excluded.tags,status='new',updated_at=excluded.updated_at,reviewed_at=NULL,reviewed_by=NULL`).run(id,user.id,body.course,body.lesson,body.stars,comment,JSON.stringify(tags),time,time)
    if(!old?.notified_at&&(comment||tags.includes('Lỗi kỹ thuật'))){
-    const published=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(time).value
+    const published=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(time).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'admin',?,?,?)`).run(randomUUID(),'Phản hồi bài học cần xem',`Bài “${lesson.title}” có góp ý mới (${body.stars}/5 sao).`,'/admin?tab=lesson-feedback','Xem phản hồi',published,time,time)
     db.prepare('UPDATE lesson_feedback SET notified_at=? WHERE id=?').run(time,id)
    }

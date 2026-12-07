@@ -66,7 +66,7 @@ test('legacy catalog migrates once and keeps old companions, prices, and adminis
   const user=sign(s,'legacy'),admin=sign(s,'admin');admin.role='admin'
   s.db.prepare('INSERT INTO learning_companions(user_id,state) VALUES(?,?)').run(user.id,JSON.stringify({name:'Mít',species:'cat',careDays:3,hidden:false,resting:true}))
   s.shop.configure(admin,{id:'mystery-egg',price:10000,description:'Mô tả trứng cũ',enabled:false})
-  s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261107-blind-box-v1');s.close();s=createStore(file)
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261107-blind-box-v1');s.close();s=createStore(file)
   const product=s.shop.snapshot(user).products.find(p=>p.id==='mystery-egg')
   assert.match(product.name,/Blind Box/);assert.equal(product.price,10000);assert.equal(product.enabled,false)
   assert.equal(s.shop.snapshot(user).companion.name,'Mít')
@@ -81,7 +81,7 @@ test('Dứa & Friend release updates the live product once to 200,000 DUA and pr
   const user=sign(s,'old-price-collector'),admin=sign(s,'release-admin');admin.role='admin';fund(s,user,3000000)
   s.shop.configure(admin,{id:'mystery-egg',price:300000,description:'Mô tả giữ lại',enabled:true})
   const receipt=s.shop.buy(user,box('old-price-pull-request-0001',300000),1234)
-  s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261108-blind-box-dua-friend-200k')
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261108-blind-box-dua-friend-200k')
   s.close();s=createStore(file)
   const product=s.shop.snapshot(user).products.find(p=>p.id==='mystery-egg')
   assert.equal(product.name,'Blind Box - Dứa & Friend');assert.equal(product.price,2000000);assert.equal(product.description,'Mô tả giữ lại')

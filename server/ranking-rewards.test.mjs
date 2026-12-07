@@ -10,7 +10,7 @@ const day=86400000,week=7*day
 const signIn=(s,name)=>s.signIn({sub:name,name,email:`${name}@reward.test`,email_verified:true},365*day)
 function period(s,now=Date.now()){
  const p=rankingPeriod('previous-week',now)
- s.db.prepare('UPDATE ranking_reward_clock SET next_start=? WHERE id=1').run(p.start)
+ s.db.prepare("UPDATE app_clocks SET value=? WHERE name='ranking-reward'").run(p.start)
  return {...p,now}
 }
 function xp(s,u,time,lesson='sql-basic-select-01'){

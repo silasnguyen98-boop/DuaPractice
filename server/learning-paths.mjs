@@ -1,3 +1,4 @@
+import {migrationHistory} from './database-consolidation.mjs'
 import {readFileSync} from 'node:fs'
 import {isAdminOnlyCourse,isUpcomingDomainCourse} from './admin-only-courses.mjs'
 const defaults=JSON.parse(readFileSync(new URL('./learning-path-defaults.json',import.meta.url),'utf8'))
@@ -7,12 +8,16 @@ function fail(status,message){throw Object.assign(Error(message),{status})}
 function text(value,max,required=true){if(typeof value!=='string'||value.length>max||required&&!value.trim())fail(400,'Tên và mô tả chưa hợp lệ.');return value.trim()}
 export function createLearningPaths(store){
  const db=store.db
- db.exec(`CREATE TABLE IF NOT EXISTS learning_paths(id TEXT PRIMARY KEY,definition TEXT NOT NULL,revision INTEGER NOT NULL,updated_at INTEGER NOT NULL);
- CREATE TABLE IF NOT EXISTS learning_path_migrations(id TEXT PRIMARY KEY);`)
- if(!db.prepare('SELECT 1 FROM learning_path_migrations WHERE id=?').get('initial-v1')){
-  db.exec('BEGIN IMMEDIATE')
-  try{for(const path of defaults)db.prepare('INSERT OR IGNORE INTO learning_paths VALUES(?,?,1,?)').run(path.id,JSON.stringify(path),Date.now());db.prepare('INSERT INTO learning_path_migrations VALUES(?)').run('initial-v1');db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
- }
+ db.exec(`CREATE TABLE IF NOT EXISTS learning_paths(id TEXT PRIMARY KEY,definition TEXT NOT NULL,revision INTEGER NOT NULL,updated_at INTEGER NOT NULL)`)
+ const history=migrationHistory(db,'learning-paths')
+ db.exec('BEGIN IMMEDIATE')
+ try{
+  if(history.record('initial-v1')){
+   const insert=db.prepare('INSERT OR IGNORE INTO learning_paths VALUES(?,?,1,?)')
+   for(const path of defaults)insert.run(path.id,JSON.stringify(path),Date.now())
+  }
+  db.exec('COMMIT')
+ }catch(e){db.exec('ROLLBACK');throw e}
  const role=user=>user?db.prepare('SELECT role,disabled FROM users WHERE id=?').get(user.id):null
  const requireAdmin=user=>{const actor=role(user);if(actor?.role!=='admin'||actor.disabled)fail(403,'Chỉ quản trị viên được sửa lộ trình.')}
  const read=row=>({...JSON.parse(row.definition),revision:row.revision,updatedAt:row.updated_at})

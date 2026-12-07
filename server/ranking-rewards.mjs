@@ -10,7 +10,7 @@ export const rankingRewardProducts=[
 const weekMs=7*86400000
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status})}
 export function createRankingRewards(db,rankingLessons,now=Date.now()){
- db.exec(`CREATE TABLE IF NOT EXISTS ranking_reward_clock(id INTEGER PRIMARY KEY CHECK(id=1),next_start INTEGER NOT NULL);
+ db.exec(`
  CREATE TABLE IF NOT EXISTS ranking_reward_weeks(start INTEGER PRIMARY KEY,end INTEGER NOT NULL,settled_at INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS ranking_rewards(
   id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -20,7 +20,7 @@ export function createRankingRewards(db,rankingLessons,now=Date.now()){
   UNIQUE(board,period_start));
  CREATE INDEX IF NOT EXISTS ranking_rewards_owner ON ranking_rewards(user_id,product_id,expires_at);`)
  // Launch with the most recently completed week; later restarts catch up every missed week.
- db.prepare('INSERT OR IGNORE INTO ranking_reward_clock(id,next_start) VALUES(1,?)').run(rankingPeriod('previous-week',now).start)
+ db.prepare("INSERT INTO app_clocks VALUES ('ranking-reward',?) ON CONFLICT(name) DO NOTHING").run(rankingPeriod('previous-week',now).start)
  const levelWinner=db.prepare(`SELECT u.id,u.name,SUM(CASE WHEN p.course LIKE 'practice/%' THEN ? ELSE ? END) AS points
   FROM users u JOIN learning_progress p ON p.user_id=u.id
   WHERE u.disabled=0 AND u.role<>'admin' AND p.completed=1 AND p.completed_at>=? AND p.completed_at<?
@@ -34,10 +34,10 @@ export function createRankingRewards(db,rankingLessons,now=Date.now()){
   products:rankingRewardProducts,
   settle(now=Date.now()){
    const currentStart=rankingPeriod('week',now).start
-   if(db.prepare('SELECT next_start FROM ranking_reward_clock WHERE id=1').get().next_start>=currentStart)return
+   if(db.prepare("SELECT value FROM app_clocks WHERE name='ranking-reward'").get().value>=currentStart)return
    db.exec('BEGIN IMMEDIATE')
    try{
-    let start=db.prepare('SELECT next_start FROM ranking_reward_clock WHERE id=1').get().next_start
+    let start=db.prepare("SELECT value FROM app_clocks WHERE name='ranking-reward'").get().value
     for(;start<currentStart;start+=weekMs){
      const end=start+weekMs
      if(!db.prepare('INSERT OR IGNORE INTO ranking_reward_weeks(start,end,settled_at) VALUES(?,?,?)').run(start,end,now).changes)continue
@@ -46,13 +46,13 @@ export function createRankingRewards(db,rankingLessons,now=Date.now()){
       if(!winner)continue
       const product=rankingRewardProducts[board==='level'?0:1],id=randomUUID(),notificationId=randomUUID()
       db.prepare('INSERT INTO ranking_rewards(id,user_id,board,period_start,period_end,points,product_id,notification_id,created_at) VALUES(?,?,?,?,?,?,?,?,?)').run(id,winner.id,board,start,end,winner.points,product.id,notificationId,now)
-      const publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+      const publishedAt=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
       const format=value=>new Date(value).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})
       db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
        VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(notificationId,`Quà Top 1 ${board==='level'?'Top chăm học':'Top Tài Phiệt'}`,`Chúc mừng bạn dẫn đầu tuần ${format(start)} – ${format(end-1)} với ${board==='wealth'?formatDua(winner.points):winner.points.toLocaleString('vi-VN')} ${board==='level'?'XP':'DUA'}! Nhấn Nhận quà để mở khung “${product.name}”. Khung dùng được 30 ngày từ khi nhận và sẽ nằm trong Đồ của tôi.`,'/shop','Nhận quà',winner.id,publishedAt,now,now)
      }
     }
-    db.prepare('UPDATE ranking_reward_clock SET next_start=? WHERE id=1').run(start)
+    db.prepare("UPDATE app_clocks SET value=? WHERE name='ranking-reward'").run(start)
     db.exec('COMMIT')
    }catch(error){db.exec('ROLLBACK');throw error}
   },

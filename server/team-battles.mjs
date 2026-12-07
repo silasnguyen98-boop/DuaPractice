@@ -149,7 +149,7 @@ export function createTeamBattles(db,catalog){
       db.prepare('UPDATE team_battle_members SET result_xp=?,result_rank=?,reward_tier=?,reward=? WHERE battle_id=? AND user_id=?').run(m.xp,rank,rank&&eligible(m,b)?tierAt(rank):null,reward,id,m.userId)
       if(reward)creditGardenCoins(db,m.userId,{event:`arena:team-battle:${id}`,amount:reward,label:`Thưởng ${b.title} · +${formatDua(reward)} DUA`},now)
       if(!m.disabled){
-       const published=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+       const published=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
        const body=reward?`Đội ${teamDisplayName(m.team==='a'?b.team_a:b.team_b)} ${winner==='tie'?'hòa điểm':'chiến thắng'}! Bạn đóng góp ${m.xp.toLocaleString('vi-VN')} XP và nhận ${formatDua(reward)} DUA. Thưởng đã được cộng vào ví.`:`Trận ${b.title} đã kết thúc. Bạn đóng góp ${m.xp.toLocaleString('vi-VN')} XP.${m.xp<b.min_xp?` Cần ít nhất ${b.min_xp} XP để được chia thưởng.`:' Cảm ơn bạn đã cùng đồng đội thi đấu!'}`
        db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),reward?'Đã nhận thưởng đấu đội':'Kết quả đấu đội',body,`/leaderboard?board=teams&round=${encodeURIComponent(id)}`,'Xem kết quả',m.userId,published,now,now)
       }

@@ -32,7 +32,7 @@ export function createDailyThreadMissions(db) {
   const account = db.prepare('SELECT role,disabled FROM users WHERE id=?')
   const lateDays = db.prepare(`SELECT day FROM daily_thread_missions WHERE user_id=? AND status='approved'
     AND day < ? AND reviewed_at >= (unixepoch(day || 'T00:00:00+07:00') + 86400) * 1000 ORDER BY day DESC`)
-  const clock = db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value')
+  const clock = db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value")
   const send = db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at)
     VALUES(?,?,?,?,?,'all',?,?,?,?)`)
 

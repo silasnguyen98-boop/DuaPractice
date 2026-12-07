@@ -77,7 +77,7 @@ test('only admins pin/delete; all messages survive elapsed time, large history a
   let response=await request('PUT',pinPath,'admin',{text:'forged'})
   assert.equal(response.status,200);assert.deepEqual((await response.json()).pins,[message])
   assert.deepEqual((await student.next('pins')).pins,[message])
-  await request('PUT',pinPath);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_chat_pins').get().n,1)
+  await request('PUT',pinPath);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_chat_messages WHERE pinned_at IS NOT NULL').get().n,1)
   now+=16*60000
   const fresh=await stream('fresh'),history=await fresh.next('history')
   assert.deepEqual(history.messages,[message]);assert.deepEqual(history.pins,[message])
@@ -94,7 +94,7 @@ test('only admins pin/delete; all messages survive elapsed time, large history a
   response=await request('DELETE',deletePath)
   assert.equal(response.status,200);assert.deepEqual((await response.json()).pins,[])
   assert.deepEqual(await restored.next('message-deleted'),{id:message.id})
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_chat_pins').get().n,0)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM world_chat_messages WHERE pinned_at IS NOT NULL').get().n,0)
   await stop();await start()
   const finalHistory=await (await stream('last')).next('history');assert.deepEqual(finalHistory.pins,[]);assert.equal(finalHistory.messages.some(item=>item.id===message.id),false)
  }finally{await stop();rmSync(dir,{recursive:true,force:true})}

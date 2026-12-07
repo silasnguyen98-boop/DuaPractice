@@ -4,7 +4,7 @@ Hai lớp `theory/data-mindset` (15 bài) và `theory/data-driven` (21 bài) đ�
 
 Bảng đối chiếu đầy đủ 36 mã cũ trong `server/thinking-course-merge.json`. Giữ mã bài đích ổn định, URL cũ chuyển về mã tương ứng và giữ query referral/hash. Thẻ Mindset cũ và bộ lọc riêng được gộp; roadmap dẫn về lớp chung. Lớp chung mở Free để giữ quyền học của lớp Mindset trước đây.
 
-Migration `server/merge-thinking-courses.mjs`, gọi khi store đã khởi tạo các bảng. Chạy một lần trong transaction có ledger `course_merge_migrations`; mọi bản ghi liên quan trước chuyển đổi được lưu tại `course_merge_archive` (payload JSON). Không thay đổi bảng users hoặc sessions.
+Migration `server/merge-thinking-courses.mjs`, gọi khi store đã khởi tạo các bảng. Chạy một lần trong transaction có ledger `app_migrations` với scope `course-merge`; mọi bản ghi liên quan trước chuyển đổi được lưu tại `course_merge_archive` (payload JSON). Không thay đổi bảng users hoặc sessions.
 
 - Ghi danh lấy hợp của hai lớp theo user_id; giữ ngày sớm nhất, approved ưu tiên pending rồi rejected. Người có lịch sử học hợp lệ nhưng không còn ghi danh được khôi phục quyền học.
 - Tiến độ ánh xạ theo bài tương đương, completed lấy OR, completed_at lấy lần hoàn thành sớm nhất; bản nháp có nội dung lấy bản mới nhất. Không cộng hai lần XP cho bài trùng. Tỷ lệ hoàn thành tính theo tổng 23 bài mới, không bảo đảm giữ phần trăm cũ.

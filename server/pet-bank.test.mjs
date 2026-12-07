@@ -112,7 +112,7 @@ test('returned principal does not inflate wealth rankings, profiles or weekly wi
   for(let i=0;i<3;i++){s.shop.petBankAct(a,op(petA.id,'deposit',500000,`ranking-bank-deposit-0${i}`),p.start+2);s.shop.petBankAct(a,op(petA.id,'withdraw',500000,`ranking-bank-withdraw-0${i}`),p.start+3)}
   const board=s.wealthLeaderboard(a.id,'previous-week',p.end+1);assert.equal(board.currentUser.points,12000000);assert.equal(board.currentUser.rank,2)
   assert.equal(s.memberProfile(board.currentUser.memberId).member.earned,12000000)
-  s.db.prepare('UPDATE ranking_reward_clock SET next_start=? WHERE id=1').run(p.start);s.rankingRewards.settle(p.end)
+  s.db.prepare("UPDATE app_clocks SET value=? WHERE name='ranking-reward'").run(p.start);s.rankingRewards.settle(p.end)
   assert.equal(s.db.prepare("SELECT user_id FROM ranking_rewards WHERE board='wealth' AND period_start=?").get(p.start).user_id,b.id)
  }finally{s.close()}
 })

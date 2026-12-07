@@ -1,9 +1,10 @@
+import {migrationHistory} from './database-consolidation.mjs'
 import {convertLegacyDuaText,duaUnitVersion} from '../src/duaCurrency.mjs'
 export function migrateDuaCurrency(db){
- db.exec('CREATE TABLE IF NOT EXISTS dua_currency_updates(id TEXT PRIMARY KEY)')
- if(db.prepare('SELECT 1 FROM dua_currency_updates WHERE id=?').get(duaUnitVersion))return
+ const history=migrationHistory(db,'dua-currency')
  db.exec('BEGIN IMMEDIATE')
  try{
+  if(!history.record(duaUnitVersion)){db.exec('COMMIT');return}
   for(const row of db.prepare('SELECT user_id,state FROM gardens').all()){
    const state=JSON.parse(row.state);let changed=false
    const previous=state.coins??0,next=previous*10
@@ -29,7 +30,6 @@ export function migrateDuaCurrency(db){
    const next=row.amount*10;if(!Number.isSafeInteger(next))throw Error('Invalid legacy ledger amount')
    db.prepare('UPDATE garden_coin_events SET amount=? WHERE user_id=? AND event=?').run(next,row.user_id,row.event)
   }
-  db.prepare('INSERT INTO dua_currency_updates VALUES(?)').run(duaUnitVersion)
   db.exec('COMMIT')
  }catch(e){db.exec('ROLLBACK');throw e}
 }

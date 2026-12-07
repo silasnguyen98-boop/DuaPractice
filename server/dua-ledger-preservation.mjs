@@ -1,10 +1,12 @@
+import {migrationHistory} from './database-consolidation.mjs'
 // Repair the original 10:1 release using its exact pre-migration ledger.
 // Existing balances and every event earned/spent after that snapshot stay untouched.
 export function preserveLegacyDuaLedger(db,legacyDb){
  const marker='20261107-dua-earned-preservation-v1'
- if(db.prepare('SELECT 1 FROM dua_currency_updates WHERE id=?').get(marker))return {alreadyApplied:true}
+ const history=migrationHistory(db,'dua-currency')
  db.exec('BEGIN IMMEDIATE')
  try{
+  if(!history.record(marker)){db.exec('COMMIT');return {alreadyApplied:true}}
   const wallets=new Map(db.prepare('SELECT user_id,state FROM gardens').all().map(r=>[r.user_id,JSON.parse(r.state).coins??0]))
   const old=legacyDb.prepare('SELECT user_id,event,amount FROM garden_coin_events').all()
   const find=db.prepare('SELECT amount FROM garden_coin_events WHERE user_id=? AND event=?')
@@ -19,7 +21,6 @@ export function preserveLegacyDuaLedger(db,legacyDb){
    const sum=db.prepare('SELECT COALESCE(SUM(amount),0) n FROM garden_coin_events WHERE user_id=?').get(id).n
    if(sum!==coins)throw Error('Wallet reconciliation failed; repair aborted')
   }
-  db.prepare('INSERT INTO dua_currency_updates VALUES(?)').run(marker)
   db.exec('COMMIT')
   return {wallets:wallets.size,legacyEvents:old.length,balancesUnchanged:true}
  }catch(error){db.exec('ROLLBACK');throw error}

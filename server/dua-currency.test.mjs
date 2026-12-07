@@ -25,7 +25,7 @@ test('historical conversion runs once and preserves displayed balances, converts
   s.db.prepare('INSERT INTO garden_coin_events VALUES(?,?,?,?)').run(u.id,'test-credit',50007,1)
   s.db.prepare('INSERT INTO attendance_gifts(user_id,day,cycle,slot,reward) VALUES(?,?,?,?,?)').run(u.id,'2026-01-01',0,1,'5.000 DUA')
   s.db.prepare('INSERT INTO shop_orders(id,user_id,product_id,price,created_at,description) VALUES(?,?,?,?,?,?)').run('old-order',u.id,'frame-leaf',300000,1,'Đổi khung · 300.000 DUA')
-  s.db.prepare('DELETE FROM dua_currency_updates WHERE id=?').run(duaUnitVersion)
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='dua-currency' AND id=?").run(duaUnitVersion)
   s.close();s=createStore(path)
   const read=()=>JSON.parse(s.db.prepare('SELECT state FROM gardens WHERE user_id=?').get(u.id).state)
   assert.equal(formatDua(read().coins),'50.007');assert.equal(read().coins,500070);assert.equal(read().version,garden.version);assert.equal(read().history[0].label,'Thưởng · +5.001 DUA')
@@ -34,7 +34,7 @@ test('historical conversion runs once and preserves displayed balances, converts
   assert.equal(s.db.prepare('SELECT price FROM shop_orders WHERE id=?').get('old-order').price,300000)
   assert.equal(s.db.prepare('SELECT description FROM shop_orders WHERE id=?').get('old-order').description,'Đổi khung · 30.000 DUA')
   s.close();s=createStore(path);assert.equal(read().history[0].label,'Thưởng · +5.001 DUA');assert.equal(read().coins,500070)
-  assert.equal(s.db.prepare('SELECT COUNT(*) n FROM dua_currency_updates WHERE id=?').get(duaUnitVersion).n,1)
+  assert.equal(s.db.prepare("SELECT COUNT(*) n FROM app_migrations WHERE scope='dua-currency' AND id=?").get(duaUnitVersion).n,1)
  }finally{s.close();rmSync(dir,{recursive:true,force:true})}
 })
 test('failed label migration rolls back without marking completion or touching balances',()=>{
@@ -44,11 +44,11 @@ test('failed label migration rolls back without marking completion or touching b
   const state=s.garden(u.id);state.coins=1;state.history=[{label:'+10 DUA',event:'old',at:1}]
   s.db.prepare('UPDATE gardens SET state=? WHERE user_id=?').run(JSON.stringify(state),u.id)
   s.db.prepare('INSERT INTO attendance_gifts(user_id,day,cycle,slot,reward) VALUES(?,?,?,?,?)').run(u.id,'2026-01-01',0,1,'5.000 DUA')
-  s.db.prepare('DELETE FROM dua_currency_updates WHERE id=?').run(duaUnitVersion)
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='dua-currency' AND id=?").run(duaUnitVersion)
   s.db.exec("CREATE TRIGGER fail_conversion BEFORE UPDATE ON attendance_gifts BEGIN SELECT RAISE(ABORT,'conversion failed');END")
   assert.throws(()=>migrateDuaCurrency(s.db),/conversion failed/)
   const saved=JSON.parse(s.db.prepare('SELECT state FROM gardens WHERE user_id=?').get(u.id).state)
   assert.equal(saved.coins,1);assert.equal(saved.history[0].label,'+10 DUA')
-  assert.equal(s.db.prepare('SELECT COUNT(*) n FROM dua_currency_updates WHERE id=?').get(duaUnitVersion).n,0)
+  assert.equal(s.db.prepare("SELECT COUNT(*) n FROM app_migrations WHERE scope='dua-currency' AND id=?").get(duaUnitVersion).n,0)
  }finally{s.close()}
 })

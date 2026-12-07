@@ -21,6 +21,6 @@ test('mismatched legacy data rolls back every ledger change',()=>{
  d.exec("INSERT INTO garden_coin_events VALUES('u','one',1,1)")
  assert.throws(()=>preserveLegacyDuaLedger(d,b),/differs/)
  assert.equal(d.prepare('SELECT amount FROM garden_coin_events').get().amount,1)
- assert.equal(d.prepare('SELECT COUNT(*) n FROM dua_currency_updates').get().n,0)
+ assert.equal(d.prepare("SELECT COUNT(*) n FROM app_migrations WHERE scope='dua-currency'").get().n,0)
  }finally{d.close();b.close()}
 })

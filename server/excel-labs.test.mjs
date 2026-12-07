@@ -86,7 +86,7 @@ test('Excel beginner guidance covers every lesson/exercise and all small example
 test('opening migration changes only Excel metadata/policy and runs once',()=>{
  const s=createStore(':memory:');try{
   const py=s.coursePolicies().find(c=>c.id==='practice/python-excel')
-  s.db.prepare('DELETE FROM course_release_updates').run()
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='course-release'").run()
   s.db.prepare("UPDATE theory_courses SET title='Excel Functions cho Data Analyst',visible=0 WHERE id='excel-functions'").run()
   s.db.prepare("UPDATE course_policies SET mode='approval',pricing='members',price_vnd=100 WHERE course='practice/excel-functions'").run()
   applyExcelCourseOpening(s.db)

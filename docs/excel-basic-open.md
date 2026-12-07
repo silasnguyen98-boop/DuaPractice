@@ -8,7 +8,7 @@ Python ứng dụng trong Excel vẫn chỉ admin; kể cả tài khoản có en
 
 `shared/login-course-access.mjs` là predicate dùng chung cho backend và frontend. Store kiểm tra lại role/disabled từ DB trước khi cấp quyền. API nội dung Excel kiểm tra session; API nội dung Python vẫn kiểm tra admin. Progress vẫn kiểm tra ID bài và same-origin cho thao tác ghi.
 
-`server/excel-course-opening.mjs` cập nhật một lần khi khởi tạo store: đổi tên/tag/level/visible của đúng card Excel, chuyển policy sang open/free, bỏ price_vnd và duyệt trạng thái pending/rejected cũ của đúng lớp này. Marker `course_release_updates` ngăn ghi đè lần sau. Không đổi policy các lớp khác hoặc dữ liệu tiến độ.
+`server/excel-course-opening.mjs` cập nhật một lần khi khởi tạo store: đổi tên/tag/level/visible của đúng card Excel, chuyển policy sang open/free, bỏ price_vnd và duyệt trạng thái pending/rejected cũ của đúng lớp này. Marker trong `app_migrations` với scope `course-release` ngăn ghi đè lần sau. Không đổi policy các lớp khác hoặc dữ liệu tiến độ.
 
 Metadata nguồn trong excelLabCatalog/practiceCatalog/build-ranking-catalog đã được sửa để các lần build sau giữ tên mới và open/free. CourseAccessGate, LearningAppRoot, AppNavigation và thẻ lớp cho phép người đã đăng nhập vào trực tiếp; không hiện nhãn Chỉ admin trên lớp Excel.
 

@@ -21,7 +21,7 @@ export function createCommunityMissions(db){
  const get=id=>db.prepare('SELECT user_id AS userId,post_url AS postUrl,status,requested_at AS requestedAt,note,expires_at AS expiresAt FROM community_mission_claims WHERE user_id=?').get(id)??null
  const remaining=(now=Date.now())=>Math.max(0,(now>=missionNewRoundAt?limit:150)-db.prepare("SELECT count(*) AS n FROM community_mission_claims WHERE campaign_id=? AND status IN ('pending','approved')").get(campaignFor(now)).n)
  const notify=(userId,title,body,now)=>{
- const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+ const at=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
  db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,recipient_user_id,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'all',?,?,?,?)`).run(randomUUID(),title,body,'/missions?tab=events&mission=threads','Xem nhiệm vụ',userId,at,now,now)
  }
  return {
@@ -51,7 +51,7 @@ export function createCommunityMissions(db){
  if(db.prepare('SELECT 1 FROM community_mission_claims WHERE post_url=? AND user_id<>?').get(postUrl,userId))throw Error('DUPLICATE_LINK')
  const requestedAt=Math.max(now,(old?.requestedAt??0)+1)
  db.prepare(`INSERT INTO community_mission_claims(user_id,post_url,status,requested_at,campaign_id) VALUES(?,?,'pending',?,?) ON CONFLICT(user_id) DO UPDATE SET post_url=excluded.post_url,status='pending',requested_at=excluded.requested_at,reviewed_at=NULL,reviewed_by=NULL,note='',expires_at=NULL,campaign_id=excluded.campaign_id`).run(userId,postUrl,requestedAt,campaignFor(now))
- const at=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+ const at=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
  db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'admin',?,?,?)`).run(randomUUID(),'Nhiệm vụ cộng đồng chờ duyệt','Có bài chia sẻ Threads mới cần kiểm tra.','/admin?tab=community-missions','Duyệt bài',at,now,now)
  db.exec('COMMIT');return get(userId)
  }catch(e){db.exec('ROLLBACK');throw e}

@@ -18,7 +18,7 @@ export function createProClaims(db, notifyProGranted) {
     if(previous?.status==='pending'||previous?.status==='approved'){db.exec('COMMIT');return previous}
     if(user.role==='student'||user.role==='admin')throw new Error('ALREADY_PRO')
     db.prepare(`INSERT INTO pro_claims(user_id,class_name,requested_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET class_name=excluded.class_name,requested_at=excluded.requested_at,status='pending',reviewed_at=NULL,reviewed_by=NULL`).run(userId,className,now)
-    const publishedAt=db.prepare('UPDATE notification_clock SET value=MAX(value+1,?) WHERE id=1 RETURNING value').get(now).value
+    const publishedAt=db.prepare("UPDATE app_clocks SET value=MAX(value+1,?) WHERE name='notification' RETURNING value").get(now).value
     db.prepare(`INSERT INTO notifications(id,title,body,link,cta_label,audience,published_at,created_at,updated_at) VALUES(?,?,?,?,?,'admin',?,?,?)`).run(randomUUID(),'Có yêu cầu nhận Pro mới',`Học viên lớp ${className} vừa gửi yêu cầu nhận Pro 1 năm.`,'/admin?tab=pro-claims','Duyệt Pro',publishedAt,now,now)
     db.exec('COMMIT');return get(userId)
    } catch(error){db.exec('ROLLBACK');throw error}

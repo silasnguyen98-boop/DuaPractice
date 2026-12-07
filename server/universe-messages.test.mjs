@@ -104,7 +104,7 @@ test('price migration preserves old receipts, old duplicate cards and subsequent
   const old=universeMessageCatalog[0]
   for(let i=0;i<2;i++)s.db.prepare('INSERT INTO universe_message_draws VALUES(?,?,?,?,?,?,?,?,?,?)').run(`old-draw-${i}`,a.id,`old-request-0000000${i}`,old.id,old.title,old.body,old.prompt,old.theme,10000,1000+i)
   s.shop.configure(admin,{id:'universe-message',price:10000,enabled:true,description:'Bộ 24 lá cũ'})
-  s.db.prepare('DELETE FROM shop_catalog_updates WHERE id=?').run('20261108-universe-366-daily-50k')
+  s.db.prepare("DELETE FROM app_migrations WHERE scope='shop' AND id=?").run('20261108-universe-366-daily-50k')
   s.close();s=createStore(file)
   const snapshot=s.shop.snapshot(a);assert.equal(snapshot.products.find(p=>p.id==='universe-message').price,500000);assert.equal(snapshot.coins,2000000);assert.equal(snapshot.universeMessages.length,2);assert.equal(snapshot.universeMessageStatus.collected,1)
   assert.equal(s.shop.buy(a,draw('old-request-00000000'),86401000).alreadyPurchased,true)
