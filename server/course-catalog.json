@@ -15,6 +15,13 @@
     "mode": "approval"
   },
   {
+    "id": "theory/database-foundations",
+    "title": "Nền tảng cơ sở dữ liệu",
+    "kind": "Lý thuyết",
+    "path": "/theory/database-foundations",
+    "mode": "open"
+  },
+  {
     "id": "theory/data-storytelling",
     "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
     "kind": "Lý thuyết",

@@ -52,7 +52,7 @@ const covers = {
   ml: { label: 'ML' },
   ai: { label: 'AI' },
 } as const
-const courseGraphics = { 'data-storytelling':'visualization', 'business-thinking':'dashboard', 'kpi-metrics':'statistics', 'cv-portfolio-da':'interview', 'da-interview-intern':'interview', 'product-analytics':'dashboard', 'operations-analytics':'dashboard', 'ecommerce-analytics':'dashboard', 'banking-analytics':'dashboard', 'financial-analytics':'dashboard', 'data-driven-marketing':'mindset', 'domain-knowledge':'dashboard', 'data-driven':'mindset', 'growth-analytics':'visualization', 'applied-math':'math', da101:'foundation', mindset:'mindset', statistics:'statistics',
+const courseGraphics = { 'database-foundations':'sql', 'data-storytelling':'visualization', 'business-thinking':'dashboard', 'kpi-metrics':'statistics', 'cv-portfolio-da':'interview', 'da-interview-intern':'interview', 'product-analytics':'dashboard', 'operations-analytics':'dashboard', 'ecommerce-analytics':'dashboard', 'banking-analytics':'dashboard', 'financial-analytics':'dashboard', 'data-driven-marketing':'mindset', 'domain-knowledge':'dashboard', 'data-driven':'mindset', 'growth-analytics':'visualization', 'applied-math':'math', da101:'foundation', mindset:'mindset', statistics:'statistics',
  excel:'sheets', sheets:'sheets', sql:'sql', 'sql-advanced-theory':'workflow', python:'python',
  'python-intermediate':'python', 'python-analyst-basic':'python-data', 'python-analyst-intermediate':'python-data', 'python-analyst-advanced':'workflow',
  'sheets-case':'case', 'python-cases':'case', 'powerbi-case':'dashboard', ml:'ml', ai:'ai',

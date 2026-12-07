@@ -1,0 +1,399 @@
+.thinking-article:has(> .database-lesson) {
+  --db-panel: #fff;
+  --db-soft: #f1f5ee;
+  --db-key: #e8f2e6;
+  --db-line: #dae3d9;
+  --db-ink: #203a2f;
+  --db-muted: #4b6357;
+  --db-accent: #286447;
+  --db-retry: #854523;
+}
+.database-lesson {
+  display: grid;
+  gap: 28px;
+  margin-block: 26px 32px;
+  color: var(--db-ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .database-lesson) {
+  --db-panel: var(--theme-surface);
+  --db-soft: var(--theme-raised);
+  --db-key: #364d37;
+  --db-line: var(--theme-border);
+  --db-ink: var(--theme-text);
+  --db-muted: var(--theme-muted);
+  --db-accent: var(--theme-green);
+  --db-retry: #efb898;
+}
+
+.thinking-article:has(> .database-lesson) .thinking-lesson-meta {
+  display: inline-block;
+  color: var(--db-accent);
+  border-bottom: 2px solid var(--db-key);
+  padding-bottom: 4px;
+  font-weight: 750;
+}
+.thinking-article:has(> .database-lesson) .classroom-lesson-header h1 {
+  color: var(--db-ink);
+  font-size: clamp(1.65rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.thinking-article:has(> .database-lesson) .classroom-lesson-header .ai-doc-lead {
+  max-width: 68ch;
+  color: var(--db-muted);
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+.database-lesson :is(h2, h3, p, pre) { margin: 0; }
+.database-lesson :is(h2, h3) { color: var(--db-ink); line-height: 1.35; }
+.database-lesson h2 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
+.database-lesson h3 { font-size: 1rem; }
+.database-lesson p { color: var(--db-muted); }
+.database-section-heading {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--db-accent);
+}
+.database-section-number { color: var(--db-accent); font-variant-numeric: tabular-nums; }
+.database-subsection { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.database-subheading { overflow-wrap: break-word; }
+.database-illustration {
+  display: block;
+  width: min(100%, 370px);
+  height: auto;
+  border: 1px solid var(--db-line);
+  border-radius: 8px;
+}
+.database-example { display: grid; gap: 14px; }
+.database-diagram {
+  margin: 0;
+  min-width: 0;
+}
+.database-diagram figcaption {
+  margin-bottom: 8px;
+  color: var(--db-muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.database-panel-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.database-table-scroll, .database-code, .database-example-card {
+  min-width: 0;
+  border: 1px solid var(--db-line);
+  border-radius: 10px;
+  background: var(--db-panel);
+}
+.database-table-scroll { overflow-x: auto; }
+.database-table-scroll table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.database-table-scroll caption { padding: 8px 10px; text-align: left; font-weight: 750; color: var(--db-accent); }
+.database-table-scroll :is(th,td) { padding: 8px 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--db-line); }
+.database-table-scroll thead th { background: var(--db-soft); }
+.database-table-scroll thead code { color: inherit; white-space: nowrap; font-size: .86em; }
+.database-table-scroll thead small { display: block; color: var(--db-muted); font-size: .73em; }
+.database-table-scroll [data-emphasis=true] { background: var(--db-key); color: var(--db-accent); }
+.database-table-scroll td[data-null=true] { color: var(--db-muted); font-family: monospace; }
+.database-example-card { padding: 14px; }
+.database-example-card p, .database-flow p { margin-top: 5px; font-size: .95rem; }
+.database-code h3 { padding: 10px 12px; border-bottom: 1px solid var(--db-line); }
+.database-code pre { padding: 12px; white-space: pre-wrap; font-size: .85rem; }
+.database-code code { color: var(--db-ink); }
+.database-flow, .database-relationships { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.database-flow li { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.database-flow li > div { width: 100%; min-height: 116px; padding: 12px; background: var(--db-panel); border: 1px solid var(--db-line); border-radius: 10px; }
+.database-step-number {
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 8px;
+  width: 24px;
+  height: 24px;
+  color: var(--db-accent);
+  background: var(--db-soft);
+  border-radius: 50%;
+  font-weight: 750;
+}
+.database-flow-arrow, .database-flow-arrow-mobile { flex: none; color: var(--db-accent); }
+.database-flow-arrow-mobile { display: none; }
+.database-relationships { flex-direction: column; }
+.database-relationships li { display: grid; align-items: stretch; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
+.database-relationships strong { padding: 10px; border: 1px solid var(--db-line); border-radius: 8px; background: var(--db-panel); font-size: .875rem; }
+.database-relationships span { align-self: center; color: var(--db-accent); font-weight: 750; white-space: nowrap; }
+.database-join-controls { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-block: 14px; }
+.database-join-controls > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.database-join-controls button {
+  min-height: 40px; padding: 6px 12px; border: 1px solid var(--db-line); border-radius: 7px;
+  background: var(--db-panel); color: var(--db-ink); font: inherit; font-size: .875rem; cursor: pointer;
+}
+.database-join-controls button[aria-pressed=true] { border-color: var(--db-accent); color: var(--db-accent); font-weight: 800; }
+.database-join-controls output { color: var(--db-muted); font-size: .875rem; }
+.database-check {
+  padding: 16px;
+  border: 1px solid var(--db-line);
+  border-radius: 10px;
+  background: var(--db-panel);
+}
+.database-check p { max-width: 68ch; margin-top: 8px; }
+.database-check-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.database-check-options button {
+  padding: 8px 10px;
+  min-height: 44px;
+  border: 1px solid var(--db-line);
+  border-radius: 7px;
+  background: var(--db-panel);
+  color: var(--db-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.database-check-options button:hover, .database-check-options button[data-result=correct] {
+  background: var(--db-key);
+  border-color: var(--db-accent);
+}
+.database-check-options button[data-result=retry] { color: var(--db-retry); border-color: currentColor; }
+.database-check-feedback strong { color: var(--db-accent); }
+
+/* The reading column can narrow independently of the viewport when the outline is open. */
+.unified-classroom[data-course="theory/database-foundations"] .ai-docs-layout {
+  max-width: 1040px;
+  padding-inline: clamp(8px, 2vw, 24px);
+}
+.unified-classroom[data-course="theory/database-foundations"] .thinking-article {
+  padding-inline: clamp(14px, 2.7vw, 34px);
+}
+.database-lesson {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  container: database-body / inline-size;
+}
+.database-lesson > * { min-width: 0; }
+.database-lesson .database-theory p,
+.database-lesson .database-example-intro,
+.database-lesson .database-walkthrough,
+.database-lesson .database-reading p {
+  max-width: 66ch;
+  color: var(--db-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.database-theory { display: grid; gap: 14px; }
+.database-reading-recap { margin: 0; padding-inline-start: 22px; }
+.database-reading-recap li + li { margin-top: 4px; }
+.database-reading-recap li::marker { color: var(--db-accent); }
+.database-example { grid-template-columns: minmax(0, 1fr); }
+.database-dialogue .thinking-character-story {
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  margin: 0;
+  border-block: 1px solid var(--db-line);
+}
+.database-dialogue .thinking-character-dialogue { gap: 8px; }
+.database-dialogue .thinking-character-turn {
+  padding: 8px 12px;
+  background: var(--db-soft);
+  border-inline-start-color: var(--db-line);
+}
+.database-dialogue .thinking-character-turn-reply { border-inline-start-color: var(--db-accent); }
+.database-dialogue .thinking-character-dialogue .thinking-character-speaker { margin-bottom: 3px; color: var(--db-accent); }
+.database-dialogue .thinking-character-dialogue :is(blockquote,.thinking-character-reply) {
+  color: var(--db-ink);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.database-dialogue .thinking-character-drawing {
+  box-sizing: border-box;
+  padding-inline: 4px;
+  border-radius: 6px;
+  background: #f4f6f0;
+}
+.database-reading {
+  max-width: none;
+  border-block: 1px solid var(--db-line);
+}
+.database-reading summary {
+  padding-block: 13px;
+  cursor: pointer;
+  color: var(--db-accent);
+  font-weight: 750;
+  overflow-wrap: break-word;
+}
+.database-reading summary .database-section-heading { display: inline; padding-inline-start: 4px; border: 0; }
+.database-reading-content { display: grid; gap: 16px; padding-bottom: 14px; }
+.database-reading .database-illustration { width: min(100%, 260px); }
+.database-reading-application {
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--db-accent);
+}
+
+.database-map {
+  margin: 0;
+  padding: clamp(12px, 2vw, 20px);
+  border: 1px solid var(--db-line);
+  border-radius: 10px;
+  background: var(--db-soft);
+}
+.database-map figcaption { margin-bottom: 12px; font-weight: 750; color: var(--db-ink); }
+.database-map :is(ol, ul), .database-dashboard-demo ul { margin: 0; padding: 0; list-style: none; }
+.database-map p { margin-top: 4px; font-size: .925rem; line-height: 1.45; }
+.database-map-flow { display: grid; gap: 8px; }
+.database-map-flow li { display: flex; align-items: flex-start; gap: 8px; }
+.database-map-index {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-size: .8rem;
+  font-weight: 750;
+  border: 1px solid var(--db-line);
+  border-radius: 50%;
+  color: var(--db-accent);
+  background: var(--db-panel);
+}
+.database-map-routes { display: grid; gap: 12px; }
+.database-map-routes > div { display: grid; min-width: 0; gap: 6px; }
+.database-map-routes ol { display: flex; flex-wrap: wrap; gap: 5px 10px; }
+.database-map-routes li {
+  font-size: .9rem;
+  display: flex;
+  align-items: baseline;
+  column-gap: 10px;
+  color: var(--db-muted);
+}
+.database-map-routes li:not(:last-child)::after { content: '→'; color: var(--db-accent); }
+.database-scenario-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.database-scenario-options button {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--db-line);
+  border-radius: 7px;
+  background: var(--db-panel);
+  color: var(--db-ink);
+  padding: 6px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.database-scenario-options button[aria-pressed=true] {
+  border-color: var(--db-accent);
+  color: var(--db-accent);
+  background: var(--db-key);
+  font-weight: 750;
+}
+.database-scenario-result {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--db-panel);
+  color: var(--db-ink);
+}
+.database-map-bars { display: grid; gap: 12px; }
+.database-map-bars li > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.database-map-bars li > div:first-child span { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.database-map-bar-track { margin-top: 5px; background: var(--db-panel); height: 9px; border-radius: 5px; }
+.database-map-bar-track span { display: block; height: 100%; background: var(--db-accent); border-radius: inherit; }
+.database-map-bars li:nth-child(even) .database-map-bar-track span { opacity: .55; }
+.database-dashboard-demo {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--db-line);
+  border-radius: 9px;
+  background: var(--db-soft);
+}
+.database-dashboard-total { display: grid; gap: 2px; }
+.database-dashboard-total > span { color: var(--db-muted); }
+.database-dashboard-total strong { color: var(--db-accent); font-size: clamp(1.3rem, 4vw, 1.9rem); }
+.database-map-model { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.database-model-center { padding: 8px 14px; border: 1px solid var(--db-line); border-radius: 8px; background: var(--db-key); }
+.database-map-model ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr));
+  gap: 10px;
+  width: 100%;
+}
+.database-map-model li { padding: 8px; border-top: 2px solid var(--db-line); min-width: 0; background: var(--db-panel); }
+
+.database-table-scroll { container: database-table / inline-size; }
+.database-cell-label { display: none; }
+.database-panel-grid:has(> .database-table-scroll) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr));
+}
+.database-panel-grid:has(table[data-wide=true]) { grid-template-columns: minmax(0, 1fr); }
+.database-diagram :is(pre, code) { max-width: 100%; }
+.database-code pre { overflow-wrap: anywhere; }
+
+@container database-body (min-width: 640px) {
+  .database-map-flow {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .database-map-flow li + li { position: relative; }
+  .database-map-flow li + li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -14px;
+    top: 12px;
+    width: 10px;
+    border-top: 1px solid var(--db-accent);
+  }
+}
+
+@container database-body (max-width: 560px) {
+  .database-dialogue .thinking-character-story { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .database-dialogue .thinking-character-drawing { width: min(148px, 100%); justify-self: start; }
+  .database-flow { flex-direction: column; }
+  .database-flow li { flex-direction: column; align-items: stretch; }
+  .database-flow li > div { min-height: auto; }
+  .database-flow-arrow { display: none; }
+  .database-flow-arrow-mobile { display: block; align-self: center; }
+}
+
+@container database-table (max-width: 432px) {
+  .database-table-scroll table[data-wide=true] { display: block; min-width: 0; }
+  .database-table-scroll table[data-wide=true] caption { display: block; }
+  .database-table-scroll table[data-wide=true] thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden;
+  }
+  .database-table-scroll table[data-wide=true] tbody { display: grid; grid-template-columns: minmax(0,1fr); }
+  .database-table-scroll table[data-wide=true] tbody tr {
+    display: grid; min-width: 0; padding: 6px 10px; border-top: 1px solid var(--db-line);
+  }
+  .database-table-scroll table[data-wide=true] tbody tr:nth-child(even) { background: var(--db-soft); }
+  .database-table-scroll table[data-wide=true] tbody :is(th,td) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 6px; border: 0; padding: 3px 0;
+  }
+  .database-table-scroll table[data-wide=true] .database-cell-label {
+    display: block; color: var(--db-muted); font-family: inherit; font-size: .825rem; font-weight: 650;
+  }
+}
+
+@container database-table (max-width: 290px) {
+  .database-table-scroll table:not([data-wide=true]) :is(th,td) { padding-inline: 6px; }
+}
+
+@media (max-width: 850px) {
+  .unified-classroom[data-course="theory/database-foundations"] .ai-mobile-lesson-picker {
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .unified-classroom[data-course="theory/database-foundations"] .ai-mobile-lesson-picker select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .thinking-article:has(> .database-lesson) .classroom-lesson-header h1 { font-size: 1.52rem; }
+  .thinking-article:has(> .database-lesson) .classroom-lesson-header { padding-top: 0; }
+  .thinking-article:has(> .database-lesson) .classroom-lesson-state { position: static; display: inline-block; margin-top: 8px; }
+  .database-lesson .database-check-options { grid-template-columns: minmax(0, 1fr); }
+  .thinking-article:has(> .database-lesson) .ai-doc-pagination { grid-template-columns: minmax(0,1fr); }
+}

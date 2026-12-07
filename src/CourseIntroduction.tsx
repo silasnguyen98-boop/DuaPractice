@@ -12,6 +12,7 @@ import {ArrowDown, ArrowRight, BookOpen, Compass} from 'lucide-react'
 function introductionGraphic(id:string):GraphicKind {
  const sqlCase=sqlCaseGraphics[id.split("/").at(-1)!]
  if(sqlCase)return sqlCase
+ if(id==='theory/database-foundations')return 'sql'
  if(id==='theory/data-storytelling')return 'visualization'
  if(id==='theory/business-thinking')return 'dashboard'
  if(id==='theory/kpi-metrics')return 'statistics'

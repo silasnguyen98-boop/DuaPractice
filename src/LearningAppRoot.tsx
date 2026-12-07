@@ -32,6 +32,7 @@ const DataDrivenLab=lazy(()=>import('./DataDrivenLab'))
 const MindsetLab=lazy(()=>import('./MindsetLab'))
 const MlLab=lazy(()=>import('./MlLab'))
 const StatisticsLab=lazy(()=>import('./StatisticsLab'))
+const DatabaseFoundationsCourse=lazy(()=>import('./DatabaseFoundationsCourse'))
 const ThinkingFoundationCourse=lazy(()=>import('./ThinkingFoundationCourse'))
 const CvPortfolioCourse=lazy(()=>import('./CvPortfolioCourse'))
 const InterviewHandbook=lazy(()=>import('./InterviewHandbook'))
@@ -62,6 +63,7 @@ function LearningApp({route}:RouteProps){
  else if(language==='machine-learning')content=<MlLab {...common}/>
  else if(language==='statistics')content=<StatisticsLab {...common}/>
  else if(section==='knowledge'&&(route.theoryCourse==='data-storytelling'||route.theoryCourse==='business-thinking'||route.theoryCourse==='kpi-metrics'))content=<ThinkingFoundationCourse slug={route.theoryCourse} {...common}/>
+ else if(section==='knowledge'&&route.theoryCourse==='database-foundations')content=<DatabaseFoundationsCourse {...common}/>
  else if(section==='knowledge'&&route.theoryCourse==='cv-portfolio-da')content=<CvPortfolioCourse {...common}/>
  else if(section==='knowledge'&&route.theoryCourse==='da-interview-intern')content=<InterviewHandbook {...common}/>
  else if(language==='da101')content=<Da101Lab {...common}/>

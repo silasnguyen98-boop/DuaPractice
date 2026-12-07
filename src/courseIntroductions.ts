@@ -1,6 +1,8 @@
+import {databaseFoundationsCourse,databaseFoundationsIntroduction} from './databaseFoundations'
 import {thinkingFoundationCourses} from './thinkingFoundationCourses'
 export type CourseIntroduction = {title:string;paragraphs:string[]}
 export const courseIntroductions:Record<string,CourseIntroduction> = {
+ [databaseFoundationsCourse]:databaseFoundationsIntroduction,
  ...Object.fromEntries(thinkingFoundationCourses.map(course=>[course.id,course.introduction])),
  'theory/cv-portfolio-da':{title:'Để hồ sơ kể đúng những việc bạn đã làm',paragraphs:[
  'Khi chưa có kinh nghiệm làm việc, viết CV dễ trở thành việc tìm những câu nghe thật ấn tượng. Lớp này bắt đầu từ cách khác: nhìn lại những việc bạn đã làm, chọn bằng chứng phù hợp và trình bày sao cho người mới có thể hiểu.',

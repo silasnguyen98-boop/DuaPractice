@@ -130,6 +130,19 @@
     "visible": true
   },
   {
+    "id": "database-foundations",
+    "title": "Nền tảng cơ sở dữ liệu",
+    "description": "Đọc bảng, nối dữ liệu và hiểu cách đơn hàng trở thành số liệu trên dashboard.",
+    "level": "Cơ bản",
+    "tag": "Cơ sở dữ liệu",
+    "course": "theory/database-foundations",
+    "group": "mindset",
+    "subject": "da101",
+    "cover": "sql",
+    "sortOrder": 10,
+    "visible": true
+  },
+  {
     "id": "data-storytelling",
     "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
     "description": "Từ yêu cầu của quản lý đến một báo cáo dễ hiểu: đọc bảng, chọn thông điệp, viết slide và email có bước tiếp theo.",
@@ -139,7 +152,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "mindset",
-    "sortOrder": 10,
+    "sortOrder": 11,
     "visible": true
   },
   {
@@ -152,7 +165,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "mindset",
-    "sortOrder": 11,
+    "sortOrder": 12,
     "visible": true
   },
   {
@@ -165,7 +178,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "mindset",
-    "sortOrder": 12,
+    "sortOrder": 13,
     "visible": true
   },
   {
@@ -178,7 +191,7 @@
     "group": "mindset",
     "subject": "data-driven",
     "cover": "mindset",
-    "sortOrder": 13,
+    "sortOrder": 14,
     "visible": true
   },
   {
@@ -191,7 +204,7 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 14,
+    "sortOrder": 15,
     "visible": true
   },
   {
@@ -204,7 +217,7 @@
     "group": "mindset",
     "subject": "da101",
     "cover": "foundation",
-    "sortOrder": 15,
+    "sortOrder": 16,
     "visible": true
   },
   {
@@ -217,7 +230,7 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 16,
+    "sortOrder": 17,
     "visible": true
   },
   {
@@ -230,7 +243,7 @@
     "group": "tools",
     "subject": "excel",
     "cover": "sheets",
-    "sortOrder": 17,
+    "sortOrder": 18,
     "visible": true
   },
   {
@@ -243,7 +256,7 @@
     "group": "tools",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 18,
+    "sortOrder": 19,
     "visible": true
   },
   {
@@ -256,7 +269,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 19,
+    "sortOrder": 20,
     "visible": true
   },
   {
@@ -269,7 +282,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 20,
+    "sortOrder": 21,
     "visible": true
   },
   {
@@ -282,7 +295,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 21,
+    "sortOrder": 22,
     "visible": true
   },
   {
@@ -295,7 +308,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 22,
+    "sortOrder": 23,
     "visible": true
   },
   {
@@ -308,7 +321,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 23,
+    "sortOrder": 24,
     "visible": true
   },
   {
@@ -321,7 +334,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 24,
+    "sortOrder": 25,
     "visible": true
   },
   {
@@ -334,7 +347,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 25,
+    "sortOrder": 26,
     "visible": true
   },
   {
@@ -347,7 +360,7 @@
     "group": "cases",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 26,
+    "sortOrder": 27,
     "visible": true
   },
   {
@@ -360,7 +373,7 @@
     "group": "cases",
     "subject": "power-bi",
     "cover": "powerbi",
-    "sortOrder": 27,
+    "sortOrder": 28,
     "visible": true
   },
   {
@@ -373,7 +386,7 @@
     "group": "advanced",
     "subject": "machine-learning",
     "cover": "ml",
-    "sortOrder": 28,
+    "sortOrder": 29,
     "visible": true
   },
   {
@@ -386,7 +399,7 @@
     "group": "advanced",
     "subject": "ai",
     "cover": "ai",
-    "sortOrder": 29,
+    "sortOrder": 30,
     "visible": true
   }
 ]

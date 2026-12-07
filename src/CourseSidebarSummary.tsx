@@ -6,6 +6,7 @@ import CourseCoverGraphic,{type GraphicKind} from './CourseCoverGraphic'
 function graphic(id:string):GraphicKind {
  const sqlCase=sqlCaseGraphics[id.split("/").at(-1)!]
  if(sqlCase)return sqlCase
+ if(id==='theory/database-foundations')return 'sql'
  if(id==='theory/data-storytelling')return 'visualization'
  if(id==='theory/business-thinking')return 'dashboard'
  if(id==='theory/kpi-metrics')return 'statistics'
