@@ -137,6 +137,19 @@
     "database-31",
     "database-32"
   ],
+  "theory/statistics-with-python": [
+    "statistics-python-01",
+    "statistics-python-02",
+    "statistics-python-03",
+    "statistics-python-04",
+    "statistics-python-05",
+    "statistics-python-06",
+    "statistics-python-07",
+    "statistics-python-08",
+    "statistics-python-09",
+    "statistics-python-10",
+    "statistics-python-11"
+  ],
   "theory/data-storytelling": [
     "story-01",
     "story-02",

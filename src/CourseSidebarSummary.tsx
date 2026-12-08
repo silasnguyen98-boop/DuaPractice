@@ -3,10 +3,12 @@ import {courseForPath} from './courseAccess'
 import {useCourseEnrollment} from './courseEnrollmentState'
 import CourseStudyBar from './CourseStudyBar'
 import CourseCoverGraphic,{type GraphicKind} from './CourseCoverGraphic'
+import {statisticsPythonCourse} from './statisticsPythonCatalog'
 function graphic(id:string):GraphicKind {
  const sqlCase=sqlCaseGraphics[id.split("/").at(-1)!]
  if(sqlCase)return sqlCase
  if(id==='theory/database-foundations')return 'sql'
+ if(id===statisticsPythonCourse)return 'statistics'
  if(id==='theory/data-storytelling')return 'visualization'
  if(id==='theory/business-thinking')return 'dashboard'
  if(id==='theory/kpi-metrics')return 'statistics'

@@ -32,6 +32,7 @@ const DataDrivenLab=lazy(()=>import('./DataDrivenLab'))
 const MindsetLab=lazy(()=>import('./MindsetLab'))
 const MlLab=lazy(()=>import('./MlLab'))
 const StatisticsLab=lazy(()=>import('./StatisticsLab'))
+const StatisticsPythonCourse=lazy(()=>import('./StatisticsPythonCourse'))
 const DatabaseFoundationsCourse=lazy(()=>import('./DatabaseFoundationsCourse'))
 const ThinkingFoundationCourse=lazy(()=>import('./ThinkingFoundationCourse'))
 const CvPortfolioCourse=lazy(()=>import('./CvPortfolioCourse'))
@@ -56,6 +57,7 @@ function LearningApp({route}:RouteProps){
  let content
  if(section==='certification')content=<CertificationPage guide={guide} onGuide={setGuide} language={language} {...common}/>
  else if(section==='knowledge'&&route.theoryCourse==='applied-math')content=<AppliedMathLab {...common}/>
+ else if(section==='knowledge'&&route.theoryCourse==='statistics-with-python')content=<StatisticsPythonCourse {...common}/>
  else if(language==='ai')content=<AiLab section={section} {...common}/>
  else if(language==='growth-analytics')content=<GrowthLab {...common}/>
  else if(language==='data-driven')content=<DataDrivenLab {...common}/>

@@ -47,7 +47,7 @@ export function ThinkingLessonBody({lesson,story}:{lesson:Lesson;story?:typeof t
  </>
 }
 
-export default function ThinkingCourse<T extends Lesson>({lessons:sourceLessons,title,language,courseId,renderBody,wideReading=false,showGoals=true,numberedTitle=false,onLanguage,onSection}:{lessons:T[];title:string;language:LearningRoute['language'];courseId?:string;renderBody?:(lesson:T)=>ReactNode;wideReading?:boolean;showGoals?:boolean;numberedTitle?:boolean;onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}) {
+export default function ThinkingCourse<T extends Lesson>({lessons:sourceLessons,title,language,courseId,renderLead,renderBody,wideReading=false,showGoals=true,numberedTitle=false,onLanguage,onSection}:{lessons:T[];title:string;language:LearningRoute['language'];courseId?:string;renderLead?:(lesson:T)=>ReactNode;renderBody?:(lesson:T)=>ReactNode;wideReading?:boolean;showGoals?:boolean;numberedTitle?:boolean;onLanguage:(language:LearningRoute['language'])=>void;onSection:(section:LearningRoute['section'])=>void}) {
  const course=courseId??`theory/${language}`
  const lessons=useEditableLessons(course,sourceLessons)
  const {entries}=useLearningProgress()
@@ -63,7 +63,7 @@ export default function ThinkingCourse<T extends Lesson>({lessons:sourceLessons,
  <main className="main-area"><AppNavigation language={language} theoryTitle={courseId?title:undefined} section="knowledge" onLanguage={onLanguage} onSection={onSection} trail={lesson.category}/>
  <div className="ai-mobile-lesson-picker"><label htmlFor="thinking-lesson">Chọn bài học</label><select id="thinking-lesson" value={lesson.id} onChange={event=>select(event.target.value)}>{groups.map(group=><optgroup key={group} label={group}>{topics.filter(t=>t.category===group).map(t=><option key={t.id} value={t.id}>{String(topics.indexOf(t)+1).padStart(2,'0')} · {t.title}</option>)}</optgroup>)}</select></div>
  <div className="ai-docs-layout"><article className="ai-doc-article thinking-article" key={lesson.id}>
- <header className="ai-doc-header classroom-lesson-header"><p className="thinking-lesson-meta">{lesson.category}{!numberedTitle&&<> <span>·</span> Bài {index+1}/{lessons.length}</>}</p><h1>{numberedTitle&&`Bài ${String(index+1).padStart(2,'0')}. `}{lesson.title}</h1><p className="ai-doc-lead">{lesson.intro}</p><span className="classroom-lesson-state">{entries.some(e=>e.course===course && e.lesson===lesson.id && e.completed)?'Đã hoàn thành':'Đang học'}</span></header>
+ <header className="ai-doc-header classroom-lesson-header"><p className="thinking-lesson-meta">{lesson.category}{!numberedTitle&&<> <span>·</span> Bài {index+1}/{lessons.length}</>}</p><h1>{numberedTitle&&`Bài ${String(index+1).padStart(2,'0')}. `}{lesson.title}</h1>{renderLead?renderLead(lesson):<p className="ai-doc-lead">{lesson.intro}</p>}<span className="classroom-lesson-state">{entries.some(e=>e.course===course && e.lesson===lesson.id && e.completed)?'Đã hoàn thành':'Đang học'}</span></header>
  {showGoals&&<section className="classroom-goals" aria-label="Mục tiêu bài học"><h2>Sau bài này, bạn có thể</h2><ul>{(lesson.goals??thinkingLessonGoals[lesson.id]??['Giải thích cách lập luận trong tình huống.','Nêu bằng chứng và giới hạn trước khi đề xuất.']).map(goal=><li key={goal}>{goal}</li>)}</ul></section>}
  {renderBody?renderBody(lesson):<ThinkingLessonBody lesson={lesson}/>}
  <TheoryProgress course={course} lesson={lesson.id} onComplete={() => { const next = lessons[index + 1]; if (next) select(next.id) }}/>

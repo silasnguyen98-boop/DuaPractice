@@ -86,12 +86,22 @@ export default function AppNavigation({ language, section, onSection, disabled =
     if (!element || !shell) return
     if(desktopSidebar)shell.dataset.desktopMenu=compact?'compact':'expanded'
     const previous = shell.style.paddingTop
+    const previousHeight = shell.style.getPropertyValue('--app-navigation-height')
     const measure = () => {
-      shell.style.paddingTop = getComputedStyle(element).position === 'fixed' ? `${element.getBoundingClientRect().height}px` : previous
+      const fixed = getComputedStyle(element).position === 'fixed'
+      const height = fixed ? `${element.getBoundingClientRect().height}px` : '0px'
+      shell.style.paddingTop = fixed ? height : previous
+      shell.style.setProperty('--app-navigation-height', height)
     }
     const observer = new ResizeObserver(measure)
     observer.observe(element); measure()
-    return () => {observer.disconnect(); shell.style.paddingTop = previous;if(desktopSidebar)delete shell.dataset.desktopMenu}
+    return () => {
+      observer.disconnect()
+      shell.style.paddingTop = previous
+      if(previousHeight) shell.style.setProperty('--app-navigation-height', previousHeight)
+      else shell.style.removeProperty('--app-navigation-height')
+      if(desktopSidebar)delete shell.dataset.desktopMenu
+    }
   }, [desktopSidebar,compact])
   useLayoutEffect(()=>{
     const nav=header.current?.querySelector<HTMLElement>('.section-switch'),active=nav?.querySelector<HTMLElement>('[aria-current="page"]')

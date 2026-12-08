@@ -22,6 +22,13 @@
     "mode": "open"
   },
   {
+    "id": "theory/statistics-with-python",
+    "title": "Thống kê ứng dụng trong phân tích dữ liệu với Python",
+    "kind": "Lý thuyết",
+    "path": "/theory/statistics-with-python",
+    "mode": "open"
+  },
+  {
     "id": "theory/data-storytelling",
     "title": "Data Storytelling - Kể chuyện bằng dữ liệu",
     "kind": "Lý thuyết",

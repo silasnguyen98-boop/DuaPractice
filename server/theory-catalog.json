@@ -221,6 +221,19 @@
     "visible": true
   },
   {
+    "id": "statistics-with-python",
+    "title": "Thống kê ứng dụng trong phân tích dữ liệu với Python",
+    "description": "Dùng thống kê và Python để đọc doanh thu, đo độ chắc chắn và quyết định có nên triển khai thay đổi.",
+    "level": "Trung cấp",
+    "tag": "Thống kê · Python",
+    "course": "theory/statistics-with-python",
+    "group": "tools",
+    "subject": "statistics",
+    "cover": "statistics",
+    "sortOrder": 17,
+    "visible": true
+  },
+  {
     "id": "statistics",
     "title": "Xác suất & thống kê",
     "description": "Hiểu biến động, kiểm chứng giả thuyết và đọc dữ liệu có căn cứ.",
@@ -230,7 +243,7 @@
     "group": "mindset",
     "subject": "statistics",
     "cover": "statistics",
-    "sortOrder": 17,
+    "sortOrder": 18,
     "visible": true
   },
   {
@@ -243,7 +256,7 @@
     "group": "tools",
     "subject": "excel",
     "cover": "sheets",
-    "sortOrder": 18,
+    "sortOrder": 19,
     "visible": true
   },
   {
@@ -256,7 +269,7 @@
     "group": "tools",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 19,
+    "sortOrder": 20,
     "visible": true
   },
   {
@@ -269,7 +282,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 20,
+    "sortOrder": 21,
     "visible": true
   },
   {
@@ -282,7 +295,7 @@
     "group": "tools",
     "subject": "sql",
     "cover": "sql",
-    "sortOrder": 21,
+    "sortOrder": 22,
     "visible": true
   },
   {
@@ -295,7 +308,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 22,
+    "sortOrder": 23,
     "visible": true
   },
   {
@@ -308,7 +321,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 23,
+    "sortOrder": 24,
     "visible": true
   },
   {
@@ -321,7 +334,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 24,
+    "sortOrder": 25,
     "visible": true
   },
   {
@@ -334,7 +347,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 25,
+    "sortOrder": 26,
     "visible": true
   },
   {
@@ -347,7 +360,7 @@
     "group": "tools",
     "subject": "python",
     "cover": "python",
-    "sortOrder": 26,
+    "sortOrder": 27,
     "visible": true
   },
   {
@@ -360,7 +373,7 @@
     "group": "cases",
     "subject": "google-sheets",
     "cover": "sheets",
-    "sortOrder": 27,
+    "sortOrder": 28,
     "visible": true
   },
   {
@@ -373,7 +386,7 @@
     "group": "cases",
     "subject": "power-bi",
     "cover": "powerbi",
-    "sortOrder": 28,
+    "sortOrder": 29,
     "visible": true
   },
   {
@@ -386,7 +399,7 @@
     "group": "advanced",
     "subject": "machine-learning",
     "cover": "ml",
-    "sortOrder": 29,
+    "sortOrder": 30,
     "visible": true
   },
   {
@@ -399,7 +412,7 @@
     "group": "advanced",
     "subject": "ai",
     "cover": "ai",
-    "sortOrder": 30,
+    "sortOrder": 31,
     "visible": true
   }
 ]

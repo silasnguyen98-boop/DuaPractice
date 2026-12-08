@@ -14,7 +14,9 @@ import type {SqlResult} from './sqlRuntime'
 
 const sharedLessons = dialectLessons as Partial<Record<string,{examples:Record<SqlEngine,string>;table:SqlTable}>>
 
-export default function TheoryPlayground({ topic }: { topic: KnowledgeTopic }) {
+type PlaygroundTopic = Pick<KnowledgeTopic, 'id' | 'language' | 'example' | 'sqlServerLessonId' | 'sqlServerTables'>
+
+export default function TheoryPlayground({ topic, pythonSetup }: { topic: PlaygroundTopic; pythonSetup?: string }) {
   const shared = topic.language === 'sql' && !topic.sqlServerLessonId ? sharedLessons[topic.id] : undefined
   const [engine,setEngine] = useState<SqlEngine>('sqlite')
   const draftByEngine = useRef<Partial<Record<SqlEngine,string>>>({})
@@ -63,7 +65,7 @@ export default function TheoryPlayground({ topic }: { topic: KnowledgeTopic }) {
           running.current = false; setBusy(false); setStatus('')
         }
         worker.current.onerror = () => { if (!mounted.current) return; setError('Không tải được Python. Kiểm tra kết nối mạng rồi chạy lại.'); worker.current?.terminate(); worker.current = null; running.current = false; setBusy(false); setStatus('') }
-        worker.current.postMessage(code)
+        worker.current.postMessage(pythonSetup ? `${pythonSetup}\n\n${code}` : code)
       } catch (caught) { running.current = false; setBusy(false); setStatus(''); setError(caught instanceof Error ? caught.message : String(caught)) }
       return
     }
@@ -88,7 +90,7 @@ export default function TheoryPlayground({ topic }: { topic: KnowledgeTopic }) {
     catch (caught) { if (mounted.current) setError(caught instanceof Error ? caught.message : String(caught)) }
     finally { running.current = false; if (mounted.current) { setBusy(false); setStatus('') } }
   }
-  return <section className="theory-playground" id="knowledge-example" aria-label={`Chạy thử ${topic.language === 'sql' ? 'SQL' : 'Python'}`}><h2>Chạy thử ví dụ</h2><p>{topic.sqlServerLessonId ? 'Ví dụ chạy trên SQL Server. Sửa code rồi bấm Chạy thử; dữ liệu được tạo lại cho mỗi lượt.' : 'Code mẫu đã điền sẵn. Bạn có thể sửa code rồi bấm Chạy thử để xem kết quả thực tế.'}</p>
+  return <section className="theory-playground" id="knowledge-example" aria-label={`Chạy thử ${topic.language === 'sql' ? 'SQL' : 'Python'}`}><h2>Chạy thử ví dụ</h2><p>{topic.sqlServerLessonId ? 'Ví dụ chạy trên SQL Server. Sửa code rồi bấm Chạy thử; dữ liệu được tạo lại cho mỗi lượt.' : pythonSetup ? 'Dữ liệu mẫu được nạp sẵn mỗi lần chạy. Sửa code rồi bấm Chạy thử để xem kết quả thay đổi thế nào.' : 'Code mẫu đã điền sẵn. Bạn có thể sửa code rồi bấm Chạy thử để xem kết quả thực tế.'}</p>
     {shared&&<SqlEnginePicker engine={engine} onChange={chooseEngine} disabled={busy}/>}
     {topic.language === 'sql' && tables.length > 0 && <details className="theory-data"><summary>Dữ liệu mẫu · {tables.map(table => table.name).join(', ')}</summary>{tables.map(table => <div className="knowledge-table" key={table.name}><h3 className="data-table-title"><Database size={15} aria-hidden="true" /><span className="data-table-kind">Bảng</span><code>{table.name}</code><span className="data-table-count">{table.rows.length} dòng</span></h3><table><thead><tr>{table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, index) => <tr key={index}>{row.map((cell, column) => <td key={column}>{cell === null ? <em>NULL</em> : cell}</td>)}</tr>)}</tbody></table></div>)}</details>}
     {exercise && <aside className="sql-theory-micro-practice">

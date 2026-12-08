@@ -1,6 +1,8 @@
 import {excelLabCourses} from './excelLabCatalog'
 import {sqlBankingCourses} from './sqlBankingCourses'
 import {databaseFoundationsCourse,databaseFoundationsTitle,databaseFoundationsLessons} from './databaseFoundations'
+import {statisticsPythonCourse,statisticsPythonTitle} from './statisticsPythonCatalog'
+import {statisticsPythonLessons} from './statisticsPythonLessons'
 import {thinkingFoundationCourses} from './thinkingFoundationCourses'
 import {cvPortfolioCourse,cvPortfolioTitle,cvPortfolioLessons} from './cvPortfolioLessons'
 import {interviewHandbookCourse,interviewHandbookTitle,interviewHandbookLessons} from './interviewHandbookLessons'
@@ -45,6 +47,7 @@ type LearningCourse = { id: string; title: string; kind: string; lessons: { id: 
 export const learningCourses: LearningCourse[] = [
   ...excelLabCourses,
   {id:databaseFoundationsCourse,title:databaseFoundationsTitle,kind:'Lý thuyết',lessons:databaseFoundationsLessons},
+  {id:statisticsPythonCourse,title:statisticsPythonTitle,kind:'Lý thuyết',lessons:statisticsPythonLessons},
   ...thinkingFoundationCourses.map(({id,title,lessons})=>({id,title,kind:'Lý thuyết',lessons})),
   {id:cvPortfolioCourse,title:cvPortfolioTitle,kind:'Tự học',lessons:cvPortfolioLessons},
   {id:interviewHandbookCourse,title:interviewHandbookTitle,kind:'Tự học',lessons:interviewHandbookLessons},

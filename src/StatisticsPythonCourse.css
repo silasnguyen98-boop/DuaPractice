@@ -1,0 +1,129 @@
+.thinking-article:has(> .statpy-lesson) {
+  --stats-ink: #263e33;
+  --stats-muted: #475f54;
+  --stats-accent: #276747;
+  --stats-line: #d6e2d8;
+  --stats-panel: #f2f7f2;
+  --stats-surface: #fff;
+  max-inline-size: 56rem;
+  margin-inline: auto;
+}
+html[data-theme=dark][data-dark-content=true] .thinking-article:has(> .statpy-lesson) {
+  --stats-ink: var(--theme-text);
+  --stats-muted: var(--theme-muted);
+  --stats-accent: var(--theme-green);
+  --stats-line: var(--theme-border);
+  --stats-panel: var(--theme-raised);
+  --stats-surface: var(--theme-surface);
+}
+.statpy-opening { display: grid; gap: 10px; }
+.statpy-opening dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 9px;
+  margin: 0;
+}
+.statpy-opening dl > div { min-width: 0; padding: 10px 12px; border-radius: 7px; background: var(--stats-panel); }
+.statpy-opening dt, .statpy-outline > strong { color: var(--stats-accent); font-weight: 750; }
+.statpy-opening dd { margin: 3px 0 0; font-size: .95rem; line-height: 1.55; color: var(--stats-ink); }
+.statpy-outline { display: grid; gap: 6px; }
+.statpy-outline ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--stats-line);
+  border-radius: 8px;
+  background: var(--stats-line);
+  overflow: hidden;
+}
+.statpy-outline li { display: grid; min-width: 0; font-size: .92rem; }
+.statpy-outline a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 7px;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 7px 10px;
+  background: var(--stats-surface);
+  color: var(--stats-ink);
+  text-decoration: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.statpy-outline a:hover { background: var(--stats-panel); }
+.statpy-outline a:focus-visible { outline: 2px solid var(--stats-accent); outline-offset: -2px; }
+.statpy-outline a::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-block-start: 2px solid var(--stats-accent);
+  border-inline-end: 2px solid var(--stats-accent);
+  rotate: 45deg;
+}
+.statpy-outline-index {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--stats-panel);
+  color: var(--stats-accent);
+  font-size: .8rem;
+  font-weight: 750;
+}
+.statpy-lesson { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; color: var(--stats-ink); }
+.statpy-case { display: grid; gap: 9px; min-width: 0; }
+.statpy-case > p { margin: 0; line-height: 1.6; }
+.statpy-case > p > strong { display: block; color: var(--stats-accent); }
+.statpy-lesson :is(section, h2)[id] { scroll-margin-block-start: calc(var(--app-navigation-height, 120px) + 12px); }
+.statpy-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; min-width: 0; }
+.statpy-section :is(h2, h3, p), .statpy-lesson > p { margin: 0; }
+.statpy-section h2 { font-size: clamp(1.2rem, 3vw, 1.48rem); line-height: 1.35; }
+.statpy-section h3 { font-size: 1.03rem; line-height: 1.45; }
+.statpy-section p, .statpy-section li, .statpy-next { line-height: 1.65; overflow-wrap: anywhere; }
+.statpy-topic { display: grid; gap: 5px; }
+.statpy-formula {
+  min-width: 0;
+  padding: 13px clamp(10px, 2vw, 17px);
+  border: 1px solid var(--stats-line);
+  border-radius: 9px;
+  background: var(--stats-panel);
+}
+.statpy-formula-body { display: grid; gap: 7px; margin-top: 7px; }
+.statpy-equation { min-width: 0; max-width: 100%; overflow-x: auto; padding: 4px 0; color: var(--stats-accent); }
+.statpy-equation .katex-display { margin: 0; }
+.statpy-equation .katex-display > .katex { display: inline-block; min-width: 100%; text-align: center; }
+.statpy-worked ol { margin: 0; padding-inline-start: 23px; }
+.statpy-worked li + li { margin-top: 7px; }
+.statpy-interpretation, .statpy-next { border-inline-start: 3px solid var(--stats-accent); padding-inline-start: 12px; }
+.statpy-source {
+  padding: 11px 13px;
+  border: 1px solid var(--stats-line);
+  border-radius: 8px;
+  background: var(--stats-panel);
+}
+.statpy-section summary { cursor: pointer; color: var(--stats-accent); font-weight: 700; }
+.statpy-section details[open] > summary { margin-block-end: 8px; }
+.statpy-source dl { display: grid; gap: 5px; margin: 0 0 10px; }
+.statpy-source dl > div { display: grid; grid-template-columns: minmax(5.8rem, auto) minmax(0, 1fr); gap: 5px 10px; }
+.statpy-source dd { margin: 0; color: var(--stats-muted); }
+.statpy-source pre { margin: 0; overflow: auto; max-height: 350px; padding: 8px; background: var(--stats-surface); }
+.statpy-code > .theory-playground { margin: 0; min-width: 0; }
+.statpy-code .theory-plot img { max-width: 100%; height: auto; }
+.statpy-next { color: var(--stats-muted); }
+@media (min-width: 851px) {
+  .unified-classroom[data-course="theory/statistics-with-python"][data-outline-collapsed=true] .thinking-article:has(> .statpy-lesson) {
+    max-inline-size: 65rem;
+  }
+}
+@media (max-width: 560px) {
+  .statpy-equation { font-size: .94rem; }
+  .statpy-source dl > div { grid-template-columns: minmax(0, 1fr); }
+  .unified-classroom[data-course="theory/statistics-with-python"] .thinking-article { padding-inline: 13px; }
+}
+@media (max-width: 360px) {
+  .statpy-equation { font-size: .88rem; }
+}
