@@ -1,4 +1,4 @@
-import {ChevronDown,Globe,PanelLeftClose,PanelLeftOpen} from 'lucide-react'
+import {ChevronDown,Globe,PanelLeftClose,PanelLeftOpen,Trophy} from 'lucide-react'
 import {useId,useState} from 'react'
 import CompanionArt from './CompanionArt'
 import DesktopMenuArt from './DesktopMenuArt'
@@ -12,6 +12,7 @@ const study = [
  {label:'Tự học',href:'/theory',target:'library',sections:['library','knowledge','certification'],art:<DesktopMenuArt kind="library"/>},
  {label:'Thực hành',href:'/practice',target:'practice-library',sections:['practice-library','practice'],art:<DesktopMenuArt kind="practice"/>},
  {label:'Quiz nhanh',href:'/quiz',target:'quiz',sections:['quiz'],art:<DesktopMenuArt kind="arena"/>},
+ {label:'Data Challenge',href:'/data-challenges',target:'data-challenges',sections:['data-challenges'],art:<Trophy size={22} aria-hidden="true"/>},
 ] as const
 const community = [
  {label:'Bảng xếp hạng',href:'/leaderboard',target:'leaderboard',sections:['leaderboard','team-battle'],art:<DesktopMenuArt kind="leaderboard"/>},

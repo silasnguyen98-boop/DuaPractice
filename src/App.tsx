@@ -20,6 +20,7 @@ const ShopPage = lazy(() => import('./ShopPage'))
 const DuaArena = lazy(() => import('./DuaArena'))
 const MemberProfile = lazy(() => import('./MemberProfile'))
 const EventsPage = lazy(() => import('./EventsPage'))
+const DataChallenges = lazy(() => import('./DataChallenges'))
 const QuizPage = lazy(() => import('./QuizPage'))
 const MissionsPage = lazy(() => import('./MissionsPage'))
 const FeedbackEvent=lazy(()=>import('./FeedbackEvent'))
@@ -45,6 +46,7 @@ function AppContent({route}:{route:ReturnType<typeof useLearningRoute>}) {
   if (route.section === 'arena') return <ArenaAccessGate route={route}><Suspense fallback={<LoadingScreen/>}><DuaArena route={route}/><SiteFooter/></Suspense></ArenaAccessGate>
   if (route.section === 'member') return <Suspense fallback={<LoadingScreen/>}><MemberProfile key={route.memberId} route={route}/><SiteFooter/></Suspense>
   if (route.section === 'events') return <Suspense fallback={<LoadingScreen message="Đang mở sự kiện…"/>}><EventsPage route={route}/><SiteFooter/></Suspense>
+  if (route.section === 'data-challenges') return <Suspense fallback={<LoadingScreen/>}><DataChallenges route={route}/><SiteFooter/></Suspense>
   if (route.section === 'feedback') return <Suspense fallback={<LoadingScreen/>}><FeedbackEvent route={route}/><SiteFooter/></Suspense>
   if (route.section === 'quiz') return <Suspense fallback={<LoadingScreen/>}><QuizPage route={route}/><SiteFooter/></Suspense>
   if (route.section === 'missions') return <Suspense fallback={<LoadingScreen/>}><MissionsPage route={route}/><SiteFooter/></Suspense>

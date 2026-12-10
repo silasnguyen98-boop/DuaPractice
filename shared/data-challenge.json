@@ -1,0 +1,12 @@
+{
+  "rubric": [
+    { "id": "business", "label": "Hiểu bài toán kinh doanh", "max": 15 },
+    { "id": "quality", "label": "Xử lý và đảm bảo chất lượng dữ liệu", "max": 15 },
+    { "id": "method", "label": "Phương pháp phân tích", "max": 20 },
+    { "id": "visuals", "label": "Trực quan hóa dữ liệu", "max": 15 },
+    { "id": "insights", "label": "Insight và lập luận", "max": 20 },
+    { "id": "actions", "label": "Đề xuất giải pháp", "max": 15 }
+  ],
+  "maxDomainLength": 100,
+  "maxRewardLength": 2500
+}

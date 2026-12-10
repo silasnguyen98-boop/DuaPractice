@@ -14,6 +14,7 @@ import {handleDailyMissions} from './daily-missions.mjs'
 import {createAnswerAccess,answerPrice} from './answer-access.mjs'
 import {redactSolutions,solutionEdit} from './answer-content-policy.mjs'
 import {handleTeamBattles} from './team-battles.mjs'
+import {createDataChallenges} from './data-challenges.mjs'
 import {createAdminRegistrations} from './admin-registrations.mjs'
 import {createLessonStudy} from './lesson-study.mjs'
 import {createLessonFeedback} from './lesson-feedback.mjs'
@@ -82,6 +83,7 @@ async function readJson(request, limit = 2048) {
   return JSON.parse(body || '{}')
 }
 export function createAuthServer({ origin, store, provider, configured = true, sessionDuration = 30 * 86400000, log = console, advancedRunner = createAdvancedRunner(), arena = createArena(store.db) }) {
+  const dataChallenges = createDataChallenges(store)
   const hasEnrollmentCourse = id => typeof id === 'string' && (id.startsWith('classes/') ? Boolean(store.classCohorts.get(id)) : enrollmentCourses.has(id))
   const quiz = createQuiz(store.db)
   const petRoom=createPetRoom(store.db)
@@ -118,6 +120,9 @@ export function createAuthServer({ origin, store, provider, configured = true, s
     const url = new URL(request.url, origin)
     const jar = cookies(request)
     try {
+      if (/^\/api\/(?:admin\/)?data-challenges(?:\/|$)/.test(url.pathname)) {
+        return await dataChallenges({request,response,url,origin,json,readJson,sessionUser:()=>store.session(jar[sessionName])})
+      }
       if (url.pathname === '/api/learning/quiz') {
         return await quiz.handle({ request, response, url, user: store.session(jar[sessionName]), origin, json, readJson })
       }

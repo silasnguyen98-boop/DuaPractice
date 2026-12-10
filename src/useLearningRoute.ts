@@ -43,6 +43,7 @@ export default function useLearningRoute() {
     ...route,
     setGuide: (guide?: string) => navigate({ ...route, section: 'certification', language: guide === 'hackerrank-sql' ? 'sql' : guide === 'power-bi' ? 'power-bi' : route.language, guide }),
     setLanguage: (language: LearningRoute['language']) => navigate({ ...route, language, guide: undefined }),
-    setSection: (section: LearningRoute['section']) => navigate({ ...route, section, guide: undefined, elearningCourse: undefined }),
+    setSection: (section: LearningRoute['section']) => navigate({ ...route, section, guide: undefined, elearningCourse: undefined, challengeId: undefined }),
+    setChallenge: (challengeId?: number) => navigate({section:'data-challenges',language:route.language,challengeId:challengeId?.toString()}),
   }
 }

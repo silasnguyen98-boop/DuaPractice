@@ -45,7 +45,7 @@ export default function AppNavigation({ language, section, onSection, disabled =
     setSidebarPreferences(next)
     try{sessionStorage.setItem('dua-desktop-menu',JSON.stringify(next))}catch{/* The current page still keeps the preference. */}
   }
-  const themeEnabled=['home','library','practice-library','knowledge','practice','events'].includes(section)||(section==='roadmap'&&new URLSearchParams(window.location.search).get('track')!=='data-analyst')
+  const themeEnabled=['home','library','practice-library','knowledge','practice','events','data-challenges'].includes(section)||(section==='roadmap'&&new URLSearchParams(window.location.search).get('track')!=='data-analyst')
   useLayoutEffect(()=>{
     const root=document.documentElement
     root.dataset.darkContent=String(themeEnabled)

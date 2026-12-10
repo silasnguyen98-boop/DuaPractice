@@ -1,5 +1,6 @@
 import AdminSiteAnnouncement from './AdminSiteAnnouncement'
 import AdminLearningPaths from './AdminLearningPaths'
+import AdminDataChallenges from './AdminDataChallenges'
 import AdminTeamBattles from './AdminTeamBattles'
 import AdminRegistrations from './AdminRegistrations'
 import AdminLessonFeedback from './AdminLessonFeedback'
@@ -25,6 +26,7 @@ import { useAuth } from './authState'
 import AdminUsers from './AdminUsers'
 const features = [
   { id:'learning-paths', title:'Lộ trình học', description:'Gom lớp tự học, thực hành và chứng chỉ thành các level; sắp xếp, bật/tắt lộ trình.', icon:BookOpen },
+  { id:'data-challenges', title:'Data Challenge', description:'Tạo đề, theo dõi bài nộp, chấm điểm và công bố kết quả.', icon:GraduationCap },
   { id:'team-battles', title:'Đấu đội Dưa & Dừa', description:'Mở trận đấu XP theo đội và quản lý quỹ thưởng từng trận.', icon:Users },
   { id: 'lesson-feedback', title: 'Phản hồi bài học', description: 'Xem đánh giá sao và xử lý góp ý của từng bài tự học.', icon: BookOpen },
   { id: 'lesson-content', title: 'Nội dung tự học', description: 'Chỉnh sửa nội dung từng bài học của các lớp tự học.', icon: BookOpen },
@@ -46,7 +48,7 @@ const features = [
 type Feature = typeof features[number]['id']
 const featureGroups:{title:string;ids:Feature[]}[]=[
  {title:'Điều hành',ids:['overview','enrollments','users']},
- {title:'Học tập',ids:['learning-paths','courses','class-cohorts','lesson-content','resources','lesson-feedback']},
+ {title:'Học tập',ids:['learning-paths','courses','class-cohorts','lesson-content','resources','lesson-feedback','data-challenges']},
  {title:'Cộng đồng & thông báo',ids:['notifications','site-announcement','world-events','team-battles']},
  {title:'Ưu đãi & quà tặng',ids:['promo-codes','pro-claims','community-missions']},
  {title:'Hệ thống',ids:['administration']},
@@ -118,6 +120,7 @@ export default function AdminPage() {
     {active === 'notifications' && <AdminNotifications reload={version}/>}
     {active === 'promo-codes' && <AdminPromoCodes reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'pro-claims' && <AdminGiftCampaigns reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
+    {active === 'data-challenges' && <AdminDataChallenges reload={version}/>}
     {active === 'team-battles' && <AdminTeamBattles reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'world-events' && <AdminWorldEvents reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
     {active === 'community-missions' && <AdminCommunityMissions reload={version} onChanged={()=>setVersion(value=>value+1)}/>}
