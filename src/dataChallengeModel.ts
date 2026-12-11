@@ -5,7 +5,7 @@ export const challengesApi = '/api/data-challenges'
 export const adminChallengesApi = '/api/admin/data-challenges'
 
 export const challengeStatuses = {
-  draft:'Bản nháp', upcoming:'Sắp diễn ra', open:'Đang diễn ra', grading:'Đang chấm điểm', finished:'Đã kết thúc',
+  draft:'Bản nháp', upcoming:'Sắp diễn ra', open:'Đang diễn ra', grading:'Đang chấm điểm', finished:'Đã kết thúc', deleted:'Đã xóa',
 } as const
 export type ChallengeStatus = keyof typeof challengeStatuses
 export const learnerStatuses = {

@@ -1,4 +1,4 @@
-import {ArrowUpRight,CheckCircle2,ClipboardList,Plus,Send,Trophy} from 'lucide-react'
+import {ArrowUpRight,CheckCircle2,ClipboardList,Plus,RotateCcw,Send,Trash2,Trophy} from 'lucide-react'
 import {useEffect,useState,type FormEvent} from 'react'
 import LoadingScreen from './LoadingScreen'
 import {
@@ -15,6 +15,7 @@ const dateFields = [['startsAt','Mở đăng ký'],['endsAt','Hạn nộp'],['re
 
 function ChallengeEditor({data,busy,onSave}:{data:AdminChallenge|null;busy:boolean;onSave:(fields:ChallengeSettings)=>void}) {
   const item = data ?? blank
+  const locked = data?.status === 'finished' || data?.status === 'deleted'
   function save(event:FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -31,7 +32,7 @@ function ChallengeEditor({data,busy,onSave}:{data:AdminChallenge|null;busy:boole
     })
   }
   return <form className="challenge-form" onSubmit={save}>
-    <fieldset disabled={busy || data?.status === 'finished'}>
+    <fieldset disabled={busy || locked}>
       <label>Tiêu đề<input name="title" required maxLength={140} defaultValue={item.title}/></label>
       <label>Giới thiệu ngắn<textarea name="summary" rows={3} required maxLength={600} defaultValue={item.summary}/></label>
       <div className="challenge-admin-form-row">
@@ -54,7 +55,7 @@ function ChallengeEditor({data,busy,onSave}:{data:AdminChallenge|null;busy:boole
           defaultValue={challengeDateInput(item[key])}/></label>)}
       </div>
       <p className="challenge-note">Mọi mốc giờ dùng giờ Việt Nam (UTC+7).</p>
-      {data?.status !== 'finished' && <button className="challenge-button is-primary">{data ? 'Lưu thay đổi' : 'Tạo bản nháp'}</button>}
+      {!locked && <button className="challenge-button is-primary">{data ? 'Lưu thay đổi' : 'Tạo bản nháp'}</button>}
     </fieldset>
   </form>
 }
@@ -147,14 +148,23 @@ function AdminWorkspace({selected,reload,onSaved}:{selected:number|null;reload:n
         </header>
         <ChallengeEditor key={data?.revision??'new'} data={data} busy={busy}
           onSave={fields=>void write(selected?'/save':'',{...fields,revision:data?.revision})}/>
-        {data?.status === 'draft' && <div className="challenge-admin-actions">
-          <button className="challenge-button" disabled={busy||!data.briefUrl||!data.datasetUrl}
-            onClick={()=>void write('/publish',undefined,'Đã công bố Challenge.')}>
-            <Send size={17}/>Công bố Challenge
-          </button>
-        </div>}
-        {data && data.status !== 'draft' && <div className="challenge-admin-actions">
-          <a className="challenge-button" href={`/data-challenges/${data.id}`} target="_blank" rel="noopener noreferrer">Mở trang học viên<ArrowUpRight size={16}/></a>
+        {data && <div className="challenge-admin-actions">
+          {data.status === 'deleted' ? <>
+            <button className="challenge-button" disabled={busy} onClick={()=>void write('/restore',{revision:data.revision},'Đã khôi phục Challenge.')}>
+              <RotateCcw size={17}/>Khôi phục Challenge
+            </button>
+            <p className="challenge-note">Challenge đang ẩn với học viên. Bài nộp và điểm vẫn được lưu.</p>
+          </> : <>
+            {data.status === 'draft' ? <button className="challenge-button" disabled={busy||!data.briefUrl||!data.datasetUrl}
+              onClick={()=>void write('/publish',undefined,'Đã công bố Challenge.')}>
+              <Send size={17}/>Công bố Challenge
+            </button> : <a className="challenge-button" href={`/data-challenges/${data.id}`} target="_blank" rel="noopener noreferrer">Mở trang học viên<ArrowUpRight size={16}/></a>}
+            <button className="challenge-button is-danger" disabled={busy} onClick={()=>{
+              if (window.confirm(`Xóa Challenge ${challengeNumber(data.id)}? Học viên sẽ không thấy Challenge. BTC vẫn có thể khôi phục cùng bài nộp và điểm.`)) {
+                void write('/delete',{revision:data.revision},'Đã xóa Challenge. Bạn có thể khôi phục tại đây.')
+              }
+            }}><Trash2 size={17}/>Xóa Challenge</button>
+          </>}
         </div>}
       </section>
       {data && <>
@@ -173,7 +183,7 @@ function AdminWorkspace({selected,reload,onSaved}:{selected:number|null;reload:n
             </div>
             {data.status === 'grading' && <GradeEntry key={entry.revision} entry={entry} disabled={busy}
               onGrade={(scores,comment)=>void write(`/entries/${entry.id}/grade`,{scores,comment,revision:entry.revision},'Đã lưu điểm và nhận xét.')}/>}
-            {data.status === 'finished' && entry.total !== null && <>
+            {(data.status === 'finished'||data.status === 'deleted') && entry.total !== null && <>
               <table className="challenge-table"><tbody>{rubric.map(({id,label,max})=><tr key={id}><th scope="row">{label}</th><td>{entry.scores?.[id]} / {max}</td></tr>)}</tbody></table>
               <p className="challenge-multiline">{entry.comment}</p>
             </>}

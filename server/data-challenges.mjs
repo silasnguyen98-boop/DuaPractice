@@ -19,7 +19,7 @@ class ChallengeError extends Error {
 }
 const fail = (status, message) => { throw new ChallengeError(status, message) }
 const missing = () => fail(404, 'Không tìm thấy Challenge hoặc bài nộp.')
-const statusOf = (row, now) => !row.published_at ? 'draft' : row.results_published_at ? 'finished'
+const statusOf = (row, now) => row.deleted_at !== null ? 'deleted' : !row.published_at ? 'draft' : row.results_published_at ? 'finished'
   : now < row.starts_at ? 'upcoming' : now < row.ends_at ? 'open' : 'grading'
 
 function field(value, label, max, required = true) {
@@ -67,7 +67,7 @@ export function createDataChallenges(store, clock = Date.now) {
     CREATE TABLE IF NOT EXISTS data_challenges (
       id INTEGER PRIMARY KEY, settings TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1,
       starts_at INTEGER NOT NULL, ends_at INTEGER NOT NULL, results_at INTEGER NOT NULL,
-      published_at INTEGER, results_published_at INTEGER, views INTEGER NOT NULL DEFAULT 0
+      published_at INTEGER, results_published_at INTEGER, deleted_at INTEGER, views INTEGER NOT NULL DEFAULT 0
     );
     CREATE TABLE IF NOT EXISTS data_challenge_viewers (
       challenge_id INTEGER NOT NULL REFERENCES data_challenges(id) ON DELETE CASCADE,
@@ -83,6 +83,11 @@ export function createDataChallenges(store, clock = Date.now) {
       UNIQUE(challenge_id,user_id)
     );
   `)
+  transaction(()=>{
+    if (!db.prepare("SELECT 1 FROM pragma_table_info('data_challenges') WHERE name='deleted_at'").get()) {
+      db.exec('ALTER TABLE data_challenges ADD COLUMN deleted_at INTEGER')
+    }
+  })
   db.prepare(`INSERT OR IGNORE INTO data_challenges(id,settings,starts_at,ends_at,results_at) VALUES(1,?,?,?,?)`)
     .run(JSON.stringify(sample), sample.startsAt, sample.endsAt, sample.resultsAt)
 
@@ -97,7 +102,7 @@ export function createDataChallenges(store, clock = Date.now) {
 
   function challenge(id, admin = false) {
     const row = record.get(id)
-    if (!row || (!admin && !row.published_at)) missing()
+    if (!row || (!admin && (!row.published_at || row.deleted_at !== null))) missing()
     return row
   }
 
@@ -119,7 +124,7 @@ export function createDataChallenges(store, clock = Date.now) {
       average: admin || row.results_published_at ? average : null}
     if (!admin) return stats
     const {viewers} = db.prepare('SELECT count(*) AS viewers FROM data_challenge_viewers WHERE challenge_id=?').get(row.id)
-    const previous = db.prepare(`SELECT id FROM data_challenges WHERE published_at IS NOT NULL
+    const previous = db.prepare(`SELECT id FROM data_challenges WHERE published_at IS NOT NULL AND deleted_at IS NULL
       AND (starts_at,id)<(?,?) ORDER BY starts_at DESC,id DESC LIMIT 1`).get(row.starts_at,row.id)
     const priorJoined = previous ? counts.get(previous.id).joined : 0
     const repeated = priorJoined ? db.prepare(`SELECT count(*) AS n FROM data_challenge_entries current
@@ -181,6 +186,7 @@ export function createDataChallenges(store, clock = Date.now) {
     }
     const row = challenge(id,true)
     if (row.revision !== body.revision) fail(409, 'Challenge vừa được thay đổi. Hãy tải lại trước khi lưu.')
+    if (row.deleted_at !== null) fail(409, 'Hãy khôi phục Challenge trước khi chỉnh sửa.')
     if (row.results_published_at) fail(409, 'Kết quả đã công bố. Challenge đã được khóa.')
     if (row.published_at && (!value.briefUrl || !value.datasetUrl)) fail(400, 'Challenge đã công bố cần có cả link đề bài và dataset.')
     if (row.published_at && now >= row.starts_at && value.startsAt !== row.starts_at) fail(409, 'Không thể đổi giờ mở khi Challenge đã mở.')
@@ -193,6 +199,7 @@ export function createDataChallenges(store, clock = Date.now) {
   }
 
   function publish(row, user, now, results) {
+    if (row.deleted_at !== null) fail(409, 'Hãy khôi phục Challenge trước khi công bố.')
     if (results) {
       if (row.results_published_at) return adminDetail(row,now)
       if (statusOf(row,now) !== 'grading' || now < row.results_at) fail(409, 'Chưa đến giờ công bố kết quả.')
@@ -206,6 +213,14 @@ export function createDataChallenges(store, clock = Date.now) {
       db.prepare('UPDATE data_challenges SET published_at=?,revision=revision+1 WHERE id=?').run(now,row.id)
     }
     store.recordAdminEvent(user.id,results?'data-challenge.results':'data-challenge.publish',String(row.id),{})
+    return adminDetail(record.get(row.id),now)
+  }
+
+  function changeDeletedStatus(row, body, user, now, deleted) {
+    if (row.revision !== body?.revision) fail(409, 'Challenge vừa được thay đổi. Hãy tải lại trước khi tiếp tục.')
+    if ((row.deleted_at !== null) === deleted) return adminDetail(row,now)
+    db.prepare('UPDATE data_challenges SET deleted_at=?,revision=revision+1 WHERE id=?').run(deleted ? now : null,row.id)
+    store.recordAdminEvent(user.id,deleted?'data-challenge.delete':'data-challenge.restore',String(row.id),{})
     return adminDetail(record.get(row.id),now)
   }
 
@@ -245,8 +260,8 @@ export function createDataChallenges(store, clock = Date.now) {
       if (admin) requireUser(sessionUser,true)
       if (method === 'GET') {
         if (!id) {
-          const rows = db.prepare(`SELECT * FROM data_challenges ${admin?'':'WHERE published_at IS NOT NULL'}
-            ORDER BY starts_at DESC,id DESC`).all()
+          const rows = db.prepare(`SELECT * FROM data_challenges ${admin?'':'WHERE published_at IS NOT NULL AND deleted_at IS NULL'}
+            ORDER BY deleted_at IS NOT NULL,starts_at DESC,id DESC`).all()
           return json(response,200,{challenges:rows.map(row=>present(row,now,admin)),serverTime:now})
         }
         const row = challenge(id,admin)
@@ -271,6 +286,10 @@ export function createDataChallenges(store, clock = Date.now) {
       }
       if (method === 'POST' && admin && (action === 'publish' || action === 'results')) {
         return json(response,200,transaction(()=>publish(challenge(id,true),requireUser(sessionUser,true),clock(),action==='results')))
+      }
+      if (method === 'POST' && admin && (action === 'delete' || action === 'restore')) {
+        const body = await readJson(request)
+        return json(response,200,transaction(()=>changeDeletedStatus(challenge(id,true),body,requireUser(sessionUser,true),clock(),action==='delete')))
       }
       const entryGrade = /^entries\/(\d+)\/grade$/.exec(action ?? '')
       if (method === 'POST' && admin && entryGrade) {

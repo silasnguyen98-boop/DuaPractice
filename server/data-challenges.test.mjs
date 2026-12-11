@@ -22,6 +22,12 @@ const settings = {
 
 test('external links, registration, private submissions, grading and rankings by challenge phase',async t=>{
   const store = createStore(':memory:')
+  // Production databases created before the delete action do not have deleted_at.
+  store.db.exec(`CREATE TABLE data_challenges (
+    id INTEGER PRIMARY KEY, settings TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1,
+    starts_at INTEGER NOT NULL, ends_at INTEGER NOT NULL, results_at INTEGER NOT NULL,
+    published_at INTEGER, results_published_at INTEGER, views INTEGER NOT NULL DEFAULT 0
+  )`)
   let now = startsAt - 1
   const handle = createDataChallenges(store,()=>now)
   const users = Object.fromEntries(['btc','lan','an','minh'].map(name=>{
@@ -145,6 +151,26 @@ test('external links, registration, private submissions, grading and rankings by
   await admin(gradePath(linkEntry),grade(linkEntry),409)
   await learner('an',id,'feedback',{feedback:'Mong có thêm dữ liệu theo từng cửa hàng.'})
   assert.equal((await send(`${btcApi}/${id}`,{user:'btc'})).stats.feedbackRate,.5)
+
+  const beforeDelete = await send(`${btcApi}/${id}`,{user:'btc'})
+  const revision = beforeDelete.revision
+  await send(`${btcApi}/${id}/delete`,{user:'lan',method:'POST',body:{revision},status:403})
+  await admin(`${id}/delete`,{revision:revision-1},409)
+  const deleted = await admin(`${id}/delete`,{revision})
+  assert.equal(deleted.status,'deleted')
+  assert.equal(deleted.stats.submitted,2)
+  assert.equal(deleted.entries.find(entry=>entry.name==='an').total,94)
+  assert.equal((await send(learnerApi)).challenges.some(item=>item.id===id),false)
+  await send(`${learnerApi}/${id}`,{user:'an',status:404})
+  await learner('an',id,'feedback',{feedback:'Thay đổi'},404)
+  await admin(`${id}/publish`,undefined,409)
+  assert.equal((await admin(`${id}/restore`,{revision:deleted.revision})).status,'finished')
+  assert.equal((await get('an')).own.grade.total,94)
+
+  const draft = await send(`${btcApi}/1`,{user:'btc'})
+  const deletedDraft = await admin('1/delete',{revision:draft.revision})
+  assert.equal(deletedDraft.status,'deleted')
+  assert.equal((await admin('1/restore',{revision:deletedDraft.revision})).status,'draft')
 
   const next = await send(btcApi,{user:'btc',method:'POST',status:201,body:{
     ...settings,startsAt:now,endsAt:now+3600000,resultsAt:now+7200000,
