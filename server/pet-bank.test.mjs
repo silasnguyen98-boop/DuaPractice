@@ -206,3 +206,32 @@ test('claim all deducts 5% once from combined interest and safely retries',()=>{
   assert.throws(()=>s.shop.petBankAct(u,{...request,requestId:'pet-bank-claim-all-request-0002'},T+H),/chưa có lãi/)
  }finally{s.close()}
 })
+
+test('deposit all fills the higher-rate jar first, leaves wallet change and is safe to replay',()=>{
+ const s=createStore(':memory:')
+ try{
+  const u=sign(s,'all-jar-deposit').user
+  fund(s,u,20000000)
+  const low=pet(s,u),high=pet(s,u,'pet-bank-box-request-0002')
+  s.db.prepare('UPDATE blind_box_pulls SET species=? WHERE id=?').run('unicorn',high.id)
+  s.shop.petBankAct(u,op(low.id,'deposit',1000),T)
+  const before=s.shop.petBankSnapshot(u,T+H)
+  const highCapacity=before.accounts.find(a=>a.cardId===high.id).capacity
+  const request={action:'depositAll',amount:highCapacity+5000,requestId:'deposit-all-request-001'}
+  const first=s.shop.petBankAct(u,request,T+H)
+  assert.equal(first.coins,before.coins-request.amount)
+  assert.equal(first.accounts.find(a=>a.cardId===high.id).principal,highCapacity)
+  assert.equal(first.accounts.find(a=>a.cardId===low.id).principal,6000)
+  assert.equal(first.accounts.find(a=>a.cardId===low.id).interest,25)
+  assert.deepEqual(s.shop.petBankSummary(u,T+H),{totals:first.totals})
+  const replay=s.shop.petBankAct(u,request,T+H)
+  assert.equal(replay.operation.alreadyProcessed,true)
+  assert.deepEqual(replay.totals,first.totals)
+  const fill={action:'depositAll',amount:first.accounts.reduce((sum,a)=>sum+a.remainingCapacity,0),requestId:'deposit-all-request-002'}
+  assert.throws(()=>s.shop.petBankAct(u,{...fill,amount:fill.amount+1},T+H),/Hạn mức đã thay đổi/)
+  assert.deepEqual(s.shop.petBankSummary(u,T+H),{totals:first.totals})
+  const filled=s.shop.petBankAct(u,fill,T+H)
+  assert.equal(filled.coins,first.coins-fill.amount)
+  assert.equal(filled.accounts.every(a=>a.remainingCapacity===0),true)
+ }finally{s.close()}
+})

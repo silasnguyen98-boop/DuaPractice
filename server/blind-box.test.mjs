@@ -211,3 +211,31 @@ for(const [series,common,secret,price,vaults] of [
   }
  }finally{s.close()}
 })
+
+test('maximum opening groups 1,001 pulls, preserves change and replays without a second debit',()=>{
+ const s=createStore(':memory:')
+ try{
+  const u=sign(s,'maximum-box-open'),quantity=1001,price=2000000,spent=price*quantity
+  fund(s,u,spent+37)
+  const purchase={...box('blind-box-maximum-0001'),quantity:'max',expectedQuantity:quantity}
+  assert.throws(()=>s.shop.buy(u,{...purchase,expectedQuantity:quantity-1}),/Số dư đã đổi/)
+  assert.equal(s.shop.blindBoxSummary(u).coins,spent+37)
+  const result=s.shop.buy(u,purchase)
+  assert.equal(result.quantity,quantity)
+  assert.equal(result.spent,spent)
+  assert.equal(result.coins,37)
+  assert.ok(result.groups.length<=8)
+  assert.equal(result.groups.reduce((sum,group)=>sum+group.count,0),quantity)
+  assert.deepEqual(Object.fromEntries(result.groups.map(group=>[group.pull.species,group.count])),result.speciesCounts)
+  assert.equal(result.pulls,undefined)
+  assert.equal(result.collection,undefined)
+  assert.equal(s.shop.snapshot(u).collection.length,quantity)
+  const replay=s.shop.buy(u,purchase)
+  assert.equal(replay.alreadyPurchased,true)
+  assert.deepEqual(replay.groups,result.groups)
+  assert.equal(replay.coins,37)
+  const ledger=s.db.prepare("SELECT count(*) AS n,SUM(amount) AS amount FROM garden_coin_events WHERE user_id=? AND event LIKE 'shop:%'").get(u.id)
+  assert.equal(ledger.n,1)
+  assert.equal(ledger.amount,-spent)
+ }finally{s.close()}
+})

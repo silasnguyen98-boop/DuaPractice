@@ -135,7 +135,7 @@ export function createShop(db,rankingRewards){
   const cards=new Set(blindBox.collection(userId).map(card=>card.species))
   return duaStarterCatalog.outfits.filter(item=>item.set&&cards.has(item.set)).map(item=>item.id)
  }
- const snapshot=user=>({unlockedOutfits:user?unlockedOutfits(user.id):[],universeMessageStatus:universeMessages.status(user?.id),universeMessages:user?universeMessages.collection(user.id):[],collection:user?blindBox.collection(user.id):[],companion:user?companion(user.id):null,products:visibleProducts(),orders:user?db.prepare('SELECT id,product_id AS productId,price,code,created_at AS createdAt,redeemed_at AS redeemedAt,description,NULL AS expiresAt FROM shop_orders WHERE user_id=? UNION ALL SELECT id,product_id AS productId,price,NULL AS code,created_at AS createdAt,created_at AS redeemedAt,description,expires_at AS expiresAt FROM shop_membership_orders WHERE user_id=? ORDER BY createdAt DESC,expiresAt DESC,id DESC').all(user.id,user.id).concat(rankingRewards?.orders(user.id)??[],db.prepare("SELECT 'attendance:' || day AS id,CASE WHEN slot=14 THEN 'scholarship-5' ELSE 'scholarship-10' END AS productId,0 AS price,code,CAST(strftime('%s',day) AS INTEGER)*1000 AS createdAt,redeemed_at AS redeemedAt,reward || ' lớp Bình dân học Data' AS description FROM attendance_gifts WHERE user_id=? AND code IS NOT NULL").all(user.id)).sort((a,b)=>(b.expiresAt??b.createdAt)-(a.expiresAt??a.createdAt)):[],coins:user?JSON.parse(db.prepare('SELECT state FROM gardens WHERE user_id=?').get(user.id)?.state??'null')?.coins??0:null,frame:user?frame(user.id):null,background:user?background(user.id):null})
+ const snapshot=(user,includeCollection=true)=>({...(includeCollection?{unlockedOutfits:user?unlockedOutfits(user.id):[],collection:user?blindBox.collection(user.id):[]}:{}),universeMessageStatus:universeMessages.status(user?.id),universeMessages:user?universeMessages.collection(user.id):[],companion:user?companion(user.id):null,products:visibleProducts(),orders:user?db.prepare('SELECT id,product_id AS productId,price,code,created_at AS createdAt,redeemed_at AS redeemedAt,description,NULL AS expiresAt FROM shop_orders WHERE user_id=? UNION ALL SELECT id,product_id AS productId,price,NULL AS code,created_at AS createdAt,created_at AS redeemedAt,description,expires_at AS expiresAt FROM shop_membership_orders WHERE user_id=? ORDER BY createdAt DESC,expiresAt DESC,id DESC').all(user.id,user.id).concat(rankingRewards?.orders(user.id)??[],db.prepare("SELECT 'attendance:' || day AS id,CASE WHEN slot=14 THEN 'scholarship-5' ELSE 'scholarship-10' END AS productId,0 AS price,code,CAST(strftime('%s',day) AS INTEGER)*1000 AS createdAt,redeemed_at AS redeemedAt,reward || ' lớp Bình dân học Data' AS description FROM attendance_gifts WHERE user_id=? AND code IS NOT NULL").all(user.id)).sort((a,b)=>(b.expiresAt??b.createdAt)-(a.expiresAt??a.createdAt)):[],coins:user?JSON.parse(db.prepare('SELECT state FROM gardens WHERE user_id=?').get(user.id)?.state??'null')?.coins??0:null,frame:user?frame(user.id):null,background:user?background(user.id):null})
  const charge=(user,product,id,now)=>{
     const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(user.id),garden=row?JSON.parse(row.state):initialGardenState()
     if(garden.coins<product.price)fail(409,'Bạn chưa đủ DUA để đổi món này.')
@@ -145,7 +145,10 @@ export function createShop(db,rankingRewards){
     db.prepare('INSERT INTO gardens(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(user.id,JSON.stringify(garden))
     return garden
  }
- const blindBox=createBlindBox(db,{charge,companion,snapshot,fail})
+ const walletBalance=userId=>JSON.parse(db.prepare('SELECT state FROM gardens WHERE user_id=?').get(userId)?.state??'null')?.coins??0
+ const blindBoxSummary=user=>({products:visibleProducts().filter(item=>item.kind==='pet'),coins:user?walletBalance(user.id):null,
+  speciesCounts:user?blindBox.speciesCounts(user.id):{}})
+ const blindBox=createBlindBox(db,{charge,companion,snapshot,summary:blindBoxSummary,balance:walletBalance,fail})
  const universeMessages=createUniverseMessages(db,{charge,snapshot,fail})
  const petBank=createPetBank(db,{collection:blindBox.collection,companion,fail})
  const outfitById=new Map(duaStarterCatalog.outfits.map(item=>[item.id,item]))
@@ -215,6 +218,8 @@ export function createShop(db,rankingRewards){
   },
   claimStarter:(user,body)=>blindBox.claimStarter(user,body),
   petBankSnapshot:(user,now)=>petBank.snapshot(user,now),
+  petBankSummary:(user,now)=>petBank.summary(user,now),
+  blindBoxSummary,
   petBankAct:(user,body,now)=>petBank.act(user,body,now),
   careCompanion(user,body,now=Date.now()){
    if(body?.action==='select'){if(petBank.selectLegacy(user,body.cardId))return snapshot(user);return blindBox.select(user,body.cardId)}
@@ -314,9 +319,9 @@ export function createShop(db,rankingRewards){
 export async function handleShop({request,response,url,user,store,origin,json,readJson,refreshCompanion}){
  if(!url.pathname.startsWith('/api/shop'))return false
  try{
-  if(request.method==='GET'&&url.pathname==='/api/shop'){json(response,200,store.shop.snapshot(user));return true}
+  if(request.method==='GET'&&url.pathname==='/api/shop'){json(response,200,url.searchParams.get('view')==='blind-box'?store.shop.blindBoxSummary(user):store.shop.snapshot(user,url.searchParams.get('view')!=='pet-shop'));return true}
   if(!user){json(response,401,{error:'Đăng nhập để mua sắm.'});return true}
-  if(request.method==='GET'&&url.pathname==='/api/shop/pet-bank'){json(response,200,store.shop.petBankSnapshot(user));return true}
+  if(request.method==='GET'&&url.pathname==='/api/shop/pet-bank'){json(response,200,url.searchParams.get('view')==='summary'?store.shop.petBankSummary(user):store.shop.petBankSnapshot(user));return true}
   if(request.method==='GET'&&url.pathname==='/api/shop/vouchers'){json(response,200,store.shop.vouchers(user));return true}
   if(request.method!=='POST'){json(response,405,{error:'Phương thức không hợp lệ.'});return true}
   if(request.headers.origin!==origin||(request.headers['sec-fetch-site']&&!['same-origin','none'].includes(request.headers['sec-fetch-site']))){json(response,403,{error:'Yêu cầu không hợp lệ.'});return true}

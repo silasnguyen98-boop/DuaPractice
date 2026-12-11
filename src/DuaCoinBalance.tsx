@@ -88,7 +88,7 @@ function WalletDetails({coins,open}:{coins:number|null;open:boolean}){
    const controller=new AbortController()
    request=controller
    try{
-    const response=await fetch('/api/shop/pet-bank',{cache:'no-store',signal:controller.signal})
+    const response=await fetch('/api/shop/pet-bank?view=summary',{cache:'no-store',signal:controller.signal})
     if(!response.ok)throw new Error()
     const {totals}=await response.json()
     if(!Number.isSafeInteger(totals?.principal)||totals.principal<0||!Number.isSafeInteger(totals.interest)||totals.interest<0||

@@ -50,6 +50,7 @@ export default function ShopPage({route,embedded=false,onBusyChange}:{route:Retu
    document.getElementById('frame-hoc-gioi')?.scrollIntoView({block:'center'})
   }
  },[data,tab])
+ const petTab=tab==='pet'
  const [confirmExpiry,setConfirmExpiry]=useState<number|null>(null)
  const purchaseId=useRef<string|null>(null)
  const outfitPurchaseCard=useRef<string|null>(null)
@@ -57,10 +58,10 @@ export default function ShopPage({route,embedded=false,onBusyChange}:{route:Retu
  const [demo,setDemo]=useState<Product|null>(null)
  const demoDialog=useRef<HTMLDialogElement>(null)
  const dialog=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const controller=new AbortController();if(shopAccount.current!==user?.id){shopAccount.current=user?.id;setData(null)}setError('');fetch('/api/shop',{signal:controller.signal,cache:'no-store'}).then(async r=>{const value=await r.json();if(!r.ok)throw Error(value.error??'Chưa tải được cửa hàng.');return value as Shop}).then(setData).catch(e=>{if(!controller.signal.aborted)setError(e.message)});return()=>controller.abort()},[user?.id,retry])
+ useEffect(()=>{const controller=new AbortController();if(shopAccount.current!==user?.id){shopAccount.current=user?.id;setData(null)}setError('');fetch(petTab?'/api/shop?view=pet-shop':'/api/shop',{signal:controller.signal,cache:'no-store'}).then(async r=>{const value=await r.json();if(!r.ok)throw Error(value.error??'Chưa tải được cửa hàng.');return value as Shop}).then(setData).catch(e=>{if(!controller.signal.aborted)setError(e.message)});return()=>controller.abort()},[user?.id,retry,petTab])
  useEffect(()=>{const update=()=>setRetry(v=>v+1);window.addEventListener('datalab-shop-changed',update);return()=>window.removeEventListener('datalab-shop-changed',update)},[])
  useEffect(()=>{
-  if(tab!=='outfit'||!user||!data||data.collection?.some(card=>isDuaCharacter(card.species))||isDuaCharacter(data.companion?.species))return
+  if(tab!=='outfit'||!user||!data||!data.collection||data.collection.some(card=>isDuaCharacter(card.species))||isDuaCharacter(data.companion?.species))return
   const controller=new AbortController()
   void ensureStarterPet('outfit',controller.signal).then((value:Shop)=>{
    if(controller.signal.aborted)return

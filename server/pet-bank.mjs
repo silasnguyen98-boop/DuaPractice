@@ -27,50 +27,68 @@ export function createPetBank(db,{collection,companion,fail}){
  CREATE TABLE IF NOT EXISTS pet_bank_accounts(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,card_id TEXT NOT NULL,interest INTEGER NOT NULL DEFAULT 0 CHECK(interest>=0),remainder INTEGER NOT NULL DEFAULT 0 CHECK(remainder>=0 AND remainder<400),PRIMARY KEY(user_id,card_id));
  CREATE TABLE IF NOT EXISTS pet_bank_lots(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,card_id TEXT NOT NULL,principal INTEGER NOT NULL CHECK(principal>0),last_accrual INTEGER NOT NULL,created_at INTEGER NOT NULL,FOREIGN KEY(user_id,card_id) REFERENCES pet_bank_accounts(user_id,card_id) ON DELETE CASCADE);
  CREATE INDEX IF NOT EXISTS pet_bank_lots_owner ON pet_bank_lots(user_id,card_id);
- CREATE TABLE IF NOT EXISTS pet_bank_operations(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,card_id TEXT NOT NULL,action TEXT NOT NULL,requested_amount INTEGER NOT NULL,amount INTEGER NOT NULL,created_at INTEGER NOT NULL,UNIQUE(user_id,request_id));`)
- const lotsFor=(userId,cardId)=>db.prepare('SELECT id,principal,last_accrual AS lastAccrual,created_at AS createdAt FROM pet_bank_lots WHERE user_id=? AND card_id=? ORDER BY created_at,rowid').all(userId,cardId)
+ CREATE TABLE IF NOT EXISTS pet_bank_operations(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,request_id TEXT NOT NULL,card_id TEXT NOT NULL,action TEXT NOT NULL,requested_amount INTEGER NOT NULL,amount INTEGER NOT NULL,created_at INTEGER NOT NULL,UNIQUE(user_id,request_id));
+ CREATE INDEX IF NOT EXISTS pet_bank_operations_owner_time ON pet_bank_operations(user_id,created_at DESC);`)
+ const ownerAccounts=db.prepare('SELECT card_id AS cardId,interest,remainder FROM pet_bank_accounts WHERE user_id=?')
+ const ownerLots=db.prepare('SELECT card_id AS cardId,id,principal,last_accrual AS lastAccrual,created_at AS createdAt FROM pet_bank_lots WHERE user_id=?')
+ const insertAccount=db.prepare('INSERT OR IGNORE INTO pet_bank_accounts(user_id,card_id) VALUES(?,?)')
+ const insertLot=db.prepare('INSERT INTO pet_bank_lots(id,user_id,card_id,principal,last_accrual,created_at) VALUES(?,?,?,?,?,?)')
+ const clearAccrual=db.prepare('UPDATE pet_bank_accounts SET interest=0,remainder=0 WHERE user_id=? AND card_id=?')
+ const readVaults=userId=>{
+  const accounts=new Map(ownerAccounts.all(userId).map(row=>[row.cardId,{...row,lots:[]}]))
+  for(const lot of ownerLots.all(userId))accounts.get(lot.cardId)?.lots.push(lot)
+  return accounts
+ }
  const legacyFor=user=>{
   const pet=companion(user.id)
   if(pet?.species&&!pet.cardId){
    db.prepare('INSERT OR IGNORE INTO pet_bank_legacy_pets(id,user_id,species,name,created_at) VALUES(?,?,?,?,?)').run(randomUUID(),user.id,pet.species,pet.name,pet.createdAt??Date.now())
-   db.prepare('UPDATE pet_bank_legacy_pets SET name=? WHERE user_id=? AND species=?').run(pet.name,user.id,pet.species)
+   db.prepare('UPDATE pet_bank_legacy_pets SET name=? WHERE user_id=? AND species=? AND name<>?').run(pet.name,user.id,pet.species,pet.name)
   }
   return db.prepare('SELECT id,species,name,created_at AS createdAt FROM pet_bank_legacy_pets WHERE user_id=?').get(user.id)
  }
  const petsFor=user=>{
   const real=collection(user.id),legacy=legacyFor(user),groups=new Map()
   for(const p of [...real.map(p=>({...p,legacy:false})),...(legacy?[{...legacy,legacy:true}]:[])].sort((a,b)=>a.createdAt-b.createdAt||a.id.localeCompare(b.id))){
-   const card=blindBoxCatalog.find(c=>c.id===p.species),secret=!!card?.secret,group=groups.get(p.species)
+   const group=groups.get(p.species)
+   if(group){group.cardIds.push(p.id);group.level++;group.capacity+=group.upgradeCapacity;continue}
+   const card=blindBoxCatalog.find(c=>c.id===p.species),secret=!!card?.secret
    const series=blindBoxSeries[card?.series??'friends'],bank=series[secret?'secret':'common']
    const rateNumerator=series.rateNumerator??petBankRateNumerator
-   if(group){group.cardIds.push(p.id);group.level++;group.capacity+=bank.upgradeCapacity}
-   else groups.set(p.species,{...p,name:p.legacy?p.name:p.species==='sprout'?'Mầm Nhỏ':isDuaStarterStyle(p.species)?'Dứa':card?.name??'Bạn nhỏ',serial:null,legacy:p.legacy,level:1,secret,ratePerHour:rateNumerator*(secret?2:1)/petBankRateDenominator,rateNumerator,interestMultiplier:secret?2:1,upgradeCapacity:bank.upgradeCapacity,capacity:p.starter?100000:bank.capacity,cardIds:[p.id]})
+   groups.set(p.species,{...p,name:p.legacy?p.name:p.species==='sprout'?'Mầm Nhỏ':isDuaStarterStyle(p.species)?'Dứa':card?.name??'Bạn nhỏ',serial:null,legacy:p.legacy,level:1,secret,ratePerHour:rateNumerator*(secret?2:1)/petBankRateDenominator,rateNumerator,interestMultiplier:secret?2:1,upgradeCapacity:bank.upgradeCapacity,capacity:p.starter?100000:bank.capacity,cardIds:[p.id]})
   }
   return [...groups.values()]
  }
- const vaultData=(user,pet)=>{
-  const rows=pet.cardIds.map(id=>db.prepare('SELECT interest,remainder FROM pet_bank_accounts WHERE user_id=? AND card_id=?').get(user.id,id)??{interest:0,remainder:0})
-  return {interest:rows.reduce((n,r)=>n+BigInt(r.interest),0n),remainder:rows.reduce((n,r)=>n+r.remainder,0),lots:pet.cardIds.flatMap(id=>lotsFor(user.id,id)).sort((a,b)=>a.createdAt-b.createdAt||a.id.localeCompare(b.id))}
+ const vaultData=(pet,vaults)=>{
+  const rows=pet.cardIds.flatMap(id=>vaults.has(id)?[vaults.get(id)]:[])
+  return {rows,interest:rows.reduce((n,r)=>n+BigInt(r.interest),0n),remainder:rows.reduce((n,r)=>n+r.remainder,0),lots:rows.flatMap(row=>row.lots)}
  }
- const readAccount=(user,pet,now)=>{
-  const data=vaultData(user,pet),projected=projectPetInterest(data.lots,data.interest,data.remainder,now,pet.interestMultiplier,pet.rateNumerator),principal=safe(data.lots.reduce((sum,l)=>sum+BigInt(l.principal),0n),fail)
+ const readAccount=(pet,vaults,now)=>{
+  const data=vaultData(pet,vaults),projected=projectPetInterest(data.lots,data.interest,data.remainder,now,pet.interestMultiplier,pet.rateNumerator),principal=safe(data.lots.reduce((sum,l)=>sum+BigInt(l.principal),0n),fail)
   return {cardId:pet.id,principal,capacity:pet.capacity,remainingCapacity:Math.max(0,pet.capacity-principal),interest:safe(projected.interest,fail),nextInterestAt:projected.nextInterestAt}
  }
  const gardenFor=user=>{const row=db.prepare('SELECT state FROM gardens WHERE user_id=?').get(user.id);return row?JSON.parse(row.state):initialGardenState()}
- const snapshot=(user,now=Date.now())=>{
-  const pets=petsFor(user),accounts=pets.map(p=>readAccount(user,p,now)),active=companion(user.id)
-  const operations=db.prepare('SELECT id,card_id AS cardId,action,amount,created_at AS createdAt FROM pet_bank_operations WHERE user_id=? ORDER BY created_at DESC,rowid DESC LIMIT 20').all(user.id).map(row=>({...row}))
-  return {pets,accounts,operations,coins:gardenFor(user).coins,activeCardId:pets.find(p=>p.cardIds.includes(active?.cardId))?.id??(active?.species?pets.find(p=>p.legacy)?.id:null)??null,serverNow:now,ratePerHour:petBankRatePerHour,interestMode:'simple',hourMs:petBankHour,totals:{principal:safe(accounts.reduce((sum,a)=>sum+BigInt(a.principal),0n),fail),interest:safe(accounts.reduce((sum,a)=>sum+BigInt(a.interest),0n),fail)}}
+ const balances=(user,now,vaults=readVaults(user.id))=>{
+  const pets=petsFor(user),accounts=pets.map(p=>readAccount(p,vaults,now))
+  return {pets,accounts,totals:{principal:safe(accounts.reduce((sum,a)=>sum+BigInt(a.principal),0n),fail),interest:safe(accounts.reduce((sum,a)=>sum+BigInt(a.interest),0n),fail)}}
  }
- const settle=(user,pet,now)=>{
-  db.prepare('INSERT OR IGNORE INTO pet_bank_accounts(user_id,card_id) VALUES(?,?)').run(user.id,pet.id)
-  const data=vaultData(user,pet),lots=data.lots,result=projectPetInterest(lots,data.interest,data.remainder,now,pet.interestMultiplier,pet.rateNumerator),interest=safe(result.interest,fail)
+ const snapshot=(user,now=Date.now())=>{
+  const {pets,accounts,totals}=balances(user,now),active=companion(user.id)
+  const operations=db.prepare('SELECT id,card_id AS cardId,action,amount,created_at AS createdAt FROM pet_bank_operations WHERE user_id=? ORDER BY created_at DESC,rowid DESC LIMIT 20').all(user.id).map(row=>({...row}))
+  return {pets,accounts,operations,coins:gardenFor(user).coins,activeCardId:pets.find(p=>p.cardIds.includes(active?.cardId))?.id??(active?.species?pets.find(p=>p.legacy)?.id:null)??null,serverNow:now,ratePerHour:petBankRatePerHour,interestMode:'simple',hourMs:petBankHour,totals}
+ }
+ const settle=(user,pet,vaults,now)=>{
+  insertAccount.run(user.id,pet.id)
+  const data=vaultData(pet,vaults),lots=data.lots.sort((a,b)=>a.createdAt-b.createdAt||a.id.localeCompare(b.id)),result=projectPetInterest(lots,data.interest,data.remainder,now,pet.interestMultiplier,pet.rateNumerator),interest=safe(result.interest,fail)
   for(const l of result.matured)db.prepare('UPDATE pet_bank_lots SET last_accrual=? WHERE id=? AND user_id=?').run(l.lastAccrual,l.id,user.id)
-  for(const id of pet.cardIds)db.prepare('UPDATE pet_bank_accounts SET interest=0,remainder=0 WHERE user_id=? AND card_id=?').run(user.id,id)
+  for(const row of data.rows)clearAccrual.run(user.id,row.cardId)
   db.prepare('UPDATE pet_bank_accounts SET interest=?,remainder=? WHERE user_id=? AND card_id=?').run(interest,result.remainder,user.id,pet.id)
   return {interest,lots,principal:safe(lots.reduce((sum,l)=>sum+BigInt(l.principal),0n),fail)}
  }
- return {snapshot,
+ return {snapshot,summary:(user,now=Date.now())=>{
+  const vaults=readVaults(user.id)
+  return {totals:vaults.size?balances(user,now,vaults).totals:{principal:0,interest:0}}
+ },
   selectLegacy(user,cardId){
    const pet=legacyFor(user);if(!pet||pet.id!==cardId)return false
    const previous=companion(user.id)
@@ -78,9 +96,9 @@ export function createPetBank(db,{collection,companion,fail}){
    db.prepare('INSERT INTO learning_companions(user_id,state) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET state=excluded.state').run(user.id,JSON.stringify(state));return true
   },
   act(user,body,now=Date.now()){
-   const bulk=body?.action==='claimAll'
-   if(!['deposit','withdraw','claim','claimAll'].includes(body?.action)||(!bulk&&typeof body.cardId!=='string')||typeof body.requestId!=='string'||!/^[A-Za-z0-9_-]{16,80}$/.test(body.requestId))fail(400,'Yêu cầu gửi/rút DUA không hợp lệ.')
-   const cardId=bulk?'':body.cardId,claiming=bulk||body.action==='claim'
+   const depositAll=body?.action==='depositAll',claimAll=body?.action==='claimAll',bulk=depositAll||claimAll
+   if(!['deposit','withdraw','claim','claimAll','depositAll'].includes(body?.action)||(!bulk&&typeof body.cardId!=='string')||typeof body.requestId!=='string'||!/^[A-Za-z0-9_-]{16,80}$/.test(body.requestId))fail(400,'Yêu cầu gửi/rút DUA không hợp lệ.')
+   const cardId=bulk?'':body.cardId,claiming=claimAll||body.action==='claim'
    const requested=claiming?0:body.amount
    if(!claiming&&(!Number.isSafeInteger(requested)||requested<1))fail(400,'Nhập số DUA lớn hơn 0, tối đa một chữ số thập phân.')
    db.exec('BEGIN IMMEDIATE')
@@ -97,11 +115,25 @@ export function createPetBank(db,{collection,companion,fail}){
     const garden=gardenFor(user),id=randomUUID()
     if(!Number.isSafeInteger(garden.coins)||garden.coins<0)fail(409,'Ví DUA cần được kiểm tra trước khi giao dịch.')
     let amount=requested,change=0,event='',label=''
-    if(bulk){
+    const vaults=readVaults(user.id)
+    if(depositAll){
+     if(garden.coins<requested)fail(409,'Số dư ví đã thay đổi. Tải lại hũ để xem số DUA có thể gửi.')
+     let remaining=requested
+     for(const member of [...pets].sort((a,b)=>b.ratePerHour-a.ratePerHour)){
+      const allocated=Math.min(remaining,readAccount(member,vaults,now).remainingCapacity)
+      if(!allocated)continue
+      insertAccount.run(user.id,member.id)
+      insertLot.run(randomUUID(),user.id,member.id,allocated,now,now)
+      remaining-=allocated
+      if(!remaining)break
+     }
+     if(remaining)fail(409,'Hạn mức đã thay đổi. Tải lại hũ để xem số DUA có thể gửi.')
+     change=-requested;event=`pet-bank:deposit-all:${id}`;label=`Gửi ${formatDua(requested)} DUA cho các bé giữ`
+    }else if(claimAll){
      let gross=0n
      for(const member of pets){
-      if(!readAccount(user,member,now).interest)continue
-      gross+=BigInt(settle(user,member,now).interest)
+      if(!readAccount(member,vaults,now).interest)continue
+      gross+=BigInt(settle(user,member,vaults,now).interest)
       db.prepare('UPDATE pet_bank_accounts SET interest=0 WHERE user_id=? AND card_id=?').run(user.id,member.id)
      }
      if(!gross)fail(409,'Các bé chưa có lãi đủ để nhận.')
@@ -109,12 +141,12 @@ export function createPetBank(db,{collection,companion,fail}){
      amount=safe(gross-fee,fail)
      change=amount;event=`pet-bank:interest-all:${id}`;label=`Nhận hết ${formatDua(amount)} DUA tiền lãi (phí ${formatDua(Number(fee))} DUA)`
     }else{
-     const vault=settle(user,pet,now)
+     const vault=settle(user,pet,vaults,now)
      if(body.action==='deposit'){
       if(vault.principal+requested>pet.capacity)fail(409,`Bé Lv.${pet.level} giữ tối đa ${formatDua(pet.capacity)} DUA. Bạn còn có thể gửi ${formatDua(Math.max(0,pet.capacity-vault.principal))} DUA.`)
       if(garden.coins<requested)fail(409,'Ví của bạn chưa đủ DUA để gửi.')
       safe(BigInt(vault.principal)+BigInt(requested),fail)
-      db.prepare('INSERT INTO pet_bank_lots(id,user_id,card_id,principal,last_accrual,created_at) VALUES(?,?,?,?,?,?)').run(randomUUID(),user.id,pet.id,requested,now,now)
+      insertLot.run(randomUUID(),user.id,pet.id,requested,now,now)
       change=-requested;event=`pet-bank:deposit:${id}`;label=`Gửi ${formatDua(requested)} DUA cho ${pet.name} giữ`
      }else if(body.action==='withdraw'){
       if(vault.principal<requested)fail(409,'Số DUA rút vượt quá tiền gốc bé đang giữ.')
